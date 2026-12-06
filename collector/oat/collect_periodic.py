@@ -8,7 +8,7 @@ from datetime import date
 
 from oat.collect import Collector, SourceOutcome
 from oat.http import FetchError
-from oat.sources import StructureChanged, cga, cmf
+from oat.sources import StructureChanged, cga, cmf, ftusa
 from oat.sources.cmf import Publication
 
 log = logging.getLogger("oat")
@@ -166,9 +166,32 @@ class PeriodicCollector(Collector):
 
         return self._run(sid, job)
 
+    # ------------------------------------------------------------------ FTUSA (veille)
+    def ftusa(self) -> SourceOutcome:
+        sid = "ftusa_rapport"
+        store = self.store
+
+        def job(run_id: int) -> tuple[int, int, str | None]:
+            res = self._fetch(sid, ftusa.FTUSA_URL)
+            if res.not_modified:
+                return 0, 0, None
+            reports = ftusa.parse_reports(res.text())
+            known = store.conn.execute("SELECT COUNT(*) FROM news WHERE source_id=?", (sid,)).fetchone()[0]
+            added = 0
+            for r in reports:
+                if store.add_news(titre=f"Rapport annuel de la FTUSA – exercice {r.annee}", source_id=sid,
+                                  url=r.url, date_=None, categorie="publication"):
+                    added += 1
+                    if known:  # au premier passage, tout l'historique est nouveau : pas d'annonce
+                        self.alerts.add("info", sid, f"nouveau rapport annuel FTUSA ({r.annee}) : {r.url}")
+            return added, 0, f"{reports[-1].annee}-12-31"
+
+        return self._run(sid, job)
+
     # ------------------------------------------------------------------ passes
     def run_daily(self) -> list[SourceOutcome]:
         super().run_daily()
         self.cga()
         self.cmf()
+        self.ftusa()
         return self.outcomes

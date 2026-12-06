@@ -305,6 +305,16 @@ class Store(_BaseStore):
         )
         self.conn.commit()
 
+    # -------------------------------------------------------------- veille
+    def add_news(self, *, titre: str, source_id: str, url: str, date_: str | None, categorie: str,
+                 langue: str = "fr") -> bool:
+        cur = self.conn.execute(
+            """INSERT INTO news(titre, source_id, url, date, categorie, langue, date_collecte)
+               VALUES (?,?,?,?,?,?,?) ON CONFLICT(url) DO NOTHING""",
+            (titre, source_id, url, date_, categorie, langue, now_iso()))
+        self.conn.commit()
+        return cur.rowcount > 0
+
     def raw_content(self, sha256: str) -> bytes | None:
         row = self.conn.execute("SELECT chemin_stockage FROM raw_documents WHERE sha256=?", (sha256,)).fetchone()
         if not row or not row["chemin_stockage"]:

@@ -10,7 +10,7 @@ from typing import Any
 
 from oat import __version__
 from oat.db import Store, now_iso
-from oat.export_obs import build_activity, build_companies, build_market
+from oat.export_obs import build_activity, build_companies, build_market, build_news
 from oat.models import RATE_SPECS
 
 # Délai au-delà duquel une source sans succès passe à l'orange, selon sa fréquence.
@@ -97,6 +97,7 @@ def export_public(store: Store, target: Path, now: datetime | None = None) -> li
         "companies.json": build_companies(store),
         "market.json": build_market(store),
         "activity.json": build_activity(store),
+        "news.json": build_news(store),
     }
     written = []
     for name, payload in files.items():

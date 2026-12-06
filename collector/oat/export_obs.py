@@ -123,3 +123,10 @@ def build_activity(store: Store) -> dict[str, Any]:
         "societes": {str(cid): {**docs_by_company.get(cid, {}), "indicateurs": dict(v)}
                      for cid, v in sorted(companies.items())},
     }
+
+
+def build_news(store: Store) -> list[dict[str, Any]]:
+    rows = store.conn.execute(
+        "SELECT titre, source_id, url, date, categorie, langue, date_collecte FROM news "
+        "ORDER BY date_collecte DESC, titre DESC").fetchall()
+    return [dict(r) for r in rows]

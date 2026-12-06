@@ -78,6 +78,9 @@ def site_handler(blocked_hosts: tuple[str, ...] = ("www.bvmt.com.tn",)) -> Handl
             pdf = FIX / "cmf" / path.rsplit("/", 1)[-1]
             if path.endswith(".pdf") and pdf.exists():
                 return httpx.Response(200, content=pdf.read_bytes(), headers={"content-type": "application/pdf"})
+        if request.url.host == "www.ftusanet.org" and path == "/rapports-annuels/":
+            return httpx.Response(200, content=read_bytes("ftusa/rapports_annuels_2026-12-06.html"),
+                                  headers={"content-type": "text/html; charset=UTF-8"})
         if request.url.host == "www.cga.gov.tn":
             page = request.url.params.get("id")
             matches = sorted((FIX / "cga").glob(f"*_id{page}_*.html"))
