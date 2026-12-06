@@ -1,0 +1,1914 @@
+{
+ "series": {
+  "charges_techniques_marche.acceptations": {
+   "code": "charges_techniques_marche.acceptations",
+   "libelle_fr": "Charges techniques du marché – Acceptations",
+   "libelle_ar": "الأعباء الفنية للسوق – العمليات المقبولة",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "acceptations",
+   "definition": "Charges techniques de l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "3.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "2.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "4.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "5.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "5.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    }
+   ]
+  },
+  "charges_techniques_marche.accidents_travail": {
+   "code": "charges_techniques_marche.accidents_travail",
+   "libelle_fr": "Charges techniques du marché – Accidents du travail",
+   "libelle_ar": "الأعباء الفنية للسوق – حوادث الشغل",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "accidents_travail",
+   "definition": "Charges techniques de l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "0.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "0.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "0.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "0.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "2.0",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    }
+   ]
+  },
+  "charges_techniques_marche.agricole": {
+   "code": "charges_techniques_marche.agricole",
+   "libelle_fr": "Charges techniques du marché – Agricole",
+   "libelle_ar": "الأعباء الفنية للسوق – الفلاحي",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "agricole",
+   "definition": "Charges techniques de l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "4.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "4.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "3.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "4.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "5.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    }
+   ]
+  },
+  "charges_techniques_marche.auto": {
+   "code": "charges_techniques_marche.auto",
+   "libelle_fr": "Charges techniques du marché – Automobile",
+   "libelle_ar": "الأعباء الفنية للسوق – السيارات",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "auto",
+   "definition": "Charges techniques de l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "428.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "459.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "486.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "534.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "575.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    }
+   ]
+  },
+  "charges_techniques_marche.credit_export": {
+   "code": "charges_techniques_marche.credit_export",
+   "libelle_fr": "Charges techniques du marché – Crédit et exportation",
+   "libelle_ar": "الأعباء الفنية للسوق – القرض والتصدير",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "credit_export",
+   "definition": "Charges techniques de l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "9.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "9.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "9.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "10.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "13.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    }
+   ]
+  },
+  "charges_techniques_marche.incendie": {
+   "code": "charges_techniques_marche.incendie",
+   "libelle_fr": "Charges techniques du marché – Incendie et éléments naturels",
+   "libelle_ar": "الأعباء الفنية للسوق – الحريق والعناصر الطبيعية",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "incendie",
+   "definition": "Charges techniques de l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "52.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "56.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "60.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "65.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "80.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    }
+   ]
+  },
+  "charges_techniques_marche.non_vie": {
+   "code": "charges_techniques_marche.non_vie",
+   "libelle_fr": "Charges techniques du marché – Non-vie",
+   "libelle_ar": "الأعباء الفنية للسوق – غير الحياة",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "non_vie",
+   "definition": "Charges techniques de l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "689.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "736.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "786.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "867.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "973.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    }
+   ]
+  },
+  "charges_techniques_marche.risques_divers": {
+   "code": "charges_techniques_marche.risques_divers",
+   "libelle_fr": "Charges techniques du marché – Autres risques divers",
+   "libelle_ar": "الأعباء الفنية للسوق – المخاطر المختلفة الأخرى",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "risques_divers",
+   "definition": "Charges techniques de l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "63.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "64.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "68.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "79.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "100.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    }
+   ]
+  },
+  "charges_techniques_marche.sante": {
+   "code": "charges_techniques_marche.sante",
+   "libelle_fr": "Charges techniques du marché – Santé / maladie",
+   "libelle_ar": "الأعباء الفنية للسوق – الصحة / المرض",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "sante",
+   "definition": "Charges techniques de l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "97.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "107.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "120.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "126.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "145.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    }
+   ]
+  },
+  "charges_techniques_marche.total": {
+   "code": "charges_techniques_marche.total",
+   "libelle_fr": "Charges techniques du marché – Total",
+   "libelle_ar": "الأعباء الفنية للسوق – المجموع",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "total",
+   "definition": "Charges techniques de l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "814.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "879.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "951.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "1047.0",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "1185.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    }
+   ]
+  },
+  "charges_techniques_marche.transport": {
+   "code": "charges_techniques_marche.transport",
+   "libelle_fr": "Charges techniques du marché – Transport",
+   "libelle_ar": "الأعباء الفنية للسوق – النقل",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "transport",
+   "definition": "Charges techniques de l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "29.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "30.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "32.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "38.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "45.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    }
+   ]
+  },
+  "charges_techniques_marche.vie": {
+   "code": "charges_techniques_marche.vie",
+   "libelle_fr": "Charges techniques du marché – Vie",
+   "libelle_ar": "الأعباء الفنية للسوق – الحياة",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "vie",
+   "definition": "Charges techniques de l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "125.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "142.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "165.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "179.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "212.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=57&L=0",
+     "date_collecte": "2026-12-06T19:44:19Z"
+    }
+   ]
+  },
+  "indemnisations_marche.acceptations": {
+   "code": "indemnisations_marche.acceptations",
+   "libelle_fr": "Indemnisations réglées du marché – Acceptations",
+   "libelle_ar": "التعويضات المدفوعة للسوق – العمليات المقبولة",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "acceptations",
+   "definition": "Indemnisations payées par l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "7.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "5.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "12.0",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "11.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "4.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    }
+   ]
+  },
+  "indemnisations_marche.accidents_travail": {
+   "code": "indemnisations_marche.accidents_travail",
+   "libelle_fr": "Indemnisations réglées du marché – Accidents du travail",
+   "libelle_ar": "التعويضات المدفوعة للسوق – حوادث الشغل",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "accidents_travail",
+   "definition": "Indemnisations payées par l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "2.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "2.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "2.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "2.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "3.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    }
+   ]
+  },
+  "indemnisations_marche.agricole": {
+   "code": "indemnisations_marche.agricole",
+   "libelle_fr": "Indemnisations réglées du marché – Agricole",
+   "libelle_ar": "التعويضات المدفوعة للسوق – الفلاحي",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "agricole",
+   "definition": "Indemnisations payées par l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "1.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "3.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "8.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "5.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "8.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    }
+   ]
+  },
+  "indemnisations_marche.auto": {
+   "code": "indemnisations_marche.auto",
+   "libelle_fr": "Indemnisations réglées du marché – Automobile",
+   "libelle_ar": "التعويضات المدفوعة للسوق – السيارات",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "auto",
+   "definition": "Indemnisations payées par l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "714.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "800.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "859.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "909.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "1036.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    }
+   ]
+  },
+  "indemnisations_marche.credit_export": {
+   "code": "indemnisations_marche.credit_export",
+   "libelle_fr": "Indemnisations réglées du marché – Crédit et exportation",
+   "libelle_ar": "التعويضات المدفوعة للسوق – القرض والتصدير",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "credit_export",
+   "definition": "Indemnisations payées par l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "10.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "3.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "7.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "13.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "7.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    }
+   ]
+  },
+  "indemnisations_marche.incendie": {
+   "code": "indemnisations_marche.incendie",
+   "libelle_fr": "Indemnisations réglées du marché – Incendie et éléments naturels",
+   "libelle_ar": "التعويضات المدفوعة للسوق – الحريق والعناصر الطبيعية",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "incendie",
+   "definition": "Indemnisations payées par l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "103.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "120.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "104.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "105.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "92.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    }
+   ]
+  },
+  "indemnisations_marche.non_vie": {
+   "code": "indemnisations_marche.non_vie",
+   "libelle_fr": "Indemnisations réglées du marché – Non-vie",
+   "libelle_ar": "التعويضات المدفوعة للسوق – غير الحياة",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "non_vie",
+   "definition": "Indemnisations payées par l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "1294.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "1417.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "1522.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "1666.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "1787.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    }
+   ]
+  },
+  "indemnisations_marche.risques_divers": {
+   "code": "indemnisations_marche.risques_divers",
+   "libelle_fr": "Indemnisations réglées du marché – Autres risques divers",
+   "libelle_ar": "التعويضات المدفوعة للسوق – المخاطر المختلفة الأخرى",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "risques_divers",
+   "definition": "Indemnisations payées par l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "58.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "58.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "49.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "74.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "55.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    }
+   ]
+  },
+  "indemnisations_marche.sante": {
+   "code": "indemnisations_marche.sante",
+   "libelle_fr": "Indemnisations réglées du marché – Santé / maladie",
+   "libelle_ar": "التعويضات المدفوعة للسوق – الصحة / المرض",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "sante",
+   "definition": "Indemnisations payées par l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "367.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "409.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "464.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "522.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "561.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    }
+   ]
+  },
+  "indemnisations_marche.total": {
+   "code": "indemnisations_marche.total",
+   "libelle_fr": "Indemnisations réglées du marché – Total",
+   "libelle_ar": "التعويضات المدفوعة للسوق – المجموع",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "total",
+   "definition": "Indemnisations payées par l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "1639.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "1740.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "1860.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "2228.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "2354.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    }
+   ]
+  },
+  "indemnisations_marche.transport": {
+   "code": "indemnisations_marche.transport",
+   "libelle_fr": "Indemnisations réglées du marché – Transport",
+   "libelle_ar": "التعويضات المدفوعة للسوق – النقل",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "transport",
+   "definition": "Indemnisations payées par l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "28.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "13.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "14.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "21.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "18.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    }
+   ]
+  },
+  "indemnisations_marche.vie": {
+   "code": "indemnisations_marche.vie",
+   "libelle_fr": "Indemnisations réglées du marché – Vie",
+   "libelle_ar": "التعويضات المدفوعة للسوق – الحياة",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "vie",
+   "definition": "Indemnisations payées par l'ensemble du marché, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "344.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "322.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "337.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "561.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "567.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=54&L=0",
+     "date_collecte": "2026-12-06T19:44:09Z"
+    }
+   ]
+  },
+  "primes_nettes_marche.acceptations": {
+   "code": "primes_nettes_marche.acceptations",
+   "libelle_fr": "Primes nettes du marché – Acceptations",
+   "libelle_ar": "الأقساط الصافية للسوق – العمليات المقبولة",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "acceptations",
+   "definition": "Chiffre d'affaires du marché tunisien de l'assurance, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "13.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "16.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "19.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "17.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "18.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    }
+   ]
+  },
+  "primes_nettes_marche.accidents_travail": {
+   "code": "primes_nettes_marche.accidents_travail",
+   "libelle_fr": "Primes nettes du marché – Accidents du travail",
+   "libelle_ar": "الأقساط الصافية للسوق – حوادث الشغل",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "accidents_travail",
+   "definition": "Chiffre d'affaires du marché tunisien de l'assurance, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "0.0",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "0.0",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "0.0",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "0.0",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "0.0",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    }
+   ]
+  },
+  "primes_nettes_marche.agricole": {
+   "code": "primes_nettes_marche.agricole",
+   "libelle_fr": "Primes nettes du marché – Agricole",
+   "libelle_ar": "الأقساط الصافية للسوق – الفلاحي",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "agricole",
+   "definition": "Chiffre d'affaires du marché tunisien de l'assurance, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "12.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "11.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "11.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "11.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "15.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    }
+   ]
+  },
+  "primes_nettes_marche.auto": {
+   "code": "primes_nettes_marche.auto",
+   "libelle_fr": "Primes nettes du marché – Automobile",
+   "libelle_ar": "الأقساط الصافية للسوق – السيارات",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "auto",
+   "definition": "Chiffre d'affaires du marché tunisien de l'assurance, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "1216.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "1309.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "1412.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "1516.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "1658.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    }
+   ]
+  },
+  "primes_nettes_marche.credit_export": {
+   "code": "primes_nettes_marche.credit_export",
+   "libelle_fr": "Primes nettes du marché – Crédit et exportation",
+   "libelle_ar": "الأقساط الصافية للسوق – القرض والتصدير",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "credit_export",
+   "definition": "Chiffre d'affaires du marché tunisien de l'assurance, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "19.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "20.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "19.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "20.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "22.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    }
+   ]
+  },
+  "primes_nettes_marche.incendie": {
+   "code": "primes_nettes_marche.incendie",
+   "libelle_fr": "Primes nettes du marché – Incendie et éléments naturels",
+   "libelle_ar": "الأقساط الصافية للسوق – الحريق والعناصر الطبيعية",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "incendie",
+   "definition": "Chiffre d'affaires du marché tunisien de l'assurance, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "159.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "171.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "189.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "202.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "222.3",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    }
+   ]
+  },
+  "primes_nettes_marche.non_vie": {
+   "code": "primes_nettes_marche.non_vie",
+   "libelle_fr": "Primes nettes du marché – Non-vie",
+   "libelle_ar": "الأقساط الصافية للسوق – غير الحياة",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "non_vie",
+   "definition": "Chiffre d'affaires du marché tunisien de l'assurance, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "2111.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "2281.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "2490.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "2671.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "2906.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    }
+   ]
+  },
+  "primes_nettes_marche.risques_divers": {
+   "code": "primes_nettes_marche.risques_divers",
+   "libelle_fr": "Primes nettes du marché – Autres risques divers",
+   "libelle_ar": "الأقساط الصافية للسوق – المخاطر المختلفة الأخرى",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "risques_divers",
+   "definition": "Chiffre d'affaires du marché tunisien de l'assurance, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "181.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "186.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "203.1",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "210.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "218.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    }
+   ]
+  },
+  "primes_nettes_marche.sante": {
+   "code": "primes_nettes_marche.sante",
+   "libelle_fr": "Primes nettes du marché – Santé / maladie",
+   "libelle_ar": "الأقساط الصافية للسوق – الصحة / المرض",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "sante",
+   "definition": "Chiffre d'affaires du marché tunisien de l'assurance, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "418.7",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "465.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "529.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "580.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "641.0",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    }
+   ]
+  },
+  "primes_nettes_marche.total": {
+   "code": "primes_nettes_marche.total",
+   "libelle_fr": "Primes nettes du marché – Total",
+   "libelle_ar": "الأقساط الصافية للسوق – المجموع",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "total",
+   "definition": "Chiffre d'affaires du marché tunisien de l'assurance, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "2833.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "3185.0",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "3445.9",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "3819.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "4242.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    }
+   ]
+  },
+  "primes_nettes_marche.transport": {
+   "code": "primes_nettes_marche.transport",
+   "libelle_fr": "Primes nettes du marché – Transport",
+   "libelle_ar": "الأقساط الصافية للسوق – النقل",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "transport",
+   "definition": "Chiffre d'affaires du marché tunisien de l'assurance, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "88.6",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "100.4",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "105.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "112.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "108.8",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    }
+   ]
+  },
+  "primes_nettes_marche.vie": {
+   "code": "primes_nettes_marche.vie",
+   "libelle_fr": "Primes nettes du marché – Vie",
+   "libelle_ar": "الأقساط الصافية للسوق – الحياة",
+   "unite": "MDT",
+   "frequence": "annuelle",
+   "branche": "vie",
+   "definition": "Chiffre d'affaires du marché tunisien de l'assurance, par branche (CGA).",
+   "serie": [
+    {
+     "periode": "2021",
+     "valeur": "722.0",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2022",
+     "valeur": "903.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2023",
+     "valeur": "955.0",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2024",
+     "valeur": "1148.2",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    },
+    {
+     "periode": "2025",
+     "valeur": "1336.5",
+     "source_id": "cga_stats",
+     "url_document": "https://www.cga.gov.tn/index.php?id=53&L=0",
+     "date_collecte": "2026-12-06T19:43:59Z"
+    }
+   ]
+  }
+ },
+ "concentration": {
+  "methode": "Parts calculées sur la somme des primes nettes des entreprises d'assurance directe publiées par le CGA (réassurance exclue) ; HHI = somme des carrés des parts en %. Indicateur dérivé, calculé par l'observatoire.",
+  "source_id": "cga_stats",
+  "url_document": "https://www.cga.gov.tn/index.php?id=139&L=0",
+  "date_collecte": "2026-12-06T19:44:31Z",
+  "annees": [
+   {
+    "annee": 2024,
+    "nb_societes": 23,
+    "hhi": "593",
+    "somme_primes_mdt": "3819.6",
+    "parts": [
+     {
+      "company_id": 5,
+      "valeur_mdt": "431.2",
+      "part_pct": "11.29"
+     },
+     {
+      "company_id": 9,
+      "valeur_mdt": "279.6",
+      "part_pct": "7.32"
+     },
+     {
+      "company_id": 11,
+      "valeur_mdt": "270.6",
+      "part_pct": "7.08"
+     },
+     {
+      "company_id": 2,
+      "valeur_mdt": "268.6",
+      "part_pct": "7.03"
+     },
+     {
+      "company_id": 10,
+      "valeur_mdt": "259.8",
+      "part_pct": "6.80"
+     },
+     {
+      "company_id": 1,
+      "valeur_mdt": "253.4",
+      "part_pct": "6.63"
+     },
+     {
+      "company_id": 12,
+      "valeur_mdt": "216.4",
+      "part_pct": "5.67"
+     },
+     {
+      "company_id": 14,
+      "valeur_mdt": "209.5",
+      "part_pct": "5.48"
+     },
+     {
+      "company_id": 13,
+      "valeur_mdt": "207.1",
+      "part_pct": "5.42"
+     },
+     {
+      "company_id": 4,
+      "valeur_mdt": "199.7",
+      "part_pct": "5.23"
+     },
+     {
+      "company_id": 8,
+      "valeur_mdt": "174.1",
+      "part_pct": "4.56"
+     },
+     {
+      "company_id": 15,
+      "valeur_mdt": "173.7",
+      "part_pct": "4.55"
+     },
+     {
+      "company_id": 16,
+      "valeur_mdt": "142.4",
+      "part_pct": "3.73"
+     },
+     {
+      "company_id": 7,
+      "valeur_mdt": "128.4",
+      "part_pct": "3.36"
+     },
+     {
+      "company_id": 22,
+      "valeur_mdt": "126.1",
+      "part_pct": "3.30"
+     },
+     {
+      "company_id": 17,
+      "valeur_mdt": "112.3",
+      "part_pct": "2.94"
+     },
+     {
+      "company_id": 18,
+      "valeur_mdt": "92.3",
+      "part_pct": "2.42"
+     },
+     {
+      "company_id": 19,
+      "valeur_mdt": "72.4",
+      "part_pct": "1.90"
+     },
+     {
+      "company_id": 24,
+      "valeur_mdt": "69.1",
+      "part_pct": "1.81"
+     },
+     {
+      "company_id": 23,
+      "valeur_mdt": "57.7",
+      "part_pct": "1.51"
+     },
+     {
+      "company_id": 21,
+      "valeur_mdt": "39.0",
+      "part_pct": "1.02"
+     },
+     {
+      "company_id": 20,
+      "valeur_mdt": "22.8",
+      "part_pct": "0.60"
+     },
+     {
+      "company_id": 25,
+      "valeur_mdt": "13.4",
+      "part_pct": "0.35"
+     }
+    ]
+   },
+   {
+    "annee": 2025,
+    "nb_societes": 23,
+    "hhi": "591",
+    "somme_primes_mdt": "4242.6",
+    "parts": [
+     {
+      "company_id": 5,
+      "valeur_mdt": "482.8",
+      "part_pct": "11.38"
+     },
+     {
+      "company_id": 9,
+      "valeur_mdt": "318.2",
+      "part_pct": "7.50"
+     },
+     {
+      "company_id": 2,
+      "valeur_mdt": "294.0",
+      "part_pct": "6.93"
+     },
+     {
+      "company_id": 10,
+      "valeur_mdt": "289.9",
+      "part_pct": "6.83"
+     },
+     {
+      "company_id": 11,
+      "valeur_mdt": "282.3",
+      "part_pct": "6.65"
+     },
+     {
+      "company_id": 1,
+      "valeur_mdt": "277.7",
+      "part_pct": "6.55"
+     },
+     {
+      "company_id": 12,
+      "valeur_mdt": "246.8",
+      "part_pct": "5.82"
+     },
+     {
+      "company_id": 13,
+      "valeur_mdt": "234.0",
+      "part_pct": "5.52"
+     },
+     {
+      "company_id": 14,
+      "valeur_mdt": "215.9",
+      "part_pct": "5.09"
+     },
+     {
+      "company_id": 4,
+      "valeur_mdt": "208.7",
+      "part_pct": "4.92"
+     },
+     {
+      "company_id": 15,
+      "valeur_mdt": "190.6",
+      "part_pct": "4.49"
+     },
+     {
+      "company_id": 8,
+      "valeur_mdt": "190.0",
+      "part_pct": "4.48"
+     },
+     {
+      "company_id": 16,
+      "valeur_mdt": "168.6",
+      "part_pct": "3.97"
+     },
+     {
+      "company_id": 22,
+      "valeur_mdt": "157.2",
+      "part_pct": "3.71"
+     },
+     {
+      "company_id": 7,
+      "valeur_mdt": "143.0",
+      "part_pct": "3.37"
+     },
+     {
+      "company_id": 17,
+      "valeur_mdt": "134.2",
+      "part_pct": "3.16"
+     },
+     {
+      "company_id": 18,
+      "valeur_mdt": "101.6",
+      "part_pct": "2.39"
+     },
+     {
+      "company_id": 19,
+      "valeur_mdt": "89.6",
+      "part_pct": "2.11"
+     },
+     {
+      "company_id": 23,
+      "valeur_mdt": "76.3",
+      "part_pct": "1.80"
+     },
+     {
+      "company_id": 24,
+      "valeur_mdt": "75.0",
+      "part_pct": "1.77"
+     },
+     {
+      "company_id": 20,
+      "valeur_mdt": "41.2",
+      "part_pct": "0.97"
+     },
+     {
+      "company_id": 25,
+      "valeur_mdt": "14.6",
+      "part_pct": "0.34"
+     },
+     {
+      "company_id": 21,
+      "valeur_mdt": "10.4",
+      "part_pct": "0.25"
+     }
+    ]
+   }
+  ]
+ }
+}

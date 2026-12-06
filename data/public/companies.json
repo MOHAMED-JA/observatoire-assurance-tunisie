@@ -1,0 +1,363 @@
+[
+ {
+  "id": 23,
+  "nom": "AL BARAKA ASSURANCES",
+  "cle": "AL BARAKA",
+  "type": "mixte",
+  "alias": [
+   "AL BARAKA ASSURANCES"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 6,
+  "nom": "AMI Assurances",
+  "cle": "AMI",
+  "type": null,
+  "alias": [
+   "AMI Assurances"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cmf_indic_trim"
+  ]
+ },
+ {
+  "id": 24,
+  "nom": "ASSURANCES AT-TAKAFULIA",
+  "cle": "AT TAKAFULIA",
+  "type": "mixte",
+  "alias": [
+   "ASSURANCES AT-TAKAFULIA"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 9,
+  "nom": "ASSURANCES BIAT",
+  "cle": "BIAT",
+  "type": "mixte",
+  "alias": [
+   "ASSURANCES BIAT"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 17,
+  "nom": "ASSURANCES HAYETT",
+  "cle": "HAYETT",
+  "type": "vie",
+  "alias": [
+   "ASSURANCES HAYETT"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 2,
+  "nom": "ASSURANCES MAGHREBIA",
+  "cle": "MAGHREBIA",
+  "type": "non_vie",
+  "alias": [
+   "ASSURANCES MAGHREBIA",
+   "MAGHREBIA"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats",
+   "cmf_indic_trim"
+  ]
+ },
+ {
+  "id": 7,
+  "nom": "ASSURANCES MAGHREBIA VIE",
+  "cle": "MAGHREBIA VIE",
+  "type": "vie",
+  "alias": [
+   "ASSURANCES MAGHREBIA VIE",
+   "MAGHREBIA VIE"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats",
+   "cmf_indic_trim"
+  ]
+ },
+ {
+  "id": 1,
+  "nom": "ASTREE",
+  "cle": "ASTREE",
+  "type": "mixte",
+  "alias": [
+   "ASTREE"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats",
+   "cmf_indic_trim"
+  ]
+ },
+ {
+  "id": 16,
+  "nom": "ATTIJARI ASSURANCE",
+  "cle": "ATTIJARI",
+  "type": "vie",
+  "alias": [
+   "ATTIJARI ASSURANCE"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 4,
+  "nom": "BH ASSURANCE",
+  "cle": "BH",
+  "type": "mixte",
+  "alias": [
+   "BH ASSURANCE"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats",
+   "cmf_indic_trim"
+  ]
+ },
+ {
+  "id": 8,
+  "nom": "BNA Assurances",
+  "cle": "BNA",
+  "type": "mixte",
+  "alias": [
+   "BNA ASSURANCE",
+   "BNA Assurances"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats",
+   "cmf_indic_trim"
+  ]
+ },
+ {
+  "id": 15,
+  "nom": "CARTE",
+  "cle": "CARTE",
+  "type": "non_vie",
+  "alias": [
+   "CARTE"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 18,
+  "nom": "CARTE VIE",
+  "cle": "CARTE VIE",
+  "type": "vie",
+  "alias": [
+   "CARTE VIE"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 11,
+  "nom": "COMAR",
+  "cle": "COMAR",
+  "type": "mixte",
+  "alias": [
+   "COMAR"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 25,
+  "nom": "COTUNACE",
+  "cle": "COTUNACE",
+  "type": "non_vie",
+  "alias": [
+   "COTUNACE"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 13,
+  "nom": "CTAMA",
+  "cle": "CTAMA",
+  "type": "mixte",
+  "alias": [
+   "CTAMA"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 10,
+  "nom": "GAT",
+  "cle": "GAT",
+  "type": "mixte",
+  "alias": [
+   "GAT"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 19,
+  "nom": "GAT VIE",
+  "cle": "GAT VIE",
+  "type": "vie",
+  "alias": [
+   "GAT VIE"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 12,
+  "nom": "LLOYD TUNISIEN",
+  "cle": "LLOYD TUNISIEN",
+  "type": "mixte",
+  "alias": [
+   "LLOYD TUNISIEN"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 20,
+  "nom": "LLOYD VIE",
+  "cle": "LLOYD VIE",
+  "type": "vie",
+  "alias": [
+   "LLOYD VIE"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 14,
+  "nom": "MAE",
+  "cle": "MAE",
+  "type": "mixte",
+  "alias": [
+   "MAE"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 5,
+  "nom": "STAR",
+  "cle": "STAR",
+  "type": "mixte",
+  "alias": [
+   "STAR"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats",
+   "cmf_indic_trim"
+  ]
+ },
+ {
+  "id": 3,
+  "nom": "TUNIS RE",
+  "cle": "TUNIS RE",
+  "type": "reassurance",
+  "alias": [
+   "TUNIS - RE",
+   "TUNIS RE"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats",
+   "cmf_indic_trim"
+  ]
+ },
+ {
+  "id": 21,
+  "nom": "UIB ASSURANCES",
+  "cle": "UIB",
+  "type": "vie",
+  "alias": [
+   "UIB ASSURANCES"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ },
+ {
+  "id": 22,
+  "nom": "ZITOUNA TAKAFUL",
+  "cle": "ZITOUNA TAKAFUL",
+  "type": "mixte",
+  "alias": [
+   "ZITOUNA TAKAFUL"
+  ],
+  "cotee": null,
+  "code_bvmt": null,
+  "sources": [
+   "cga_stats"
+  ]
+ }
+]
