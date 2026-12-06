@@ -1,0 +1,107 @@
+"""Intégration CMF + CGA → base → export (vraies publications servies par un faux réseau)."""
+
+import json
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+
+import httpx
+
+from oat.alerts import Alerts
+from oat.collect_periodic import CMF_PARSER_VERSION, PeriodicCollector
+from oat.db import Store
+from oat.export import export_public
+from oat.export_obs import market_concentration
+from tests.conftest import site_handler
+
+
+def collector(store: Store, make_client, handler=None) -> tuple[PeriodicCollector, Alerts]:  # type: ignore[no-untyped-def]
+    alerts = Alerts()
+    return PeriodicCollector(store, make_client(handler or site_handler()), alerts), alerts
+
+
+def test_cmf_and_cga_to_export(store: Store, make_client, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    pc, alerts = collector(store, make_client)
+    cga_out = pc.cga()
+    assert cga_out.statut == "succes" and cga_out.quarantined == 1      # TOTAL 1/2025 (anomalie réelle)
+    cmf_out = pc.cmf(max_docs=7)                                          # les 7 PDF du T3 2026 enregistrés
+    assert cmf_out.statut == "succes" and cmf_out.added > 0
+    docs = store.conn.execute("SELECT statut, COUNT(*) n FROM cmf_documents GROUP BY statut").fetchall()
+    assert [(d["statut"], d["n"]) for d in docs] == [("ok", 7)]
+    assert "TOTAL 1/2025" in alerts.render()
+
+    # Les noms CMF et CGA désignent les mêmes sociétés
+    star = store.conn.execute("SELECT * FROM companies WHERE cle='STAR'").fetchone()
+    assert star["type"] == "mixte"
+    assert store.conn.execute("SELECT COUNT(*) FROM companies").fetchone()[0] == 24
+
+    export_public(store, tmp_path / "pub")
+    market = json.loads((tmp_path / "pub" / "market.json").read_text("utf-8"))
+    serie = market["series"]["primes_nettes_marche.total"]["serie"]
+    assert [p["periode"] for p in serie] == ["2021", "2022", "2023", "2024", "2025"]
+    assert serie[-1]["valeur"] == "4242.6" and serie[-1]["url_document"].startswith("https://www.cga.gov.tn/")
+    conc = {a["annee"]: a for a in market["concentration"]["annees"]}
+    assert conc[2025]["nb_societes"] == 23                                # réassureur exclu
+    assert 0 < int(conc[2025]["hhi"]) < 10000
+
+    activity = json.loads((tmp_path / "pub" / "activity.json").read_text("utf-8"))
+    st = activity["societes"][str(star["id"])]
+    assert st["dernier_trimestre"] == "2026-T3"
+    point = next(p for p in st["indicateurs"]["primes_emises.total"] if p[0] == "2026-T3-cumul")
+    assert point[1] == "389955"
+    doc = activity["documents"][point[2]]
+    assert doc["url"].endswith("star_indic_3eme_trim_2026.pdf") and doc["date_publication"] == "2026-10-21"
+
+    companies = json.loads((tmp_path / "pub" / "companies.json").read_text("utf-8"))
+    star_c = next(c for c in companies if c["cle"] == "STAR")
+    assert star_c["sources"] == ["cga_stats", "cmf_indic_trim"] and star_c["cotee"] is None
+
+    # Second passage : rien de neuf, aucun document relu
+    again = pc.cmf(max_docs=7)
+    assert again.added == 0
+
+
+def test_cmf_missing_pdf_and_structure_change(store: Store, make_client) -> None:  # type: ignore[no-untyped-def]
+    base = site_handler()
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("star_indic_3eme_trim_2026.pdf"):
+            return httpx.Response(200, content=b"%PDF-1.4 pas un vrai rapport")
+        return base(request)
+
+    pc, alerts = collector(store, make_client, handler)
+    pc.cmf(max_docs=12)          # 7 PDF disponibles + 5 PDF du T2 absents des fixtures (404)
+    rows = {r["societe"]: r for r in store.conn.execute(
+        "SELECT * FROM cmf_documents WHERE annee=2026 AND trimestre=3")}
+    assert rows["STAR"]["statut"] == "echec" and rows["STAR"]["parser_version"] == CMF_PARSER_VERSION
+    text = alerts.render()
+    assert "PDF illisible" in text and "document non reconnu" in text
+    # Les PDF en 404 ne sont pas enregistrés : ils seront retentés au prochain passage
+    assert store.conn.execute("SELECT COUNT(*) FROM cmf_documents WHERE trimestre=2").fetchone()[0] == 0
+
+
+def test_cmf_backfill_stops_before_since_year(store: Store, make_client) -> None:  # type: ignore[no-untyped-def]
+    pc, _ = collector(store, make_client)
+    out = pc.cmf(pages=range(1), since_year=2027, max_docs=None)
+    assert out.added == 0 and out.statut in ("succes", "rien_de_neuf")
+
+
+def test_older_document_does_not_override(store: Store) -> None:
+    ind = store.ensure_indicator("primes_emises", "total")
+    cid = store.ensure_company("STAR")
+    common = dict(indicator_id=ind, company_id=cid, periode="2025", debut=date(2025, 1, 1), fin=date(2025, 12, 31),
+                  source_id="cmf_indic_trim", url_document="u", hash_brut="h", raw_document_id=None, page=1,
+                  run_id=None)
+    # DEMO-TEST : valeurs fictives pour vérifier la règle de révision
+    assert store.upsert_observation(**common, valeur=Decimal(10), date_publication="2026-04-20") == "inserted"
+    assert store.upsert_observation(**common, valeur=Decimal(11), date_publication="2026-01-20") == "obsolete"
+    assert store.upsert_observation(**common, valeur=Decimal(12), date_publication="2026-07-20") == "revised"
+    rows = store.conn.execute("SELECT valeur, est_courante, version FROM observations ORDER BY id").fetchall()
+    assert [(r["valeur"], r["est_courante"], r["version"]) for r in rows] == [("10", 0, 1), ("12", 1, 2)]
+
+
+def test_market_concentration() -> None:
+    # DEMO-TEST : deux sociétés égales → parts de 50 %, HHI = 5000
+    shares, hhi = market_concentration({1: Decimal(5), 2: Decimal(5)})
+    assert shares == {1: Decimal(50), 2: Decimal(50)} and hhi == Decimal(5000)
+    assert market_concentration({}) == ({}, Decimal(0))

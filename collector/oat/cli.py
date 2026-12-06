@@ -8,7 +8,7 @@ import sys
 
 from oat import config
 from oat.alerts import Alerts
-from oat.collect import Collector
+from oat.collect_periodic import PeriodicCollector
 from oat.db import Store
 from oat.export import export_public
 from oat.http import PoliteClient
@@ -19,6 +19,10 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect", help="lancer une collecte")
     c.add_argument("passe", choices=["daily"])
+    b = sub.add_parser("backfill", help="reprise de l'historique (CMF)")
+    b.add_argument("source", choices=["cmf"])
+    b.add_argument("--depuis", type=int, default=2021, help="première année reprise")
+    b.add_argument("--pages", type=int, default=13, help="nombre de pages de liste à parcourir")
     sub.add_parser("export", help="générer les fichiers JSON publics")
     sub.add_parser("status", help="afficher le statut des sources")
     args = parser.parse_args(argv)
@@ -30,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
             client = PoliteClient()
             alerts = Alerts()
             try:
-                outcomes = Collector(store, client, alerts).run_daily()
+                outcomes = PeriodicCollector(store, client, alerts).run_daily()
             finally:
                 client.close()
             for o in outcomes:
@@ -41,6 +45,18 @@ def main(argv: list[str] | None = None) -> int:
             export_public(store, config.PUBLIC_DIR)
             # Code 0 même en cas d'alerte : l'alerte est remontée par le ticket, et les données
             # collectées par les autres sources doivent être enregistrées (commit) quand même.
+            return 0
+        if args.cmd == "backfill":
+            client = PoliteClient()
+            alerts = Alerts()
+            try:
+                out = PeriodicCollector(store, client, alerts).cmf(pages=range(args.pages), since_year=args.depuis,
+                                                                   max_docs=None)
+            finally:
+                client.close()
+            logging.info("Reprise CMF : %s, +%d valeurs, %d en quarantaine", out.statut, out.added, out.quarantined)
+            print(alerts.render())
+            export_public(store, config.PUBLIC_DIR)
             return 0
         if args.cmd == "export":
             for p in export_public(store, config.PUBLIC_DIR):

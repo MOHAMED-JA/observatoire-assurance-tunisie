@@ -68,6 +68,22 @@ def site_handler(blocked_hosts: tuple[str, ...] = ("www.bvmt.com.tn",)) -> Handl
             if path.endswith(".xlsx"):
                 return httpx.Response(200, content=read_bytes("ins/ipc_2026-11.xlsx"),
                                       headers={"content-type": "application/vnd.openxmlformats", "etag": '"ipc-nov"'})
+        if request.url.host == "www.cmf.tn":
+            if path == "/":
+                f = "cmf/liste_assurance_page12_2026-12-06.html" if "page=12" in q else \
+                    "cmf/liste_assurance_page0_2026-12-06.html"
+                if "page=" in q and "page=12" not in q:
+                    return httpx.Response(404)
+                return httpx.Response(200, content=read_bytes(f), headers={"content-type": "text/html; charset=utf-8"})
+            pdf = FIX / "cmf" / path.rsplit("/", 1)[-1]
+            if path.endswith(".pdf") and pdf.exists():
+                return httpx.Response(200, content=pdf.read_bytes(), headers={"content-type": "application/pdf"})
+        if request.url.host == "www.cga.gov.tn":
+            page = request.url.params.get("id")
+            matches = sorted((FIX / "cga").glob(f"*_id{page}_*.html"))
+            if matches:
+                return httpx.Response(200, content=matches[0].read_bytes(),
+                                      headers={"content-type": "text/html; charset=utf-8"})
         return httpx.Response(404)
 
     return handler

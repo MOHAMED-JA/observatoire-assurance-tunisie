@@ -25,4 +25,9 @@ def test_cli_collect(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, make_clien
     monkeypatch.setattr(cli, "PoliteClient", lambda: make_client(site_handler()))
     assert cli.main(["collect", "daily"]) == 0
     assert (tmp_path / "public" / "rates.json").exists()
-    assert not (tmp_path / "alerts.md").exists()  # seule la BVMT échoue, ce qui est une info
+    alerts = (tmp_path / "alerts.md").read_text(encoding="utf-8")
+    # anomalie réelle de la source (TOTAL 1 2025 publié ≠ somme des sociétés) : elle doit être signalée
+    assert "TOTAL 1/2025" in alerts
+    # seuls les PDF absents des fixtures (T2 2026) sont illisibles ; aucune structure inconnue
+    assert "**structure**" not in alerts
+    assert "lecture impossible" not in alerts.replace("`bvmt` · lecture impossible", "")
