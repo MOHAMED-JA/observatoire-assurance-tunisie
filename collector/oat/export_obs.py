@@ -1,0 +1,125 @@
+"""Export des observations (CGA, CMF) : séries du marché, parts de marché et HHI, activité par société.
+
+Chaque valeur exportée renvoie à son document source (URL, page, date de publication, date de collecte).
+Les indicateurs dérivés (parts de marché, HHI) sont calculés ici à partir de valeurs publiées et le disent."""
+
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from decimal import ROUND_HALF_UP, Decimal
+from typing import Any
+
+from oat.db import Store
+
+_OBS_SQL = """
+SELECT o.periode, o.periode_debut, o.periode_fin, o.valeur, o.source_id, o.url_document, o.page_document,
+       o.date_publication, o.date_collecte, o.version, i.code, i.libelle_fr, i.libelle_ar, i.unite, i.frequence,
+       i.branche, i.definition, o.company_id
+FROM observations o JOIN indicators i ON i.id = o.indicator_id
+WHERE o.est_courante = 1 AND {where}
+ORDER BY i.code, o.periode_debut, o.periode
+"""
+
+
+def _q(value: Decimal, places: str) -> str:
+    return str(value.quantize(Decimal(places), rounding=ROUND_HALF_UP))
+
+
+def _indicator_meta(r: Any) -> dict[str, Any]:
+    return {"code": r["code"], "libelle_fr": r["libelle_fr"], "libelle_ar": r["libelle_ar"], "unite": r["unite"],
+            "frequence": r["frequence"], "branche": r["branche"], "definition": r["definition"]}
+
+
+def build_companies(store: Store) -> list[dict[str, Any]]:
+    rows = store.conn.execute(
+        """SELECT c.*, (SELECT GROUP_CONCAT(DISTINCT o.source_id) FROM observations o
+                        WHERE o.company_id = c.id AND o.est_courante = 1) AS sources
+           FROM companies c ORDER BY c.nom""").fetchall()
+    return [{
+        "id": r["id"], "nom": r["nom"], "cle": r["cle"], "type": r["type"],
+        "alias": json.loads(r["alias"]),
+        "cotee": None if r["cotee"] is None else bool(r["cotee"]),   # None = non vérifié (BVMT inaccessible)
+        "code_bvmt": r["code_bvmt"],
+        "sources": sorted((r["sources"] or "").split(",")) if r["sources"] else [],
+    } for r in rows]
+
+
+def market_concentration(values: dict[int, Decimal]) -> tuple[dict[int, Decimal], Decimal]:
+    """Parts de marché (en %) et indice de Herfindahl-Hirschman (somme des parts² ; 10 000 = monopole)."""
+    total = sum(values.values(), Decimal(0))
+    if total <= 0:
+        return {}, Decimal(0)
+    shares = {cid: v * 100 / total for cid, v in values.items()}
+    return shares, sum((s * s for s in shares.values()), Decimal(0))
+
+
+def build_market(store: Store) -> dict[str, Any]:
+    rows = store.conn.execute(_OBS_SQL.format(where="o.company_id IS NULL AND i.famille = 'marche'")).fetchall()
+    series: dict[str, dict[str, Any]] = {}
+    for r in rows:
+        entry = series.setdefault(r["code"], {**_indicator_meta(r), "serie": []})
+        entry["serie"].append({"periode": r["periode"], "valeur": r["valeur"], "source_id": r["source_id"],
+                               "url_document": r["url_document"], "date_collecte": r["date_collecte"]})
+
+    # Parts de marché et HHI : assurance directe uniquement (hors réassurance), à partir des primes par société.
+    rows = store.conn.execute(_OBS_SQL.format(
+        where="i.code = 'primes_nettes_societe.total' AND o.company_id IS NOT NULL")).fetchall()
+    kinds = {r["id"]: r["type"] for r in store.conn.execute("SELECT id, type FROM companies")}
+    by_year: dict[str, dict[int, Decimal]] = defaultdict(dict)
+    meta: dict[str, str] = {}
+    for r in rows:
+        if kinds.get(r["company_id"]) == "reassurance":
+            continue
+        by_year[r["periode"]][r["company_id"]] = Decimal(r["valeur"])
+        meta = {"url_document": r["url_document"], "date_collecte": r["date_collecte"]}
+    concentration = []
+    for year in sorted(by_year):
+        shares, hhi = market_concentration(by_year[year])
+        concentration.append({
+            "annee": int(year), "nb_societes": len(shares), "hhi": _q(hhi, "1"),
+            "somme_primes_mdt": _q(sum(by_year[year].values(), Decimal(0)), "0.1"),
+            "parts": [{"company_id": cid, "valeur_mdt": str(by_year[year][cid]), "part_pct": _q(s, "0.01")}
+                      for cid, s in sorted(shares.items(), key=lambda kv: -kv[1])],
+        })
+    return {
+        "series": series,
+        "concentration": {
+            "methode": ("Parts calculées sur la somme des primes nettes des entreprises d'assurance directe "
+                        "publiées par le CGA (réassurance exclue) ; HHI = somme des carrés des parts en %. "
+                        "Indicateur dérivé, calculé par l'observatoire."),
+            "source_id": "cga_stats", **meta,
+            "annees": concentration,
+        },
+    }
+
+
+def build_activity(store: Store) -> dict[str, Any]:
+    """Indicateurs trimestriels CMF par société. Format compact : chaque point renvoie à un document de la liste."""
+    rows = store.conn.execute(_OBS_SQL.format(where="o.company_id IS NOT NULL AND i.famille = 'activite'")).fetchall()
+    docs: dict[str, int] = {}
+    doc_list: list[dict[str, Any]] = []
+    indicators: dict[str, dict[str, Any]] = {}
+    companies: dict[int, dict[str, list[list[Any]]]] = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        url = r["url_document"]
+        if url not in docs:
+            docs[url] = len(doc_list)
+            doc_list.append({"url": url, "date_publication": r["date_publication"],
+                             "date_collecte": r["date_collecte"], "source_id": r["source_id"]})
+        indicators.setdefault(r["code"], _indicator_meta(r))
+        companies[r["company_id"]][r["code"]].append([r["periode"], r["valeur"], docs[url], r["page_document"]])
+    docs_by_company = {
+        r["company_id"]: {"dernier_trimestre": f"{r['annee']}-T{r['trimestre']}", "documents": r["n"]}
+        for r in store.conn.execute(
+            """SELECT company_id, MAX(annee * 10 + trimestre) AS k, annee, trimestre, COUNT(*) AS n
+               FROM cmf_documents WHERE statut != 'echec' GROUP BY company_id""")
+    }
+    return {
+        "format_point": ["periode", "valeur", "index_document", "page"],
+        "periodes": "AAAA-Tn = trimestre seul ; AAAA-Tn-cumul = cumul depuis janvier ; AAAA = exercice",
+        "indicateurs": indicators,
+        "documents": doc_list,
+        "societes": {str(cid): {**docs_by_company.get(cid, {}), "indicateurs": dict(v)}
+                     for cid, v in sorted(companies.items())},
+    }

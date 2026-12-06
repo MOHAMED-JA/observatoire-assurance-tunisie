@@ -65,6 +65,10 @@ def test_export_empty_store_gives_non_disponible(store: Store, tmp_path: Path) -
     import json
     files = export_public(store, tmp_path / "public")
     rates = json.loads((tmp_path / "public" / "rates.json").read_text(encoding="utf-8"))
-    assert len(files) == 3
+    assert len(files) == 6
+    market = json.loads((tmp_path / "public" / "market.json").read_text(encoding="utf-8"))
+    assert market["series"] == {} and market["concentration"]["annees"] == []
+    activity = json.loads((tmp_path / "public" / "activity.json").read_text(encoding="utf-8"))
+    assert activity["societes"] == {} and activity["documents"] == []
     assert rates["TMM"]["derniere"] is None and rates["TMM"]["serie"] == []
     assert rates["TMM"]["libelle_ar"]
