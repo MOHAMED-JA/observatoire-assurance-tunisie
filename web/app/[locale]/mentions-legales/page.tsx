@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import { PageTitle } from "@/components/page-title";
+import { Prose } from "@/components/prose";
+import type { Locale } from "@/lib/format";
+import { getDict } from "@/lib/i18n";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  return { title: getDict((await params).locale).legal.title };
+}
+
+function Fr() {
+  return (
+    <Prose>
+      <h2>Éditeur</h2>
+      <p>L&apos;Observatoire Assurance Tunisie est un projet personnel, non commercial, sans lien avec les institutions dont il reprend les publications (BCT, CMF, CGA, INS, BVMT, FTUSA). Les coordonnées de l&apos;éditeur et de l&apos;hébergeur seront indiquées ici lors de la mise en ligne publique.</p>
+
+      <h2>Nature des informations</h2>
+      <p>Les données sont reprises automatiquement de publications officielles. Elles sont fournies à titre informatif, sans garantie d&apos;exactitude ni d&apos;exhaustivité, et ne constituent ni une information officielle ni un conseil en investissement. Chaque valeur renvoie au document dont elle est extraite : en cas de doute, ce document fait foi.</p>
+
+      <h2>Données personnelles (loi organique n° 2004-63 du 27 juillet 2004)</h2>
+      <ul>
+        <li>Le site ne collecte aucune donnée à caractère personnel : pas de compte, pas de formulaire, pas de mesure d&apos;audience, pas de publicité, pas de cookie.</li>
+        <li>Aucun service tiers n&apos;est appelé par les pages (polices, statistiques, cartes) : votre navigateur ne contacte que le serveur du site.</li>
+        <li>Le choix du thème clair ou sombre est enregistré uniquement dans votre navigateur (stockage local) et n&apos;est jamais transmis.</li>
+        <li>L&apos;hébergeur peut conserver des journaux techniques de connexion (adresse IP, date, page demandée) pour la sécurité du service ; leurs conditions seront précisées avec ses coordonnées.</li>
+        <li>L&apos;autorité compétente en Tunisie est l&apos;Instance nationale de protection des données personnelles (INPDP).</li>
+      </ul>
+
+      <h2>Réutilisation</h2>
+      <p>Les tableaux peuvent être téléchargés (CSV, XLSX). En cas de réutilisation, citez la source d&apos;origine indiquée à côté de chaque valeur, ainsi que l&apos;observatoire. Les indicateurs marqués « calculé » sont produits par l&apos;observatoire selon les formules de la page Méthodologie.</p>
+
+      <h2>Signaler une erreur</h2>
+      <p>Les anomalies détectées automatiquement sont écartées et signalées à l&apos;éditeur. Si vous constatez une erreur, comparez avec le document source (lien sous chaque valeur).</p>
+    </Prose>
+  );
+}
+
+function Ar() {
+  return (
+    <Prose>
+      <h2>الناشر</h2>
+      <p>مرصد التأمين في تونس مشروع شخصي غير تجاري، ولا تربطه أي صلة بالمؤسسات التي يعيد نشر معطياتها (البنك المركزي، هيئة السوق المالية، الهيئة العامة للتأمين، المعهد الوطني للإحصاء، بورصة تونس، الجامعة التونسية لشركات التأمين). ستُذكر بيانات الناشر والمستضيف هنا عند النشر العمومي للموقع.</p>
+
+      <h2>طبيعة المعلومات</h2>
+      <p>تُستخرج المعطيات آليًا من منشورات رسمية، وتُقدَّم للإعلام فقط دون ضمان لدقتها أو شموليتها، ولا تمثّل معلومة رسمية ولا نصيحة استثمارية. كل قيمة مرفقة بالوثيقة التي استُخرجت منها، وهي المرجع عند الشك.</p>
+
+      <h2>المعطيات الشخصية (القانون الأساسي عدد 63 لسنة 2004 المؤرخ في 27 جويلية 2004)</h2>
+      <ul>
+        <li>لا يجمع الموقع أي معطيات شخصية: لا حسابات، لا استمارات، لا قياس للزيارات، لا إشهار، ولا ملفات تعريف الارتباط.</li>
+        <li>لا تستدعي الصفحات أي خدمة خارجية: لا يتصل متصفحك إلا بخادم الموقع.</li>
+        <li>يُحفظ اختيار المظهر الفاتح أو الداكن في متصفحك فقط ولا يُرسل أبدًا.</li>
+        <li>قد يحتفظ المستضيف بسجلات اتصال تقنية (عنوان IP، التاريخ، الصفحة المطلوبة) لضمان أمن الخدمة، وستُوضَّح شروطها مع بياناته.</li>
+        <li>الهيئة المختصة في تونس هي الهيئة الوطنية لحماية المعطيات الشخصية.</li>
+      </ul>
+
+      <h2>إعادة الاستعمال</h2>
+      <p>يمكن تنزيل الجداول (CSV وXLSX). عند إعادة الاستعمال، يُرجى ذكر المصدر الأصلي المبيّن بجانب كل قيمة وذكر المرصد. المؤشرات الموسومة «محسوب» ينتجها المرصد وفق الصيغ المبيّنة في صفحة المنهجية.</p>
+
+      <h2>الإبلاغ عن خطأ</h2>
+      <p>تُستبعد الحالات الشاذة التي يتم رصدها آليًا ويُنبَّه الناشر إليها. إذا لاحظت خطأ، قارن بالوثيقة المصدر (الرابط تحت كل قيمة).</p>
+    </Prose>
+  );
+}
+
+export default async function LegalPage({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params;
+  return (
+    <>
+      <PageTitle title={getDict(locale).legal.title} />
+      {locale === "ar" ? <Ar /> : <Fr />}
+    </>
+  );
+}

@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import { PageTitle } from "@/components/page-title";
+import { RatesExplorer } from "@/components/rates-explorer";
+import { getRates } from "@/lib/data";
+import type { Locale } from "@/lib/format";
+import { getDict } from "@/lib/i18n";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  return { title: getDict((await params).locale).rates.title };
+}
+
+export default async function RatesPage({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params;
+  const d = getDict(locale);
+  return (
+    <>
+      <PageTitle title={d.rates.title} intro={d.rates.intro} />
+      <RatesExplorer locale={locale} rates={getRates()} />
+    </>
+  );
+}
