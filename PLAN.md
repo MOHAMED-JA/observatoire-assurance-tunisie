@@ -1,6 +1,6 @@
 # PLAN — Observatoire Assurance Tunisie
 
-Statut : **Phase 1 (cadrage) terminée, en attente de validation.**
+Statut : **Phase 1 validée. Phase 2 (collecte quotidienne) livrée le 6 décembre 2026.**
 Date : 6 décembre 2026. Sources vérifiées en direct : voir [docs/SOURCES.md](docs/SOURCES.md).
 
 ---
@@ -146,18 +146,24 @@ Les projets inactifs sont mis en pause après 7 jours sans requête. La collecte
 
 | Phase | Contenu | Critère de sortie |
 |---|---|---|
-| **1 — Cadrage** ✅ | PLAN.md, SOURCES.md, schema.sql testé | Ta validation |
-| **2 — Collecte quotidienne** | Socle collecteur (HTTP poli, stockage brut, exécutions, Telegram), BCT (taux directeur, TM, TMM, change), IPC INS, workflows cron 05:00 et 17:30 UTC + manuel, CI (ruff, mypy, pytest). BVMT selon la décision R1. | 3 jours de collecte verte, couverture ≥ 80 % |
+| **1 — Cadrage** ✅ | PLAN.md, SOURCES.md, schema.sql testé | Validée |
+| **2 — Collecte quotidienne** ✅ code livré | Socle collecteur (HTTP poli, stockage brut, exécutions, alertes), BCT (taux directeur, TM, TMM, change), IPC INS, workflows cron 05:00 et 17:30 UTC + manuel, CI (ruff, mypy, pytest). BVMT selon la décision R1. | 3 jours de collecte verte, couverture ≥ 80 % |
 | **3 — Collecte périodique** | CMF trimestriel (7 émetteurs + nouveaux détectés), CGA annuel (5 ans), FTUSA, veille (CGA, FTUSA, RSS BCT). Reprise de l'historique. | Sommes cohérentes, historique 2021–2026 chargé |
 | **4 — Front-end** | Accueil KPI, Marché, Compagnies (+ comparateur 2 à 5), Bourse, Taux et macro, Veille, filtres, export CSV/XLSX, FR/AR RTL, bandeau de fraîcheur, Méthodologie | Parcours e2e verts |
 | **5 — Qualité et déploiement** | Tests e2e mobile/desktop, Lighthouse ≥ 90, WCAG AA, pages légales (loi organique 2004-63), RUNBOOK.md, mise en ligne | 7 jours consécutifs sans intervention |
 
 Horaires cron : 06:00 Tunis = **05:00 UTC** ; 18:30 Tunis = **17:30 UTC** (la Tunisie est en UTC+1 toute l'année).
 
-## 9. Ce dont j'ai besoin de ta part
+## 9. Décisions prises (6 décembre 2026)
 
-1. **Validation de ce plan** (ou corrections).
-2. **BVMT (R1)** : option A (runner tunisien), B, C ou D ? Si A : peux-tu tester `https://www.bvmt.com.tn` depuis une connexion tunisienne ?
-3. **Comptes gratuits à créer** (règle n° 4, je ne crée rien sans ton accord) : Supabase, Vercel, bot Telegram (via @BotFather). Je fournirai la procédure ; les secrets iront uniquement dans les secrets GitHub.
-4. **Dépôt** : garder ce sous-dossier ou créer un dépôt dédié `observatoire-assurance-tunisie` (privé) ?
-5. **Contact** pour le user-agent et les mentions légales (adresse e-mail publique du projet).
+Le propriétaire a délégué toutes les décisions techniques, sans création de compte ni envoi de message.
+
+| Sujet | Décision | Raison |
+|---|---|---|
+| Dépôt | Dossier dédié `observatoire-assurance-tunisie/`, autonome (il deviendra la racine d'un dépôt) | La session n'a pas le droit de créer un dépôt GitHub (refus 403) |
+| Base de données | **SQLite versionnée** dans `data/oat.sqlite` (plan B prévu) | Aucun compte, aucun secret ; git sert de journal d'historique supplémentaire. Le schéma reste compatible avec PostgreSQL/Supabase. |
+| Alertes | **Ticket GitHub** automatique (label `alerte-collecte`) ; Telegram en option si des secrets sont ajoutés un jour | Pas de compte Telegram à créer |
+| BVMT | **Option D + sonde quotidienne** : la page Bourse affichera « non disponible » ; la collecte teste chaque jour l'accès depuis le runner GitHub et l'annonce dès qu'il fonctionne | Aucun contournement, aucune dépense |
+| Contact | User-agent sans adresse e-mail | Projet personnel, aucun envoi de message |
+| Hébergement du site | Décidé en phase 4/5 (GitHub Pages ou Vercel) | Dépend du dépôt final |
+

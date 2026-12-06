@@ -148,3 +148,10 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 3. Cache HTTP (`ETag` / `Last-Modified`) et empreinte SHA-256 de chaque document. On ne retélécharge pas un PDF déjà connu.
 4. Aucun contournement de protection anti-robots (Cloudflare, géoblocage, captcha).
 5. Chaque document brut est archivé (ou son empreinte, s'il est trop lourd) pour pouvoir rejouer l'extraction.
+
+---
+
+## Suivi après la mise en service (phase 2)
+
+- **06/12/2026, première collecte réelle** : BCT (4 pages) ✅, INS ✅, BVMT ❌ (*Connection reset by peer*, statut `bloquee`).
+- La BVMT est retestée à chaque passage. Un ticket « BVMT accessible » s'ouvrira dès qu'elle répondra depuis le runner GitHub.
