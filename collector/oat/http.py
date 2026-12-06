@@ -100,8 +100,8 @@ class PoliteClient:
                 resp = self._http().get(url, headers=headers)
             except httpx.HTTPError as exc:
                 last_error = f"{type(exc).__name__}: {exc}"
-                # Une connexion coupée pendant la négociation TLS signale en général un filtrage.
-                blocked = isinstance(exc, httpx.ConnectError | httpx.RemoteProtocolError)
+                # Connexion coupée ou jamais établie (délai dépassé) : signe habituel d'un filtrage par pays.
+                blocked = isinstance(exc, httpx.ConnectError | httpx.RemoteProtocolError | httpx.ConnectTimeout)
             else:
                 if resp.status_code == 304:
                     return FetchResult(url, 304, b"", resp.headers.get("content-type", ""),
