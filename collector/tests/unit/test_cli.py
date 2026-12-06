@@ -1,0 +1,28 @@
+from pathlib import Path
+
+import pytest
+
+from oat import cli, config
+
+
+def test_cli_export_and_status(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys) -> None:  # type: ignore[no-untyped-def]
+    monkeypatch.setattr(config, "DB_PATH", tmp_path / "x.sqlite")
+    monkeypatch.setattr(config, "PUBLIC_DIR", tmp_path / "public")
+    import oat.db
+    monkeypatch.setattr(oat.db.Store.__init__, "__defaults__", (tmp_path / "x.sqlite", tmp_path / "raw"))
+    assert cli.main(["export"]) == 0
+    assert cli.main(["status"]) == 0
+    out = capsys.readouterr().out
+    assert "bct_cours" in out and "rates.json" in out
+
+
+def test_cli_collect(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, make_client) -> None:  # type: ignore[no-untyped-def]
+    from tests.conftest import site_handler
+    monkeypatch.setattr(config, "PUBLIC_DIR", tmp_path / "public")
+    monkeypatch.setattr(config, "ALERTS_PATH", tmp_path / "alerts.md")
+    import oat.db
+    monkeypatch.setattr(oat.db.Store.__init__, "__defaults__", (tmp_path / "x.sqlite", tmp_path / "raw"))
+    monkeypatch.setattr(cli, "PoliteClient", lambda: make_client(site_handler()))
+    assert cli.main(["collect", "daily"]) == 0
+    assert (tmp_path / "public" / "rates.json").exists()
+    assert not (tmp_path / "alerts.md").exists()  # seule la BVMT échoue, ce qui est une info

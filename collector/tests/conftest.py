@@ -1,0 +1,73 @@
+"""Outils de test. Les fixtures sont de vraies pages enregistrées le 06/12/2026 (aucune donnée inventée).
+Les seules valeurs fabriquées le sont dans des tests précis et sont marquées DEMO-TEST."""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Iterator
+from pathlib import Path
+
+import httpx
+import pytest
+
+from oat.db import Store
+from oat.http import PoliteClient
+
+FIX = Path(__file__).parent / "fixtures"
+
+
+def read_latin1(rel: str) -> str:
+    return (FIX / rel).read_text(encoding="latin-1")
+
+
+def read_bytes(rel: str) -> bytes:
+    return (FIX / rel).read_bytes()
+
+
+@pytest.fixture
+def store(tmp_path: Path) -> Iterator[Store]:
+    s = Store(tmp_path / "test.sqlite", raw_dir=tmp_path / "raw")
+    yield s
+    s.close()
+
+
+Handler = Callable[[httpx.Request], httpx.Response]
+
+
+@pytest.fixture
+def make_client() -> Callable[[Handler], PoliteClient]:
+    def _make(handler: Handler) -> PoliteClient:
+        return PoliteClient(min_delay=0, sleep=lambda _s: None, transport=httpx.MockTransport(handler))
+    return _make
+
+
+def site_handler(blocked_hosts: tuple[str, ...] = ("www.bvmt.com.tn",)) -> Handler:
+    """Simule les vrais sites à partir des fixtures enregistrées."""
+    routes = {
+        "/bct/siteprod/indicateurs.jsp": ("bct/indicateurs_2026-12-06.html", "text/html; charset=iso-8859-1"),
+        "/bct/siteprod/cours.jsp": ("bct/cours_2026-12-06.html", "text/html; charset=iso-8859-1"),
+    }
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host in blocked_hosts:
+            raise httpx.ConnectError("Connection reset by peer", request=request)
+        path = request.url.path
+        q = request.url.query.decode()
+        if path in routes:
+            f, ct = routes[path]
+            return httpx.Response(200, content=read_bytes(f), headers={"content-type": ct})
+        if path.endswith("tableau_statistique_a.jsp"):
+            f = "bct/tmm_2026-12-06.html" if "PL203105" in q else "bct/taux_directeur_2026-12-06.html"
+            return httpx.Response(200, content=read_bytes(f), headers={"content-type": "text/html; charset=iso-8859-1"})
+        if request.url.host == "www.ins.tn":
+            if path == "/":
+                return httpx.Response(200, content=read_bytes("ins/accueil_2026-12-06.html"),
+                                      headers={"content-type": "text/html; charset=UTF-8"})
+            if path.startswith("/publication/"):
+                return httpx.Response(200, content=read_bytes("ins/ipc_publication_2026-11.html"),
+                                      headers={"content-type": "text/html; charset=UTF-8"})
+            if path.endswith(".xlsx"):
+                return httpx.Response(200, content=read_bytes("ins/ipc_2026-11.xlsx"),
+                                      headers={"content-type": "application/vnd.openxmlformats", "etag": '"ipc-nov"'})
+        return httpx.Response(404)
+
+    return handler
