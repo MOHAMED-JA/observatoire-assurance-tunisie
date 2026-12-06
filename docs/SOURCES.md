@@ -1,0 +1,150 @@
+# Sources de données — vérification en direct
+
+**Date de vérification : 6 décembre 2026**, depuis un serveur cloud hors de Tunisie (même situation qu'un runner GitHub Actions).
+User-agent utilisé : `ObservatoireAssuranceTN-verif/0.1` (identifiable, aucune usurpation de navigateur).
+Une requête toutes les 2 à 3 secondes au maximum.
+
+Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec réserves · ❌ inaccessible depuis l'étranger
+
+| # | Source | Statut | Format | Fréquence réelle | Phase |
+|---|--------|--------|--------|------------------|-------|
+| S1 | BCT — indicateurs quotidiens | ✅ | HTML (tableau) | Quotidienne (jours ouvrés) | 2 |
+| S2 | BCT — cours de change | ✅ | HTML (tableau) | Quotidienne | 2 |
+| S3 | BCT — TMM et taux directeur (séries) | ✅ | HTML (tableau) | Mensuelle (TMM), à chaque décision (taux directeur) | 2 |
+| S4 | BVMT — cotations | ❌ | inconnu | Quotidienne | 2 (bloquée) |
+| S5 | Tunisie Clearing | ❌ | inconnu | Quotidienne | — |
+| S6 | ilboursa | ❌ | — | Quotidienne | écartée |
+| S7 | CMF — indicateurs d'activité trimestriels | ✅ | HTML (liste) + PDF texte | Trimestrielle | 3 |
+| S8 | CMF — états financiers / rapports annuels | ✅ (à détailler) | HTML + PDF | Annuelle / semestrielle | 3 |
+| S9 | CGA — statistiques du marché | ✅ | HTML (tableaux) | Annuelle | 3 |
+| S10 | FTUSA — rapport annuel du marché | ✅ | PDF texte (InDesign, 12 Mo) | Annuelle | 3 |
+| S11 | INS — indice des prix (inflation) | ✅ | HTML + XLSX + PDF | Mensuelle | 2/3 |
+| S12 | INS — data portal (API) | ❌ (hôte non autorisé dans l'environnement de test) | API | variable | à revoir |
+| S13 | JORT (iort.gov.tn) | ❌ (DNS non résolu) | — | Continue | à revoir |
+| S14 | CGA / FTUSA / BCT — actualités | ✅ | HTML / RSS (BCT) | Continue | 3 |
+
+---
+
+## S1 — BCT : indicateurs monétaires et financiers quotidiens
+
+- **URL** : https://www.bct.gov.tn/bct/siteprod/indicateurs.jsp
+- **Format** : HTML, encodage ISO-8859-1, un tableau. Mention « Mis à jour le 04/12/2026 ».
+- **Contenu utile** (relevé le 06/12/2026) :
+  - *Taux d'intérêt directeur (en %)* : 04/12 → 7,00000 (7,50000 un an plus tôt)
+  - *Taux du marché monétaire (TM) (en %)* : 04/12 → 6,99000
+  - *Taux de change du dinar (cours moyens interbancaires)* : USD, EUR…
+  - Avoirs nets en devises, billets en circulation (contexte macro)
+- **Fréquence** : quotidienne, jours ouvrés. Chaque ligne porte sa propre date (ex. « 03/12 », « 04/12 »).
+- **robots.txt** : `https://www.bct.gov.tn/robots.txt` renvoie **503** → aucune règle publiée. On applique par défaut un délai de 10 s et deux passages par jour au plus.
+- **Conditions d'utilisation** : aucune page de conditions trouvée depuis l'accueil. **À confirmer** (on citera la BCT comme source sur chaque chiffre).
+- **Piège** : l'export Excel `cours_xls.jsp` lié depuis la page renvoie **404**. On lit donc le HTML.
+
+## S2 — BCT : cours de change quotidiens
+
+- **URL** : https://www.bct.gov.tn/bct/siteprod/cours.jsp (version arabe : `arabe/statistiques/cours.jsp`)
+- **Format** : HTML, tableau « Monnaie / Sigle / Unité / Valeur », intitulé « Journée du 03/12/2026 ».
+- **Exemple relevé** : EUR (unité 1) = 3,302 TND · USD (unité 1) = 3,053 TND · JPY (unité 1000) = 18,983.
+- **Attention** : la colonne *Unité* varie (1, 10, 100, 1000). Il faut normaliser en TND pour 1 unité.
+- Cours à terme 3 et 6 mois USD/EUR disponibles sur la même page.
+- **Flux RSS** : `flux_rss.jsp` → redirection 302 vers `http://www.bct.gov.tn/bct/siteprod/rss.xml` (HTTP simple) : utile pour la veille.
+
+## S3 — BCT : séries TMM et taux directeur
+
+- **TMM mensuel** : https://www.bct.gov.tn/bct/siteprod/tableau_statistique_a.jsp?params=PL203105
+  - Tableau mois × années 2021–2026 + « série rétrospective » depuis **1987**.
+  - Relevé : nov. 2026 = 6,99 % ; oct. 2026 = 7,00 % ; déc. 2025 = 7,49 %.
+- **Taux directeur** : `tableau_statistique_a.jsp?params=PL203260`
+- **TRE** : `params=PL203250` · **Moyennes annuelles du change interbancaire** : `params=PL212010`
+- **Fréquence** : TMM publié en début de mois suivant ; taux directeur modifié par décision du Conseil de la BCT.
+- **Historique 5 ans** : ✅ disponible directement.
+
+## S4 — BVMT (Bourse de Tunis) ❌ BLOQUANT
+
+- **URL testées** : `https://www.bvmt.com.tn/`, `/fr`, `/robots.txt`.
+- **Résultat** : *Connection reset by peer* pendant la négociation TLS, à chaque essai. Un second canal (outil de lecture web d'Anthropic, autre réseau) n'a même pas résolu le nom de domaine.
+- **Interprétation** : le site refuse vraisemblablement les connexions venant de centres de données étrangers (blocage géographique ou anti-robots). Les runners GitHub Actions (Azure, États-Unis/Europe) seront très probablement refusés aussi.
+- **Non vérifiable pour l'instant** : robots.txt, conditions d'utilisation, format des cotations, liste du secteur « Assurances ».
+- **Conséquence** : la règle « liste des assureurs cotés lue dynamiquement sur la BVMT » ne peut pas être mise en œuvre depuis GitHub Actions. Voir les alternatives dans PLAN.md, § Risques.
+
+## S5 — Tunisie Clearing ❌
+
+- `https://www.tunisieclearing.com/` : même erreur (*Connection reset by peer*).
+
+## S6 — ilboursa ❌ (écartée)
+
+- `https://www.ilboursa.com/` et `/robots.txt` : **403** avec page « Just a moment… » de Cloudflare (défi anti-robots).
+- Contourner ce défi irait contre la volonté de l'éditeur. **Source écartée.** Il s'agit en plus d'un site privé dont la réutilisation des données n'est pas autorisée par défaut.
+
+## S7 — CMF : indicateurs d'activité trimestriels ✅ (source clé)
+
+- **Liste** : https://www.cmf.tn/?q=indicateurs-d-activit- (Drupal, formulaire GET)
+- **Filtre secteur** : `field_secteur_value=Secteur d'assurance et de réassurance`. Autres filtres : `field_soci_t__value`, `field_trimestre_value`, `field_ann_e_indicateurs_tid`. Pagination `&page=N` (13 pages pour le secteur assurance).
+- **Champs par ligne** : date de publication (ISO, ex. `2026-10-21T15:15:00+01:00`), secteur, société, trimestre (« 3 eme trimestre »), année, lien PDF.
+- **Sociétés présentes (T1 à T3 2026)** : ASSURANCES MAGHREBIA, ASSURANCES MAGHREBIA VIE, ASTREE, BH ASSURANCE, BNA Assurances, STAR, TUNIS RE. Le menu propose aussi AMI Assurances, ASSURANCES SALIM et GAT VIE, sans publication récente visible sur la 1ʳᵉ page (à vérifier en phase 3).
+- **Noms de fichiers PDF irréguliers** (`star_indic_3eme_trim_2026.pdf`, `indic_1trim26_star.pdf`, `tunis_re_indic2eme_trim_2026.pdf`…). On ne devine jamais une URL : on lit toujours la liste.
+- **Contenu PDF (STAR, T3 2026, 3 pages)** : PDF texte, extractible avec `pdftotext -layout` ou pdfplumber. Unité : 1000 dinars. Tableaux : primes émises, primes acquises, primes cédées, commissions, sinistres réglés, nombre de sinistres déclarés, produits financiers. Chaque tableau donne le trimestre N, le trimestre N-1, le cumul N, le cumul N-1 et l'exercice N-1. Branches : Automobile, Incendie et risques divers, Transport, Autres branches, Total non-vie, Vie, Total général.
+- **Anomalie repérée** : une valeur isolée « 1 321,238 » apparaît hors tableau dans le PDF STAR. Elle justifie la détection d'anomalies et la quarantaine.
+- **Présentation propre à chaque société** : un gabarit de parseur par émetteur, avec tests sur PDF réels.
+- **robots.txt** : `Crawl-delay: 10`. Seuls les dossiers techniques Drupal sont interdits (`/includes/`, `/modules/`…). `/sites/default/files/` (les PDF) et `/?q=` sont autorisés.
+- **Fréquence** : trimestrielle. Publication vers le 20 du mois qui suit le trimestre (20–21 janv., avril, juil., oct.).
+- **Historique** : pagination jusqu'à 2025 au moins sur 13 pages ; profondeur de 5 ans **à confirmer** en phase 3.
+
+## S8 — CMF : états financiers, rapports annuels des sociétés
+
+- Rubriques repérées : `?q=rapports-annuels-des-soci-t-s`, « Etats financiers », `consultation-des-tats-financier-des-soci-t-s-faisant-ape`.
+- Mêmes conditions techniques que S7. Le détail des formats sera vérifié en phase 3.
+
+## S9 — CGA : statistiques du marché ✅ (source clé, annuelle)
+
+- **Site** : https://www.cga.gov.tn/index.php?id=…&L=0 (TYPO3 ; `L=0` français, `L=1` arabe). Attention : l'accueil redirige vers une URL `http://` (HTTP simple) qui ne résout pas depuis l'environnement de test. Il faut forcer **https**.
+- **Pages vérifiées** :
+  - `id=53` — **Primes nettes par catégorie et branche**, 2021–2025, en MD. Colonnes : part 2025, évolution 2025/2024, taux moyen 2021–2025. Exemple : Vie et capitalisation 2025 = 1 336,5 MD ; Non-vie = 2 906,1 MD ; Automobile = 1 658,9 MD.
+  - `id=139` — **Primes nettes par compagnie**, 2024 et 2025 (forme juridique, spécialité). Exemple : STAR 2025 = 482,8 MD.
+  - `id=52` (principaux indicateurs), `id=54` (sinistres payés), `id=57` (charges techniques), `id=58` (données sur les sociétés), `id=61` (mutuelles), `id=116–120, 199–202` (branches : auto, vie, agricole, export, maladie…). À parcourir en phase 3.
+  - `id=148` — liste des sociétés résidentes : sert de **référentiel des compagnies**.
+  - Actualités : `id=144&tx_ttnews[tt_news]=…` (ex. « Rapport annuel 2024 », publié le 10/02/2026).
+- **Format** : tableaux HTML propres, nombres au format français (« 1 336,5 », « 31,5% »).
+- **robots.txt** : **403** → aucune règle publiée. Prudence : délai de 10 s.
+- **Fréquence** : annuelle. Les données 2025 sont déjà en ligne en décembre 2026.
+- **Contrôle de cohérence possible** : somme des branches = total non-vie (vérifiable sur `id=53`).
+
+## S10 — FTUSA : rapport annuel du marché ✅
+
+- **Rapport 2025** : https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf (12,2 Mo, créé le 01/12/2026, texte extractible).
+- On y trouve : chiffre d'affaires, sinistres réglés, provisions techniques (9 757,283 MD en 2025 contre 8 860,244 MD en 2024, +10,12 %), cadre réglementaire.
+- Pages `indicateurs-du-marche/` et `indicateurs-du-marche-2/` : pas de données en HTML (contenu sous forme d'images ou vide). On ne les exploite pas.
+- Autres rubriques : `rapports-annuels/`, `rapports-cac/`, `actualites/`, `cadre-institutionnel/les-textes-legislatifs-et-reglementaires/`.
+- **robots.txt** : `Disallow:` (tout est autorisé), sitemap `sitemap_index.xml`.
+- **Usage prévu** : source secondaire pour recouper la CGA (sinistralité, provisions techniques, marge de solvabilité si publiée).
+
+## S11 — INS : inflation (IPC) ✅
+
+- Exemple : https://www.ins.tn/publication/indice-des-prix-la-consommation-novembre-2026
+  - XLSX : `…/files-ftp3/files/publication/pdf/R%C3%A9sultats_d%C3%A9finitifs_IPC_Base_2015_Novembre_2026.xlsx`
+  - Note PDF : `Note_IPC_base_2015_Nomvembre_2026.pdf` (la faute de frappe est sur le site : les noms de fichiers sont irréguliers).
+- L'accueil liste aussi « La croissance économique au troisième trimestre 2026 » (PIB trimestriel).
+- **robots.txt** : Drupal standard, seuls `/core/` et `/profiles/` sont interdits.
+- **Conditions** : page `https://www.ins.tn/conditions-utilisation` à lire avant la phase 3.
+- **Fréquence** : IPC mensuel (vers le 5 du mois suivant), PIB trimestriel.
+
+## S12 — INS data portal
+
+- `http://dataportal.ins.tn/fr/API` : non testé, hôte non autorisé dans l'environnement de vérification. À tester en phase 3 : ce serait la voie la plus propre pour l'IPC et le PIB.
+
+## S13 — JORT
+
+- `www.iort.gov.tn` : nom de domaine non résolu depuis l'environnement. Pour la veille réglementaire, on passe par les pages réglementaires de la CGA et de la FTUSA. Le JORT sera revu en phase 3.
+
+## Parc automobile (ministère du Transport)
+
+- Non vérifié : aucune URL de statistiques fiable identifiée. Proposition : reporter à une phase ultérieure, ou afficher « non disponible ».
+
+---
+
+## Règles de collecte retenues
+
+1. User-agent : `ObservatoireAssuranceTN/1.0 (+URL du site public ; contact : adresse e-mail à fournir)`.
+2. Délai minimal de 10 s entre deux requêtes vers un même hôte, et une seule requête à la fois.
+3. Cache HTTP (`ETag` / `Last-Modified`) et empreinte SHA-256 de chaque document. On ne retélécharge pas un PDF déjà connu.
+4. Aucun contournement de protection anti-robots (Cloudflare, géoblocage, captcha).
+5. Chaque document brut est archivé (ou son empreinte, s'il est trop lourd) pour pouvoir rejouer l'extraction.
