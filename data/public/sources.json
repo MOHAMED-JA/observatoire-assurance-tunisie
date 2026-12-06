@@ -6,8 +6,8 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-06T19:43:04Z",
-  "dernier_succes": "2026-12-06T19:43:04Z",
+  "derniere_verification": "2026-12-06T19:45:55Z",
+  "dernier_succes": "2026-12-06T19:45:55Z",
   "derniere_publication": "2026-12-03",
   "message": null
  },
@@ -18,8 +18,8 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-06T19:42:54Z",
-  "dernier_succes": "2026-12-06T19:42:54Z",
+  "derniere_verification": "2026-12-06T19:45:48Z",
+  "dernier_succes": "2026-12-06T19:45:48Z",
   "derniere_publication": "2026-12-04",
   "message": null
  },
@@ -30,8 +30,8 @@
   "frequence": "evenementielle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-06T19:43:24Z",
-  "dernier_succes": "2026-12-06T19:43:24Z",
+  "derniere_verification": "2026-12-06T19:46:19Z",
+  "dernier_succes": "2026-12-06T19:46:19Z",
   "derniere_publication": "2026-11-30",
   "message": null
  },
@@ -42,8 +42,8 @@
   "frequence": "mensuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-06T19:43:14Z",
-  "dernier_succes": "2026-12-06T19:43:14Z",
+  "derniere_verification": "2026-12-06T19:46:07Z",
+  "dernier_succes": "2026-12-06T19:46:07Z",
   "derniere_publication": "2026-11-30",
   "message": null
  },
@@ -54,10 +54,10 @@
   "frequence": "quotidienne",
   "statut": "bloquee",
   "couleur": "rouge",
-  "derniere_verification": "2026-12-06T19:43:57Z",
+  "derniere_verification": "2026-12-06T19:47:26Z",
   "dernier_succes": null,
   "derniere_publication": null,
-  "message": "ConnectError: [Errno 104] Connection reset by peer"
+  "message": "ConnectTimeout: timed out"
  },
  {
   "id": "cga_stats",
@@ -66,8 +66,8 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-06T19:44:31Z",
-  "dernier_succes": "2026-12-06T19:44:31Z",
+  "derniere_verification": "2026-12-06T19:47:58Z",
+  "dernier_succes": "2026-12-06T19:47:58Z",
   "derniere_publication": "2025-12-31",
   "message": null
  },
@@ -78,8 +78,8 @@
   "frequence": "trimestrielle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-06T19:44:32Z",
-  "dernier_succes": "2026-12-06T19:44:32Z",
+  "derniere_verification": "2026-12-06T19:48:00Z",
+  "dernier_succes": "2026-12-06T19:48:00Z",
   "derniere_publication": "2026-10-21",
   "message": null
  },
@@ -90,8 +90,8 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-06T19:44:35Z",
-  "dernier_succes": "2026-12-06T19:44:35Z",
+  "derniere_verification": "2026-12-06T19:48:01Z",
+  "dernier_succes": "2026-12-06T19:48:01Z",
   "derniere_publication": "2025-12-31",
   "message": null
  },
@@ -102,8 +102,8 @@
   "frequence": "mensuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-06T19:43:45Z",
-  "dernier_succes": "2026-12-06T19:43:45Z",
+  "derniere_verification": "2026-12-06T19:46:40Z",
+  "dernier_succes": "2026-12-06T19:46:40Z",
   "derniere_publication": "2026-12-05",
   "message": null
  }
