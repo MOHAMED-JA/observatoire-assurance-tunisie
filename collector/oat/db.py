@@ -1,0 +1,205 @@
+"""Accès à la base SQLite : exécutions, documents bruts, taux, quarantaine, statut des sources."""
+
+from __future__ import annotations
+
+import gzip
+import json
+import sqlite3
+from dataclasses import dataclass
+from datetime import UTC, date, datetime
+from decimal import Decimal
+from importlib import resources
+from pathlib import Path
+from typing import Literal
+
+from oat import __version__, config
+from oat.catalog import SOURCES
+from oat.http import FetchResult
+from oat.models import RATE_SPECS, RateObservation
+
+UpsertOutcome = Literal["inserted", "unchanged", "revised"]
+
+
+def now_iso() -> str:
+    return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+@dataclass(frozen=True)
+class CacheEntry:
+    etag: str | None
+    last_modified: str | None
+    sha256: str | None
+
+
+class Store:
+    def __init__(self, db_path: Path | str = config.DB_PATH, raw_dir: Path = config.RAW_DIR) -> None:
+        self.db_path = Path(db_path)
+        self.raw_dir = raw_dir
+        if str(db_path) != ":memory:":
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.conn = sqlite3.connect(str(db_path))
+        self.conn.row_factory = sqlite3.Row
+        self.conn.execute("PRAGMA foreign_keys = ON")
+        self.init()
+
+    # ------------------------------------------------------------------ schéma et référentiels
+    def init(self) -> None:
+        ddl = resources.files("oat").joinpath("schema_sqlite.sql").read_text(encoding="utf-8")
+        self.conn.executescript(ddl)
+        for s in SOURCES:
+            self.conn.execute(
+                """INSERT INTO sources(id, nom, url, type, frequence, notes) VALUES (?,?,?,?,?,?)
+                   ON CONFLICT(id) DO UPDATE SET nom=excluded.nom, url=excluded.url, type=excluded.type,
+                   frequence=excluded.frequence, notes=excluded.notes""",
+                (s.id, s.nom, s.url, s.type, s.frequence, s.notes or None),
+            )
+        for spec in RATE_SPECS.values():
+            self.conn.execute(
+                """INSERT INTO indicators(code, libelle_fr, libelle_ar, unite, frequence, famille, definition,
+                   borne_min, borne_max, variation_max) VALUES (?,?,?,?,?,?,?,?,?,?)
+                   ON CONFLICT(code) DO UPDATE SET libelle_fr=excluded.libelle_fr, libelle_ar=excluded.libelle_ar,
+                   unite=excluded.unite, frequence=excluded.frequence, definition=excluded.definition,
+                   borne_min=excluded.borne_min, borne_max=excluded.borne_max,
+                   variation_max=excluded.variation_max""",
+                (spec.code, spec.libelle_fr, spec.libelle_ar, spec.unite, spec.frequence,
+                 "macro" if spec.code.startswith("IPC") else "taux", spec.definition,
+                 float(spec.borne_min), float(spec.borne_max), float(spec.variation_max)),
+            )
+        self.conn.commit()
+
+    def close(self) -> None:
+        self.conn.close()
+
+    # ------------------------------------------------------------------ exécutions
+    def start_run(self, source_id: str) -> int:
+        cur = self.conn.execute(
+            "INSERT INTO collection_runs(source_id, debut, statut, version_collecteur) VALUES (?,?,?,?)",
+            (source_id, now_iso(), "en_cours", __version__),
+        )
+        self.conn.commit()
+        assert cur.lastrowid is not None
+        return cur.lastrowid
+
+    def finish_run(self, run_id: int, statut: str, added: int = 0, quarantined: int = 0,
+                   errors: list[str] | None = None) -> None:
+        self.conn.execute(
+            """UPDATE collection_runs SET fin=?, statut=?, lignes_ajoutees=?, lignes_quarantaine=?, erreurs=?
+               WHERE id=?""",
+            (now_iso(), statut, added, quarantined, json.dumps(errors or [], ensure_ascii=False), run_id),
+        )
+        self.conn.commit()
+
+    # ------------------------------------------------------------------ statut des sources
+    def mark_source(self, source_id: str, *, ok: bool, message: str = "", blocked: bool = False,
+                    structure_changed: bool = False, published: str | None = None) -> None:
+        ts = now_iso()
+        if ok:
+            self.conn.execute(
+                """UPDATE sources SET statut='ok', derniere_verification=?, dernier_succes=?,
+                   echecs_consecutifs=0, dernier_message=?,
+                   derniere_publication=COALESCE(?, derniere_publication) WHERE id=?""",
+                (ts, ts, message or None, published, source_id),
+            )
+        else:
+            row = self.conn.execute("SELECT echecs_consecutifs FROM sources WHERE id=?", (source_id,)).fetchone()
+            fails = (row["echecs_consecutifs"] if row else 0) + 1
+            if blocked:
+                statut = "bloquee"
+            elif structure_changed or fails >= 3:
+                statut = "en_panne"
+            else:
+                statut = "degrade"
+            self.conn.execute(
+                """UPDATE sources SET statut=?, derniere_verification=?, echecs_consecutifs=?,
+                   dernier_message=? WHERE id=?""",
+                (statut, ts, fails, message, source_id),
+            )
+        self.conn.commit()
+
+    def source_status(self, source_id: str) -> sqlite3.Row:
+        row: sqlite3.Row | None = self.conn.execute("SELECT * FROM sources WHERE id=?", (source_id,)).fetchone()
+        assert row is not None
+        return row
+
+    # ------------------------------------------------------------------ cache HTTP
+    def get_cache(self, url: str) -> CacheEntry | None:
+        row = self.conn.execute("SELECT etag, last_modified, sha256 FROM http_cache WHERE url=?", (url,)).fetchone()
+        return CacheEntry(row["etag"], row["last_modified"], row["sha256"]) if row else None
+
+    def put_cache(self, result: FetchResult) -> None:
+        self.conn.execute(
+            """INSERT INTO http_cache(url, etag, last_modified, sha256, maj_le) VALUES (?,?,?,?,?)
+               ON CONFLICT(url) DO UPDATE SET etag=excluded.etag, last_modified=excluded.last_modified,
+               sha256=excluded.sha256, maj_le=excluded.maj_le""",
+            (result.url, result.etag, result.last_modified, result.sha256, now_iso()),
+        )
+        self.conn.commit()
+
+    # ------------------------------------------------------------------ documents bruts
+    def store_raw(self, source_id: str, result: FetchResult, date_publication: str | None = None) -> int:
+        sha = result.sha256
+        row = self.conn.execute("SELECT id FROM raw_documents WHERE sha256=?", (sha,)).fetchone()
+        if row:
+            return int(row["id"])
+        packed = gzip.compress(result.content, mtime=0)
+        chemin: str | None = None
+        if len(packed) <= config.RAW_MAX_BYTES:
+            target = self.raw_dir / source_id / f"{sha}.gz"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(packed)
+            chemin = str(target.relative_to(self.raw_dir.parent)) if self.raw_dir.parent in target.parents \
+                else str(target)
+        cur = self.conn.execute(
+            """INSERT INTO raw_documents(source_id, url, sha256, content_type, taille_octets, chemin_stockage,
+               date_publication, date_collecte) VALUES (?,?,?,?,?,?,?,?)""",
+            (source_id, result.url, sha, result.content_type, len(result.content), chemin,
+             date_publication, now_iso()),
+        )
+        self.conn.commit()
+        assert cur.lastrowid is not None
+        return cur.lastrowid
+
+    # ------------------------------------------------------------------ taux
+    def previous_rate(self, code: str, before: date) -> Decimal | None:
+        row = self.conn.execute(
+            """SELECT valeur FROM rates WHERE code=? AND date<? AND est_courante=1
+               ORDER BY date DESC LIMIT 1""",
+            (code, before.isoformat()),
+        ).fetchone()
+        return Decimal(row["valeur"]) if row else None
+
+    def upsert_rate(self, obs: RateObservation, run_id: int | None) -> UpsertOutcome:
+        current = self.conn.execute(
+            "SELECT id, valeur, version FROM rates WHERE code=? AND date=? AND source_id=? AND est_courante=1",
+            (obs.code, obs.date.isoformat(), obs.source_id),
+        ).fetchone()
+        if current and Decimal(current["valeur"]) == obs.valeur:
+            return "unchanged"
+        version = (current["version"] + 1) if current else 1
+        if current:
+            # Révision par la source : l'ancienne valeur est conservée, marquée non courante.
+            self.conn.execute("UPDATE rates SET est_courante=0 WHERE id=?", (current["id"],))
+        cur = self.conn.execute(
+            """INSERT INTO rates(code, date, valeur, unite, source_id, url_document, date_publication,
+               date_collecte, hash_brut, run_id, version) VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
+            (obs.code, obs.date.isoformat(), str(obs.valeur), obs.unite, obs.source_id, obs.url_document,
+             obs.date_publication.isoformat() if obs.date_publication else None, now_iso(), obs.hash_brut,
+             run_id, version),
+        )
+        if current:
+            self.conn.execute("UPDATE rates SET remplace_par=? WHERE id=?", (cur.lastrowid, current["id"]))
+        self.conn.commit()
+        return "revised" if current else "inserted"
+
+    # ------------------------------------------------------------------ quarantaine
+    def add_quarantine(self, cible: str, payload: dict[str, object], motif: str, details: dict[str, object],
+                       source_id: str, run_id: int | None) -> bool:
+        """Renvoie True si la valeur est nouvelle en quarantaine (False si déjà en attente)."""
+        cur = self.conn.execute(
+            """INSERT OR IGNORE INTO quarantine(cible, payload, motif, details, source_id, run_id, cree_le)
+               VALUES (?,?,?,?,?,?,?)""",
+            (cible, json.dumps(payload, ensure_ascii=False, sort_keys=True, default=str), motif,
+             json.dumps(details, ensure_ascii=False, default=str), source_id, run_id, now_iso()),
+        )
+        self.conn.commit()
+        return cur.rowcount == 1

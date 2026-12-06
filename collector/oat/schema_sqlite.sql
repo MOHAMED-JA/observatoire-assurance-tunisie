@@ -1,0 +1,201 @@
+-- Observatoire Assurance Tunisie — schéma SQLite (base versionnée dans le dépôt).
+-- Même modèle que db/schema.sql (PostgreSQL) : migration possible vers Supabase sans changer le collecteur.
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS sources (
+  id TEXT PRIMARY KEY,
+  nom TEXT NOT NULL,
+  url TEXT NOT NULL,
+  type TEXT NOT NULL CHECK (type IN ('html','pdf','xlsx','csv','api','rss')),
+  frequence TEXT NOT NULL,
+  statut TEXT NOT NULL DEFAULT 'inconnu' CHECK (statut IN ('ok','degrade','en_panne','bloquee','inconnu')),
+  derniere_verification TEXT,
+  dernier_succes TEXT,
+  derniere_publication TEXT,
+  echecs_consecutifs INTEGER NOT NULL DEFAULT 0,
+  dernier_message TEXT,
+  notes TEXT
+);
+
+CREATE TABLE IF NOT EXISTS companies (
+  id INTEGER PRIMARY KEY,
+  nom TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  sigle TEXT,
+  code_bvmt TEXT UNIQUE,
+  type TEXT CHECK (type IN ('vie','non_vie','mixte','reassurance')),
+  cotee INTEGER,                         -- NULL = non vérifié
+  cotee_source_id TEXT REFERENCES sources(id),
+  cotee_verifiee_le TEXT,
+  alias TEXT NOT NULL DEFAULT '[]',      -- JSON
+  actif INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS indicators (
+  id INTEGER PRIMARY KEY,
+  code TEXT NOT NULL UNIQUE,
+  libelle_fr TEXT NOT NULL,
+  libelle_ar TEXT NOT NULL,
+  unite TEXT NOT NULL,
+  frequence TEXT NOT NULL,
+  famille TEXT NOT NULL,
+  branche TEXT,
+  definition TEXT NOT NULL,
+  borne_min REAL,
+  borne_max REAL,
+  variation_max REAL
+);
+
+CREATE TABLE IF NOT EXISTS raw_documents (
+  id INTEGER PRIMARY KEY,
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  url TEXT NOT NULL,
+  sha256 TEXT NOT NULL UNIQUE,
+  content_type TEXT,
+  taille_octets INTEGER,
+  chemin_stockage TEXT,                  -- NULL si seule l'empreinte est conservée
+  date_publication TEXT,
+  date_collecte TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS http_cache (
+  url TEXT PRIMARY KEY,
+  etag TEXT,
+  last_modified TEXT,
+  sha256 TEXT,
+  maj_le TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS collection_runs (
+  id INTEGER PRIMARY KEY,
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  debut TEXT NOT NULL,
+  fin TEXT,
+  statut TEXT NOT NULL CHECK (statut IN ('en_cours','succes','rien_de_neuf','partiel','echec')),
+  lignes_ajoutees INTEGER NOT NULL DEFAULT 0,
+  lignes_quarantaine INTEGER NOT NULL DEFAULT 0,
+  erreurs TEXT NOT NULL DEFAULT '[]',
+  version_collecteur TEXT
+);
+
+CREATE TABLE IF NOT EXISTS observations (
+  id INTEGER PRIMARY KEY,
+  indicator_id INTEGER NOT NULL REFERENCES indicators(id),
+  company_id INTEGER REFERENCES companies(id),
+  periode TEXT NOT NULL,
+  periode_debut TEXT NOT NULL,
+  periode_fin TEXT NOT NULL,
+  valeur TEXT NOT NULL,                  -- décimal exact stocké en texte
+  devise TEXT DEFAULT 'TND',
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  raw_document_id INTEGER REFERENCES raw_documents(id),
+  url_document TEXT NOT NULL,
+  page_document INTEGER,
+  date_publication TEXT,
+  date_collecte TEXT NOT NULL,
+  hash_brut TEXT NOT NULL,
+  run_id INTEGER REFERENCES collection_runs(id),
+  version INTEGER NOT NULL DEFAULT 1,
+  remplace_par INTEGER REFERENCES observations(id),
+  est_courante INTEGER NOT NULL DEFAULT 1
+);
+CREATE UNIQUE INDEX IF NOT EXISTS observations_uq
+  ON observations (indicator_id, IFNULL(company_id, 0), periode, source_id) WHERE est_courante = 1;
+
+CREATE TABLE IF NOT EXISTS rates (
+  id INTEGER PRIMARY KEY,
+  code TEXT NOT NULL,
+  date TEXT NOT NULL,
+  valeur TEXT NOT NULL,
+  unite TEXT NOT NULL,
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  url_document TEXT NOT NULL,
+  date_publication TEXT,
+  date_collecte TEXT NOT NULL,
+  hash_brut TEXT NOT NULL,
+  run_id INTEGER REFERENCES collection_runs(id),
+  version INTEGER NOT NULL DEFAULT 1,
+  remplace_par INTEGER REFERENCES rates(id),
+  est_courante INTEGER NOT NULL DEFAULT 1
+);
+CREATE UNIQUE INDEX IF NOT EXISTS rates_uq ON rates (code, date, source_id) WHERE est_courante = 1;
+
+CREATE TABLE IF NOT EXISTS stock_quotes (
+  company_id INTEGER NOT NULL REFERENCES companies(id),
+  date TEXT NOT NULL,
+  ouverture TEXT, cloture TEXT NOT NULL, plus_haut TEXT, plus_bas TEXT,
+  volume INTEGER, capitaux TEXT, capitalisation TEXT,
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  url_document TEXT NOT NULL,
+  date_collecte TEXT NOT NULL,
+  hash_brut TEXT NOT NULL,
+  PRIMARY KEY (company_id, date, source_id)
+);
+
+CREATE TABLE IF NOT EXISTS index_quotes (
+  code TEXT NOT NULL, date TEXT NOT NULL, valeur TEXT NOT NULL,
+  source_id TEXT NOT NULL REFERENCES sources(id), url_document TEXT NOT NULL, date_collecte TEXT NOT NULL,
+  PRIMARY KEY (code, date, source_id)
+);
+
+CREATE TABLE IF NOT EXISTS quarantine (
+  id INTEGER PRIMARY KEY,
+  cible TEXT NOT NULL CHECK (cible IN ('observations','stock_quotes','rates')),
+  payload TEXT NOT NULL,
+  motif TEXT NOT NULL,
+  details TEXT,
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  run_id INTEGER REFERENCES collection_runs(id),
+  cree_le TEXT NOT NULL,
+  decision TEXT CHECK (decision IN ('publiee','rejetee')),
+  decision_le TEXT,
+  decision_par TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS quarantine_uq ON quarantine (cible, payload) WHERE decision IS NULL;
+
+CREATE TABLE IF NOT EXISTS news (
+  id INTEGER PRIMARY KEY,
+  titre TEXT NOT NULL,
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  url TEXT NOT NULL UNIQUE,
+  date TEXT,
+  categorie TEXT NOT NULL CHECK (categorie IN ('actualite','reglementation','publication','marche')),
+  langue TEXT NOT NULL DEFAULT 'fr',
+  date_collecte TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS audit_log (
+  id INTEGER PRIMARY KEY,
+  table_name TEXT NOT NULL,
+  operation TEXT NOT NULL,
+  row_id INTEGER,
+  avant TEXT,
+  apres TEXT,
+  le TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+
+-- Aucune suppression silencieuse
+CREATE TRIGGER IF NOT EXISTS rates_no_delete BEFORE DELETE ON rates
+BEGIN SELECT RAISE(ABORT, 'Suppression interdite sur rates : utiliser une révision'); END;
+CREATE TRIGGER IF NOT EXISTS observations_no_delete BEFORE DELETE ON observations
+BEGIN SELECT RAISE(ABORT, 'Suppression interdite sur observations : utiliser une révision'); END;
+CREATE TRIGGER IF NOT EXISTS raw_documents_no_delete BEFORE DELETE ON raw_documents
+BEGIN SELECT RAISE(ABORT, 'Suppression interdite sur raw_documents'); END;
+CREATE TRIGGER IF NOT EXISTS collection_runs_no_delete BEFORE DELETE ON collection_runs
+BEGIN SELECT RAISE(ABORT, 'Suppression interdite sur collection_runs'); END;
+CREATE TRIGGER IF NOT EXISTS stock_quotes_no_delete BEFORE DELETE ON stock_quotes
+BEGIN SELECT RAISE(ABORT, 'Suppression interdite sur stock_quotes'); END;
+
+CREATE TRIGGER IF NOT EXISTS rates_audit AFTER UPDATE ON rates
+BEGIN
+  INSERT INTO audit_log(table_name, operation, row_id, avant, apres)
+  VALUES ('rates', 'UPDATE', OLD.id,
+          json_object('valeur', OLD.valeur, 'est_courante', OLD.est_courante, 'remplace_par', OLD.remplace_par),
+          json_object('valeur', NEW.valeur, 'est_courante', NEW.est_courante, 'remplace_par', NEW.remplace_par));
+END;
+CREATE TRIGGER IF NOT EXISTS observations_audit AFTER UPDATE ON observations
+BEGIN
+  INSERT INTO audit_log(table_name, operation, row_id, avant, apres)
+  VALUES ('observations', 'UPDATE', OLD.id,
+          json_object('valeur', OLD.valeur, 'est_courante', OLD.est_courante),
+          json_object('valeur', NEW.valeur, 'est_courante', NEW.est_courante));
+END;
