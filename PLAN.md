@@ -1,0 +1,163 @@
+# PLAN — Observatoire Assurance Tunisie
+
+Statut : **Phase 1 (cadrage) terminée, en attente de validation.**
+Date : 6 décembre 2026. Sources vérifiées en direct : voir [docs/SOURCES.md](docs/SOURCES.md).
+
+---
+
+## 1. Constat principal de la vérification
+
+| Famille | Source | Accès depuis un serveur étranger | Conséquence |
+|---|---|---|---|
+| Taux, change | BCT | ✅ HTML stable, historique depuis 1987 | Phase 2 faisable telle quelle |
+| Activité trimestrielle | CMF | ✅ liste filtrable + PDF texte | Phase 3 faisable (un parseur par émetteur) |
+| Marché annuel | CGA | ✅ tableaux HTML 2021–2025 | Phase 3 faisable, historique 5 ans immédiat |
+| Marché annuel | FTUSA | ✅ PDF annuel | Source de recoupement |
+| Inflation, PIB | INS | ✅ XLSX / PDF | Phase 2/3 |
+| **Cours de Bourse** | **BVMT** | ❌ **connexion coupée (géoblocage probable)** | **Décision nécessaire, voir § 7** |
+| Bourse (secondaire) | ilboursa | ❌ défi Cloudflare | Écartée (pas de contournement) |
+
+**Le seul vrai blocage concerne la Bourse** (cours, liste dynamique des assureurs cotés, TUNINDEX).
+
+## 2. Architecture
+
+```
+                 ┌──────────────── GitHub Actions (cron 05:00 UTC et 17:30 UTC) ───────────────┐
+ BCT  ─┐         │  collector/ (Python 3.12)                                                  │
+ CMF  ─┤  HTTP   │   fetch (httpx, cache ETag, délai 10 s) → raw_documents (SHA-256)          │
+ CGA  ─┼────────▶│   parse (selectolax / pdfplumber / pandas) → modèles pydantic              │
+ INS  ─┤         │   validate (bornes, variations, sommes) → observations | quarantine        │
+ FTUSA ┘         │   notify (Telegram) en cas d'échec, de changement de structure ou d'anomalie│
+                 └───────────────┬─────────────────────────────────────────────────────────────┘
+                                 │ SQL (rôle service, secret GitHub)
+                                 ▼
+                        Supabase PostgreSQL (+ Storage pour les PDF bruts)
+                                 │ vues publiques en lecture seule (RLS)
+                                 ▼
+                 Next.js (App Router, ISR) sur Vercel ◀── POST /api/revalidate (jeton secret) en fin de collecte
+                 FR / AR (RTL) · ECharts · export CSV/XLSX
+```
+
+Choix argumentés :
+- **Python + GitHub Actions** : gratuit, journaux conservés, lancement manuel (`workflow_dispatch`).
+- **Supabase** : PostgreSQL complet (contraintes, déclencheurs anti-suppression, RLS), formule gratuite de 500 Mo, largement suffisante (estimation inférieure à 50 Mo de données sur 5 ans). Les PDF bruts vont dans Supabase Storage (1 Go gratuit). Les gros PDF (FTUSA, 12 Mo) ne gardent que leur empreinte et leur URL.
+  *Plan B* : SQLite versionné dans le dépôt + export JSON statique pour le front.
+- **Next.js ISR sur Vercel** : pages statiques, donc Lighthouse élevé. La revalidation est déclenchée à la demande par le collecteur.
+- **ECharts** plutôt que Recharts : meilleur support RTL, base 100, zoom temporel, export d'image, rendu canvas performant sur mobile.
+- **Pas de playwright au départ** : toutes les sources accessibles sont en HTML statique ou en PDF. On l'ajoutera seulement si une source le rend indispensable.
+
+## 3. Arborescence prévue
+
+```
+observatoire-assurance-tunisie/
+├── PLAN.md  README.md
+├── docs/  SOURCES.md  RUNBOOK.md (ph.5)  METHODOLOGIE.md (ph.4)
+├── db/    schema.sql  migrations/  seed/ (indicateurs, sources, sans valeurs)
+├── collector/
+│   ├── pyproject.toml            (uv, ruff, mypy, pytest)
+│   ├── oat/core/                 http.py (délai, cache, UA) · storage.py · runs.py · notify.py
+│   ├── oat/sources/              bct.py · cmf_indicateurs.py · cga.py · ins.py · ftusa.py · news.py
+│   ├── oat/parsers/cmf/          un gabarit par émetteur (star.py, astree.py…)
+│   ├── oat/quality/              validation.py · anomalies.py · coherence.py
+│   └── tests/ fixtures/ (vrais fichiers enregistrés, datés) · unit/ · contract/ · integration/
+├── web/                          Next.js + Tailwind + shadcn/ui + next-intl
+│   └── tests/e2e/                Playwright (mobile et desktop)
+└── .github/workflows/            ci.yml · collect-daily.yml · collect-periodic.yml
+```
+
+Le dépôt actuel contient un autre projet (plugin « choix-modele »). L'observatoire est isolé dans ce sous-dossier. **À décider : dépôt dédié ?** (voir § 9).
+
+## 4. Schéma de données
+
+Fichier : [db/schema.sql](db/schema.sql). **Testé sur PostgreSQL 16** : application sans erreur, contrainte d'unicité, suppression bloquée, journal d'audit.
+
+Tables du cahier des charges : `sources`, `companies`, `indicators`, `observations`, `stock_quotes`, `rates`, `collection_runs`, `news`.
+Ajouts justifiés :
+- `raw_documents` : empreinte SHA-256 et stockage du document brut, pour rejouer une extraction.
+- `quarantine` : valeurs suspectes, invisibles du public jusqu'à décision.
+- `index_quotes` : TUNINDEX et indice sectoriel, nécessaires au graphique base 100.
+- `audit_log` + déclencheurs : toute modification est journalisée et toute suppression est refusée. Une révision de la source crée une nouvelle version (`version`, `remplace_par`, `est_courante`).
+- `companies.alias` : la même société s'écrit différemment selon la source (« BNA Assurances » au CMF, « BNA ASSURANCE » à la CGA).
+- `periode_debut` / `periode_fin` en plus de `periode` : il faut distinguer **trimestre isolé** et **cumul annuel**, que les PDF CMF donnent tous les deux.
+
+Unicité : `(indicateur, société, période, source)` sur la version courante.
+
+## 5. Indicateurs et calculs (premier jet)
+
+| Code | Libellé | Source | Fréquence |
+|---|---|---|---|
+| `primes_emises_trim` / `_cumul` (par branche) | Primes émises nettes d'annulations | CMF | Trimestrielle |
+| `primes_acquises`, `primes_cedees`, `commissions` | — | CMF | Trimestrielle |
+| `sinistres_regles` (par branche), `nb_sinistres_declares` | — | CMF | Trimestrielle |
+| `produits_financiers`, `placements` | — | CMF | Trimestrielle |
+| `primes_nettes_marche` (par branche) | CA du marché | CGA id=53 | Annuelle |
+| `primes_nettes_societe` | CA par compagnie | CGA id=139 | Annuelle |
+| `sinistres_payes_marche`, `charges_techniques` | — | CGA id=54, 57 | Annuelle |
+| `provisions_techniques` | — | FTUSA, CGA | Annuelle |
+| `taux_directeur`, `tm_jour`, `tmm` | — | BCT | Quotidienne / mensuelle |
+| `fx_eur`, `fx_usd` | Cours moyen interbancaire | BCT | Quotidienne |
+| `ipc_glissement` | Inflation sur un an | INS | Mensuelle |
+
+**Indicateurs calculés** (toujours recalculés, jamais saisis à la main) :
+- Croissance = (N / N-1) − 1
+- Part de marché = primes société / primes marché (même source, même année)
+- **HHI** = Σ (part de marché en %)², sur les sociétés d'assurance directe résidentes (CGA id=139)
+- Ratio sinistres réglés / primes émises (approximation affichée comme telle : la vraie sinistralité comptable demande les provisions)
+- Cession = primes cédées / primes émises
+- Performance depuis le 1er janvier et base 100 (si les cours sont disponibles)
+
+La page Méthodologie précisera chaque formule et ses limites. Par exemple, « sinistres réglés » n'est pas « charge de sinistres ».
+
+## 6. Qualité des données
+
+1. **Validation pydantic** : types, unité attendue, bornes par indicateur (`indicators.borne_min/max`).
+2. **Anomalies → quarantaine** : variation supérieure à 50 % d'une période à l'autre (seuil réglable par indicateur), valeur négative impossible, doublon avec une valeur différente, période manquante dans une série.
+3. **Cohérence** : somme des branches = total (tolérance 0,5 % ou ± 1 unité d'arrondi). Cumul T3 = cumul T2 + trimestre T3. Le total du marché CGA est recoupé avec la FTUSA.
+4. **Tests de contrat** : chaque source a une « signature » (en-têtes de colonnes, libellés attendus). Si la signature change → statut `degrade`, alerte Telegram « structure modifiée », aucune donnée publiée.
+5. **Traçabilité** : chaque valeur affichée porte une info-bulle avec la source, un lien vers le document, la page, la date de publication et la date de collecte.
+
+## 7. Risques et décisions à prendre
+
+### R1 — BVMT inaccessible depuis l'étranger (bloquant pour la page Bourse)
+Constat : la connexion TLS est réinitialisée à chaque essai (voir SOURCES.md § S4). Options :
+
+| Option | Coût | Fiabilité | Remarque |
+|---|---|---|---|
+| **A. Runner auto-hébergé en Tunisie** (PC, Raspberry Pi ou petit VPS tunisien) qui exécute le même workflow GitHub | 0 € sur matériel existant, ou ~10–20 TND/mois en VPS | Bonne | **Recommandé**. Il faut d'abord vérifier que la BVMT répond depuis une IP tunisienne (test d'une minute de ton côté). |
+| B. Import manuel assisté | 0 € | Dépend d'une personne | Script local qui télécharge et pousse les données. Contraire au critère « 7 jours sans intervention ». |
+| C. Fournisseur de données agréé (API payante) | Payant | Bonne | Nécessite ton accord (règle n° 4). |
+| D. Page Bourse en « non disponible » au lancement | 0 € | — | Le reste du site fonctionne. Repli possible pendant A. |
+
+En attendant, la **liste des assureurs** est construite dynamiquement à partir du **CMF** (émetteurs du secteur assurance qui publient des indicateurs trimestriels, donc faisant appel public à l'épargne) et de la **CGA** (référentiel complet). L'attribut « coté » reste `null` (« non vérifié ») tant que la BVMT n'est pas lue. Il n'est jamais codé en dur.
+
+### R2 — Formats PDF hétérogènes (CMF)
+Un gabarit par émetteur, des fixtures réelles, et un test de contrat par émetteur. Un PDF non reconnu → alerte, pas de publication.
+
+### R3 — Sites lents ou indisponibles (BCT : robots.txt en 503)
+Nouvelle tentative avec attente croissante (3 essais). Au-delà, statut orange, puis rouge après 2 jours de bourse sans succès.
+
+### R4 — Conditions d'utilisation non publiées (BCT, CGA, BVMT)
+On cite systématiquement la source. Suggestion : un courriel de courtoisie aux institutions pour les informer du projet (à ta discrétion).
+
+### R5 — Limites de la formule gratuite Supabase
+Les projets inactifs sont mis en pause après 7 jours sans requête. La collecte quotidienne suffit à les garder actifs.
+
+## 8. Étapes et livrables
+
+| Phase | Contenu | Critère de sortie |
+|---|---|---|
+| **1 — Cadrage** ✅ | PLAN.md, SOURCES.md, schema.sql testé | Ta validation |
+| **2 — Collecte quotidienne** | Socle collecteur (HTTP poli, stockage brut, exécutions, Telegram), BCT (taux directeur, TM, TMM, change), IPC INS, workflows cron 05:00 et 17:30 UTC + manuel, CI (ruff, mypy, pytest). BVMT selon la décision R1. | 3 jours de collecte verte, couverture ≥ 80 % |
+| **3 — Collecte périodique** | CMF trimestriel (7 émetteurs + nouveaux détectés), CGA annuel (5 ans), FTUSA, veille (CGA, FTUSA, RSS BCT). Reprise de l'historique. | Sommes cohérentes, historique 2021–2026 chargé |
+| **4 — Front-end** | Accueil KPI, Marché, Compagnies (+ comparateur 2 à 5), Bourse, Taux et macro, Veille, filtres, export CSV/XLSX, FR/AR RTL, bandeau de fraîcheur, Méthodologie | Parcours e2e verts |
+| **5 — Qualité et déploiement** | Tests e2e mobile/desktop, Lighthouse ≥ 90, WCAG AA, pages légales (loi organique 2004-63), RUNBOOK.md, mise en ligne | 7 jours consécutifs sans intervention |
+
+Horaires cron : 06:00 Tunis = **05:00 UTC** ; 18:30 Tunis = **17:30 UTC** (la Tunisie est en UTC+1 toute l'année).
+
+## 9. Ce dont j'ai besoin de ta part
+
+1. **Validation de ce plan** (ou corrections).
+2. **BVMT (R1)** : option A (runner tunisien), B, C ou D ? Si A : peux-tu tester `https://www.bvmt.com.tn` depuis une connexion tunisienne ?
+3. **Comptes gratuits à créer** (règle n° 4, je ne crée rien sans ton accord) : Supabase, Vercel, bot Telegram (via @BotFather). Je fournirai la procédure ; les secrets iront uniquement dans les secrets GitHub.
+4. **Dépôt** : garder ce sous-dossier ou créer un dépôt dédié `observatoire-assurance-tunisie` (privé) ?
+5. **Contact** pour le user-agent et les mentions légales (adresse e-mail publique du projet).
