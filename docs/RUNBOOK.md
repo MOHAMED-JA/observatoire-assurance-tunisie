@@ -38,6 +38,20 @@ jour. Une valeur absente des JSON s'affiche « non disponible » avec la date de
 Si un test e2e échoue après une collecte, comparer d'abord les JSON (`git diff data/public`) : les tests
 lisent les valeurs attendues dans ces mêmes fichiers, un échec signale donc un problème d'affichage.
 
+## Publication du site
+
+`deploy.yml` se déclenche à la fin de chaque collecte réussie, à chaque modification de `web/` ou de
+`data/public/` sur `main`, et à la main (onglet Actions → « Publication du site » → Run workflow). Il :
+1. construit le site et lance les tests de bout en bout sur les données du jour ;
+2. reconstruit le site sous le sous-chemin de GitHub Pages et vérifie qu'aucun lien n'en sort ;
+3. publie sur https://mohamed-ja.github.io/observatoire-assurance-tunisie/
+
+Si les tests échouent, rien n'est publié : la version précédente reste en ligne. Le rapport Playwright est
+joint au run (artefact `rapport-e2e-publication`).
+
+Prérequis (une seule fois, par le propriétaire, dans les réglages du dépôt) : dépôt public, et
+Settings → Pages → Source : « GitHub Actions ». Tant que ce n'est pas fait, l'étape `configure-pages` échoue.
+
 ## Que faire si…
 
 ### 🟠 « structure modifiée » (StructureChanged)

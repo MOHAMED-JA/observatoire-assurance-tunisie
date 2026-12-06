@@ -226,3 +226,20 @@ est remplacé par des boutons radio segmentés (meilleure accessibilité au clav
 celui des changes ne s'affichent qu'à partir de 5 points, avec un message sinon. La publication automatique
 (build après collecte puis déploiement) attend la décision d'hébergement de la phase 5.
 
+## 12. Phase 5 — hébergement (6 décembre 2026)
+
+**Décision du propriétaire : option 1**, dépôt public et GitHub Pages (gratuit, aucun compte supplémentaire).
+Avant le passage en public, l'historique git a été vérifié : aucun secret, aucune donnée personnelle (commits
+signés avec des adresses `noreply`).
+
+- `deploy.yml` : après chaque collecte réussie, construction, tests e2e sur les données du jour, puis
+  construction sous `/observatoire-assurance-tunisie/` et publication. Un jour de données défectueuses ne
+  casse donc pas le site en ligne.
+- `scripts/check-base-path.mjs` vérifie les liens du site publié ; `BASE_PATH` permet de servir le site
+  localement sous le même sous-chemin.
+- Mentions légales : hébergeur GitHub Pages, contact par ticket sur le dépôt (aucun nom publié sans accord).
+- L'étape « Revalidation » de `collect.yml` (prévue pour Vercel) est retirée.
+
+Le passage en public et l'activation de Pages sont des réglages du dépôt que la session ne peut pas modifier :
+ils restent à faire par le propriétaire.
+
