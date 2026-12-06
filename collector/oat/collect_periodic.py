@@ -14,7 +14,7 @@ from oat.sources.cmf import Publication
 log = logging.getLogger("oat")
 
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
-CMF_PARSER_VERSION = 1
+CMF_PARSER_VERSION = 2
 
 
 @dataclass
@@ -35,6 +35,7 @@ class PeriodicCollector(Collector):
                 pubs.extend(p for p in found if since_year is None or p.annee >= since_year)
                 if since_year is not None and all(p.annee < since_year for p in found):
                     break
+            pubs = list({p.url_pdf: p for p in pubs}.values())  # la liste du CMF répète parfois un PDF
             todo = []
             for p in pubs:
                 known = store.cmf_document(p.url_pdf)

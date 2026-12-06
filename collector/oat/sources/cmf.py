@@ -141,7 +141,8 @@ _NUM = re.compile(r"^-?\(?\d{1,3}(?:[  ]\d{3})*(?:,\d+)?\)?$|^-$")
 def detect_unit_factor(text: str) -> Decimal:
     """Facteur pour convertir en milliers de dinars (kTND)."""
     sq = squash(text[:6000])
-    if re.search(r"1000dinars|1000dt|milledinars|milliersdedinars|enkdt|kdt|ktnd|enmilliersde", sq):
+    # « (Unité : 1000 | dinars) » : libellé coupé sur deux lignes d'un en-tête de tableau
+    if re.search(r"1000dinars|1000dt|milledinars|milliersdedinars|enkdt|kdt|ktnd|enmilliersde|unite1000", sq):
         return Decimal(1)
     if re.search(r"endt|entnd|endinars|\btnd\b", sq) or re.search(r"\b(TND|DT)\b", text[:6000]):
         return Decimal("0.001")

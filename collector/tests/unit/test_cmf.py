@@ -117,3 +117,15 @@ def test_map_columns_q1_and_q4() -> None:
     assert ("2026", date(2026, 1, 1), date(2026, 12, 31), Decimal(2)) in q4
     with pytest.raises(StructureChanged, match="disposition"):
         cmf._map_columns([Decimal(1)] * 2, 2, 2026, 3, True)
+
+
+def test_unit_split_over_two_lines_maghrebia_vie_2024() -> None:
+    # Vraie publication : « (Unité : 1000 » et « dinars) » sont sur deux lignes de l'en-tête.
+    text = text_of("indic_1trim24_assurances_mag_vie.pdf")
+    assert cmf.detect_unit_factor(text) == Decimal(1)
+    r = cmf.parse_report(text, 2024, 1)
+    assert r.sections_suspectes == {}
+    assert total(r, "primes_emises", "2024-T1") == Decimal("31743")
+    epargne = next(c.valeur for c in r.cells if c.indicateur == "primes_emises" and c.branche == "vie_epargne"
+                   and c.periode == "2024-T1")
+    assert epargne == Decimal("23557")
