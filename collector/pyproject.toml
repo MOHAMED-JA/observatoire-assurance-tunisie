@@ -41,6 +41,7 @@ strict = true
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
+filterwarnings = ["ignore::bs4.XMLParsedAsHTMLWarning"]
 testpaths = ["tests"]
 addopts = "--cov=oat --cov-report=term-missing --cov-fail-under=80"
 markers = ["live: appelle les vraies sources (désactivé par défaut)"]
