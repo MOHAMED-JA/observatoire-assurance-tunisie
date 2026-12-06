@@ -155,3 +155,42 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 
 - **06/12/2026, première collecte réelle** : BCT (4 pages) ✅, INS ✅, BVMT ❌ (*Connection reset by peer*, statut `bloquee`).
 - La BVMT est retestée à chaque passage. Un ticket « BVMT accessible » s'ouvrira dès qu'elle répondra depuis le runner GitHub.
+
+## Suivi de la phase 3 (CMF, CGA, FTUSA)
+
+- **CMF (S7)** : la liste est lue page par page (13 pages) ; les URL des PDF ne sont jamais devinées.
+  - Le parseur est générique et piloté par un vocabulaire : sections (primes émises, acquises, cédées,
+    commissions, sinistres réglés, charges de sinistres, nombre de sinistres déclarés, produits des placements),
+    branches, unité (« DT » → ×0,001 ; « KDT » / « 1000 dinars » → ×1, tout est stocké en milliers de dinars).
+  - L'ordre des colonnes se lit sur la première ligne d'en-tête qui cite N et N-1 : **Tunis Ré publie N-1 avant
+    N**. Dispositions prises en charge : 5 colonnes (trimestre N, N-1, cumul N, N-1, exercice N-1), 4 colonnes,
+    et 3 colonnes au premier trimestre.
+  - Au T4, le cumul vaut l'exercice : il est aussi enregistré comme valeur annuelle.
+  - Contrôle : pour chaque indicateur et période, somme des branches élémentaires = total (tolérance 0,5 %).
+  - Les 7 rapports du T3 2026 sont lus sans écart de somme. Recoupement : STAR, primes émises 2025 =
+    484 114 kDT (CMF, brutes) contre 482,8 MD de primes nettes (CGA).
+  - **Reprise de l'historique (06/12/2026)** : 150 publications de 8 sociétés (AMI Assurances, Assurances
+    Maghrebia, Maghrebia Vie, Astrée, BH Assurance, BNA Assurances, STAR, Tunis Ré), T1 2021 → T3 2026.
+    96 lues sans réserve ; 46 partielles (au moins une section en quarantaine : somme des branches ≠ total,
+    ou ligne au nombre de colonnes inattendu, souvent un libellé coupé sur deux lignes) ; 8 refusées car le
+    PDF n'indique aucune unité (BH T1 2021 et T2 2022, AMI T4 2021 à T2 2022, Maghrebia Vie T2 et T3 2025,
+    STAR T3 2025 où seule la note « faits saillants » est publiée). L'unité n'est jamais déduite des montants.
+  - Deux PDF Maghrebia Vie (T1 et T2 2024) coupent « (Unité : 1000 / dinars) » sur deux lignes : reconnus
+    depuis la version 2 du parseur.
+  - La liste du CMF répète parfois le même PDF : dédoublonnage par URL.
+- **CGA (S9)** : pages `id=53` (primes nettes), `id=54` (indemnisations), `id=57` (charges techniques),
+  12 branches sur 2021–2025, et `id=139` (primes par société, 2024–2025, 24 entreprises).
+  - Le tableau par société sert de référentiel : nom, spécialité (vie, non-vie, multibranche, réassurance).
+    Les noms CMF, CGA et BVMT sont rapprochés par une clé normalisée (« BNA Assurances » = « BNA ASSURANCE »,
+    « TUNIS - RE » = « TUNIS RE »).
+  - Écart réel détecté le 06/12/2026 : « TOTAL 1 » 2025 de `id=139` = 3 819,6 MD, alors que la somme des
+    sociétés d'assurance directe donne 4 242,6 MD, soit exactement le total de `id=53`. Le total est mis en
+    quarantaine ; les valeurs par société sont publiées.
+  - Parts de marché et indice HHI : calculés par l'observatoire sur les primes nettes des entreprises
+    d'assurance directe (réassurance exclue). Ce sont des indicateurs dérivés, présentés comme tels.
+- **FTUSA (S10)** : veille seulement. La page « rapports-annuels » est lue chaque jour ; un nouveau rapport
+  déclenche une information. Les liens sont des images sans texte : l'année se lit dans le nom du fichier
+  (`Rapport-FTUSA-2025.pdf`, `LASSURANCE-TUNISIENNE-EN-2019.pdf`…). Les rapports (plus de 10 Mo) ne sont pas
+  extraits automatiquement : ils servent au recoupement manuel.
+- **Reportés** : les autres pages CGA (`id=58`, `61`, `116–120`, `199–202`), les états financiers annuels
+  (S8) et les actualités CGA / FTUSA. Ils seront ajoutés si la phase 4 en a besoin.

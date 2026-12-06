@@ -148,7 +148,7 @@ Les projets inactifs sont mis en pause après 7 jours sans requête. La collecte
 |---|---|---|
 | **1 — Cadrage** ✅ | PLAN.md, SOURCES.md, schema.sql testé | Validée |
 | **2 — Collecte quotidienne** ✅ code livré | Socle collecteur (HTTP poli, stockage brut, exécutions, alertes), BCT (taux directeur, TM, TMM, change), IPC INS, workflows cron 05:00 et 17:30 UTC + manuel, CI (ruff, mypy, pytest). BVMT selon la décision R1. | 3 jours de collecte verte, couverture ≥ 80 % |
-| **3 — Collecte périodique** | CMF trimestriel (7 émetteurs + nouveaux détectés), CGA annuel (5 ans), FTUSA, veille (CGA, FTUSA, RSS BCT). Reprise de l'historique. | Sommes cohérentes, historique 2021–2026 chargé |
+| **3 — Collecte périodique** ✅ code livré | CMF trimestriel (7 émetteurs + nouveaux détectés), CGA annuel (5 ans), FTUSA, veille (CGA, FTUSA, RSS BCT). Reprise de l'historique. | Sommes cohérentes, historique 2021–2026 chargé |
 | **4 — Front-end** | Accueil KPI, Marché, Compagnies (+ comparateur 2 à 5), Bourse, Taux et macro, Veille, filtres, export CSV/XLSX, FR/AR RTL, bandeau de fraîcheur, Méthodologie | Parcours e2e verts |
 | **5 — Qualité et déploiement** | Tests e2e mobile/desktop, Lighthouse ≥ 90, WCAG AA, pages légales (loi organique 2004-63), RUNBOOK.md, mise en ligne | 7 jours consécutifs sans intervention |
 
@@ -167,3 +167,17 @@ Le propriétaire a délégué toutes les décisions techniques, sans création d
 | Contact | User-agent sans adresse e-mail | Projet personnel, aucun envoi de message |
 | Hébergement du site | Décidé en phase 4/5 (GitHub Pages ou Vercel) | Dépend du dépôt final |
 
+
+## 10. Phase 3 — ce qui est livré (6 décembre 2026)
+
+| Élément | État |
+|---|---|
+| CMF : liste + PDF trimestriels, parseur générique (unités, ordre des colonnes, 3/4/5 colonnes) | ✅ 7 émetteurs du T3 2026 lus sans écart |
+| CMF : reprise de l'historique depuis 2021 (`oat backfill cmf`) | ✅ voir README |
+| CGA : primes, indemnisations, charges par branche (2021–2025) ; primes par société | ✅ |
+| Référentiel des sociétés (clé normalisée CMF / CGA / BVMT) | ✅ 24 entreprises |
+| Indicateurs dérivés : parts de marché, HHI (assurance directe) | ✅ |
+| Versionnage : un document ancien ne remplace jamais une valeur plus récente | ✅ |
+| FTUSA : veille des rapports annuels | ✅ (extraction des chiffres : manuelle, recoupement) |
+| Export `companies.json`, `market.json`, `activity.json`, `news.json` | ✅ |
+| Actualités CGA / BCT, autres pages CGA, états financiers annuels | reporté (selon besoins de la phase 4) |

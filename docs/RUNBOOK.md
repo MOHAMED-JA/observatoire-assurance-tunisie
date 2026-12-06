@@ -17,7 +17,8 @@ Version phase 2. Il sera complété en phase 5.
 
 ```bash
 cd collector && python -m venv .venv && . .venv/bin/activate && pip install -e ".[dev]"
-oat collect daily     # collecte réelle
+oat collect daily     # collecte réelle (BCT, INS, sonde BVMT, CGA, CMF, veille FTUSA)
+oat backfill cmf --depuis 2021 --pages 13   # reprise de l'historique CMF (≈ 35 min, 10 s par requête)
 oat status            # statut de chaque source
 oat export            # régénère data/public/*.json
 pytest -q             # tests (fichiers réels enregistrés, aucun appel réseau)
@@ -49,8 +50,27 @@ Une valeur sort de ses bornes, varie trop d'un coup, ou deux pages de la même s
 ### 🔵 « BVMT accessible »
 Bonne nouvelle : la page est archivée dans `data/raw/bvmt/`. On peut écrire le parseur de cotations à partir de ce fichier.
 
+### 🟠 « document non reconnu » (CMF)
+Un PDF trimestriel n'a pas pu être lu (mise en page nouvelle, unité absente, PDF scanné). Il est noté `echec`
+dans la table `cmf_documents`, avec le motif ; aucune de ses valeurs n'est publiée.
+1. Récupérer le PDF (lien dans l'alerte) et le placer dans `collector/tests/fixtures/cmf/`.
+2. Adapter `oat/sources/cmf.py` (vocabulaire des sections ou des branches, disposition des colonnes) et ajouter
+   un test sur ce PDF.
+3. Incrémenter `CMF_PARSER_VERSION` dans `oat/collect_periodic.py` : au passage suivant, tous les documents en
+   `echec` lus avec une version plus ancienne sont relus automatiquement.
+
+### 🟡 « somme des branches ≠ total » (CMF, CGA)
+La section concernée d'un PDF CMF (ou la ligne d'un tableau CGA) va en quarantaine, le reste du document est
+publié (statut `partiel`). C'est souvent une société qui ne détaille qu'une partie de ses branches. Vérifier
+dans le PDF ; si le total publié est juste, l'accepter comme pour une quarantaine ordinaire.
+Écart connu : CGA, primes par société, « TOTAL 1 » 2025 publié 3 819,6 MD alors que la somme des sociétés
+d'assurance directe donne 4 242,6 MD (le total de la page « primes par branche »). Les valeurs par société sont
+publiées, le total erroné ne l'est pas.
+
 ### Révision d'une valeur par la source
-Elle est gérée automatiquement : l'ancienne ligne reste dans la base (`est_courante=0`, `remplace_par`) et la modification est consignée dans `audit_log`. Aucune suppression n'est possible : des déclencheurs SQL l'interdisent.
+Elle est gérée automatiquement (un rapport CMF du trimestre N corrige souvent la colonne N-1 du rapport
+précédent). Les documents sont traités dans l'ordre de publication, et une valeur tirée d'un document plus ancien
+ne remplace jamais la valeur courante. L'ancienne ligne reste dans la base (`est_courante=0`, `remplace_par`) et la modification est consignée dans `audit_log`. Aucune suppression n'est possible : des déclencheurs SQL l'interdisent.
 
 ## Points d'attention
 

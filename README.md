@@ -10,7 +10,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 |---|---|
 | 1 — Cadrage (plan, sources vérifiées, schéma) | ✅ |
 | 2 — Collecte quotidienne (BCT, INS, sonde BVMT, alertes, CI) | ✅ code livré, première collecte réelle le 06/12/2026 |
-| 3 — Collecte périodique (CMF, CGA, FTUSA) | à venir |
+| 3 — Collecte périodique (CMF, CGA, veille FTUSA) | ✅ code livré, historique CMF 2021–2026 chargé le 06/12/2026 |
 | 4 — Front-end FR/AR | à venir |
 | 5 — Qualité et déploiement | à venir |
 
@@ -23,7 +23,16 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | TMM (historique depuis janvier 2021) | BCT | mensuelle | idem |
 | EUR/TND, USD/TND (cours moyen interbancaire) | BCT | quotidienne | idem |
 | Inflation (glissement annuel et mensuel) | INS | mensuelle | idem |
+| Indicateurs d'activité par société (primes, sinistres, commissions, placements…) — 8 sociétés, T1 2021 à T3 2026 | CMF | trimestrielle | `data/public/activity.json` |
+| Primes, indemnisations, charges techniques du marché par branche (2021–2025) | CGA | annuelle | `data/public/market.json` |
+| Primes nettes par société (2024–2025), parts de marché, indice HHI (≈ 590 : marché peu concentré) | CGA (HHI calculé) | annuelle | idem |
+| Référentiel des sociétés (25) | CGA, CMF | — | `data/public/companies.json` |
+| Rapports annuels du marché | FTUSA | annuelle | `data/public/news.json` (veille) |
 | Cours de Bourse | BVMT | quotidienne | **non disponible** : site inaccessible depuis l'étranger, testé chaque jour |
+
+Reprise de l'historique CMF : 150 publications lues (T1 2021 → T3 2026) ; 96 sans réserve, 46 partielles (une
+section mise en quarantaine car la somme des branches ne donne pas le total publié), 8 refusées parce que le PDF
+n'indique aucune unité (on ne la devine pas). Détail : [docs/SOURCES.md](docs/SOURCES.md).
 
 Chaque valeur exportée porte : source, URL du document, date de publication, date de collecte et empreinte SHA-256 du document brut.
 
@@ -32,7 +41,7 @@ Chaque valeur exportée porte : source, URL du document, date de publication, da
 ```
 collector/        collecteur Python 3.12 (httpx, BeautifulSoup, openpyxl, pydantic)
   oat/            code : http poli, base, parseurs, qualité, alertes, export
-  tests/          72 tests sur de vrais fichiers enregistrés (couverture 98 %)
+  tests/          121 tests sur de vrais fichiers enregistrés (couverture 96 %)
 data/
   oat.sqlite      base versionnée (historique conservé, suppression interdite)
   raw/            documents bruts compressés (pour rejouer une extraction)
@@ -50,6 +59,7 @@ python3.12 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 pytest -q              # tests hors réseau
 oat collect daily      # collecte réelle
+oat backfill cmf --depuis 2021 --pages 13   # reprise de l'historique CMF
 oat status
 ```
 
