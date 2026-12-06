@@ -1,0 +1,78 @@
+name: Publication du site
+
+# Le site est reconstruit à partir de data/public/ après chaque collecte réussie, puis publié sur
+# GitHub Pages, seulement si les tests de bout en bout passent sur les données du jour.
+on:
+  workflow_run:
+    workflows: ["Collecte quotidienne"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["web/**", "data/public/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # après une collecte : inclut le commit de données que le robot vient de pousser
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Construction pour les tests
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Navigateur des tests
+        run: npx playwright install --with-deps chromium
+      - name: Tests de bout en bout sur les données du jour
+        run: npm run e2e
+      - name: Construction pour GitHub Pages
+        run: |
+          npm run build
+          node scripts/check-base-path.mjs out
+          touch out/.nojekyll
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/out
+      - name: Rapport en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-e2e-publication
+          path: web/test-results
+          retention-days: 7
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

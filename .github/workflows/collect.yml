@@ -64,11 +64,4 @@ jobs:
             gh issue create --title "Alerte de collecte" --label alerte-collecte --body "$body"
           fi
 
-      - name: Revalidation du site (si configurée)
-        env:
-          REVALIDATE_URL: ${{ secrets.REVALIDATE_URL }}
-          REVALIDATE_TOKEN: ${{ secrets.REVALIDATE_TOKEN }}
-        run: |
-          if [ -n "$REVALIDATE_URL" ]; then
-            curl -fsS -X POST -H "Authorization: Bearer $REVALIDATE_TOKEN" "$REVALIDATE_URL" || true
-          fi
+      # La publication du site est assurée par deploy.yml, déclenché à la fin de cette collecte.
