@@ -1,0 +1,92 @@
+// Mise en forme des nombres, dates et périodes. Chiffres latins en arabe (usage tunisien).
+export type Locale = "fr" | "ar";
+export const LOCALES: Locale[] = ["fr", "ar"];
+
+const intlLocale = (l: Locale) => (l === "ar" ? "ar-TN-u-nu-latn" : "fr-FR");
+
+export function toNumber(v: string | number | null | undefined): number | null {
+  if (v === null || v === undefined || v === "") return null;
+  const n = typeof v === "number" ? v : Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+export function fmtNumber(v: string | number | null | undefined, locale: Locale, digits = 1): string | null {
+  const n = toNumber(v);
+  if (n === null) return null;
+  return new Intl.NumberFormat(intlLocale(locale), {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(n);
+}
+
+/** Valeur exprimée en milliers de dinars (CMF) → millions de dinars. */
+export function kToM(v: string | number | null | undefined): number | null {
+  const n = toNumber(v);
+  return n === null ? null : n / 1000;
+}
+
+export function fmtDate(iso: string | null | undefined, locale: Locale): string | null {
+  if (!iso) return null;
+  const d = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
+  if (Number.isNaN(d.getTime())) return null;
+  return new Intl.DateTimeFormat(intlLocale(locale), {
+    day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Africa/Tunis",
+  }).format(d);
+}
+
+export function fmtMonth(iso: string | null | undefined, locale: Locale): string | null {
+  if (!iso) return null;
+  const d = new Date(`${iso.slice(0, 7)}-15T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return null;
+  return new Intl.DateTimeFormat(intlLocale(locale), { month: "long", year: "numeric", timeZone: "UTC" }).format(d);
+}
+
+export function fmtDateTime(iso: string | null | undefined, locale: Locale): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  return new Intl.DateTimeFormat(intlLocale(locale), {
+    day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
+    timeZone: "Africa/Tunis",
+  }).format(d);
+}
+
+export type PeriodKind = "trimestre" | "cumul" | "annee";
+
+export interface Period {
+  annee: number;
+  trimestre: number | null;
+  kind: PeriodKind;
+}
+
+/** « 2026-T3 », « 2026-T3-cumul », « 2025 ». */
+export function parsePeriod(p: string): Period | null {
+  const m = /^(\d{4})(?:-T([1-4])(-cumul)?)?$/.exec(p);
+  if (!m) return null;
+  const annee = Number(m[1]);
+  if (!m[2]) return { annee, trimestre: null, kind: "annee" };
+  return { annee, trimestre: Number(m[2]), kind: m[3] ? "cumul" : "trimestre" };
+}
+
+export function fmtPeriod(p: string, locale: Locale): string {
+  const q = parsePeriod(p);
+  if (!q) return p;
+  if (q.kind === "annee") return String(q.annee);
+  if (locale === "ar") {
+    const base = `الثلاثي ${q.trimestre} ${q.annee}`;
+    return q.kind === "cumul" ? `${base} (متراكم)` : base;
+  }
+  return q.kind === "cumul" ? `Cumul T${q.trimestre} ${q.annee}` : `T${q.trimestre} ${q.annee}`;
+}
+
+/** Clé de tri chronologique d'une période. */
+export function periodKey(p: string): number {
+  const q = parsePeriod(p);
+  if (!q) return 0;
+  return q.annee * 10 + (q.trimestre ?? 5);
+}
+
+export function pctChange(current: number | null, previous: number | null): number | null {
+  if (current === null || previous === null || previous === 0) return null;
+  return ((current - previous) / Math.abs(previous)) * 100;
+}

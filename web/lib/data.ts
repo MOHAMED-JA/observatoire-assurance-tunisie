@@ -1,0 +1,25 @@
+// Lecture des JSON publics au moment de la construction (export statique). Côté serveur uniquement.
+import "server-only";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { Activity, Company, Market, Meta, NewsItem, Rate, SourceStatus } from "./types";
+
+const DATA_DIR = process.env.OAT_DATA_DIR ?? join(process.cwd(), "..", "data", "public");
+const cache = new Map<string, unknown>();
+
+function load<T>(name: string): T {
+  if (!cache.has(name)) cache.set(name, JSON.parse(readFileSync(join(DATA_DIR, name), "utf-8")));
+  return cache.get(name) as T;
+}
+
+export const getMeta = () => load<Meta>("meta.json");
+export const getSources = () => load<SourceStatus[]>("sources.json");
+export const getRates = () => load<Record<string, Rate>>("rates.json");
+export const getMarket = () => load<Market>("market.json");
+export const getCompanies = () => load<Company[]>("companies.json");
+export const getActivity = () => load<Activity>("activity.json");
+export const getNews = () => load<NewsItem[]>("news.json");
+
+export function getCompany(id: number): Company | undefined {
+  return getCompanies().find((c) => c.id === id);
+}
