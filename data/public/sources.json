@@ -6,8 +6,8 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-06T18:52:43Z",
-  "dernier_succes": "2026-12-06T18:52:43Z",
+  "derniere_verification": "2026-12-06T19:03:12Z",
+  "dernier_succes": "2026-12-06T19:03:12Z",
   "derniere_publication": "2026-12-03",
   "message": null
  },
@@ -18,8 +18,8 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-06T18:52:33Z",
-  "dernier_succes": "2026-12-06T18:52:33Z",
+  "derniere_verification": "2026-12-06T19:03:03Z",
+  "dernier_succes": "2026-12-06T19:03:03Z",
   "derniere_publication": "2026-12-04",
   "message": null
  },
@@ -30,8 +30,8 @@
   "frequence": "evenementielle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-06T18:53:03Z",
-  "dernier_succes": "2026-12-06T18:53:03Z",
+  "derniere_verification": "2026-12-06T19:03:33Z",
+  "dernier_succes": "2026-12-06T19:03:33Z",
   "derniere_publication": "2026-11-30",
   "message": null
  },
@@ -42,8 +42,8 @@
   "frequence": "mensuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-06T18:52:53Z",
-  "dernier_succes": "2026-12-06T18:52:53Z",
+  "derniere_verification": "2026-12-06T19:03:23Z",
+  "dernier_succes": "2026-12-06T19:03:23Z",
   "derniere_publication": "2026-11-30",
   "message": null
  },
@@ -52,12 +52,12 @@
   "nom": "Bourse de Tunis (BVMT)",
   "url": "https://www.bvmt.com.tn/",
   "frequence": "quotidienne",
-  "statut": "bloquee",
-  "couleur": "rouge",
-  "derniere_verification": "2026-12-06T18:55:24Z",
+  "statut": "degrade",
+  "couleur": "orange",
+  "derniere_verification": "2026-12-06T19:04:39Z",
   "dernier_succes": null,
   "derniere_publication": null,
-  "message": "ConnectError: [Errno 104] Connection reset by peer"
+  "message": "ConnectTimeout: timed out"
  },
  {
   "id": "cga_stats",
@@ -102,8 +102,8 @@
   "frequence": "mensuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-06T18:55:13Z",
-  "dernier_succes": "2026-12-06T18:55:13Z",
+  "derniere_verification": "2026-12-06T19:03:53Z",
+  "dernier_succes": "2026-12-06T19:03:53Z",
   "derniere_publication": "2026-12-05",
   "message": null
  }
