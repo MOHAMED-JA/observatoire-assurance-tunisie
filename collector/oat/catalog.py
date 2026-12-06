@@ -1,0 +1,41 @@
+"""Catalogue des sources vérifiées (voir docs/SOURCES.md). Ce sont des métadonnées, pas des valeurs."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class SourceDef:
+    id: str
+    nom: str
+    url: str
+    type: str
+    frequence: str
+    notes: str = ""
+
+
+BCT_BASE = "https://www.bct.gov.tn/bct/siteprod/"
+
+SOURCES: list[SourceDef] = [
+    SourceDef("bct_indicateurs", "BCT : indicateurs monétaires et financiers quotidiens",
+              BCT_BASE + "indicateurs.jsp", "html", "quotidienne"),
+    SourceDef("bct_cours", "BCT : cours moyens du marché interbancaire",
+              BCT_BASE + "cours.jsp", "html", "quotidienne"),
+    SourceDef("bct_tmm", "BCT : taux moyen mensuel du marché monétaire (TMM)",
+              BCT_BASE + "tableau_statistique_a.jsp?params=PL203105", "html", "mensuelle"),
+    SourceDef("bct_taux_directeur", "BCT : taux d'intérêt directeur (série mensuelle)",
+              BCT_BASE + "tableau_statistique_a.jsp?params=PL203260", "html", "evenementielle"),
+    SourceDef("ins_ipc", "INS : indice des prix à la consommation",
+              "https://www.ins.tn/", "xlsx", "mensuelle"),
+    SourceDef("bvmt", "Bourse de Tunis (BVMT)", "https://www.bvmt.com.tn/", "html", "quotidienne",
+              "Connexion refusée depuis des serveurs étrangers lors de la vérification du 06/12/2026."),
+    SourceDef("cmf_indic_trim", "CMF : indicateurs d'activité trimestriels",
+              "https://www.cmf.tn/?q=indicateurs-d-activit-", "pdf", "trimestrielle"),
+    SourceDef("cga_stats", "CGA : statistiques du marché de l'assurance",
+              "https://www.cga.gov.tn/index.php?id=53&L=0", "html", "annuelle"),
+    SourceDef("ftusa_rapport", "FTUSA : rapport annuel du marché",
+              "https://www.ftusanet.org/rapports-annuels/", "pdf", "annuelle"),
+]
+
+SOURCES_BY_ID = {s.id: s for s in SOURCES}
