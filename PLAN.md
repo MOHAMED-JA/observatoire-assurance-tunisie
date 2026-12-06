@@ -181,3 +181,48 @@ Le propriétaire a délégué toutes les décisions techniques, sans création d
 | FTUSA : veille des rapports annuels | ✅ (extraction des chiffres : manuelle, recoupement) |
 | Export `companies.json`, `market.json`, `activity.json`, `news.json` | ✅ |
 | Actualités CGA / BCT, autres pages CGA, états financiers annuels | reporté (selon besoins de la phase 4) |
+
+## 11. Phase 4 — plan du front-end (6 décembre 2026)
+
+**Choix techniques.**
+- Next.js (App Router) + TypeScript + Tailwind, en **export statique** (`output: "export"`). Les JSON de
+  `data/public/` sont lus au moment de la construction. La collecte quotidienne déclenche une reconstruction :
+  c'est l'équivalent de l'ISR, sans serveur, et le site peut être hébergé sur GitHub Pages, Cloudflare Pages
+  ou Vercel (choix en phase 5 ; le dépôt est privé, et GitHub Pages sur dépôt privé est payant : ce point sera
+  soumis au propriétaire).
+- Composants d'interface dans le style shadcn/ui (Card, Badge, Button, Table, Tabs) écrits dans
+  `web/components/ui/` : même code source, sans l'outil en ligne de commande.
+- Graphiques : ECharts (modules utilisés seulement), chargés côté client ; chaque graphique a sa vue tableau,
+  rendue dans le HTML statique (accessibilité, moteurs de recherche, lecteurs sans JavaScript).
+- Palette : palette de référence validée (daltonisme, contraste), modes clair et sombre.
+- FR par défaut sous `/fr/`, arabe sous `/ar/` avec `dir="rtl"`. Chiffres latins dans les deux langues
+  (usage tunisien). Polices système : aucun appel à un service externe, aucun traceur, aucun cookie.
+
+**Pages.**
+
+| Page | Contenu |
+|---|---|
+| Accueil | Indicateurs clés (taux directeur, TMM, inflation, EUR/TND, USD/TND, primes du marché, HHI), bandeau de fraîcheur des sources |
+| Marché | Primes, indemnisations, charges par branche (CGA, 2021–2025) ; vie / non-vie ; parts de marché et HHI ; ratio indemnisations / primes (calculé) |
+| Compagnies | Liste (référentiel), fiche par société (indicateurs CMF trimestriels, par branche), comparateur de 2 à 5 sociétés |
+| Bourse | « non disponible » tant que la BVMT reste inaccessible, avec l'état de la sonde quotidienne |
+| Taux et macro | Taux directeur, TMM, taux du marché monétaire, EUR/USD, inflation ; filtre de période |
+| Veille | Publications détectées (rapports FTUSA) |
+| Méthodologie, Sources, Mentions légales | Définitions et calculs, état de chaque source, loi organique 2004-63 |
+
+**Règles d'affichage.** Toute valeur affiche sa source (lien vers le document), sa date de publication et sa
+date de collecte. Une valeur absente s'affiche « non disponible » avec la date de dernière mise à jour. Les
+indicateurs calculés par l'observatoire (parts, HHI, ratios) sont marqués « calculé ». Export CSV et XLSX
+de chaque tableau.
+
+**Tests.** Vitest (fonctions de données et de format) ; Playwright sur le site construit (parcours FR et AR,
+fiche société, comparateur, export, page Bourse) avec contrôle d'accessibilité axe ; CI GitHub.
+
+**Réalisé (6 décembre 2026).** Les dix pages existent en français et en arabe (73 pages statiques avec les
+fiches des sociétés). Tests : 22 unitaires Vitest (couverture des fonctions de `lib/` : 100 % des lignes) et
+11 parcours Playwright sur ordinateur et mobile (22 exécutions), chacun avec contrôle axe WCAG 2.1 AA sans
+violation grave. CI : job `site` (typage, tests, build, e2e). Écarts par rapport au plan : l'onglet « Tabs »
+est remplacé par des boutons radio segmentés (meilleure accessibilité au clavier) ; le graphique d'inflation et
+celui des changes ne s'affichent qu'à partir de 5 points, avec un message sinon. La publication automatique
+(build après collecte puis déploiement) attend la décision d'hébergement de la phase 5.
+
