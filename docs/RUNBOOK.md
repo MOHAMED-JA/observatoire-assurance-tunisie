@@ -24,6 +24,20 @@ oat export            # régénère data/public/*.json
 pytest -q             # tests (fichiers réels enregistrés, aucun appel réseau)
 ```
 
+Site :
+
+```bash
+cd web && npm ci
+npm run build         # lit data/public/*.json (ou OAT_DATA_DIR) et produit web/out/
+npm run serve         # vérification locale sur http://localhost:4321/fr/
+npm run e2e           # parcours et accessibilité ; en cas d'échec, voir web/test-results/
+```
+
+Le site ne contient aucune valeur en dur : une reconstruction après chaque collecte suffit à le mettre à
+jour. Une valeur absente des JSON s'affiche « non disponible » avec la date de dernière mise à jour.
+Si un test e2e échoue après une collecte, comparer d'abord les JSON (`git diff data/public`) : les tests
+lisent les valeurs attendues dans ces mêmes fichiers, un échec signale donc un problème d'affichage.
+
 ## Que faire si…
 
 ### 🟠 « structure modifiée » (StructureChanged)

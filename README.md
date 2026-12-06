@@ -11,7 +11,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | 1 — Cadrage (plan, sources vérifiées, schéma) | ✅ |
 | 2 — Collecte quotidienne (BCT, INS, sonde BVMT, alertes, CI) | ✅ code livré, première collecte réelle le 06/12/2026 |
 | 3 — Collecte périodique (CMF, CGA, veille FTUSA) | ✅ code livré, historique CMF 2021–2026 chargé le 06/12/2026 |
-| 4 — Front-end FR/AR | à venir |
+| 4 — Front-end FR/AR (Next.js statique, 10 pages, graphiques, export CSV/XLSX) | ✅ code livré et testé (e2e + accessibilité) ; publication en phase 5 |
 | 5 — Qualité et déploiement | à venir |
 
 ## Données collectées aujourd'hui
@@ -47,8 +47,14 @@ data/
   raw/            documents bruts compressés (pour rejouer une extraction)
   public/         JSON lus par le site
 db/schema.sql     schéma PostgreSQL équivalent (migration Supabase possible)
+web/              site Next.js (export statique) : FR sous /fr/, AR (RTL) sous /ar/
+  app/[locale]/   pages : accueil, marché, compagnies (+ fiches), comparateur, bourse, taux,
+                  veille, méthodologie, sources, mentions légales
+  components/     graphiques ECharts (+ vue tableau), tableaux exportables, source de chaque valeur
+  lib/            lecture des JSON, formats FR/AR, séries, dictionnaires
+  tests/          Vitest (couverture > 80 %) · Playwright (parcours FR/AR, axe WCAG AA)
 docs/             SOURCES.md (vérification des sources), RUNBOOK.md (exploitation)
-.github/workflows ci.yml (lint, typage, tests) · collect.yml (05:00 et 17:30 UTC + manuel)
+.github/workflows ci.yml (collecteur + site : lint, typage, tests, build, e2e) · collect.yml (05:00 et 17:30 UTC + manuel)
 ```
 
 ## Démarrage rapide
@@ -61,6 +67,17 @@ pytest -q              # tests hors réseau
 oat collect daily      # collecte réelle
 oat backfill cmf --depuis 2021 --pages 13   # reprise de l'historique CMF
 oat status
+```
+
+Site (Node 22) :
+
+```bash
+cd web
+npm ci
+npm test               # tests unitaires + couverture
+npm run build          # site statique dans web/out/, à partir de data/public/
+npm run serve          # http://localhost:4321/fr/
+npm run e2e            # parcours Playwright sur le site construit
 ```
 
 ## Principes
