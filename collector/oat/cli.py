@@ -1,0 +1,60 @@
+"""Ligne de commande : `oat collect daily`, `oat export`, `oat status`."""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+
+from oat import config
+from oat.alerts import Alerts
+from oat.collect import Collector
+from oat.db import Store
+from oat.export import export_public
+from oat.http import PoliteClient
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="oat", description="Observatoire Assurance Tunisie : collecteur")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("collect", help="lancer une collecte")
+    c.add_argument("passe", choices=["daily"])
+    sub.add_parser("export", help="générer les fichiers JSON publics")
+    sub.add_parser("status", help="afficher le statut des sources")
+    args = parser.parse_args(argv)
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    store = Store()
+    try:
+        if args.cmd == "collect":
+            client = PoliteClient()
+            alerts = Alerts()
+            try:
+                outcomes = Collector(store, client, alerts).run_daily()
+            finally:
+                client.close()
+            for o in outcomes:
+                logging.info("%-20s %-13s +%d lignes, %d en quarantaine %s", o.source_id, o.statut,
+                             o.added, o.quarantined, "; ".join(o.errors))
+            alerts.write(config.ALERTS_PATH)
+            alerts.send_telegram()
+            export_public(store, config.PUBLIC_DIR)
+            # Code 0 même en cas d'alerte : l'alerte est remontée par le ticket, et les données
+            # collectées par les autres sources doivent être enregistrées (commit) quand même.
+            return 0
+        if args.cmd == "export":
+            for p in export_public(store, config.PUBLIC_DIR):
+                print(p)
+            return 0
+        for r in store.conn.execute(
+            "SELECT id, statut, dernier_succes, echecs_consecutifs, dernier_message FROM sources ORDER BY id"
+        ):
+            print(f"{r['id']:<20} {r['statut']:<9} succès={r['dernier_succes'] or '-':<21} "
+                  f"échecs={r['echecs_consecutifs']} {r['dernier_message'] or ''}")
+        return 0
+    finally:
+        store.close()
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())

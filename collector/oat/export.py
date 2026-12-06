@@ -1,0 +1,102 @@
+"""Export public : fichiers JSON lus par le site (génération statique). Seules les valeurs courantes, hors
+quarantaine, sont exportées, chacune avec sa source et ses dates."""
+
+from __future__ import annotations
+
+import json
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+from oat import __version__
+from oat.db import Store, now_iso
+from oat.models import RATE_SPECS
+
+# Délai au-delà duquel une source sans succès passe à l'orange, selon sa fréquence.
+_STALE_AFTER = {
+    "quotidienne": timedelta(days=4),       # couvre un week-end prolongé
+    "evenementielle": timedelta(days=4),
+    "mensuelle": timedelta(days=4),         # la page est relue chaque jour : son accès doit réussir
+    "trimestrielle": timedelta(days=10),
+    "annuelle": timedelta(days=10),
+}
+# Ordre de préférence quand deux sources publient la même date.
+_SOURCE_PRIORITY = ["bct_cours", "bct_indicateurs", "bct_taux_directeur", "bct_tmm", "ins_ipc"]
+
+
+def _parse_ts(ts: str | None) -> datetime | None:
+    return datetime.fromisoformat(ts.replace("Z", "+00:00")) if ts else None
+
+
+def source_color(row: dict[str, Any], now: datetime) -> str:
+    statut = row["statut"]
+    if statut in ("en_panne", "bloquee"):
+        return "rouge"
+    if statut == "inconnu":
+        return "gris"
+    last_ok = _parse_ts(row["dernier_succes"])
+    stale = last_ok is None or now - last_ok > _STALE_AFTER.get(row["frequence"], timedelta(days=4))
+    if statut == "degrade" or stale:
+        return "orange"
+    return "vert"
+
+
+def build_sources(store: Store, now: datetime) -> list[dict[str, Any]]:
+    rows = [dict(r) for r in store.conn.execute("SELECT * FROM sources ORDER BY id")]
+    out = []
+    for r in rows:
+        out.append({
+            "id": r["id"], "nom": r["nom"], "url": r["url"], "frequence": r["frequence"],
+            "statut": r["statut"], "couleur": source_color(r, now),
+            "derniere_verification": r["derniere_verification"], "dernier_succes": r["dernier_succes"],
+            "derniere_publication": r["derniere_publication"], "message": r["dernier_message"],
+        })
+    return out
+
+
+def build_rates(store: Store) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for code, spec in RATE_SPECS.items():
+        rows = store.conn.execute(
+            """SELECT date, valeur, source_id, url_document, date_publication, date_collecte
+               FROM rates WHERE code=? AND est_courante=1 ORDER BY date""",
+            (code,),
+        ).fetchall()
+        by_date: dict[str, dict[str, Any]] = {}
+        for r in rows:
+            cur = by_date.get(r["date"])
+            prio = _SOURCE_PRIORITY.index(r["source_id"]) if r["source_id"] in _SOURCE_PRIORITY else 99
+            if cur is None or prio < cur["_prio"]:
+                by_date[r["date"]] = {**dict(r), "_prio": prio}
+        series = [{k: v for k, v in p.items() if k != "_prio"} for p in by_date.values()]
+        series.sort(key=lambda p: p["date"])
+        out[code] = {
+            "code": code, "libelle_fr": spec.libelle_fr, "libelle_ar": spec.libelle_ar,
+            "unite": spec.unite, "frequence": spec.frequence, "definition": spec.definition,
+            "derniere": series[-1] if series else None,   # None → affiché « non disponible »
+            "serie": [{"date": p["date"], "valeur": p["valeur"], "source_id": p["source_id"]} for p in series],
+        }
+    return out
+
+
+def export_public(store: Store, target: Path, now: datetime | None = None) -> list[Path]:
+    now = now or datetime.now(UTC)
+    target.mkdir(parents=True, exist_ok=True)
+    last_run = store.conn.execute(
+        "SELECT MAX(fin) AS fin FROM collection_runs WHERE statut IN ('succes','rien_de_neuf','partiel')"
+    ).fetchone()["fin"]
+    files = {
+        "meta.json": {
+            "genere_le": now_iso(), "version_collecteur": __version__,
+            "derniere_collecte_reussie": last_run,
+            "avertissement": "Données informatives, non officielles, sans valeur de conseil en investissement.",
+        },
+        "sources.json": build_sources(store, now),
+        "rates.json": build_rates(store),
+    }
+    written = []
+    for name, payload in files.items():
+        p = target / name
+        p.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        written.append(p)
+    return written
