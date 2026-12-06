@@ -1,0 +1,72 @@
+name: Collecte quotidienne
+
+on:
+  schedule:
+    - cron: "0 5 * * *"    # 06:00 heure de Tunis (UTC+1 toute l'année)
+    - cron: "30 17 * * *"  # 18:30 heure de Tunis, après la clôture de la Bourse
+  workflow_dispatch:
+
+permissions:
+  contents: write   # enregistrer data/ (base SQLite versionnée)
+  issues: write     # ouvrir un ticket en cas d'alerte
+
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: collector/pyproject.toml
+      - run: pip install -e collector
+
+      - name: Collecte
+        env:
+          # Facultatif : alertes Telegram si ces secrets existent (sinon, ticket GitHub uniquement)
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: oat collect daily
+
+      - name: Enregistrer les données
+        run: |
+          git config user.name "observatoire-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Aucune donnée nouvelle."
+          else
+            git commit -m "Données : collecte du $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep $((i * 10)); done
+          fi
+
+      - name: Ticket d'alerte
+        if: hashFiles('data/alerts.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create alerte-collecte --color B60205 --force >/dev/null 2>&1 || true
+          body="$(cat data/alerts.md)
+
+          Exécution : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          num=$(gh issue list --label alerte-collecte --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "$body"
+          else
+            gh issue create --title "Alerte de collecte" --label alerte-collecte --body "$body"
+          fi
+
+      - name: Revalidation du site (si configurée)
+        env:
+          REVALIDATE_URL: ${{ secrets.REVALIDATE_URL }}
+          REVALIDATE_TOKEN: ${{ secrets.REVALIDATE_TOKEN }}
+        run: |
+          if [ -n "$REVALIDATE_URL" ]; then
+            curl -fsS -X POST -H "Authorization: Bearer $REVALIDATE_TOKEN" "$REVALIDATE_URL" || true
+          fi
