@@ -29,3 +29,36 @@ jobs:
         run: mypy oat
       - name: Tests (couverture minimale 80 %)
         run: pytest -q
+
+  site:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: Typage
+        run: npm run typecheck
+      - name: Tests unitaires (couverture minimale 80 %)
+        run: npm test
+      - name: Construction du site statique (données réelles de data/public)
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Navigateur des tests
+        run: npx playwright install --with-deps chromium
+      - name: Tests de bout en bout et accessibilité (WCAG AA)
+        run: npm run e2e
+      - name: Rapport en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-e2e
+          path: web/test-results
+          retention-days: 7
