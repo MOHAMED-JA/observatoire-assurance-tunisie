@@ -1,0 +1,25 @@
+// Petit serveur statique pour tester le site exporté (aucune dépendance).
+import { createServer } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import { extname, join, normalize } from "node:path";
+
+const [root = "out", port = "4321"] = process.argv.slice(2);
+const types = {
+  ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",
+  ".json": "application/json", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain",
+  ".woff2": "font/woff2", ".png": "image/png", ".webmanifest": "application/manifest+json",
+};
+
+createServer(async (req, res) => {
+  const url = decodeURIComponent((req.url ?? "/").split("?")[0] ?? "/");
+  let file = normalize(join(root, url));
+  if (!file.startsWith(normalize(root))) { res.writeHead(403).end(); return; }
+  try {
+    if ((await stat(file)).isDirectory()) file = join(file, "index.html");
+    const body = await readFile(file);
+    res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(body);
+  } catch {
+    const body = await readFile(join(root, "404.html")).catch(() => Buffer.from("404"));
+    res.writeHead(404, { "content-type": "text/html; charset=utf-8" }).end(body);
+  }
+}).listen(Number(port), () => console.log(`http://localhost:${port}/`));
