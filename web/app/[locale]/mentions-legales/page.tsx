@@ -12,7 +12,9 @@ function Fr() {
   return (
     <Prose>
       <h2>Éditeur</h2>
-      <p>L&apos;Observatoire Assurance Tunisie est un projet personnel, non commercial, sans lien avec les institutions dont il reprend les publications (BCT, CMF, CGA, INS, BVMT, FTUSA). Les coordonnées de l&apos;éditeur et de l&apos;hébergeur seront indiquées ici lors de la mise en ligne publique.</p>
+      <p>L&apos;Observatoire Assurance Tunisie est un projet personnel, non commercial, sans lien avec les institutions dont il reprend les publications (BCT, CMF, CGA, INS, BVMT, FTUSA). Contact : par ticket sur le <a href="https://github.com/MOHAMED-JA/observatoire-assurance-tunisie/issues">dépôt public du projet</a>, où se trouvent aussi le code et l&apos;historique complet des données.</p>
+      <h2>Hébergement</h2>
+      <p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 
       <h2>Nature des informations</h2>
       <p>Les données sont reprises automatiquement de publications officielles. Elles sont fournies à titre informatif, sans garantie d&apos;exactitude ni d&apos;exhaustivité, et ne constituent ni une information officielle ni un conseil en investissement. Chaque valeur renvoie au document dont elle est extraite : en cas de doute, ce document fait foi.</p>
@@ -22,7 +24,7 @@ function Fr() {
         <li>Le site ne collecte aucune donnée à caractère personnel : pas de compte, pas de formulaire, pas de mesure d&apos;audience, pas de publicité, pas de cookie.</li>
         <li>Aucun service tiers n&apos;est appelé par les pages (polices, statistiques, cartes) : votre navigateur ne contacte que le serveur du site.</li>
         <li>Le choix du thème clair ou sombre est enregistré uniquement dans votre navigateur (stockage local) et n&apos;est jamais transmis.</li>
-        <li>L&apos;hébergeur peut conserver des journaux techniques de connexion (adresse IP, date, page demandée) pour la sécurité du service ; leurs conditions seront précisées avec ses coordonnées.</li>
+        <li>L&apos;hébergeur peut conserver des journaux techniques de connexion (adresse IP, date, page demandée) pour la sécurité du service ; voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>. L&apos;éditeur n&apos;a pas accès à ces journaux.</li>
         <li>L&apos;autorité compétente en Tunisie est l&apos;Instance nationale de protection des données personnelles (INPDP).</li>
       </ul>
 
@@ -39,7 +41,9 @@ function Ar() {
   return (
     <Prose>
       <h2>الناشر</h2>
-      <p>مرصد التأمين في تونس مشروع شخصي غير تجاري، ولا تربطه أي صلة بالمؤسسات التي يعيد نشر معطياتها (البنك المركزي، هيئة السوق المالية، الهيئة العامة للتأمين، المعهد الوطني للإحصاء، بورصة تونس، الجامعة التونسية لشركات التأمين). ستُذكر بيانات الناشر والمستضيف هنا عند النشر العمومي للموقع.</p>
+      <p>مرصد التأمين في تونس مشروع شخصي غير تجاري، ولا تربطه أي صلة بالمؤسسات التي يعيد نشر معطياتها (البنك المركزي، هيئة السوق المالية، الهيئة العامة للتأمين، المعهد الوطني للإحصاء، بورصة تونس، الجامعة التونسية لشركات التأمين). للتواصل: عبر تذكرة في <a href="https://github.com/MOHAMED-JA/observatoire-assurance-tunisie/issues">المستودع العمومي للمشروع</a>، حيث يوجد أيضًا الكود والسجل الكامل للمعطيات.</p>
+      <h2>الاستضافة</h2>
+      <p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107، الولايات المتحدة.</p>
 
       <h2>طبيعة المعلومات</h2>
       <p>تُستخرج المعطيات آليًا من منشورات رسمية، وتُقدَّم للإعلام فقط دون ضمان لدقتها أو شموليتها، ولا تمثّل معلومة رسمية ولا نصيحة استثمارية. كل قيمة مرفقة بالوثيقة التي استُخرجت منها، وهي المرجع عند الشك.</p>
@@ -49,7 +53,7 @@ function Ar() {
         <li>لا يجمع الموقع أي معطيات شخصية: لا حسابات، لا استمارات، لا قياس للزيارات، لا إشهار، ولا ملفات تعريف الارتباط.</li>
         <li>لا تستدعي الصفحات أي خدمة خارجية: لا يتصل متصفحك إلا بخادم الموقع.</li>
         <li>يُحفظ اختيار المظهر الفاتح أو الداكن في متصفحك فقط ولا يُرسل أبدًا.</li>
-        <li>قد يحتفظ المستضيف بسجلات اتصال تقنية (عنوان IP، التاريخ، الصفحة المطلوبة) لضمان أمن الخدمة، وستُوضَّح شروطها مع بياناته.</li>
+        <li>قد يحتفظ المستضيف بسجلات اتصال تقنية (عنوان IP، التاريخ، الصفحة المطلوبة) لضمان أمن الخدمة، انظر <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">بيان الخصوصية لـ GitHub</a>. لا يطّلع الناشر على هذه السجلات.</li>
         <li>الهيئة المختصة في تونس هي الهيئة الوطنية لحماية المعطيات الشخصية.</li>
       </ul>
 

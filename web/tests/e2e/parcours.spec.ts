@@ -133,7 +133,8 @@ test("taux, veille, sources, méthodologie et mentions légales accessibles", as
     await axe(page);
   }
   await page.goto("/fr/mentions-legales/");
-  await expect(page.getByText(/2004-63/)).toBeVisible();
+  await expect(page.getByText(/2004-63/).first()).toBeVisible();
+  await expect(page.getByText(/GitHub Pages/)).toBeVisible();
 });
 
 test("thème sombre mémorisé", async ({ page }) => {
