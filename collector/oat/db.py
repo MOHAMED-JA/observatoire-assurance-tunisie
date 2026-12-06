@@ -17,7 +17,7 @@ from oat.catalog import SOURCES
 from oat.http import FetchResult
 from oat.models import RATE_SPECS, RateObservation
 
-UpsertOutcome = Literal["inserted", "unchanged", "revised"]
+UpsertOutcome = Literal["inserted", "unchanged", "revised", "obsolete"]
 
 
 def now_iso() -> str:
@@ -31,7 +31,7 @@ class CacheEntry:
     sha256: str | None
 
 
-class Store:
+class _BaseStore:
     def __init__(self, db_path: Path | str = config.DB_PATH, raw_dir: Path = config.RAW_DIR) -> None:
         self.db_path = Path(db_path)
         self.raw_dir = raw_dir
@@ -203,3 +203,119 @@ class Store:
         )
         self.conn.commit()
         return cur.rowcount == 1
+
+
+# ---------------------------------------------------------------------- phase 3 : sociétés et observations
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(companies)")}
+    if "cle" not in cols:
+        conn.execute("ALTER TABLE companies ADD COLUMN cle TEXT")
+        conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS companies_cle_uq ON companies(cle)")
+
+
+class Store(_BaseStore):
+    """Extension du Store pour les données d'activité et de marché."""
+
+    def init(self) -> None:
+        _migrate_if_needed(self.conn)
+        super().init()
+
+    def ensure_company(self, nom: str, *, type_: str | None = None) -> int:
+        from oat.referentiel import company_key
+        cle = company_key(nom)
+        row = self.conn.execute("SELECT id, alias, type FROM companies WHERE cle=?", (cle,)).fetchone()
+        if row:
+            alias = set(json.loads(row["alias"]))
+            if nom not in alias:
+                alias.add(nom)
+                self.conn.execute("UPDATE companies SET alias=? WHERE id=?",
+                                  (json.dumps(sorted(alias), ensure_ascii=False), row["id"]))
+            if type_ and not row["type"]:
+                self.conn.execute("UPDATE companies SET type=? WHERE id=?", (type_, row["id"]))
+            self.conn.commit()
+            return int(row["id"])
+        cur = self.conn.execute(
+            "INSERT INTO companies(nom, cle, type, alias) VALUES (?,?,?,?)",
+            (nom, cle, type_, json.dumps([nom], ensure_ascii=False)),
+        )
+        self.conn.commit()
+        assert cur.lastrowid is not None
+        return cur.lastrowid
+
+    def ensure_indicator(self, base: str, branche: str) -> int:
+        from oat.referentiel import indicator_def
+        d = indicator_def(base, branche)
+        self.conn.execute(
+            """INSERT INTO indicators(code, libelle_fr, libelle_ar, unite, frequence, famille, branche, definition)
+               VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(code) DO UPDATE SET libelle_fr=excluded.libelle_fr,
+               libelle_ar=excluded.libelle_ar, unite=excluded.unite, definition=excluded.definition""",
+            (d.code, d.libelle_fr, d.libelle_ar, d.unite, d.frequence, d.famille, d.branche, d.definition),
+        )
+        row = self.conn.execute("SELECT id FROM indicators WHERE code=?", (d.code,)).fetchone()
+        return int(row["id"])
+
+    def upsert_observation(self, *, indicator_id: int, company_id: int | None, periode: str, debut: date,
+                           fin: date, valeur: Decimal, source_id: str, url_document: str, hash_brut: str,
+                           raw_document_id: int | None, page: int | None, date_publication: str | None,
+                           run_id: int | None) -> UpsertOutcome:
+        current = self.conn.execute(
+            """SELECT id, valeur, version, date_publication FROM observations WHERE indicator_id=?
+               AND IFNULL(company_id,0)=? AND periode=? AND source_id=? AND est_courante=1""",
+            (indicator_id, company_id or 0, periode, source_id),
+        ).fetchone()
+        if current and Decimal(current["valeur"]) == valeur:
+            return "unchanged"
+        if current and current["date_publication"] and date_publication \
+                and date_publication < current["date_publication"]:
+            return "obsolete"  # document plus ancien que la valeur courante : il ne la remplace pas
+        if current:
+            self.conn.execute("UPDATE observations SET est_courante=0 WHERE id=?", (current["id"],))
+        cur = self.conn.execute(
+            """INSERT INTO observations(indicator_id, company_id, periode, periode_debut, periode_fin, valeur,
+               source_id, raw_document_id, url_document, page_document, date_publication, date_collecte,
+               hash_brut, run_id, version) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (indicator_id, company_id, periode, debut.isoformat(), fin.isoformat(), str(valeur), source_id,
+             raw_document_id, url_document, page, date_publication, now_iso(), hash_brut, run_id,
+             (current["version"] + 1) if current else 1),
+        )
+        if current:
+            self.conn.execute("UPDATE observations SET remplace_par=? WHERE id=?", (cur.lastrowid, current["id"]))
+        return "revised" if current else "inserted"
+
+    def commit(self) -> None:
+        self.conn.commit()
+
+    # -------------------------------------------------------------- documents CMF
+    def cmf_document(self, url: str) -> sqlite3.Row | None:
+        row: sqlite3.Row | None = self.conn.execute("SELECT * FROM cmf_documents WHERE url=?", (url,)).fetchone()
+        return row
+
+    def record_cmf_document(self, *, url: str, societe: str, company_id: int | None, trimestre: int, annee: int,
+                            date_publication: str, sha256: str | None, statut: str, message: str | None,
+                            nb_valeurs: int, parser_version: int) -> None:
+        self.conn.execute(
+            """INSERT INTO cmf_documents(url, societe, company_id, trimestre, annee, date_publication, sha256,
+               statut, message, nb_valeurs, parser_version, traite_le) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+               ON CONFLICT(url) DO UPDATE SET sha256=excluded.sha256, statut=excluded.statut,
+               message=excluded.message, nb_valeurs=excluded.nb_valeurs, parser_version=excluded.parser_version,
+               traite_le=excluded.traite_le, company_id=excluded.company_id""",
+            (url, societe, company_id, trimestre, annee, date_publication, sha256, statut, message, nb_valeurs,
+             parser_version, now_iso()),
+        )
+        self.conn.commit()
+
+    def raw_content(self, sha256: str) -> bytes | None:
+        row = self.conn.execute("SELECT chemin_stockage FROM raw_documents WHERE sha256=?", (sha256,)).fetchone()
+        if not row or not row["chemin_stockage"]:
+            return None
+        p = Path(row["chemin_stockage"])
+        if not p.is_absolute():
+            p = self.raw_dir.parent / p
+        return gzip.decompress(p.read_bytes()) if p.exists() else None
+
+
+def _migrate_if_needed(conn: sqlite3.Connection) -> None:
+    exists = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='companies'").fetchone()
+    if exists:
+        _migrate(conn)

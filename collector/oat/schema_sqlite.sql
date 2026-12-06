@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS sources (
 CREATE TABLE IF NOT EXISTS companies (
   id INTEGER PRIMARY KEY,
   nom TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  cle TEXT UNIQUE,                       -- nom normalisé (rapproche CMF, CGA, BVMT)
   sigle TEXT,
   code_bvmt TEXT UNIQUE,
   type TEXT CHECK (type IN ('vie','non_vie','mixte','reassurance')),
@@ -151,6 +152,23 @@ CREATE TABLE IF NOT EXISTS quarantine (
   decision_par TEXT
 );
 CREATE UNIQUE INDEX IF NOT EXISTS quarantine_uq ON quarantine (cible, payload) WHERE decision IS NULL;
+
+-- Suivi des documents CMF : un document refusé n'est signalé qu'une fois, et peut être relu après
+-- amélioration du parseur (parser_version).
+CREATE TABLE IF NOT EXISTS cmf_documents (
+  url TEXT PRIMARY KEY,
+  societe TEXT NOT NULL,
+  company_id INTEGER REFERENCES companies(id),
+  trimestre INTEGER NOT NULL,
+  annee INTEGER NOT NULL,
+  date_publication TEXT NOT NULL,
+  sha256 TEXT,
+  statut TEXT NOT NULL CHECK (statut IN ('ok','partiel','echec')),
+  message TEXT,
+  nb_valeurs INTEGER NOT NULL DEFAULT 0,
+  parser_version INTEGER NOT NULL,
+  traite_le TEXT NOT NULL
+);
 
 CREATE TABLE IF NOT EXISTS news (
   id INTEGER PRIMARY KEY,
