@@ -1,0 +1,110 @@
+[
+ {
+  "id": "bct_cours",
+  "nom": "BCT : cours moyens du marché interbancaire",
+  "url": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
+  "frequence": "quotidienne",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-06T18:52:43Z",
+  "dernier_succes": "2026-12-06T18:52:43Z",
+  "derniere_publication": "2026-12-03",
+  "message": null
+ },
+ {
+  "id": "bct_indicateurs",
+  "nom": "BCT : indicateurs monétaires et financiers quotidiens",
+  "url": "https://www.bct.gov.tn/bct/siteprod/indicateurs.jsp",
+  "frequence": "quotidienne",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-06T18:52:33Z",
+  "dernier_succes": "2026-12-06T18:52:33Z",
+  "derniere_publication": "2026-12-04",
+  "message": null
+ },
+ {
+  "id": "bct_taux_directeur",
+  "nom": "BCT : taux d'intérêt directeur (série mensuelle)",
+  "url": "https://www.bct.gov.tn/bct/siteprod/tableau_statistique_a.jsp?params=PL203260",
+  "frequence": "evenementielle",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-06T18:53:03Z",
+  "dernier_succes": "2026-12-06T18:53:03Z",
+  "derniere_publication": "2026-11-30",
+  "message": null
+ },
+ {
+  "id": "bct_tmm",
+  "nom": "BCT : taux moyen mensuel du marché monétaire (TMM)",
+  "url": "https://www.bct.gov.tn/bct/siteprod/tableau_statistique_a.jsp?params=PL203105",
+  "frequence": "mensuelle",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-06T18:52:53Z",
+  "dernier_succes": "2026-12-06T18:52:53Z",
+  "derniere_publication": "2026-11-30",
+  "message": null
+ },
+ {
+  "id": "bvmt",
+  "nom": "Bourse de Tunis (BVMT)",
+  "url": "https://www.bvmt.com.tn/",
+  "frequence": "quotidienne",
+  "statut": "bloquee",
+  "couleur": "rouge",
+  "derniere_verification": "2026-12-06T18:55:24Z",
+  "dernier_succes": null,
+  "derniere_publication": null,
+  "message": "ConnectError: [Errno 104] Connection reset by peer"
+ },
+ {
+  "id": "cga_stats",
+  "nom": "CGA : statistiques du marché de l'assurance",
+  "url": "https://www.cga.gov.tn/index.php?id=53&L=0",
+  "frequence": "annuelle",
+  "statut": "inconnu",
+  "couleur": "gris",
+  "derniere_verification": null,
+  "dernier_succes": null,
+  "derniere_publication": null,
+  "message": null
+ },
+ {
+  "id": "cmf_indic_trim",
+  "nom": "CMF : indicateurs d'activité trimestriels",
+  "url": "https://www.cmf.tn/?q=indicateurs-d-activit-",
+  "frequence": "trimestrielle",
+  "statut": "inconnu",
+  "couleur": "gris",
+  "derniere_verification": null,
+  "dernier_succes": null,
+  "derniere_publication": null,
+  "message": null
+ },
+ {
+  "id": "ftusa_rapport",
+  "nom": "FTUSA : rapport annuel du marché",
+  "url": "https://www.ftusanet.org/rapports-annuels/",
+  "frequence": "annuelle",
+  "statut": "inconnu",
+  "couleur": "gris",
+  "derniere_verification": null,
+  "dernier_succes": null,
+  "derniere_publication": null,
+  "message": null
+ },
+ {
+  "id": "ins_ipc",
+  "nom": "INS : indice des prix à la consommation",
+  "url": "https://www.ins.tn/",
+  "frequence": "mensuelle",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-06T18:55:13Z",
+  "dernier_succes": "2026-12-06T18:55:13Z",
+  "derniere_publication": "2026-12-05",
+  "message": null
+ }
+]

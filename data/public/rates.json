@@ -1,0 +1,868 @@
+{
+ "TAUX_DIRECTEUR": {
+  "code": "TAUX_DIRECTEUR",
+  "libelle_fr": "Taux d'intérêt directeur de la BCT",
+  "libelle_ar": "نسبة الفائدة المديرية للبنك المركزي",
+  "unite": "%",
+  "frequence": "evenementielle",
+  "definition": "Taux auquel la BCT refinance les banques (appels d'offres).",
+  "derniere": {
+   "date": "2026-12-04",
+   "valeur": "7.00000",
+   "source_id": "bct_indicateurs",
+   "url_document": "https://www.bct.gov.tn/bct/siteprod/indicateurs.jsp",
+   "date_publication": "2026-12-04",
+   "date_collecte": "2026-12-06T18:52:33Z"
+  },
+  "serie": [
+   {
+    "date": "2021-01-31",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2021-02-28",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2021-03-31",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2021-04-30",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2021-05-31",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2021-06-30",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2021-07-31",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2021-08-31",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2021-09-30",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2021-10-31",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2021-11-30",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2021-12-31",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2022-01-31",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2022-02-28",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2022-03-31",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2022-04-30",
+    "valeur": "6.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2022-05-31",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2022-06-30",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2022-07-31",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2022-08-31",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2022-09-30",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2022-10-31",
+    "valeur": "7.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2022-11-30",
+    "valeur": "7.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2022-12-31",
+    "valeur": "7.25000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2023-01-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2023-02-28",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2023-03-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2023-04-30",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2023-05-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2023-06-30",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2023-07-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2023-08-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2023-09-30",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2023-10-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2023-11-30",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2023-12-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2024-01-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2024-02-29",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2024-03-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2024-04-30",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2024-05-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2024-06-30",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2024-07-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2024-08-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2024-09-30",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2024-10-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2024-11-30",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2024-12-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2025-01-31",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2025-02-28",
+    "valeur": "8.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2025-03-31",
+    "valeur": "7.50000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2025-04-30",
+    "valeur": "7.50000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2025-05-31",
+    "valeur": "7.50000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2025-06-30",
+    "valeur": "7.50000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2025-07-31",
+    "valeur": "7.50000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2025-08-31",
+    "valeur": "7.50000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2025-09-30",
+    "valeur": "7.50000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2025-10-31",
+    "valeur": "7.50000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2025-11-30",
+    "valeur": "7.50000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2025-12-31",
+    "valeur": "7.50000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2026-01-31",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2026-02-28",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2026-03-31",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2026-04-30",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2026-05-31",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2026-06-30",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2026-07-31",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2026-08-31",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2026-09-30",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2026-10-31",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2026-11-30",
+    "valeur": "7.00000",
+    "source_id": "bct_taux_directeur"
+   },
+   {
+    "date": "2026-12-04",
+    "valeur": "7.00000",
+    "source_id": "bct_indicateurs"
+   }
+  ]
+ },
+ "TM_JOUR": {
+  "code": "TM_JOUR",
+  "libelle_fr": "Taux du marché monétaire (jour)",
+  "libelle_ar": "نسبة السوق النقدية اليومية",
+  "unite": "%",
+  "frequence": "quotidienne",
+  "definition": "Taux moyen pondéré des transactions interbancaires du jour, publié par la BCT.",
+  "derniere": {
+   "date": "2026-12-04",
+   "valeur": "6.99000",
+   "source_id": "bct_indicateurs",
+   "url_document": "https://www.bct.gov.tn/bct/siteprod/indicateurs.jsp",
+   "date_publication": "2026-12-04",
+   "date_collecte": "2026-12-06T18:52:33Z"
+  },
+  "serie": [
+   {
+    "date": "2026-12-04",
+    "valeur": "6.99000",
+    "source_id": "bct_indicateurs"
+   }
+  ]
+ },
+ "TMM": {
+  "code": "TMM",
+  "libelle_fr": "Taux moyen mensuel du marché monétaire (TMM)",
+  "libelle_ar": "معدل نسبة الفائدة في السوق النقدية",
+  "unite": "%",
+  "frequence": "mensuelle",
+  "definition": "Moyenne mensuelle des taux du marché monétaire ; référence des crédits à taux variable.",
+  "derniere": {
+   "date": "2026-11-30",
+   "valeur": "6.99000",
+   "source_id": "bct_tmm",
+   "url_document": "https://www.bct.gov.tn/bct/siteprod/tableau_statistique_a.jsp?params=PL203105",
+   "date_publication": null,
+   "date_collecte": "2026-12-06T18:52:53Z"
+  },
+  "serie": [
+   {
+    "date": "2021-01-31",
+    "valeur": "6.15000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2021-02-28",
+    "valeur": "6.23000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2021-03-31",
+    "valeur": "6.23000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2021-04-30",
+    "valeur": "6.25000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2021-05-31",
+    "valeur": "6.25000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2021-06-30",
+    "valeur": "6.26000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2021-07-31",
+    "valeur": "6.29000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2021-08-31",
+    "valeur": "6.26000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2021-09-30",
+    "valeur": "6.25000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2021-10-31",
+    "valeur": "6.24000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2021-11-30",
+    "valeur": "6.25000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2021-12-31",
+    "valeur": "6.25000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2022-01-31",
+    "valeur": "6.19000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2022-02-28",
+    "valeur": "6.25000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2022-03-31",
+    "valeur": "6.26000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2022-04-30",
+    "valeur": "6.26000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2022-05-31",
+    "valeur": "6.60000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2022-06-30",
+    "valeur": "7.01000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2022-07-31",
+    "valeur": "7.02000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2022-08-31",
+    "valeur": "7.03000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2022-09-30",
+    "valeur": "7.03000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2022-10-31",
+    "valeur": "7.23000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2022-11-30",
+    "valeur": "7.27000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2022-12-31",
+    "valeur": "7.26000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2023-01-31",
+    "valeur": "7.96000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2023-02-28",
+    "valeur": "8.02000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2023-03-31",
+    "valeur": "8.05000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2023-04-30",
+    "valeur": "8.01000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2023-05-31",
+    "valeur": "8.00000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2023-06-30",
+    "valeur": "8.00000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2023-07-31",
+    "valeur": "8.00000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2023-08-31",
+    "valeur": "8.00000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2023-09-30",
+    "valeur": "8.00000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2023-10-31",
+    "valeur": "7.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2023-11-30",
+    "valeur": "7.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2023-12-31",
+    "valeur": "7.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2024-01-31",
+    "valeur": "7.98000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2024-02-29",
+    "valeur": "7.97000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2024-03-31",
+    "valeur": "7.96000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2024-04-30",
+    "valeur": "7.97000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2024-05-31",
+    "valeur": "7.97000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2024-06-30",
+    "valeur": "7.97000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2024-07-31",
+    "valeur": "7.98000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2024-08-31",
+    "valeur": "7.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2024-09-30",
+    "valeur": "7.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2024-10-31",
+    "valeur": "7.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2024-11-30",
+    "valeur": "7.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2024-12-31",
+    "valeur": "7.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2025-01-31",
+    "valeur": "7.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2025-02-28",
+    "valeur": "7.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2025-03-31",
+    "valeur": "7.91000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2025-04-30",
+    "valeur": "7.50000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2025-05-31",
+    "valeur": "7.50000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2025-06-30",
+    "valeur": "7.50000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2025-07-31",
+    "valeur": "7.50000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2025-08-31",
+    "valeur": "7.50000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2025-09-30",
+    "valeur": "7.49000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2025-10-31",
+    "valeur": "7.49000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2025-11-30",
+    "valeur": "7.49000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2025-12-31",
+    "valeur": "7.49000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2026-01-31",
+    "valeur": "7.08000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2026-02-28",
+    "valeur": "6.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2026-03-31",
+    "valeur": "6.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2026-04-30",
+    "valeur": "6.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2026-05-31",
+    "valeur": "6.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2026-06-30",
+    "valeur": "6.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2026-07-31",
+    "valeur": "6.99000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2026-08-31",
+    "valeur": "7.00000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2026-09-30",
+    "valeur": "7.00000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2026-10-31",
+    "valeur": "7.00000",
+    "source_id": "bct_tmm"
+   },
+   {
+    "date": "2026-11-30",
+    "valeur": "6.99000",
+    "source_id": "bct_tmm"
+   }
+  ]
+ },
+ "FX_EUR": {
+  "code": "FX_EUR",
+  "libelle_fr": "Cours moyen interbancaire EUR/TND",
+  "libelle_ar": "سعر صرف الأورو بالدينار",
+  "unite": "TND",
+  "frequence": "quotidienne",
+  "definition": "Nombre de dinars pour 1 euro, cours moyen du marché interbancaire (BCT).",
+  "derniere": {
+   "date": "2026-12-03",
+   "valeur": "3.3506",
+   "source_id": "bct_cours",
+   "url_document": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
+   "date_publication": "2026-12-03",
+   "date_collecte": "2026-12-06T18:52:43Z"
+  },
+  "serie": [
+   {
+    "date": "2026-12-03",
+    "valeur": "3.3506",
+    "source_id": "bct_cours"
+   }
+  ]
+ },
+ "FX_USD": {
+  "code": "FX_USD",
+  "libelle_fr": "Cours moyen interbancaire USD/TND",
+  "libelle_ar": "سعر صرف الدولار بالدينار",
+  "unite": "TND",
+  "frequence": "quotidienne",
+  "definition": "Nombre de dinars pour 1 dollar US, cours moyen du marché interbancaire (BCT).",
+  "derniere": {
+   "date": "2026-12-03",
+   "valeur": "3.0681",
+   "source_id": "bct_cours",
+   "url_document": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
+   "date_publication": "2026-12-03",
+   "date_collecte": "2026-12-06T18:52:43Z"
+  },
+  "serie": [
+   {
+    "date": "2026-12-03",
+    "valeur": "3.0681",
+    "source_id": "bct_cours"
+   }
+  ]
+ },
+ "IPC_GLISSEMENT": {
+  "code": "IPC_GLISSEMENT",
+  "libelle_fr": "Inflation (glissement annuel de l'IPC)",
+  "libelle_ar": "نسبة التضخم (الانزلاق السنوي)",
+  "unite": "%",
+  "frequence": "mensuelle",
+  "definition": "Variation de l'indice des prix à la consommation sur 12 mois (INS, base 2015).",
+  "derniere": {
+   "date": "2026-11-01",
+   "valeur": "5.64",
+   "source_id": "ins_ipc",
+   "url_document": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/R%C3%A9sultats_d%C3%A9finitifs_IPC_Base_2015_Novembre_2026.xlsx",
+   "date_publication": "2026-12-05",
+   "date_collecte": "2026-12-06T18:55:13Z"
+  },
+  "serie": [
+   {
+    "date": "2026-11-01",
+    "valeur": "5.64",
+    "source_id": "ins_ipc"
+   }
+  ]
+ },
+ "IPC_MENSUEL": {
+  "code": "IPC_MENSUEL",
+  "libelle_fr": "Inflation mensuelle (variation de l'IPC sur un mois)",
+  "libelle_ar": "التضخم الشهري",
+  "unite": "%",
+  "frequence": "mensuelle",
+  "definition": "Variation de l'indice des prix à la consommation par rapport au mois précédent (INS).",
+  "derniere": {
+   "date": "2026-11-01",
+   "valeur": "0.05",
+   "source_id": "ins_ipc",
+   "url_document": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/R%C3%A9sultats_d%C3%A9finitifs_IPC_Base_2015_Novembre_2026.xlsx",
+   "date_publication": "2026-12-05",
+   "date_collecte": "2026-12-06T18:55:13Z"
+  },
+  "serie": [
+   {
+    "date": "2026-11-01",
+    "valeur": "0.05",
+    "source_id": "ins_ipc"
+   }
+  ]
+ }
+}
