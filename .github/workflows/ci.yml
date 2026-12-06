@@ -20,6 +20,8 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: collector/pyproject.toml
+      - name: pdftotext (lecture des PDF du CMF)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - run: pip install -e ".[dev]"
       - name: Lint
         run: ruff check oat tests
