@@ -1,0 +1,44 @@
+import { ExternalLink } from "lucide-react";
+import type { Locale } from "@/lib/format";
+import { fmtDate, fmtDateTime } from "@/lib/format";
+import { getDict } from "@/lib/i18n";
+import { Badge } from "./ui/badge";
+
+export const SOURCE_LABELS: Record<string, { fr: string; ar: string }> = {
+  bct_indicateurs: { fr: "BCT", ar: "البنك المركزي التونسي" },
+  bct_cours: { fr: "BCT", ar: "البنك المركزي التونسي" },
+  bct_tmm: { fr: "BCT", ar: "البنك المركزي التونسي" },
+  bct_taux_directeur: { fr: "BCT", ar: "البنك المركزي التونسي" },
+  ins_ipc: { fr: "INS", ar: "المعهد الوطني للإحصاء" },
+  bvmt: { fr: "BVMT", ar: "بورصة تونس" },
+  cmf_indic_trim: { fr: "CMF", ar: "هيئة السوق المالية" },
+  cga_stats: { fr: "CGA", ar: "الهيئة العامة للتأمين" },
+  ftusa_rapport: { fr: "FTUSA", ar: "الجامعة التونسية لشركات التأمين" },
+};
+
+export function sourceLabel(id: string, locale: Locale): string {
+  return SOURCE_LABELS[id]?.[locale] ?? id;
+}
+
+/** Ligne de traçabilité : source, lien du document, dates de publication et de collecte. */
+export function SourceNote({ locale, sourceId, url, published, collected, page, calculated }: {
+  locale: Locale; sourceId: string; url?: string | null; published?: string | null; collected?: string | null;
+  page?: number | null; calculated?: boolean;
+}) {
+  const d = getDict(locale);
+  const parts: string[] = [];
+  if (published) parts.push(`${d.published} ${fmtDate(published, locale)}`);
+  if (collected) parts.push(`${d.collected} ${fmtDateTime(collected, locale)}`);
+  return (
+    <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-2">
+      <span>{d.source} :</span>
+      {url ? (
+        <a href={url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-accent hover:underline">
+          {sourceLabel(sourceId, locale)}{page ? ` (${d.page} ${page})` : ""}<ExternalLink size={12} aria-hidden />
+        </a>
+      ) : <span>{sourceLabel(sourceId, locale)}</span>}
+      {parts.map((x) => <span key={x}>{x}</span>)}
+      {calculated && <Badge variant="calc" title={d.calculatedTitle}>{d.calculated}</Badge>}
+    </p>
+  );
+}
