@@ -19,7 +19,7 @@ from urllib.parse import urlencode, urljoin
 
 from bs4 import BeautifulSoup, Tag
 
-from oat.referentiel import company_key
+from oat.referentiel import FORMER_NAMES, company_key, plain_key
 from oat.sources import StructureChanged
 
 CMF_ROOT = "https://www.cmf.tn/"
@@ -202,7 +202,17 @@ def match_company(name: str, companies: dict[str, int], aliases: dict[int, set[s
     cid = companies.get(company_key(name))
     if cid is None:
         return None
-    if is_insurance_name(name):
+    if is_insurance_name(name) or plain_key(name) in FORMER_NAMES:
         return cid
     norm = _plain(name).upper()
     return cid if norm in {_plain(a).upper() for a in aliases.get(cid, set())} else None
+
+
+# Rapports d'autres secteurs rangés par erreur sous le nom d'un assureur (ex. sous « LLOYD » : rapports 2017
+# d'Attijari Bank et d'Unifactor).
+_NOT_INSURER_FILE = re.compile(r"bank|banque|leasing|factor|sicav|bourse", re.I)
+
+
+def misfiled(url: str) -> bool:
+    """Vrai si le nom du fichier désigne une autre activité que l'assurance."""
+    return bool(_NOT_INSURER_FILE.search(url.rsplit("/", 1)[-1]))

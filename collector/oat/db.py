@@ -226,6 +226,59 @@ class Store(_BaseStore):
     def init(self) -> None:
         _migrate_if_needed(self.conn)
         super().init()
+        self.apply_former_names()
+
+    def apply_former_names(self) -> list[tuple[int, int]]:
+        """Réunit une société enregistrée sous une ancienne dénomination (voir `FORMER_NAMES`) avec la société
+        actuelle. Rien n'est effacé : les observations des deux noms pour une même période restent, la plus
+        récemment publiée étant la valeur courante, l'autre une version remplacée. Chaque fusion est journalisée."""
+        from oat.referentiel import FORMER_NAMES
+        merged: list[tuple[int, int]] = []
+        for old_key, new_key in FORMER_NAMES.items():
+            old = self.conn.execute("SELECT * FROM companies WHERE cle=?", (old_key,)).fetchone()
+            if old is None:
+                continue
+            new = self.conn.execute("SELECT * FROM companies WHERE cle=?", (new_key,)).fetchone()
+            if new is None:  # seule l'ancienne existe : elle prend la clé actuelle
+                self.conn.execute("UPDATE companies SET cle=? WHERE id=?", (new_key, old["id"]))
+                self._log_merge(dict(old), {"cle": new_key})
+                continue
+            self._merge_company(int(old["id"]), int(new["id"]))
+            merged.append((int(old["id"]), int(new["id"])))
+        self.conn.commit()
+        return merged
+
+    def _merge_company(self, old_id: int, new_id: int) -> None:
+        c = self.conn
+        # 1. observations en double (même indicateur, période et source) : la plus récente reste courante
+        dups = c.execute(
+            """SELECT a.id AS a_id, b.id AS b_id, IFNULL(a.date_publication,'') AS a_pub,
+                      IFNULL(b.date_publication,'') AS b_pub
+               FROM observations a JOIN observations b
+                 ON a.indicator_id=b.indicator_id AND a.periode=b.periode AND a.source_id=b.source_id
+               WHERE a.company_id=? AND b.company_id=? AND a.est_courante=1 AND b.est_courante=1""",
+            (old_id, new_id)).fetchall()
+        for d in dups:
+            keep, drop = (d["a_id"], d["b_id"]) if d["a_pub"] > d["b_pub"] else (d["b_id"], d["a_id"])
+            c.execute("UPDATE observations SET est_courante=0, remplace_par=? WHERE id=?", (keep, drop))
+        # 2. rattachement de tout le reste à la société actuelle
+        for table in ("observations", "cmf_documents", "news"):
+            c.execute(f"UPDATE {table} SET company_id=? WHERE company_id=?", (new_id, old_id))
+        c.execute("UPDATE OR IGNORE stock_quotes SET company_id=? WHERE company_id=?", (new_id, old_id))
+        # 3. noms connus réunis, puis l'ancienne fiche disparaît (elle n'a plus aucune donnée rattachée)
+        old = c.execute("SELECT * FROM companies WHERE id=?", (old_id,)).fetchone()
+        new = c.execute("SELECT * FROM companies WHERE id=?", (new_id,)).fetchone()
+        alias = sorted({*json.loads(new["alias"]), *json.loads(old["alias"]), old["nom"]})
+        c.execute("UPDATE companies SET alias=? WHERE id=?", (json.dumps(alias, ensure_ascii=False), new_id))
+        if c.execute("SELECT 1 FROM stock_quotes WHERE company_id=?", (old_id,)).fetchone() is None:
+            c.execute("DELETE FROM companies WHERE id=?", (old_id,))
+        self._log_merge(dict(old), {"fusionnee_dans": new_id, "nom": new["nom"], "doublons": len(dups)})
+
+    def _log_merge(self, avant: dict[str, object], apres: dict[str, object]) -> None:
+        self.conn.execute(
+            "INSERT INTO audit_log(table_name, operation, row_id, avant, apres) VALUES ('companies','RENAME',?,?,?)",
+            (avant.get("id"), json.dumps(avant, ensure_ascii=False, default=str),
+             json.dumps(apres, ensure_ascii=False)))
 
     def ensure_company(self, nom: str, *, type_: str | None = None) -> int:
         from oat.referentiel import company_key

@@ -84,10 +84,34 @@ def indicator_def(base: str, branche: str) -> IndicatorDef:
 _DROP = {"ASSURANCE", "ASSURANCES", "SA", "S", "A", "STE", "SOCIETE", "COMPAGNIE", "CIE", "D", "DE", "ET"}
 
 
-def company_key(name: str) -> str:
-    """« BNA Assurances » (CMF) et « BNA ASSURANCE » (CGA) → « BNA » ; « TUNIS - RE » / « TUNIS RE » → « TUNIS RE »."""
+# Anciennes dénominations et noms courts → clé de la société actuelle. Chaque ligne s'appuie sur un document
+# officiel (détail dans docs/SOURCES.md, « Changements de nom ») ; rien n'est déduit d'une ressemblance.
+FORMER_NAMES: dict[str, str] = {
+    # Rapport annuel 2024 de BNA Assurances (CMF) : « Comité Permanent d'Audit d'AMI Assurances » ; la liste APE
+    # du CMF et celle de la CGA ne citent plus AMI.
+    "AMI": "BNA",
+    # bh-assurance.com, « À propos » : « Assurances SALIM devient BH Assurance ».
+    "SALIM": "BH",
+    # albaraka-assurances.com : le site se présente comme « Assurances El Amana Takaful ».
+    "EL AMANA TAKAFUL": "AL BARAKA",
+    # Nom court du filtre « société » du CMF ; les rapports rangés sous ce nom sont ceux du Lloyd Tunisien.
+    "LLOYD": "LLOYD TUNISIEN",
+    # Rapport annuel consolidé du groupe GAT Assurances (CMF, 2015).
+    "GROUPE GAT": "GAT",
+}
+
+
+def plain_key(name: str) -> str:
+    """Clé brute, sans ancienne dénomination : « ASSURANCE AMI » → « AMI »."""
     s = unicodedata.normalize("NFKD", name.upper())
     s = "".join(c for c in s if not unicodedata.combining(c))
     s = re.sub(r"\(.*?\)", " ", s)
     words = [w for w in re.split(r"[^A-Z0-9]+", s) if w and w not in _DROP]
     return " ".join(words)
+
+
+def company_key(name: str) -> str:
+    """« BNA Assurances » (CMF) et « BNA ASSURANCE » (CGA) → « BNA » ; « TUNIS - RE » / « TUNIS RE » → « TUNIS RE ».
+    Une ancienne dénomination mène à la société actuelle (« ASSURANCE AMI » → « BNA »)."""
+    key = plain_key(name)
+    return FORMER_NAMES.get(key, key)
