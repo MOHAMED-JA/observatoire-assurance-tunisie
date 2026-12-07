@@ -81,3 +81,18 @@ def test_shrink_heavy_logo() -> None:
     assert logos.shrink(b"GIF89a" + b"\0" * 300_000, "gif")[1] == "gif"   # DEMO-TEST : GIF non modifié
     small = b"\x89PNG" + b"\0" * 500                                       # DEMO-TEST
     assert logos.shrink(small, "png") == (small, "png")
+
+
+def test_ftusa_links_used_as_site_only_when_consistent() -> None:
+    items = {i.nom: i for i in logos.parse_ftusa_partners(
+        (FIX / "ftusa" / "accueil_2026-12-07.html").read_text("utf-8"))}
+    assert items["UIB Assurances"].site == "https://www.uibassurances.com.tn/"
+    cga = {"MAGHREBIA": "https://www.maghrebia.com.tn/", "LLOYD TUNISIEN": "https://www.lloyd.com.tn/",
+           "AMI": "https://www.assurancesami.com/"}
+    # le domaine porte le nom de la société, ou c'est le site CGA d'une société du même groupe
+    assert logos.accept_ftusa_site("UIB", "https://www.uibassurances.com.tn/", cga)
+    assert logos.accept_ftusa_site("MAGHREBIA VIE", "http://www.maghrebia.com.tn/", cga)
+    assert logos.accept_ftusa_site("LLOYD VIE", "https://www.lloyd.com.tn/", cga)
+    # lien vers le site d'une autre société : écarté
+    assert not logos.accept_ftusa_site("BNA", "https://www.assurancesami.com/", cga)
+    assert not logos.accept_ftusa_site("GAT VIE", "not a url", cga)

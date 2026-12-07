@@ -177,6 +177,7 @@ def shrink(content: bytes, ext: str) -> tuple[bytes, str]:
 class FtusaLogo:
     nom: str
     image: str
+    site: str | None = None   # lien de la vignette (vers le site de la société), à vérifier avant usage
 
 
 def _join_letters(nom: str) -> str:
@@ -193,6 +194,33 @@ def parse_ftusa_partners(page: str) -> list[FtusaLogo]:
     out: list[FtusaLogo] = []
     for img in box.find_all("img"):
         nom, url = " ".join(str(img.get("alt") or "").split()), _src(img, FTUSA_HOME_URL)
+        link = img.find_parent("a")
+        href = str(link.get("href") or "").strip().replace("%20", "").strip() if isinstance(link, Tag) else ""
+        site = href if re.match(r"^https?://[^/]+", href) else None
         if nom and url:
-            out.append(FtusaLogo(_join_letters(nom), url))
+            out.append(FtusaLogo(_join_letters(nom), url, site))
     return out
+
+
+_GENERIC = {"ASSURANCE", "ASSURANCES", "VIE", "TUNISIEN", "TUNISIE", "TAKAFUL", "COMPAGNIE", "STE", "LES", "DES"}
+
+
+def _host(url: str) -> str:
+    return urlsplit(url).netloc.lower().removeprefix("www.")
+
+
+def accept_ftusa_site(cle: str, site: str, cga_sites: dict[str, str]) -> bool:
+    """Le lien d'une vignette FTUSA sert de site officiel, faute d'adresse donnée par la CGA, dans deux cas
+    seulement : le domaine porte le nom de la société (« UIB » → uibassurances.com.tn), ou c'est le site
+    confirmé par la CGA d'une société du même groupe (« MAGHREBIA VIE » → site de « MAGHREBIA »). Un lien vers
+    le site d'une autre société (FTUSA : « BNA Assurances » → site d'AMI) est donc écarté."""
+    host = _host(site)
+    if not host:
+        return False
+    words = [w for w in re.split(r"[^A-Z0-9]+", cle.upper()) if len(w) >= 3 and w not in _GENERIC]
+    label = host.split(".")[0]
+    if any(w.lower() in label for w in words):
+        return True
+    group = words[0] if words else None
+    return any(_host(other) == host and other_cle.split()[0] == group
+               for other_cle, other in cga_sites.items() if other_cle != cle)
