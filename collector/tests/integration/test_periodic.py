@@ -144,7 +144,7 @@ def test_reports_and_listing_status(store: Store, make_client, tmp_path: Path) -
 
 
 def test_logos_from_official_sites(store: Store, make_client, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
-    """Site officiel lu à la CGA, logo pris sur ce site ; site injoignable = monogramme (pas de logo)."""
+    """Site officiel lu à la CGA, logo pris sur ce site ; site injoignable : logo du carrousel de la FTUSA."""
     import httpx
 
     from oat.alerts import Alerts
@@ -161,6 +161,11 @@ def test_logos_from_official_sites(store: Store, make_client, tmp_path: Path) ->
                                   headers={"content-type": "text/html; charset=utf-8"})
         if host == "www.star.com.tn":
             raise httpx.ConnectError("Connection reset by peer", request=request)
+        if host == "www.ftusanet.org":
+            if request.url.path == "/":
+                return httpx.Response(200, content=read_bytes("ftusa/accueil_2026-12-07.html"),
+                                      headers={"content-type": "text/html; charset=UTF-8"})
+            return httpx.Response(200, content=png, headers={"content-type": "image/png"})
         if request.url.path == "/logo.png":
             return httpx.Response(200, content=png, headers={"content-type": "image/png"})
         return httpx.Response(200, content=page, headers={"content-type": "text/html"})
@@ -169,9 +174,11 @@ def test_logos_from_official_sites(store: Store, make_client, tmp_path: Path) ->
         store.ensure_company(nom)
     pc = PeriodicCollector(store, make_client(handler), Alerts())
     out = pc.logos(tmp_path / "logos")
-    assert out.statut == "succes" and out.added == 2
+    assert out.statut == "succes" and out.added == 3
     rows = {r["cle"]: r for r in store.conn.execute("SELECT * FROM companies")}
     assert rows["GAT"]["site_web"] == "https://www.gat.com.tn/"
     assert rows["GAT"]["logo"] == f"logos/{rows['GAT']['id']}.png" and rows["GAT"]["logo_url"].endswith("/logo.png")
     assert (tmp_path / "logos" / f"{rows['GAT']['id']}.png").read_bytes() == png
-    assert rows["STAR"]["site_web"] == "https://www.star.com.tn/" and rows["STAR"]["logo"] is None
+    assert rows["STAR"]["site_web"] == "https://www.star.com.tn/"          # le site reste celui de la CGA
+    assert rows["STAR"]["logo"] == f"logos/{rows['STAR']['id']}.png"
+    assert rows["STAR"]["logo_url"] == "https://www.ftusanet.org/wp-content/uploads/2015/09/logo-star-1.png"

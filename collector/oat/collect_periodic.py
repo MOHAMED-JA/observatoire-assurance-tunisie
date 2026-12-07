@@ -360,17 +360,37 @@ class PeriodicCollector(Collector):
                 store.set_company_logo(cid, fichier=fichier, url=url, verifie_le=today)
                 found += fichier is not None
             store.conn.commit()
+            found += self._ftusa_logos(keys, target, today)
             return found, 0, None
 
         return self._run(sid, job)
 
-    def _logo(self, cid: int, site: str, target: Path) -> tuple[str | None, str | None]:
+    def _ftusa_logos(self, keys: dict[str, int], target: Path, today: str) -> int:
+        """Second recours : le carrousel des membres de la FTUSA, pour les sociétés encore sans logo."""
+        missing = {r[0] for r in self.store.conn.execute("SELECT id FROM companies WHERE logo IS NULL")}
+        if not missing:
+            return 0
         try:
-            home = self._fetch("cga_societes", site, conditional=False)
+            home = self._fetch("cga_societes", logos.FTUSA_HOME_URL, conditional=False)
         except FetchError as exc:
-            log.info("Site %s inaccessible (%s) : monogramme", site, exc.reason)
-            return None, None
-        for url in logos.logo_candidates(home.text(), home.url)[:3]:
+            log.info("FTUSA inaccessible (%s) : pas de second recours pour les logos", exc.reason)
+            return 0
+        self.store.store_raw("cga_societes", home, None)
+        found = 0
+        for item in logos.parse_ftusa_partners(home.text()):
+            cid = logos.match_cga_name(item.nom, keys)
+            if cid is None or cid not in missing:
+                continue
+            fichier, url = self._save_logo(cid, [item.image], target)
+            if fichier:
+                self.store.set_company_logo(cid, fichier=fichier, url=url, verifie_le=today)
+                missing.discard(cid)
+                found += 1
+        self.store.conn.commit()
+        return found
+
+    def _save_logo(self, cid: int, urls: list[str], target: Path) -> tuple[str | None, str | None]:
+        for url in urls:
             try:
                 img = self._fetch("cga_societes", url, conditional=False)
             except FetchError:
@@ -378,12 +398,24 @@ class PeriodicCollector(Collector):
             ext = logos.image_ext(img.content_type, img.content)
             if ext is None:
                 continue
+            content, ext = logos.shrink(img.content, ext)
             name = f"{cid}.{ext}"
             for old in target.glob(f"{cid}.*"):
                 if old.name != name:
                     old.unlink()
-            (target / name).write_bytes(img.content)
+            (target / name).write_bytes(content)
             return f"logos/{name}", img.url
+        return None, None
+
+    def _logo(self, cid: int, site: str, target: Path) -> tuple[str | None, str | None]:
+        try:
+            home = self._fetch("cga_societes", site, conditional=False)
+        except FetchError as exc:
+            log.info("Site %s inaccessible (%s) : monogramme", site, exc.reason)
+            return None, None
+        fichier, url = self._save_logo(cid, logos.logo_candidates(home.text(), home.url)[:3], target)
+        if fichier:
+            return fichier, url
         log.info("Site %s : aucun logo reconnu, monogramme", site)
         return None, None
 

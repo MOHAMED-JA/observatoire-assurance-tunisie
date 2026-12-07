@@ -4,7 +4,7 @@ Les extraits HTML de site et l'image sont fabriqués pour le test (DEMO-TEST) : 
 from __future__ import annotations
 
 from oat.sources import logos
-from tests.conftest import FIX
+from tests.conftest import FIX, read_bytes
 
 KEYS = {"STAR": 5, "GAT": 10, "GAT VIE": 19, "LLOYD TUNISIEN": 12, "LLOYD VIE": 20, "TUNIS RE": 3, "BNA": 8}
 
@@ -50,3 +50,34 @@ def test_image_ext_checks_signature_and_size() -> None:
     assert logos.image_ext("image/webp", b"RIFF\0\0\0\0WEBP" + b"\0" * 300) == "webp"
     assert logos.image_ext("image/jpeg", b"\xff\xd8" + b"\0" * 300) == "jpg"
     assert logos.image_ext("image/png", b"\x89PNG") is None    # trop petit pour être un logo
+
+
+def test_ftusa_partners() -> None:
+    items = logos.parse_ftusa_partners(read_bytes("ftusa/accueil_2026-12-07.html").decode())
+    assert len(items) == 24
+    names = [i.nom for i in items]
+    assert "GAT Assurances" in names and "MAE" in names          # « G A T », « M A E » recollés
+    bna = next(i for i in items if i.nom == "BNA Assurances")
+    assert bna.image == "https://www.ftusanet.org/wp-content/uploads/2025/02/logo-bna-assurances.png"
+    assert logos.parse_ftusa_partners("<html></html>") == []
+
+
+def test_gif_accepted() -> None:
+    assert logos.image_ext("image/gif", b"GIF89a" + b"\0" * 300) == "gif"  # DEMO-TEST
+
+
+def test_shrink_heavy_logo() -> None:
+    import io
+
+    from PIL import Image
+
+    big = Image.effect_noise((1800, 900), 80).convert("RGB")      # DEMO-TEST : image lourde générée
+    raw = io.BytesIO()
+    big.save(raw, "JPEG", quality=100)
+    content, ext = logos.shrink(raw.getvalue(), "jpg")
+    assert ext == "jpg" and len(content) < len(raw.getvalue())
+    with Image.open(io.BytesIO(content)) as im:
+        assert im.size == (480, 240)
+    assert logos.shrink(b"GIF89a" + b"\0" * 300_000, "gif")[1] == "gif"   # DEMO-TEST : GIF non modifié
+    small = b"\x89PNG" + b"\0" * 500                                       # DEMO-TEST
+    assert logos.shrink(small, "png") == (small, "png")

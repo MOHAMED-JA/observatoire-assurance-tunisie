@@ -3,13 +3,18 @@
 Le site officiel n'est jamais deviné : il est lu sur la page « Sociétés d'assurance et de réassurance » de la
 CGA (`id=148`, colonne « Site web »). Sur ce site, le logo est l'image marquée « logo » dans l'en-tête, de
 préférence celle du lien vers l'accueil. Ce qui n'y ressemble pas (badges des magasins d'applications, version
-blanche pour fond sombre, prix et labels) est écarté. Sans logo vérifiable, le site affiche un monogramme, qui
-ne se fait pas passer pour un logo.
+blanche pour fond sombre, prix et labels) est écarté.
+
+À défaut (site inaccessible ou sans logo reconnu), le logo est pris dans le carrousel des membres de la FTUSA
+(page d'accueil, `#owl-partners`), où chaque image porte le nom de la société (`alt`). Seuls l'image et le nom
+sont repris : les liens de ce carrousel ne servent pas (celui de « BNA Assurances » mène au site d'AMI), le site
+officiel reste celui de la CGA. Sans logo vérifiable, le site affiche un monogramme.
 """
 
 from __future__ import annotations
 
 import html as htmllib
+import io
 import re
 from dataclasses import dataclass
 from urllib.parse import parse_qs, urljoin, urlsplit
@@ -19,6 +24,7 @@ from bs4 import BeautifulSoup, Tag
 from oat.referentiel import company_key
 
 CGA_SOCIETES_URL = "https://www.cga.gov.tn/index.php?id=148&L=0"
+FTUSA_HOME_URL = "https://www.ftusanet.org/"
 
 # Images marquées « logo » qui ne sont pas celui de la société.
 _NOT_THE_LOGO = re.compile(
@@ -26,7 +32,8 @@ _NOT_THE_LOGO = re.compile(
     r"label|partenaire|partner|wininti|net-taamin|book|icon[-_]?(?:fb|facebook|linkedin|instagram)",
     re.I,
 )
-_IMAGE_TYPES = {"image/png": "png", "image/jpeg": "jpg", "image/svg+xml": "svg", "image/webp": "webp"}
+_IMAGE_TYPES = {"image/png": "png", "image/jpeg": "jpg", "image/svg+xml": "svg", "image/webp": "webp",
+                "image/gif": "gif"}
 
 
 @dataclass(frozen=True)
@@ -132,6 +139,8 @@ def image_ext(content_type: str, content: bytes) -> str | None:
         sniff = "png"
     elif content.startswith(b"\xff\xd8"):
         sniff = "jpg"
+    elif content[:6] in (b"GIF87a", b"GIF89a"):
+        sniff = "gif"
     elif content[:4] == b"RIFF" and content[8:12] == b"WEBP":
         sniff = "webp"
     elif head.startswith((b"<svg", b"<?xml")) and b"<svg" in content[:2048]:
@@ -139,4 +148,51 @@ def image_ext(content_type: str, content: bytes) -> str | None:
     else:
         return None
     declared = _IMAGE_TYPES.get(ctype)
-    return sniff if declared in (sniff, None) and 200 <= len(content) <= 800_000 else None
+    return sniff if declared in (sniff, None) and 200 <= len(content) <= MAX_DOWNLOAD else None
+
+
+MAX_DOWNLOAD = 3_000_000   # au-delà, ce n'est plus un logo
+_LIGHT = 200_000           # en dessous, l'image est gardée telle quelle
+_BOX = (480, 240)          # taille maximale d'un logo réduit (deux fois la taille affichée)
+
+
+def shrink(content: bytes, ext: str) -> tuple[bytes, str]:
+    """Réduit un logo trop lourd (PNG, JPEG, WEBP) à 480 × 240 px au plus, sans le déformer. Le dessin ne
+    change pas : seule la définition baisse. Les SVG et GIF sont gardés tels quels."""
+    if len(content) <= _LIGHT or ext not in {"png", "jpg", "webp"}:
+        return content, ext
+    from PIL import Image
+
+    with Image.open(io.BytesIO(content)) as im:
+        im.thumbnail(_BOX)
+        out = io.BytesIO()
+        if im.mode in ("RGBA", "LA", "P"):
+            im.save(out, "PNG", optimize=True)
+            return out.getvalue(), "png"
+        im.convert("RGB").save(out, "JPEG", quality=88, optimize=True)
+        return out.getvalue(), "jpg"
+
+
+@dataclass(frozen=True)
+class FtusaLogo:
+    nom: str
+    image: str
+
+
+def _join_letters(nom: str) -> str:
+    """« G A T Assurances » → « GAT Assurances », « M A E » → « MAE »."""
+    return re.sub(r"\b(?:[A-Za-z] )+[A-Za-z]\b", lambda m: m.group(0).replace(" ", ""), nom)
+
+
+def parse_ftusa_partners(page: str) -> list[FtusaLogo]:
+    """Logos du carrousel des membres de la FTUSA : nom (attribut alt) et adresse de l'image."""
+    soup = BeautifulSoup(page, "html.parser")
+    box = soup.find(id="owl-partners")
+    if not isinstance(box, Tag):
+        return []
+    out: list[FtusaLogo] = []
+    for img in box.find_all("img"):
+        nom, url = " ".join(str(img.get("alt") or "").split()), _src(img, FTUSA_HOME_URL)
+        if nom and url:
+            out.append(FtusaLogo(_join_letters(nom), url))
+    return out
