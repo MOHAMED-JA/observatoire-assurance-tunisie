@@ -1,0 +1,128 @@
+// Explications en langage courant des ratios et des postes (page « Analyse financière »), pour un lecteur sans
+// formation en assurance ni en finance. Les formules elles-mêmes viennent d'analyse.json (une seule définition).
+import type { Locale } from "./format";
+
+type Text = { fr: string; ar: string };
+
+/** Nom courant de chaque poste, affiché dans les formules à côté du nom comptable. */
+export const POSTE_PLAIN: Record<string, Text> = {
+  TA: { fr: "Tout ce que possède la société", ar: "كل ما تملكه الشركة" },
+  AI: { fr: "Logiciels, fonds de commerce…", ar: "برمجيات وأصل تجاري…" },
+  PLAC: { fr: "Argent placé (obligations, actions, immobilier)", ar: "الأموال الموظفة (رقاع، أسهم، عقارات)" },
+  CP: { fr: "Argent apporté et laissé par les actionnaires", ar: "أموال المساهمين" },
+  RN: { fr: "Bénéfice (ou perte) de l'année", ar: "ربح السنة (أو خسارتها)" },
+  PT: { fr: "Argent réservé pour ce qui est dû aux assurés", ar: "أموال مرصودة لما هو مستحق للمؤمَّن لهم" },
+  CA: { fr: "Primes facturées dans l'année", ar: "الأقساط المفوترة خلال السنة" },
+  PA: { fr: "Primes de l'année (part qui couvre l'exercice)", ar: "أقساط السنة (الجزء الذي يغطي السنة المالية)" },
+  CS: { fr: "Coût des sinistres (indemnisations)", ar: "كلفة الحوادث (التعويضات)" },
+  FG: { fr: "Frais de fonctionnement et de vente", ar: "مصاريف التسيير والبيع" },
+  RT: { fr: "Bénéfice du métier d'assurance", ar: "ربح نشاط التأمين نفسه" },
+  RPLAC: { fr: "Gains des placements", ar: "أرباح التوظيفات" },
+  RNT: { fr: "Résultat hors assurance", ar: "النتيجة خارج نشاط التأمين" },
+  TREV: { fr: "Tous les revenus (primes et produits financiers)", ar: "كل الإيرادات (أقساط وعائدات مالية)" },
+};
+
+/** Pour chaque ratio : la question à laquelle il répond et comment lire la valeur. */
+export const RATIO_PLAIN: Record<string, { q: Text; read: Text }> = {
+  roe: {
+    q: { fr: "Combien gagnent les actionnaires pour 100 dinars qu'ils ont investis ?", ar: "كم يربح المساهمون عن كل 100 دينار استثمروها؟" },
+    read: { fr: "Plus il est élevé, mieux l'argent des actionnaires est rémunéré. Repère du cours : au-dessus de 9 %.", ar: "كلما ارتفع كان مردود أموال المساهمين أفضل. مرجع الدرس: أكثر من 9 %." },
+  },
+  taux_profit: {
+    q: { fr: "Sur 100 dinars de primes, combien reste-t-il en bénéfice ?", ar: "من كل 100 دينار من الأقساط، كم يبقى ربحًا؟" },
+    read: { fr: "Mesure ce que l'activité rapporte une fois toutes les charges payées. Repère : au-dessus de 10 %.", ar: "يقيس ما يدره النشاط بعد دفع كل المصاريف. المرجع: أكثر من 10 %." },
+  },
+  rotation_cp: {
+    q: { fr: "Combien de primes la société encaisse-t-elle pour 1 dinar de fonds propres ?", ar: "كم من الأقساط تحصّل الشركة مقابل دينار واحد من أموالها الذاتية؟" },
+    read: { fr: "Un chiffre élevé signifie beaucoup d'activité sur peu de fonds propres : plus de rendement possible, mais plus de risque.", ar: "رقم مرتفع يعني نشاطًا كبيرًا بأموال ذاتية قليلة: مردود ممكن أعلى ومخاطر أكبر." },
+  },
+  trt: {
+    q: { fr: "Sur 100 dinars de primes, combien l'assureur gagne-t-il sur son métier même (assurer) ?", ar: "من كل 100 دينار من الأقساط، كم يربح المؤمِّن من نشاط التأمين نفسه؟" },
+    read: { fr: "Positif : assurer est bénéficiaire en soi, après réassurance. Négatif : le métier perd de l'argent.", ar: "موجب: التأمين مربح في حد ذاته بعد إعادة التأمين. سالب: النشاط يخسر." },
+  },
+  sp: {
+    q: { fr: "Sur 100 dinars de primes, combien sont reversés aux assurés victimes de sinistres ?", ar: "من كل 100 دينار من الأقساط، كم يُدفع للمؤمَّن لهم المتضررين؟" },
+    read: { fr: "S/P = sinistres ÷ primes. Plus il est bas, plus il reste de marge. Repère : moins de 75 %.", ar: "ح/ق = الحوادث ÷ الأقساط. كلما انخفض بقي هامش أكبر. المرجع: أقل من 75 %." },
+  },
+  frais: {
+    q: { fr: "Sur 100 dinars de primes, combien coûtent le fonctionnement et la vente ?", ar: "من كل 100 دينار من الأقساط، كم تكلف المصاريف والبيع؟" },
+    read: { fr: "Salaires, commissions des intermédiaires, locaux, informatique… Repère : moins de 20 %.", ar: "أجور، عمولات الوسطاء، مقرات، إعلامية… المرجع: أقل من 20 %." },
+  },
+  combine: {
+    q: { fr: "Sinistres + frais : l'assureur dépense-t-il plus qu'il n'encaisse ?", ar: "الحوادث + المصاريف: هل ينفق المؤمِّن أكثر مما يحصّل؟" },
+    read: { fr: "Sous 100 % : l'assurance est rentable avant même les placements. Au-dessus : la société compte sur ses placements pour gagner de l'argent.", ar: "أقل من 100 %: التأمين مربح حتى قبل التوظيفات. أكثر: تعتمد الشركة على توظيفاتها لتربح." },
+  },
+  trp: {
+    q: { fr: "Sur 100 dinars de primes, combien rapportent les placements ?", ar: "من كل 100 دينار من الأقساط، كم تدرّ التوظيفات؟" },
+    read: { fr: "L'assureur place les primes en attendant de payer les sinistres. Ce ratio mesure ce gain, rapporté à l'activité.", ar: "يوظف المؤمِّن الأقساط في انتظار دفع الحوادث. تقيس هذه النسبة هذا الربح مقارنة بالنشاط." },
+  },
+  rendement_plac: {
+    q: { fr: "Quel intérêt rapporte l'argent placé ?", ar: "ما العائد الذي تدره الأموال الموظفة؟" },
+    read: { fr: "Comme le taux d'un compte d'épargne, mais pour tout le portefeuille de l'assureur. Repère : plus de 5 %.", ar: "مثل نسبة حساب ادخار، لكن لكامل محفظة المؤمِّن. المرجع: أكثر من 5 %." },
+  },
+  levier_plac: {
+    q: { fr: "Pour 1 dinar de primes, combien la société a-t-elle placé ?", ar: "مقابل دينار واحد من الأقساط، كم وظفت الشركة؟" },
+    read: { fr: "Élevé surtout en assurance vie, où l'épargne des assurés s'accumule d'année en année.", ar: "مرتفع خاصة في تأمين الحياة، حيث يتراكم ادخار المؤمَّن لهم سنة بعد سنة." },
+  },
+  trnt: {
+    q: { fr: "Les opérations hors assurance rapportent-elles ou coûtent-elles ?", ar: "هل تدر العمليات خارج التأمين ربحًا أم تكلف؟" },
+    read: { fr: "Produits et charges divers ou exceptionnels. Positif : ils ajoutent au résultat.", ar: "إيرادات ومصاريف متنوعة أو استثنائية. موجب: تضيف إلى النتيجة." },
+  },
+  roa: {
+    q: { fr: "Combien rapportent 100 dinars de tout ce que possède la société ?", ar: "كم تدر 100 دينار من كل ما تملكه الشركة؟" },
+    read: { fr: "Mesure l'efficacité de tout le bilan. Il se décompose en marge × productivité (méthode Dupont). Repère : plus de 1 %.", ar: "يقيس نجاعة كامل الموازنة، ويُفكك إلى هامش × إنتاجية (طريقة دوبون). المرجع: أكثر من 1 %." },
+  },
+  marge: {
+    q: { fr: "Sur 100 dinars de revenus, combien de bénéfice ?", ar: "من كل 100 دينار من الإيرادات، كم ربحًا؟" },
+    read: { fr: "Première étape de Dupont : la société gagne-t-elle bien sa vie sur ce qu'elle encaisse ?", ar: "المرحلة الأولى من دوبون: هل تربح الشركة جيدًا مما تحصّله؟" },
+  },
+  productivite: {
+    q: { fr: "Combien de revenus produit 1 dinar d'actifs ?", ar: "كم من الإيرادات ينتجها دينار واحد من الأصول؟" },
+    read: { fr: "Deuxième étape de Dupont : marge × productivité = rentabilité des actifs.", ar: "المرحلة الثانية من دوبون: الهامش × الإنتاجية = مردودية الأصول." },
+  },
+  levier_fin: {
+    q: { fr: "Combien d'actifs pour 1 dinar de primes émises ?", ar: "كم من الأصول مقابل دينار واحد من الأقساط المصدرة؟" },
+    read: { fr: "Plus il est grand, plus le bilan est lourd par rapport à l'activité de l'année (typique de l'assurance vie).", ar: "كلما كبر كانت الموازنة أثقل مقارنة بنشاط السنة (سمة تأمين الحياة)." },
+  },
+  tms: {
+    q: { fr: "Les fonds propres suffisent-ils à absorber un coup dur ?", ar: "هل تكفي الأموال الذاتية لامتصاص صدمة؟" },
+    read: { fr: "Version simplifiée : fonds propres (sans les actifs incorporels) comparés à 20 % des primes émises. Au-dessus de 100 %, la marge exigée est couverte.", ar: "صيغة مبسطة: الأموال الذاتية (دون الأصول غير المادية) مقارنة بـ 20 % من الأقساط المصدرة. فوق 100 % يكون الهامش المطلوب مغطى." },
+  },
+  couverture: {
+    q: { fr: "Les placements couvrent-ils ce qui est dû aux assurés ?", ar: "هل تغطي التوظيفات ما هو مستحق للمؤمَّن لهم؟" },
+    read: { fr: "Les provisions techniques sont l'argent dû aux assurés (sinistres à payer, épargne). Au-dessus de 100 %, chaque dinar dû est couvert par un dinar placé.", ar: "المدخرات الفنية هي الأموال المستحقة للمؤمَّن لهم (حوادث للدفع، ادخار). فوق 100 % كل دينار مستحق يقابله دينار موظف." },
+  },
+};
+
+/** Une phrase par famille de ratios. */
+export const GROUP_PLAIN: Record<string, Text> = {
+  roe: { fr: "L'assureur enrichit-il ses actionnaires ?", ar: "هل يُثري المؤمِّن مساهميه؟" },
+  technique: { fr: "Le métier d'assurer est-il rentable : sinistres et frais face aux primes.", ar: "هل نشاط التأمين مربح: الحوادث والمصاريف مقابل الأقساط." },
+  placements: { fr: "Ce que rapporte l'argent placé en attendant de payer les sinistres.", ar: "ما تدره الأموال الموظفة في انتظار دفع الحوادث." },
+  roa: { fr: "La rentabilité de tout le bilan, décomposée en marge et productivité.", ar: "مردودية كامل الموازنة، مفككة إلى هامش وإنتاجية." },
+  prudentiel: { fr: "La solidité : la société peut-elle tenir ses engagements ?", ar: "الصلابة: هل تستطيع الشركة الوفاء بالتزاماتها؟" },
+};
+
+export const tr = (x: Text | undefined, locale: Locale) => (x ? x[locale] : "");
+
+/** Sens de lecture déduit de l'objectif : « plus haut = mieux », « plus bas = mieux » ou neutre. */
+export function direction(cible: string | null): "up" | "down" | null {
+  if (!cible) return null;
+  return cible.trim().startsWith(">") ? "up" : cible.trim().startsWith("<") ? "down" : null;
+}
+
+/** Numérateur et dénominateur d'un ratio recalculés à partir des postes (en dinars), pour l'exemple chiffré. */
+export function ratioParts(
+  r: { numerateur: string[]; moins: string[]; denominateur: string[]; coef: string },
+  postes: Record<string, { valeur: string | null } | undefined>,
+): { num: number; den: number } | null {
+  const v = (k: string) => {
+    const x = postes[k]?.valeur;
+    return x === null || x === undefined ? null : Number(x);
+  };
+  const all = [...r.numerateur, ...r.moins, ...r.denominateur].map(v);
+  if (all.some((x) => x === null || Number.isNaN(x))) return null;
+  const num = r.numerateur.reduce((s, k) => s + v(k)!, 0) - r.moins.reduce((s, k) => s + v(k)!, 0);
+  const den = r.denominateur.reduce((s, k) => s + v(k)!, 0) * Number(r.coef);
+  return den === 0 ? null : { num, den };
+}

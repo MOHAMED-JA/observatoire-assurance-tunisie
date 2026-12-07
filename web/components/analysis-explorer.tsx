@@ -1,27 +1,20 @@
 "use client";
 
-import { CircleCheck, CircleX, ExternalLink } from "lucide-react";
+import { ChevronDown, CircleCheck, CircleX, ExternalLink } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CompanyLogo } from "./company-logo";
+import { RatioCard } from "./ratio-card";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Select } from "./ui/select";
 import { TBody, TD, TH, THead, TR, Table } from "./ui/table";
 import { GROUPS, fmtMDT, fmtRatio, meetsTarget, pageUrl } from "@/lib/analysis";
 import { fmtDate, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
+import { GROUP_PLAIN, POSTE_PLAIN, tr } from "@/lib/ratio-guide";
 import type { Analysis, AnalysisRatio } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 export interface AnalysisCompany { id: number; nom: string; cle: string; logo: string | null }
-
-function Status({ ok, locale }: { ok: boolean | null; locale: Locale }) {
-  const d = getDict(locale).analysis;
-  if (ok === null) return null;
-  return ok ? (
-    <span className="inline-flex items-center gap-1 text-xs text-good-ink"><CircleCheck size={14} aria-hidden />{d.reached}</span>
-  ) : (
-    <span className="inline-flex items-center gap-1 text-xs text-critical-ink"><CircleX size={14} aria-hidden />{d.missed}</span>
-  );
-}
 
 const na = (v: string | null, locale: Locale) => v ?? getDict(locale).na;
 
@@ -42,6 +35,7 @@ export function AnalysisExplorer({ locale, data, companies }: {
   const marketYear = data.marche.find((m) => m.annee === ex?.annee);
 
   const marketYears = data.marche.map((m) => m.annee).sort((x, y) => y - x);
+  const [group, setGroup] = useState<(typeof GROUPS)[number]>("roe");
   const [ratioCode, setRatioCode] = useState("roe");
   const [rankYear, setRankYear] = useState<number | undefined>(marketYears[0]);
   const ratio = data.ratios.find((r) => r.code === ratioCode) ?? data.ratios[0]!;
@@ -56,11 +50,22 @@ export function AnalysisExplorer({ locale, data, companies }: {
 
   return (
     <div className="space-y-6">
+      <section aria-labelledby="an-how" className="rounded-2xl border border-line bg-accent-soft p-5 md:p-6">
+        <h2 id="an-how" className="text-base font-semibold md:text-lg">{a.howTitle}</h2>
+        <ol className="mt-3 grid gap-3 md:grid-cols-3">
+          {a.how.map((step, i) => (
+            <li key={i} className="flex gap-3 text-sm">
+              <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-accent-ink">{i + 1}</span>
+              <span className="text-ink">{step}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
       <Card data-testid="analysis-company">
         <CardHeader>
           <CardTitle>{a.byCompany}</CardTitle>
         </CardHeader>
-        <div className="mt-2 flex flex-wrap items-end gap-4">
+        <div className="mt-2 grid grid-cols-[1fr_auto] items-end gap-3 sm:flex sm:flex-wrap sm:gap-4">
           <Select id="an-company" label={a.company} value={cid}
             onChange={(e) => {
               const id = Number(e.target.value);
@@ -74,7 +79,7 @@ export function AnalysisExplorer({ locale, data, companies }: {
             {years.map((y) => <option key={y} value={y}>{y}</option>)}
           </Select>
           {societe && (
-            <div className="flex items-center gap-3 pb-1">
+            <div className="col-span-2 flex flex-wrap items-center gap-3 pb-1">
               <CompanyLogo nom={byId.get(societe.company_id)!.nom} cle={byId.get(societe.company_id)!.cle}
                 logo={byId.get(societe.company_id)!.logo} />
               {ex && (
@@ -88,83 +93,74 @@ export function AnalysisExplorer({ locale, data, companies }: {
           )}
         </div>
 
-        {ex && (
-          <div className="mt-5 grid min-w-0 gap-5 lg:grid-cols-2">
-            {GROUPS.map((g) => {
-              const rs = data.ratios.filter((r) => r.groupe === g);
-              return (
-                <section key={g} aria-labelledby={`grp-${g}`} className="min-w-0 rounded-xl border border-line p-3 sm:p-4">
-                  <h3 id={`grp-${g}`} className="mb-2 text-sm font-semibold">{a.groups[g]}</h3>
-                  <Table>
-                    <THead>
-                      <TR>
-                        <TH scope="col">{a.ratio}</TH>
-                        <TH scope="col" className="text-end">{ex.annee}</TH>
-                        <TH scope="col" className="text-end">{a.sector}</TH>
-                        <TH scope="col">{a.target}</TH>
-                      </TR>
-                    </THead>
-                    <TBody>
-                      {rs.map((r) => {
-                        const v = ex.ratios[r.code];
-                        return (
-                          <TR key={r.code} data-testid={`ratio-${r.code}`}>
-                            <TD>{label(r)}</TD>
-                            <TD className="text-end tabular whitespace-nowrap font-medium">{na(fmtRatio(r.code, v, locale), locale)}</TD>
-                            <TD className="text-end tabular whitespace-nowrap text-ink-2">
-                              {na(fmtRatio(r.code, marketYear?.secteur[r.code]?.valeur, locale), locale)}
-                            </TD>
-                            <TD>
-                              <div className="flex flex-col gap-0.5">
-                                {r.cible && <span className="text-xs text-ink-2 tabular whitespace-nowrap">{r.cible}</span>}
-                                <Status ok={meetsTarget(r.cible, v)} locale={locale} />
-                              </div>
-                            </TD>
-                          </TR>
-                        );
-                      })}
-                    </TBody>
-                  </Table>
-                </section>
-              );
-            })}
+        {ex && societe && (
+          <div className="mt-6">
+            <div role="tablist" aria-label={a.families}
+              className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0"
+              onKeyDown={(e) => {
+                if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+                const i = GROUPS.indexOf(group);
+                const step = (e.key === "ArrowRight") === (locale !== "ar") ? 1 : -1;
+                const next = GROUPS[(i + step + GROUPS.length) % GROUPS.length]!;
+                setGroup(next);
+                document.getElementById(`tab-${next}`)?.focus();
+              }}>
+              {GROUPS.map((g) => (
+                <button key={g} id={`tab-${g}`} type="button" role="tab" aria-selected={group === g}
+                  aria-controls={`panel-${g}`} tabIndex={group === g ? 0 : -1} onClick={() => setGroup(g)}
+                  className={cn("shrink-0 snap-start rounded-full border px-3.5 py-2 text-sm transition-colors cursor-pointer",
+                    group === g ? "border-accent bg-accent text-accent-ink font-medium" : "border-line bg-surface text-ink-2 hover:text-ink")}>
+                  {a.groups[g]}
+                </button>
+              ))}
+            </div>
+            <div id={`panel-${group}`} role="tabpanel" aria-labelledby={`tab-${group}`} className="mt-4">
+              <p className="mb-4 text-sm text-ink-2">{tr(GROUP_PLAIN[group], locale)}</p>
+              <div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {data.ratios.filter((r) => r.groupe === group).map((r) => (
+                  <RatioCard key={r.code} r={r} ex={ex} sector={marketYear?.secteur[r.code]?.valeur}
+                    postes={data.postes} company={byId.get(societe.company_id)!.nom} locale={locale} />
+                ))}
+              </div>
+            </div>
           </div>
         )}
-        {ex && Object.values(ex.ratios).some((v) => v === null) && <p className="mt-3 text-xs text-ink-2">{a.missing}</p>}
+        {ex && Object.values(ex.ratios).some((v) => v === null) && <p className="mt-4 text-xs text-ink-2">{a.missing}</p>}
         <p className="mt-2 text-xs text-ink-2">{a.simplified}</p>
 
         {ex && (
-          <details className="mt-5">
-            <summary className="cursor-pointer text-sm font-medium text-accent">{a.postes}</summary>
-            <Table className="mt-3">
-              <THead>
-                <TR>
-                  <TH scope="col">{a.poste}</TH>
-                  <TH scope="col" className="text-end">{d.unitMDT}</TH>
-                  <TH scope="col">{a.definitionCol}</TH>
-                  <TH scope="col">{d.source}</TH>
-                </TR>
-              </THead>
-              <TBody>
+          <details className="group mt-6 rounded-xl border border-line">
+            <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 text-sm font-medium text-accent">
+              {a.lexicon}
+              <ChevronDown size={16} aria-hidden className="transition-transform group-open:rotate-180" />
+            </summary>
+            <div className="border-t border-line px-4 py-3">
+              <p className="mb-3 text-xs text-ink-2">{a.lexiconNote}</p>
+              <ul className="grid gap-2 sm:grid-cols-2" data-testid="analysis-postes">
                 {Object.entries(data.postes).map(([k, p]) => {
                   const v = ex.postes[k];
                   return (
-                    <TR key={k}>
-                      <TD><span className="font-medium">{k}</span> · {locale === "ar" ? p.ar : p.fr}</TD>
-                      <TD className="text-end tabular whitespace-nowrap">{na(fmtMDT(v?.valeur, locale), locale)}</TD>
-                      <TD className="text-xs text-ink-2">{p.definition}</TD>
-                      <TD className="whitespace-nowrap text-xs">
-                        {v ? (
-                          <a href={pageUrl(ex.url_document, v.page)} target="_blank" rel="noopener" className="text-accent hover:underline">
+                    <li key={k} className="flex items-start justify-between gap-3 rounded-lg bg-surface-2 px-3 py-2">
+                      <span className="min-w-0">
+                        <span className="block text-sm font-medium">{tr(POSTE_PLAIN[k], locale) || (locale === "ar" ? p.ar : p.fr)}</span>
+                        <span className="block text-xs text-ink-2">{locale === "ar" ? p.ar : p.fr} · {p.definition}</span>
+                      </span>
+                      <span className="shrink-0 text-end">
+                        <span className="block text-sm tabular whitespace-nowrap">
+                          {v ? `${fmtMDT(v.valeur, locale)} ${d.unitMDT}` : d.na}
+                        </span>
+                        {v && (
+                          <a href={pageUrl(ex.url_document, v.page)} target="_blank" rel="noopener"
+                            className="inline-flex min-h-6 items-center text-xs text-accent hover:underline">
                             {d.page} {v.page ?? "?"}
                           </a>
-                        ) : d.na}
-                      </TD>
-                    </TR>
+                        )}
+                      </span>
+                    </li>
                   );
                 })}
-              </TBody>
-            </Table>
+              </ul>
+            </div>
           </details>
         )}
       </Card>
@@ -175,7 +171,7 @@ export function AnalysisExplorer({ locale, data, companies }: {
           <CardDescription>{a.marketNote}</CardDescription>
         </CardHeader>
         <div className="mt-3 flex flex-wrap items-end gap-4">
-          <Select id="an-ratio" label={a.ratio} value={ratio.code} onChange={(e) => setRatioCode(e.target.value)}>
+          <Select id="an-ratio" className="max-w-full" label={a.ratio} value={ratio.code} onChange={(e) => setRatioCode(e.target.value)}>
             {data.ratios.map((r) => <option key={r.code} value={r.code}>{label(r)}</option>)}
           </Select>
           {ratio.cible && <span className="pb-2 text-sm text-ink-2">{a.target} : <span className="tabular">{ratio.cible}</span></span>}
@@ -197,11 +193,11 @@ export function AnalysisExplorer({ locale, data, companies }: {
                   <TD>{m.annee}</TD>
                   <TD className="text-end tabular whitespace-nowrap">
                     {na(fmtRatio(ratio.code, s?.valeur, locale), locale)}
-                    <span className="ms-2 text-xs text-ink-2">{t(a.coverage, { n: s?.societes.length ?? 0 })}</span>
+                    <span className="block text-xs text-ink-2 sm:ms-2 sm:inline">{t(a.coverage, { n: s?.societes.length ?? 0 })}</span>
                   </TD>
                   <TD className="text-end tabular whitespace-nowrap">
                     {na(fmtRatio(ratio.code, c?.valeur, locale), locale)}
-                    <span className="ms-2 text-xs text-ink-2">{t(a.coverage, { n: c?.societes.length ?? 0 })}</span>
+                    <span className="block text-xs text-ink-2 sm:ms-2 sm:inline">{t(a.coverage, { n: c?.societes.length ?? 0 })}</span>
                   </TD>
                 </TR>
               );
@@ -220,11 +216,11 @@ export function AnalysisExplorer({ locale, data, companies }: {
             const c = byId.get(s.company_id)!;
             const ok = meetsTarget(ratio.cible, String(v));
             return (
-              <li key={s.company_id} className="grid grid-cols-[1.5rem_minmax(8rem,14rem)_1fr_auto] items-center gap-3 text-sm">
+              <li key={s.company_id} className="grid grid-cols-[1.5rem_1fr_auto] items-center gap-x-3 gap-y-1 text-sm sm:grid-cols-[1.5rem_minmax(8rem,14rem)_1fr_auto]">
                 <span className="tabular text-ink-2">{i + 1}</span>
-                <button type="button" className="truncate text-start font-medium hover:text-accent cursor-pointer"
+                <button type="button" className="min-h-6 truncate text-start font-medium hover:text-accent cursor-pointer"
                   onClick={() => { setCid(s.company_id); setYear(rankYear); }}>{c.nom}</button>
-                <span className="h-2.5 rounded-full bg-surface-2" aria-hidden>
+                <span className="order-last col-span-3 col-start-1 h-2.5 rounded-full bg-surface-2 sm:order-none sm:col-span-1 sm:col-start-auto" aria-hidden>
                   <span className="block h-2.5 rounded-full bg-accent" style={{ width: `${Math.max(2, (Math.abs(v) / maxAbs) * 100)}%`, opacity: v < 0 ? 0.45 : 1 }} />
                 </span>
                 <span className="flex items-center gap-2 tabular whitespace-nowrap">

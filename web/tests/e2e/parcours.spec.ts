@@ -197,8 +197,18 @@ test("analyse financière : ratios d'une société, document source et agrégats
   const ex = [...soc.exercices].sort((a, b) => b.annee - a.annee)[0]!;
   await expect(page.getByTestId("analysis-pdf")).toHaveAttribute("href", ex.url_document);
   const roe = ex.ratios["roe"];
-  const cell = page.getByTestId("ratio-roe").locator("td").nth(1);
-  await expect(cell).toHaveText(roe ? `${nf(Number(roe) * 100, 1)} %` : "non disponible");
+  const card = page.getByTestId("ratio-roe");
+  await expect(card.getByTestId("ratio-value")).toHaveText(roe ? `${nf(Number(roe) * 100, 1)} %` : "non disponible");
+  // explication en langage courant et formule visuelle
+  await expect(card).toContainText("Combien gagnent les actionnaires");
+  await expect(card.getByRole("math")).toContainText("Bénéfice (ou perte) de l'année");
+  // familles de ratios en onglets
+  await page.getByRole("tab", { name: "Exploitation technique" }).click();
+  await expect(page.getByTestId("ratio-sp")).toContainText("Sur 100 dinars de primes");
+  await expect(page.getByTestId("ratio-roe")).toHaveCount(0);
+  // aperçu des liens partagés (LinkedIn) : image et adresse absolues
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/.+\/og\.png$/);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", /\/fr\/analyse\/$/);
   await expect(page.getByTestId("analysis-market")).toBeVisible();
   await axe(page);
 });
