@@ -11,8 +11,9 @@ from pathlib import Path
 from oat import config
 from oat.collect import Collector, SourceOutcome
 from oat.http import FetchError
-from oat.sources import StructureChanged, cga, cga_actualites, cmf, cmf_emetteurs, ftusa, logos
+from oat.sources import StructureChanged, cga, cga_actualites, cmf, cmf_emetteurs, ftusa, logos, sites_rapports
 from oat.sources.cmf import Publication
+from oat.sources.sites_rapports import SiteReport
 
 log = logging.getLogger("oat")
 
@@ -200,8 +201,8 @@ class PeriodicCollector(Collector):
         added = 0
         for r in reports:
             cid = cmf_emetteurs.match_company(r.societe, keys, names)
-            if cid is None:
-                continue  # autre secteur, ou nom ambigu (banque homonyme) : écarté
+            if cid is None or cmf_emetteurs.misfiled(r.url):
+                continue  # autre secteur, nom ambigu (banque homonyme) ou document mal classé : écarté
             exercice = str(r.annee) if r.annee else "(exercice non indiqué)"
             titre = f"Rapport annuel {exercice} – {display[cid]}"
             if store.add_news(titre=titre, source_id=sid, url=r.url, date_=None, categorie="publication",
@@ -419,6 +420,63 @@ class PeriodicCollector(Collector):
         log.info("Site %s : aucun logo reconnu, monogramme", site)
         return None, None
 
+    # ------------------------------------------------------------------ sites officiels : rapports
+    def sites_rapports(self) -> SourceOutcome:
+        """Rapports annuels et états financiers publiés sur le site officiel de chaque société (liste CGA).
+        Un rapport annuel déjà connu (même société, même exercice, par exemple déposé au CMF) n'est pas répété."""
+        store = self.store
+        sid = "sites_rapports"
+
+        def job(run_id: int) -> tuple[int, int, str | None]:
+            known = store.conn.execute("SELECT COUNT(*) FROM news WHERE source_id=?", (sid,)).fetchone()[0]
+            this_year = date.today().year
+            added, latest = 0, 0
+            for co in store.conn.execute("SELECT id, nom, site_web FROM companies WHERE site_web IS NOT NULL "
+                                         "ORDER BY id").fetchall():
+                for rep in self._site_reports(str(co["site_web"]), this_year):
+                    prefix = f"{rep.kind} {rep.annee} –"
+                    dup = store.conn.execute("SELECT 1 FROM news WHERE company_id=? AND titre LIKE ?",
+                                             (co["id"], prefix + "%")).fetchone()
+                    if dup:
+                        continue
+                    titre = f"{prefix} {co['nom']}"
+                    if store.add_news(titre=titre, source_id=sid, url=rep.url, date_=None, categorie="publication",
+                                      company_id=int(co["id"])):
+                        added += 1
+                        latest = max(latest, rep.annee)
+                        if known:
+                            self.alerts.add("info", sid, f"nouveau document sur le site de la société : {titre} — "
+                                                         f"{rep.url}")
+            return added, 0, f"{latest}-12-31" if latest else None
+
+        return self._run(sid, job)
+
+    def _site_reports(self, site: str, this_year: int) -> list[SiteReport]:
+        sid = "sites_rapports"
+        try:
+            home = self._fetch(sid, site, conditional=False)
+        except FetchError as exc:
+            log.info("Site %s inaccessible (%s) : rapports non lus", site, exc.reason)
+            return []
+        sitemap: list[str] = []
+        try:
+            sm = self._fetch(sid, site.rstrip("/") + "/sitemap.xml", conditional=False)
+            sitemap = sites_rapports.sitemap_urls(sm.text())
+        except FetchError:
+            pass  # pas de plan du site : on se contente des liens de la page d'accueil
+        found: dict[tuple[str, int], SiteReport] = {}
+        for page in sites_rapports.candidate_pages(home.text(), home.url, sitemap):
+            try:
+                res = self._fetch(sid, page, conditional=False)
+            except FetchError:
+                continue
+            reps = sites_rapports.report_links(res.text(), res.url, this_year)
+            if reps:
+                self.store.store_raw(sid, res, None)
+            for r in reps:
+                found.setdefault((r.kind, r.annee), r)
+        return list(found.values())
+
     def run_daily(self) -> list[SourceOutcome]:
         super().run_daily()
         self.cga()
@@ -426,6 +484,7 @@ class PeriodicCollector(Collector):
         self.cmf_emetteurs()
         self.ftusa()
         self.cga_rapports()
-        if date.today().day == 1:  # les logos changent rarement : une fois par mois
+        if date.today().day == 1:  # logos et rapports des sites changent rarement : une fois par mois
             self.logos()
+            self.sites_rapports()
         return self.outcomes

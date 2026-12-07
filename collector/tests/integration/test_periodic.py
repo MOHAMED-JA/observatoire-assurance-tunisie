@@ -182,3 +182,40 @@ def test_logos_from_official_sites(store: Store, make_client, tmp_path: Path) ->
     assert rows["STAR"]["site_web"] == "https://www.star.com.tn/"          # le site reste celui de la CGA
     assert rows["STAR"]["logo"] == f"logos/{rows['STAR']['id']}.png"
     assert rows["STAR"]["logo_url"] == "https://www.ftusanet.org/wp-content/uploads/2015/09/logo-star-1.png"
+
+
+def test_reports_from_official_sites(store: Store, make_client) -> None:  # type: ignore[no-untyped-def]
+    """Pages réelles de Maghrebia ; un site injoignable est passé ; un rapport déjà connu n'est pas répété."""
+    import httpx
+
+    from oat.alerts import Alerts
+    from oat.collect_periodic import PeriodicCollector
+    from tests.conftest import read_bytes
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.host == "www.star.com.tn":
+            raise httpx.ConnectError("Connection reset by peer", request=request)
+        if request.url.path == "/sitemap.xml":
+            return httpx.Response(404)
+        if request.url.path == "/":
+            home = b'<a href="/site/fr/rapport-annuel.113.html">Rapport Annuel</a>'       # DEMO-TEST
+            return httpx.Response(200, content=home, headers={"content-type": "text/html"})
+        return httpx.Response(200, content=read_bytes("sites/maghrebia_rapport-annuel_2026-12-07.html"),
+                              headers={"content-type": "text/html; charset=utf-8"})
+
+    mag = store.ensure_company("ASSURANCES MAGHREBIA")
+    star = store.ensure_company("STAR")
+    store.set_company_site(mag, "https://www.maghrebia.com.tn/")
+    store.set_company_site(star, "https://www.star.com.tn/")
+    store.add_news(titre="Rapport annuel 2025 – ASSURANCES MAGHREBIA", source_id="cmf_rapports",
+                   url="https://www.cmf.tn/x/ra_maghrebia_2025.pdf", date_=None, categorie="publication",
+                   company_id=mag)                                                       # déjà déposé au CMF
+    alerts = Alerts()
+    out = PeriodicCollector(store, make_client(handler), alerts).sites_rapports()
+    assert out.statut == "succes" and out.added == 12                                   # 2013–2024
+    titres = [r["titre"] for r in store.conn.execute(
+        "SELECT titre FROM news WHERE company_id=? ORDER BY titre DESC", (mag,))]
+    assert titres.count("Rapport annuel 2025 – ASSURANCES MAGHREBIA") == 1
+    assert "Rapport annuel 2013 – ASSURANCES MAGHREBIA" in titres
+    assert "nouveau document" not in alerts.render()                                    # premier passage
+    assert PeriodicCollector(store, make_client(handler), Alerts()).sites_rapports().added == 0

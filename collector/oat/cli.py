@@ -53,7 +53,8 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 pc = PeriodicCollector(store, client, alerts)
                 if args.source == "rapports":
-                    outs = [pc.cmf_rapports_backfill(), pc.cga_rapports(archives=True), *pc.cmf_emetteurs(range(1))]
+                    outs = [pc.cmf_rapports_backfill(), pc.cga_rapports(archives=True), *pc.cmf_emetteurs(range(1)),
+                            pc.sites_rapports()]
                 else:
                     outs = [pc.cmf(pages=range(args.pages), since_year=args.depuis, max_docs=None)]
             finally:
