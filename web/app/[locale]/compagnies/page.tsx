@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { CompanyLogo } from "@/components/company-logo";
 import { DataTable, type Cell } from "@/components/data-table";
 import { PageTitle } from "@/components/page-title";
 import { SourceNote } from "@/components/source-note";
@@ -44,6 +46,31 @@ export default async function CompaniesPage({ params }: { params: Promise<{ loca
   return (
     <>
       <PageTitle title={d.companiesPage.title} intro={d.companiesPage.intro} />
+      <ul className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-testid="company-grid">
+        {companies.map((c, i) => {
+          const s = shareOf.get(c.id);
+          return (
+            <li key={c.id} className="tile-in" style={{ ["--i" as string]: Math.min(i, 12) }}>
+              <Link href={`/${locale}/compagnies/${c.id}/`}
+                className="group flex h-full items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-panel transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-accent/50">
+                <CompanyLogo nom={c.nom} cle={c.cle} logo={c.logo} size="md" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-medium group-hover:text-accent">{c.nom}</span>
+                  <span className="mt-0.5 block text-xs text-ink-2">
+                    {c.type ? d.companiesPage.types[c.type] ?? c.type : d.na}{c.cotee ? ` · ${d.ui.listed}` : ""}
+                  </span>
+                </span>
+                {s && (
+                  <span className="text-end">
+                    <span className="tabular block font-display text-lg leading-none">{fmtNumber(s.part_pct, locale, 1)}<span className="text-xs text-ink-2"> %</span></span>
+                    <span className="text-[11px] text-ink-2">{conc?.annee}</span>
+                  </span>
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
       <Card>
         <DataTable columns={columns} rows={rows} filename="compagnies" caption={d.companiesPage.title} exportLabel={d.exportLabel} />
         <SourceNote locale={locale} sourceId="cga_stats" url={market.concentration.url_document} collected={market.concentration.date_collecte} />

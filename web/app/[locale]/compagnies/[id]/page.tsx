@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Globe } from "lucide-react";
+import { CompanyLogo } from "@/components/company-logo";
 import { CompanyExplorer, type CompanyData } from "@/components/company-explorer";
 import { DataTable } from "@/components/data-table";
 import { PageTitle } from "@/components/page-title";
@@ -53,6 +54,14 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
       <Link href={`/${locale}/compagnies/`} className="mb-3 inline-flex items-center gap-1 text-sm text-accent hover:underline">
         <ArrowLeft size={14} className="rtl:rotate-180" aria-hidden />{d.companyPage.back}
       </Link>
+      <div className="mb-2 flex flex-wrap items-center gap-4">
+        <CompanyLogo nom={company.nom} cle={company.cle} logo={company.logo} size="lg" />
+        {company.site_web && (
+          <a href={company.site_web} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm hover:border-accent">
+            <Globe size={14} aria-hidden />{d.ui.officialSite}
+          </a>
+        )}
+      </div>
       <PageTitle title={company.nom}>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
           {company.type && <Badge>{d.companiesPage.types[company.type]}</Badge>}

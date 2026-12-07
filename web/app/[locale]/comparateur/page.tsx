@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Comparator, type CompareData } from "@/components/comparator";
 import { PageTitle } from "@/components/page-title";
-import { getActivity, getCompanies } from "@/lib/data";
-import type { Locale } from "@/lib/format";
+import { getActivity, getCompanies, getMarket } from "@/lib/data";
+import { toNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
-import { CMF_BASES, companiesAt, currentQuarter } from "@/lib/series";
+import { CMF_BASES } from "@/lib/series";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   return { title: getDict((await params).locale).compare.title };
@@ -14,22 +14,32 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
   const { locale } = await params;
   const d = getDict(locale);
   const activity = getActivity();
-  const names = new Map(getCompanies().map((c) => [c.id, c.nom]));
-  const ids = Object.keys(activity.societes).map(Number).sort((a, b) => a - b);
-  const values: CompareData["values"] = {};
+  const market = getMarket();
+  const companies = [...getCompanies()].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  const values: CompareData["values"] = { primes_nettes_cga: {}, part_marche_cga: {} };
+  // CGA : primes nettes et parts de marché, toutes les sociétés d'assurance directe, chaque exercice publié
+  for (const y of market.concentration.annees) {
+    for (const p of y.parts) {
+      (values.primes_nettes_cga![p.company_id] ??= []).push([String(y.annee), p.valeur_mdt]);
+      (values.part_marche_cga![p.company_id] ??= []).push([String(y.annee), p.part_pct]);
+    }
+  }
+  // CMF : indicateurs trimestriels des sociétés qui les publient
   for (const b of CMF_BASES) {
-    for (const id of ids) {
-      const pts = activity.societes[String(id)]?.indicateurs[`${b}.total`];
+    for (const [id, s] of Object.entries(activity.societes)) {
+      const pts = s.indicateurs[`${b}.total`];
       if (pts) (values[b] ??= {})[id] = pts.map(([p, v]) => [p, v]);
     }
   }
-  const q = currentQuarter(activity);
-  const defaults = (q ? companiesAt(activity, "primes_emises.total", `${q}-cumul`) : []).slice(0, 3).map((c) => c.id);
+  const last = market.concentration.annees.at(-1);
+  const defaults = [...(last?.parts ?? [])].sort((a, b) => (toNumber(b.valeur_mdt) ?? 0) - (toNumber(a.valeur_mdt) ?? 0))
+    .slice(0, 3).map((p) => p.company_id);
   const data: CompareData = {
-    companies: ids.map((id) => ({ id, nom: names.get(id) ?? String(id) })),
+    companies: companies.map((c) => ({ id: c.id, nom: c.nom, cle: c.cle, logo: c.logo ?? null })),
     bases: CMF_BASES.filter((b) => values[b]),
     values,
     defaults,
+    cgaUrl: market.concentration.url_document,
   };
   return (
     <>
