@@ -257,6 +257,34 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
 - **Mise à jour** : la page d'accueil de la liste est lue chaque jour (nouveaux dépôts) ; la liste filtrée de chaque
   assureur le 1er du mois. Un document déjà lu n'est relu que si le lecteur a changé de version.
 
+## S19 — CGA : rapport annuel, distribution géographique des agents d'assurance ✅ (vérifié le 07/12/2026)
+
+- **Document** : rapport annuel du secteur des assurances, annexe « Distribution géographique des agents
+  d'assurance » (agents généraux de chaque entreprise d'assurance, par gouvernorat). Liste des rapports :
+  https://www.cga.gov.tn/index.php?id=96&L=0 (lue par la veille `cga_rapports`).
+- **Hébergement** : PDF sur le site du CGA jusqu'au rapport 2022 ; à partir de 2023, le CGA publie un lien
+  vers un fichier public Google Drive. Le collecteur (`cga_agents`) télécharge le fichier Drive par son lien
+  de téléchargement et vérifie qu'il s'agit bien d'un PDF ; la source citée reste le lien publié par le CGA.
+- **Rapports lus** :
+  - 2024 : https://drive.google.com/file/d/1p9lNuly9JRxA9sxxRVWWKWTK29LcbLMY/view, page 40 du PDF,
+    **1 163 agents** (Tunis 331, Sfax 140, Sousse 107 ; STAR 172, GAT 131, COMAR 127) ;
+  - 2022 : https://www.cga.gov.tn/fileadmin/contenus/pdf/RAP_CGA_FR_ANG_2022.pdf, page 42, **1 100 agents** ;
+  - 2021 (essai de lecture, non publié) : page 44, 1 099 agents, total annoncé dans l'intitulé identique.
+- **Lecture** : le tableau est imprimé en paysage sur une page en portrait (caractères tournés, noms des
+  gouvernorats en miroir). Il est lu caractère par caractère avec leurs positions (pdfplumber). Variantes
+  d'écriture du CGA rattachées au référentiel : « B.AROUS », « MEDNINE », « KEBELLI », « SELIANA ».
+- **Contrôles** (tout écart → tableau entier en quarantaine, alerte) : chaque ligne égale son total, chaque
+  gouvernorat la ligne TOTAL, le sous-total « Grand Tunis » ses 4 gouvernorats, le total général le nombre annoncé.
+- **Sociétés** : rattachées au référentiel par leur nom et les anciennes dénominations documentées
+  (AMI → BNA Assurances, El Amana Takaful → Al Baraka). Une société non reconnue est publiée sous son nom
+  imprimé et signalée, jamais devinée.
+- **Mise à jour** : chaque jour, si la veille a trouvé un rapport plus récent que le dernier lu, il est
+  téléchargé et lu. Export : `data/public/agents.json`, page « Agents ».
+- **Fond de carte** : geoBoundaries, TUN ADM1, version simplifiée (OpenStreetMap, Wambacher ; licence
+  **ODbL 1.0**), 24 gouvernorats avec codes ISO 3166-2:TN :
+  https://github.com/wmgeolab/geoBoundaries/tree/main/releaseData/gbOpen/TUN/ADM1 . Fichier et métadonnées
+  conservés dans `data/geo/` ; `oat carte` produit `web/lib/tunisia-map.json`. Attribution affichée sur la page.
+
 ## Changements de nom et noms courts (rapprochement des sociétés)
 
 Chaque rapprochement repose sur un document officiel ; il est appliqué partout (CMF, CGA, FTUSA, veille) par la

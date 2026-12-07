@@ -41,6 +41,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | Rapports annuels et états financiers des sociétés (148 documents, 22 sociétés sur 24) | CMF et sites officiels | annuelle / mensuelle | `data/public/news.json` (veille et fiche société) |
 | Statut coté des assureurs (7 sociétés admises à la cote) | CMF (liste APE) | à chaque mise à jour | `data/public/companies.json` |
 | États financiers annuels des assureurs (bilan, états de résultat NCT 26) et 17 ratios d'analyse financière par société, pour le secteur et pour les sociétés cotées | CMF (calculs de l'observatoire) | annuelle, page d'accueil lue chaque jour | `data/public/analyse.json` (page « Analyse financière ») |
+| Agents d'assurance par gouvernorat et par compagnie (carte des 24 gouvernorats) | CGA, rapport annuel (annexe), fond de carte geoBoundaries / OpenStreetMap (ODbL) | annuelle, vérifiée chaque jour | `data/public/agents.json` (page « Agents ») |
 | Fiches des assureurs cotés : ISIN, marché, chiffres clés, BPA, PER, PBR, rendement du dividende | Bourse de Tunis (tunis-stockexchange.com) | quotidienne | `data/public/analyse.json` (page « Bourse ») ; cours en séance non repris |
 
 Reprise de l'historique CMF : 150 publications lues (T1 2021 → T3 2026) ; 96 sans réserve, 46 partielles (une
@@ -61,7 +62,7 @@ data/
   public/         JSON lus par le site
 db/schema.sql     schéma PostgreSQL équivalent (migration Supabase possible)
 web/              site Next.js (export statique) : FR sous /fr/, AR (RTL) sous /ar/
-  app/[locale]/   pages : accueil, marché, compagnies (+ fiches), comparateur, analyse financière, bourse, taux,
+  app/[locale]/   pages : accueil, marché, compagnies (+ fiches), comparateur, analyse financière, agents, bourse, taux,
                   veille, méthodologie, sources, mentions légales
   components/     graphiques ECharts (+ vue tableau), tableaux exportables, source de chaque valeur
   lib/            lecture des JSON, formats FR/AR, séries, dictionnaires
@@ -81,6 +82,9 @@ oat collect daily      # collecte réelle
 oat backfill cmf --depuis 2021 --pages 13   # reprise de l'historique CMF
 oat backfill rapports                       # rapports annuels CMF (toutes sociétés) et archives CGA
 oat backfill etats                          # états financiers annuels (CMF, tout l'historique) et fiches de la Bourse
+oat agents                                  # agents par gouvernorat, plus récent rapport annuel du CGA (site ou Google Drive)
+oat agents --pdf rapport.pdf --annee 2024 --url <lien publié par le CGA>   # rapport déjà téléchargé
+oat carte                                   # régénère le fond de carte des gouvernorats (web/lib/tunisia-map.json)
 oat status
 ```
 

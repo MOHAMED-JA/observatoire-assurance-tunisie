@@ -60,6 +60,18 @@
   "message": null
  },
  {
+  "id": "cga_agents",
+  "nom": "CGA : rapport annuel, distribution géographique des agents d'assurance",
+  "url": "https://www.cga.gov.tn/index.php?id=96&L=0",
+  "frequence": "annuelle",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-07T22:15:31Z",
+  "dernier_succes": "2026-12-07T22:15:31Z",
+  "derniere_publication": "2024-12-31",
+  "message": null
+ },
+ {
   "id": "cga_rapports",
   "nom": "CGA : rapports annuels du secteur des assurances",
   "url": "https://www.cga.gov.tn/index.php?id=96&L=0",
