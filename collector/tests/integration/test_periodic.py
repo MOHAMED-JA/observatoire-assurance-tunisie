@@ -170,11 +170,11 @@ def test_logos_from_official_sites(store: Store, make_client, tmp_path: Path) ->
             return httpx.Response(200, content=png, headers={"content-type": "image/png"})
         return httpx.Response(200, content=page, headers={"content-type": "text/html"})
 
-    for nom in ("STAR", "GAT", "BH ASSURANCE"):
+    for nom in ("STAR", "GAT", "BH ASSURANCE", "UIB ASSURANCES", "ASSURANCES MAGHREBIA", "ASSURANCES MAGHREBIA VIE"):
         store.ensure_company(nom)
     pc = PeriodicCollector(store, make_client(handler), Alerts())
     out = pc.logos(tmp_path / "logos")
-    assert out.statut == "succes" and out.added == 3
+    assert out.statut == "succes" and out.added == 6                 # un logo pour chacune des six sociétés
     rows = {r["cle"]: r for r in store.conn.execute("SELECT * FROM companies")}
     assert rows["GAT"]["site_web"] == "https://www.gat.com.tn/"
     assert rows["GAT"]["logo"] == f"logos/{rows['GAT']['id']}.png" and rows["GAT"]["logo_url"].endswith("/logo.png")
@@ -182,6 +182,11 @@ def test_logos_from_official_sites(store: Store, make_client, tmp_path: Path) ->
     assert rows["STAR"]["site_web"] == "https://www.star.com.tn/"          # le site reste celui de la CGA
     assert rows["STAR"]["logo"] == f"logos/{rows['STAR']['id']}.png"
     assert rows["STAR"]["logo_url"] == "https://www.ftusanet.org/wp-content/uploads/2015/09/logo-star-1.png"
+    # sans site donné par la CGA : lien de la vignette FTUSA, s'il porte le nom de la société (UIB) ;
+    # le logo d'une société sans site ne renvoie plus à sa fiche de primes
+    assert rows["UIB"]["site_web"] == "https://www.uibassurances.com.tn/"
+    assert rows["MAGHREBIA VIE"]["site_web"] == "https://www.maghrebia.com.tn/"
+    assert rows["MAGHREBIA"]["site_web"] == "https://www.maghrebia.com.tn/"   # donné par la CGA
 
 
 def test_reports_from_official_sites(store: Store, make_client) -> None:  # type: ignore[no-untyped-def]

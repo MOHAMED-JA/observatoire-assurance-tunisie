@@ -28,6 +28,10 @@ def _rows(store: Store, prefix: str) -> list[Any]:
            ORDER BY o.company_id, o.periode""", (prefix + "%",)).fetchall()
 
 
+# en dessous, un « agrégat » ne décrit que une ou deux sociétés : il n'est pas publié comme valeur du secteur
+MIN_SOCIETES = 3
+
+
 def _aggregate(per_company: dict[int, dict[str, Decimal]], ids: set[int]) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for r in RATIOS:
@@ -39,7 +43,8 @@ def _aggregate(per_company: dict[int, dict[str, Decimal]], ids: set[int]) -> dic
                 num += parts[0]
                 den += parts[1]
                 used.append(cid)
-        out[r.code] = {"valeur": _q(num / den) if used and den > 0 else None, "societes": used}
+        ok = len(used) >= MIN_SOCIETES and den > 0
+        out[r.code] = {"valeur": _q(num / den) if ok else None, "societes": used}
     return out
 
 

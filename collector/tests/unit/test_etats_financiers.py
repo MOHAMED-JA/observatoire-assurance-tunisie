@@ -73,3 +73,27 @@ def test_no_statement_gives_nothing() -> None:
 def test_numbers(raw: str, expected: str) -> None:
     lines = split_lines(f"   AC1 Actifs incorporels      {raw}\n")
     assert lines[0].tokens[0].value == Decimal(expected)
+
+
+def test_balance_total_recomputed_when_not_printed() -> None:
+    # BH Assurance 2025 : aucune ligne « total » ; AC1 à AC7 = CP + PA1 à PA7 = 611 172 463 DT (rapport du
+    # commissaire aux comptes : « total bilan de 611 172 463 DT »)
+    e = extract(read("bh_assurance_efd311225"))
+    assert e.values["TA"] == Decimal("611172463") and e.problems == []
+    assert any("recalculé" in n for n in e.notes)
+    # frais : la ligne de chiffres sous CHV44 est le sous-total de CHV4, pas le montant de CHV5 (vide)
+    assert e.values["FG"] == Decimal("50633753")
+
+
+def test_amount_printed_above_its_label() -> None:
+    # Lloyd Vie 2025 : « 35 006 » au-dessus de PRNT2, « 10 297 » au-dessus de CHNT3
+    e = extract(read("lloyd_vie_efd311225"))
+    assert e.values["RNT"] == Decimal("24709")
+    # « 1 373 879 184 202 564 » : amortissements et net collés sur la ligne « Total »
+    assert e.values["TA"] == Decimal("184202564") and e.problems == []
+
+
+def test_spaced_letters_in_total_label() -> None:
+    # Hayett 2025 : « TOTAL DES C APITAUX PROPRES ET DU PASSIF », unité absente déduite du bilan
+    e = extract(read("hayett_assurances_efd311225"))
+    assert e.values["TA"] == Decimal("631233004") and e.unite == 1

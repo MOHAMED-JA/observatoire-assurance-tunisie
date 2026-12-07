@@ -33,7 +33,7 @@ log = logging.getLogger("oat")
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
-EF_PARSER_VERSION = 2
+EF_PARSER_VERSION = 3
 
 
 @dataclass
@@ -382,9 +382,13 @@ class PeriodicCollector(Collector):
         return self._run(sid, job)
 
     def _ftusa_logos(self, keys: dict[str, int], target: Path, today: str) -> int:
-        """Second recours : le carrousel des membres de la FTUSA, pour les sociétés encore sans logo."""
-        missing = {r[0] for r in self.store.conn.execute("SELECT id FROM companies WHERE logo IS NULL")}
-        if not missing:
+        """Second recours : le carrousel des membres de la FTUSA, pour les sociétés encore sans logo ou sans
+        site officiel (lien de la vignette, retenu seulement s'il est cohérent avec la société)."""
+        rows = list(self.store.conn.execute("SELECT id, cle, site_web, logo FROM companies"))
+        missing = {r["id"] for r in rows if r["logo"] is None}
+        no_site = {r["id"]: r["cle"] for r in rows if not r["site_web"]}
+        cga_sites = {r["cle"]: r["site_web"] for r in rows if r["site_web"]}
+        if not missing and not no_site:
             return 0
         try:
             home = self._fetch("cga_societes", logos.FTUSA_HOME_URL, conditional=False)
@@ -395,7 +399,12 @@ class PeriodicCollector(Collector):
         found = 0
         for item in logos.parse_ftusa_partners(home.text()):
             cid = logos.match_cga_name(item.nom, keys)
-            if cid is None or cid not in missing:
+            if cid is None:
+                continue
+            if cid in no_site and item.site and logos.accept_ftusa_site(no_site[cid], item.site, cga_sites):
+                self.store.set_company_site(cid, item.site.replace("http://", "https://", 1))
+                del no_site[cid]
+            if cid not in missing:
                 continue
             fichier, url = self._save_logo(cid, [item.image], target)
             if fichier:

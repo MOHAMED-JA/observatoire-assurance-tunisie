@@ -149,14 +149,22 @@ class Block:
         if len(groups) <= 4 or "," in t.raw:
             return [t]
         offset = t.start + (len(t.raw) - len(t.raw.lstrip("(-")))
+        best: tuple[int, int] | None = None          # (distance à la colonne la plus proche, k)
         for k in range(1, len(groups)):
-            left = " ".join(groups[:k])
-            left_end = offset + len(left)
-            if self._col(left_end) is not None and len(groups) - k <= 4 and k <= 4:
-                right = " ".join(groups[k:])
-                return [Token(_number(left), left_end, raw=left, start=offset),
-                        Token(_number(right), t.end, raw=right, start=left_end + 1)]
-        return [t]
+            left_end = offset + len(" ".join(groups[:k]))
+            col = self._col(left_end)
+            if col is None or len(groups) - k > 4 or k > 4 or col == self._col(t.end):
+                continue
+            dist = abs(self.columns[col] - left_end)
+            if best is None or dist < best[0]:
+                best = (dist, k)
+        if best is None:
+            return [t]
+        k = best[1]
+        left, right = " ".join(groups[:k]), " ".join(groups[k:])
+        left_end = offset + len(left)
+        return [Token(_number(left), left_end, raw=left, start=offset),
+                Token(_number(right), t.end, raw=right, start=left_end + 1)]
 
     def _col(self, end: int) -> int | None:
         best = min(range(len(self.columns)), key=lambda k: abs(self.columns[k] - end), default=None)
@@ -205,7 +213,8 @@ class Block:
                 # dernier sous-poste est le sous-total du groupe ; un poste de premier rang (CHV2, RTV) prend
                 # aussi une ligne de chiffres seuls ou un « sous total ».
                 label = bool(re.search(r"[a-z]{3}", txt)) and "total" not in txt
-                if self.lines[j].tokens and (label or not self._is_sub(code)):
+                if self.lines[j].tokens and (label or (j > i and not self._is_sub(code))
+                                             or (j < i and not self._after_subitems(j))):
                     hit = [t.value for t in self.lines[j].tokens if t.col == col]
                     return hit[0] if len(hit) == 1 else (Decimal(0) if not hit else None)
             return Decimal(0)          # poste présent sans montant ni sous-poste
@@ -226,10 +235,21 @@ class Block:
                 other = self.lines[j]
                 if j != i and (other.code or re.search(r"[a-z]{3}", _plain(other.text))):
                     continue
-                hit = [t.value for t in other.tokens if t.col == col]
+                # au-delà de quatre groupes de chiffres, deux montants sont collés : pas un total
+                hit = [t.value for t in other.tokens if t.col == col and len(re.findall(r"\d+", t.raw)) <= 4]
                 if len(hit) == 1:
                     return hit[0]
         return None
+
+    def _after_subitems(self, j: int) -> bool:
+        """Vrai si la dernière ligne codée avant la ligne j est un sous-poste (CHV44, AC334) : une ligne de
+        chiffres seuls à cet endroit est le sous-total de ce groupe, pas le montant du poste qui suit. Sinon
+        (PRNT2 ou CHNT2 avant elle), c'est le montant du poste suivant, imprimé au-dessus de son libellé."""
+        for k in range(j - 1, -1, -1):
+            prev = self.lines[k].code
+            if prev:
+                return self._is_sub(prev)
+        return False
 
     @staticmethod
     def _is_sub(code: str) -> bool:
@@ -361,6 +381,14 @@ class Extraction:
 _REQUIRED = {"PRNV1", "PRNV11", "CHNV1", "CHNV4", "PRV1", "PRV11", "CHV1", "CHV4"}
 
 
+def _sum_codes(b: Block, col: int, codes: list[str]) -> Decimal | None:
+    """Somme des rubriques présentes (au moins deux), None si l'une d'elles est illisible."""
+    present = [k for k in codes if k in b.first]
+    if len(present) < 2:
+        return None
+    return _total([b.value(k, col) for k in present])
+
+
 def _ok(a: Decimal, b: Decimal) -> bool:
     return abs(a - b) <= max(Decimal(2), abs(b) * _TOL)
 
@@ -400,8 +428,12 @@ def extract(text: str) -> Extraction:
                 problems.append(f"capitaux propres avant résultat : CP1 à CP5 = {vals['CP']}, total = {total}")
         put("RN", passif.value("CP6", c) if "CP6" in passif.first else None, passif.page_of("CP6"))
         put("PT", passif.value("PA3", c) if "PA3" in passif.first else None, passif.page_of("PA3"))
-        ta_passif = passif.labelled(r"^total.{0,30}capitaux propres et (du |de |des )?passifs?$", c)
+        ta_passif = passif.labelled(r"^total.{0,30}c ?apitaux propres et (du |de |des )?passifs?$", c)
+        if ta_passif is None:
+            ta_passif = passif.labelled(r"^total( general)?$", c)
+        sum_passif = _sum_codes(passif, c, [f"CP{k}" for k in range(1, 8)] + [f"PA{k}" for k in range(1, 8)])
     else:
+        sum_passif = None
         ta_passif = None
         notes.append("bilan (passif) non lisible")
 
@@ -411,11 +443,21 @@ def extract(text: str) -> Extraction:
         put("AI", actif.value("AC1", c) if "AC1" in actif.first else None, actif.page_of("AC1"))
         put("PLAC", actif.value("AC3", c) if "AC3" in actif.first else None, actif.page_of("AC3"))
         ta_actif = actif.labelled(r"^total (de l.?\s?|des |du |general de l.?\s?)?actifs?$|^total (du )?bilan$", c)
+        if ta_actif is None:
+            ta_actif = actif.labelled(r"^total( general)?$", c)
+        sum_actif = _sum_codes(actif, c, [f"AC{k}" for k in range(1, 8)])
     else:
+        sum_actif = None
         notes.append("bilan (actif) non lisible : placements et actifs incorporels non disponibles")
     if ta_actif is not None and ta_passif is not None and not _ok(ta_actif, ta_passif):
         problems.append(f"total de l'actif {ta_actif} ≠ total des capitaux propres et du passif {ta_passif}")
     ta = ta_actif if ta_actif is not None else ta_passif
+    if ta is None and sum_actif is not None and sum_passif is not None and sum_actif > 0 \
+            and _ok(sum_actif, sum_passif):
+        # aucune ligne de total imprimée : somme des rubriques AC1 à AC7, retenue seulement si elle égale
+        # la somme des capitaux propres et des rubriques du passif
+        ta = sum_actif
+        notes.append("total du bilan recalculé : somme des rubriques de l'actif, égale à celle du passif")
     if ta is not None:
         put("TA", ta, (actif.pages[0] if ta_actif is not None and actif else passif.pages[0] if passif else None))
 
