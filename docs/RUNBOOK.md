@@ -4,7 +4,7 @@ Version phase 2. Il sera complété en phase 5.
 
 ## Fonctionnement normal
 
-- `.github/workflows/collect.yml` tourne à **05:00 UTC** (06:00 à Tunis) et à **17:30 UTC** (18:30 à Tunis). On peut aussi le lancer à la main (onglet Actions → « Collecte quotidienne » → *Run workflow*).
+- `.github/workflows/collect.yml` tourne à **05:07 UTC** (06:07 à Tunis) et à **17:37 UTC** (18:37 à Tunis), minutes décalées de l'heure pile car GitHub y retarde ou saute des exécutions. On peut aussi le lancer à la main (onglet Actions → « Collecte quotidienne » → *Run workflow*).
 - Chaque passage :
   1. lit les sources (10 s entre deux requêtes vers un même site) ;
   2. archive le document brut dans `data/raw/` (ou garde seulement son empreinte s'il dépasse 1 Mo une fois compressé) ;

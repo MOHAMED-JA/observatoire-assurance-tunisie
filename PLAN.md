@@ -152,7 +152,7 @@ Les projets inactifs sont mis en pause après 7 jours sans requête. La collecte
 | **4 — Front-end** | Accueil KPI, Marché, Compagnies (+ comparateur 2 à 5), Bourse, Taux et macro, Veille, filtres, export CSV/XLSX, FR/AR RTL, bandeau de fraîcheur, Méthodologie | Parcours e2e verts |
 | **5 — Qualité et déploiement** | Tests e2e mobile/desktop, Lighthouse ≥ 90, WCAG AA, pages légales (loi organique 2004-63), RUNBOOK.md, mise en ligne | 7 jours consécutifs sans intervention |
 
-Horaires cron : 06:00 Tunis = **05:00 UTC** ; 18:30 Tunis = **17:30 UTC** (la Tunisie est en UTC+1 toute l'année).
+Horaires cron : 06:00 Tunis = **05:00 UTC** ; 18:30 Tunis = **17:30 UTC** (la Tunisie est en UTC+1 toute l'année). Décalé le 7 décembre 2026 à 05:07 et 17:37 UTC : l'exécution de 05:00 avait été sautée par GitHub.
 
 ## 9. Décisions prises (6 décembre 2026)
 
@@ -242,4 +242,9 @@ signés avec des adresses `noreply`).
 
 Le passage en public et l'activation de Pages sont des réglages du dépôt que la session ne peut pas modifier :
 ils restent à faire par le propriétaire.
+
+**Mise en ligne (7 décembre 2026).** Dépôt passé en public par le propriétaire ; GitHub Pages actif. Première
+publication manuelle réussie, puis chaîne complète vérifiée : collecte lancée → commit des données →
+« Publication du site » déclenchée automatiquement → tests e2e → déploiement réussi. Le décompte des 7 jours
+consécutifs de mise à jour autonome commence avec les exécutions planifiées.
 

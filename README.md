@@ -12,7 +12,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | 2 — Collecte quotidienne (BCT, INS, sonde BVMT, alertes, CI) | ✅ code livré, première collecte réelle le 06/12/2026 |
 | 3 — Collecte périodique (CMF, CGA, veille FTUSA) | ✅ code livré, historique CMF 2021–2026 chargé le 06/12/2026 |
 | 4 — Front-end FR/AR (Next.js statique, 10 pages, graphiques, export CSV/XLSX) | ✅ code livré et testé (e2e + accessibilité) ; publication en phase 5 |
-| 5 — Qualité et déploiement | en cours : publication automatique sur GitHub Pages prête (https://mohamed-ja.github.io/observatoire-assurance-tunisie/), activation par le propriétaire |
+| 5 — Qualité et déploiement | 🟢 site en ligne depuis le 07/12/2026 : https://mohamed-ja.github.io/observatoire-assurance-tunisie/ — suivi des 7 jours d'autonomie en cours |
 
 ## Données collectées aujourd'hui
 
