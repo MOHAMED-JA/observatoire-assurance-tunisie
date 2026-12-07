@@ -102,7 +102,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
             <div>
               <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="font-display text-base font-medium text-white">{t(d.ui.mapTitle, { y: conc.annee })}</h2>
-                <p className="text-xs text-night-ink-2">{d.ui.mapSub}</p>
+                <p className="text-xs text-night-ink-2"><span className="hidden md:inline">{d.ui.mapSub}</span><span className="md:hidden">{d.ui.mapSubList}</span></p>
               </div>
               <MarketMap locale={locale} year={conc} companies={companies} />
               <p className="mt-3 flex flex-wrap gap-x-3 text-xs text-night-ink-2">

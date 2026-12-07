@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { CompanyLogo } from "./company-logo";
 import { fmtNumber, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
@@ -15,9 +16,8 @@ export function MarketMap({ locale, year, companies }: { locale: Locale; year: C
   const values = parts.map((p) => toNumber(p.part_pct) ?? 0);
   const max = Math.max(...values, 1);
   const wide = squarify(values, 160, 80);
-  const tall = squarify(values, 100, 140);
 
-  const tiles = (rects: Rect[], W: number, H: number, variant: "wide" | "tall") => parts.map((p, i) => {
+  const tiles = (rects: Rect[], W: number, H: number, variant: "wide") => parts.map((p, i) => {
     const c = byId.get(p.company_id);
     const r = rects[i]!;
     const share = fmtNumber(p.part_pct, locale, 1);
@@ -52,10 +52,47 @@ export function MarketMap({ locale, year, companies }: { locale: Locale; year: C
     );
   });
 
+  // Téléphone : classement lisible (nom complet, part, barre proportionnelle) au lieu d'un pavage trop serré.
+  const row = (p: (typeof parts)[number], i: number) => {
+    const c = byId.get(p.company_id);
+    const nom = c?.nom ?? String(p.company_id);
+    const share = fmtNumber(p.part_pct, locale, 1);
+    return (
+      <li key={p.company_id}>
+        <Link href={`/${locale}/compagnies/${p.company_id}/`}
+          className="group grid grid-cols-[1.25rem_auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 rounded-xl px-2 py-2.5 outline-none transition-colors hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-white">
+          <span className="sr-only">{t(d.ui.mapTile, { nom, part: share ?? d.na, y: year.annee })}</span>
+          <span aria-hidden className="tabular text-xs text-night-ink-2">{i + 1}</span>
+          <span aria-hidden>{c && <CompanyLogo nom={nom} cle={c.cle} logo={c.logo} size="sm" />}</span>
+          <span aria-hidden className="min-w-0 text-sm font-medium leading-snug text-white [overflow-wrap:anywhere]">{nom}</span>
+          <span aria-hidden className="tabular text-end font-display text-base leading-none text-white">
+            {share}<span className="text-[0.65em] text-night-ink-2"> %</span>
+          </span>
+          <span aria-hidden className="col-span-2 col-start-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+            <span className="block h-full rounded-full bg-gradient-to-r from-[#3c7bff] to-[#7fa6ff]"
+              style={{ width: `${Math.max(2, ((values[i] ?? 0) / max) * 100)}%` }} />
+          </span>
+        </Link>
+      </li>
+    );
+  };
+  const TOP = 10;
+
   return (
     <div data-testid="market-map">
       <div className="relative hidden aspect-[2/1] w-full md:block" dir="ltr">{tiles(wide, 160, 80, "wide")}</div>
-      <div className="relative aspect-[5/7] w-full md:hidden" dir="ltr">{tiles(tall, 100, 140, "tall")}</div>
+      <div className="md:hidden" data-testid="market-list">
+        <ol className="-mx-2 space-y-0.5">{parts.slice(0, TOP).map(row)}</ol>
+        {parts.length > TOP && (
+          <details className="group -mx-2 mt-1">
+            <summary className="flex cursor-pointer list-none items-center justify-center gap-1.5 rounded-xl px-2 py-3 text-sm font-medium text-white hover:bg-white/5 [&::-webkit-details-marker]:hidden">
+              {t(d.ui.mapMore, { n: parts.length - TOP })}
+              <ChevronDown size={16} aria-hidden className="transition-transform group-open:rotate-180" />
+            </summary>
+            <ol start={TOP + 1} className="space-y-0.5">{parts.slice(TOP).map((p, j) => row(p, TOP + j))}</ol>
+          </details>
+        )}
+      </div>
     </div>
   );
 }
