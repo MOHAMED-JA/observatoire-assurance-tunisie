@@ -85,7 +85,7 @@ export default async function CompaniesPage({ params }: { params: Promise<{ loca
           <p key={c.id} className="mt-1 text-xs text-ink-2" data-testid="reinsurance-note">
             {t(d.companiesPage.reinsuranceNote, { nom: c.nom })}{" "}
             {mdt !== null && (
-              <Link href={`/${locale}/compagnies/${c.id}/`} className="text-accent hover:underline">
+              <Link href={`/${locale}/compagnies/${c.id}/`} className="text-accent underline underline-offset-2">
                 {t(d.companiesPage.reinsurancePremiums, { nom: c.nom, y: conc?.annee ?? "", v: fmtNumber(mdt, locale, 1) ?? "" })}
               </Link>
             )}
