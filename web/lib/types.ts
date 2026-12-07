@@ -100,6 +100,11 @@ export interface Company {
   cotee_verifiee_le: string | null;
   cotee_url: string | null;
   code_bvmt: string | null;
+  /** Site officiel (liste de la CGA) et logo pris sur ce site ; logo null = monogramme. */
+  site_web?: string | null;
+  logo?: string | null;
+  logo_url?: string | null;
+  logo_verifie_le?: string | null;
   sources: string[];
 }
 

@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 import { Chart } from "@/components/chart";
+import { CompanyLogo } from "@/components/company-logo";
 import { ChartTable } from "@/components/data-table";
-import { FreshnessBanner } from "@/components/freshness";
 import { KpiTile } from "@/components/kpi-tile";
-import { PageTitle } from "@/components/page-title";
-import { SourceNote } from "@/components/source-note";
+import { MarketMap } from "@/components/market-map";
+import { SourceNote, sourceLabel } from "@/components/source-note";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { getActivity, getCompanies, getMarket, getMeta, getRates, getSources } from "@/lib/data";
-import { fmtNumber, fmtPeriod, pctChange, toNumber, type Locale } from "@/lib/format";
+import { getActivity, getCompanies, getMarket, getNews, getRates } from "@/lib/data";
+import { fmtDate, fmtNumber, fmtPeriod, newsYear, pctChange, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { companiesAt, currentQuarter, marketSeries } from "@/lib/series";
 
@@ -18,7 +18,9 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
   const rates = getRates();
   const market = getMarket();
   const activity = getActivity();
-  const names = new Map(getCompanies().map((c) => [c.id, c.nom]));
+  const companies = getCompanies();
+  const names = new Map(companies.map((c) => [c.id, c.nom]));
+  const byId = new Map(companies.map((c) => [c.id, c]));
 
   const rateTile = (code: string, digits: number, unit: string, testId: string) => {
     const r = rates[code];
@@ -42,13 +44,62 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
 
   const q = currentQuarter(activity);
   const cumul = q ? companiesAt(activity, "primes_emises.total", `${q}-cumul`) : [];
+  const news = [...getNews()].sort((a, b) => (b.date ?? b.date_collecte).localeCompare(a.date ?? a.date_collecte)
+    || newsYear(b.titre) - newsYear(a.titre)).slice(0, 5);
 
   return (
     <>
-      <PageTitle title={d.home.title} intro={d.tagline} />
-      <FreshnessBanner locale={locale} sources={getSources()} meta={getMeta()} />
+      {/* Bande d'accueil bleu nuit, pleine largeur */}
+      <section className="relative -mt-6 mb-10 mx-[calc(50%-50vw)] overflow-hidden bg-night text-night-ink" aria-labelledby="hero-title">
+        <div className="grid-lines absolute inset-0" aria-hidden />
+        <div aria-hidden className="absolute -top-40 end-[-10%] h-[28rem] w-[28rem] rounded-full bg-[#1550e0]/25 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:py-16">
+          <div>
+            <h1 id="hero-title" className="font-display text-[2rem] font-semibold leading-[1.08] tracking-tight text-balance text-white md:text-5xl">
+              {d.home.title}
+            </h1>
+            <p className="mt-5 max-w-[52ch] text-[15px] leading-relaxed text-night-ink-2 md:text-base">{d.ui.heroText}</p>
+            <dl className="mt-8 grid max-w-md grid-cols-2 gap-x-6 gap-y-5">
+              <div>
+                <dt className="text-xs text-night-ink-2">{`${d.home.primes} ${lastTotal?.periode ?? ""}`}</dt>
+                <dd className="tabular mt-1 font-display text-2xl text-white">
+                  {fmtNumber(lastTotal?.valeur ?? null, locale, 0) ?? d.na}<span className="ms-1 text-sm text-night-ink-2">{d.unitMDT}</span>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-night-ink-2">{d.ui.heroCompanies}</dt>
+                <dd className="tabular mt-1 font-display text-2xl text-white">{companies.length}</dd>
+              </div>
+            </dl>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={`/${locale}/marche/`} className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-night transition-transform hover:-translate-y-0.5">
+                {d.home.seeMarket}<ArrowRight size={16} className="rtl:rotate-180" aria-hidden />
+              </Link>
+              <Link href={`/${locale}/comparateur/`} className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium text-white ring-1 ring-white/25 transition-colors hover:bg-white/10">
+                {d.ui.compareCta}
+              </Link>
+            </div>
+          </div>
+          {conc && (
+            <div>
+              <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="font-display text-base font-medium text-white">{t(d.ui.mapTitle, { y: conc.annee })}</h2>
+                <p className="text-xs text-night-ink-2">{d.ui.mapSub}</p>
+              </div>
+              <MarketMap locale={locale} year={conc} companies={companies} />
+              <p className="mt-3 flex flex-wrap gap-x-3 text-xs text-night-ink-2">
+                <span>
+                  {d.source} :{" "}
+                  <a href={market.concentration.url_document} target="_blank" rel="noopener" className="text-white underline-offset-2 hover:underline">CGA</a>
+                </span>
+                <span>{d.home.hhi} : {fmtNumber(conc.hhi, locale, 0)} ({d.calculated})</span>
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
 
-      <h2 className="mt-8 mb-3 text-lg font-semibold">{d.home.kpis}</h2>
+      <h2 className="mb-4 font-display text-lg font-medium tracking-tight">{d.home.kpis}</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {rateTile("TAUX_DIRECTEUR", 2, "%", "kpi-taux-directeur")}
         {rateTile("TMM", 2, "%", "kpi-tmm")}
@@ -64,7 +115,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
           collected={market.concentration.date_collecte} calculated />
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-10 grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
             <div><CardTitle>{d.home.marketTitle}</CardTitle><CardDescription>{d.home.marketSub}</CardDescription></div>
@@ -113,6 +164,35 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
           <SourceNote locale={locale} sourceId="cmf_indic_trim" url="https://www.cmf.tn/?q=indicateurs-d-activit-" />
         </Card>
       </div>
+
+      <Card className="mt-6" data-testid="home-news">
+        <CardHeader>
+          <div><CardTitle>{d.ui.latestNews}</CardTitle><CardDescription>{d.ui.latestNewsSub}</CardDescription></div>
+          <Link href={`/${locale}/veille/`} className="inline-flex items-center gap-1 text-sm text-accent hover:underline">
+            {d.ui.seeAllNews}<ArrowRight size={14} className="rtl:rotate-180" aria-hidden />
+          </Link>
+        </CardHeader>
+        <ul className="divide-y divide-line">
+          {news.map((n) => {
+            const c = n.company_id ? byId.get(n.company_id) : undefined;
+            return (
+              <li key={n.url} className="flex items-center gap-4 py-3">
+                {c ? <CompanyLogo nom={c.nom} cle={c.cle} logo={c.logo} size="sm" />
+                  : <span className="grid h-8 w-12 shrink-0 place-items-center rounded-md bg-surface-2 text-ink-2"><FileText size={15} aria-hidden /></span>}
+                <div className="min-w-0 flex-1">
+                  <a href={n.url} target="_blank" rel="noopener" lang={n.langue} className="group inline-flex items-start gap-1 font-medium hover:text-accent">
+                    <span className="line-clamp-2">{n.titre}</span>
+                    <ArrowUpRight size={14} className="mt-1 shrink-0 opacity-50 transition-opacity group-hover:opacity-100" aria-hidden />
+                  </a>
+                  <p className="mt-0.5 flex gap-3 text-xs text-ink-2">
+                    <span>{sourceLabel(n.source_id, locale)}</span><span>{fmtDate(n.date ?? n.date_collecte, locale)}</span>
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
     </>
   );
 }
