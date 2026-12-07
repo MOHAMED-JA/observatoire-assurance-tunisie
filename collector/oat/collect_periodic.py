@@ -8,17 +8,32 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from oat import config
+from oat import config, etats_financiers
 from oat.collect import Collector, SourceOutcome
 from oat.http import FetchError
-from oat.sources import StructureChanged, cga, cga_actualites, cmf, cmf_emetteurs, ftusa, logos, sites_rapports
+from oat.referentiel import bourse_indicator_def, company_key, ef_indicator_def
+from oat.sources import (
+    StructureChanged,
+    bourse_tunis,
+    cga,
+    cga_actualites,
+    cmf,
+    cmf_emetteurs,
+    cmf_etats,
+    ftusa,
+    logos,
+    sites_rapports,
+)
 from oat.sources.cmf import Publication
+from oat.sources.cmf_etats import StatementDoc
 from oat.sources.sites_rapports import SiteReport
 
 log = logging.getLogger("oat")
 
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
 CMF_PARSER_VERSION = 2
+# Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
+EF_PARSER_VERSION = 2
 
 
 @dataclass
@@ -477,8 +492,159 @@ class PeriodicCollector(Collector):
                 found.setdefault((r.kind, r.annee), r)
         return list(found.values())
 
+    # ------------------------------------------------------------------ CMF : états financiers annuels
+    def cmf_etats(self, sweep: bool = False, max_docs: int | None = 20) -> SourceOutcome:
+        """Chaque jour : la page d'accueil de la liste (dépôts les plus récents, toutes sociétés). Avec `sweep`
+        (le 1er du mois et à la demande) : la liste filtrée de chaque assureur, pour l'historique."""
+        sid = "cmf_etats"
+        store = self.store
+
+        def job(run_id: int) -> tuple[int, int, str | None]:
+            home = self._fetch(sid, cmf_etats.LISTING_URL, conditional=False).text()
+            companies, aliases = store.company_index()
+            options = cmf_etats.insurer_options(home)
+            docs = cmf_etats.parse_listing(home)
+            if sweep:
+                for opt in options:
+                    if cmf_etats.match_option(opt, companies, aliases) is not None:
+                        docs += cmf_etats.parse_listing(self._fetch(sid, cmf_etats.filter_url(opt),
+                                                                    conditional=False).text())
+            insurers = set(options)
+            todo: dict[str, tuple[int, StatementDoc]] = {}
+            for d in docs:
+                cid = cmf_etats.match_option(d.societe, companies, aliases) if d.societe in insurers else None
+                if cid is None or not d.annuel:
+                    continue
+                known = store.ef_document(d.url)
+                if known is None or (known["statut"] != "ok" and known["parser_version"] < EF_PARSER_VERSION):
+                    todo[d.url] = (cid, d)
+            # les plus récents d'abord : une reprise interrompue a déjà lu les derniers exercices
+            items = sorted(todo.values(), key=lambda x: (x[1].date_depot or date.min, x[1].annee or 0), reverse=True)
+            if max_docs is not None:
+                items = items[:max_docs]
+            added = quarantined = 0
+            for cid, d in items:
+                a, q = self._ef_document(cid, d, run_id)
+                added += a
+                quarantined += q
+            latest = max((d.date_depot for _, d in todo.values() if d.date_depot), default=None)
+            return added, quarantined, latest.isoformat() if latest else None
+
+        return self._run(sid, job)
+
+    def _ef_document(self, cid: int, doc: StatementDoc, run_id: int) -> tuple[int, int]:
+        sid = "cmf_etats"
+        store = self.store
+        label = f"{doc.societe} {doc.annee or ''}".strip()
+        try:
+            res = self._fetch(sid, doc.url, conditional=False)
+        except FetchError as exc:
+            self.alerts.add("erreur", sid, f"{label} : PDF illisible ({exc.reason}), nouvel essai au prochain passage")
+            return 0, 0
+        pub = doc.date_depot.isoformat() if doc.date_depot else None
+        raw_id = store.store_raw(sid, res, pub)
+
+        def record(statut: str, annee: int | None, message: str | None, nb: int) -> None:
+            store.record_ef_document(url=doc.url, societe=doc.societe, company_id=cid, annee=annee,
+                                     date_publication=pub, sha256=res.sha256, statut=statut, message=message,
+                                     nb_valeurs=nb, parser_version=EF_PARSER_VERSION)
+
+        try:
+            ext = etats_financiers.extract(cmf.pdf_to_text(res.content))
+        except StructureChanged as exc:
+            record("echec", doc.annee, exc.detail, 0)
+            return 0, 0
+        annee = ext.exercice or doc.annee
+        problems = list(ext.problems)
+        if ext.exercice and doc.annee and ext.exercice != doc.annee:
+            problems.append(f"exercice du document {ext.exercice} ≠ exercice annoncé par le CMF {doc.annee}")
+        if annee is None:
+            problems.append("exercice introuvable")
+        if problems:
+            payload: dict[str, object] = {"document": doc.url, "societe": doc.societe, "exercice": annee,
+                                          "valeurs": {k: str(v) for k, v in ext.values.items()}}
+            new = store.add_quarantine("observations", payload, "controle_etats_financiers",
+                                       {"problemes": problems}, sid, run_id)
+            store.retire_document_values(sid, doc.url, set())
+            record("quarantaine", annee, "; ".join(problems)[:500], 0)
+            if new:
+                self.alerts.add("anomalie", sid, f"{label} : états financiers en quarantaine ({problems[0]})")
+            return 0, 1 if new else 0
+        if not ext.values:
+            # PDF sans texte (états scannés) ou modèle non reconnu : rien n'est publié pour ce document
+            store.retire_document_values(sid, doc.url, set())
+            record("echec", annee, "; ".join(ext.notes) or "aucun poste lisible", 0)
+            return 0, 0
+        assert annee is not None
+        added = 0
+        for poste, valeur in ext.values.items():
+            ind = store.ensure_indicator_def(ef_indicator_def(poste))
+            outcome = store.upsert_observation(
+                indicator_id=ind, company_id=cid, periode=str(annee), debut=date(annee, 1, 1),
+                fin=date(annee, 12, 31), valeur=valeur, source_id=sid, url_document=doc.url, hash_brut=res.sha256,
+                raw_document_id=raw_id, page=ext.pages.get(poste), date_publication=pub, run_id=run_id)
+            if outcome in ("inserted", "revised"):
+                added += 1
+        store.retire_document_values(sid, doc.url, {ef_indicator_def(p).code for p in ext.values})
+        store.commit()
+        complete = len(ext.values) == len(etats_financiers.POSTES)
+        record("ok" if complete else "partiel", annee, "; ".join(ext.notes) or None, len(ext.values))
+        if added:
+            self.alerts.add("info", sid, f"{label} : {len(ext.values)} postes des états financiers lus")
+        log.info("États financiers %s : %d postes, %d nouveaux", label, len(ext.values), added)
+        return added, 0
+
+    # ------------------------------------------------------------------ Bourse de Tunis
+    def bourse(self, max_pages: int = 8) -> SourceOutcome:
+        """Fiches des sociétés d'assurance cotées : profil boursier, chiffres clés et ratios publiés."""
+        sid = "bvmt"
+        store = self.store
+
+        def job(run_id: int) -> tuple[int, int, str | None]:
+            companies, _ = store.company_index()
+            links: list[bourse_tunis.IssuerLink] = []
+            for page in range(max_pages):
+                found, more = bourse_tunis.parse_issuers(self._fetch(sid, bourse_tunis.list_url(page),
+                                                                     conditional=False).text())
+                links += found
+                if not more:
+                    break
+            today = date.today().isoformat()
+            added = 0
+            for link in links:
+                cid = companies.get(company_key(link.nom))
+                if cid is None:
+                    continue
+                try:
+                    res = self._fetch(sid, link.url, conditional=False)
+                except FetchError as exc:
+                    self.alerts.add("erreur", sid, f"{link.nom} : fiche illisible ({exc.reason})")
+                    continue
+                sheet = bourse_tunis.parse_sheet(res.text(), link.url)
+                if not sheet.assurance:
+                    continue
+                raw_id = store.store_raw(sid, res)
+                store.set_stock_profile(cid, isin=sheet.isin, mnemonique=sheet.mnemonique, marche=sheet.marche,
+                                        compartiment=sheet.compartiment, mode_cotation=sheet.mode_cotation,
+                                        url=link.url, verifie_le=today)
+                for (key, annee), valeur in {**sheet.chiffres, **sheet.ratios}.items():
+                    ind = store.ensure_indicator_def(bourse_indicator_def(key))
+                    outcome = store.upsert_observation(
+                        indicator_id=ind, company_id=cid, periode=str(annee), debut=date(annee, 1, 1),
+                        fin=date(annee, 12, 31), valeur=valeur, source_id=sid, url_document=link.url,
+                        hash_brut=res.sha256, raw_document_id=raw_id, page=None, date_publication=None,
+                        run_id=run_id)
+                    if outcome in ("inserted", "revised"):
+                        added += 1
+                store.commit()
+            return added, 0, None
+
+        return self._run(sid, job)
+
     def run_daily(self) -> list[SourceOutcome]:
         super().run_daily()
+        self.bourse()
+        self.cmf_etats(sweep=date.today().day == 1)
         self.cga()
         self.cmf()
         self.cmf_emetteurs()

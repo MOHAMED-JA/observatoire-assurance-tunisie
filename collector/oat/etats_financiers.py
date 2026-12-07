@@ -1,0 +1,566 @@
+"""Lecture des états financiers annuels des assureurs (norme comptable tunisienne NCT 26) et calcul des
+indicateurs d'analyse financière.
+
+Les états publiés au CMF suivent un modèle commun dont chaque ligne porte un code : AC (actif), CP (capitaux
+propres), PA (passif), PRNV/CHNV/RTNV (résultat technique non-vie), PRV/CHV/RTV (vie), PRNT/CHNT (état de
+résultat). Le texte du PDF (`pdftotext -layout`) garde l'alignement des colonnes : les montants sont alignés à
+droite, si bien que la position de fin de chaque nombre désigne sa colonne.
+
+Règles, dans l'esprit du projet (aucune valeur inventée) :
+- une valeur n'est retenue que si sa ligne et sa colonne sont identifiées sans ambiguïté ; sinon « non
+  disponible » ;
+- un en-tête sans montant vaut la somme de ses sous-postes (ex. PA3 = PA310 + … + PA361) ;
+- contrôles : le total de l'actif doit égaler celui des capitaux propres et du passif, le résultat du bilan
+  (CP6) celui de l'état de résultat, et les capitaux propres avant résultat la somme CP1 à CP5. Un écart
+  au-delà de l'arrondi met tout le document en quarantaine ;
+- l'unité (dinars ou milliers de dinars) est lue dans le document ; toutes les valeurs sont rendues en dinars.
+
+Indicateurs : cours d'analyse financière des assurances (CTFA, séances 4 et 8), cf. docs/METHODOLOGIE.md."""
+
+from __future__ import annotations
+
+import re
+import unicodedata
+from dataclasses import dataclass, field
+from decimal import Decimal
+
+# Préfixes de codes NCT 26 ; l'ordre compte (PRNV avant PRV, etc.).
+# Le code peut être imprimé avec des espaces (« AC 1 », « PRV 2 1 ») : on les retire.
+_CODE = re.compile(r"^\s{0,24}(AC|CP|PA|PRNV|CHNV|RTNV|PRNT|CHNT|RTNT|PRV|CHV|RTV)((?: ?\d){0,4})(?=[\s\-–.:]|$)")
+_NUM = re.compile(r"(?<![\w.,/])(\(?-?\d{1,3}(?:([ .\u00a0\u202f])\d{3}(?:\2\d{3})*)?(?:,\d{1,3})?\)?)(?![\w,/]|\.\d)")
+_TOL = Decimal("0.005")       # écart relatif admis entre deux totaux qui doivent être égaux (arrondis)
+
+
+def _total(values: list[Decimal | None]) -> Decimal | None:
+    """Somme, ou None si une valeur manque (une somme incomplète serait fausse)."""
+    out = Decimal(0)
+    for v in values:
+        if v is None:
+            return None
+        out += v
+    return out
+
+
+def _plain(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn").lower()
+
+
+@dataclass
+class Token:
+    value: Decimal
+    end: int
+    col: int | None = None
+    raw: str = ""
+    start: int = 0
+
+
+@dataclass
+class Line:
+    page: int                  # 1 = première page
+    code: str | None
+    text: str
+    tokens: list[Token]
+
+
+def _number(raw: str) -> Decimal:
+    neg = raw.startswith("(") or raw.startswith("-") or raw.startswith("(-")
+    whole, _, frac = raw.partition(",")
+    digits = re.sub(r"\D", "", whole) + ("." + re.sub(r"\D", "", frac) if frac else "")
+    value = Decimal(digits)
+    return -value if neg and value != 0 else value
+
+
+def _tokens(text: str, start: int) -> list[Token]:
+    out = []
+    for m in _NUM.finditer(text, start):
+        raw = m.group(1)
+        if raw.count("(") != raw.count(")"):
+            raw = raw.strip("()")
+        out.append(Token(_number(raw), m.end(), raw=raw, start=m.start()))
+    return out
+
+
+def split_lines(text: str) -> list[Line]:
+    lines: list[Line] = []
+    for pno, page in enumerate(text.split("\f"), start=1):
+        for raw in page.splitlines():
+            m = _CODE.match(raw)
+            if m is None:
+                # espacement de police : « C HV11 », « P RV1 » → CHV11, PRV1
+                joined = re.sub(r"^(\s*)([A-Z]) ([A-Z]{1,3})(?=\s?\d|\s)", r"\1\2\3", raw, count=1)
+                if joined != raw and (m2 := _CODE.match(joined)):
+                    raw, m = joined, m2
+            code = (m.group(1) + m.group(2).replace(" ", "")) if m else None
+            if code and re.fullmatch(r"(RTNV|RTV)\d+", code):
+                code = re.sub(r"\d+$", "", code)          # « RTNV6 » : coquille fréquente du sous-total
+            # les montants suivent le libellé : on ne lit qu'après le code (évite « PA3 », numéros de note…)
+            start = m.end() if m else 0
+            lines.append(Line(pno, code, raw, _tokens(raw, start)))
+    return lines
+
+
+def _family(code: str) -> str:
+    if code.startswith("AC"):
+        return "actif"
+    if code.startswith(("CP", "PA")):
+        return "passif"
+    if code.startswith(("PRNV", "CHNV", "RTNV")):
+        return "non_vie"
+    if code.startswith(("PRV", "CHV", "RTV")):
+        return "vie"
+    return "resultat"
+
+
+def _cluster(ends: list[int], gap: int = 5) -> list[int]:
+    """Centres des colonnes (positions de fin des nombres, alignés à droite)."""
+    if not ends:
+        return []
+    ends = sorted(ends)
+    groups: list[list[int]] = [[ends[0]]]
+    for e in ends[1:]:
+        if e - groups[-1][-1] <= gap:
+            groups[-1].append(e)
+        else:
+            groups.append([e])
+    # une colonne réelle porte plusieurs montants ; un nombre isolé ne crée pas de colonne
+    return [round(sum(g) / len(g)) for g in groups if len(g) >= 2]
+
+
+@dataclass
+class Block:
+    """Un état (actif, passif, non-vie, vie, résultat) : ses lignes et ses colonnes."""
+    name: str
+    lines: list[Line]
+    columns: list[int]
+    first: dict[str, int] = field(default_factory=dict)   # code → index de sa première ligne
+
+    def __post_init__(self) -> None:
+        for i, ln in enumerate(self.lines):
+            if ln.code and ln.code not in self.first:
+                self.first[ln.code] = i
+            ln.tokens = [part for t in ln.tokens for part in self._split(t)]
+            for t in ln.tokens:
+                t.col = self._col(t.end)
+
+    def _split(self, t: Token) -> list[Token]:
+        """Deux montants séparés d'un seul espace (« 500 000 148 258 747 ») : on coupe là où la première partie
+        finit sur une colonne. Au-delà de quatre groupes de chiffres, un montant n'est pas plausible."""
+        groups = re.split(r"[ .\u00a0\u202f]", t.raw.strip("()-"))
+        if len(groups) <= 4 or "," in t.raw:
+            return [t]
+        offset = t.start + (len(t.raw) - len(t.raw.lstrip("(-")))
+        for k in range(1, len(groups)):
+            left = " ".join(groups[:k])
+            left_end = offset + len(left)
+            if self._col(left_end) is not None and len(groups) - k <= 4 and k <= 4:
+                right = " ".join(groups[k:])
+                return [Token(_number(left), left_end, raw=left, start=offset),
+                        Token(_number(right), t.end, raw=right, start=left_end + 1)]
+        return [t]
+
+    def _col(self, end: int) -> int | None:
+        best = min(range(len(self.columns)), key=lambda k: abs(self.columns[k] - end), default=None)
+        return best if best is not None and abs(self.columns[best] - end) <= 6 else None
+
+    @property
+    def pages(self) -> list[int]:
+        return sorted({ln.page for ln in self.lines})
+
+    def _children(self, code: str) -> list[str]:
+        desc = [c for c in self.first if c != code and c.startswith(code) and c[len(code):].isdigit()]
+        return [c for c in desc if not any(d != c and c.startswith(d) and d in desc for d in desc)]
+
+    def value(self, code: str, col: int) -> Decimal | None:
+        """Montant du poste dans la colonne `col` ; somme des sous-postes pour un en-tête sans montant."""
+        i = self.first.get(code)
+        if i is None:
+            # en-tête absent (« PRNV1 » non imprimé) : somme de ses sous-postes s'ils sont là
+            kids = self._children(code)
+            vals0 = [self.value(k, col) for k in kids]
+            return None if not kids else _total(vals0)
+        ln = self.lines[i]
+        if ln.tokens:
+            hit = [t.value for t in ln.tokens if t.col == col]
+            if len(hit) == 1:
+                # en-tête imprimé à zéro alors que ses sous-postes sont renseignés : la somme fait foi
+                if hit[0] == 0 and (kids := self._children(code)):
+                    total = _total([self.value(k, col) for k in kids])
+                    return total if total is not None else hit[0]
+                return hit[0]
+            if not hit:
+                # ligne chiffrée mais case vide dans cette colonne : montant nul, sauf colonne inconnue
+                return Decimal(0) if all(t.col is not None for t in ln.tokens) else None
+            return None
+        kids = self._children(code)
+        if not kids:
+            # libellé sur deux lignes : les montants sont sur la ligne sans code qui suit (ou précède)
+            for j in (i + 1, i + 2, i - 1):
+                if not 0 <= j < len(self.lines) or self.lines[j].code:
+                    if j > i:
+                        break
+                    continue
+                # seule une suite de libellé compte : une ligne de chiffres seuls est le sous-total du groupe
+                txt = _plain(self.lines[j].text)
+                # un sous-poste (PRV22) ne prend qu'une suite de libellé : la ligne de chiffres qui suit le
+                # dernier sous-poste est le sous-total du groupe ; un poste de premier rang (CHV2, RTV) prend
+                # aussi une ligne de chiffres seuls ou un « sous total ».
+                label = bool(re.search(r"[a-z]{3}", txt)) and "total" not in txt
+                if self.lines[j].tokens and (label or not self._is_sub(code)):
+                    hit = [t.value for t in self.lines[j].tokens if t.col == col]
+                    return hit[0] if len(hit) == 1 else (Decimal(0) if not hit else None)
+            return Decimal(0)          # poste présent sans montant ni sous-poste
+        vals = [self.value(k, col) for k in kids]
+        return _total(vals)
+
+    def labelled(self, pattern: str, col: int) -> Decimal | None:
+        """Montant d'une ligne de total sans code (« Total de l'actif »…), lu sur la ligne ou ses voisines
+        sans libellé (pdftotext décale parfois les montants d'un libellé sur deux lignes)."""
+        rx = re.compile(pattern)
+        for i, ln in enumerate(self.lines):
+            label = _plain(re.split(r"\s\(?-?\d", ln.text, maxsplit=1)[0]).strip(" :")
+            if ln.code or not rx.search(label):
+                continue
+            for j in (i, i - 1, i + 1):
+                if not 0 <= j < len(self.lines):
+                    continue
+                other = self.lines[j]
+                if j != i and (other.code or re.search(r"[a-z]{3}", _plain(other.text))):
+                    continue
+                hit = [t.value for t in other.tokens if t.col == col]
+                if len(hit) == 1:
+                    return hit[0]
+        return None
+
+    @staticmethod
+    def _is_sub(code: str) -> bool:
+        """Vrai pour un sous-poste (au moins deux chiffres : PRV22, PA361) ; CHV2 ou RTV sont de premier rang."""
+        return len(re.sub(r"\D", "", code)) >= 2
+
+    def has(self, code: str) -> bool:
+        return code in self.first or bool(self._children(code))
+
+    @property
+    def charges_negatives(self) -> bool:
+        """Vrai si l'état imprime les charges en négatif : sinistres payés (CHNV11, CHV11) ou charges de
+        placements (CHNT1x) de signe négatif dans la première colonne."""
+        for code in ("CHNV11", "CHV11", "CHNT11", "CHNT1"):
+            v = self.value(code, 0) if code in self.first else None
+            if v is not None and v != 0:
+                return v < 0
+        return False
+
+    def page_of(self, code: str) -> int | None:
+        i = self.first.get(code)
+        return self.lines[i].page if i is not None else None
+
+
+def blocks(lines: list[Line]) -> dict[str, Block]:
+    """Regroupe les pages des états : chaque page est rangée dans la famille de codes majoritaire ; seul le
+    premier groupe de pages consécutives d'une famille est retenu (les notes, plus loin, répètent des codes)."""
+    by_page: dict[int, list[Line]] = {}
+    for ln in lines:
+        by_page.setdefault(ln.page, []).append(ln)
+    fam_pages: dict[str, list[int]] = {}
+    for p, lns in sorted(by_page.items()):
+        counts: dict[str, int] = {}
+        for ln in lns:
+            if ln.code:
+                counts[_family(ln.code)] = counts.get(_family(ln.code), 0) + 1
+        if not counts or max(counts.values()) < 4:
+            continue
+        fam = max(counts, key=lambda k: counts[k])
+        seen = fam_pages.setdefault(fam, [])
+        if not seen or p == seen[-1] + 1:
+            seen.append(p)
+    # les états se suivent : un groupe loin du premier état trouvé vient des notes (ex. actif scanné en image
+    # dont seuls les codes des notes sont lisibles) et n'est pas retenu
+    anchor = min((pages[0] for pages in fam_pages.values()), default=0)
+    out: dict[str, Block] = {}
+    for fam, pages in fam_pages.items():
+        if pages[0] > anchor + 6:
+            continue
+        lns = [ln for p in pages for ln in by_page[p]]
+        out[fam] = Block(fam, lns, _cluster([t.end for ln in lns for t in ln.tokens if abs(t.value) >= 1000]))
+    return out
+
+
+# Colonne de l'exercice N dans chaque état. Actif : brut, amortissements, net N, net N-1 ; passif et état de
+# résultat : N, N-1 ; états techniques : brut, cessions, net N, (net N-1 | brut N-1, cessions N-1, net N-1).
+def _col_actif(b: Block) -> int | None:
+    n = len(b.columns)
+    return 2 if n >= 3 else (0 if n == 2 else None)
+
+
+def _col_first(b: Block) -> int | None:
+    # takaful : adhérents, actionnaires, combiné pour N puis N-1 → colonne « combiné » de N
+    if len(b.columns) == 6:
+        return 2
+    return 0 if len(b.columns) >= 2 else None
+
+
+def _cols_technique(b: Block) -> tuple[int | None, int | None]:
+    return (0, 2) if len(b.columns) >= 4 else (None, None)
+
+
+def detect_unit(text: str) -> int | None:
+    head = _plain(" ".join(text.split("\f")[:6]))
+    if re.search(r"milliers? de dinars|en mille dinars|en (k|m)\s?(dt|tnd|d)\b|en md\b|\(md\)|en kdt"
+                 r"|en 1000 dinars", head):
+        return 1000
+    if re.search(r"en dinars|arrondis en dinars|exprimes? en dinars|en dt\b|en tnd\b|\(dt\)|\(tnd\)|en dinar", head):
+        return 1
+    return None
+
+
+def detect_year(text: str) -> int | None:
+    head = _plain(" ".join(text.split("\f")[:4]))
+    m = re.search(r"31\s*[/.-]\s*12\s*[/.-]\s*((?:19|20)\d{2})|31\s+decembre\s+((?:19|20)\d{2})", head)
+    return int(m.group(1) or m.group(2)) if m else None
+
+
+# --------------------------------------------------------------------------- postes de base
+
+# Postes lus dans les états (en dinars), avec leur libellé et leur définition.
+POSTES: dict[str, tuple[str, str, str]] = {
+    "TA": ("Total de l'actif", "مجموع الأصول", "Total du bilan (actif net, ou capitaux propres et passif)."),
+    "AI": ("Actifs incorporels", "الأصول غير المادية", "Poste AC1, valeur nette."),
+    "PLAC": ("Placements", "التوظيفات", "Poste AC3, valeur nette."),
+    "CP": ("Capitaux propres avant résultat", "الأموال الذاتية قبل النتيجة", "Postes CP1 à CP5."),
+    "RN": ("Résultat net de l'exercice", "النتيجة الصافية", "Poste CP6."),
+    "PT": ("Provisions techniques brutes", "المدخرات الفنية الخام", "Poste PA3."),
+    "CA": ("Primes émises et acceptées", "الأقساط المصدرة والمقبولة", "PRNV11 + PRV11, opérations brutes."),
+    "PA": ("Primes acquises", "الأقساط المكتسبة", "PRNV1 + PRV1, opérations brutes."),
+    "CS": ("Charge de sinistres", "عبء الحوادث",
+           "Sinistres et variation des autres provisions techniques, brut : CHNV1 + CHNV2 + CHV1 + CHV2."),
+    "FG": ("Frais de gestion", "مصاريف التصرف",
+           "Frais d'exploitation et autres charges techniques nets des autres produits techniques, brut : "
+           "CHNV4 + CHNV5 − PRNV2 + CHV4 + CHV5 − PRV4."),
+    "RT": ("Résultat technique", "النتيجة الفنية", "RTNV + RTV (après réassurance)."),
+    "RPLAC": ("Résultat des placements (solde financier)", "نتيجة التوظيفات",
+              "Produits de placements alloués à la non-vie (PRNT3) et produits nets de placements vie "
+              "(PRV2 + PRV3 − CHV9 − CHV10), moins les participations aux bénéfices (CHNV3 + CHV3)."),
+    "RNT": ("Résultat non technique", "النتيجة غير الفنية",
+            "Autres produits et charges non techniques, gains et pertes extraordinaires : "
+            "PRNT2 − CHNT3 + PRNT4 − CHNT5."),
+    "TREV": ("Total des revenus", "مجموع الإيرادات",
+             "Primes acquises, produits des placements (PRNT1, PRV2, PRV3) et autres produits "
+             "(PRNV2, PRV4, PRNT2, PRNT4)."),
+}
+
+
+@dataclass
+class Extraction:
+    exercice: int | None
+    unite: int | None
+    values: dict[str, Decimal]            # poste → montant en dinars
+    pages: dict[str, int]                 # poste → page du document
+    problems: list[str]                   # écarts de contrôle : document en quarantaine s'il y en a
+    notes: list[str]                      # informations (état absent, page image…)
+
+
+_REQUIRED = {"PRNV1", "PRNV11", "CHNV1", "CHNV4", "PRV1", "PRV11", "CHV1", "CHV4"}
+
+
+def _ok(a: Decimal, b: Decimal) -> bool:
+    return abs(a - b) <= max(Decimal(2), abs(b) * _TOL)
+
+
+MAX_PLAUSIBLE = Decimal(100_000_000_000)
+
+
+def extract(text: str) -> Extraction:
+    lines = split_lines(text)
+    bl = blocks(lines)
+    unit = detect_unit(text)
+    year = detect_year(text)
+    vals: dict[str, Decimal] = {}
+    pages: dict[str, int] = {}
+    problems: list[str] = []
+    notes: list[str] = []
+
+    def put(key: str, v: Decimal | None, page: int | None) -> None:
+        if v is not None:
+            vals[key] = v
+            if page:
+                pages[key] = page
+
+    passif, actif = bl.get("passif"), bl.get("actif")
+    nv, vie, res = bl.get("non_vie"), bl.get("vie"), bl.get("resultat")
+
+    # ---- passif et capitaux propres
+    if passif and (c := _col_first(passif)) is not None:
+        parts = [passif.value(f"CP{k}", c) if f"CP{k}" in passif.first else Decimal(0) for k in range(1, 6)]
+        cp = _total(parts)
+        if parts[0] == 0:
+            cp = None             # capital nul : mauvaise colonne, pas une valeur
+        if cp is not None and "CP1" in passif.first:
+            put("CP", cp, passif.page_of("CP1"))
+            total = passif.labelled(r"total.{0,30}capitaux propres avant (le )?resultat", c)
+            if total is not None and not _ok(vals["CP"], total):
+                problems.append(f"capitaux propres avant résultat : CP1 à CP5 = {vals['CP']}, total = {total}")
+        put("RN", passif.value("CP6", c) if "CP6" in passif.first else None, passif.page_of("CP6"))
+        put("PT", passif.value("PA3", c) if "PA3" in passif.first else None, passif.page_of("PA3"))
+        ta_passif = passif.labelled(r"^total.{0,30}capitaux propres et (du |de |des )?passifs?$", c)
+    else:
+        ta_passif = None
+        notes.append("bilan (passif) non lisible")
+
+    # ---- actif
+    ta_actif = None
+    if actif and (c := _col_actif(actif)) is not None:
+        put("AI", actif.value("AC1", c) if "AC1" in actif.first else None, actif.page_of("AC1"))
+        put("PLAC", actif.value("AC3", c) if "AC3" in actif.first else None, actif.page_of("AC3"))
+        ta_actif = actif.labelled(r"^total (de l.?\s?|des |du |general de l.?\s?)?actifs?$|^total (du )?bilan$", c)
+    else:
+        notes.append("bilan (actif) non lisible : placements et actifs incorporels non disponibles")
+    if ta_actif is not None and ta_passif is not None and not _ok(ta_actif, ta_passif):
+        problems.append(f"total de l'actif {ta_actif} ≠ total des capitaux propres et du passif {ta_passif}")
+    ta = ta_actif if ta_actif is not None else ta_passif
+    if ta is not None:
+        put("TA", ta, (actif.pages[0] if ta_actif is not None and actif else passif.pages[0] if passif else None))
+
+    # ---- états techniques (colonne brute pour les SIG, nette pour le résultat technique)
+    def tech(b: Block | None, codes: list[str]) -> tuple[dict[str, Decimal] | None, Decimal | None]:
+        # produits de placements alloués à la non-vie : PRNT3 selon le modèle, PRNV3 chez certaines sociétés
+        if b is not None and "PRNT3" in codes and not b.has("PRNT3") and b.has("PRNV3"):
+            b.first["PRNT3"] = b.first["PRNV3"]
+        if b is None:
+            return {c: Decimal(0) for c in codes}, Decimal(0)     # catégorie non exercée
+        brut, net = _cols_technique(b)
+        if brut is None or net is None:
+            return None, None
+        out: dict[str, Decimal] = {}
+        # postes obligatoires du modèle : leur absence signale une lecture incomplète, pas un montant nul
+        if not all(b.has(c) for c in codes if c in _REQUIRED):
+            return None, None
+        for code in codes:
+            v = b.value(code, brut) if b.has(code) else Decimal(0)
+            if v is None:
+                return None, None
+            # charges imprimées en négatif (convention de certaines sociétés) : on les remet en positif
+            out[code] = -v if code.startswith("CH") and b.charges_negatives else v
+        rt_code = "RTNV" if b.name == "non_vie" else "RTV"
+        return out, (b.value(rt_code, net) if rt_code in b.first else None)
+
+    if nv is None and vie is None:
+        notes.append("états de résultat technique non lisibles")
+    else:
+        g_nv, rt_nv = tech(nv, ["PRNV1", "PRNV11", "PRNV2", "PRNT3", "CHNV1", "CHNV2", "CHNV3", "CHNV4",
+                                "CHNV5"])
+        g_v, rt_v = tech(vie, ["PRV1", "PRV11", "PRV2", "PRV3", "PRV4", "CHV1", "CHV2", "CHV3", "CHV4",
+                               "CHV5", "CHV9", "CHV10"])
+        page = (nv or vie).pages[0]  # type: ignore[union-attr]
+        if g_nv is not None and g_v is not None:
+            put("PA", g_nv["PRNV1"] + g_v["PRV1"], page)
+            put("CA", g_nv["PRNV11"] + g_v["PRV11"], page)
+            put("CS", g_nv["CHNV1"] + g_nv["CHNV2"] + g_v["CHV1"] + g_v["CHV2"], page)
+            put("FG", g_nv["CHNV4"] + g_nv["CHNV5"] - g_nv["PRNV2"] + g_v["CHV4"] + g_v["CHV5"] - g_v["PRV4"], page)
+            put("RPLAC", g_nv["PRNT3"] + g_v["PRV2"] + g_v["PRV3"] - g_v["CHV9"] - g_v["CHV10"]
+                - g_nv["CHNV3"] - g_v["CHV3"], page)
+            if res is not None and (c := _col_first(res)) is not None:
+                flip = res.charges_negatives
+                r = {k: ((-v if flip and k.startswith("CH") else v) if (v := res.value(k, c)) is not None else None)
+                     if res.has(k) else Decimal(0) for k in ("PRNT1", "PRNT2", "PRNT4", "CHNT3", "CHNT5")}
+                if all(v is not None for v in r.values()):
+                    put("RNT", r["PRNT2"] - r["CHNT3"] + r["PRNT4"] - r["CHNT5"], res.pages[0])  # type: ignore[operator]
+                    put("TREV", vals["PA"] + r["PRNT1"] + g_v["PRV2"] + g_v["PRV3"] + g_nv["PRNV2"]  # type: ignore[operator]
+                        + g_v["PRV4"] + r["PRNT2"] + r["PRNT4"], page)
+        else:
+            notes.append("colonnes des états techniques non identifiées")
+        rt = None
+        need = [k for k, b in (("RTNV", nv), ("RTV", vie)) if b is not None]
+        if res is not None and (c := _col_first(res)) is not None and need and all(res.has(k) for k in need):
+            parts = [res.value(k, c) for k in need]
+            rt = _total(parts)
+        if rt_nv is not None and rt_v is not None:
+            if rt is not None and not _ok(rt, rt_nv + rt_v):
+                problems.append(f"résultat technique : état de résultat {rt} ≠ états techniques {rt_nv + rt_v}")
+            rt = rt if rt is not None else rt_nv + rt_v
+        put("RT", rt, page)
+
+    # ---- contrôle du résultat net avec l'état de résultat
+    if res is not None and "RN" in vals and (c := _col_first(res)) is not None:
+        rn = res.labelled(r"^\s*resultat net de l.?exercice\s*$|resultat net de l.?exercice(?! apres)", c)
+        if rn is not None and not _ok(vals["RN"], rn):
+            problems.append(f"résultat net : bilan (CP6) {vals['RN']} ≠ état de résultat {rn}")
+
+    if (nv is not None or vie is not None) and vals.get("PA") == 0:
+        problems.append("primes acquises nulles alors qu'un état technique est présent")
+    if "TA" in vals:
+        for k in ("PT", "PLAC", "AI", "CP"):
+            if k in vals and abs(vals[k]) > vals["TA"] * Decimal("1.01"):
+                problems.append(f"{POSTES[k][0]} ({vals[k]}) supérieur au total du bilan ({vals['TA']})")
+
+    if unit is None and "TA" in vals:
+        # aucune mention de l'unité : on la déduit de l'ordre de grandeur du bilan (un assureur tunisien pèse
+        # entre quelques dizaines de millions et quelques milliards de dinars), et on le signale.
+        unit = 1 if abs(vals["TA"]) >= 10_000_000 else 1000
+        notes.append("unité déduite de l'ordre de grandeur du bilan")
+    # Un assureur a toujours des provisions techniques, des placements, un bilan et des primes : un zéro sur ces
+    # postes vient d'une case lue vide, pas d'un montant publié.
+    for k in ("PT", "PLAC", "TA", "CP", "PA", "CA"):
+        if vals.get(k) == 0:
+            del vals[k]
+            notes.append(f"{POSTES[k][0]} lu à zéro : non retenu")
+    if unit is None and vals:
+        # ni unité imprimée ni bilan pour la déduire : on ne devine pas (dinars ou milliers de dinars)
+        notes.append("unité non indiquée et non déductible du bilan : aucune valeur retenue")
+        vals = {}
+    if unit and unit != 1:
+        vals = {k: v * unit for k, v in vals.items()}
+    for k, v in vals.items():
+        # le plus gros assureur tunisien pèse quelques milliards de dinars : au-delà de 100 milliards, la lecture
+        # du PDF a forcément fusionné deux montants.
+        if abs(v) > MAX_PLAUSIBLE:
+            problems.append(f"{POSTES[k][0]} ({v}) invraisemblable : lecture du PDF à vérifier")
+    return Extraction(year, unit, vals, pages, problems, notes)
+
+
+# --------------------------------------------------------------------------- ratios
+
+
+@dataclass(frozen=True)
+class Ratio:
+    code: str
+    fr: str
+    ar: str
+    num: tuple[str, ...]          # postes additionnés au numérateur
+    den: tuple[str, ...]          # postes au dénominateur (coefficient appliqué ensuite)
+    cible: str | None             # objectif indiqué par le cours
+    groupe: str
+    coef: Decimal = Decimal(1)    # dénominateur × coef (TMS : 20 % du chiffre d'affaires)
+    moins: tuple[str, ...] = ()   # postes retranchés au numérateur
+
+
+RATIOS: list[Ratio] = [
+    Ratio("roe", "Rentabilité des capitaux propres (ROE)", "مردودية الأموال الذاتية", ("RN",), ("CP",), "> 9 %", "roe"),
+    Ratio("taux_profit", "Taux de profit", "نسبة الربح", ("RN",), ("PA",), "> 10 %", "roe"),
+    Ratio("rotation_cp", "Rotation des capitaux propres", "دوران الأموال الذاتية", ("PA",), ("CP",), None, "roe"),
+    Ratio("trt", "Taux de résultat technique", "نسبة النتيجة الفنية", ("RT",), ("PA",), None, "technique"),
+    Ratio("sp", "Taux de sinistralité (S/P)", "نسبة الحوادث", ("CS",), ("PA",), "< 75 %", "technique"),
+    Ratio("frais", "Taux de frais", "نسبة المصاريف", ("FG",), ("PA",), "< 20 %", "technique"),
+    Ratio("combine", "Ratio combiné", "النسبة المجمعة", ("CS", "FG"), ("PA",), "< 100 %", "technique"),
+    Ratio("trp", "Taux de résultat des placements", "نسبة نتيجة التوظيفات", ("RPLAC",), ("PA",), None, "placements"),
+    Ratio("rendement_plac", "Rendement des placements", "مردود التوظيفات", ("RPLAC",), ("PLAC",), "> 5 %",
+          "placements"),
+    Ratio("levier_plac", "Levier (placements / primes)", "الرافعة", ("PLAC",), ("PA",), None, "placements"),
+    Ratio("trnt", "Taux de résultat non technique", "نسبة النتيجة غير الفنية", ("RNT",), ("PA",), "> 0 %",
+          "placements"),
+    Ratio("roa", "Rentabilité des actifs (ROA)", "مردودية الأصول", ("RN",), ("TA",), "> 1 %", "roa"),
+    Ratio("marge", "Marge de profit", "هامش الربح", ("RN",), ("TREV",), None, "roa"),
+    Ratio("productivite", "Productivité des actifs", "إنتاجية الأصول", ("TREV",), ("TA",), None, "roa"),
+    Ratio("levier_fin", "Levier financier (actifs / primes émises)", "الرافعة المالية", ("TA",), ("CA",), None, "roa"),
+    Ratio("tms", "Taux de marge de solvabilité (simplifié)", "نسبة هامش الملاءة (مبسطة)", ("CP",), ("CA",),
+          "> 100 %", "prudentiel", Decimal("0.2"), ("AI",)),
+    Ratio("couverture", "Taux de couverture des provisions techniques (simplifié)", "نسبة تغطية المدخرات الفنية",
+          ("PLAC",), ("PT",), "> 100 %", "prudentiel"),
+]
+
+
+def ratio_parts(r: Ratio, v: dict[str, Decimal]) -> tuple[Decimal, Decimal] | None:
+    """(numérateur, dénominateur) si tous les postes sont disponibles et le dénominateur positif."""
+    if any(k not in v for k in (*r.num, *r.den, *r.moins)):
+        return None
+    num = sum((v[k] for k in r.num), Decimal(0)) - sum((v[k] for k in r.moins), Decimal(0))
+    den = sum((v[k] for k in r.den), Decimal(0)) * r.coef
+    return (num, den) if den > 0 else None

@@ -175,25 +175,6 @@ class Collector:
 
         return self._run(sid, job)
 
-    # ------------------------------------------------------------------ BVMT (sonde)
-    def bvmt_probe(self) -> SourceOutcome:
-        """Teste chaque jour l'accès à la BVMT. Si le site devient accessible depuis le runner, l'alerte
-        l'annonce et la page est archivée pour écrire le parseur."""
-        sid = "bvmt"
-
-        def job(run_id: int) -> tuple[int, int, str | None]:
-            saved = self.client.max_retries
-            self.client.max_retries = 1
-            try:
-                res = self._fetch(sid, SOURCES_BY_ID[sid].url, conditional=False)
-            finally:
-                self.client.max_retries = saved
-            self.store.store_raw(sid, res)
-            self.alerts.add("info", sid, "BVMT accessible depuis ce serveur : page archivée pour le parseur")
-            return 0, 0, None
-
-        return self._run(sid, job)
-
     # ------------------------------------------------------------------ passes
     def run_daily(self) -> list[SourceOutcome]:
         self.bct_indicateurs()
@@ -202,5 +183,4 @@ class Collector:
         self.bct_monthly("bct_tmm", "TMM", "Taux moyen du marché monétaire")
         self.bct_monthly("bct_taux_directeur", "TAUX_DIRECTEUR", "Taux d'intérêt directeur")
         self.ins_ipc()
-        self.bvmt_probe()
         return self.outcomes

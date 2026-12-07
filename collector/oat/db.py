@@ -16,6 +16,7 @@ from oat import __version__, config
 from oat.catalog import SOURCES
 from oat.http import FetchResult
 from oat.models import RATE_SPECS, RateObservation
+from oat.referentiel import IndicatorDef
 
 UpsertOutcome = Literal["inserted", "unchanged", "revised", "obsolete"]
 
@@ -262,9 +263,10 @@ class Store(_BaseStore):
             keep, drop = (d["a_id"], d["b_id"]) if d["a_pub"] > d["b_pub"] else (d["b_id"], d["a_id"])
             c.execute("UPDATE observations SET est_courante=0, remplace_par=? WHERE id=?", (keep, drop))
         # 2. rattachement de tout le reste à la société actuelle
-        for table in ("observations", "cmf_documents", "news"):
+        for table in ("observations", "cmf_documents", "ef_documents", "news"):
             c.execute(f"UPDATE {table} SET company_id=? WHERE company_id=?", (new_id, old_id))
         c.execute("UPDATE OR IGNORE stock_quotes SET company_id=? WHERE company_id=?", (new_id, old_id))
+        c.execute("UPDATE OR IGNORE stock_profiles SET company_id=? WHERE company_id=?", (new_id, old_id))
         # 3. noms connus réunis, puis l'ancienne fiche disparaît (elle n'a plus aucune donnée rattachée)
         old = c.execute("SELECT * FROM companies WHERE id=?", (old_id,)).fetchone()
         new = c.execute("SELECT * FROM companies WHERE id=?", (new_id,)).fetchone()
@@ -304,7 +306,9 @@ class Store(_BaseStore):
 
     def ensure_indicator(self, base: str, branche: str) -> int:
         from oat.referentiel import indicator_def
-        d = indicator_def(base, branche)
+        return self.ensure_indicator_def(indicator_def(base, branche))
+
+    def ensure_indicator_def(self, d: IndicatorDef) -> int:
         self.conn.execute(
             """INSERT INTO indicators(code, libelle_fr, libelle_ar, unite, frequence, famille, branche, definition)
                VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(code) DO UPDATE SET libelle_fr=excluded.libelle_fr,
@@ -362,6 +366,47 @@ class Store(_BaseStore):
             (url, societe, company_id, trimestre, annee, date_publication, sha256, statut, message, nb_valeurs,
              parser_version, now_iso()),
         )
+        self.conn.commit()
+
+    def ef_document(self, url: str) -> sqlite3.Row | None:
+        row: sqlite3.Row | None = self.conn.execute("SELECT * FROM ef_documents WHERE url=?", (url,)).fetchone()
+        return row
+
+    def record_ef_document(self, *, url: str, societe: str, company_id: int | None, annee: int | None,
+                           date_publication: str | None, sha256: str | None, statut: str, message: str | None,
+                           nb_valeurs: int, parser_version: int) -> None:
+        self.conn.execute(
+            """INSERT INTO ef_documents(url, societe, company_id, annee, date_publication, sha256, statut, message,
+               nb_valeurs, parser_version, traite_le) VALUES (?,?,?,?,?,?,?,?,?,?,?)
+               ON CONFLICT(url) DO UPDATE SET sha256=excluded.sha256, statut=excluded.statut, annee=excluded.annee,
+               message=excluded.message, nb_valeurs=excluded.nb_valeurs, parser_version=excluded.parser_version,
+               traite_le=excluded.traite_le, company_id=excluded.company_id""",
+            (url, societe, company_id, annee, date_publication, sha256, statut, message, nb_valeurs,
+             parser_version, now_iso()),
+        )
+        self.conn.commit()
+
+    def retire_document_values(self, source_id: str, url_document: str, keep: set[str]) -> int:
+        """Une nouvelle lecture d'un document ne retrouve plus certains postes : leurs valeurs cessent d'être
+        courantes (elles restent dans l'historique, la modification est tracée par le journal d'audit)."""
+        rows = self.conn.execute(
+            """SELECT o.id, i.code FROM observations o JOIN indicators i ON i.id = o.indicator_id
+               WHERE o.source_id=? AND o.url_document=? AND o.est_courante=1""", (source_id, url_document)).fetchall()
+        ids = [r["id"] for r in rows if r["code"] not in keep]
+        self.conn.executemany("UPDATE observations SET est_courante=0 WHERE id=?", [(i,) for i in ids])
+        return len(ids)
+
+    def set_stock_profile(self, company_id: int, *, isin: str | None, mnemonique: str | None,
+                          marche: str | None, compartiment: str | None, mode_cotation: str | None,
+                          url: str, verifie_le: str) -> None:
+        self.conn.execute(
+            """INSERT INTO stock_profiles(company_id, isin, mnemonique, marche, compartiment, mode_cotation, url,
+               verifie_le) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(company_id) DO UPDATE SET isin=excluded.isin,
+               mnemonique=excluded.mnemonique, marche=excluded.marche, compartiment=excluded.compartiment,
+               mode_cotation=excluded.mode_cotation, url=excluded.url, verifie_le=excluded.verifie_le""",
+            (company_id, isin, mnemonique, marche, compartiment, mode_cotation, url, verifie_le))
+        if mnemonique:
+            self.conn.execute("UPDATE companies SET code_bvmt=? WHERE id=?", (mnemonique, company_id))
         self.conn.commit()
 
     def set_listing(self, company_id: int, *, cotee: bool, source_id: str, verifiee_le: str) -> bool:

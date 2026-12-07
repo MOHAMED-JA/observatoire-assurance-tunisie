@@ -219,3 +219,34 @@ def test_reports_from_official_sites(store: Store, make_client) -> None:  # type
     assert "Rapport annuel 2013 – ASSURANCES MAGHREBIA" in titres
     assert "nouveau document" not in alerts.render()                                    # premier passage
     assert PeriodicCollector(store, make_client(handler), Alerts()).sites_rapports().added == 0
+
+
+def test_etats_financiers_and_bourse_to_analysis(store: Store, make_client, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    pc, alerts = collector(store, make_client)
+    assert pc.cga().statut == "succes"                     # référentiel des sociétés
+    out = pc.cmf_etats(sweep=True, max_docs=1)              # le plus récent : STAR, exercice 2025
+    assert out.statut == "succes" and out.added > 0
+    doc = store.conn.execute("SELECT * FROM ef_documents").fetchone()
+    assert doc["url"].endswith("star_efd311225.pdf") and doc["annee"] == 2025 and doc["statut"] in ("ok", "partiel")
+    again = pc.cmf_etats(sweep=True, max_docs=1)            # déjà lu : on passe au suivant (STAR 2024)…
+    assert again.added == 0 and "PDF illisible" in alerts.render()   # … absent du faux réseau : réessayé plus tard
+    assert store.conn.execute("SELECT COUNT(*) FROM ef_documents").fetchone()[0] == 1
+
+    b = pc.bourse()
+    assert b.statut == "succes" and b.added > 0
+    prof = store.conn.execute("SELECT * FROM stock_profiles").fetchall()
+    assert [(p["isin"], p["mnemonique"]) for p in prof] == [("TN0003000452", "AST")]
+
+    export_public(store, tmp_path / "pub")
+    analyse = json.loads((tmp_path / "pub" / "analyse.json").read_text("utf-8"))
+    ids = {r["cle"]: r["id"] for r in store.conn.execute("SELECT id, cle FROM companies")}
+    star = next(s for s in analyse["societes"] if s["company_id"] == ids["STAR"])
+    ex = next(e for e in star["exercices"] if e["annee"] == 2025)
+    assert ex["url_document"].endswith("star_efd311225.pdf") and ex["date_publication"]
+    assert ex["postes"]["RN"]["valeur"] and ex["ratios"]["roe"]
+    assert ex["ratios"]["rendement_plac"] is None           # page de l'actif scannée : placements non disponibles
+    m2025 = next(m for m in analyse["marche"] if m["annee"] == 2025)
+    assert m2025["secteur"]["roe"]["societes"] == [ids["STAR"]]
+    astree = next(b for b in analyse["bourse"] if b["isin"] == "TN0003000452")
+    assert astree["company_id"] == ids["ASTREE"] and astree["series"]["resultat_net"]["2025"] == "34769144"
+    assert next(s for s in analyse["societes"] if s["company_id"] == ids["STAR"])["cotee"] is False

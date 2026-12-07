@@ -81,6 +81,41 @@ def indicator_def(base: str, branche: str) -> IndicatorDef:
                         branche, definition)
 
 
+def ef_indicator_def(poste: str) -> IndicatorDef:
+    """Poste lu dans les états financiers annuels (en dinars), cf. `oat.etats_financiers.POSTES`."""
+    from oat.etats_financiers import POSTES
+    fr, ar, definition = POSTES[poste]
+    return IndicatorDef(f"ef.{poste}", fr, ar, "TND", "annuelle", "etats_financiers", "total",
+                        definition + " États financiers annuels individuels publiés au CMF.")
+
+
+# Chiffres clés et ratios des fiches de la Bourse de Tunis : (libellé FR, libellé AR, unité, définition)
+BOURSE_ITEMS: dict[str, tuple[str, str, str, str]] = {
+    "capitaux_propres": ("Capitaux propres (Bourse de Tunis)", "الأموال الذاتية (بورصة تونس)", "TND",
+                         "Fiche de la société, comptes consolidés lorsqu'ils existent, sinon individuels."),
+    "primes_emises": ("Primes émises (Bourse de Tunis)", "الأقساط الصادرة (بورصة تونس)", "TND",
+                      "Fiche de la société, comptes consolidés lorsqu'ils existent, sinon individuels."),
+    "resultat_technique": ("Résultat technique (Bourse de Tunis)", "النتيجة الفنية (بورصة تونس)", "TND",
+                           "Fiche de la société, comptes consolidés lorsqu'ils existent, sinon individuels."),
+    "resultat_net": ("Résultat net (Bourse de Tunis)", "النتيجة الصافية (بورصة تونس)", "TND",
+                     "Résultat net part du groupe si la société publie des comptes consolidés."),
+    "dividende_action": ("Dividende par action", "الربح الموزع للسهم", "TND",
+                         "Dividende par action de l'exercice, fiche de la Bourse de Tunis."),
+    "bpa": ("Bénéfice par action (BPA)", "ربح السهم", "TND", "Ratio publié par la Bourse de Tunis."),
+    "rendement_dividende": ("Rendement du dividende", "عائد الربح الموزع", "%",
+                            "Dividende rapporté au cours, publié par la Bourse de Tunis."),
+    "pbr": ("Price to book (PBR)", "السعر إلى القيمة الدفترية", "x",
+            "Capitalisation rapportée aux capitaux propres, publié par la Bourse de Tunis."),
+    "per": ("Price earning ratio (PER)", "مكرر الأرباح", "x",
+            "Cours rapporté au bénéfice par action, publié par la Bourse de Tunis."),
+}
+
+
+def bourse_indicator_def(key: str) -> IndicatorDef:
+    fr, ar, unite, definition = BOURSE_ITEMS[key]
+    return IndicatorDef(f"bourse.{key}", fr, ar, unite, "annuelle", "bourse", "total", definition)
+
+
 _DROP = {"ASSURANCE", "ASSURANCES", "SA", "S", "A", "STE", "SOCIETE", "COMPAGNIE", "CIE", "D", "DE", "ET"}
 
 

@@ -174,6 +174,29 @@ CREATE TABLE IF NOT EXISTS cmf_documents (
   traite_le TEXT NOT NULL
 );
 
+-- États financiers annuels (CMF) : un document lu par ligne, avec le résultat des contrôles.
+CREATE TABLE IF NOT EXISTS ef_documents (
+  url TEXT PRIMARY KEY,
+  societe TEXT NOT NULL,
+  company_id INTEGER REFERENCES companies(id),
+  annee INTEGER,
+  date_publication TEXT,
+  sha256 TEXT,
+  statut TEXT NOT NULL CHECK (statut IN ('ok','partiel','echec','quarantaine')),
+  message TEXT,
+  nb_valeurs INTEGER NOT NULL DEFAULT 0,
+  parser_version INTEGER NOT NULL,
+  traite_le TEXT NOT NULL
+);
+
+-- Fiche boursière (Bourse de Tunis) des sociétés cotées.
+CREATE TABLE IF NOT EXISTS stock_profiles (
+  company_id INTEGER PRIMARY KEY REFERENCES companies(id),
+  isin TEXT, mnemonique TEXT, marche TEXT, compartiment TEXT, mode_cotation TEXT,
+  url TEXT NOT NULL,
+  verifie_le TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS news (
   id INTEGER PRIMARY KEY,
   titre TEXT NOT NULL,

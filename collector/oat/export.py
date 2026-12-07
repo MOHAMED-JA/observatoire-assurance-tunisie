@@ -10,6 +10,7 @@ from typing import Any
 
 from oat import __version__
 from oat.db import Store, now_iso
+from oat.export_analyse import build_analysis
 from oat.export_obs import build_activity, build_companies, build_market, build_news
 from oat.models import RATE_SPECS
 
@@ -98,6 +99,7 @@ def export_public(store: Store, target: Path, now: datetime | None = None) -> li
         "market.json": build_market(store),
         "activity.json": build_activity(store),
         "news.json": build_news(store),
+        "analyse.json": build_analysis(store),
     }
     written = []
     for name, payload in files.items():

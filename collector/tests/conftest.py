@@ -68,7 +68,20 @@ def site_handler(blocked_hosts: tuple[str, ...] = ("www.bvmt.com.tn",)) -> Handl
             if path.endswith(".xlsx"):
                 return httpx.Response(200, content=read_bytes("ins/ipc_2026-11.xlsx"),
                                       headers={"content-type": "application/vnd.openxmlformats", "etag": '"ipc-nov"'})
+        if request.url.host == "tunis-stockexchange.com":
+            html = "text/html; charset=UTF-8"
+            if path == "/emetteurs":
+                f = "bourse/emetteurs_p0_2026-12-07.html" if "page=" not in q else "bourse/emetteurs_p4_2026-12-07.html"
+                return httpx.Response(200, content=read_bytes(f), headers={"content-type": html})
+            if path == "/informations-astree":
+                return httpx.Response(200, content=read_bytes("bourse/informations-astree_2026-12-07.html"),
+                                      headers={"content-type": html})
+            return httpx.Response(404)
         if request.url.host == "www.cmf.tn":
+            if path == "/" and "consultation-des-tats-financier" in q:
+                f = "cmf/etats_financiers_star_2026-12-07.html" if "field_societesape_value=" in q \
+                    else "cmf/etats_financiers_p0_2026-12-07.html"
+                return httpx.Response(200, content=read_bytes(f), headers={"content-type": "text/html; charset=utf-8"})
             if path == "/" and "rapports-annuels" in q:
                 star = "STAR" in q or "page=1" in q
                 f = "cmf/rapports_annuels_star.html" if star else "cmf/rapports_annuels_p0.html"

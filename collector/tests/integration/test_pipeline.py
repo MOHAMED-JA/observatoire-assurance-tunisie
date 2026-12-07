@@ -21,9 +21,6 @@ def test_full_daily_pass(store: Store, make_client, tmp_path: Path) -> None:  # 
     assert outcomes["bct_cours"].statut == "succes"
     assert outcomes["bct_tmm"].added == 71
     assert outcomes["ins_ipc"].added == 2
-    assert outcomes["bvmt"].statut == "echec"
-    assert store.source_status("bvmt")["statut"] == "bloquee"
-    # La BVMT bloquée est une information connue, pas une alerte à traiter
     assert not alerts.actionable, alerts.render()
 
     export_public(store, tmp_path / "public")
@@ -39,7 +36,6 @@ def test_full_daily_pass(store: Store, make_client, tmp_path: Path) -> None:  # 
     assert rates["TMM"]["derniere"]["url_document"].startswith("https://www.bct.gov.tn/")
     sources = {s["id"]: s for s in json.loads((tmp_path / "public" / "sources.json").read_text("utf-8"))}
     assert sources["bct_cours"]["couleur"] == "vert"
-    assert sources["bvmt"]["couleur"] == "rouge"
 
     # Deuxième passage identique : rien de neuf, aucune ligne en double
     n = store.conn.execute("SELECT COUNT(*) FROM rates").fetchone()[0]
@@ -114,8 +110,6 @@ def test_unexpected_error_and_network_failure(store: Store, make_client) -> None
     c = Collector(store, make_client(handler), alerts)
     assert c.ins_ipc().statut == "echec"
     assert c.bct_cours().statut == "echec"
-    assert c.bvmt_probe().statut == "rien_de_neuf"  # BVMT répond → archivée et annoncée
-    assert any("BVMT accessible" in m for _, _, m in alerts.items)
     assert alerts.actionable
 
 
