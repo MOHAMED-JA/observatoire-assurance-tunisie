@@ -112,5 +112,8 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 @keyframes author-spin { to { --angle: 360deg; } }
 .tabular { font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+/* Bandeau des logos : bords fondus pour un défilement sans coupure nette */
+.rail-mask { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media print { header nav, .no-print { display: none !important; } }

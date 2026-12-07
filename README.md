@@ -20,6 +20,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 - Recherche globale `Ctrl+K` (pages et sociétés), en-tête avec le drapeau tunisien.
 - Veille filtrable par texte, source, exercice et société ; filtres conservés dans l'URL (lien partageable).
 - Comparateur ouvert à toutes les sociétés (jusqu'à 8 à la fois), bases CGA (toutes) et CMF (sociétés cotées), classement.
+- Bandeau animé des logos (toutes de même taille, classées par part de marché, pause et flèches), chaque logo menant au site officiel.
 - Annuaire des compagnies avec logos ; animations sobres, désactivées si le système demande moins de mouvement.
 
 ## Données collectées aujourd'hui
@@ -35,7 +36,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | Primes, indemnisations, charges techniques du marché par branche (2021–2025) | CGA | annuelle | `data/public/market.json` |
 | Primes nettes par société (2024–2025), parts de marché, indice HHI (≈ 590 : marché peu concentré) | CGA (HHI calculé) | annuelle | idem |
 | Référentiel des sociétés (25) | CGA, CMF | — | `data/public/companies.json` |
-| Sites officiels et logos (11 logos ; initiales sinon) | CGA (`id=148`) et sites des sociétés | mensuelle | `companies.json`, `web/public/logos/` |
+| Sites officiels et logos (24 logos sur 25 ; initiales sinon) | CGA (`id=148`), sites des sociétés, à défaut FTUSA | mensuelle | `companies.json`, `web/public/logos/` |
 | Rapports annuels du secteur (CGA : 17 exercices 2006–2024) | CGA et FTUSA | annuelle | `data/public/news.json` (veille) |
 | Rapports annuels des sociétés (121 rapports, 21 sociétés) | CMF | annuelle | `data/public/news.json` (veille et fiche société) |
 | Statut coté des assureurs (7 sociétés admises à la cote) | CMF (liste APE) | à chaque mise à jour | `data/public/companies.json` |

@@ -3,7 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { load } from "./data";
 
 type Rates = Record<string, { derniere: { valeur: string } | null }>;
-type Companies = { id: number; nom: string; cle: string; type: string | null; cotee: boolean | null }[];
+type Companies = { id: number; nom: string; cle: string; type: string | null; cotee: boolean | null;
+  site_web?: string | null; logo?: string | null }[];
 type News = { titre: string; source_id: string; company_id: number | null }[];
 type Activity = { societes: Record<string, { indicateurs: Record<string, [string, string, number, number | null][]> }> };
 
@@ -42,6 +43,32 @@ test("accueil en français : indicateurs clés sourcés et fraîcheur", async ({
   await expect(page.locator("svg").first()).toBeVisible();
   await axe(page);
   expect(errors).toEqual([]);
+});
+
+test("bandeau des logos : toutes les compagnies, liens vers les sites officiels, pause et flèches", async ({ page }) => {
+  await page.goto("/fr/");
+  const rail = page.getByTestId("logo-rail");
+  // une seule copie accessible (la seconde, qui assure la boucle, est masquée)
+  const links = rail.locator("a:not([aria-hidden])");
+  await expect(links).toHaveCount(companies.length);
+  const withSite = companies.find((c) => c.site_web && c.logo)!;
+  const link = rail.locator(`a:not([aria-hidden])[href="${withSite.site_web}"]`);
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveAttribute("rel", /noopener/);
+  await expect(link.locator("img")).toHaveAttribute("src", new RegExp(`${withSite.logo!.replace(".", "\\.")}$`));
+  // même taille pour toutes les tuiles
+  const widths = await links.evaluateAll((els) => [...new Set(els.map((e) => Math.round(e.getBoundingClientRect().width)))]);
+  expect(widths).toHaveLength(1);
+  // mouvement réduit (réglage des tests) : le bandeau démarre en pause, les flèches restent utilisables
+  const pause = page.getByTestId("rail-pause");
+  await expect(pause).toHaveAttribute("aria-pressed", "true");
+  await expect(rail).toContainText(`01 / ${companies.length}`);
+  await page.getByTestId("rail-next").click();
+  await expect(rail).toContainText(`02 / ${companies.length}`);
+  await page.getByTestId("rail-prev").click();
+  await expect(rail).toContainText(`01 / ${companies.length}`);
+  await pause.click();
+  await expect(pause).toHaveAttribute("aria-pressed", "false");
 });
 
 test("bascule en arabe : sens de lecture de droite à gauche", async ({ page }) => {

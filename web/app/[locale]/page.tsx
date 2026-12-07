@@ -4,6 +4,7 @@ import { Chart } from "@/components/chart";
 import { CompanyLogo } from "@/components/company-logo";
 import { ChartTable } from "@/components/data-table";
 import { KpiTile } from "@/components/kpi-tile";
+import { LogoRail, type RailCompany } from "@/components/logo-rail";
 import { MarketMap } from "@/components/market-map";
 import { SourceNote, sourceLabel } from "@/components/source-note";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -46,6 +47,14 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
   const cumul = q ? companiesAt(activity, "primes_emises.total", `${q}-cumul`) : [];
   const news = [...getNews()].sort((a, b) => (b.date ?? b.date_collecte).localeCompare(a.date ?? a.date_collecte)
     || newsYear(b.titre) - newsYear(a.titre)).slice(0, 5);
+
+  // Bandeau des logos : par part de marché (CGA, dernier exercice), puis par nom
+  const share = new Map(conc?.parts.map((p) => [p.company_id, p.part_pct]) ?? []);
+  const rail: RailCompany[] = [...companies]
+    .sort((a, b) => (toNumber(share.get(b.id) ?? null) ?? -1) - (toNumber(share.get(a.id) ?? null) ?? -1)
+      || a.nom.localeCompare(b.nom))
+    .map((c) => ({ id: c.id, nom: c.nom, cle: c.cle, logo: c.logo ?? null, site_web: c.site_web ?? null,
+      part: share.has(c.id) ? fmtNumber(share.get(c.id) ?? null, locale, 1) : null }));
 
   return (
     <>
@@ -98,6 +107,8 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
           )}
         </div>
       </section>
+
+      <LogoRail locale={locale} companies={rail} />
 
       <h2 className="mb-4 font-display text-lg font-medium tracking-tight">{d.home.kpis}</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -23,7 +23,7 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 | S13 | JORT (iort.gov.tn) | ❌ (DNS non résolu) | — | Continue | à revoir |
 | S14 | CGA / FTUSA / BCT — actualités | ✅ | HTML / RSS (BCT) | Continue | 3 |
 | S15 | CGA — rapports annuels du secteur (17 exercices, 2006–2024) | ✅ | HTML (`id=96` + actualités) + PDF / Google Drive | Annuelle | 4 |
-| S16 | CGA — liste des sociétés (sites web) et logos | ✅ (11 logos sur 25) | HTML + images des sites officiels | Mensuelle | refonte |
+| S16 | CGA — liste des sociétés (sites web) et logos (sites officiels, à défaut FTUSA) | ✅ (24 logos sur 25) | HTML + images | Mensuelle | refonte |
 
 ---
 
@@ -166,14 +166,22 @@ Vérifié en direct le **7 décembre 2026**.
   (ex. bannière du portail client Zitouna). Le fichier est contrôlé (type, signature, 200 o à 800 Ko) puis
   enregistré dans `web/public/logos/<id>.<ext>` avec son URL d'origine et la date de vérification.
 - Lecture le 1er de chaque mois (`oat collect daily`) ou à la demande (`oat logos`).
-- **Logos obtenus (11)** : Assurances BIAT, Maghrebia, Attijari Assurance, BH Assurance, COMAR, CTAMA, GAT, GAT Vie,
-  Lloyd Tunisien, MAE, Zitouna Takaful.
-- **Sans logo (initiales affichées)** :
-  - STAR, CARTE, COTUNACE, Tunis Re, Hayett : chaîne de certificats TLS incomplète (intermédiaire Sectigo absent) ;
-    le téléchargement du certificat intermédiaire n'a pas été autorisé dans l'environnement de collecte.
-  - Astrée, BNA Assurances, At-Takafulia, Carte Vie : connexion interrompue par le site.
-  - Al Baraka : aucun logo reconnu dans l'en-tête.
-  - Maghrebia Vie, Lloyd Vie, UIB Assurances : pas de site donné par la CGA ; AMI : absente de la liste CGA.
+- **Second recours : carrousel des membres de la FTUSA** (`https://www.ftusanet.org/`, bloc `#owl-partners`,
+  vérifié le 7 décembre 2026) : 24 logos, chacun avec le nom de la société (`alt`, « G A T » recollé en « GAT »).
+  Il sert pour les sociétés dont le site officiel est injoignable ou sans logo reconnu. Seuls l'image et le nom
+  sont repris : les liens de ce carrousel ne sont pas fiables (« BNA Assurances » mène au site d'AMI) ; le lien
+  affiché sur le site reste le site officiel donné par la CGA.
+- Un logo de plus de 200 Ko est réduit à 480 × 240 px au plus (Pillow), sans changer le dessin ; au-delà de 3 Mo
+  le fichier est refusé.
+- **Résultat au 7 décembre 2026 : 24 logos sur 25.**
+  - Pris sur le site officiel (11) : Assurances BIAT, Maghrebia, Attijari Assurance, BH Assurance, COMAR, CTAMA,
+    GAT, GAT Vie, Lloyd Tunisien, MAE, Zitouna Takaful.
+  - Pris à la FTUSA (13) : STAR, CARTE, COTUNACE, Tunis Re, Hayett (certificat TLS incomplet sur leur site),
+    Astrée, BNA Assurances, At-Takafulia, Carte Vie (connexion interrompue), Al Baraka (aucun logo reconnu sur
+    son site ; fichier de 912 Ko réduit), Maghrebia Vie, Lloyd Vie, UIB Assurances (pas de site à la CGA).
+  - **AMI Assurances** : absente de la liste de la CGA et du carrousel de la FTUSA, initiales affichées.
+    Le lien « BNA Assurances » de la FTUSA mène à l'ancien site d'AMI, ce qui laisse penser à un changement
+    de nom ; sans texte officiel, les deux sociétés ne sont pas fusionnées.
 - Les logos restent la propriété des sociétés ; ils ne servent qu'à les identifier (voir Mentions légales).
 
 ## S10 — FTUSA : rapport annuel du marché ✅
