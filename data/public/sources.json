@@ -49,15 +49,15 @@
  },
  {
   "id": "bvmt",
-  "nom": "Bourse de Tunis (BVMT)",
-  "url": "https://www.bvmt.com.tn/",
+  "nom": "Bourse de Tunis : fiches des sociétés cotées",
+  "url": "https://tunis-stockexchange.com/emetteurs",
   "frequence": "quotidienne",
-  "statut": "bloquee",
-  "couleur": "rouge",
-  "derniere_verification": "2026-12-07T07:41:25Z",
-  "dernier_succes": null,
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-07T16:34:59Z",
+  "dernier_succes": "2026-12-07T16:34:59Z",
   "derniere_publication": null,
-  "message": "ConnectTimeout: timed out"
+  "message": null
  },
  {
   "id": "cga_rapports",
@@ -78,8 +78,8 @@
   "frequence": "mensuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-07T14:03:41Z",
-  "dernier_succes": "2026-12-07T14:03:41Z",
+  "derniere_verification": "2026-12-07T18:16:12Z",
+  "dernier_succes": "2026-12-07T18:16:12Z",
   "derniere_publication": null,
   "message": null
  },
@@ -105,6 +105,18 @@
   "derniere_verification": "2026-12-07T08:29:48Z",
   "dernier_succes": "2026-12-07T08:29:48Z",
   "derniere_publication": "2026-11-18",
+  "message": null
+ },
+ {
+  "id": "cmf_etats",
+  "nom": "CMF : états financiers annuels des sociétés",
+  "url": "https://www.cmf.tn/?q=consultation-des-tats-financier-des-soci-t-s-faisant-ape",
+  "frequence": "annuelle",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-07T16:32:37Z",
+  "dernier_succes": "2026-12-07T16:32:37Z",
+  "derniere_publication": "2026-10-09",
   "message": null
  },
  {

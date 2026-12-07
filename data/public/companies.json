@@ -38,7 +38,8 @@
   "logo_url": "https://www.ftusanet.org/wp-content/uploads/2015/09/logo_attakafulia.gif",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  },
  {
@@ -59,7 +60,8 @@
   "logo_url": "https://www.assurancesbiat.com.tn/sites/default/files/logo_biat.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  },
  {
@@ -80,7 +82,8 @@
   "logo_url": "https://www.ftusanet.org/wp-content/uploads/2015/09/Assurances-Hayett-Tunisie.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  },
  {
@@ -96,13 +99,15 @@
   "cotee_source_id": "cmf_ape",
   "cotee_verifiee_le": "2026-11-18",
   "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
-  "code_bvmt": null,
+  "code_bvmt": "ASSMA",
   "site_web": "https://www.maghrebia.com.tn/",
   "logo": "logos/2.png",
   "logo_url": "https://www.maghrebia.com.tn/images/logo.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
+   "bvmt",
    "cga_stats",
+   "cmf_etats",
    "cmf_indic_trim"
   ]
  },
@@ -119,13 +124,15 @@
   "cotee_source_id": "cmf_ape",
   "cotee_verifiee_le": "2026-11-18",
   "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
-  "code_bvmt": null,
-  "site_web": null,
+  "code_bvmt": "AMV",
+  "site_web": "https://www.maghrebia.com.tn/",
   "logo": "logos/7.png",
   "logo_url": "https://www.ftusanet.org/wp-content/uploads/2015/09/Assurances-maghrebia-1.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
+   "bvmt",
    "cga_stats",
+   "cmf_etats",
    "cmf_indic_trim"
   ]
  },
@@ -141,13 +148,15 @@
   "cotee_source_id": "cmf_ape",
   "cotee_verifiee_le": "2026-11-18",
   "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
-  "code_bvmt": null,
+  "code_bvmt": "AST",
   "site_web": "https://www.astree.com.tn/",
   "logo": "logos/1.png",
   "logo_url": "https://www.ftusanet.org/wp-content/uploads/2015/09/logo_astree_assurances.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
+   "bvmt",
    "cga_stats",
+   "cmf_etats",
    "cmf_indic_trim"
   ]
  },
@@ -169,7 +178,8 @@
   "logo_url": "https://www.attijariassurance.com.tn/sites/default/files/Artboard2.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  },
  {
@@ -184,13 +194,15 @@
   "cotee_source_id": "cmf_ape",
   "cotee_verifiee_le": "2026-11-18",
   "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
-  "code_bvmt": null,
+  "code_bvmt": "BHASS",
   "site_web": "https://bh-assurance.com/",
   "logo": "logos/4.png",
   "logo_url": "https://bh-assurance.com/assets/images/bh-assurance-logo.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
+   "bvmt",
    "cga_stats",
+   "cmf_etats",
    "cmf_indic_trim"
   ]
  },
@@ -208,13 +220,15 @@
   "cotee_source_id": "cmf_ape",
   "cotee_verifiee_le": "2026-11-18",
   "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
-  "code_bvmt": null,
+  "code_bvmt": "BNASS",
   "site_web": "https://www.bnaassurances.com/",
   "logo": "logos/8.png",
   "logo_url": "https://www.ftusanet.org/wp-content/uploads/2025/02/logo-bna-assurances.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
+   "bvmt",
    "cga_stats",
+   "cmf_etats",
    "cmf_indic_trim"
   ]
  },
@@ -278,7 +292,8 @@
   "logo_url": "https://www.comar.tn/themes/comar/logo.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  },
  {
@@ -320,7 +335,8 @@
   "logo_url": "https://ctama.com.tn/assets/img/logo.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  },
  {
@@ -362,7 +378,8 @@
   "logo_url": "https://www.gatvie.com.tn/gatvie-logo.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  },
  {
@@ -383,7 +400,8 @@
   "logo_url": "https://www.lloyd.com.tn/wp-content/uploads/logo-lloyd-assurances-tunisie.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  },
  {
@@ -399,12 +417,13 @@
   "cotee_verifiee_le": null,
   "cotee_url": null,
   "code_bvmt": null,
-  "site_web": null,
+  "site_web": "https://www.lloyd.com.tn/",
   "logo": "logos/20.png",
   "logo_url": "https://www.ftusanet.org/wp-content/uploads/2023/10/logo-LLoyd-vie.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  },
  {
@@ -440,13 +459,15 @@
   "cotee_source_id": "cmf_ape",
   "cotee_verifiee_le": "2026-11-18",
   "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
-  "code_bvmt": null,
+  "code_bvmt": "STAR",
   "site_web": "https://www.star.com.tn/",
   "logo": "logos/5.png",
   "logo_url": "https://www.ftusanet.org/wp-content/uploads/2015/09/logo-star-1.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
+   "bvmt",
    "cga_stats",
+   "cmf_etats",
    "cmf_indic_trim"
   ]
  },
@@ -463,13 +484,15 @@
   "cotee_source_id": "cmf_ape",
   "cotee_verifiee_le": "2026-11-18",
   "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
-  "code_bvmt": null,
+  "code_bvmt": "TRE",
   "site_web": "https://www.tunisre.com.tn/",
   "logo": "logos/3.png",
   "logo_url": "https://www.ftusanet.org/wp-content/uploads/2015/09/cropped-Logo-TUNIS-RE-FRA-1.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
+   "bvmt",
    "cga_stats",
+   "cmf_etats",
    "cmf_indic_trim"
   ]
  },
@@ -486,12 +509,13 @@
   "cotee_verifiee_le": "2026-11-18",
   "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
-  "site_web": null,
+  "site_web": "https://www.uibassurances.com.tn/",
   "logo": "logos/21.jpg",
   "logo_url": "https://www.ftusanet.org/wp-content/uploads/2023/10/UIB222.jpg",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  },
  {
@@ -512,7 +536,8 @@
   "logo_url": "https://zitounatakaful.com/sites/default/files/Fichier%202.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  }
 ]
