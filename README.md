@@ -36,11 +36,12 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | Primes, indemnisations, charges techniques du marché par branche (2021–2025) | CGA | annuelle | `data/public/market.json` |
 | Primes nettes par société (2024–2025), parts de marché, indice HHI (≈ 590 : marché peu concentré) | CGA (HHI calculé) | annuelle | idem |
 | Référentiel des sociétés (24 : 21 SA, 2 mutuelles, 1 réassureur ; anciens noms rapprochés) | CGA, CMF | — | `data/public/companies.json` |
-| Sites officiels et logos (24 logos sur 24 ; initiales sinon) | CGA (`id=148`), sites des sociétés, à défaut FTUSA | mensuelle | `companies.json`, `web/public/logos/` |
+| Sites officiels et logos (24 logos sur 24 ; initiales sinon) | CGA (`id=148`), sites des sociétés, à défaut FTUSA (logo, et site quand la CGA n’en donne pas) | mensuelle | `companies.json`, `web/public/logos/` |
 | Rapports annuels du secteur (CGA : 17 exercices 2006–2024) | CGA et FTUSA | annuelle | `data/public/news.json` (veille) |
 | Rapports annuels et états financiers des sociétés (148 documents, 22 sociétés sur 24) | CMF et sites officiels | annuelle / mensuelle | `data/public/news.json` (veille et fiche société) |
 | Statut coté des assureurs (7 sociétés admises à la cote) | CMF (liste APE) | à chaque mise à jour | `data/public/companies.json` |
-| Cours de Bourse | BVMT | quotidienne | **non disponible** : site inaccessible depuis l'étranger, testé chaque jour (le statut coté vient du CMF) |
+| États financiers annuels des assureurs (bilan, états de résultat NCT 26) et 17 ratios d'analyse financière par société, pour le secteur et pour les sociétés cotées | CMF (calculs de l'observatoire) | annuelle, page d'accueil lue chaque jour | `data/public/analyse.json` (page « Analyse financière ») |
+| Fiches des assureurs cotés : ISIN, marché, chiffres clés, BPA, PER, PBR, rendement du dividende | Bourse de Tunis (tunis-stockexchange.com) | quotidienne | `data/public/analyse.json` (page « Bourse ») ; cours en séance non repris |
 
 Reprise de l'historique CMF : 150 publications lues (T1 2021 → T3 2026) ; 96 sans réserve, 46 partielles (une
 section mise en quarantaine car la somme des branches ne donne pas le total publié), 8 refusées parce que le PDF
@@ -60,7 +61,7 @@ data/
   public/         JSON lus par le site
 db/schema.sql     schéma PostgreSQL équivalent (migration Supabase possible)
 web/              site Next.js (export statique) : FR sous /fr/, AR (RTL) sous /ar/
-  app/[locale]/   pages : accueil, marché, compagnies (+ fiches), comparateur, bourse, taux,
+  app/[locale]/   pages : accueil, marché, compagnies (+ fiches), comparateur, analyse financière, bourse, taux,
                   veille, méthodologie, sources, mentions légales
   components/     graphiques ECharts (+ vue tableau), tableaux exportables, source de chaque valeur
   lib/            lecture des JSON, formats FR/AR, séries, dictionnaires
@@ -79,6 +80,7 @@ pytest -q              # tests hors réseau
 oat collect daily      # collecte réelle
 oat backfill cmf --depuis 2021 --pages 13   # reprise de l'historique CMF
 oat backfill rapports                       # rapports annuels CMF (toutes sociétés) et archives CGA
+oat backfill etats                          # états financiers annuels (CMF, tout l'historique) et fiches de la Bourse
 oat status
 ```
 

@@ -11,7 +11,7 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 | S1 | BCT — indicateurs quotidiens | ✅ | HTML (tableau) | Quotidienne (jours ouvrés) | 2 |
 | S2 | BCT — cours de change | ✅ | HTML (tableau) | Quotidienne | 2 |
 | S3 | BCT — TMM et taux directeur (séries) | ✅ | HTML (tableau) | Mensuelle (TMM), à chaque décision (taux directeur) | 2 |
-| S4 | BVMT — cotations | ❌ | inconnu | Quotidienne | 2 (bloquée) |
+| S4 | Bourse de Tunis — fiches des sociétés cotées (tunis-stockexchange.com) | ✅ (cours en séance non repris) | HTML | Quotidienne | analyse |
 | S5 | Tunisie Clearing | ❌ | inconnu | Quotidienne | — |
 | S6 | ilboursa | ❌ | — | Quotidienne | écartée |
 | S7 | CMF — indicateurs d'activité trimestriels | ✅ | HTML (liste) + PDF texte | Trimestrielle | 3 |
@@ -25,6 +25,7 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 | S15 | CGA — rapports annuels du secteur (17 exercices, 2006–2024) | ✅ | HTML (`id=96` + actualités) + PDF / Google Drive | Annuelle | 4 |
 | S16 | CGA — liste des sociétés (sites web) et logos (sites officiels, à défaut FTUSA) | ✅ (24 logos sur 24) | HTML + images | Mensuelle | refonte |
 | S17 | Sites officiels des sociétés — rapports annuels et états financiers | ✅ (4 sites publient ; 22 sociétés sur 24 couvertes avec le CMF) | HTML + PDF | Mensuelle | 4 |
+| S18 | CMF — états financiers annuels des sociétés (bilan, états de résultat NCT 26) | ✅ (PDF texte ; scannés non lus) | HTML (liste filtrable) + PDF | Annuelle (dépôt avril–juin) | analyse |
 
 ---
 
@@ -61,16 +62,24 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 - **Fréquence** : TMM publié en début de mois suivant ; taux directeur modifié par décision du Conseil de la BCT.
 - **Historique 5 ans** : ✅ disponible directement.
 
-## S4 — BVMT (Bourse de Tunis) ❌ BLOQUANT
+## S4 — Bourse de Tunis : fiches des sociétés cotées ✅ (vérifié le 07/12/2026)
 
-- **URL testées** : `https://www.bvmt.com.tn/`, `/fr`, `/robots.txt`.
-- **Résultat** : *Connection reset by peer* pendant la négociation TLS, à chaque essai. Un second canal (outil de lecture web d'Anthropic, autre réseau) n'a même pas résolu le nom de domaine.
-- **Interprétation** : le site refuse vraisemblablement les connexions venant de centres de données étrangers (blocage géographique ou anti-robots). Les runners GitHub Actions (Azure, États-Unis/Europe) seront très probablement refusés aussi.
-- **Non vérifiable pour l'instant** : robots.txt, conditions d'utilisation, format des cotations, liste du secteur « Assurances ».
-- **Conséquence** : la liste des assureurs cotés ne peut pas être lue sur la BVMT depuis GitHub Actions.
-- **Décision (07/12/2026)** : le **statut coté vient désormais du CMF** (S8, liste APE, section « sociétés admises
-  à la cote »). La BVMT reste sondée chaque jour, à titre d'information seulement : c'est la seule source possible
-  des cours, qui restent « non disponibles » tant qu'elle refuse les connexions.
+- **Ancien site** `https://www.bvmt.com.tn/` : *Connection reset by peer* depuis l'étranger (06/12/2026). Remplacé par
+  le **nouveau site officiel** `https://tunis-stockexchange.com/`, accessible depuis un serveur cloud hors de Tunisie.
+- **Liste des émetteurs** : `/emetteurs?page=N` (pages 0 à 4, 15 émetteurs par page), liens `/informations-<nom>`.
+  Assureurs cotés trouvés : Assurances Maghrebia, Maghrebia Vie, Astrée, BH Assurance, BNA Assurances, STAR, Tunis Re.
+- **Fiche d'une société** (page servie en HTML, sans JavaScript) : dénomination, secteur (« ASSURANCE »), code ISIN,
+  marché (Principal / Alternatif), compartiment, mode de cotation (Continu / Fixing), mnémonique ; tableau
+  « chiffres clés » sur trois exercices (capitaux propres, primes émises, résultat technique, résultat net,
+  dividende par action, en dinars) et tableau des ratios (BPA, rendement du dividende en %, PBR, PER).
+- **Collecte** : chaque jour, une requête toutes les 10 secondes, user-agent identifiable. Seules les fiches dont le
+  secteur est « ASSURANCE » et dont le nom correspond à une société du référentiel sont retenues.
+- **Rapprochement** : le résultat net et le résultat technique de la fiche sont comparés à ceux des états
+  financiers lus au CMF (S18) ; l'écart est affiché. Pour Astrée 2025 : 34,77 MDT (fiche) et 34,77 MDT (états
+  financiers) ; résultat technique 33,68 MDT des deux côtés.
+- **Cours en séance non repris** : le site les diffuse par une connexion WebSocket ouverte avec un jeton délivré
+  à sa propre interface. Ce canal n'est pas une publication ouverte : il n'est pas utilisé. La page Bourse le dit.
+- Le statut « cotée » reste celui de la liste APE du CMF (S8) ; les deux sources concordent (7 assureurs).
 
 ## S5 — Tunisie Clearing ❌
 
@@ -170,8 +179,13 @@ Vérifié en direct le **7 décembre 2026**.
 - **Second recours : carrousel des membres de la FTUSA** (`https://www.ftusanet.org/`, bloc `#owl-partners`,
   vérifié le 7 décembre 2026) : 24 logos, chacun avec le nom de la société (`alt`, « G A T » recollé en « GAT »).
   Il sert pour les sociétés dont le site officiel est injoignable ou sans logo reconnu. Seuls l'image et le nom
-  sont repris : les liens de ce carrousel ne sont pas fiables (« BNA Assurances » mène au site d'AMI) ; le lien
-  affiché sur le site reste le site officiel donné par la CGA.
+  sont repris en principe : les liens de ce carrousel ne sont pas toujours fiables (« BNA Assurances » mène au site
+  d'AMI) ; le lien affiché sur le site reste le site officiel donné par la CGA.
+- **Site officiel manquant à la CGA** (Maghrebia Vie, Lloyd Vie, UIB Assurances) : le lien du carrousel FTUSA est
+  alors repris comme site, à deux conditions : son domaine porte le nom de la société (uibassurances.com.tn), ou il
+  est le site CGA d'une société du même groupe (maghrebia.com.tn, lloyd.com.tn). Sinon, rien n'est repris : le logo
+  du bandeau renvoie alors à la fiche de la société sur l'observatoire. Vérifié en direct le 7 décembre 2026 :
+  maghrebia.com.tn (page « Maghrebia Vie ») et lloyd.com.tn répondent 200.
 - Un logo de plus de 200 Ko est réduit à 480 × 240 px au plus (Pillow), sans changer le dessin ; au-delà de 3 Mo
   le fichier est refusé.
 - **Résultat au 7 décembre 2026 : 24 logos sur 24** (AMI Assurances, sans logo, est devenue BNA Assurances : voir « Changements de nom »).
@@ -210,6 +224,38 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   au CMF ni sur leur site (UIB Assurances n'a pas de site dans la liste de la CGA).
 - Sites injoignables depuis l'environnement de collecte : STAR, CARTE, COTUNACE, Tunis Re (certificat TLS
   incomplet), Hayett (protocole TLS refusé), Astrée, BNA Assurances, At-Takafulia, Carte Vie (connexion coupée).
+
+## S18 — CMF : états financiers annuels des sociétés d'assurance ✅ (vérifié le 07/12/2026)
+
+- **Liste** : `https://www.cmf.tn/?q=consultation-des-tats-financier-des-soci-t-s-faisant-ape`, 30 dépôts par page,
+  filtre par société `field_societesape_value=<intitulé>` (historique complet d'une société, depuis 2002 pour
+  certaines). Chaque ligne : date de dépôt, société, exercice (parfois vide : déduit du nom du fichier), période
+  (« Etats financiers au 31/12 » ou « … intermédiaires au 30/06 ») et lien vers le PDF.
+- **Retenus** : les états annuels individuels des sociétés d'assurance. Écartés : états intermédiaires, comptes
+  consolidés (« GROUPE … »), versions IFRS, fonds (FCP, SICAV) portant le nom d'un assureur.
+- **Rattachement** : l'intitulé du CMF donne souvent la raison sociale suivie du sigle
+  (« Sté. TUNISIENNE D'ASSURANCES ET DE REASSURANCES - STAR - ») ; le sigle est rapproché du référentiel, à condition
+  que l'intitulé complet relève de l'assurance.
+- **Lecture** : `pdftotext -layout`, puis chaque poste par son code de la norme NCT 26 (AC, CP, PA, PRNV, CHNV, RTNV,
+  PRV, CHV, RTV, PRNT, CHNT). Colonnes repérées par l'alignement des montants (brut, amortissements, net ;
+  opérations brutes, cessions, nettes). Unité lue (« en dinars », « en milliers de dinars ») ou, à défaut, déduite de
+  l'ordre de grandeur du total du bilan, et signalée ; sans unité ni bilan, rien n'est retenu.
+- **Contrôles** (document en quarantaine en cas d'écart) : total de l'actif = total des capitaux propres et du passif ;
+  somme CP1 à CP5 = « total des capitaux propres avant résultat » ; résultat net du bilan = résultat de l'état de
+  résultat ; résultat technique de l'état de résultat = somme des états techniques ; exercice du document = exercice
+  annoncé par le CMF ; aucun poste au-delà de 100 milliards de dinars. Exemple réel : UIB Assurances 2025, capitaux
+  propres avant résultat imprimés à 24,2 MDT pour des postes CP1 à CP5 totalisant 45,8 MDT : en quarantaine.
+- **Limites** : états scannés (images, pas de reconnaissance de caractères), états en arabe et présentations non
+  standard (takaful : états techniques par fonds) ne sont pas lus ; leurs ratios restent « non disponibles ».
+  Constat sur les deux derniers exercices de chaque assureur (43 documents) : 28 lus avec leurs états techniques,
+  UIB Assurances 2025 en quarantaine, bilans seuls pour Zitouna Takaful, At-Takafulia, Tunis Re (colonnes des
+  états techniques non standard) et GAT 2024, rien pour COTUNACE, Al Baraka, AMI 2023, BNA 2024 et UIB 2024 (scannés ou en arabe).
+- **Reprise de l'historique (7 décembre 2026)** : 286 documents de 18 sociétés, exercices 2002 à 2025 ; 100 lus sans
+  réserve, 69 partiels (bilan seul ou une section écartée), 42 en quarantaine (contrôle en écart), 75 non lus (scannés,
+  en arabe, sans unité ou présentation non standard). Les valeurs qu'un document ne donne plus après relecture sont
+  retirées (`est_courante = 0`, journalisé), jamais effacées.
+- **Mise à jour** : la page d'accueil de la liste est lue chaque jour (nouveaux dépôts) ; la liste filtrée de chaque
+  assureur le 1er du mois. Un document déjà lu n'est relu que si le lecteur a changé de version.
 
 ## Changements de nom et noms courts (rapprochement des sociétés)
 
@@ -279,7 +325,7 @@ table `FORMER_NAMES` (`collector/oat/referentiel.py`) et journalisé dans `audit
 ## Suivi après la mise en service (phase 2)
 
 - **06/12/2026, première collecte réelle** : BCT (4 pages) ✅, INS ✅, BVMT ❌ (*Connection reset by peer*, statut `bloquee`).
-- La BVMT est retestée à chaque passage. Un ticket « BVMT accessible » s'ouvrira dès qu'elle répondra depuis le runner GitHub.
+- La BVMT était retestée à chaque passage ; le 07/12/2026, la sonde est retirée : le nouveau site officiel de la Bourse de Tunis (tunis-stockexchange.com, S4) répond.
 
 ## Suivi de la phase 3 (CMF, CGA, FTUSA)
 
