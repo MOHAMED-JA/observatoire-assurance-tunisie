@@ -1,12 +1,1243 @@
 [
  {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2020",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAPPORT_CGA_FR_ANG_2020.pdf",
+  "date": "2021-10-08",
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:29:36Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2024",
+  "source_id": "cga_rapports",
+  "url": "https://drive.google.com/file/d/1p9lNuly9JRxA9sxxRVWWKWTK29LcbLMY/view?usp=sharing",
+  "date": "2026-02-10",
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:29:27Z",
+  "company_id": null
+ },
+ {
+  "titre": "Rapport annuel 2025 – ZITOUNA TAKAFUL",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/zitouna_takaful_rapport_annuel_de_gestion_31.12.2025.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 22
+ },
+ {
+  "titre": "Rapport annuel 2025 – TUNIS RE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_rapport_annuel_de_gestion_31.12.2025.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 3
+ },
+ {
+  "titre": "Rapport annuel 2025 – STAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_rapport_annuel_2025.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 5
+ },
+ {
+  "titre": "Rapport annuel 2025 – GAT",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_rapport_annuel_de_gestion_31.12.2025.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 10
+ },
+ {
+  "titre": "Rapport annuel 2025 – COMAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/comar_rapport_annuel_de_gestion_31.12.2025.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 11
+ },
+ {
+  "titre": "Rapport annuel 2025 – BNA Assurances",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bna_assurances_rapport_annuel_de_gestion_31.12.2025.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 8
+ },
+ {
+  "titre": "Rapport annuel 2025 – BH ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurances_rapport_annule_de_gestion_31.12._2025.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 4
+ },
+ {
+  "titre": "Rapport annuel 2025 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/astree_rapport_annuel_de_gestion_31.12.2025.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2025 – ASSURANCES MAGHREBIA VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_vie_rapport_annuel_de_gestion_31.12.2025.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 7
+ },
+ {
+  "titre": "Rapport annuel 2025 – ASSURANCES MAGHREBIA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_rapport_annuel_de_gestion_31-12-2025.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 2
+ },
+ {
+  "titre": "Rapport annuel 2025 – ASSURANCES HAYETT",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_hayett_rapport_annuel_de_gestion_31.12.2025.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 17
+ },
+ {
+  "titre": "Rapport annuel 2025 – ASSURANCES AT-TAKAFULIA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_at-takafulia_2025.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 24
+ },
+ {
+  "titre": "Rapport annuel 2024 – TUNIS RE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_tunis_re_2024.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 3
+ },
+ {
+  "titre": "Rapport annuel 2024 – STAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_rag_31.12.2024.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 5
+ },
+ {
+  "titre": "Rapport annuel 2024 – STAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_star_2024.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 5
+ },
+ {
+  "titre": "Rapport annuel 2024 – BNA Assurances",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_bna_assurance_2024.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 8
+ },
+ {
+  "titre": "Rapport annuel 2024 – BH ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_bh_assurances_2024.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 4
+ },
+ {
+  "titre": "Rapport annuel 2024 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_astree_2024.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2024 – ASSURANCES MAGHREBIA VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_mag_vie_2024.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 7
+ },
+ {
+  "titre": "Rapport annuel 2024 – ASSURANCES MAGHREBIA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_mag_2024.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 2
+ },
+ {
+  "titre": "Rapport annuel 2023 – TUNIS RE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_tunis_re_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 3
+ },
+ {
+  "titre": "Rapport annuel 2023 – STAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_star_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 5
+ },
+ {
+  "titre": "Rapport annuel 2023 – GAT VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_gat_vie_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 19
+ },
+ {
+  "titre": "Rapport annuel 2023 – GAT",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_gat_assurances_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 10
+ },
+ {
+  "titre": "Rapport annuel 2023 – COTUNACE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_cotunace_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 25
+ },
+ {
+  "titre": "Rapport annuel 2023 – BH ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_bh_assurances_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 4
+ },
+ {
+  "titre": "Rapport annuel 2023 – ATTIJARI ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_attijari_assurance_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 16
+ },
+ {
+  "titre": "Rapport annuel 2023 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_astree_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2023 – ASSURANCES MAGHREBIA VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_assurances_mag_vie_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 7
+ },
+ {
+  "titre": "Rapport annuel 2023 – ASSURANCES MAGHREBIA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_assurances_mag_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 2
+ },
+ {
+  "titre": "Rapport annuel 2023 – ASSURANCES BIAT",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_assurances_biat_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 9
+ },
+ {
+  "titre": "Rapport annuel 2023 – ASSURANCES AT-TAKAFULIA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_at_takafulia_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 24
+ },
+ {
+  "titre": "Rapport annuel 2023 – AMI Assurances",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_assurances_ami_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 6
+ },
+ {
+  "titre": "Rapport annuel 2021 – TUNIS RE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_rapport_annuel_2021.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 3
+ },
+ {
+  "titre": "Rapport annuel 2021 – STAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_star_2021.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 5
+ },
+ {
+  "titre": "Rapport annuel 2021 – BH ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_bh_assurance_2021.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 4
+ },
+ {
+  "titre": "Rapport annuel 2021 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_astree_2021.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2021 – ASSURANCES MAGHREBIA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_assurances_mag_2021.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 2
+ },
+ {
+  "titre": "Rapport annuel 2020 – STAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_star_2020.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 5
+ },
+ {
+  "titre": "Rapport annuel 2020 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_astree_2020.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2020 – ASSURANCES MAGHREBIA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_maghrebia_2020.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 2
+ },
+ {
+  "titre": "Rapport annuel 2019 – TUNIS RE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/rapport_annuel_tunis_re_2019.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 3
+ },
+ {
+  "titre": "Rapport annuel 2019 – STAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/rapport_star_2019.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 5
+ },
+ {
+  "titre": "Rapport annuel 2019 – BH ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_dactivite_31-12-2019_bh_assurances.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 4
+ },
+ {
+  "titre": "Rapport annuel 2019 – BH ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/rapport_bh_assurance_2019.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 4
+ },
+ {
+  "titre": "Rapport annuel 2019 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_astree_2019.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2018 – ZITOUNA TAKAFUL",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_sur_la_gestion_zitouna_takaful_2018.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 22
+ },
+ {
+  "titre": "Rapport annuel 2018 – TUNIS RE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_ex_2018.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 3
+ },
+ {
+  "titre": "Rapport annuel 2018 – STAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_star_2018.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 5
+ },
+ {
+  "titre": "Rapport annuel 2018 – GAT VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_gat_vie_-2018-.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 19
+ },
+ {
+  "titre": "Rapport annuel 2018 – GAT",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_dactivite_gat_ass_2018.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 10
+ },
+ {
+  "titre": "Rapport annuel 2018 – ASSURANCES MAGHREBIA VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_sur_la_gestion_maghrebia_vie_2018.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 7
+ },
+ {
+  "titre": "Rapport annuel 2017 – COTUNACE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_cotunace_2017.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 25
+ },
+ {
+  "titre": "Rapport annuel 2016 – ZITOUNA TAKAFUL",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_zitouna_takaful_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 22
+ },
+ {
+  "titre": "Rapport annuel 2016 – STAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_star_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 5
+ },
+ {
+  "titre": "Rapport annuel 2016 – CTAMA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_ctama_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 13
+ },
+ {
+  "titre": "Rapport annuel 2016 – COTUNACE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_cotunace_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 25
+ },
+ {
+  "titre": "Rapport annuel 2016 – COMAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_comar_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 11
+ },
+ {
+  "titre": "Rapport annuel 2016 – CARTE VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_carte_vie_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 18
+ },
+ {
+  "titre": "Rapport annuel 2016 – CARTE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_carte_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 15
+ },
+ {
+  "titre": "Rapport annuel 2016 – ATTIJARI ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_attijari_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 16
+ },
+ {
+  "titre": "Rapport annuel 2016 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_astree_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2016 – ASSURANCES MAGHREBIA VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_maghrebia_vie_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 7
+ },
+ {
+  "titre": "Rapport annuel 2016 – ASSURANCES MAGHREBIA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_maghrebia_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 2
+ },
+ {
+  "titre": "Rapport annuel 2016 – ASSURANCES HAYETT",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_hayett_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 17
+ },
+ {
+  "titre": "Rapport annuel 2016 – ASSURANCES AT-TAKAFULIA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_at-takafulia_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 24
+ },
+ {
+  "titre": "Rapport annuel 2016 – AMI Assurances",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_ami_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 6
+ },
+ {
+  "titre": "Rapport annuel 2015 – ZITOUNA TAKAFUL",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_zitouna_takaful_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 22
+ },
+ {
+  "titre": "Rapport annuel 2015 – TUNIS RE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_tunis_re_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 3
+ },
+ {
+  "titre": "Rapport annuel 2015 – STAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_star_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 5
+ },
+ {
+  "titre": "Rapport annuel 2015 – GAT VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_gat_vie_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 19
+ },
+ {
+  "titre": "Rapport annuel 2015 – GAT",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_gat_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 10
+ },
+ {
+  "titre": "Rapport annuel 2015 – COTUNACE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_cotunace_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 25
+ },
+ {
+  "titre": "Rapport annuel 2015 – COMAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_comar_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 11
+ },
+ {
+  "titre": "Rapport annuel 2015 – CARTE VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_carte_vie_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 18
+ },
+ {
+  "titre": "Rapport annuel 2015 – CARTE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_carte_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 15
+ },
+ {
+  "titre": "Rapport annuel 2015 – BH ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurrance_salim_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 4
+ },
+ {
+  "titre": "Rapport annuel 2015 – ATTIJARI ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_attijari_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 16
+ },
+ {
+  "titre": "Rapport annuel 2015 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_ass_astree_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2015 – ASSURANCES MAGHREBIA VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_maghrebia_vie_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 7
+ },
+ {
+  "titre": "Rapport annuel 2015 – ASSURANCES MAGHREBIA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_maghrebia_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 2
+ },
+ {
+  "titre": "Rapport annuel 2015 – ASSURANCES HAYETT",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_hayett_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 17
+ },
+ {
+  "titre": "Rapport annuel 2015 – ASSURANCES BIAT",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_biat_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 9
+ },
+ {
+  "titre": "Rapport annuel 2015 – ASSURANCES AT-TAKAFULIA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_at-takafulia_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 24
+ },
+ {
+  "titre": "Rapport annuel 2015 – AMI Assurances",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_ami_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 6
+ },
+ {
+  "titre": "Rapport annuel 2014 – ZITOUNA TAKAFUL",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_zitouna_takaful_2014.pdf.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 22
+ },
+ {
+  "titre": "Rapport annuel 2014 – TUNIS RE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_tunis_re_2014.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 3
+ },
+ {
+  "titre": "Rapport annuel 2014 – STAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_star_2014.pdf.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 5
+ },
+ {
+  "titre": "Rapport annuel 2014 – LLOYD VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_lloyd_vie_2014.pdf.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 20
+ },
+ {
+  "titre": "Rapport annuel 2014 – GAT VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_gat_vie_2014.pdf.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 19
+ },
+ {
+  "titre": "Rapport annuel 2014 – GAT",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_gat_assurrance_2014.pdf.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 10
+ },
+ {
+  "titre": "Rapport annuel 2014 – COTUNACE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_cotunace_2014.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 25
+ },
+ {
+  "titre": "Rapport annuel 2014 – CARTE VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_carte_vie_2014.pdf.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 18
+ },
+ {
+  "titre": "Rapport annuel 2014 – CARTE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_carte_assurance_2014.pdf.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 15
+ },
+ {
+  "titre": "Rapport annuel 2014 – ATTIJARI ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_attijari_assurance_2014.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 16
+ },
+ {
+  "titre": "Rapport annuel 2014 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_astree_2014.pdf.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2014 – ASSURANCES MAGHREBIA VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_maghrebia_vie_2014.pdf.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 7
+ },
+ {
+  "titre": "Rapport annuel 2014 – ASSURANCES MAGHREBIA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_ass_maghrebia_groupe_2014.pdf.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 2
+ },
+ {
+  "titre": "Rapport annuel 2014 – ASSURANCES HAYETT",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_ass_hayett_2014.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 17
+ },
+ {
+  "titre": "Rapport annuel 2014 – ASSURANCES BIAT",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_ass_biat_2014.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 9
+ },
+ {
+  "titre": "Rapport annuel 2014 – AMI Assurances",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_ami_assurance_2014.pdf.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 6
+ },
+ {
+  "titre": "Rapport annuel 2013 – TUNIS RE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_tunis_re_2013.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 3
+ },
+ {
+  "titre": "Rapport annuel 2013 – STAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_star_2013.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 5
+ },
+ {
+  "titre": "Rapport annuel 2013 – COTUNACE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_cotunace_2013.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 25
+ },
+ {
+  "titre": "Rapport annuel 2013 – CARTE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_carte_2013.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 15
+ },
+ {
+  "titre": "Rapport annuel 2013 – AMI Assurances",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_ass_ami_2013.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 6
+ },
+ {
+  "titre": "Rapport annuel 2012 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_astree_2012.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2011 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_astree_2011.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2010 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_astree_2010.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2009 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_astree_2009.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2008 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_astree_2008.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2007 – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_astree_2007.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel 2006 – COTUNACE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_cotunace_2006.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 25
+ },
+ {
+  "titre": "Rapport annuel 2005 – COTUNACE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_cotunace_2005.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 25
+ },
+ {
+  "titre": "Rapport annuel 2004 – COTUNACE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_cotunace_2004.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 25
+ },
+ {
+  "titre": "Rapport annuel (exercice non indiqué) – TUNIS RE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_tunis_re_2022.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 3
+ },
+ {
+  "titre": "Rapport annuel (exercice non indiqué) – STAR",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_star_2022.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 5
+ },
+ {
+  "titre": "Rapport annuel (exercice non indiqué) – BH ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_bh_assurance_2022.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 4
+ },
+ {
+  "titre": "Rapport annuel (exercice non indiqué) – ASTREE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_astree_rapport_2022.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 1
+ },
+ {
+  "titre": "Rapport annuel (exercice non indiqué) – ASSURANCES MAGHREBIA VIE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_assurances_mag_vie_2022.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 7
+ },
+ {
+  "titre": "Rapport annuel (exercice non indiqué) – ASSURANCES MAGHREBIA",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_assurances_mag_2022_0.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T08:28:13Z",
+  "company_id": 2
+ },
+ {
   "titre": "Rapport annuel de la FTUSA – exercice 2025",
   "source_id": "ftusa_rapport",
   "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2024",
@@ -15,7 +1246,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2023",
@@ -24,7 +1256,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2022",
@@ -33,7 +1266,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2021",
@@ -42,7 +1276,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2020",
@@ -51,7 +1286,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2019",
@@ -60,7 +1296,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2018",
@@ -69,7 +1306,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2016",
@@ -78,7 +1316,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2015",
@@ -87,7 +1326,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2014",
@@ -96,7 +1336,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2013",
@@ -105,7 +1346,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2012",
@@ -114,7 +1356,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2010",
@@ -123,7 +1366,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2009",
@@ -132,7 +1376,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2008",
@@ -141,7 +1386,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2007",
@@ -150,7 +1396,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2006",
@@ -159,7 +1406,8 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  },
  {
   "titre": "Rapport annuel de la FTUSA – exercice 2005",
@@ -168,6 +1416,7 @@
   "date": null,
   "categorie": "publication",
   "langue": "fr",
-  "date_collecte": "2026-12-06T19:44:35Z"
+  "date_collecte": "2026-12-06T19:44:35Z",
+  "company_id": null
  }
 ]

@@ -60,6 +60,18 @@
   "message": "ConnectTimeout: timed out"
  },
  {
+  "id": "cga_rapports",
+  "nom": "CGA : rapports annuels du secteur des assurances",
+  "url": "https://www.cga.gov.tn/index.php?id=144&L=0",
+  "frequence": "annuelle",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-07T08:29:36Z",
+  "dernier_succes": "2026-12-07T08:29:36Z",
+  "derniere_publication": "2026-02-10",
+  "message": null
+ },
+ {
   "id": "cga_stats",
   "nom": "CGA : statistiques du marché de l'assurance",
   "url": "https://www.cga.gov.tn/index.php?id=53&L=0",
@@ -72,6 +84,18 @@
   "message": null
  },
  {
+  "id": "cmf_ape",
+  "nom": "CMF : liste des sociétés faisant appel public à l'épargne (statut coté)",
+  "url": "https://www.cmf.tn/",
+  "frequence": "evenementielle",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-07T08:29:48Z",
+  "dernier_succes": "2026-12-07T08:29:48Z",
+  "derniere_publication": "2026-11-18",
+  "message": null
+ },
+ {
   "id": "cmf_indic_trim",
   "nom": "CMF : indicateurs d'activité trimestriels",
   "url": "https://www.cmf.tn/?q=indicateurs-d-activit-",
@@ -81,6 +105,18 @@
   "derniere_verification": "2026-12-07T07:42:07Z",
   "dernier_succes": "2026-12-07T07:42:07Z",
   "derniere_publication": "2026-10-21",
+  "message": null
+ },
+ {
+  "id": "cmf_rapports",
+  "nom": "CMF : rapports annuels des sociétés",
+  "url": "https://www.cmf.tn/?q=rapports-annuels-des-soci-t-s",
+  "frequence": "annuelle",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-07T08:29:38Z",
+  "dernier_succes": "2026-12-07T08:29:38Z",
+  "derniere_publication": "2025-12-31",
   "message": null
  },
  {

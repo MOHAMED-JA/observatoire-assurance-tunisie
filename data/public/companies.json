@@ -7,7 +7,10 @@
   "alias": [
    "AL BARAKA ASSURANCES"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -22,6 +25,9 @@
    "AMI Assurances"
   ],
   "cotee": null,
+  "cotee_source_id": null,
+  "cotee_verifiee_le": null,
+  "cotee_url": null,
   "code_bvmt": null,
   "sources": [
    "cmf_indic_trim"
@@ -35,7 +41,10 @@
   "alias": [
    "ASSURANCES AT-TAKAFULIA"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -49,7 +58,10 @@
   "alias": [
    "ASSURANCES BIAT"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -63,7 +75,10 @@
   "alias": [
    "ASSURANCES HAYETT"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -78,7 +93,10 @@
    "ASSURANCES MAGHREBIA",
    "MAGHREBIA"
   ],
-  "cotee": null,
+  "cotee": true,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats",
@@ -94,7 +112,10 @@
    "ASSURANCES MAGHREBIA VIE",
    "MAGHREBIA VIE"
   ],
-  "cotee": null,
+  "cotee": true,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats",
@@ -109,7 +130,10 @@
   "alias": [
    "ASTREE"
   ],
-  "cotee": null,
+  "cotee": true,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats",
@@ -124,7 +148,10 @@
   "alias": [
    "ATTIJARI ASSURANCE"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -138,7 +165,10 @@
   "alias": [
    "BH ASSURANCE"
   ],
-  "cotee": null,
+  "cotee": true,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats",
@@ -154,7 +184,10 @@
    "BNA ASSURANCE",
    "BNA Assurances"
   ],
-  "cotee": null,
+  "cotee": true,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats",
@@ -169,7 +202,10 @@
   "alias": [
    "CARTE"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -183,7 +219,10 @@
   "alias": [
    "CARTE VIE"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -197,7 +236,10 @@
   "alias": [
    "COMAR"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -211,7 +253,10 @@
   "alias": [
    "COTUNACE"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -225,7 +270,10 @@
   "alias": [
    "CTAMA"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -239,7 +287,10 @@
   "alias": [
    "GAT"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -254,6 +305,9 @@
    "GAT VIE"
   ],
   "cotee": null,
+  "cotee_source_id": null,
+  "cotee_verifiee_le": null,
+  "cotee_url": null,
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -267,7 +321,10 @@
   "alias": [
    "LLOYD TUNISIEN"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -282,6 +339,9 @@
    "LLOYD VIE"
   ],
   "cotee": null,
+  "cotee_source_id": null,
+  "cotee_verifiee_le": null,
+  "cotee_url": null,
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -296,6 +356,9 @@
    "MAE"
   ],
   "cotee": null,
+  "cotee_source_id": null,
+  "cotee_verifiee_le": null,
+  "cotee_url": null,
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -309,7 +372,10 @@
   "alias": [
    "STAR"
   ],
-  "cotee": null,
+  "cotee": true,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats",
@@ -325,7 +391,10 @@
    "TUNIS - RE",
    "TUNIS RE"
   ],
-  "cotee": null,
+  "cotee": true,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats",
@@ -340,7 +409,10 @@
   "alias": [
    "UIB ASSURANCES"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
@@ -354,7 +426,10 @@
   "alias": [
    "ZITOUNA TAKAFUL"
   ],
-  "cotee": null,
+  "cotee": false,
+  "cotee_source_id": "cmf_ape",
+  "cotee_verifiee_le": "2026-11-18",
+  "cotee_url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
   "code_bvmt": null,
   "sources": [
    "cga_stats"
