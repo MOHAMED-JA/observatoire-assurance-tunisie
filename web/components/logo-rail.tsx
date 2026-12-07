@@ -40,16 +40,27 @@ export function LogoRail({ locale, companies }: { locale: Locale; companies: Rai
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
   }, []);
 
+  // La position n'est ramenée dans [0, loop) qu'à l'affichage : un pas ou un glissement vise une position
+  // « dépliée », que l'animation peut toujours atteindre, même au passage de la dernière à la première tuile.
   const paint = useCallback(() => {
     const el = track.current;
     if (!el) return;
-    offset.current = ((offset.current % loop) + loop) % loop;
-    el.style.transform = `translate3d(${-offset.current}px,0,0)`;
+    const pos = ((offset.current % loop) + loop) % loop;
+    el.style.transform = `translate3d(${-pos}px,0,0)`;
     setIndex((i) => {
-      const next = Math.round(offset.current / TILE) % n;
+      const next = Math.round(pos / TILE) % n;
       return next === i ? i : next;
     });
   }, [loop, n]);
+
+  /** Recale position (et destination) dans la première copie, sans mouvement visible. */
+  const rebase = useCallback(() => {
+    const shift = Math.floor(offset.current / loop) * loop;
+    if (!shift) return;
+    offset.current -= shift;
+    if (target.current !== null) target.current -= shift;
+    if (drag.current) drag.current.start -= shift;
+  }, [loop]);
 
   useEffect(() => {
     let raf = 0;
@@ -66,6 +77,7 @@ export function LogoRail({ locale, companies }: { locale: Locale; companies: Rai
           const want = playing && !hover.current ? SPEED : 0;
           velocity.current += (want - velocity.current) * Math.min(1, dt * 3);
           offset.current += velocity.current * dt;
+          rebase();
         }
         paint();
       }
@@ -73,14 +85,12 @@ export function LogoRail({ locale, companies }: { locale: Locale; companies: Rai
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing, paint]);
+  }, [playing, paint, rebase]);
 
   const step = (dir: 1 | -1) => {
     const base = target.current ?? offset.current;
     const snapped = Math.round(base / TILE) * TILE;
-    // on reste dans la même « copie » de la liste pour éviter un saut visible
-    target.current = snapped + dir * TILE;
-    if (target.current < 0) { offset.current += loop; target.current += loop; }
+    target.current = snapped + dir * TILE;   // position dépliée : peut sortir de [0, loop)
   };
 
   const onPointerDown = (e: React.PointerEvent) => {
@@ -135,7 +145,10 @@ export function LogoRail({ locale, companies }: { locale: Locale; companies: Rai
     );
     const cls = "group/tile block shrink-0 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-accent";
     const props = { key: `${copy}-${c.id}`, className: cls, style: { width: TILE - 16 }, tabIndex: copy ? -1 : undefined,
-      "aria-hidden": copy ? true : undefined, onFocus: copy ? undefined : () => { target.current = i * TILE; },
+      "aria-hidden": copy ? true : undefined, onFocus: copy ? undefined : () => {
+        // la copie de la tuile la plus proche : pas de retour en arrière sur toute la liste
+        target.current = i * TILE + Math.round((offset.current - i * TILE) / loop) * loop;
+      },
       draggable: false } as const;
     return external
       ? <a {...props} href={href} target="_blank" rel="noopener noreferrer">{inner}</a>
