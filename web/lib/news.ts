@@ -40,6 +40,12 @@ export function newsYears(items: NewsItem[]): number[] {
 }
 
 /** Sources des rapports du secteur, dans l'ordre d'affichage. */
+/** Logos des organismes du secteur (repris de leurs sites, cf. docs/SOURCES.md), pour les publications sans société. */
+export const ORG_LOGOS: Record<string, { nom: string; logo: string }> = {
+  CGA: { nom: "Comité Général des Assurances (CGA)", logo: "logos/org-cga.png" },
+  FTUSA: { nom: "Fédération Tunisienne des Sociétés d'Assurances (FTUSA)", logo: "logos/org-ftusa.png" },
+};
+
 export const SECTOR_SOURCES = ["cga_rapports", "ftusa_rapport"] as const;
 
 /** Du plus récent au plus ancien : exercice d'abord (un rapport sans date de publication garde son rang),

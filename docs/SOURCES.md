@@ -185,6 +185,11 @@ Vérifié en direct le **7 décembre 2026**.
     de nom ; sans texte officiel, les deux sociétés ne sont pas fusionnées.
 - Les logos restent la propriété des sociétés ; ils ne servent qu'à les identifier (voir Mentions légales).
 
+- **Logos des organismes** (vérifiés le 7 décembre 2026) : CGA `https://www.cga.gov.tn/fileadmin/medias/images/maquette/logo.png`
+  et FTUSA `https://www.ftusanet.org/wp-content/themes/ftusa/img/logo.png`. Seul l'emblème est conservé, recadré
+  pour tenir dans la vignette : `web/public/logos/org-cga.png` et `org-ftusa.png`. Ils illustrent les rapports
+  du CGA et de la FTUSA dans la Veille et sur l'accueil.
+
 ## S17 — Sites officiels des sociétés : rapports annuels et états financiers ✅ (partiel)
 
 Vérifié en direct le **7 décembre 2026**. Les sociétés non cotées ne déposent pas leurs rapports au CMF ; quand

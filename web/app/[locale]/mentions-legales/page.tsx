@@ -32,7 +32,7 @@ function Fr() {
       <p>Les tableaux peuvent être téléchargés (CSV, XLSX). En cas de réutilisation, citez la source d&apos;origine indiquée à côté de chaque valeur, ainsi que l&apos;observatoire. Les indicateurs marqués « calculé » sont produits par l&apos;observatoire selon les formules de la page Méthodologie.</p>
 
       <h2>Logos et marques</h2>
-      <p>Les logos des sociétés d&apos;assurance sont repris de leurs sites officiels (adresse donnée par la CGA) ou, à défaut, du site de la FTUSA, et restent la propriété de leurs titulaires. Ils servent uniquement à identifier chaque société ; à défaut de logo vérifié, ses initiales sont affichées.</p>
+      <p>Les logos des sociétés d&apos;assurance sont repris de leurs sites officiels (adresse donnée par la CGA) ou, à défaut, du site de la FTUSA, et restent la propriété de leurs titulaires. Ils servent uniquement à identifier chaque société ; à défaut de logo vérifié, ses initiales sont affichées. Les logos du CGA et de la FTUSA, repris de leurs sites, accompagnent leurs propres publications.</p>
 
       <h2>Signaler une erreur</h2>
       <p>Les anomalies détectées automatiquement sont écartées et signalées à l&apos;éditeur. Si vous constatez une erreur, comparez avec le document source (lien sous chaque valeur).</p>

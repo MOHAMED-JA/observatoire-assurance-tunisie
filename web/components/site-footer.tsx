@@ -39,7 +39,6 @@ export function SiteFooter({ locale, meta }: { locale: Locale; meta: Meta }) {
               <li key={k}><Link href={`/${locale}/${PATHS[k]}`} className="hover:text-white hover:underline">{d.nav[k]}</Link></li>
             ))}
           </ul>
-          <p className="mt-6 text-xs text-night-ink-2">{d.ui.logoNote}</p>
         </nav>
       </div>
     </footer>

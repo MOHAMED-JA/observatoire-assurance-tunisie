@@ -11,7 +11,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { getActivity, getCompanies, getMarket, getNews, getRates } from "@/lib/data";
 import { fmtDate, fmtNumber, fmtPeriod, newsYear, pctChange, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
-import { latestNews } from "@/lib/news";
+import { ORG_LOGOS, latestNews, orgOf } from "@/lib/news";
 import type { NewsItem } from "@/lib/types";
 import { companiesAt, currentQuarter, marketSeries } from "@/lib/series";
 
@@ -195,6 +195,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
                     return (
                       <li key={n.url} className="flex items-center gap-4 py-3">
                         {c ? <CompanyLogo nom={c.nom} cle={c.cle} logo={c.logo} size="sm" />
+                          : ORG_LOGOS[orgOf(n.source_id)] ? <CompanyLogo nom={ORG_LOGOS[orgOf(n.source_id)]!.nom} cle={orgOf(n.source_id)} logo={ORG_LOGOS[orgOf(n.source_id)]!.logo} size="sm" />
                           : <span className="grid h-8 w-12 shrink-0 place-items-center rounded-md bg-surface-2 text-ink-2"><FileText size={15} aria-hidden /></span>}
                         <div className="min-w-0 flex-1">
                           <a href={n.url} target="_blank" rel="noopener" lang={n.langue} className="group inline-flex items-start gap-1 font-medium hover:text-accent">

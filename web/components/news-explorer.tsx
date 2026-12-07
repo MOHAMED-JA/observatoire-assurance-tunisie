@@ -7,7 +7,7 @@ import { sourceLabel } from "./source-note";
 import { Select } from "./ui/select";
 import { fmtDate, newsYear, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
-import { NO_FILTER, filterNews, filtersFromQuery, filtersToQuery, newsYears, orgOf, type NewsFilters } from "@/lib/news";
+import { NO_FILTER, ORG_LOGOS, filterNews, filtersFromQuery, filtersToQuery, newsYears, orgOf, type NewsFilters } from "@/lib/news";
 import type { NewsItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -121,6 +121,7 @@ export function NewsExplorer({ locale, items, companies }: { locale: Locale; ite
                     return (
                       <li key={n.url} className="group flex items-center gap-4 px-4 py-3 transition-colors hover:bg-surface-2">
                         {c ? <CompanyLogo nom={c.nom} cle={c.cle} logo={c.logo} size="sm" />
+                          : ORG_LOGOS[orgOf(n.source_id)] ? <CompanyLogo nom={ORG_LOGOS[orgOf(n.source_id)]!.nom} cle={orgOf(n.source_id)} logo={ORG_LOGOS[orgOf(n.source_id)]!.logo} size="sm" />
                           : <span className="grid h-8 w-12 shrink-0 place-items-center rounded-md bg-surface-2 text-ink-2"><FileText size={15} aria-hidden /></span>}
                         <div className="min-w-0 flex-1">
                           <a href={n.url} target="_blank" rel="noopener" lang={n.langue}
