@@ -1,48 +1,146 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ExternalLink, FileText } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowUpRight, Check, FileText, Link2, RotateCcw, Search } from "lucide-react";
+import { CompanyLogo } from "./company-logo";
 import { sourceLabel } from "./source-note";
-import { Badge } from "./ui/badge";
-import { Segmented } from "./ui/select";
+import { Select } from "./ui/select";
 import { fmtDate, newsYear, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
+import { NO_FILTER, filterNews, filtersFromQuery, filtersToQuery, newsYears, orgOf, type NewsFilters } from "@/lib/news";
 import type { NewsItem } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
-export function NewsExplorer({ locale, items }: { locale: Locale; items: NewsItem[] }) {
+export interface NewsCompany { id: number; nom: string; cle: string; logo: string | null }
+
+const ORG_TONE: Record<string, string> = {
+  CMF: "bg-[color-mix(in_oklab,var(--series-1)_14%,transparent)] text-ink",
+  CGA: "bg-[color-mix(in_oklab,var(--series-3)_16%,transparent)] text-ink",
+  FTUSA: "bg-[color-mix(in_oklab,var(--series-2)_16%,transparent)] text-ink",
+};
+
+export function NewsExplorer({ locale, items, companies }: { locale: Locale; items: NewsItem[]; companies: NewsCompany[] }) {
   const d = getDict(locale);
-  const orgs = useMemo(() => [...new Set(items.map((n) => sourceLabel(n.source_id, "fr")))].sort(), [items]);
-  const [org, setOrg] = useState<string>("all");
-  const shown = useMemo(() => items
-    .filter((n) => org === "all" || sourceLabel(n.source_id, "fr") === org)
-    .sort((a, b) => newsYear(b.titre) - newsYear(a.titre) || a.titre.localeCompare(b.titre, "fr", { numeric: true })),
-  [items, org]);
+  const [f, setF] = useState<NewsFilters>(NO_FILTER);
+  const [copied, setCopied] = useState(false);
+
+  // Filtres initiaux lus dans l'adresse (lien partagé), puis tenus à jour dans l'adresse.
+  useEffect(() => { setF(filtersFromQuery(window.location.search)); }, []);
+  useEffect(() => {
+    const url = `${window.location.pathname}${filtersToQuery(f)}`;
+    if (url !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", url);
+  }, [f]);
+
+  const byId = useMemo(() => new Map(companies.map((c) => [c.id, c])), [companies]);
+  const orgs = useMemo(() => [...new Set(items.map((n) => orgOf(n.source_id)))].sort(), [items]);
+  const years = useMemo(() => newsYears(items), [items]);
+  const withNews = useMemo(() => companies.filter((c) => items.some((n) => n.company_id === c.id))
+    .sort((a, b) => a.nom.localeCompare(b.nom, "fr")), [companies, items]);
+  const shown = useMemo(() => filterNews(items, f), [items, f]);
+  const groups = useMemo(() => {
+    const g = new Map<number, NewsItem[]>();
+    for (const n of shown) { const y = newsYear(n.titre); g.set(y, [...(g.get(y) ?? []), n]); }
+    return [...g.entries()];
+  }, [shown]);
+  const active = f.q !== "" || f.org !== "all" || f.year !== "all" || f.company !== "all";
+  const set = (patch: Partial<NewsFilters>) => setF((cur) => ({ ...cur, ...patch }));
+  const orgLabel = (o: string) => {
+    const any = items.find((n) => orgOf(n.source_id) === o);
+    return any ? sourceLabel(any.source_id, locale) : o;
+  };
+
   if (items.length === 0) return <p className="text-ink-2">{d.news.empty}</p>;
+
   return (
-    <>
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <Segmented label={d.news.filter} value={org} onChange={setOrg}
-          options={[{ value: "all", label: d.news.all }, ...orgs.map((o) => ({ value: o, label: sourceLabel(
-            items.find((n) => sourceLabel(n.source_id, "fr") === o)!.source_id, locale) }))]} />
-        <p className="text-sm text-ink-2" aria-live="polite" data-testid="news-count">{t(d.news.count, { n: shown.length })}</p>
+    <div className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start" aria-label={d.news.filter}>
+        <label className="relative block">
+          <span className="sr-only">{d.ui.searchNews}</span>
+          <Search size={16} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-ink-2" aria-hidden />
+          <input type="search" value={f.q} onChange={(e) => set({ q: e.target.value })} placeholder={d.ui.searchNews}
+            data-testid="news-search"
+            className="h-11 w-full rounded-xl border border-line bg-surface ps-9 pe-3 text-sm shadow-xs outline-none transition-colors placeholder:text-ink-2 hover:border-accent focus-visible:border-accent" />
+        </label>
+
+        <div role="radiogroup" aria-label={d.news.filter} className="space-y-1.5">
+          <span className="text-xs font-medium text-ink-2">{d.news.filter}</span>
+          <div className="flex flex-wrap gap-1.5">
+            {["all", ...orgs].map((o) => {
+              const on = f.org === o;
+              const n = o === "all" ? items.length : items.filter((x) => orgOf(x.source_id) === o).length;
+              return (
+                <button key={o} type="button" role="radio" aria-checked={on} onClick={() => set({ org: o })}
+                  className={cn("inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors cursor-pointer",
+                    on ? "border-accent bg-accent text-accent-ink" : "border-line bg-surface text-ink hover:border-accent")}>
+                  {o === "all" ? d.news.all : orgLabel(o)}
+                  <span className={cn("tabular text-xs", on ? "opacity-80" : "text-ink-2")}>{n}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <Select id="news-year" label={d.ui.exercise} value={f.year} onChange={(e) => set({ year: e.target.value })} className="w-full">
+          <option value="all">{d.ui.allYears}</option>
+          {years.map((y) => <option key={y} value={String(y)}>{y}</option>)}
+        </Select>
+        <Select id="news-company" label={d.company} value={f.company} onChange={(e) => set({ company: e.target.value })} className="w-full">
+          <option value="all">{d.ui.allCompanies}</option>
+          {withNews.map((c) => <option key={c.id} value={String(c.id)}>{c.nom}</option>)}
+        </Select>
+
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => setF(NO_FILTER)} disabled={!active} data-testid="news-reset"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line px-3 text-sm transition-colors hover:border-accent disabled:opacity-40 cursor-pointer disabled:cursor-default">
+            <RotateCcw size={14} aria-hidden />{d.ui.reset}
+          </button>
+          <button type="button" title={d.ui.copyLink}
+            onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* presse-papiers refusé */ } }}
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line px-3 text-sm transition-colors hover:border-accent cursor-pointer">
+            {copied ? <Check size={14} aria-hidden /> : <Link2 size={14} aria-hidden />}{copied ? d.ui.copied : d.ui.shareLink}
+          </button>
+        </div>
+      </aside>
+
+      <div>
+        <p className="mb-3 text-sm text-ink-2" aria-live="polite" data-testid="news-count">{t(d.news.count, { n: shown.length })}</p>
+        {shown.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-ink-2" data-testid="news-empty">{d.ui.noMatch}</p>
+        ) : (
+          <div data-testid="news-list" key={filtersToQuery(f)} className="fade-in space-y-6">
+            {groups.map(([year, list]) => (
+              <section key={year} aria-label={year ? `${d.ui.exercise} ${year}` : d.na}>
+                <h2 className="mb-2 flex items-center gap-3 font-display text-sm font-medium text-ink-2">
+                  <span className="tabular">{year || "—"}</span><span className="h-px flex-1 bg-line" aria-hidden />
+                </h2>
+                <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+                  {list.map((n) => {
+                    const c = n.company_id ? byId.get(n.company_id) : undefined;
+                    const org = orgOf(n.source_id);
+                    return (
+                      <li key={n.url} className="group flex items-center gap-4 px-4 py-3 transition-colors hover:bg-surface-2">
+                        {c ? <CompanyLogo nom={c.nom} cle={c.cle} logo={c.logo} size="sm" />
+                          : <span className="grid h-8 w-12 shrink-0 place-items-center rounded-md bg-surface-2 text-ink-2"><FileText size={15} aria-hidden /></span>}
+                        <div className="min-w-0 flex-1">
+                          <a href={n.url} target="_blank" rel="noopener" lang={n.langue}
+                            className="inline-flex items-start gap-1 font-medium hover:text-accent">
+                            <span>{n.titre}</span>
+                            <ArrowUpRight size={14} className="mt-1 shrink-0 opacity-40 transition-opacity group-hover:opacity-100" aria-hidden />
+                          </a>
+                          <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-ink-2">
+                            <span className={cn("rounded-full px-2 py-0.5 font-medium", ORG_TONE[org])}>{sourceLabel(n.source_id, locale)}</span>
+                            <span>{n.date ? fmtDate(n.date, locale) : `${d.news.detected} ${fmtDate(n.date_collecte, locale)}`}</span>
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
       </div>
-      <ul className="divide-y divide-line" data-testid="news-list">
-        {shown.map((n) => (
-          <li key={n.url} className="flex flex-wrap items-start gap-3 py-3">
-            <FileText size={18} className="mt-0.5 shrink-0 text-ink-2" aria-hidden />
-            <div className="min-w-0 flex-1">
-              <a href={n.url} target="_blank" rel="noopener" lang={n.langue}
-                className="inline-flex items-center gap-1 font-medium text-accent hover:underline">
-                {n.titre}<ExternalLink size={12} aria-hidden />
-              </a>
-              <p className="mt-1 text-xs text-ink-2">
-                {sourceLabel(n.source_id, locale)} · {n.date ? fmtDate(n.date, locale) : `${d.news.detected} ${fmtDate(n.date_collecte, locale)}`}
-              </p>
-            </div>
-            <Badge>{d.news.categories[n.categorie] ?? n.categorie}</Badge>
-          </li>
-        ))}
-      </ul>
-    </>
+    </div>
   );
 }
