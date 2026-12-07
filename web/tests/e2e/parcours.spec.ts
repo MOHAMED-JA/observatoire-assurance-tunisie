@@ -36,7 +36,9 @@ test("accueil en français : indicateurs clés sourcés et fraîcheur", async ({
   const tile = page.getByTestId("kpi-taux-directeur");
   await expect(tile).toContainText(nf(td, 2));
   await expect(tile.getByRole("link", { name: /BCT/ })).toHaveAttribute("href", /bct\.gov\.tn/);
-  await expect(page.getByTestId("freshness")).toContainText("BVMT");
+  await expect(page.getByTestId("freshness")).toHaveCount(0);
+  await expect(page.getByTestId("market-map").getByRole("link", { name: new RegExp(`^${star.nom} :`) }).first()).toBeVisible();
+  await expect(page.getByTestId("author-credit")).toHaveAttribute("href", /linkedin\.com\/in\/mohamed-aziz-jaouadi/);
   await expect(page.locator("svg").first()).toBeVisible();
   await axe(page);
   expect(errors).toEqual([]);
@@ -84,22 +86,28 @@ test("société sans indicateurs trimestriels : message explicite", async ({ pag
   await expect(page.getByTestId("no-quarterly")).toBeVisible();
 });
 
-test("comparateur : de 2 à 5 sociétés", async ({ page }) => {
+test("comparateur : toutes les sociétés, jusqu'à 8", async ({ page }) => {
   await page.goto("/fr/comparateur/");
+  const all = page.getByRole("checkbox");
+  await expect(all).toHaveCount(companies.length);
   const checked = page.getByRole("checkbox", { checked: true });
   await expect(checked).toHaveCount(3);
   await expect(page.locator("svg").first()).toBeVisible();
+  await expect(page.getByTestId("compare-ranking").getByRole("listitem")).not.toHaveCount(0);
   // descendre à 1 : message
-  await checked.first().uncheck();
-  await checked.first().uncheck();
+  await checked.first().uncheck({ force: true });
+  await checked.first().uncheck({ force: true });
   await expect(page.getByTestId("compare-min")).toBeVisible();
-  // monter à 5 : les autres cases sont désactivées
+  // monter à 8 : les autres cases sont désactivées
   const unchecked = page.getByRole("checkbox", { checked: false });
-  for (let i = 0; i < 4; i++) await unchecked.first().check();
-  await expect(page.getByRole("checkbox", { checked: true })).toHaveCount(5);
+  for (let i = 0; i < 7; i++) await unchecked.first().check({ force: true });
+  await expect(page.getByRole("checkbox", { checked: true })).toHaveCount(8);
   await expect(page.getByRole("checkbox", { checked: false }).first()).toBeDisabled();
+  // indicateur CMF : les sociétés qui ne le publient pas sont signalées
+  await page.getByRole("combobox", { name: "Indicateur" }).selectOption("primes_emises");
   await page.getByRole("radio", { name: "Exercice" }).click();
   await expect(page.getByRole("heading", { name: /Exercice/ })).toBeVisible();
+  await axe(page);
 });
 
 test("export CSV et XLSX d'un tableau", async ({ page }) => {
@@ -163,5 +171,27 @@ test("veille : rapports CGA, FTUSA et CMF filtrables par source", async ({ page 
   await page.getByRole("radio", { name: /CGA/ }).click();
   await expect(page.getByTestId("news-list").getByRole("listitem")).toHaveCount(cga);
   await expect(count).toContainText(String(cga));
+  // exercice + société, conservés dans l'adresse
+  await page.getByRole("radio", { name: /Toutes/ }).click();
+  const starReports = news.filter((n) => n.company_id === star.id && /\b2024\b/.test(n.titre));
+  await page.getByRole("combobox", { name: "Exercice" }).selectOption("2024");
+  await page.getByRole("combobox", { name: "Société" }).selectOption(String(star.id));
+  await expect(page.getByTestId("news-list").getByRole("listitem")).toHaveCount(starReports.length);
+  await expect(page).toHaveURL(new RegExp(`annee=2024.*societe=${star.id}`));
+  await page.getByTestId("news-search").fill("zzzz introuvable");
+  await expect(page.getByTestId("news-empty")).toBeVisible();
+  await page.getByTestId("news-reset").click();
+  await expect(page.getByTestId("news-list").getByRole("listitem")).toHaveCount(news.length);
   await axe(page);
+});
+
+test("recherche rapide (Ctrl + K) vers la fiche d'une société", async ({ page }) => {
+  await page.goto("/fr/");
+  await page.keyboard.press("Control+k");
+  const palette = page.getByTestId("palette");
+  await expect(palette).toBeVisible();
+  await palette.getByRole("combobox").fill(star.nom);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`/fr/compagnies/${star.id}/$`));
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(star.nom);
 });

@@ -4,6 +4,10 @@ import { fmtDateTime, fmtMonth, newsYear } from "@/lib/format";
 import { getDict, isLocale, t } from "@/lib/i18n";
 import { companyBranches, latestPeriod, marketYears } from "@/lib/series";
 import { cn } from "@/lib/utils";
+import { squarify } from "@/lib/treemap";
+import { NO_FILTER, filterNews, filtersFromQuery, filtersToQuery, newsYears, orgOf } from "@/lib/news";
+import { fold, searchItems } from "@/lib/nav";
+import { monogram } from "@/components/company-logo";
 import { load } from "./load";
 import type { Activity, Market } from "@/lib/types";
 
@@ -62,5 +66,74 @@ describe("newsYear", () => {
   it("vaut 0 sans année, pour trier en dernier", () => {
     expect(newsYear("Rapport annuel (exercice non indiqué) – STAR")).toBe(0);
     expect(newsYear("Tarif 12345")).toBe(0);
+  });
+});
+
+describe("squarify", () => {
+  it("pave tout le cadre, chaque aire proportionnelle à sa valeur", () => {
+    const values = [6, 6, 4, 3, 2, 2, 1];
+    const rects = squarify(values, 100, 50);
+    const total = values.reduce((a, b) => a + b, 0);
+    rects.forEach((r, i) => expect(r.w * r.h).toBeCloseTo((values[i]! / total) * 5000, 6));
+    for (const r of rects) {
+      expect(r.x).toBeGreaterThanOrEqual(-1e-9);
+      expect(r.y).toBeGreaterThanOrEqual(-1e-9);
+      expect(r.x + r.w).toBeLessThanOrEqual(100 + 1e-9);
+      expect(r.y + r.h).toBeLessThanOrEqual(50 + 1e-9);
+    }
+  });
+  it("ignore les valeurs nulles ou négatives, et un total nul", () => {
+    expect(squarify([0, 0])).toEqual([{ x: 0, y: 0, w: 0, h: 0 }, { x: 0, y: 0, w: 0, h: 0 }]);
+    const r = squarify([5, 0, -1], 10, 10);
+    expect(r[0]!.w * r[0]!.h).toBeCloseTo(100, 6);
+    expect(r[1]!.w).toBe(0);
+  });
+  it("garde l'ordre d'origine des résultats", () => {
+    const r = squarify([1, 9], 10, 10);
+    expect(r[1]!.w * r[1]!.h).toBeCloseTo(90, 6);
+  });
+});
+
+describe("recherche", () => {
+  it("ignore accents et casse, met les débuts de libellé en premier", () => {
+    const items = [{ label: "Lloyd Vie" }, { label: "ASTRÉE" }, { label: "GAT Vie" }, { label: "Vie et capitalisation" }];
+    expect(searchItems(items, "astree").map((i) => i.label)).toEqual(["ASTRÉE"]);
+    expect(searchItems(items, "vie")[0]!.label).toBe("Vie et capitalisation");
+    expect(searchItems(items, "  ")).toHaveLength(4);
+    expect(fold("Éé")).toBe("ee");
+  });
+  it("monogramme : initiales des deux premiers mots, ou trois lettres", () => {
+    expect(monogram("MAGHREBIA VIE")).toBe("MV");
+    expect(monogram("STAR")).toBe("STA");
+  });
+});
+
+describe("veille : filtres", () => {
+  const item = (titre: string, source_id: string, company_id: number | null = null) =>
+    ({ titre, source_id, company_id, url: titre, date: null, categorie: "publication", langue: "fr", date_collecte: "2026-12-07" });
+  const items = [
+    item("Rapport annuel 2025 – STAR", "cmf_rapports", 5),
+    item("Rapport annuel 2024 – STAR", "cmf_rapports", 5),
+    item("CGA – Rapport annuel du secteur des assurances 2024", "cga_rapports"),
+    item("Rapport FTUSA 2025", "ftusa_rapport"),
+    item("Rapport annuel (exercice non indiqué) – GAT", "cmf_rapports", 10),
+  ];
+  it("combine source, exercice, société et recherche", () => {
+    expect(filterNews(items, NO_FILTER)).toHaveLength(5);
+    expect(filterNews(items, { ...NO_FILTER, org: "CMF" })).toHaveLength(3);
+    expect(filterNews(items, { ...NO_FILTER, year: "2024" }).map((n) => n.source_id)).toEqual(["cga_rapports", "cmf_rapports"]);
+    expect(filterNews(items, { ...NO_FILTER, company: "5", year: "2025" })).toHaveLength(1);
+    expect(filterNews(items, { ...NO_FILTER, q: "secteur ASSURANCES" })).toHaveLength(1);
+    expect(filterNews(items, NO_FILTER).at(-1)!.titre).toContain("non indiqué");
+  });
+  it("lit et écrit les filtres dans l'adresse", () => {
+    const f = { q: "star", org: "CMF", year: "2025", company: "5" };
+    expect(filtersFromQuery(filtersToQuery(f))).toEqual(f);
+    expect(filtersToQuery(NO_FILTER)).toBe("");
+    expect(filtersFromQuery("")).toEqual(NO_FILTER);
+  });
+  it("liste les exercices du plus récent au plus ancien", () => {
+    expect(newsYears(items)).toEqual([2025, 2024]);
+    expect(orgOf("ftusa_rapport")).toBe("FTUSA");
   });
 });
