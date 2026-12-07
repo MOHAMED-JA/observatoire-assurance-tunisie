@@ -27,8 +27,10 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | Primes, indemnisations, charges techniques du marché par branche (2021–2025) | CGA | annuelle | `data/public/market.json` |
 | Primes nettes par société (2024–2025), parts de marché, indice HHI (≈ 590 : marché peu concentré) | CGA (HHI calculé) | annuelle | idem |
 | Référentiel des sociétés (25) | CGA, CMF | — | `data/public/companies.json` |
-| Rapports annuels du marché | FTUSA | annuelle | `data/public/news.json` (veille) |
-| Cours de Bourse | BVMT | quotidienne | **non disponible** : site inaccessible depuis l'étranger, testé chaque jour |
+| Rapports annuels du secteur | CGA et FTUSA | annuelle | `data/public/news.json` (veille) |
+| Rapports annuels des sociétés (121 rapports, 21 sociétés) | CMF | annuelle | `data/public/news.json` (veille et fiche société) |
+| Statut coté des assureurs (7 sociétés admises à la cote) | CMF (liste APE) | à chaque mise à jour | `data/public/companies.json` |
+| Cours de Bourse | BVMT | quotidienne | **non disponible** : site inaccessible depuis l'étranger, testé chaque jour (le statut coté vient du CMF) |
 
 Reprise de l'historique CMF : 150 publications lues (T1 2021 → T3 2026) ; 96 sans réserve, 46 partielles (une
 section mise en quarantaine car la somme des branches ne donne pas le total publié), 8 refusées parce que le PDF
@@ -66,6 +68,7 @@ pip install -e ".[dev]"
 pytest -q              # tests hors réseau
 oat collect daily      # collecte réelle
 oat backfill cmf --depuis 2021 --pages 13   # reprise de l'historique CMF
+oat backfill rapports                       # rapports annuels CMF (toutes sociétés) et archives CGA
 oat status
 ```
 

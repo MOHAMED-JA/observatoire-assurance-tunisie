@@ -17,8 +17,9 @@ Version phase 2. Il sera complété en phase 5.
 
 ```bash
 cd collector && python -m venv .venv && . .venv/bin/activate && pip install -e ".[dev]"
-oat collect daily     # collecte réelle (BCT, INS, sonde BVMT, CGA, CMF, veille FTUSA)
+oat collect daily     # collecte réelle (BCT, INS, sonde BVMT, CGA, CMF, rapports CMF/CGA, liste APE, veille FTUSA)
 oat backfill cmf --depuis 2021 --pages 13   # reprise de l'historique CMF (≈ 35 min, 10 s par requête)
+oat backfill rapports                       # rapports annuels CMF et archives CGA (≈ 10 min)
 oat status            # statut de chaque source
 oat export            # régénère data/public/*.json
 pytest -q             # tests (fichiers réels enregistrés, aucun appel réseau)
@@ -74,6 +75,11 @@ Une valeur sort de ses bornes, varie trop d'un coup, ou deux pages de la même s
    ```
    puis insérer la valeur dans `rates`. Si le seuil était trop strict, l'ajuster dans `oat/models.py`.
 3. Sinon : `decision='rejetee'`. La valeur reste tracée et n'est jamais publiée.
+
+### 🟠 « Liste APE du CMF : structure changée »
+Le PDF n'a plus ses sections « admises à la cote » / « non admis à la cote ». Rien n'est publié : les statuts cotés
+restent ceux de la dernière liste valide. Ouvrir le PDF archivé dans `data/raw/cmf_ape/` et adapter
+`oat/sources/cmf_emetteurs.py` (`parse_ape`), avec un test sur ce fichier.
 
 ### 🔵 « BVMT accessible »
 Bonne nouvelle : la page est archivée dans `data/raw/bvmt/`. On peut écrire le parseur de cotations à partir de ce fichier.

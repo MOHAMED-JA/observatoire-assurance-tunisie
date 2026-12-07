@@ -248,3 +248,17 @@ publication manuelle réussie, puis chaîne complète vérifiée : collecte lanc
 « Publication du site » déclenchée automatiquement → tests e2e → déploiement réussi. Le décompte des 7 jours
 consécutifs de mise à jour autonome commence avec les exécutions planifiées.
 
+
+## 13. Sources CMF et CGA étendues (7 décembre 2026)
+
+Demande : ajouter les rapports de la CGA à côté de ceux de la FTUSA, et prendre au CMF, plutôt qu'à la BVMT,
+ce qui concerne les sociétés (indicateurs trimestriels, rapports d'activité, statut coté).
+
+- **Statut coté** : lu dans la liste APE du CMF (section « sociétés admises à la cote »), avec sa date de mise à
+  jour et un lien vers le PDF. La BVMT n'est plus qu'une sonde d'information pour les cours.
+- **Rapports annuels des sociétés** : liste du CMF, filtrée par société, rattachée à la fiche société et à la
+  veille. 121 rapports de 21 sociétés repris le 07/12/2026.
+- **Rapports annuels de la CGA** : actualités `id=144` et archives `id=143`. Rapports 2024 et 2020 trouvés.
+- **Site** : la veille gagne un filtre par source (CGA, FTUSA, CMF) ; la fiche société liste ses rapports ; la
+  page Bourse liste les assureurs cotés selon le CMF.
+- Sources vérifiées et décrites dans docs/SOURCES.md (S4, S8, S15).

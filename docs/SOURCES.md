@@ -15,13 +15,14 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 | S5 | Tunisie Clearing | ❌ | inconnu | Quotidienne | — |
 | S6 | ilboursa | ❌ | — | Quotidienne | écartée |
 | S7 | CMF — indicateurs d'activité trimestriels | ✅ | HTML (liste) + PDF texte | Trimestrielle | 3 |
-| S8 | CMF — états financiers / rapports annuels | ✅ (à détailler) | HTML + PDF | Annuelle / semestrielle | 3 |
+| S8 | CMF — rapports annuels des sociétés et liste APE (statut coté) | ✅ | HTML + PDF | Annuelle (rapports), à chaque mise à jour (liste APE) | 4 |
 | S9 | CGA — statistiques du marché | ✅ | HTML (tableaux) | Annuelle | 3 |
 | S10 | FTUSA — rapport annuel du marché | ✅ | PDF texte (InDesign, 12 Mo) | Annuelle | 3 |
 | S11 | INS — indice des prix (inflation) | ✅ | HTML + XLSX + PDF | Mensuelle | 2/3 |
 | S12 | INS — data portal (API) | ❌ (hôte non autorisé dans l'environnement de test) | API | variable | à revoir |
 | S13 | JORT (iort.gov.tn) | ❌ (DNS non résolu) | — | Continue | à revoir |
 | S14 | CGA / FTUSA / BCT — actualités | ✅ | HTML / RSS (BCT) | Continue | 3 |
+| S15 | CGA — rapports annuels du secteur | ✅ | HTML (actualités) + PDF / Google Drive | Annuelle | 4 |
 
 ---
 
@@ -64,7 +65,10 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 - **Résultat** : *Connection reset by peer* pendant la négociation TLS, à chaque essai. Un second canal (outil de lecture web d'Anthropic, autre réseau) n'a même pas résolu le nom de domaine.
 - **Interprétation** : le site refuse vraisemblablement les connexions venant de centres de données étrangers (blocage géographique ou anti-robots). Les runners GitHub Actions (Azure, États-Unis/Europe) seront très probablement refusés aussi.
 - **Non vérifiable pour l'instant** : robots.txt, conditions d'utilisation, format des cotations, liste du secteur « Assurances ».
-- **Conséquence** : la règle « liste des assureurs cotés lue dynamiquement sur la BVMT » ne peut pas être mise en œuvre depuis GitHub Actions. Voir les alternatives dans PLAN.md, § Risques.
+- **Conséquence** : la liste des assureurs cotés ne peut pas être lue sur la BVMT depuis GitHub Actions.
+- **Décision (07/12/2026)** : le **statut coté vient désormais du CMF** (S8, liste APE, section « sociétés admises
+  à la cote »). La BVMT reste sondée chaque jour, à titre d'information seulement : c'est la seule source possible
+  des cours, qui restent « non disponibles » tant qu'elle refuse les connexions.
 
 ## S5 — Tunisie Clearing ❌
 
@@ -89,10 +93,33 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 - **Fréquence** : trimestrielle. Publication vers le 20 du mois qui suit le trimestre (20–21 janv., avril, juil., oct.).
 - **Historique** : pagination jusqu'à 2025 au moins sur 13 pages ; profondeur de 5 ans **à confirmer** en phase 3.
 
-## S8 — CMF : états financiers, rapports annuels des sociétés
+## S8 — CMF : rapports annuels des sociétés et liste APE ✅
 
-- Rubriques repérées : `?q=rapports-annuels-des-soci-t-s`, « Etats financiers », `consultation-des-tats-financier-des-soci-t-s-faisant-ape`.
-- Mêmes conditions techniques que S7. Le détail des formats sera vérifié en phase 3.
+Vérifié en direct le **7 décembre 2026**. Mêmes conditions techniques que S7 (`Crawl-delay: 10`, `/?q=` et
+`/sites/default/files/` autorisés).
+
+**Rapports annuels** — https://www.cmf.tn/?q=rapports-annuels-des-soci-t-s
+- Liste Drupal paginée (`&page=N`), lignes `.views-row` : titre, société, année, lien PDF.
+- Filtre par société : `field_soci_t_rapp_value=<nom>` et `field_ann_e_rapport_soc_tid=All`. Le menu déroulant
+  donne la liste des sociétés, lue à chaque reprise : aucun nom n'est codé en dur.
+- Rapprochement : un nom du menu n'est retenu que si sa clé normalisée correspond à une société du référentiel
+  **et** qu'il emploie le vocabulaire de l'assurance (ou un alias exact connu). Les banques homonymes (BH, BNA,
+  BIAT, UIB, AL BARAKA) sont ainsi écartées.
+- Certaines lignes n'indiquent pas l'année : le titre affiche alors « exercice non indiqué », jamais une année
+  devinée.
+- Reprise du 07/12/2026 (`oat backfill rapports`) : **121 rapports de 21 sociétés** (ASTREE 16, STAR 13,
+  Tunis Ré 10…). Ensuite, les 2 premières pages de la liste sont lues chaque jour.
+- Usage : veille et fiche société (liens vers les PDF). Les PDF ne sont pas extraits.
+
+**Liste des sociétés faisant appel public à l'épargne (APE)** — PDF lié depuis le menu du site
+- L'URL du PDF change à chaque mise à jour : elle est relue dans le menu de l'accueil, jamais devinée. Le PDF
+  n'est retéléchargé que si l'URL change.
+- Section « I.- SOCIETES ADMISES A LA COTE » = coté ; « II.- SOCIETES ET ORGANISMES NON ADMIS A LA COTE » = non
+  coté. La date se lit dans « Mise à jour le jj/mm/aaaa » (18/11/2026 lors de la vérification).
+- Assureurs cotés lus le 07/12/2026 : Assurances Maghrebia, Maghrebia Vie, Astrée, BH Assurance, BNA Assurances,
+  STAR, Tunis Ré. Une société absente de la liste garde un statut « non indiqué par le CMF ».
+- Seules les lignes au vocabulaire de l'assurance sont retenues : les banques UIB et Al Baraka sont ignorées.
+- Si une section manque, la structure est réputée changée : rien n'est publié et une alerte est levée.
 
 ## S9 — CGA : statistiques du marché ✅ (source clé, annuelle)
 
@@ -107,6 +134,19 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 - **robots.txt** : **403** → aucune règle publiée. Prudence : délai de 10 s.
 - **Fréquence** : annuelle. Les données 2025 sont déjà en ligne en décembre 2026.
 - **Contrôle de cohérence possible** : somme des branches = total non-vie (vérifiable sur `id=53`).
+
+## S15 — CGA : rapports annuels du secteur ✅
+
+Vérifié en direct le **7 décembre 2026**.
+- La CGA publie ses rapports annuels sous forme d'**actualités** : carrousel `id=144` (blocs `.lof-item`) et
+  archives `id=143` (`.news-list-item`, pagination `tx_ttnews[pointer]`).
+- Une actualité est retenue si son titre parle d'un rapport annuel (les avis « accès à l'information », de
+  reporting et les règlements sont exclus). La page de détail (`.news-single-item`) donne la date (jj.mm.aaaa)
+  et le lien du document.
+- Trouvés : rapport 2024 (lien Google Drive, publié le 10/02/2026) et rapport 2020 (PDF sur `fileadmin`,
+  publié le 08/10/2021).
+- Lecture quotidienne du carrousel ; les archives sont parcourues lors de la reprise. Les rapports ne sont pas
+  extraits : ils apparaissent dans la veille, à côté de ceux de la FTUSA.
 
 ## S10 — FTUSA : rapport annuel du marché ✅
 
@@ -192,5 +232,5 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
   déclenche une information. Les liens sont des images sans texte : l'année se lit dans le nom du fichier
   (`Rapport-FTUSA-2025.pdf`, `LASSURANCE-TUNISIENNE-EN-2019.pdf`…). Les rapports (plus de 10 Mo) ne sont pas
   extraits automatiquement : ils servent au recoupement manuel.
-- **Reportés** : les autres pages CGA (`id=58`, `61`, `116–120`, `199–202`), les états financiers annuels
-  (S8) et les actualités CGA / FTUSA. Ils seront ajoutés si la phase 4 en a besoin.
+- **Reportés** : les autres pages CGA (`id=58`, `61`, `116–120`, `199–202`) et les états financiers chiffrés.
+  Les rapports annuels CMF (S8) et CGA (S15) sont suivis depuis le 07/12/2026.
