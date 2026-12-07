@@ -7,8 +7,9 @@ blanche pour fond sombre, prix et labels) est écarté.
 
 À défaut (site inaccessible ou sans logo reconnu), le logo est pris dans le carrousel des membres de la FTUSA
 (page d'accueil, `#owl-partners`), où chaque image porte le nom de la société (`alt`). Seuls l'image et le nom
-sont repris : les liens de ce carrousel ne servent pas (celui de « BNA Assurances » mène au site d'AMI), le site
-officiel reste celui de la CGA. Sans logo vérifiable, le site affiche un monogramme.
+sont repris en principe (le lien de « BNA Assurances » mène au site d'AMI) : le site officiel reste celui de la CGA.
+Quand la CGA n'en donne aucun, le lien FTUSA est repris s'il est cohérent (`accept_ftusa_site` : domaine au nom de
+la société, ou site CGA d'une société du même groupe). Sans logo vérifiable, le site affiche un monogramme.
 """
 
 from __future__ import annotations

@@ -67,6 +67,12 @@ test("bandeau des logos : toutes les compagnies, liens vers les sites officiels,
   await expect(link).toHaveAttribute("target", "_blank");
   await expect(link).toHaveAttribute("rel", /noopener/);
   await expect(link.locator("img")).toHaveAttribute("src", new RegExp(`${withSite.logo!.replace(".", "\\.")}$`));
+  // chaque société dotée d'un site officiel renvoie vers ce site, jamais vers sa fiche (régression du 07/12/2026 :
+  // Maghrebia Vie, Lloyd Vie et UIB Assurances ouvraient le détail des primes)
+  const hrefs = await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+  for (const c of companies.filter((x) => x.site_web)) expect(hrefs).toContain(c.site_web);
+  expect(companies.every((c) => c.site_web)).toBe(true);
+  for (const h of hrefs) expect(h).toMatch(/^https:\/\//);
   // même taille pour toutes les tuiles
   const widths = await links.evaluateAll((els) => [...new Set(els.map((e) => Math.round(e.getBoundingClientRect().width)))]);
   expect(widths).toHaveLength(1);
