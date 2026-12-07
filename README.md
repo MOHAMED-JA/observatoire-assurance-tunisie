@@ -14,6 +14,14 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | 4 — Front-end FR/AR (Next.js statique, 10 pages, graphiques, export CSV/XLSX) | ✅ code livré et testé (e2e + accessibilité) ; publication en phase 5 |
 | 5 — Qualité et déploiement | 🟢 site en ligne depuis le 07/12/2026 : https://mohamed-ja.github.io/observatoire-assurance-tunisie/ — suivi des 7 jours d'autonomie en cours |
 
+## Interface (refonte du 07/12/2026)
+
+- Accueil « salle de contrôle » : carte du marché (parts CGA par société), indicateurs clés, dernières publications.
+- Recherche globale `Ctrl+K` (pages et sociétés), en-tête avec le drapeau tunisien.
+- Veille filtrable par texte, source, exercice et société ; filtres conservés dans l'URL (lien partageable).
+- Comparateur ouvert à toutes les sociétés (jusqu'à 8 à la fois), bases CGA (toutes) et CMF (sociétés cotées), classement.
+- Annuaire des compagnies avec logos ; animations sobres, désactivées si le système demande moins de mouvement.
+
 ## Données collectées aujourd'hui
 
 | Indicateur | Source | Fréquence | Dernière valeur |
@@ -27,6 +35,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | Primes, indemnisations, charges techniques du marché par branche (2021–2025) | CGA | annuelle | `data/public/market.json` |
 | Primes nettes par société (2024–2025), parts de marché, indice HHI (≈ 590 : marché peu concentré) | CGA (HHI calculé) | annuelle | idem |
 | Référentiel des sociétés (25) | CGA, CMF | — | `data/public/companies.json` |
+| Sites officiels et logos (11 logos ; initiales sinon) | CGA (`id=148`) et sites des sociétés | mensuelle | `companies.json`, `web/public/logos/` |
 | Rapports annuels du secteur | CGA et FTUSA | annuelle | `data/public/news.json` (veille) |
 | Rapports annuels des sociétés (121 rapports, 21 sociétés) | CMF | annuelle | `data/public/news.json` (veille et fiche société) |
 | Statut coté des assureurs (7 sociétés admises à la cote) | CMF (liste APE) | à chaque mise à jour | `data/public/companies.json` |

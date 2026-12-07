@@ -23,6 +23,7 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 | S13 | JORT (iort.gov.tn) | ❌ (DNS non résolu) | — | Continue | à revoir |
 | S14 | CGA / FTUSA / BCT — actualités | ✅ | HTML / RSS (BCT) | Continue | 3 |
 | S15 | CGA — rapports annuels du secteur | ✅ | HTML (actualités) + PDF / Google Drive | Annuelle | 4 |
+| S16 | CGA — liste des sociétés (sites web) et logos | ✅ (11 logos sur 25) | HTML + images des sites officiels | Mensuelle | refonte |
 
 ---
 
@@ -147,6 +148,27 @@ Vérifié en direct le **7 décembre 2026**.
   publié le 08/10/2021).
 - Lecture quotidienne du carrousel ; les archives sont parcourues lors de la reprise. Les rapports ne sont pas
   extraits : ils apparaissent dans la veille, à côté de ceux de la FTUSA.
+
+## S16 — CGA : sites officiels des sociétés et logos ✅ (partiel)
+
+Vérifié en direct le **7 décembre 2026**.
+- La page CGA `id=148` (liste des sociétés d'assurance) donne pour chaque société une colonne « Site web ».
+  Le nom de la ligne est rapproché du référentiel (mot-clé le plus long ; une ligne « Vie » ne va qu'à une société
+  « Vie »). La ligne « Magherbia Vie » (faute de frappe de la CGA) n'est pas rapprochée.
+- Le logo est lu dans l'en-tête de la page d'accueil du site officiel : image dont les attributs contiennent
+  « logo », ou image d'un lien vers l'accueil. Sont écartés : badges, versions blanches, liens vers un autre site
+  (ex. bannière du portail client Zitouna). Le fichier est contrôlé (type, signature, 200 o à 800 Ko) puis
+  enregistré dans `web/public/logos/<id>.<ext>` avec son URL d'origine et la date de vérification.
+- Lecture le 1er de chaque mois (`oat collect daily`) ou à la demande (`oat logos`).
+- **Logos obtenus (11)** : Assurances BIAT, Maghrebia, Attijari Assurance, BH Assurance, COMAR, CTAMA, GAT, GAT Vie,
+  Lloyd Tunisien, MAE, Zitouna Takaful.
+- **Sans logo (initiales affichées)** :
+  - STAR, CARTE, COTUNACE, Tunis Re, Hayett : chaîne de certificats TLS incomplète (intermédiaire Sectigo absent) ;
+    le téléchargement du certificat intermédiaire n'a pas été autorisé dans l'environnement de collecte.
+  - Astrée, BNA Assurances, At-Takafulia, Carte Vie : connexion interrompue par le site.
+  - Al Baraka : aucun logo reconnu dans l'en-tête.
+  - Maghrebia Vie, Lloyd Vie, UIB Assurances : pas de site donné par la CGA ; AMI : absente de la liste CGA.
+- Les logos restent la propriété des sociétés ; ils ne servent qu'à les identifier (voir Mentions légales).
 
 ## S10 — FTUSA : rapport annuel du marché ✅
 

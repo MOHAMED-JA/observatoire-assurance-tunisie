@@ -20,6 +20,7 @@ cd collector && python -m venv .venv && . .venv/bin/activate && pip install -e "
 oat collect daily     # collecte réelle (BCT, INS, sonde BVMT, CGA, CMF, rapports CMF/CGA, liste APE, veille FTUSA)
 oat backfill cmf --depuis 2021 --pages 13   # reprise de l'historique CMF (≈ 35 min, 10 s par requête)
 oat backfill rapports                       # rapports annuels CMF et archives CGA (≈ 10 min)
+oat logos             # sites officiels (CGA) et logos des sociétés, puis export (aussi le 1er du mois)
 oat status            # statut de chaque source
 oat export            # régénère data/public/*.json
 pytest -q             # tests (fichiers réels enregistrés, aucun appel réseau)

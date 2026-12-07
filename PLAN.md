@@ -262,3 +262,61 @@ ce qui concerne les sociétés (indicateurs trimestriels, rapports d'activité, 
 - **Site** : la veille gagne un filtre par source (CGA, FTUSA, CMF) ; la fiche société liste ses rapports ; la
   page Bourse liste les assureurs cotés selon le CMF.
 - Sources vérifiées et décrites dans docs/SOURCES.md (S4, S8, S15).
+
+## 14. Refonte de l'interface (7 décembre 2026)
+
+Demande : refonte complète, design moderne et « futuriste », animations professionnelles, logos des
+compagnies, marque « OA » avec le drapeau tunisien, filtres de la veille (année, compagnie, source), toutes les
+compagnies dans le comparateur, suppression du bandeau « Fraîcheur des sources » de l'accueil.
+
+**Direction : « salle de contrôle méditerranéenne ».** Un instrument d'observation, précis et calme, ancré en
+Tunisie : le bleu des portes de Sidi Bou Saïd comme couleur d'action, un fond porcelaine froid, une bande
+d'en-tête bleu nuit, et le rouge du drapeau réservé au drapeau et aux alertes critiques.
+
+| Rôle | Clair | Sombre |
+|---|---|---|
+| Fond (porcelaine / nuit marine) | `#F3F6FA` | `#070F22` |
+| Surface | `#FFFFFF` | `#0E1A33` |
+| Encre | `#0B1630` | `#E8EEF8` |
+| Action (bleu Sidi Bou Saïd) | `#1550E0` | `#6E9BFF` |
+| Bleu nuit (bandeau d'accueil) | `#0A1A3F` | `#0A1A3F` |
+| Rouge du drapeau | `#E70013` (drapeau, alertes) | idem |
+
+Les couleurs des séries restent celles de la palette validée (§ 11) : elles servent aux données, pas au décor.
+
+**Typographie.** Titres : *Unbounded* (géométrique large, lue comme un instrument) ; texte et chiffres :
+*IBM Plex Sans* (chiffres tabulaires) et *IBM Plex Sans Arabic* pour l'arabe. Polices auto-hébergées
+(paquets npm Fontsource), sous-ensembles latin et arabe seulement.
+
+**Mise en page.** En-tête translucide fixe : monogramme OA, drapeau tunisien, navigation, recherche (Ctrl + K),
+langue, thème. Accueil : bande bleu nuit avec le titre, une ligne d'indicateurs (taux directeur, TMM, inflation,
+change) et l'élément fort de la refonte, **la carte du marché** : un pavage proportionnel aux parts de marché
+(primes nettes CGA), une tuile par société avec son logo. Puis le marché, le dernier trimestre et la veille.
+
+```
+┌ OA 🇹🇳  Observatoire  Marché  Compagnies  Comparateur  Bourse  Taux  Veille   ⌘K  ع  ◐ ┐
+├────────────────────────── bande bleu nuit ─────────────────────────────────────────┤
+│ Le marché de l'assurance en Tunisie        Taux directeur 7,00 % · TMM · IPC · €   │
+│ ┌──────────────┬────────┬──────┬─────┐                                            │
+│ │ STAR  11,3 % │ BIAT   │ COMAR│ GAT │   carte du marché : tuiles ∝ parts         │
+│ ├──────────────┼────────┴──┬───┴─┬───┤                                            │
+│ └──────────────┴───────────┴─────┴───┘                                            │
+└────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+**Mouvement.** Un seul moment orchestré : au chargement, les tuiles de la carte apparaissent en cascade et les
+chiffres clés défilent jusqu'à leur valeur. Ailleurs, le mouvement répond à une action (filtre, sélection,
+ouverture). Tout est désactivé si l'utilisateur a demandé moins d'animations.
+
+**Logos.** Pris sur le site officiel indiqué par la CGA (`oat logos`, voir SOURCES.md, S16), toujours posés sur
+une plaque blanche pour rester lisibles en thème sombre. Sans logo vérifiable : monogramme aux initiales, qui ne
+se présente pas comme un logo.
+
+**Fonctions avancées.** Palette de recherche (Ctrl + K) vers chaque page et chaque société ; filtres de la
+veille (recherche, source, année, compagnie) conservés dans l'adresse de la page, donc partageables ;
+comparateur ouvert aux 25 sociétés (primes nettes CGA pour toutes, indicateurs CMF pour celles qui publient),
+avec un classement.
+
+**Revue du plan.** Première idée écartée : fond quasi noir avec un accent néon, la proposition « futuriste »
+par défaut. Remplacée par le bleu nuit et le bleu Sidi Bou Saïd, propres au sujet. Écarté aussi : un grand
+chiffre en héros, remplacé par la carte du marché, qui montre les sociétés plutôt qu'un total.
