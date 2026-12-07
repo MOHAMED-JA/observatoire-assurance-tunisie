@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { toCsv } from "@/lib/csv";
-import { fmtDateTime, fmtMonth } from "@/lib/format";
+import { fmtDateTime, fmtMonth, newsYear } from "@/lib/format";
 import { getDict, isLocale, t } from "@/lib/i18n";
 import { companyBranches, latestPeriod, marketYears } from "@/lib/series";
 import { cn } from "@/lib/utils";
@@ -51,5 +51,16 @@ describe("format et séries (cas limites)", () => {
   });
   it("cn fusionne les classes Tailwind", () => {
     expect(cn("px-2", false && "x", "px-4")).toBe("px-4");
+  });
+});
+
+describe("newsYear", () => {
+  it("retient l'exercice le plus récent cité dans le titre", () => {
+    expect(newsYear("Rapport annuel 2025 – STAR")).toBe(2025);
+    expect(newsYear("CGA – Rapport annuel 2019-2020")).toBe(2020);
+  });
+  it("vaut 0 sans année, pour trier en dernier", () => {
+    expect(newsYear("Rapport annuel (exercice non indiqué) – STAR")).toBe(0);
+    expect(newsYear("Tarif 12345")).toBe(0);
   });
 });

@@ -4,7 +4,7 @@ import { PageTitle } from "@/components/page-title";
 import { SourceNote } from "@/components/source-note";
 import { Card } from "@/components/ui/card";
 import { getActivity, getCompanies, getMarket } from "@/lib/data";
-import { fmtNumber, fmtPeriod, toNumber, type Locale } from "@/lib/format";
+import { fmtDate, fmtNumber, fmtPeriod, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -27,6 +27,7 @@ export default async function CompaniesPage({ params }: { params: Promise<{ loca
     { label: `${d.share} (%)`, numeric: true },
     { label: d.companiesPage.lastQuarter }, { label: d.companiesPage.listed },
   ];
+  const listedAt = companies.find((c) => c.cotee_verifiee_le);
   const rows: Cell[][] = companies.map((c) => {
     const s = shareOf.get(c.id);
     const q = activity.societes[String(c.id)]?.dernier_trimestre;
@@ -46,6 +47,13 @@ export default async function CompaniesPage({ params }: { params: Promise<{ loca
       <Card>
         <DataTable columns={columns} rows={rows} filename="compagnies" caption={d.companiesPage.title} exportLabel={d.exportLabel} />
         <SourceNote locale={locale} sourceId="cga_stats" url={market.concentration.url_document} collected={market.concentration.date_collecte} />
+        {listedAt && (
+          <p className="mt-1 text-xs text-ink-2">
+            <a href={listedAt.cotee_url ?? undefined} target="_blank" rel="noopener" className="hover:underline">
+              {t(d.companiesPage.listedSource, { date: fmtDate(listedAt.cotee_verifiee_le, locale) ?? "" })}
+            </a>
+          </p>
+        )}
       </Card>
     </>
   );

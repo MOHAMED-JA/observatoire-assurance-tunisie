@@ -95,6 +95,10 @@ export interface Company {
   type: "vie" | "non_vie" | "mixte" | "reassurance" | null;
   alias: string[];
   cotee: boolean | null;
+  /** Source et date du statut coté (liste APE du CMF), et lien vers ce document. */
+  cotee_source_id: string | null;
+  cotee_verifiee_le: string | null;
+  cotee_url: string | null;
   code_bvmt: string | null;
   sources: string[];
 }
@@ -129,4 +133,6 @@ export interface NewsItem {
   categorie: string;
   langue: string;
   date_collecte: string;
+  /** Société concernée (rapports annuels publiés au CMF). */
+  company_id: number | null;
 }

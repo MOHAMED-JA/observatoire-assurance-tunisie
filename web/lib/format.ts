@@ -101,3 +101,8 @@ export function pctChange(current: number | null, previous: number | null): numb
   return ((current - previous) / Math.abs(previous)) * 100;
 }
 
+/** Exercice cité dans un titre (« Rapport annuel 2025 – STAR » → 2025), 0 s'il n'y en a pas : sert au tri. */
+export function newsYear(titre: string): number {
+  const years = [...titre.matchAll(/\b(19|20)\d{2}\b/g)].map((m) => Number(m[0]));
+  return years.length ? Math.max(...years) : 0;
+}

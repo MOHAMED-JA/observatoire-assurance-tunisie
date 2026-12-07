@@ -12,7 +12,10 @@ export const SOURCE_LABELS: Record<string, { fr: string; ar: string }> = {
   ins_ipc: { fr: "INS", ar: "المعهد الوطني للإحصاء" },
   bvmt: { fr: "BVMT", ar: "بورصة تونس" },
   cmf_indic_trim: { fr: "CMF", ar: "هيئة السوق المالية" },
+  cmf_rapports: { fr: "CMF", ar: "هيئة السوق المالية" },
+  cmf_ape: { fr: "CMF", ar: "هيئة السوق المالية" },
   cga_stats: { fr: "CGA", ar: "الهيئة العامة للتأمين" },
+  cga_rapports: { fr: "CGA", ar: "الهيئة العامة للتأمين" },
   ftusa_rapport: { fr: "FTUSA", ar: "الجامعة التونسية لشركات التأمين" },
 };
 

@@ -8,8 +8,8 @@ import { PageTitle } from "@/components/page-title";
 import { SourceNote } from "@/components/source-note";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
-import { getActivity, getCompanies, getCompany, getMarket } from "@/lib/data";
-import { fmtNumber, fmtPeriod, toNumber, type Locale } from "@/lib/format";
+import { getActivity, getCompanies, getCompany, getMarket, getNews } from "@/lib/data";
+import { fmtDate, fmtNumber, fmtPeriod, newsYear, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { companyBases } from "@/lib/series";
 
@@ -45,6 +45,8 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
     .map((a) => ({ annee: a.annee, part: a.parts.find((p) => p.company_id === company.id) }))
     .filter((r) => r.part);
   const others = company.alias.filter((a) => a !== company.nom);
+  const reports = getNews().filter((n) => n.company_id === company.id && n.source_id === "cmf_rapports")
+    .sort((a, b) => newsYear(b.titre) - newsYear(a.titre) || a.titre.localeCompare(b.titre, "fr"));
 
   return (
     <>
@@ -59,11 +61,33 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
           {act?.documents && <Badge variant="outline">{t(d.companyPage.documents, { n: act.documents })}</Badge>}
           {others.length > 0 && <span className="text-ink-2">{d.companyPage.alsoKnown} : {others.join(", ")}</span>}
         </div>
+        {company.cotee_verifiee_le && (
+          <p className="mt-2 text-xs text-ink-2" data-testid="listed-source">
+            {company.cotee_url
+              ? <a href={company.cotee_url} target="_blank" rel="noopener" className="hover:underline">{t(d.companiesPage.listedSource, { date: fmtDate(company.cotee_verifiee_le, locale) ?? "" })}</a>
+              : t(d.companiesPage.listedSource, { date: fmtDate(company.cotee_verifiee_le, locale) ?? "" })}
+          </p>
+        )}
       </PageTitle>
 
       {data && data.bases.length > 0 ? <CompanyExplorer locale={locale} data={data} /> : (
         <p className="rounded-xl border border-line bg-surface p-4 text-sm text-ink-2" data-testid="no-quarterly">{d.companyPage.noQuarterly}</p>
       )}
+
+      <Card className="mt-6" data-testid="company-reports">
+        <CardHeader><CardTitle>{d.companyPage.reports}</CardTitle></CardHeader>
+        {reports.length === 0 ? <p className="text-sm text-ink-2">{d.companyPage.reportsNone}</p> : (
+          <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+            {reports.map((n) => (
+              <li key={n.url}>
+                <a href={n.url} target="_blank" rel="noopener" lang={n.langue} className="text-sm text-accent hover:underline">{n.titre.replace(/ – .*$/, "")}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+        <SourceNote locale={locale} sourceId="cmf_rapports" url="https://www.cmf.tn/?q=rapports-annuels-des-soci-t-s"
+          collected={reports[0]?.date_collecte} />
+      </Card>
 
       {cga.length > 0 && (
         <Card className="mt-6">

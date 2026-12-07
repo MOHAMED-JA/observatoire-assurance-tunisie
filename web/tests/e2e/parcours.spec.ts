@@ -3,12 +3,14 @@ import { expect, test, type Page } from "@playwright/test";
 import { load } from "./data";
 
 type Rates = Record<string, { derniere: { valeur: string } | null }>;
-type Companies = { id: number; nom: string; cle: string; type: string | null }[];
+type Companies = { id: number; nom: string; cle: string; type: string | null; cotee: boolean | null }[];
+type News = { titre: string; source_id: string; company_id: number | null }[];
 type Activity = { societes: Record<string, { indicateurs: Record<string, [string, string, number, number | null][]> }> };
 
 const rates = load<Rates>("rates.json");
 const companies = load<Companies>("companies.json");
 const activity = load<Activity>("activity.json");
+const news = load<News>("news.json");
 const star = companies.find((c) => c.cle === "STAR")!;
 const nf = (v: number, digits: number) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
 
@@ -69,6 +71,9 @@ test("fiche société : valeurs CMF traçables jusqu'au PDF", async ({ page }) =
   await expect(row.getByRole("link")).toHaveAttribute("href", /cmf\.tn\/.*\.pdf$/);
   await page.getByTestId("indicator-select").selectOption("sinistres_regles");
   await expect(page.getByRole("heading", { name: /Sinistres réglés — par trimestre/ })).toBeVisible();
+  const reports = news.filter((n) => n.company_id === star.id && n.source_id === "cmf_rapports");
+  await expect(page.getByTestId("company-reports").getByRole("listitem")).toHaveCount(reports.length);
+  await expect(page.getByTestId("listed-source")).toContainText("CMF");
   await axe(page);
 });
 
@@ -111,6 +116,9 @@ test("export CSV et XLSX d'un tableau", async ({ page }) => {
 test("bourse : « non disponible » plutôt que des chiffres non vérifiés", async ({ page }) => {
   await page.goto("/fr/bourse/");
   await expect(page.getByTestId("stock-na")).toContainText("non disponibles");
+  const listed = companies.filter((c) => c.cotee);
+  await expect(page.getByTestId("stock-listed").getByRole("listitem")).toHaveCount(listed.length);
+  await expect(page.getByTestId("stock-listed")).toContainText(star.nom);
   await axe(page);
 });
 
@@ -143,5 +151,17 @@ test("thème sombre mémorisé", async ({ page }) => {
   const theme = await page.locator("html").getAttribute("data-theme");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", theme!);
+  await axe(page);
+});
+
+test("veille : rapports CGA, FTUSA et CMF filtrables par source", async ({ page }) => {
+  await page.goto("/fr/veille/");
+  const count = page.getByTestId("news-count");
+  await expect(page.getByTestId("news-list").getByRole("listitem")).toHaveCount(news.length);
+  const cga = news.filter((n) => n.source_id === "cga_rapports").length;
+  expect(cga).toBeGreaterThan(0);
+  await page.getByRole("radio", { name: /CGA/ }).click();
+  await expect(page.getByTestId("news-list").getByRole("listitem")).toHaveCount(cga);
+  await expect(count).toContainText(String(cga));
   await axe(page);
 });
