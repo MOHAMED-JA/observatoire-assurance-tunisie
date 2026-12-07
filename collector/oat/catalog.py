@@ -45,6 +45,10 @@ SOURCES: list[SourceDef] = [
     SourceDef("cga_rapports", "CGA : rapports annuels du secteur des assurances",
               "https://www.cga.gov.tn/index.php?id=96&L=0", "html", "annuelle",
               "Liste complète (id=96) ; la date de publication vient de l'actualité (id=144) si elle existe."),
+    SourceDef("cga_agents", "CGA : rapport annuel, distribution géographique des agents d'assurance",
+              "https://www.cga.gov.tn/index.php?id=96&L=0", "pdf", "annuelle",
+              "Annexe du rapport annuel : agents de chaque société par gouvernorat, d'après le plus récent rapport "
+              "(PDF du site du CGA jusqu'en 2022, fichier public Google Drive lié par le CGA ensuite)."),
     SourceDef("cga_societes", "CGA : liste des sociétés (sites officiels), logos pris sur ces sites",
               "https://www.cga.gov.tn/index.php?id=148&L=0", "html", "mensuelle",
               "Le logo est lu sur le site officiel indiqué par la CGA ; à défaut, un monogramme est affiché."),

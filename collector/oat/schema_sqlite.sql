@@ -209,6 +209,25 @@ CREATE TABLE IF NOT EXISTS news (
   company_id INTEGER REFERENCES companies(id)   -- société concernée (rapports annuels)
 );
 
+-- Rapport annuel du CGA, annexe « Distribution géographique des agents d'assurance » : une ligne par
+-- société, gouvernorat et exercice. La société est le nom publié ; company_id la relie au référentiel.
+CREATE TABLE IF NOT EXISTS agents_repartition (
+  id INTEGER PRIMARY KEY,
+  annee INTEGER NOT NULL,
+  societe TEXT NOT NULL,
+  company_id INTEGER REFERENCES companies(id),
+  gouvernorat TEXT NOT NULL,             -- code ISO 3166-2:TN
+  nombre INTEGER NOT NULL,
+  total_publie INTEGER NOT NULL,         -- total général du tableau, contrôlé
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  url_document TEXT NOT NULL,
+  page_document INTEGER NOT NULL,
+  hash_brut TEXT NOT NULL,
+  raw_document_id INTEGER REFERENCES raw_documents(id),
+  date_collecte TEXT NOT NULL,
+  UNIQUE (annee, societe, gouvernorat)
+);
+
 CREATE TABLE IF NOT EXISTS audit_log (
   id INTEGER PRIMARY KEY,
   table_name TEXT NOT NULL,

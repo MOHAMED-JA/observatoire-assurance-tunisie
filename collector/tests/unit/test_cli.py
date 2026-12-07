@@ -30,4 +30,6 @@ def test_cli_collect(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, make_clien
     assert "TOTAL 1/2025" in alerts
     # seuls les PDF absents des fixtures (T2 2026) sont illisibles ; aucune structure inconnue
     assert "**structure**" not in alerts
-    assert "lecture impossible" not in alerts.replace("`bvmt` · lecture impossible", "")
+    # Le faux site de test ne sert ni la Bourse ni le PDF du rapport annuel (annexe des agents).
+    rest = alerts.replace("`bvmt` · lecture impossible", "").replace("`cga_agents` · lecture impossible", "")
+    assert "lecture impossible" not in rest

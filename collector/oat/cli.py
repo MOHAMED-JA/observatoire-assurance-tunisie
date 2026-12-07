@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+from pathlib import Path
 
 from oat import config
 from oat.alerts import Alerts
@@ -23,11 +24,20 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("source", choices=["cmf", "rapports", "etats"])
     b.add_argument("--depuis", type=int, default=2021, help="première année reprise")
     b.add_argument("--pages", type=int, default=13, help="nombre de pages de liste à parcourir")
+    a = sub.add_parser("agents", help="agents d'assurance par gouvernorat (rapport annuel du CGA)")
+    a.add_argument("--pdf", help="rapport annuel déjà téléchargé (PDF), pour un rapport hébergé hors du site du CGA")
+    a.add_argument("--annee", type=int, help="exercice du rapport (avec --pdf)")
+    a.add_argument("--url", help="adresse publique du rapport, citée comme source (avec --pdf)")
     sub.add_parser("logos", help="sites officiels (liste de la CGA) et logos des sociétés")
+    sub.add_parser("carte", help="régénérer le fond de carte des gouvernorats (web/lib/tunisia-map.json)")
     sub.add_parser("export", help="générer les fichiers JSON publics")
     sub.add_parser("status", help="afficher le statut des sources")
     args = parser.parse_args(argv)
 
+    if args.cmd == "carte":  # n'utilise pas la base
+        from oat.carte import write_map
+        print(write_map())
+        return 0
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     store = Store()
     try:
@@ -67,6 +77,21 @@ def main(argv: list[str] | None = None) -> int:
             print(alerts.render())
             export_public(store, config.PUBLIC_DIR)
             return 0
+        if args.cmd == "agents":
+            if args.pdf and not (args.annee and args.url):
+                parser.error("--pdf demande --annee et --url (adresse publique du document)")
+            local = (Path(args.pdf).read_bytes(), args.annee, args.url) if args.pdf else None
+            client = PoliteClient()
+            alerts = Alerts()
+            try:
+                out = PeriodicCollector(store, client, alerts).cga_agents(local)
+            finally:
+                client.close()
+            logging.info("Agents : %s, +%d, %d en quarantaine %s", out.statut, out.added, out.quarantined,
+                         "; ".join(out.errors))
+            print(alerts.render())
+            export_public(store, config.PUBLIC_DIR)
+            return 0 if out.statut != "echec" else 1
         if args.cmd == "logos":
             client = PoliteClient()
             alerts = Alerts()

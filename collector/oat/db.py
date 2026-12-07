@@ -452,6 +452,36 @@ class Store(_BaseStore):
         self.conn.commit()
         return new
 
+    # -------------------------------------------------------------- agents d'assurance (CGA)
+    def agents_years(self) -> set[int]:
+        return {int(r[0]) for r in self.conn.execute("SELECT DISTINCT annee FROM agents_repartition")}
+
+    def replace_agents(self, *, annee: int, rows: list[tuple[str, int | None, str, int]], total: int,
+                       source_id: str, url_document: str, page: int, hash_brut: str,
+                       raw_document_id: int | None) -> int:
+        """Remplace le tableau d'un exercice (relecture du même rapport ou rapport corrigé) ; renvoie le
+        nombre de cellules nouvelles ou modifiées."""
+        before = {(r["societe"], r["gouvernorat"]): r["nombre"] for r in self.conn.execute(
+            "SELECT societe, gouvernorat, nombre FROM agents_repartition WHERE annee=?", (annee,))}
+        changed = sum(1 for societe, _cid, gouv, n in rows if before.get((societe, gouv)) != n)
+        if changed or len(before) != len(rows):
+            if before:
+                self.conn.execute(
+                    "INSERT INTO audit_log(table_name, operation, avant, apres) VALUES ('agents_repartition',"
+                    " 'remplacement', ?, ?)", (json.dumps({"annee": annee, "cellules": len(before)}),
+                                                json.dumps({"annee": annee, "cellules": len(rows),
+                                                            "url": url_document})))
+            self.conn.execute("DELETE FROM agents_repartition WHERE annee=?", (annee,))
+            now = now_iso()
+            self.conn.executemany(
+                """INSERT INTO agents_repartition(annee, societe, company_id, gouvernorat, nombre, total_publie,
+                   source_id, url_document, page_document, hash_brut, raw_document_id, date_collecte)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
+                [(annee, societe, cid, gouv, n, total, source_id, url_document, page, hash_brut, raw_document_id,
+                  now) for societe, cid, gouv, n in rows])
+        self.conn.commit()
+        return changed
+
     def raw_content(self, sha256: str) -> bytes | None:
         row = self.conn.execute("SELECT chemin_stockage FROM raw_documents WHERE sha256=?", (sha256,)).fetchone()
         if not row or not row["chemin_stockage"]:

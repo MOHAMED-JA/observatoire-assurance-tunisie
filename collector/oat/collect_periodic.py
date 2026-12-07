@@ -4,19 +4,20 @@ from __future__ import annotations
 
 import logging
 import re
-from dataclasses import dataclass
-from datetime import date
+from dataclasses import dataclass, replace
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 from oat import config, etats_financiers
 from oat.collect import Collector, SourceOutcome
-from oat.http import FetchError
+from oat.http import FetchError, FetchResult
 from oat.referentiel import bourse_indicator_def, company_key, ef_indicator_def
 from oat.sources import (
     StructureChanged,
     bourse_tunis,
     cga,
     cga_actualites,
+    cga_agents,
     cmf,
     cmf_emetteurs,
     cmf_etats,
@@ -346,6 +347,65 @@ class PeriodicCollector(Collector):
 
         return self._run(sid, job)
 
+    # ------------------------------------------------------------------ CGA : agents par gouvernorat
+    def cga_agents(self, local: tuple[bytes, int, str] | None = None) -> SourceOutcome:
+        """Annexe « Distribution géographique des agents d'assurance » du plus récent rapport annuel lisible.
+
+        Les rapports sont ceux de la veille `cga_rapports` (site du CGA ou fichier public Google Drive, selon
+        l'année). Seul un exercice plus récent que le dernier lu est téléchargé. `local` = (contenu du PDF,
+        exercice, adresse publique) permet de charger un rapport déjà téléchargé."""
+        store = self.store
+        sid = cga_agents.SID
+
+        def job(run_id: int) -> tuple[int, int, str | None]:
+            done = store.agents_years()
+            if local is not None:
+                content, annee, url = local
+                res = FetchResult(url=url, status=200, content=content, content_type="application/pdf",
+                                  fetched_at=datetime.now(UTC))
+                return self._store_agents(sid, run_id, res, annee)
+            reports = []
+            for r in store.conn.execute("SELECT titre, url FROM news WHERE source_id='cga_rapports'"):
+                y = re.search(r"(?:19|20)\d{2}", r["titre"])
+                if y:
+                    reports.append((int(y.group(0)), r["url"]))
+            for annee, url in sorted(set(reports), reverse=True):
+                if done and annee <= max(done):
+                    break
+                dl = cga_agents.download_url(url)
+                if dl is None:
+                    self.alerts.add("info", sid, f"rapport {annee} du CGA : adresse non reconnue ({url})")
+                    continue
+                res = self._fetch(sid, dl, conditional=False)
+                cga_agents.check_pdf(res.content, url)
+                # La source citée est l'adresse publiée par le CGA, pas le lien technique de téléchargement.
+                return self._store_agents(sid, run_id, replace(res, url=url), annee)
+            return 0, 0, None
+
+        return self._run(sid, job)
+
+    def _store_agents(self, sid: str, run_id: int, res: FetchResult, annee: int) -> tuple[int, int, str | None]:
+        store = self.store
+        raw_id = store.store_raw(sid, res)
+        table = cga_agents.find_table(res.content)
+        if table.issues:
+            payload: dict[str, object] = {"url": res.url, "annee": annee, "page": table.page}
+            store.add_quarantine("agents_repartition", payload, "somme_totaux", {"ecarts": table.issues}, sid, run_id)
+            self.alerts.add("anomalie", sid,
+                            f"agents {annee} (p. {table.page}) non repris : " + "; ".join(table.issues))
+            return 0, 1, None
+        keys, _ = store.company_index()
+        by_squash = {cga_agents.squash(k): cid for k, cid in keys.items()}
+        rows: list[tuple[str, int | None, str, int]] = []
+        for name, govs in table.societes:
+            cid = keys.get(company_key(name)) or by_squash.get(cga_agents.squash(company_key(name)))
+            if cid is None:
+                self.alerts.add("info", sid, f"agents {annee} : société « {name} » non reliée au référentiel")
+            rows.extend((name, cid, code, n) for code, n in govs.items())
+        added = store.replace_agents(annee=annee, rows=rows, total=table.total, source_id=sid, url_document=res.url,
+                                     page=table.page, hash_brut=res.sha256, raw_document_id=raw_id)
+        return added, 0, f"{annee}-12-31"
+
     # ------------------------------------------------------------------ passes
     # ------------------------------------------------------------------ CGA : sites officiels et logos
     def logos(self, out_dir: Path | None = None) -> SourceOutcome:
@@ -659,6 +719,7 @@ class PeriodicCollector(Collector):
         self.cmf_emetteurs()
         self.ftusa()
         self.cga_rapports()
+        self.cga_agents()
         if date.today().day == 1:  # logos et rapports des sites changent rarement : une fois par mois
             self.logos()
             self.sites_rapports()
