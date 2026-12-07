@@ -2,7 +2,7 @@
 
 Tableau de bord public, interactif et bilingue (français / arabe) des indicateurs du secteur de l'assurance en Tunisie : activité des compagnies, marché, Bourse, taux et contexte macroéconomique. Il s'actualise automatiquement chaque jour.
 
-> Données informatives, non officielles, sans valeur de conseil en investissement. Chaque chiffre renvoie à sa source.
+> Chiffres issus des publications officielles (CGA, FTUSA, CMF, BCT, INS, Bourse de Tunis), chacun relié à sa source. Site personnel et indépendant, sans lien avec ces institutions ; à titre d'information, sans valeur de conseil en investissement.
 
 ## État d'avancement
 

@@ -5,7 +5,7 @@ const fr = {
   siteShort: "Observatoire Assurance",
   tagline: "Indicateurs du secteur de l'assurance en Tunisie, actualisés chaque jour à partir des sources officielles.",
   shareDescription: "Primes, sinistres, ratios financiers et Bourse : les chiffres officiels du secteur de l'assurance en Tunisie (CGA, FTUSA, CMF, BCT, INS), réunis, expliqués et reliés à leurs documents d'origine.",
-  disclaimer: "Données informatives, non officielles, sans valeur de conseil en investissement. Chaque chiffre renvoie à sa source.",
+  disclaimer: "Chiffres issus des publications officielles (CGA, FTUSA, CMF, BCT, INS, Bourse de Tunis), chacun relié à sa source. Site personnel et indépendant, sans lien avec ces institutions ; à titre d'information, sans valeur de conseil en investissement.",
   skip: "Aller au contenu",
   nav: {
     home: "Accueil", market: "Marché", companies: "Compagnies", compare: "Comparateur", analysis: "Analyse financière", stock: "Bourse",
@@ -297,7 +297,7 @@ const ar: Dict = {
   siteShort: "مرصد التأمين",
   tagline: "مؤشرات قطاع التأمين في تونس، تُحدَّث يوميًا انطلاقًا من المصادر الرسمية.",
   shareDescription: "الأقساط، الحوادث، النسب المالية والبورصة: الأرقام الرسمية لقطاع التأمين في تونس (الهيئة العامة للتأمين، الجامعة التونسية لشركات التأمين، هيئة السوق المالية، البنك المركزي، المعهد الوطني للإحصاء)، مجمعة ومشروحة ومرتبطة بوثائقها الأصلية.",
-  disclaimer: "معطيات للإعلام، غير رسمية، ولا تمثّل نصيحة استثمارية. كل رقم مرفق بمصدره.",
+  disclaimer: "أرقام مأخوذة من المنشورات الرسمية (الهيئة العامة للتأمين، الجامعة التونسية لشركات التأمين، هيئة السوق المالية، البنك المركزي، المعهد الوطني للإحصاء، بورصة تونس)، كل رقم مرفق بمصدره. موقع شخصي ومستقل لا صلة له بهذه المؤسسات؛ للإعلام فقط ولا يمثّل نصيحة استثمارية.",
   skip: "الانتقال إلى المحتوى",
   nav: {
     home: "الرئيسية", market: "السوق", companies: "الشركات", compare: "المقارنة", analysis: "التحليل المالي", stock: "البورصة",
