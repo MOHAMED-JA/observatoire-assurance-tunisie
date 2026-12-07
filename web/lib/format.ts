@@ -4,6 +4,22 @@ export const LOCALES: Locale[] = ["fr", "ar"];
 
 const intlLocale = (l: Locale) => (l === "ar" ? "ar-TN-u-nu-latn" : "fr-FR");
 
+// Les objets Intl sont coûteux à créer : un seul par combinaison, réutilisé (fluidité sur mobile).
+const cache = new Map<string, Intl.NumberFormat | Intl.DateTimeFormat>();
+function numberFormat(locale: Locale, opts: Intl.NumberFormatOptions): Intl.NumberFormat {
+  const k = `n|${locale}|${JSON.stringify(opts)}`;
+  let f = cache.get(k) as Intl.NumberFormat | undefined;
+  if (!f) { f = new Intl.NumberFormat(intlLocale(locale), opts); cache.set(k, f); }
+  return f;
+}
+function dateFormat(locale: Locale, opts: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  const k = `d|${locale}|${JSON.stringify(opts)}`;
+  let f = cache.get(k) as Intl.DateTimeFormat | undefined;
+  if (!f) { f = new Intl.DateTimeFormat(intlLocale(locale), opts); cache.set(k, f); }
+  return f;
+}
+export { numberFormat };
+
 export function toNumber(v: string | number | null | undefined): number | null {
   if (v === null || v === undefined || v === "") return null;
   const n = typeof v === "number" ? v : Number(v);
@@ -13,10 +29,7 @@ export function toNumber(v: string | number | null | undefined): number | null {
 export function fmtNumber(v: string | number | null | undefined, locale: Locale, digits = 1): string | null {
   const n = toNumber(v);
   if (n === null) return null;
-  return new Intl.NumberFormat(intlLocale(locale), {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  }).format(n);
+  return numberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
 }
 
 /** Valeur exprimée en milliers de dinars (CMF) → millions de dinars. */
@@ -29,25 +42,22 @@ export function fmtDate(iso: string | null | undefined, locale: Locale): string 
   if (!iso) return null;
   const d = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
   if (Number.isNaN(d.getTime())) return null;
-  return new Intl.DateTimeFormat(intlLocale(locale), {
-    day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Africa/Tunis",
-  }).format(d);
+  return dateFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Africa/Tunis" }).format(d);
 }
 
 export function fmtMonth(iso: string | null | undefined, locale: Locale): string | null {
   if (!iso) return null;
   const d = new Date(`${iso.slice(0, 7)}-15T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return null;
-  return new Intl.DateTimeFormat(intlLocale(locale), { month: "long", year: "numeric", timeZone: "UTC" }).format(d);
+  return dateFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(d);
 }
 
 export function fmtDateTime(iso: string | null | undefined, locale: Locale): string | null {
   if (!iso) return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  return new Intl.DateTimeFormat(intlLocale(locale), {
-    day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
-    timeZone: "Africa/Tunis",
+  return dateFormat(locale, {
+    day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Tunis",
   }).format(d);
 }
 
@@ -90,3 +100,4 @@ export function pctChange(current: number | null, previous: number | null): numb
   if (current === null || previous === null || previous === 0) return null;
   return ((current - previous) / Math.abs(previous)) * 100;
 }
+

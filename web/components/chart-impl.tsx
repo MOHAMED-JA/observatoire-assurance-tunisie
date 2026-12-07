@@ -6,6 +6,7 @@ import { BarChart, LineChart } from "echarts/charts";
 import { AriaComponent, GridComponent, LegendComponent, TooltipComponent } from "echarts/components";
 import { SVGRenderer } from "echarts/renderers";
 import type { ChartProps } from "./chart";
+import { numberFormat } from "@/lib/format";
 
 echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, LegendComponent, AriaComponent, SVGRenderer]);
 
@@ -26,9 +27,9 @@ export default function ChartImpl({ kind, categories, xType = "category", series
     const el = ref.current;
     if (!el) return;
     const chart = echarts.init(el, undefined, { renderer: "svg" });
-    const nf = new Intl.NumberFormat(locale === "ar" ? "ar-TN-u-nu-latn" : "fr-FR",
+    const nf = numberFormat(locale,
       { minimumFractionDigits: digits, maximumFractionDigits: digits });
-    const axisNf = new Intl.NumberFormat(locale === "ar" ? "ar-TN-u-nu-latn" : "fr-FR", { maximumFractionDigits: digits });
+    const axisNf = numberFormat(locale, { maximumFractionDigits: digits });
     const fmt = (v: unknown) => (typeof v === "number" ? `${nf.format(v)}${unit ? ` ${unit}` : ""}` : "—");
 
     const render = () => {

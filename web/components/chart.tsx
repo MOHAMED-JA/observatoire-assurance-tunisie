@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/format";
 
 export interface ChartSeries {
@@ -24,12 +25,52 @@ export interface ChartProps {
   ariaLabel: string;
 }
 
-const ChartImpl = dynamic(() => import("./chart-impl"), {
-  ssr: false,
-  loading: () => <div className="h-[280px] w-full animate-pulse rounded-lg bg-surface-2" aria-hidden />,
-});
+function Placeholder({ height }: { height: number }) {
+  return <div style={{ height }} className="w-full animate-pulse rounded-lg bg-surface-2" aria-hidden />;
+}
 
-/** Graphique ECharts chargé côté client ; la vue tableau associée est rendue dans le HTML statique. */
+const ChartImpl = dynamic(() => import("./chart-impl"), { ssr: false, loading: () => <Placeholder height={280} /> });
+
+// File d'attente commune : un seul graphique est créé par créneau libre du navigateur, pour ne jamais
+// enchaîner plusieurs longues tâches (réactivité sur mobile).
+const queue: (() => void)[] = [];
+let busy = false;
+function pump() {
+  if (busy) return;
+  const next = queue.shift();
+  if (!next) return;
+  busy = true;
+  const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 16));
+  ric(() => { next(); window.setTimeout(() => { busy = false; pump(); }, 0); }, { timeout: 2000 });
+}
+function enqueue(task: () => void): () => void {
+  queue.push(task);
+  pump();
+  return () => { const i = queue.indexOf(task); if (i >= 0) queue.splice(i, 1); };
+}
+
+/**
+ * Graphique ECharts chargé côté client ; la vue tableau associée est rendue dans le HTML statique.
+ * ECharts (≈ 180 Ko compressés) n'est téléchargé que lorsqu'un graphique entre à l'écran, et les
+ * graphiques sont créés l'un après l'autre : le texte et les chiffres de la page s'affichent d'abord.
+ */
 export function Chart(props: ChartProps) {
-  return <ChartImpl {...props} />;
+  const height = props.height ?? 280;
+  const ref = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || ready) return;
+    let cancel: (() => void) | undefined;
+    const start = () => { cancel = enqueue(() => setReady(true)); };
+    if (!("IntersectionObserver" in window)) { start(); return () => cancel?.(); }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); start(); }
+    }, { rootMargin: "100px" });
+    io.observe(el);
+    return () => { io.disconnect(); cancel?.(); };
+  }, [ready]);
+
+  return <div ref={ref}>{ready ? <ChartImpl {...props} /> : <Placeholder height={height} />}</div>;
 }
