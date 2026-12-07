@@ -36,7 +36,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | Primes nettes par société (2024–2025), parts de marché, indice HHI (≈ 590 : marché peu concentré) | CGA (HHI calculé) | annuelle | idem |
 | Référentiel des sociétés (25) | CGA, CMF | — | `data/public/companies.json` |
 | Sites officiels et logos (11 logos ; initiales sinon) | CGA (`id=148`) et sites des sociétés | mensuelle | `companies.json`, `web/public/logos/` |
-| Rapports annuels du secteur | CGA et FTUSA | annuelle | `data/public/news.json` (veille) |
+| Rapports annuels du secteur (CGA : 17 exercices 2006–2024) | CGA et FTUSA | annuelle | `data/public/news.json` (veille) |
 | Rapports annuels des sociétés (121 rapports, 21 sociétés) | CMF | annuelle | `data/public/news.json` (veille et fiche société) |
 | Statut coté des assureurs (7 sociétés admises à la cote) | CMF (liste APE) | à chaque mise à jour | `data/public/companies.json` |
 | Cours de Bourse | BVMT | quotidienne | **non disponible** : site inaccessible depuis l'étranger, testé chaque jour (le statut coté vient du CMF) |

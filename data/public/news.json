@@ -1,5 +1,155 @@
 [
  {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2023",
+  "source_id": "cga_rapports",
+  "url": "https://drive.google.com/file/d/1jcF5JJ219VNz1iGbqfjBIgx2VP6-CY9S/view?usp=sharing",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2022",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAP_CGA_FR_ANG_2022.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2021",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAP_CGA_FR_ANG_2021_nouvelle_version.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2019",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR-ANG_-_CGA_2019_-_VF.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2018",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_CGA_FR-ANG_-_2018_final.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2017",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/rapport_FR___ANG_2017.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2016",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAPPORT_FR_-ANG_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2015",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAPPORT_FR-ANG2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2014",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAP_FR_ANG_2014.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2013",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/rapport_annuel__FR_2013.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2012",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2012.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2011",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2011.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2010",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2010.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2008",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2008.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
+  "titre": "CGA – Rapport annuel du secteur des assurances 2006",
+  "source_id": "cga_rapports",
+  "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2006.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T12:54:28Z",
+  "company_id": null
+ },
+ {
   "titre": "CGA – Rapport annuel du secteur des assurances 2020",
   "source_id": "cga_rapports",
   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAPPORT_CGA_FR_ANG_2020.pdf",

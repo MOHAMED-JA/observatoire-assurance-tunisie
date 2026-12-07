@@ -22,7 +22,7 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 | S12 | INS — data portal (API) | ❌ (hôte non autorisé dans l'environnement de test) | API | variable | à revoir |
 | S13 | JORT (iort.gov.tn) | ❌ (DNS non résolu) | — | Continue | à revoir |
 | S14 | CGA / FTUSA / BCT — actualités | ✅ | HTML / RSS (BCT) | Continue | 3 |
-| S15 | CGA — rapports annuels du secteur | ✅ | HTML (actualités) + PDF / Google Drive | Annuelle | 4 |
+| S15 | CGA — rapports annuels du secteur (17 exercices, 2006–2024) | ✅ | HTML (`id=96` + actualités) + PDF / Google Drive | Annuelle | 4 |
 | S16 | CGA — liste des sociétés (sites web) et logos | ✅ (11 logos sur 25) | HTML + images des sites officiels | Mensuelle | refonte |
 
 ---
@@ -139,7 +139,13 @@ Vérifié en direct le **7 décembre 2026**. Mêmes conditions techniques que S7
 ## S15 — CGA : rapports annuels du secteur ✅
 
 Vérifié en direct le **7 décembre 2026**.
-- La CGA publie ses rapports annuels sous forme d'**actualités** : carrousel `id=144` (blocs `.lof-item`) et
+- **Page « Rapports annuels » `id=96`** (signalée par l'éditeur le 7 décembre 2026, vérifiée le jour même) : liste
+  complète des rapports du secteur, **17 exercices** (2006, 2008, 2010 à 2024 ; 2007 et 2009 absents de la page).
+  Liens vers des PDF `fileadmin` (2006 à 2022) ou Google Drive (2023, 2024). Pas de date de publication sur la
+  page : la date n'est connue que si le rapport a aussi été annoncé en actualité (2020, 2024). Un exercice déjà
+  connu n'est pas ajouté une seconde fois (le lien Drive du rapport 2024 diffère d'un paramètre entre les deux pages).
+  Les « rapports annuels de l'accès à l'information » (`id=236`) sont exclus. Lecture quotidienne (requête conditionnelle).
+- La CGA annonce aussi ses rapports annuels sous forme d'**actualités** : carrousel `id=144` (blocs `.lof-item`) et
   archives `id=143` (`.news-list-item`, pagination `tx_ttnews[pointer]`).
 - Une actualité est retenue si son titre parle d'un rapport annuel (les avis « accès à l'information », de
   reporting et les règlements sont exclus). La page de détail (`.news-single-item`) donne la date (jj.mm.aaaa)
