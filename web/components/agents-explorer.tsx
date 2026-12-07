@@ -18,6 +18,9 @@ export interface AgentsCompanyRef { id: number; nom: string; cle: string; logo: 
 interface Projection { width: number; height: number; shapes: { code: string; d: string; x: number; y: number }[] }
 type Tip = { code: string; left: number; top: number };
 
+// Décalage (unités de la carte) des étiquettes de petits gouvernorats côtiers, pour qu'elles ne se chevauchent pas.
+const LABEL_SHIFT: Record<string, [number, number]> = { "TN-52": [14, -4], "TN-53": [10, 6], "TN-51": [-6, 0] };
+
 const num = (v: number, locale: Locale) => fmtNumber(v, locale, 0) ?? String(v);
 
 export function AgentsExplorer({ locale, data, companies }: {
@@ -77,10 +80,13 @@ export function AgentsExplorer({ locale, data, companies }: {
           strokeLinejoin="round" pointerEvents="none" />
       ))}
       {p.shapes.filter((s) => !hide.includes(s.code)).map((s) => (
-        <text key={`t-${s.code}`} x={s.x} y={s.y} textAnchor="middle" dominantBaseline="central" fontSize={font}
-          pointerEvents="none" aria-hidden className="tabular font-semibold"
-          style={{ fill: "var(--ink)", stroke: "var(--surface)", strokeWidth: font / 3.2, paintOrder: "stroke" }}>
-          {num(values[s.code] ?? 0, locale)}
+        <text key={`t-${s.code}`} x={s.x + (LABEL_SHIFT[s.code]?.[0] ?? 0)} y={s.y + (LABEL_SHIFT[s.code]?.[1] ?? 0)}
+          textAnchor="middle" pointerEvents="none" aria-hidden data-label={s.code}
+          style={{ fill: "var(--ink)", stroke: "var(--surface)", strokeWidth: font / 3.4, paintOrder: "stroke" }}>
+          <tspan x={s.x + (LABEL_SHIFT[s.code]?.[0] ?? 0)} dy={-font * 0.15} fontSize={font * 0.72} className="font-medium">{govName.get(s.code)}</tspan>
+          <tspan x={s.x + (LABEL_SHIFT[s.code]?.[0] ?? 0)} dy={font * 1.05} fontSize={font} className="tabular font-semibold">
+            {num(values[s.code] ?? 0, locale)}
+          </tspan>
         </text>
       ))}
     </>
@@ -154,12 +160,12 @@ export function AgentsExplorer({ locale, data, companies }: {
           <div ref={box} className="relative">
             <svg viewBox={`0 0 ${main.width} ${main.height}`} className="mx-auto block h-auto w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[400px]"
               role="group" aria-label={a.mapTitle} data-testid="agents-map">
-              {renderMap(main, GRAND_TUNIS, 12.5)}
+              {renderMap(main, GRAND_TUNIS, 13)}
               <g transform={`translate(2 ${insetY}) scale(${insetScale})`} data-testid="agents-inset">
                 <rect x={-6} y={-24} width={inset.width + 12} height={inset.height + 30} rx={10}
                   fill="var(--surface)" stroke="var(--line)" />
-                <text x={0} y={-10} fontSize={10} style={{ fill: "var(--ink-2)" }} aria-hidden>{a.inset}</text>
-                {renderMap(inset, [], 12)}
+                <text x={locale === "ar" ? inset.width : 0} y={-10} fontSize={10} style={{ fill: "var(--ink-2)" }} aria-hidden>{a.inset}</text>
+                {renderMap(inset, [], 13)}
               </g>
             </svg>
             {tip && (
