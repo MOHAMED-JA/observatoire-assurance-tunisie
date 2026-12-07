@@ -13,6 +13,7 @@ const companies = load<Companies>("companies.json");
 const activity = load<Activity>("activity.json");
 const news = load<News>("news.json");
 const star = companies.find((c) => c.cle === "STAR")!;
+const newsYear = (titre: string) => Math.max(0, ...[...titre.matchAll(/\b(19|20)\d{2}\b/g)].map((m) => Number(m[0])));
 const nf = (v: number, digits: number) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
 
 function collectErrors(page: Page): string[] {
@@ -40,6 +41,13 @@ test("accueil en français : indicateurs clés sourcés et fraîcheur", async ({
   await expect(page.getByTestId("freshness")).toHaveCount(0);
   await expect(page.getByTestId("market-map").getByRole("link", { name: new RegExp(`^${star.nom} :`) }).first()).toBeVisible();
   await expect(page.getByTestId("author-credit")).toHaveAttribute("href", /linkedin\.com\/in\/mohamed-aziz-jaouadi/);
+  // dernières publications : le rapport le plus récent de la CGA et de la FTUSA (par exercice)
+  const lastOf = (src: string) => news.filter((n) => n.source_id === src)
+    .sort((a, b) => newsYear(b.titre) - newsYear(a.titre))[0]!.titre;
+  const sector = page.getByTestId("home-news-sector");
+  await expect(sector).toContainText(lastOf("cga_rapports"));
+  await expect(sector).toContainText(lastOf("ftusa_rapport"));
+  await expect(page.getByTestId("home-news-companies").locator("li")).toHaveCount(4);
   await expect(page.locator("svg").first()).toBeVisible();
   await axe(page);
   expect(errors).toEqual([]);

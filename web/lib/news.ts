@@ -38,3 +38,22 @@ export function filtersToQuery(f: NewsFilters): string {
 export function newsYears(items: NewsItem[]): number[] {
   return [...new Set(items.map((n) => newsYear(n.titre)).filter((y) => y > 0))].sort((a, b) => b - a);
 }
+
+/** Sources des rapports du secteur, dans l'ordre d'affichage. */
+export const SECTOR_SOURCES = ["cga_rapports", "ftusa_rapport"] as const;
+
+/** Du plus récent au plus ancien : exercice d'abord (un rapport sans date de publication garde son rang),
+ *  puis date de publication, puis titre. La date de collecte n'entre pas en compte : un vieux rapport
+ *  découvert aujourd'hui ne passe pas devant un rapport récent. */
+export function byRecency(a: NewsItem, b: NewsItem): number {
+  return newsYear(b.titre) - newsYear(a.titre) || (b.date ?? "").localeCompare(a.date ?? "")
+    || a.titre.localeCompare(b.titre, "fr", { numeric: true });
+}
+
+/** Accueil : dernier rapport de chaque organisme du secteur (CGA, FTUSA) et derniers rapports des sociétés. */
+export function latestNews(items: NewsItem[], companyCount = 4): { sector: NewsItem[]; companies: NewsItem[] } {
+  const sector = SECTOR_SOURCES.map((s) => items.filter((n) => n.source_id === s).sort(byRecency)[0])
+    .filter((n): n is NewsItem => n !== undefined);
+  const companies = items.filter((n) => n.company_id != null).sort(byRecency).slice(0, companyCount);
+  return { sector, companies };
+}

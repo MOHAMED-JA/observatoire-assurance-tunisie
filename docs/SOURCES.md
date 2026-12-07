@@ -23,7 +23,8 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 | S13 | JORT (iort.gov.tn) | ❌ (DNS non résolu) | — | Continue | à revoir |
 | S14 | CGA / FTUSA / BCT — actualités | ✅ | HTML / RSS (BCT) | Continue | 3 |
 | S15 | CGA — rapports annuels du secteur (17 exercices, 2006–2024) | ✅ | HTML (`id=96` + actualités) + PDF / Google Drive | Annuelle | 4 |
-| S16 | CGA — liste des sociétés (sites web) et logos (sites officiels, à défaut FTUSA) | ✅ (24 logos sur 25) | HTML + images | Mensuelle | refonte |
+| S16 | CGA — liste des sociétés (sites web) et logos (sites officiels, à défaut FTUSA) | ✅ (24 logos sur 24) | HTML + images | Mensuelle | refonte |
+| S17 | Sites officiels des sociétés — rapports annuels et états financiers | ✅ (4 sites publient ; 22 sociétés sur 24 couvertes avec le CMF) | HTML + PDF | Mensuelle | 4 |
 
 ---
 
@@ -173,7 +174,7 @@ Vérifié en direct le **7 décembre 2026**.
   affiché sur le site reste le site officiel donné par la CGA.
 - Un logo de plus de 200 Ko est réduit à 480 × 240 px au plus (Pillow), sans changer le dessin ; au-delà de 3 Mo
   le fichier est refusé.
-- **Résultat au 7 décembre 2026 : 24 logos sur 25.**
+- **Résultat au 7 décembre 2026 : 24 logos sur 24** (AMI Assurances, sans logo, est devenue BNA Assurances : voir « Changements de nom »).
   - Pris sur le site officiel (11) : Assurances BIAT, Maghrebia, Attijari Assurance, BH Assurance, COMAR, CTAMA,
     GAT, GAT Vie, Lloyd Tunisien, MAE, Zitouna Takaful.
   - Pris à la FTUSA (13) : STAR, CARTE, COTUNACE, Tunis Re, Hayett (certificat TLS incomplet sur leur site),
@@ -183,6 +184,49 @@ Vérifié en direct le **7 décembre 2026**.
     Le lien « BNA Assurances » de la FTUSA mène à l'ancien site d'AMI, ce qui laisse penser à un changement
     de nom ; sans texte officiel, les deux sociétés ne sont pas fusionnées.
 - Les logos restent la propriété des sociétés ; ils ne servent qu'à les identifier (voir Mentions légales).
+
+## S17 — Sites officiels des sociétés : rapports annuels et états financiers ✅ (partiel)
+
+Vérifié en direct le **7 décembre 2026**. Les sociétés non cotées ne déposent pas leurs rapports au CMF ; quand
+elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
+- Découverte : plan du site (`/sitemap.xml`) puis liens de la page d'accueil ; pages dont l'adresse ou le libellé
+  parle de « rapport », « états financiers », « investisseurs » ou « documents utiles » (6 au plus, les pages
+  explicites d'abord). Dans ces pages : PDF dont le nom ou le libellé désigne un rapport annuel ou des états
+  financiers, avec un exercice lisible dans le **nom du fichier** (pas dans le dossier d'envoi). Rapports RSE ou
+  extra-financiers, guides, constats, brochures : écartés.
+- Un rapport annuel déjà connu pour la même société et le même exercice (par exemple déposé au CMF) n'est pas répété.
+- Lecture le 1er de chaque mois, et lors de `oat backfill rapports`.
+- Premier passage (07/12/2026) : 17 documents de plus que le CMF — Assurances Maghrebia (rapports 2013 à 2025),
+  COMAR (rapports et états financiers 2019 à 2025), Zitouna Takaful (rapports 2019, 2021, 2022), Assurances BIAT
+  (états financiers 2024).
+- Sites sans rapport trouvé : Lloyd Tunisien (seulement constat et bulletin de soins), MAE, GAT, BH Assurance,
+  Attijari Assurance, Al Baraka, CTAMA, GAT Vie.
+- Bilan : 22 sociétés sur 24 ont au moins un rapport dans la veille. **MAE et UIB Assurances** n'en publient ni
+  au CMF ni sur leur site (UIB Assurances n'a pas de site dans la liste de la CGA).
+- Sites injoignables depuis l'environnement de collecte : STAR, CARTE, COTUNACE, Tunis Re (certificat TLS
+  incomplet), Hayett (protocole TLS refusé), Astrée, BNA Assurances, At-Takafulia, Carte Vie (connexion coupée).
+
+## Changements de nom et noms courts (rapprochement des sociétés)
+
+Chaque rapprochement repose sur un document officiel ; il est appliqué partout (CMF, CGA, FTUSA, veille) par la
+table `FORMER_NAMES` (`collector/oat/referentiel.py`) et journalisé dans `audit_log`.
+
+| Nom rencontré | Société actuelle | Preuve |
+|---|---|---|
+| AMI Assurances | BNA Assurances | Rapport annuel 2024 de BNA Assurances (CMF) : « Comité Permanent d'Audit d'AMI Assurances » ; AMI absente des listes de la CGA et du CMF (APE, 18/11/2026). Rapports AMI 2013–2023, BNA 2024–2025. |
+| Assurances SALIM | BH Assurance | bh-assurance.com, « À propos » : « Assurances SALIM devient BH Assurance ». |
+| El Amana Takaful | Al Baraka Assurances | albaraka-assurances.com se présente comme « Assurances El Amana Takaful ». |
+| LLOYD (filtre du CMF) | Lloyd Tunisien | Rapports rangés sous ce nom : Lloyd Tunisien 2014, 2016, 2018, 2023. |
+| GROUPE GAT (CMF) | GAT | Rapport annuel consolidé 2015 du groupe GAT Assurances. |
+
+- La fusion AMI → BNA Assurances réunit les séries : quand les deux noms ont publié la même période (79 valeurs de
+  2024, dont 15 révisées), la publication la plus récente reste la valeur courante, l'autre est gardée comme
+  version remplacée.
+- Documents mal classés par le CMF sous un nom d'assureur (sous « LLOYD » : rapports 2017 d'Attijari Bank et
+  d'Unifactor) : écartés d'après le nom du fichier (banque, leasing, factoring, SICAV).
+- Écartés car ce sont des banques : « AL BARAKA » (Al Baraka Bank), « GROUPE UIB ».
+- Le secteur compte **24 sociétés** : 21 sociétés anonymes d'assurance directe, 2 mutuelles (MAE, CTAMA) et
+  1 réassureur (Tunis Re).
 
 ## S10 — FTUSA : rapport annuel du marché ✅
 

@@ -11,6 +11,8 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { getActivity, getCompanies, getMarket, getNews, getRates } from "@/lib/data";
 import { fmtDate, fmtNumber, fmtPeriod, newsYear, pctChange, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
+import { latestNews } from "@/lib/news";
+import type { NewsItem } from "@/lib/types";
 import { companiesAt, currentQuarter, marketSeries } from "@/lib/series";
 
 export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
@@ -45,8 +47,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
 
   const q = currentQuarter(activity);
   const cumul = q ? companiesAt(activity, "primes_emises.total", `${q}-cumul`) : [];
-  const news = [...getNews()].sort((a, b) => (b.date ?? b.date_collecte).localeCompare(a.date ?? a.date_collecte)
-    || newsYear(b.titre) - newsYear(a.titre)).slice(0, 5);
+  const latest = latestNews(getNews());
 
   // Bandeau des logos : par part de marché (CGA, dernier exercice), puis par nom
   const share = new Map(conc?.parts.map((p) => [p.company_id, p.part_pct]) ?? []);
@@ -183,26 +184,34 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
             {d.ui.seeAllNews}<ArrowRight size={14} className="rtl:rotate-180" aria-hidden />
           </Link>
         </CardHeader>
-        <ul className="divide-y divide-line">
-          {news.map((n) => {
-            const c = n.company_id ? byId.get(n.company_id) : undefined;
-            return (
-              <li key={n.url} className="flex items-center gap-4 py-3">
-                {c ? <CompanyLogo nom={c.nom} cle={c.cle} logo={c.logo} size="sm" />
-                  : <span className="grid h-8 w-12 shrink-0 place-items-center rounded-md bg-surface-2 text-ink-2"><FileText size={15} aria-hidden /></span>}
-                <div className="min-w-0 flex-1">
-                  <a href={n.url} target="_blank" rel="noopener" lang={n.langue} className="group inline-flex items-start gap-1 font-medium hover:text-accent">
-                    <span className="line-clamp-2">{n.titre}</span>
-                    <ArrowUpRight size={14} className="mt-1 shrink-0 opacity-50 transition-opacity group-hover:opacity-100" aria-hidden />
-                  </a>
-                  <p className="mt-0.5 flex gap-3 text-xs text-ink-2">
-                    <span>{sourceLabel(n.source_id, locale)}</span><span>{fmtDate(n.date ?? n.date_collecte, locale)}</span>
-                  </p>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="grid gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          {([[d.ui.sectorReports, latest.sector, "home-news-sector"], [d.ui.companyReports, latest.companies, "home-news-companies"]] as const)
+            .map(([label, list, id]) => (
+              <section key={id} aria-labelledby={id}>
+                <h3 id={id} className="mb-1 text-xs font-medium uppercase tracking-wide text-ink-2">{label}</h3>
+                <ul className="divide-y divide-line" data-testid={id}>
+                  {(list as readonly NewsItem[]).map((n) => {
+                    const c = n.company_id ? byId.get(n.company_id) : undefined;
+                    return (
+                      <li key={n.url} className="flex items-center gap-4 py-3">
+                        {c ? <CompanyLogo nom={c.nom} cle={c.cle} logo={c.logo} size="sm" />
+                          : <span className="grid h-8 w-12 shrink-0 place-items-center rounded-md bg-surface-2 text-ink-2"><FileText size={15} aria-hidden /></span>}
+                        <div className="min-w-0 flex-1">
+                          <a href={n.url} target="_blank" rel="noopener" lang={n.langue} className="group inline-flex items-start gap-1 font-medium hover:text-accent">
+                            <span className="line-clamp-2">{n.titre}</span>
+                            <ArrowUpRight size={14} className="mt-1 shrink-0 opacity-50 transition-opacity group-hover:opacity-100" aria-hidden />
+                          </a>
+                          <p className="mt-0.5 flex gap-3 text-xs text-ink-2">
+                            <span>{sourceLabel(n.source_id, locale)}</span><span>{n.date ? fmtDate(n.date, locale) : `${d.ui.exercise} ${newsYear(n.titre)}`}</span>
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
+        </div>
       </Card>
     </>
   );

@@ -35,10 +35,10 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | Indicateurs d'activité par société (primes, sinistres, commissions, placements…) — 8 sociétés, T1 2021 à T3 2026 | CMF | trimestrielle | `data/public/activity.json` |
 | Primes, indemnisations, charges techniques du marché par branche (2021–2025) | CGA | annuelle | `data/public/market.json` |
 | Primes nettes par société (2024–2025), parts de marché, indice HHI (≈ 590 : marché peu concentré) | CGA (HHI calculé) | annuelle | idem |
-| Référentiel des sociétés (25) | CGA, CMF | — | `data/public/companies.json` |
-| Sites officiels et logos (24 logos sur 25 ; initiales sinon) | CGA (`id=148`), sites des sociétés, à défaut FTUSA | mensuelle | `companies.json`, `web/public/logos/` |
+| Référentiel des sociétés (24 : 21 SA, 2 mutuelles, 1 réassureur ; anciens noms rapprochés) | CGA, CMF | — | `data/public/companies.json` |
+| Sites officiels et logos (24 logos sur 24 ; initiales sinon) | CGA (`id=148`), sites des sociétés, à défaut FTUSA | mensuelle | `companies.json`, `web/public/logos/` |
 | Rapports annuels du secteur (CGA : 17 exercices 2006–2024) | CGA et FTUSA | annuelle | `data/public/news.json` (veille) |
-| Rapports annuels des sociétés (121 rapports, 21 sociétés) | CMF | annuelle | `data/public/news.json` (veille et fiche société) |
+| Rapports annuels et états financiers des sociétés (148 documents, 22 sociétés sur 24) | CMF et sites officiels | annuelle / mensuelle | `data/public/news.json` (veille et fiche société) |
 | Statut coté des assureurs (7 sociétés admises à la cote) | CMF (liste APE) | à chaque mise à jour | `data/public/companies.json` |
 | Cours de Bourse | BVMT | quotidienne | **non disponible** : site inaccessible depuis l'étranger, testé chaque jour (le statut coté vient du CMF) |
 

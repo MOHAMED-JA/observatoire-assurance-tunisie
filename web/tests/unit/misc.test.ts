@@ -5,7 +5,7 @@ import { getDict, isLocale, t } from "@/lib/i18n";
 import { companyBranches, latestPeriod, marketYears } from "@/lib/series";
 import { cn } from "@/lib/utils";
 import { squarify } from "@/lib/treemap";
-import { NO_FILTER, filterNews, filtersFromQuery, filtersToQuery, newsYears, orgOf } from "@/lib/news";
+import { NO_FILTER, byRecency, filterNews, filtersFromQuery, filtersToQuery, latestNews, newsYears, orgOf } from "@/lib/news";
 import { fold, searchItems } from "@/lib/nav";
 import { monogram } from "@/components/company-logo";
 import { load } from "./load";
@@ -135,5 +135,30 @@ describe("veille : filtres", () => {
   it("liste les exercices du plus récent au plus ancien", () => {
     expect(newsYears(items)).toEqual([2025, 2024]);
     expect(orgOf("ftusa_rapport")).toBe("FTUSA");
+  });
+});
+
+
+describe("dernières publications de l'accueil", () => {
+  const item = (titre: string, source_id: string, date: string | null, company_id: number | null = null) =>
+    ({ titre, source_id, date, company_id, url: titre, categorie: "publication", langue: "fr", date_collecte: "2026-12-07T10:00:00Z" });
+  // DEMO-TEST : la CGA 2023 est collectée après la CGA 2024 mais ne doit pas passer devant
+  const items = [
+    item("CGA – Rapport annuel du secteur des assurances 2024", "cga_rapports", "2026-02-10"),
+    item("CGA – Rapport annuel du secteur des assurances 2023", "cga_rapports", null),
+    item("Rapport annuel de la FTUSA – exercice 2024", "ftusa_rapport", null),
+    item("Rapport annuel de la FTUSA – exercice 2025", "ftusa_rapport", null),
+    item("Rapport annuel 2023 – LLOYD TUNISIEN", "cmf_rapports", null, 12),
+    item("Rapport annuel 2025 – STAR", "cmf_rapports", null, 5),
+    item("États financiers 2025 – COMAR", "sites_rapports", null, 11),
+  ];
+  it("garde le dernier rapport de chaque organisme du secteur", () => {
+    expect(latestNews(items as never).sector.map((n) => n.titre)).toEqual([
+      "CGA – Rapport annuel du secteur des assurances 2024", "Rapport annuel de la FTUSA – exercice 2025"]);
+  });
+  it("classe les rapports des sociétés par exercice, pas par date de collecte", () => {
+    expect(latestNews(items as never, 2).companies.map((n) => n.titre)).toEqual([
+      "États financiers 2025 – COMAR", "Rapport annuel 2025 – STAR"]);
+    expect(byRecency(items[0] as never, items[1] as never)).toBeLessThan(0);
   });
 });

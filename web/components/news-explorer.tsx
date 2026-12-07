@@ -17,6 +17,7 @@ const ORG_TONE: Record<string, string> = {
   CMF: "bg-[color-mix(in_oklab,var(--series-1)_14%,transparent)] text-ink",
   CGA: "bg-[color-mix(in_oklab,var(--series-3)_16%,transparent)] text-ink",
   FTUSA: "bg-[color-mix(in_oklab,var(--series-2)_16%,transparent)] text-ink",
+  SITES: "bg-[color-mix(in_oklab,var(--series-4)_16%,transparent)] text-ink",
 };
 
 export function NewsExplorer({ locale, items, companies }: { locale: Locale; items: NewsItem[]; companies: NewsCompany[] }) {

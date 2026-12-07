@@ -17,6 +17,7 @@ export const SOURCE_LABELS: Record<string, { fr: string; ar: string }> = {
   cga_stats: { fr: "CGA", ar: "الهيئة العامة للتأمين" },
   cga_rapports: { fr: "CGA", ar: "الهيئة العامة للتأمين" },
   ftusa_rapport: { fr: "FTUSA", ar: "الجامعة التونسية لشركات التأمين" },
+  sites_rapports: { fr: "Site de la société", ar: "موقع الشركة" },
 };
 
 export function sourceLabel(id: string, locale: Locale): string {
