@@ -207,7 +207,7 @@ test("analyse financière : ratios d'une société, document source et agrégats
   await expect(page.getByTestId("ratio-sp")).toContainText("Sur 100 dinars de primes");
   await expect(page.getByTestId("ratio-roe")).toHaveCount(0);
   // aperçu des liens partagés (LinkedIn) : image et adresse absolues
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/.+\/og\.png$/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/.+\/og-v2\.png$/);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", /\/fr\/analyse\/$/);
   await expect(page.getByTestId("analysis-market")).toBeVisible();
   await axe(page);

@@ -6,7 +6,7 @@ import type { Locale } from "./format";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://mohamed-ja.github.io/observatoire-assurance-tunisie")
   .replace(/\/+$/, "");
 
-export const OG_IMAGE = { url: `${SITE_URL}/og.png`, width: 1200, height: 627, type: "image/png" } as const;
+export const OG_IMAGE = { url: `${SITE_URL}/og-v2.png`, width: 2400, height: 1254, type: "image/png" } as const;
 
 /**
  * Balises de partage. Avec `path` (relatif à la langue, ex. « analyse/ »), la page déclare aussi son adresse
