@@ -1,5 +1,275 @@
 [
  {
+  "titre": "Rapport annuel 2022 – ZITOUNA TAKAFUL",
+  "source_id": "sites_rapports",
+  "url": "https://zitounatakaful.com/sites/default/files/2025-07/RAPPORT%20ANNUEL%20ZT%202022%20VF.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:35:51Z",
+  "company_id": 22
+ },
+ {
+  "titre": "Rapport annuel 2021 – ZITOUNA TAKAFUL",
+  "source_id": "sites_rapports",
+  "url": "https://zitounatakaful.com/sites/default/files/2025-07/RAPPORT-ANNUEL-2021_Assurances-ZITOUNA-TAKAFUL.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:35:51Z",
+  "company_id": 22
+ },
+ {
+  "titre": "Rapport annuel 2019 – ZITOUNA TAKAFUL",
+  "source_id": "sites_rapports",
+  "url": "https://zitounatakaful.com/sites/default/files/2025-10/RAPPORT%20ANNUEL%20ZITOUNA%20TAKAFUL%202019.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:35:51Z",
+  "company_id": 22
+ },
+ {
+  "titre": "États financiers 2025 – COMAR",
+  "source_id": "sites_rapports",
+  "url": "https://www.comar.tn/sites/default/files/2026-07/ETATS%20FINANCIERS%20COMAR%202025.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:32:13Z",
+  "company_id": 11
+ },
+ {
+  "titre": "États financiers 2024 – COMAR",
+  "source_id": "sites_rapports",
+  "url": "https://www.comar.tn/sites/default/files/2025-05/ETATS%20FINANCIERS%20COMAR%202024_0.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:32:13Z",
+  "company_id": 11
+ },
+ {
+  "titre": "États financiers 2023 – COMAR",
+  "source_id": "sites_rapports",
+  "url": "https://www.comar.tn/sites/default/files/2025-04/ETATS%20FINANCIERS%20COMAR%202023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:32:13Z",
+  "company_id": 11
+ },
+ {
+  "titre": "États financiers 2019 – COMAR",
+  "source_id": "sites_rapports",
+  "url": "https://www.comar.tn/sites/default/files/2024-04/ETAT%20fin%202019_compressed%20%281%29_0.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:32:13Z",
+  "company_id": 11
+ },
+ {
+  "titre": "Rapport annuel 2024 – COMAR",
+  "source_id": "sites_rapports",
+  "url": "https://www.comar.tn/sites/default/files/2025-05/RA%20COMAR%20FR%202024.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:32:13Z",
+  "company_id": 11
+ },
+ {
+  "titre": "Rapport annuel 2023 – COMAR",
+  "source_id": "sites_rapports",
+  "url": "https://www.comar.tn/sites/default/files/2024-12/RAP_COMAR_FR_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:32:13Z",
+  "company_id": 11
+ },
+ {
+  "titre": "Rapport annuel 2022 – COMAR",
+  "source_id": "sites_rapports",
+  "url": "https://www.comar.tn/sites/default/files/2024-04/RAP_COMAR_FR_2022_compressed%20%281%29.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:32:13Z",
+  "company_id": 11
+ },
+ {
+  "titre": "Rapport annuel 2020 – COMAR",
+  "source_id": "sites_rapports",
+  "url": "https://www.comar.tn/sites/default/files/2024-04/Rapport%20Annuel%20COMAR%202020_compressed%20%281%29.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:32:13Z",
+  "company_id": 11
+ },
+ {
+  "titre": "États financiers 2024 – ASSURANCES BIAT",
+  "source_id": "sites_rapports",
+  "url": "https://www.assurancesbiat.com.tn/sites/default/files/2025-06/etats_financiers_arretes_31decembre-2024.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:30:50Z",
+  "company_id": 9
+ },
+ {
+  "titre": "Rapport annuel 2022 – ASSURANCES MAGHREBIA",
+  "source_id": "sites_rapports",
+  "url": "https://www.maghrebia.com.tn/documents/RA-Maghrebia-2022.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:27:59Z",
+  "company_id": 2
+ },
+ {
+  "titre": "Rapport annuel 2019 – ASSURANCES MAGHREBIA",
+  "source_id": "sites_rapports",
+  "url": "https://www.maghrebia.com.tn/documents/Final-RA-Maghrebia-2019.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:27:59Z",
+  "company_id": 2
+ },
+ {
+  "titre": "Rapport annuel 2018 – ASSURANCES MAGHREBIA",
+  "source_id": "sites_rapports",
+  "url": "https://www.maghrebia.com.tn/documents/TOWEB-RA-Maghrebia-2018-181119.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:27:59Z",
+  "company_id": 2
+ },
+ {
+  "titre": "Rapport annuel 2017 – ASSURANCES MAGHREBIA",
+  "source_id": "sites_rapports",
+  "url": "https://www.maghrebia.com.tn/documents/ra_assurances_maghrebia_2017.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:27:59Z",
+  "company_id": 2
+ },
+ {
+  "titre": "Rapport annuel 2013 – ASSURANCES MAGHREBIA",
+  "source_id": "sites_rapports",
+  "url": "https://www.maghrebia.com.tn/documents/ra_assurances_maghrebia_2013.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:27:59Z",
+  "company_id": 2
+ },
+ {
+  "titre": "Rapport annuel 2023 – LLOYD TUNISIEN",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_lloyd_2023.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:26:12Z",
+  "company_id": 12
+ },
+ {
+  "titre": "Rapport annuel 2018 – LLOYD TUNISIEN",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_dactivite_lloyd_tunisien_2018.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:26:12Z",
+  "company_id": 12
+ },
+ {
+  "titre": "Rapport annuel 2016 – LLOYD TUNISIEN",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_lloyd_tunisien_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:26:12Z",
+  "company_id": 12
+ },
+ {
+  "titre": "Rapport annuel 2016 – BH ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_salim_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:26:12Z",
+  "company_id": 4
+ },
+ {
+  "titre": "Rapport annuel 2016 – AL BARAKA ASSURANCES",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_al_amana_takaful_2016.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:26:12Z",
+  "company_id": 23
+ },
+ {
+  "titre": "Rapport annuel 2015 – GAT",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_assurance_gat_groupe_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:26:12Z",
+  "company_id": 10
+ },
+ {
+  "titre": "Rapport annuel 2015 – AL BARAKA ASSURANCES",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_al_amana_takaful_2015.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:26:12Z",
+  "company_id": 23
+ },
+ {
+  "titre": "Rapport annuel 2014 – LLOYD TUNISIEN",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_lloyd_assurance_2014.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:26:12Z",
+  "company_id": 12
+ },
+ {
+  "titre": "Rapport annuel 2014 – BH ASSURANCE",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_ass_salim_2014.pdf.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:26:12Z",
+  "company_id": 4
+ },
+ {
+  "titre": "Rapport annuel 2014 – AL BARAKA ASSURANCES",
+  "source_id": "cmf_rapports",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/rapport_annuel_amena_takaful_2014.pdf.pdf",
+  "date": null,
+  "categorie": "publication",
+  "langue": "fr",
+  "date_collecte": "2026-12-07T14:26:12Z",
+  "company_id": 23
+ },
+ {
   "titre": "CGA – Rapport annuel du secteur des assurances 2023",
   "source_id": "cga_rapports",
   "url": "https://drive.google.com/file/d/1jcF5JJ219VNz1iGbqfjBIgx2VP6-CY9S/view?usp=sharing",
@@ -497,7 +767,7 @@
   "categorie": "publication",
   "langue": "fr",
   "date_collecte": "2026-12-07T08:28:13Z",
-  "company_id": 6
+  "company_id": 8
  },
  {
   "titre": "Rapport annuel 2021 – TUNIS RE",
@@ -837,7 +1107,7 @@
   "categorie": "publication",
   "langue": "fr",
   "date_collecte": "2026-12-07T08:28:13Z",
-  "company_id": 6
+  "company_id": 8
  },
  {
   "titre": "Rapport annuel 2015 – ZITOUNA TAKAFUL",
@@ -1017,7 +1287,7 @@
   "categorie": "publication",
   "langue": "fr",
   "date_collecte": "2026-12-07T08:28:13Z",
-  "company_id": 6
+  "company_id": 8
  },
  {
   "titre": "Rapport annuel 2014 – ZITOUNA TAKAFUL",
@@ -1177,7 +1447,7 @@
   "categorie": "publication",
   "langue": "fr",
   "date_collecte": "2026-12-07T08:28:13Z",
-  "company_id": 6
+  "company_id": 8
  },
  {
   "titre": "Rapport annuel 2013 – TUNIS RE",
@@ -1227,7 +1497,7 @@
   "categorie": "publication",
   "langue": "fr",
   "date_collecte": "2026-12-07T08:28:13Z",
-  "company_id": 6
+  "company_id": 8
  },
  {
   "titre": "Rapport annuel 2012 – ASTREE",

@@ -126,8 +126,8 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-07T08:29:38Z",
-  "dernier_succes": "2026-12-07T08:29:38Z",
+  "derniere_verification": "2026-12-07T14:26:12Z",
+  "dernier_succes": "2026-12-07T14:26:12Z",
   "derniere_publication": "2025-12-31",
   "message": null
  },
@@ -153,6 +153,18 @@
   "derniere_verification": "2026-12-07T07:40:39Z",
   "dernier_succes": "2026-12-07T07:40:39Z",
   "derniere_publication": "2026-12-05",
+  "message": null
+ },
+ {
+  "id": "sites_rapports",
+  "nom": "Sites officiels des sociétés : rapports annuels et états financiers",
+  "url": "https://www.cga.gov.tn/index.php?id=148&L=0",
+  "frequence": "mensuelle",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-07T14:37:19Z",
+  "dernier_succes": "2026-12-07T14:37:19Z",
+  "derniere_publication": "2025-12-31",
   "message": null
  }
 ]

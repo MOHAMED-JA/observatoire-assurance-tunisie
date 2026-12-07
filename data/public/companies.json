@@ -21,27 +21,6 @@
   ]
  },
  {
-  "id": 6,
-  "nom": "AMI Assurances",
-  "cle": "AMI",
-  "type": null,
-  "alias": [
-   "AMI Assurances"
-  ],
-  "cotee": null,
-  "cotee_source_id": null,
-  "cotee_verifiee_le": null,
-  "cotee_url": null,
-  "code_bvmt": null,
-  "site_web": null,
-  "logo": null,
-  "logo_url": null,
-  "logo_verifie_le": null,
-  "sources": [
-   "cmf_indic_trim"
-  ]
- },
- {
   "id": 24,
   "nom": "ASSURANCES AT-TAKAFULIA",
   "cle": "AT TAKAFULIA",
@@ -221,6 +200,7 @@
   "cle": "BNA",
   "type": "mixte",
   "alias": [
+   "AMI Assurances",
    "BNA ASSURANCE",
    "BNA Assurances"
   ],
