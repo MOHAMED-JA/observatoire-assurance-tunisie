@@ -15,6 +15,10 @@ const news = load<News>("news.json");
 type Analyse = { societes: { company_id: number; exercices: { annee: number; url_document: string; ratios: Record<string, string | null> }[] }[];
   bourse: { isin: string | null }[] };
 const analyse = load<Analyse>("analyse.json");
+type AgentsData = { annee: number | null; total?: number; page?: number; url_document?: string;
+  gouvernorats?: { code: string; nom_fr: string; total: number }[];
+  societes?: { nom_publie: string; company_id: number | null; total: number; valeurs: Record<string, number> }[] };
+const agents = load<AgentsData>("agents.json");
 const star = companies.find((c) => c.cle === "STAR")!;
 const newsYear = (titre: string) => Math.max(0, ...[...titre.matchAll(/\b(19|20)\d{2}\b/g)].map((m) => Number(m[0])));
 const nf = (v: number, digits: number) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
@@ -216,7 +220,7 @@ test("analyse financière : ratios d'une société, document source et agrégats
 test("téléphone : aucune page ne déborde en largeur, même avec un texte agrandi", async ({ page }) => {
   // régression du 07/12/2026 : liste « Ratio » plus large que l'écran, en-tête trop large avec un texte agrandi
   await page.setViewportSize({ width: 412, height: 915 });
-  const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "bourse/", "taux/", "veille/"];
+  const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "agents/", "bourse/", "taux/", "veille/"];
   for (const lang of ["fr", "ar"]) {
     for (const p of paths) {
       await page.goto(`/${lang}/${p}`);
@@ -248,7 +252,7 @@ test("compagnies : le réassureur est expliqué au lieu d'un tiret", async ({ pa
 
 test("toutes les pages répondent sans erreur, dans les deux langues", async ({ page }) => {
   const errors = collectErrors(page);
-  const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "bourse/", "taux/", "veille/", "methodologie/", "sources/", "mentions-legales/"];
+  const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "agents/", "bourse/", "taux/", "veille/", "methodologie/", "sources/", "mentions-legales/"];
   for (const lang of ["fr", "ar"]) {
     for (const p of paths) {
       const res = await page.goto(`/${lang}/${p}`);
@@ -310,4 +314,41 @@ test("recherche rapide (Ctrl + K) vers la fiche d'une société", async ({ page 
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(new RegExp(`/fr/compagnies/${star.id}/$`));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(star.nom);
+});
+
+test("agents : carte des gouvernorats, filtre par compagnie et détail d'un gouvernorat", async ({ page }) => {
+  test.skip(agents.annee === null, "aucun rapport du CGA lu");
+  const errors = collectErrors(page);
+  await page.goto("/fr/agents/");
+  await expect(page.getByText(`Rapport annuel ${agents.annee} du CGA`, { exact: true })).toBeVisible();
+  await expect(page.getByTestId("agents-kpi-total")).toContainText(nf(agents.total!, 0));
+  const map = page.getByTestId("agents-map");
+  // 24 gouvernorats sur la carte, plus les 4 du Grand Tunis dans l'encart
+  await expect(map.locator("path[data-code][role=button]")).toHaveCount(28);
+  const sfax = agents.gouvernorats!.find((g) => g.code === "TN-61")!;
+  await expect(map.locator('path[data-code="TN-61"]')).toHaveAttribute("data-value", String(sfax.total));
+  await map.locator('path[data-code="TN-61"]').hover();
+  await expect(page.getByTestId("agents-tip")).toContainText("Sfax");
+  // Clavier : Entrée ouvre le détail du gouvernorat
+  await map.locator('path[data-code="TN-61"]').focus();
+  await page.keyboard.press("Enter");
+  const detail = page.getByTestId("agents-gov");
+  await expect(detail.getByRole("heading", { level: 2 })).toHaveText("Sfax");
+  await expect(detail.locator("li")).toHaveCount(agents.societes!.filter((s) => (s.valeurs["TN-61"] ?? 0) > 0).length);
+  await detail.getByRole("button", { name: "Tous les gouvernorats" }).click();
+  await expect(page.getByTestId("agents-ranking").locator("li")).toHaveCount(24);
+  // Filtre par compagnie : les valeurs de la carte suivent la ligne de la compagnie dans le rapport
+  const first = agents.societes![0]!;
+  await page.getByTestId("agents-company").selectOption(first.nom_publie);
+  await expect(page.getByTestId("agents-kpi-total")).toContainText(nf(first.total, 0));
+  await expect(map.locator('path[data-code="TN-11"]').first()).toHaveAttribute("data-value", String(first.valeurs["TN-11"] ?? 0));
+  // Source : le rapport du CGA, avec sa page
+  await expect(page.getByRole("link", { name: new RegExp(`page ${agents.page}`) })).toHaveAttribute("href", agents.url_document!);
+  await page.getByText("Tableau complet").click();
+  await expect(page.getByTestId("agents-table").locator("tbody tr")).toHaveCount(agents.societes!.length + 1);
+  await axe(page);
+  await page.goto("/ar/agents/");
+  await expect(page.getByTestId("agents-map")).toBeVisible();
+  await axe(page);
+  expect(errors).toEqual([]);
 });

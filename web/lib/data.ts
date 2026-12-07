@@ -2,7 +2,7 @@
 import "server-only";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Activity, Analysis, Company, Market, Meta, NewsItem, Rate, SourceStatus } from "./types";
+import type { Activity, Agents, Analysis, Company, Market, Meta, NewsItem, Rate, SourceStatus } from "./types";
 
 const DATA_DIR = process.env.OAT_DATA_DIR ?? join(process.cwd(), "..", "data", "public");
 const cache = new Map<string, unknown>();
@@ -20,6 +20,7 @@ export const getCompanies = () => load<Company[]>("companies.json");
 export const getActivity = () => load<Activity>("activity.json");
 export const getNews = () => load<NewsItem[]>("news.json");
 export const getAnalysis = () => load<Analysis>("analyse.json");
+export const getAgents = () => load<Agents>("agents.json");
 
 export function getCompany(id: number): Company | undefined {
   return getCompanies().find((c) => c.id === id);

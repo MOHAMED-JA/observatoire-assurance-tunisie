@@ -173,3 +173,13 @@ export interface Analysis {
   marche: { annee: number; secteur: Record<string, AnalysisAggregate>; cotees: Record<string, AnalysisAggregate> }[];
   bourse: StockSheet[];
 }
+
+export interface AgentsCompany { nom_publie: string; company_id: number | null; total: number; valeurs: Record<string, number> }
+export interface Agents {
+  annee: number | null;
+  source_id?: string; url_document?: string; page?: number; date_collecte?: string; total?: number;
+  gouvernorats?: { code: string; nom_fr: string; nom_ar: string; total: number }[];
+  societes?: AgentsCompany[];
+  historique?: { annee: number; total: number }[];
+  rapports_non_lus: { annee: number; url: string }[];
+}
