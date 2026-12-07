@@ -32,6 +32,10 @@ create table companies (
   cotee_source_id text references sources(id),           -- où l'information « cotée » a été lue
   cotee_verifiee_le timestamptz,
   alias       text[] not null default '{}',              -- variantes de noms (CMF, CGA, BVMT…)
+  site_web    text,                                      -- site officiel (liste de la CGA)
+  logo        text,                                      -- fichier du logo, pris sur le site officiel
+  logo_url    text,                                      -- adresse d'origine de l'image
+  logo_verifie_le date,
   actif       boolean not null default true,
   created_at  timestamptz not null default now()
 );

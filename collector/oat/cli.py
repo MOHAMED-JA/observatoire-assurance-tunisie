@@ -23,6 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("source", choices=["cmf", "rapports"])
     b.add_argument("--depuis", type=int, default=2021, help="première année reprise")
     b.add_argument("--pages", type=int, default=13, help="nombre de pages de liste à parcourir")
+    sub.add_parser("logos", help="sites officiels (liste de la CGA) et logos des sociétés")
     sub.add_parser("export", help="générer les fichiers JSON publics")
     sub.add_parser("status", help="afficher le statut des sources")
     args = parser.parse_args(argv)
@@ -61,6 +62,16 @@ def main(argv: list[str] | None = None) -> int:
                 logging.info("Reprise %s : %s, +%d, %d en quarantaine", out.source_id, out.statut, out.added,
                              out.quarantined)
             print(alerts.render())
+            export_public(store, config.PUBLIC_DIR)
+            return 0
+        if args.cmd == "logos":
+            client = PoliteClient()
+            alerts = Alerts()
+            try:
+                out = PeriodicCollector(store, client, alerts).logos()
+            finally:
+                client.close()
+            logging.info("Logos : %s, %d trouvés %s", out.statut, out.added, "; ".join(out.errors))
             export_public(store, config.PUBLIC_DIR)
             return 0
         if args.cmd == "export":

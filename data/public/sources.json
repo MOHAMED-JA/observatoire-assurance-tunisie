@@ -72,6 +72,18 @@
   "message": null
  },
  {
+  "id": "cga_societes",
+  "nom": "CGA : liste des sociétés (sites officiels), logos pris sur ces sites",
+  "url": "https://www.cga.gov.tn/index.php?id=148&L=0",
+  "frequence": "mensuelle",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-07T10:44:04Z",
+  "dernier_succes": "2026-12-07T10:44:04Z",
+  "derniere_publication": null,
+  "message": null
+ },
+ {
   "id": "cga_stats",
   "nom": "CGA : statistiques du marché de l'assurance",
   "url": "https://www.cga.gov.tn/index.php?id=53&L=0",

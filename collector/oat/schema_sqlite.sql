@@ -28,6 +28,10 @@ CREATE TABLE IF NOT EXISTS companies (
   cotee_source_id TEXT REFERENCES sources(id),
   cotee_verifiee_le TEXT,
   alias TEXT NOT NULL DEFAULT '[]',      -- JSON
+  site_web TEXT,                         -- site officiel, lu sur la liste de la CGA
+  logo TEXT,                             -- fichier du logo (web/public/logos), pris sur le site officiel
+  logo_url TEXT,                         -- adresse d'origine de l'image
+  logo_verifie_le TEXT,
   actif INTEGER NOT NULL DEFAULT 1
 );
 

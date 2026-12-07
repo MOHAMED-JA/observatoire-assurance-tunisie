@@ -5,10 +5,12 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 from datetime import date
+from pathlib import Path
 
+from oat import config
 from oat.collect import Collector, SourceOutcome
 from oat.http import FetchError
-from oat.sources import StructureChanged, cga, cga_actualites, cmf, cmf_emetteurs, ftusa
+from oat.sources import StructureChanged, cga, cga_actualites, cmf, cmf_emetteurs, ftusa, logos
 from oat.sources.cmf import Publication
 
 log = logging.getLogger("oat")
@@ -311,6 +313,62 @@ class PeriodicCollector(Collector):
         return self._run(sid, job)
 
     # ------------------------------------------------------------------ passes
+    # ------------------------------------------------------------------ CGA : sites officiels et logos
+    def logos(self, out_dir: Path | None = None) -> SourceOutcome:
+        """Site officiel de chaque société (liste de la CGA), puis son logo pris sur ce site."""
+        store = self.store
+        sid = "cga_societes"
+        target = out_dir or config.LOGOS_DIR
+
+        def job(run_id: int) -> tuple[int, int, str | None]:
+            res = self._fetch(sid, logos.CGA_SOCIETES_URL, conditional=False)
+            rows = logos.parse_cga_sites(res.text())
+            if len(rows) < 5:
+                raise StructureChanged(sid, f"liste des sociétés de la CGA : {len(rows)} ligne(s) reconnue(s)")
+            store.store_raw(sid, res, None)
+            keys, _ = store.company_index()
+            today = date.today().isoformat()
+            found = 0
+            target.mkdir(parents=True, exist_ok=True)
+            for row in rows:
+                cid = logos.match_cga_name(row.nom, keys)
+                if cid is None:
+                    log.info("CGA %s : société non rattachée au référentiel", row.nom)
+                    continue
+                store.set_company_site(cid, row.site)
+                fichier = url = None
+                if row.site:
+                    fichier, url = self._logo(cid, row.site, target)
+                store.set_company_logo(cid, fichier=fichier, url=url, verifie_le=today)
+                found += fichier is not None
+            store.conn.commit()
+            return found, 0, None
+
+        return self._run(sid, job)
+
+    def _logo(self, cid: int, site: str, target: Path) -> tuple[str | None, str | None]:
+        try:
+            home = self._fetch("cga_societes", site, conditional=False)
+        except FetchError as exc:
+            log.info("Site %s inaccessible (%s) : monogramme", site, exc.reason)
+            return None, None
+        for url in logos.logo_candidates(home.text(), home.url)[:3]:
+            try:
+                img = self._fetch("cga_societes", url, conditional=False)
+            except FetchError:
+                continue
+            ext = logos.image_ext(img.content_type, img.content)
+            if ext is None:
+                continue
+            name = f"{cid}.{ext}"
+            for old in target.glob(f"{cid}.*"):
+                if old.name != name:
+                    old.unlink()
+            (target / name).write_bytes(img.content)
+            return f"logos/{name}", img.url
+        log.info("Site %s : aucun logo reconnu, monogramme", site)
+        return None, None
+
     def run_daily(self) -> list[SourceOutcome]:
         super().run_daily()
         self.cga()
@@ -318,4 +376,6 @@ class PeriodicCollector(Collector):
         self.cmf_emetteurs()
         self.ftusa()
         self.cga_rapports()
+        if date.today().day == 1:  # les logos changent rarement : une fois par mois
+            self.logos()
         return self.outcomes

@@ -138,3 +138,37 @@ def test_reports_and_listing_status(store: Store, make_client, tmp_path: Path) -
     assert star_c["cotee"] is True and star_c["cotee_url"].endswith(".pdf")
     items = json.loads((tmp_path / "pub" / "news.json").read_text("utf-8"))
     assert any(n["company_id"] == star["id"] for n in items)
+
+
+def test_logos_from_official_sites(store: Store, make_client, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    """Site officiel lu à la CGA, logo pris sur ce site ; site injoignable = monogramme (pas de logo)."""
+    import httpx
+
+    from oat.alerts import Alerts
+    from oat.collect_periodic import PeriodicCollector
+    from tests.conftest import read_bytes
+
+    png = b"\x89PNG\r\n\x1a\n" + b"\0" * 400            # DEMO-TEST
+    page = b'<header><a href="/"><img src="/logo.png" alt="logo"></a></header>'  # DEMO-TEST
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        host = request.url.host
+        if host == "www.cga.gov.tn":
+            return httpx.Response(200, content=read_bytes("cga/societes_2026-12-07.html"),
+                                  headers={"content-type": "text/html; charset=utf-8"})
+        if host == "www.star.com.tn":
+            raise httpx.ConnectError("Connection reset by peer", request=request)
+        if request.url.path == "/logo.png":
+            return httpx.Response(200, content=png, headers={"content-type": "image/png"})
+        return httpx.Response(200, content=page, headers={"content-type": "text/html"})
+
+    for nom in ("STAR", "GAT", "BH ASSURANCE"):
+        store.ensure_company(nom)
+    pc = PeriodicCollector(store, make_client(handler), Alerts())
+    out = pc.logos(tmp_path / "logos")
+    assert out.statut == "succes" and out.added == 2
+    rows = {r["cle"]: r for r in store.conn.execute("SELECT * FROM companies")}
+    assert rows["GAT"]["site_web"] == "https://www.gat.com.tn/"
+    assert rows["GAT"]["logo"] == f"logos/{rows['GAT']['id']}.png" and rows["GAT"]["logo_url"].endswith("/logo.png")
+    assert (tmp_path / "logos" / f"{rows['GAT']['id']}.png").read_bytes() == png
+    assert rows["STAR"]["site_web"] == "https://www.star.com.tn/" and rows["STAR"]["logo"] is None

@@ -212,6 +212,9 @@ def _migrate(conn: sqlite3.Connection) -> None:
     if "cle" not in cols:
         conn.execute("ALTER TABLE companies ADD COLUMN cle TEXT")
         conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS companies_cle_uq ON companies(cle)")
+    for col in ("site_web", "logo", "logo_url", "logo_verifie_le"):
+        if col not in cols:
+            conn.execute(f"ALTER TABLE companies ADD COLUMN {col} TEXT")
     news_cols = {r[1] for r in conn.execute("PRAGMA table_info(news)")}
     if news_cols and "company_id" not in news_cols:
         conn.execute("ALTER TABLE news ADD COLUMN company_id INTEGER REFERENCES companies(id)")
@@ -316,6 +319,13 @@ class Store(_BaseStore):
                           (int(cotee), source_id, verifiee_le, company_id))
         self.conn.commit()
         return changed
+
+    def set_company_site(self, company_id: int, site: str | None) -> None:
+        self.conn.execute("UPDATE companies SET site_web=? WHERE id=?", (site, company_id))
+
+    def set_company_logo(self, company_id: int, *, fichier: str | None, url: str | None, verifie_le: str) -> None:
+        self.conn.execute("UPDATE companies SET logo=?, logo_url=?, logo_verifie_le=? WHERE id=?",
+                          (fichier, url, verifie_le, company_id))
 
     def company_index(self) -> tuple[dict[str, int], dict[int, set[str]]]:
         """Clés normalisées → id, et noms connus de chaque société (nom + alias)."""

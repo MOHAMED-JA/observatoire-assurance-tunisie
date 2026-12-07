@@ -10,6 +10,7 @@ DATA_DIR = Path(os.environ.get("OAT_DATA_DIR", PROJECT_ROOT / "data"))
 DB_PATH = Path(os.environ.get("OAT_DB_PATH", DATA_DIR / "oat.sqlite"))
 RAW_DIR = DATA_DIR / "raw"
 PUBLIC_DIR = DATA_DIR / "public"
+LOGOS_DIR = Path(os.environ.get("OAT_LOGOS_DIR", PROJECT_ROOT / "web" / "public" / "logos"))
 ALERTS_PATH = Path(os.environ.get("OAT_ALERTS_PATH", DATA_DIR / "alerts.md"))
 
 USER_AGENT = os.environ.get(

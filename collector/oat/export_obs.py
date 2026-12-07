@@ -47,6 +47,10 @@ def build_companies(store: Store) -> list[dict[str, Any]]:
         "cotee_verifiee_le": r["cotee_verifiee_le"],
         "cotee_url": ape_url if r["cotee_source_id"] == "cmf_ape" else None,
         "code_bvmt": r["code_bvmt"],
+        "site_web": r["site_web"],
+        "logo": r["logo"],                # chemin relatif au site (logos/…), None = monogramme
+        "logo_url": r["logo_url"],
+        "logo_verifie_le": r["logo_verifie_le"],
         "sources": sorted((r["sources"] or "").split(",")) if r["sources"] else [],
     } for r in rows]
 
