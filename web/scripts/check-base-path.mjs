@@ -19,7 +19,9 @@ let pages = 0;
 const bad = [];
 for await (const file of html(root)) {
   pages++;
-  const text = await readFile(file, "utf-8");
+  // Next.js ajoute <link rel="preconnect" href="/"> pour les polices auto-hébergées : simple indication
+  // vers la même origine, sans navigation, donc ignorée.
+  const text = (await readFile(file, "utf-8")).replace(/<link rel="preconnect" href="\/"[^>]*>/g, "");
   for (const m of text.matchAll(/\b(?:href|src)="(\/[^"]*)"/g)) {
     const url = m[1];
     if (!url.startsWith("//") && url !== base && !url.startsWith(base + "/")) bad.push(`${file}: ${url}`);
