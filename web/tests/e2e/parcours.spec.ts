@@ -238,6 +238,14 @@ test("téléphone : aucune page ne déborde en largeur, même avec un texte agra
   }
 });
 
+test("compagnies : le réassureur est expliqué au lieu d'un tiret", async ({ page }) => {
+  await page.goto("/fr/compagnies/");
+  const re = companies.find((c) => c.type === "reassurance");
+  if (!re) return;
+  await expect(page.getByTestId("reinsurance-note").first()).toContainText("réassureur");
+  await expect(page.getByRole("row", { name: new RegExp(re.nom) })).toContainText("hors marché direct");
+});
+
 test("toutes les pages répondent sans erreur, dans les deux langues", async ({ page }) => {
   const errors = collectErrors(page);
   const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "bourse/", "taux/", "veille/", "methodologie/", "sources/", "mentions-legales/"];

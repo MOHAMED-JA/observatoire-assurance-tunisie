@@ -30,6 +30,13 @@ export default async function CompaniesPage({ params }: { params: Promise<{ loca
     { label: d.companiesPage.lastQuarter }, { label: d.companiesPage.listed },
   ];
   const listedAt = companies.find((c) => c.cotee_verifiee_le);
+  // Réassureurs : absents des parts de marché de l'assurance directe (CGA) ; on indique leurs primes acceptées
+  // publiées au CMF pour le même exercice, avec un lien vers leur fiche.
+  const reinsurers = companies.filter((c) => c.type === "reassurance" && !shareOf.has(c.id)).map((c) => {
+    const serie = activity.societes[String(c.id)]?.indicateurs["primes_emises.total"] ?? [];
+    const v = serie.find(([p]) => p === String(conc?.annee));
+    return { c, mdt: v ? Number(v[1]) / 1000 : null };
+  });
   const rows: Cell[][] = companies.map((c) => {
     const s = shareOf.get(c.id);
     const q = activity.societes[String(c.id)]?.dernier_trimestre;
@@ -37,7 +44,7 @@ export default async function CompaniesPage({ params }: { params: Promise<{ loca
     return [
       { raw: c.nom, text: c.nom, href: `/${locale}/compagnies/${c.id}/`, internal: true },
       { raw: type, text: type },
-      { raw: toNumber(s?.valeur_mdt), text: fmtNumber(s?.valeur_mdt, locale, 1) ?? (c.type === "reassurance" ? "—" : d.na) },
+      { raw: toNumber(s?.valeur_mdt), text: fmtNumber(s?.valeur_mdt, locale, 1) ?? (c.type === "reassurance" ? d.companiesPage.reinsuranceCell : d.na) },
       { raw: toNumber(s?.part_pct), text: fmtNumber(s?.part_pct, locale, 2) ?? "—" },
       { raw: q ?? null, text: q ? fmtPeriod(q, locale) : d.companiesPage.noQuarterly },
       { raw: c.cotee === null ? null : c.cotee ? 1 : 0, text: c.cotee === null ? d.companiesPage.listedUnknown : c.cotee ? "✓" : "—" },
@@ -74,6 +81,16 @@ export default async function CompaniesPage({ params }: { params: Promise<{ loca
       <Card>
         <DataTable columns={columns} rows={rows} filename="compagnies" caption={d.companiesPage.title} exportLabel={d.exportLabel} />
         <SourceNote locale={locale} sourceId="cga_stats" url={market.concentration.url_document} collected={market.concentration.date_collecte} />
+        {reinsurers.map(({ c, mdt }) => (
+          <p key={c.id} className="mt-1 text-xs text-ink-2" data-testid="reinsurance-note">
+            {t(d.companiesPage.reinsuranceNote, { nom: c.nom })}{" "}
+            {mdt !== null && (
+              <Link href={`/${locale}/compagnies/${c.id}/`} className="text-accent hover:underline">
+                {t(d.companiesPage.reinsurancePremiums, { nom: c.nom, y: conc?.annee ?? "", v: fmtNumber(mdt, locale, 1) ?? "" })}
+              </Link>
+            )}
+          </p>
+        ))}
         {listedAt && (
           <p className="mt-1 text-xs text-ink-2">
             <a href={listedAt.cotee_url ?? undefined} target="_blank" rel="noopener" className="hover:underline">
