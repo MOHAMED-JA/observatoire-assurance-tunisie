@@ -122,9 +122,12 @@ def test_reports_and_listing_status(store: Store, make_client, tmp_path: Path) -
     assert len(star_reports) == 13 and "Rapport annuel 2025 – STAR" in [r["titre"] for r in star_reports]
 
     cga_out = pc.cga_rapports()
-    assert cga_out.statut == "succes" and cga_out.added == 1
-    news = store.conn.execute("SELECT * FROM news WHERE source_id='cga_rapports'").fetchone()
-    assert news["date"] == "2026-02-10" and news["url"].startswith("https://drive.google.com/")
+    assert cga_out.statut == "succes" and cga_out.added == 17   # 2024 (actualité datée) + 16 de la page id=96
+    rows = store.conn.execute("SELECT * FROM news WHERE source_id='cga_rapports' ORDER BY id").fetchall()
+    assert rows[0]["date"] == "2026-02-10" and rows[0]["url"].startswith("https://drive.google.com/")
+    titres = [r["titre"] for r in rows]
+    assert sum("2024" in t for t in titres) == 1                 # pas de doublon de l'exercice 2024
+    assert "CGA – Rapport annuel du secteur des assurances 2006" in titres
     assert "nouveau rapport" not in alerts.render()   # premier passage : pas d'annonce
 
     # Second passage : liste APE déjà lue, fiches déjà lues, aucune nouvelle publication

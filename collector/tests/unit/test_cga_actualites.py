@@ -37,3 +37,18 @@ def test_structure_changed() -> None:
     link = ca.NewsLink(1, "Rapport annuel 2030", "https://www.cga.gov.tn/x")
     with pytest.raises(StructureChanged):
         ca.parse_report_page("<html></html>", link)
+
+
+def test_reports_list_page() -> None:
+    reps = ca.parse_reports_list(read_bytes("cga/rapports_id96_2026-12-07.html").decode())
+    years = [r.annee for r in reps]
+    assert years[0] == 2024 and years[-1] == 2006 and len(years) == 17 and 2007 not in years and 2009 not in years
+    r22 = next(r for r in reps if r.annee == 2022)
+    assert r22.titre == "Rapport annuel du secteur des assurances 2022"
+    assert r22.url_document == "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAP_CGA_FR_ANG_2022.pdf"
+    assert next(r for r in reps if r.annee == 2024).url_document.startswith("https://drive.google.com/")
+
+
+def test_reports_list_structure_changed() -> None:
+    with pytest.raises(StructureChanged):
+        ca.parse_reports_list("<html><a href='x.pdf'>Rapports Annuels de l'accès à l'information</a></html>")

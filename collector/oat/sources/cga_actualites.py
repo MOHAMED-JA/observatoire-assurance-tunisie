@@ -1,6 +1,7 @@
-"""CGA : rapports annuels du secteur des assurances, annoncés dans les actualités (vérifié le 07/12/2026).
+"""CGA : rapports annuels du secteur des assurances (vérifié le 07/12/2026).
 
-Le CGA n'a pas de page « rapports annuels du marché » : chaque rapport est publié comme une actualité
+Source principale : la page « Rapports annuels » id=96, qui liste tous les rapports (2006 à 2024) avec le lien
+du document, sans date de publication. En complément, chaque nouveau rapport est aussi publié comme une actualité
 (ex. « Rapport annuel 2024 », 10/02/2026, lien vers le document), visible dans le carrousel de la page
 id=144 et dans les archives id=143 (paginées). On lit la liste, puis la fiche de chaque rapport nouveau pour
 y prendre la date et le lien du document. Les « rapports annuels de l'accès à l'information » (id=236)
@@ -22,6 +23,7 @@ from oat.sources import StructureChanged
 CGA_ROOT = "https://www.cga.gov.tn/"
 NEWS_URL = CGA_ROOT + "index.php?id=144&L=0"
 ARCHIVE_URL = CGA_ROOT + "index.php?id=143&L=0"
+REPORTS_URL = CGA_ROOT + "index.php?id=96&L=0"
 
 _REPORT = re.compile(r"\brapport\s+annuel\b", re.I)
 _EXCLUDE = re.compile(r"acc[eè]s\s+[àa]\s+l.information|reporting|r[eè]glement", re.I)
@@ -104,3 +106,29 @@ def parse_report_page(html: str, link: NewsLink) -> ReportNews:
     titre = " ".join((label or link.titre).split())
     y = _YEAR.search(titre) or _YEAR.search(link.titre)
     return ReportNews(link.news_id, titre, int(y.group(0)) if y else None, published, doc or link.url, link.url)
+
+
+@dataclass(frozen=True)
+class ListedReport:
+    annee: int
+    titre: str
+    url_document: str
+
+
+def parse_reports_list(html: str) -> list[ListedReport]:
+    """Page id=96 : un lien « Rapport annuel du secteur des assurances AAAA » par exercice (le même document
+    peut avoir deux liens, l'un sur la couverture sans texte). Les rapports de l'accès à l'information sont exclus."""
+    soup = BeautifulSoup(html, "html.parser")
+    out: dict[int, ListedReport] = {}
+    for a in soup.find_all("a", href=True):
+        titre = " ".join(a.get_text(" ", strip=True).replace("\xa0", " ").split())
+        if not is_report_title(titre):
+            continue
+        y = _YEAR.search(titre)
+        if y is None:
+            continue
+        annee = int(y.group(0))
+        out.setdefault(annee, ListedReport(annee, titre, urljoin(CGA_ROOT, htmllib.unescape(str(a["href"])))))
+    if not out:
+        raise StructureChanged("cga_rapports", "page des rapports annuels du CGA : aucun rapport reconnu")
+    return sorted(out.values(), key=lambda r: r.annee, reverse=True)

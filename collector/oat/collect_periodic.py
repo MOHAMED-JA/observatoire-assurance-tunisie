@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -308,6 +309,23 @@ class PeriodicCollector(Collector):
                                                      f"{rep.url_document}")
                 if rep.date_publication and (latest is None or rep.date_publication > latest):
                     latest = rep.date_publication
+            # page « Rapports annuels » (id=96) : tous les exercices ; un exercice déjà connu (par son
+            # actualité, qui porte la date de publication) n'est pas ajouté une seconde fois
+            listing = self._fetch(sid, cga_actualites.REPORTS_URL)
+            if not listing.not_modified:
+                store.store_raw(sid, listing)
+                titles = [r[0] for r in store.conn.execute("SELECT titre FROM news WHERE source_id=?", (sid,))]
+                years = {int(m.group(0)) for t in titles if (m := re.search(r"\b(?:19|20)\d{2}\b", t))}
+                for lr in cga_actualites.parse_reports_list(listing.text()):
+                    if lr.annee in years:
+                        continue
+                    if store.add_news(titre=f"CGA – {lr.titre}", source_id=sid, url=lr.url_document,
+                                      date_=None, categorie="publication"):
+                        added += 1
+                        years.add(lr.annee)
+                        if known:
+                            self.alerts.add("info", sid, f"nouveau rapport annuel du CGA : {lr.titre} — "
+                                                         f"{lr.url_document}")
             return added, 0, latest.isoformat() if latest else None
 
         return self._run(sid, job)
