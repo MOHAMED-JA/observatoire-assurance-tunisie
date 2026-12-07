@@ -173,7 +173,8 @@ create table news (
   date            date,
   categorie       text not null check (categorie in ('actualite', 'reglementation', 'publication', 'marche')),
   langue          char(2) not null default 'fr',
-  date_collecte   timestamptz not null default now()
+  date_collecte   timestamptz not null default now(),
+  company_id      bigint references companies(id)          -- société concernée (rapports annuels)
 );
 
 -- ---------------------------------------------------------------- Aucune suppression silencieuse

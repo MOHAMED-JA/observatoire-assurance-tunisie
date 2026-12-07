@@ -105,3 +105,36 @@ def test_market_concentration() -> None:
     shares, hhi = market_concentration({1: Decimal(5), 2: Decimal(5)})
     assert shares == {1: Decimal(50), 2: Decimal(50)} and hhi == Decimal(5000)
     assert market_concentration({}) == ({}, Decimal(0))
+
+
+def test_reports_and_listing_status(store: Store, make_client, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
+    pc, alerts = collector(store, make_client)
+    pc.cga()                                     # référentiel des sociétés (CGA)
+    rapports, ape = pc.cmf_emetteurs()
+    assert rapports.statut == "succes" and rapports.added > 0
+    assert ape.statut == "succes"
+    star = store.conn.execute("SELECT * FROM companies WHERE cle='STAR'").fetchone()
+    assert star["cotee"] == 1 and star["cotee_source_id"] == "cmf_ape" and star["cotee_verifiee_le"] == "2026-11-18"
+    uib = store.conn.execute("SELECT cotee FROM companies WHERE cle='UIB'").fetchone()
+    assert uib["cotee"] == 0                     # la banque UIB est cotée, pas UIB Assurances
+    star_reports = store.conn.execute(
+        "SELECT titre FROM news WHERE source_id='cmf_rapports' AND company_id=?", (star["id"],)).fetchall()
+    assert len(star_reports) == 13 and "Rapport annuel 2025 – STAR" in [r["titre"] for r in star_reports]
+
+    cga_out = pc.cga_rapports()
+    assert cga_out.statut == "succes" and cga_out.added == 1
+    news = store.conn.execute("SELECT * FROM news WHERE source_id='cga_rapports'").fetchone()
+    assert news["date"] == "2026-02-10" and news["url"].startswith("https://drive.google.com/")
+    assert "nouveau rapport" not in alerts.render()   # premier passage : pas d'annonce
+
+    # Second passage : liste APE déjà lue, fiches déjà lues, aucune nouvelle publication
+    again_reports, again_ape = pc.cmf_emetteurs()
+    assert again_reports.added == 0 and again_ape.statut == "rien_de_neuf"
+    assert pc.cga_rapports().added == 0
+
+    export_public(store, tmp_path / "pub")
+    companies = json.loads((tmp_path / "pub" / "companies.json").read_text("utf-8"))
+    star_c = next(c for c in companies if c["cle"] == "STAR")
+    assert star_c["cotee"] is True and star_c["cotee_url"].endswith(".pdf")
+    items = json.loads((tmp_path / "pub" / "news.json").read_text("utf-8"))
+    assert any(n["company_id"] == star["id"] for n in items)

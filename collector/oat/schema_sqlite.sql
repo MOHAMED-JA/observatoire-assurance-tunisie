@@ -178,7 +178,8 @@ CREATE TABLE IF NOT EXISTS news (
   date TEXT,
   categorie TEXT NOT NULL CHECK (categorie IN ('actualite','reglementation','publication','marche')),
   langue TEXT NOT NULL DEFAULT 'fr',
-  date_collecte TEXT NOT NULL
+  date_collecte TEXT NOT NULL,
+  company_id INTEGER REFERENCES companies(id)   -- société concernée (rapports annuels)
 );
 
 CREATE TABLE IF NOT EXISTS audit_log (

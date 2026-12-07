@@ -36,10 +36,16 @@ def build_companies(store: Store) -> list[dict[str, Any]]:
         """SELECT c.*, (SELECT GROUP_CONCAT(DISTINCT o.source_id) FROM observations o
                         WHERE o.company_id = c.id AND o.est_courante = 1) AS sources
            FROM companies c ORDER BY c.nom""").fetchall()
+    ape = store.conn.execute(
+        "SELECT url FROM raw_documents WHERE source_id='cmf_ape' ORDER BY id DESC LIMIT 1").fetchone()
+    ape_url = ape["url"] if ape else None
     return [{
         "id": r["id"], "nom": r["nom"], "cle": r["cle"], "type": r["type"],
         "alias": json.loads(r["alias"]),
-        "cotee": None if r["cotee"] is None else bool(r["cotee"]),   # None = non vérifié (BVMT inaccessible)
+        "cotee": None if r["cotee"] is None else bool(r["cotee"]),   # None = absente de la liste APE du CMF
+        "cotee_source_id": r["cotee_source_id"],
+        "cotee_verifiee_le": r["cotee_verifiee_le"],
+        "cotee_url": ape_url if r["cotee_source_id"] == "cmf_ape" else None,
         "code_bvmt": r["code_bvmt"],
         "sources": sorted((r["sources"] or "").split(",")) if r["sources"] else [],
     } for r in rows]
@@ -127,6 +133,6 @@ def build_activity(store: Store) -> dict[str, Any]:
 
 def build_news(store: Store) -> list[dict[str, Any]]:
     rows = store.conn.execute(
-        "SELECT titre, source_id, url, date, categorie, langue, date_collecte FROM news "
+        "SELECT titre, source_id, url, date, categorie, langue, date_collecte, company_id FROM news "
         "ORDER BY date_collecte DESC, titre DESC").fetchall()
     return [dict(r) for r in rows]

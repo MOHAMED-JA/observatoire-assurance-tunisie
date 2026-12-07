@@ -19,8 +19,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect", help="lancer une collecte")
     c.add_argument("passe", choices=["daily"])
-    b = sub.add_parser("backfill", help="reprise de l'historique (CMF)")
-    b.add_argument("source", choices=["cmf"])
+    b = sub.add_parser("backfill", help="reprise de l'historique (CMF, rapports annuels CMF et CGA)")
+    b.add_argument("source", choices=["cmf", "rapports"])
     b.add_argument("--depuis", type=int, default=2021, help="première année reprise")
     b.add_argument("--pages", type=int, default=13, help="nombre de pages de liste à parcourir")
     sub.add_parser("export", help="générer les fichiers JSON publics")
@@ -50,11 +50,16 @@ def main(argv: list[str] | None = None) -> int:
             client = PoliteClient()
             alerts = Alerts()
             try:
-                out = PeriodicCollector(store, client, alerts).cmf(pages=range(args.pages), since_year=args.depuis,
-                                                                   max_docs=None)
+                pc = PeriodicCollector(store, client, alerts)
+                if args.source == "rapports":
+                    outs = [pc.cmf_rapports_backfill(), pc.cga_rapports(archives=True), *pc.cmf_emetteurs(range(1))]
+                else:
+                    outs = [pc.cmf(pages=range(args.pages), since_year=args.depuis, max_docs=None)]
             finally:
                 client.close()
-            logging.info("Reprise CMF : %s, +%d valeurs, %d en quarantaine", out.statut, out.added, out.quarantined)
+            for out in outs:
+                logging.info("Reprise %s : %s, +%d, %d en quarantaine", out.source_id, out.statut, out.added,
+                             out.quarantined)
             print(alerts.render())
             export_public(store, config.PUBLIC_DIR)
             return 0

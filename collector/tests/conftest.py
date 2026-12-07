@@ -69,6 +69,13 @@ def site_handler(blocked_hosts: tuple[str, ...] = ("www.bvmt.com.tn",)) -> Handl
                 return httpx.Response(200, content=read_bytes("ins/ipc_2026-11.xlsx"),
                                       headers={"content-type": "application/vnd.openxmlformats", "etag": '"ipc-nov"'})
         if request.url.host == "www.cmf.tn":
+            if path == "/" and "rapports-annuels" in q:
+                star = "STAR" in q or "page=1" in q
+                f = "cmf/rapports_annuels_star.html" if star else "cmf/rapports_annuels_p0.html"
+                return httpx.Response(200, content=read_bytes(f), headers={"content-type": "text/html; charset=utf-8"})
+            if "Liste" in path and path.endswith(".pdf"):
+                return httpx.Response(200, content=read_bytes("cmf/liste_ape_2026-11-18.pdf"),
+                                      headers={"content-type": "application/pdf"})
             if path == "/":
                 f = "cmf/liste_assurance_page12_2026-12-06.html" if "page=12" in q else \
                     "cmf/liste_assurance_page0_2026-12-06.html"
@@ -83,6 +90,14 @@ def site_handler(blocked_hosts: tuple[str, ...] = ("www.bvmt.com.tn",)) -> Handl
                                   headers={"content-type": "text/html; charset=UTF-8"})
         if request.url.host == "www.cga.gov.tn":
             page = request.url.params.get("id")
+            news = request.url.params.get("tx_ttnews[tt_news]")
+            if page in ("143", "144"):
+                f = {"463": "cga/actualite_463_rapport_2024.html", None: "cga/actualites_144.html"}.get(news)
+                if page == "143" and news is None:
+                    f = "cga/archives_143_p4.html"
+                if f is None:
+                    return httpx.Response(404)
+                return httpx.Response(200, content=read_bytes(f), headers={"content-type": "text/html; charset=utf-8"})
             matches = sorted((FIX / "cga").glob(f"*_id{page}_*.html"))
             if matches:
                 return httpx.Response(200, content=matches[0].read_bytes(),

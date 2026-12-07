@@ -212,6 +212,9 @@ def _migrate(conn: sqlite3.Connection) -> None:
     if "cle" not in cols:
         conn.execute("ALTER TABLE companies ADD COLUMN cle TEXT")
         conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS companies_cle_uq ON companies(cle)")
+    news_cols = {r[1] for r in conn.execute("PRAGMA table_info(news)")}
+    if news_cols and "company_id" not in news_cols:
+        conn.execute("ALTER TABLE news ADD COLUMN company_id INTEGER REFERENCES companies(id)")
 
 
 class Store(_BaseStore):
@@ -305,15 +308,41 @@ class Store(_BaseStore):
         )
         self.conn.commit()
 
+    def set_listing(self, company_id: int, *, cotee: bool, source_id: str, verifiee_le: str) -> bool:
+        """Statut « cotée » d'une société ; retourne True s'il a changé."""
+        row = self.conn.execute("SELECT cotee FROM companies WHERE id=?", (company_id,)).fetchone()
+        changed = row is not None and row["cotee"] != int(cotee)
+        self.conn.execute("UPDATE companies SET cotee=?, cotee_source_id=?, cotee_verifiee_le=? WHERE id=?",
+                          (int(cotee), source_id, verifiee_le, company_id))
+        self.conn.commit()
+        return changed
+
+    def company_index(self) -> tuple[dict[str, int], dict[int, set[str]]]:
+        """Clés normalisées → id, et noms connus de chaque société (nom + alias)."""
+        keys: dict[str, int] = {}
+        names: dict[int, set[str]] = {}
+        for r in self.conn.execute("SELECT id, nom, cle, alias FROM companies"):
+            keys[r["cle"]] = int(r["id"])
+            names[int(r["id"])] = {r["nom"], *json.loads(r["alias"])}
+        return keys, names
+
+    def has_raw_url(self, url: str) -> bool:
+        return self.conn.execute("SELECT 1 FROM raw_documents WHERE url=?", (url,)).fetchone() is not None
+
     # -------------------------------------------------------------- veille
     def add_news(self, *, titre: str, source_id: str, url: str, date_: str | None, categorie: str,
-                 langue: str = "fr") -> bool:
+                 langue: str = "fr", company_id: int | None = None) -> bool:
+        """Ajoute une publication ; retourne True si elle est nouvelle. Une publication déjà connue reçoit
+        seulement la société à laquelle elle se rapporte, si elle n'en avait pas."""
         cur = self.conn.execute(
-            """INSERT INTO news(titre, source_id, url, date, categorie, langue, date_collecte)
-               VALUES (?,?,?,?,?,?,?) ON CONFLICT(url) DO NOTHING""",
-            (titre, source_id, url, date_, categorie, langue, now_iso()))
+            """INSERT INTO news(titre, source_id, url, date, categorie, langue, date_collecte, company_id)
+               VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(url) DO NOTHING""",
+            (titre, source_id, url, date_, categorie, langue, now_iso(), company_id))
+        new = cur.rowcount > 0
+        if not new and company_id is not None:
+            self.conn.execute("UPDATE news SET company_id=? WHERE url=? AND company_id IS NULL", (company_id, url))
         self.conn.commit()
-        return cur.rowcount > 0
+        return new
 
     def raw_content(self, sha256: str) -> bytes | None:
         row = self.conn.execute("SELECT chemin_stockage FROM raw_documents WHERE sha256=?", (sha256,)).fetchone()

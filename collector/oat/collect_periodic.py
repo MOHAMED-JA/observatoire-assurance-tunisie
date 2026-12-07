@@ -8,7 +8,7 @@ from datetime import date
 
 from oat.collect import Collector, SourceOutcome
 from oat.http import FetchError
-from oat.sources import StructureChanged, cga, cmf, ftusa
+from oat.sources import StructureChanged, cga, cga_actualites, cmf, cmf_emetteurs, ftusa
 from oat.sources.cmf import Publication
 
 log = logging.getLogger("oat")
@@ -189,10 +189,133 @@ class PeriodicCollector(Collector):
 
         return self._run(sid, job)
 
+    # ------------------------------------------------------------------ CMF : émetteurs
+    def _report_news(self, sid: str, reports: list[cmf_emetteurs.AnnualReport], announce: bool) -> int:
+        store = self.store
+        keys, names = store.company_index()
+        display = {int(r["id"]): str(r["nom"]) for r in store.conn.execute("SELECT id, nom FROM companies")}
+        added = 0
+        for r in reports:
+            cid = cmf_emetteurs.match_company(r.societe, keys, names)
+            if cid is None:
+                continue  # autre secteur, ou nom ambigu (banque homonyme) : écarté
+            exercice = str(r.annee) if r.annee else "(exercice non indiqué)"
+            titre = f"Rapport annuel {exercice} – {display[cid]}"
+            if store.add_news(titre=titre, source_id=sid, url=r.url, date_=None, categorie="publication",
+                              company_id=cid):
+                added += 1
+                if announce:
+                    self.alerts.add("info", sid, f"nouveau rapport annuel publié au CMF : {titre} — {r.url}")
+        return added
+
+    def cmf_emetteurs(self, pages: range = range(2)) -> list[SourceOutcome]:
+        """Rapports annuels des assureurs (CMF) et statut « cotée » lu dans la liste APE du CMF."""
+        store = self.store
+        first_page: dict[str, str] = {}
+
+        def reports_job(run_id: int) -> tuple[int, int, str | None]:
+            sid = "cmf_rapports"
+            known = store.conn.execute("SELECT COUNT(*) FROM news WHERE source_id=?", (sid,)).fetchone()[0]
+            reports: list[cmf_emetteurs.AnnualReport] = []
+            for page in pages:
+                res = self._fetch(sid, cmf_emetteurs.list_page_url(page), conditional=False)
+                if page == 0:
+                    first_page["html"] = res.text()
+                reports.extend(cmf_emetteurs.parse_reports(res.text()))
+            added = self._report_news(sid, reports, announce=bool(known))
+            latest = max((r.annee for r in reports if r.annee), default=None)
+            return added, 0, f"{latest}-12-31" if latest else None
+
+        def ape_job(run_id: int) -> tuple[int, int, str | None]:
+            sid = "cmf_ape"
+            html = first_page.get("html")
+            if html is None:
+                html = self._fetch(sid, cmf_emetteurs.RAPPORTS_URL, conditional=False).text()
+            link = cmf_emetteurs.find_ape_link(html)
+            if link is None:
+                raise StructureChanged(sid, "lien « Sociétés et organismes faisant APE » introuvable (site du CMF)")
+            if store.has_raw_url(link):
+                return 0, 0, None  # liste déjà lue : le CMF change d'adresse à chaque mise à jour
+            res = self._fetch(sid, link, conditional=False)
+            store.store_raw(sid, res)
+            ape = cmf_emetteurs.parse_ape(cmf.pdf_to_text(res.content))
+            keys, _names = store.company_index()
+            statuses, conflicts = cmf_emetteurs.listing_statuses(ape, keys)
+            for name in conflicts:
+                self.alerts.add("anomalie", sid, f"« {name} » figure dans les deux sections de la liste APE : "
+                                                 "statut coté non modifié")
+            changed = 0
+            verifiee = ape.mise_a_jour.isoformat()
+            for st in statuses:
+                if store.set_listing(st.company_id, cotee=st.cotee, source_id=sid, verifiee_le=verifiee):
+                    changed += 1
+            listed = sorted(st.nom_cmf for st in statuses if st.cotee)
+            log.info("CMF liste APE du %s : %d assureurs cotés (%s)", verifiee, len(listed), ", ".join(listed))
+            return changed, 0, verifiee
+
+        return [self._run("cmf_rapports", reports_job), self._run("cmf_ape", ape_job)]
+
+    def cmf_rapports_backfill(self) -> SourceOutcome:
+        """Historique des rapports annuels : une liste filtrée par société, pour chaque assureur reconnu."""
+        store = self.store
+        sid = "cmf_rapports"
+
+        def job(run_id: int) -> tuple[int, int, str | None]:
+            keys, names = store.company_index()
+            html = self._fetch(sid, cmf_emetteurs.RAPPORTS_URL, conditional=False).text()
+            options = [o for o in cmf_emetteurs.company_options(html)
+                       if cmf_emetteurs.match_company(o, keys, names) is not None]
+            reports: list[cmf_emetteurs.AnnualReport] = []
+            for o in options:
+                reports.extend(cmf_emetteurs.parse_reports(
+                    self._fetch(sid, cmf_emetteurs.company_filter_url(o), conditional=False).text()))
+            added = self._report_news(sid, reports, announce=False)
+            latest = max((r.annee for r in reports if r.annee), default=None)
+            return added, 0, f"{latest}-12-31" if latest else None
+
+        return self._run(sid, job)
+
+    # ------------------------------------------------------------------ CGA : rapports annuels (veille)
+    def cga_rapports(self, archives: bool = False) -> SourceOutcome:
+        store = self.store
+        sid = "cga_rapports"
+
+        def job(run_id: int) -> tuple[int, int, str | None]:
+            known = store.conn.execute("SELECT COUNT(*) FROM news WHERE source_id=?", (sid,)).fetchone()[0]
+            res = self._fetch(sid, cga_actualites.NEWS_URL, conditional=False)
+            links = cga_actualites.parse_news_list(res.text())
+            if archives:
+                arch = self._fetch(sid, cga_actualites.ARCHIVE_URL, conditional=False).text()
+                links += cga_actualites.parse_news_list(arch)
+                for url in cga_actualites.archive_pages(arch):
+                    links += cga_actualites.parse_news_list(self._fetch(sid, url, conditional=False).text())
+            added, latest = 0, None
+            for link in {n.news_id: n for n in links if cga_actualites.is_report_title(n.titre)}.values():
+                if store.has_raw_url(link.url):
+                    continue  # fiche déjà lue
+                page = self._fetch(sid, link.url, conditional=False)
+                store.store_raw(sid, page)
+                rep = cga_actualites.parse_report_page(page.text(), link)
+                titre = f"CGA – {rep.titre}"
+                if store.add_news(titre=titre, source_id=sid, url=rep.url_document,
+                                  date_=rep.date_publication.isoformat() if rep.date_publication else None,
+                                  categorie="publication"):
+                    added += 1
+                    if known:
+                        self.alerts.add("info", sid, f"nouveau rapport annuel du CGA : {rep.titre} — "
+                                                     f"{rep.url_document}")
+                if rep.date_publication and (latest is None or rep.date_publication > latest):
+                    latest = rep.date_publication
+            return added, 0, latest.isoformat() if latest else None
+
+        return self._run(sid, job)
+
     # ------------------------------------------------------------------ passes
     def run_daily(self) -> list[SourceOutcome]:
         super().run_daily()
         self.cga()
         self.cmf()
+        self.cmf_emetteurs()
         self.ftusa()
+        self.cga_rapports()
         return self.outcomes
