@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 export function Select({ className, label, id, children, ...props }:
   SelectHTMLAttributes<HTMLSelectElement> & { label: string; id: string }) {
   return (
-    <label htmlFor={id} className="flex flex-col gap-1 text-xs font-medium text-ink-2">
+    <label htmlFor={id} className="flex min-w-0 max-w-full flex-col gap-1 text-xs font-medium text-ink-2">
       {label}
-      <select id={id} className={cn("h-10 rounded-xl border border-line bg-surface px-3 text-sm text-ink shadow-xs transition-colors hover:border-accent focus-visible:border-accent cursor-pointer", className)} {...props}>
+      <select id={id} className={cn("h-10 w-full min-w-0 max-w-full truncate rounded-xl border border-line bg-surface px-3 text-sm text-ink shadow-xs transition-colors hover:border-accent focus-visible:border-accent cursor-pointer", className)} {...props}>
         {children}
       </select>
     </label>

@@ -213,6 +213,31 @@ test("analyse financière : ratios d'une société, document source et agrégats
   await axe(page);
 });
 
+test("téléphone : aucune page ne déborde en largeur, même avec un texte agrandi", async ({ page }) => {
+  // régression du 07/12/2026 : liste « Ratio » plus large que l'écran, en-tête trop large avec un texte agrandi
+  await page.setViewportSize({ width: 412, height: 915 });
+  const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "bourse/", "taux/", "veille/"];
+  for (const lang of ["fr", "ar"]) {
+    for (const p of paths) {
+      await page.goto(`/${lang}/${p}`);
+      await page.addStyleTag({ content: "html{font-size:130%}" });
+      const offenders = await page.evaluate(() => {
+        const w = document.documentElement.clientWidth;
+        const scrolls = (el: Element | null): boolean => {
+          for (let a = el?.parentElement; a && a !== document.body; a = a.parentElement) {
+            if (/(auto|scroll|hidden|clip)/.test(getComputedStyle(a).overflowX)) return true;
+          }
+          return false;
+        };
+        return [...document.querySelectorAll("main *, header *")]
+          .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && (r.right > w + 1 || r.left < -1) && !scrolls(el); })
+          .slice(0, 3).map((el) => `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}`);
+      });
+      expect(offenders, `/${lang}/${p}`).toEqual([]);
+    }
+  }
+});
+
 test("toutes les pages répondent sans erreur, dans les deux langues", async ({ page }) => {
   const errors = collectErrors(page);
   const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "bourse/", "taux/", "veille/", "methodologie/", "sources/", "mentions-legales/"];

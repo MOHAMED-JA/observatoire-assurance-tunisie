@@ -19,7 +19,7 @@ function toggleTheme() {
   try { localStorage.setItem("theme", next); } catch { /* stockage indisponible : choix non mémorisé */ }
 }
 
-type HeaderDict = Pick<Dict, "nav" | "site" | "siteShort" | "menu" | "language" | "languageLabel" | "theme" | "ui">;
+type HeaderDict = Pick<Dict, "nav" | "site" | "siteShort" | "menu" | "language" | "languageShort" | "languageLabel" | "theme" | "ui">;
 
 export function SiteHeader({ locale, d, companies }: { locale: Locale; d: HeaderDict; companies: PaletteCompany[] }) {
   const pathname = usePathname() ?? `/${locale}/`;
@@ -56,13 +56,13 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
     <header className={cn("sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300",
       scrolled ? "border-line bg-surface/85 shadow-panel backdrop-blur-xl" : "border-transparent bg-page/70 backdrop-blur-md")}>
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
-        <Link href={`/${locale}/`} className="flex items-center gap-3 rounded-lg">
+        <Link href={`/${locale}/`} className="flex min-w-0 items-center gap-3 rounded-lg">
           <BrandMark />
           <span className="sr-only font-display text-[15px] font-medium leading-tight tracking-tight sm:not-sr-only xl:sr-only 2xl:not-sr-only">{d.site}</span>
-          <span aria-hidden className="font-display text-sm font-medium tracking-tight sm:hidden">{d.siteShort}</span>
+          <span aria-hidden className="min-w-0 font-display text-sm font-medium leading-tight tracking-tight sm:hidden">{d.siteShort}</span>
         </Link>
         <nav aria-label={d.menu} className="ms-4 hidden items-center gap-0.5 xl:flex">{NAV.map((k) => link(k))}</nav>
-        <div className="ms-auto flex items-center gap-1">
+        <div className="ms-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
           <button type="button" onClick={() => setPaletteOpen(true)} data-testid="search-open"
             className="hidden h-9 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface px-3 text-sm text-ink-2 transition-colors hover:border-accent hover:text-ink md:inline-flex cursor-pointer">
             <Search size={15} aria-hidden /><span className="xl:hidden 2xl:inline">{d.ui.search}</span>
@@ -73,8 +73,8 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
             <Search size={17} aria-hidden />
           </button>
           <Link href={`/${other}/${rest}`} hrefLang={other} lang={other} title={d.languageLabel}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm hover:bg-surface-2" data-testid="lang-switch">
-            <Languages size={16} aria-hidden />{d.language}
+            className="inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 text-sm hover:bg-surface-2 sm:px-3" data-testid="lang-switch">
+            <Languages size={16} aria-hidden /><span aria-hidden className="sm:hidden">{d.languageShort}</span><span className="sr-only sm:not-sr-only">{d.language}</span>
           </Link>
           <button type="button" onClick={toggleTheme} aria-label={d.theme.toggle} title={d.theme.toggle}
             className="grid h-9 w-9 place-items-center rounded-full hover:bg-surface-2 cursor-pointer">

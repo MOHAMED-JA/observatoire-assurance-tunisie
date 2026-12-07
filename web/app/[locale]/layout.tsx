@@ -51,7 +51,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body className="min-h-screen bg-page text-ink">
         <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-surface focus:p-3 focus:shadow-panel">{d.skip}</a>
         <SiteHeader locale={locale} companies={companies}
-          d={{ nav: d.nav, site: d.site, siteShort: d.siteShort, menu: d.menu, language: d.language, languageLabel: d.languageLabel, theme: d.theme, ui: d.ui }} />
+          d={{ nav: d.nav, site: d.site, siteShort: d.siteShort, menu: d.menu, language: d.language, languageShort: d.languageShort, languageLabel: d.languageLabel, theme: d.theme, ui: d.ui }} />
         <main id="contenu" className="mx-auto max-w-7xl px-4 pb-10 pt-6">{children}</main>
         <SiteFooter locale={locale} meta={meta} />
       </body>

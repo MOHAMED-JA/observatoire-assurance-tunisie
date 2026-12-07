@@ -81,7 +81,7 @@
 }
 
 html { background: var(--page); color: var(--ink); }
-body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 /* En arabe, les titres gardent la police arabe : Unbounded n'a pas de glyphes arabes. */
 :lang(ar) .font-display { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; letter-spacing: 0; }
 .font-display { font-feature-settings: "ss01"; }

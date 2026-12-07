@@ -65,7 +65,7 @@ export function AnalysisExplorer({ locale, data, companies }: {
         <CardHeader>
           <CardTitle>{a.byCompany}</CardTitle>
         </CardHeader>
-        <div className="mt-2 grid grid-cols-[1fr_auto] items-end gap-3 sm:flex sm:flex-wrap sm:gap-4">
+        <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 sm:flex sm:flex-wrap sm:gap-4">
           <Select id="an-company" label={a.company} value={cid}
             onChange={(e) => {
               const id = Number(e.target.value);
@@ -96,7 +96,7 @@ export function AnalysisExplorer({ locale, data, companies }: {
         {ex && societe && (
           <div className="mt-6">
             <div role="tablist" aria-label={a.families}
-              className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:px-0"
+              className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden"
               onKeyDown={(e) => {
                 if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
                 const i = GROUPS.indexOf(group);
@@ -171,7 +171,7 @@ export function AnalysisExplorer({ locale, data, companies }: {
           <CardDescription>{a.marketNote}</CardDescription>
         </CardHeader>
         <div className="mt-3 flex flex-wrap items-end gap-4">
-          <Select id="an-ratio" className="max-w-full" label={a.ratio} value={ratio.code} onChange={(e) => setRatioCode(e.target.value)}>
+          <Select id="an-ratio" label={a.ratio} value={ratio.code} onChange={(e) => setRatioCode(e.target.value)}>
             {data.ratios.map((r) => <option key={r.code} value={r.code}>{label(r)}</option>)}
           </Select>
           {ratio.cible && <span className="pb-2 text-sm text-ink-2">{a.target} : <span className="tabular">{ratio.cible}</span></span>}
