@@ -11,6 +11,7 @@ import "../globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getCompanies, getMeta } from "@/lib/data";
+import { SITE_URL, shareMeta } from "@/lib/seo";
 import { LOCALES } from "@/lib/format";
 import { getDict, isLocale } from "@/lib/i18n";
 
@@ -28,6 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: d.site, template: `%s · ${d.site}` },
     description: d.tagline,
     robots: { index: true, follow: true },
+    metadataBase: new URL(`${SITE_URL}/`),
+    ...shareMeta(locale, d.site, d.shareDescription, undefined, d.site),
   };
 }
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 import { Chart } from "@/components/chart";
@@ -14,6 +15,13 @@ import { getDict, t } from "@/lib/i18n";
 import { ORG_LOGOS, latestNews, orgOf } from "@/lib/news";
 import type { NewsItem } from "@/lib/types";
 import { companiesAt, currentQuarter, marketSeries } from "@/lib/series";
+import { shareMeta } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const d = getDict(locale);
+  return shareMeta(locale, d.site, d.shareDescription, "", d.site);
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;

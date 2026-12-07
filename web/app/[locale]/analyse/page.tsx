@@ -5,9 +5,12 @@ import { SourceNote } from "@/components/source-note";
 import { getAnalysis, getCompanies, getSources } from "@/lib/data";
 import type { Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
+import { shareMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getDict((await params).locale).analysis.title };
+  const locale = (await params).locale;
+  const d = getDict(locale);
+  return { title: d.analysis.title, ...shareMeta(locale, `${d.analysis.title} · ${d.site}`, d.analysis.shareDescription, "analyse/", d.site) };
 }
 
 export default async function AnalysisPage({ params }: { params: Promise<{ locale: Locale }> }) {
