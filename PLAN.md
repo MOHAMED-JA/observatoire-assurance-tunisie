@@ -147,7 +147,7 @@ Les projets inactifs sont mis en pause après 7 jours sans requête. La collecte
 | Phase | Contenu | Critère de sortie |
 |---|---|---|
 | **1 — Cadrage** ✅ | PLAN.md, SOURCES.md, schema.sql testé | Validée |
-| **2 — Collecte quotidienne** ✅ code livré | Socle collecteur (HTTP poli, stockage brut, exécutions, alertes), BCT (taux directeur, TM, TMM, change), IPC INS, workflows cron 05:00 et 17:30 UTC + manuel, CI (ruff, mypy, pytest). BVMT selon la décision R1. | 3 jours de collecte verte, couverture ≥ 80 % |
+| **2 — Collecte quotidienne** ✅ code livré | Socle collecteur (HTTP poli, stockage brut, exécutions, alertes), BCT (taux directeur, TM, TMM, change), IPC INS, workflows cron 05:07 et 17:37 UTC + manuel, CI (ruff, mypy, pytest). BVMT selon la décision R1. | 3 jours de collecte verte, couverture ≥ 80 % |
 | **3 — Collecte périodique** ✅ code livré | CMF trimestriel (7 émetteurs + nouveaux détectés), CGA annuel (5 ans), FTUSA, veille (CGA, FTUSA, RSS BCT). Reprise de l'historique. | Sommes cohérentes, historique 2021–2026 chargé |
 | **4 — Front-end** | Accueil KPI, Marché, Compagnies (+ comparateur 2 à 5), Bourse, Taux et macro, Veille, filtres, export CSV/XLSX, FR/AR RTL, bandeau de fraîcheur, Méthodologie | Parcours e2e verts |
 | **5 — Qualité et déploiement** | Tests e2e mobile/desktop, Lighthouse ≥ 90, WCAG AA, pages légales (loi organique 2004-63), RUNBOOK.md, mise en ligne | 7 jours consécutifs sans intervention |

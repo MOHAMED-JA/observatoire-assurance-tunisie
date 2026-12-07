@@ -2,8 +2,9 @@ name: Collecte quotidienne
 
 on:
   schedule:
-    - cron: "0 5 * * *"    # 06:00 heure de Tunis (UTC+1 toute l'année)
-    - cron: "30 17 * * *"  # 18:30 heure de Tunis, après la clôture de la Bourse
+    # Minutes décalées de l'heure pile : GitHub retarde ou saute souvent les tâches planifiées à :00.
+    - cron: "7 5 * * *"    # 06:07 heure de Tunis (UTC+1 toute l'année)
+    - cron: "37 17 * * *"  # 18:37 heure de Tunis, après la clôture de la Bourse
   workflow_dispatch:
 
 permissions:
