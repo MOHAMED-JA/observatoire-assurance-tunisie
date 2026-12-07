@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import logging
 import re
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
+from functools import partial
 from pathlib import Path
+from typing import Any
 
-from oat import config, etats_financiers
+from oat import config, etats_financiers, textes
 from oat.collect import Collector, SourceOutcome
 from oat.http import FetchError, FetchResult
 from oat.referentiel import bourse_indicator_def, company_key, ef_indicator_def
@@ -23,10 +27,12 @@ from oat.sources import (
     cmf_etats,
     ftusa,
     logos,
+    reglementation,
     sites_rapports,
 )
 from oat.sources.cmf import Publication
 from oat.sources.cmf_etats import StatementDoc
+from oat.sources.reglementation import Candidat
 from oat.sources.sites_rapports import SiteReport
 
 log = logging.getLogger("oat")
@@ -406,6 +412,145 @@ class PeriodicCollector(Collector):
                                      page=table.page, hash_brut=res.sha256, raw_document_id=raw_id)
         return added, 0, f"{annee}-12-31"
 
+    # ------------------------------------------------------------------ cadre législatif et réglementaire
+    def reglementation(self, *, max_docs: int | None = 40, cache_dir: Path | None = None,
+                       recheck_days: int = 60) -> list[SourceOutcome]:
+        """Textes du CGA, de la FTUSA et de jibaya.tn : pages de rubrique lues à chaque passage, documents nouveaux
+        téléchargés et extraits ; les documents connus sont revérifiés (requête conditionnelle) après
+        `recheck_days` jours. `max_docs` borne le nombre de téléchargements par source et par passage.
+        `cache_dir` : dossier de PDF déjà téléchargés (nom de fichier = dernier segment de l'adresse)."""
+        rg = reglementation
+        outs: list[SourceOutcome] = []
+        for sid in (rg.SID_CGA, rg.SID_FTUSA, rg.SID_JIBAYA):
+            job = partial(self._reg_job, sid, max_docs=max_docs, cache_dir=cache_dir, recheck_days=recheck_days)
+            outs.append(self._run(sid, job))
+        return outs
+
+    def _reg_job(self, sid: str, _run_id: int, *, max_docs: int | None, cache_dir: Path | None,
+                 recheck_days: int) -> tuple[int, int, str | None]:
+        return self._reglementation_source(sid, max_docs=max_docs, cache_dir=cache_dir, recheck_days=recheck_days)
+
+    def _reg_candidates(self, sid: str) -> tuple[list[Candidat], int]:
+        rg = reglementation
+        found: list[Candidat] = []
+        failures = 0
+        pages = 0
+        if sid == rg.SID_JIBAYA:
+            for query, theme in rg.JIBAYA_SEARCHES:
+                for langue in ("fr", "ar"):
+                    pages += 1
+                    try:
+                        res = self._fetch(sid, rg.jibaya_api(langue, query), conditional=False)
+                    except FetchError as exc:
+                        failures += 1
+                        self.alerts.add("info", sid, f"recherche « {query} » ({langue}) : {exc.reason}")
+                        continue
+                    found.extend(rg.parse_jibaya(res.text("utf-8"), langue, query, theme))
+        else:
+            for rub in (r for r in rg.RUBRIQUES if r.source_id == sid):
+                pages += 1
+                try:
+                    res = self._fetch(sid, rub.url, conditional=False)
+                except FetchError as exc:
+                    failures += 1
+                    self.alerts.add("info", sid, f"page {rub.url} : {exc.reason}")
+                    continue
+                parse = rg.parse_cga if sid == rg.SID_CGA else rg.parse_ftusa
+                items = parse(res.text("utf-8"), rub)
+                found.extend(items)
+                self.store.reg_mark_absent(rub.url, {c.url for c in items})
+        if pages and failures == pages:
+            raise FetchError(sid, "aucune page de rubrique n'a pu être lue")
+        return found, failures
+
+    def _reglementation_source(self, sid: str, *, max_docs: int | None, cache_dir: Path | None,
+                               recheck_days: int) -> tuple[int, int, str | None]:
+        store = self.store
+        candidates, _ = self._reg_candidates(sid)
+        known = store.reg_known()
+        changed = 0
+        # un même document peut être lié depuis plusieurs pages : la première occurrence suffit
+        unique: dict[str, Candidat] = {}
+        for c in candidates:
+            unique.setdefault(c.url, c)
+        today = datetime.now(UTC)
+        todo: list[tuple[int, str, Candidat]] = []
+        for c in unique.values():
+            if c.inline:
+                ext = textes.Extraction(langue=c.langue, blocs=textes.structure(c.items or [], c.langue))
+                changed += store.reg_upsert(**self._reg_payload(c, ext, None))
+                continue
+            row = known.get(c.url)
+            if row is None:
+                todo.append((0, "", c))
+                continue
+            age = (today - datetime.fromisoformat(row["date_collecte"])).days
+            if age >= recheck_days:
+                todo.append((1, row["date_collecte"], c))
+            else:
+                store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url)
+        todo.sort(key=lambda t: (t[0], t[1]))
+        for n, (_, _, c) in enumerate(todo):
+            if max_docs is not None and n >= max_docs:
+                store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url) if c.url in known else None
+                continue
+            content, sha = self._reg_download(sid, c, cache_dir)
+            if content is None:
+                if c.url in known:
+                    store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url, checked=True)
+                else:
+                    changed += store.reg_upsert(**self._reg_payload(c, None, None, motif="erreur"))
+                continue
+            row = known.get(c.url)
+            if row is not None and row["sha256"] == sha:
+                store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url, checked=True)
+                continue
+            try:
+                ext = textes.extract_pdf(content)
+            except Exception as exc:  # PDF corrompu ou non pris en charge : listé avec son lien
+                log.warning("lecture impossible de %s : %s", c.url, exc)
+                ext = textes.Extraction(langue=c.langue, lisible=False, motif="erreur")
+            changed += store.reg_upsert(**self._reg_payload(c, ext, sha))
+        return changed, 0, None
+
+    def _reg_download(self, sid: str, c: Candidat, cache_dir: Path | None
+                      ) -> tuple[bytes | None, str | None]:
+        dl = reglementation.download_url(c.url)
+        if dl is None:
+            return None, None
+        if cache_dir is not None:
+            local = cache_dir / Path(dl.split("?")[0]).name
+            if local.exists():
+                data = local.read_bytes()
+                return (data, hashlib.sha256(data).hexdigest()) if data.startswith(b"%PDF") else (None, None)
+        try:
+            res = self._fetch(sid, dl, conditional=True)
+        except FetchError as exc:
+            self.alerts.add("info", sid, f"document {c.url} : {exc.reason}")
+            return None, None
+        if res.not_modified or not res.content.startswith(b"%PDF"):
+            return None, None
+        return res.content, res.sha256
+
+    @staticmethod
+    def _reg_payload(c: Candidat, ext: textes.Extraction | None, sha: str | None,
+                     motif: str | None = None) -> dict[str, Any]:
+        contenu: dict[str, object] | None = None
+        if ext is not None and ext.lisible and ext.blocs:
+            contenu = {
+                "blocs": [b.as_json() for b in ext.blocs],
+                "modificatifs": textes.amendments(ext.blocs, ext.langue),
+            }
+        if sha is None and ext is not None and ext.blocs:
+            sha = hashlib.sha256(json.dumps(contenu, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        return {
+            "url": c.url, "source_id": c.source_id, "page_url": c.page_url, "theme": c.theme,
+            "langue": ext.langue if ext is not None and ext.blocs else c.langue, "titre": c.titre,
+            "date_source": c.date_source, "sha256": sha, "pages": ext.pages if ext is not None else None,
+            "lisible": bool(contenu), "motif": motif or (ext.motif if ext is not None else None) or
+            (None if contenu else "vide"), "contenu": contenu,
+        }
+
     # ------------------------------------------------------------------ passes
     # ------------------------------------------------------------------ CGA : sites officiels et logos
     def logos(self, out_dir: Path | None = None) -> SourceOutcome:
@@ -720,6 +865,8 @@ class PeriodicCollector(Collector):
         self.ftusa()
         self.cga_rapports()
         self.cga_agents()
+        if date.today().weekday() == 0:  # textes réglementaires : une fois par semaine (le lundi)
+            self.reglementation(max_docs=25)
         if date.today().day == 1:  # logos et rapports des sites changent rarement : une fois par mois
             self.logos()
             self.sites_rapports()

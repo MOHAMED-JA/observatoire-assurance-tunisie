@@ -5,12 +5,13 @@ from __future__ import annotations
 import gzip
 import json
 import sqlite3
+import zlib
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from importlib import resources
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 
 from oat import __version__, config
 from oat.catalog import SOURCES
@@ -481,6 +482,62 @@ class Store(_BaseStore):
                   now) for societe, cid, gouv, n in rows])
         self.conn.commit()
         return changed
+
+    # -------------------------------------------------------------- cadre législatif et réglementaire
+    def reg_known(self) -> dict[str, sqlite3.Row]:
+        return {r["url"]: r for r in self.conn.execute(
+            "SELECT url, sha256, date_collecte, lisible, titre, langue FROM reg_textes")}
+
+    def reg_upsert(self, *, url: str, source_id: str, page_url: str, theme: str, langue: str, titre: str,
+                   date_source: str | None, sha256: str | None, pages: int | None, lisible: bool,
+                   motif: str | None, contenu: dict[str, object] | None) -> bool:
+        """Enregistre un document lu ; renvoie True s'il est nouveau ou si son contenu a changé."""
+        packed = zlib.compress(json.dumps(contenu, ensure_ascii=False).encode("utf-8"), 9) if contenu else None
+        old = self.conn.execute("SELECT sha256, contenu FROM reg_textes WHERE url=?", (url,)).fetchone()
+        changed = old is None or old["sha256"] != sha256 or (old["contenu"] or b"") != (packed or b"")
+        now = now_iso()
+        self.conn.execute(
+            """INSERT INTO reg_textes(url, source_id, page_url, theme, langue, titre, date_source, sha256, pages,
+               lisible, motif, contenu, present, date_collecte, date_verification)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,1,?,?)
+               ON CONFLICT(url) DO UPDATE SET source_id=excluded.source_id, page_url=excluded.page_url,
+               theme=excluded.theme, langue=excluded.langue, titre=excluded.titre, date_source=excluded.date_source,
+               sha256=excluded.sha256, pages=excluded.pages, lisible=excluded.lisible, motif=excluded.motif,
+               contenu=excluded.contenu, present=1, date_collecte=excluded.date_collecte,
+               date_verification=excluded.date_verification""",
+            (url, source_id, page_url, theme, langue, titre, date_source, sha256, pages, int(lisible), motif, packed,
+             now, now))
+        if changed and old is not None:
+            self.conn.execute(
+                "INSERT INTO audit_log(table_name, operation, avant, apres) VALUES ('reg_textes', 'mise_a_jour', ?, ?)",
+                (json.dumps({"url": url, "sha256": old["sha256"]}), json.dumps({"url": url, "sha256": sha256})))
+        self.conn.commit()
+        return changed
+
+    def reg_seen(self, url: str, *, titre: str, theme: str, page_url: str, checked: bool = False) -> None:
+        """Document toujours listé par la source ; `checked` : relu (inchangé) à ce passage."""
+        now = now_iso()
+        self.conn.execute("UPDATE reg_textes SET present=1, titre=?, theme=?, page_url=?, date_verification=?, "
+                          "date_collecte=CASE WHEN ? THEN ? ELSE date_collecte END WHERE url=?",
+                          (titre, theme, page_url, now, int(checked), now, url))
+        self.conn.commit()
+
+    def reg_mark_absent(self, page_url: str, keep: set[str]) -> int:
+        """Documents d'une page de rubrique lue avec succès qui n'y figurent plus."""
+        rows = [r["url"] for r in self.conn.execute(
+            "SELECT url FROM reg_textes WHERE page_url=? AND present=1", (page_url,)) if r["url"] not in keep]
+        self.conn.executemany("UPDATE reg_textes SET present=0 WHERE url=?", [(u,) for u in rows])
+        self.conn.commit()
+        return len(rows)
+
+    def reg_rows(self) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        for r in self.conn.execute("SELECT * FROM reg_textes WHERE present=1 ORDER BY url"):
+            d = dict(r)
+            blob = d.pop("contenu")
+            d["contenu"] = json.loads(zlib.decompress(blob).decode("utf-8")) if blob else None
+            out.append(d)
+        return out
 
     def raw_content(self, sha256: str) -> bytes | None:
         row = self.conn.execute("SELECT chemin_stockage FROM raw_documents WHERE sha256=?", (sha256,)).fetchone()

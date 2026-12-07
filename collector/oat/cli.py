@@ -28,6 +28,9 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--pdf", help="rapport annuel déjà téléchargé (PDF), pour un rapport hébergé hors du site du CGA")
     a.add_argument("--annee", type=int, help="exercice du rapport (avec --pdf)")
     a.add_argument("--url", help="adresse publique du rapport, citée comme source (avec --pdf)")
+    r = sub.add_parser("reglementation", help="cadre législatif et réglementaire (CGA, FTUSA, jibaya.tn)")
+    r.add_argument("--max", type=int, default=40, help="téléchargements au plus par source (0 = sans limite)")
+    r.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
     sub.add_parser("logos", help="sites officiels (liste de la CGA) et logos des sociétés")
     sub.add_parser("carte", help="régénérer le fond de carte des gouvernorats (web/lib/tunisia-map.json)")
     sub.add_parser("export", help="générer les fichiers JSON publics")
@@ -92,6 +95,20 @@ def main(argv: list[str] | None = None) -> int:
             print(alerts.render())
             export_public(store, config.PUBLIC_DIR)
             return 0 if out.statut != "echec" else 1
+        if args.cmd == "reglementation":
+            client = PoliteClient()
+            alerts = Alerts()
+            try:
+                outs = PeriodicCollector(store, client, alerts).reglementation(
+                    max_docs=args.max or None, cache_dir=Path(args.cache_dir) if args.cache_dir else None)
+            finally:
+                client.close()
+            for out in outs:
+                logging.info("%-22s %s, %d nouveau(x) ou modifié(s) %s", out.source_id, out.statut, out.added,
+                             "; ".join(out.errors))
+            print(alerts.render())
+            export_public(store, config.PUBLIC_DIR)
+            return 0 if all(o.statut != "echec" for o in outs) else 1
         if args.cmd == "logos":
             client = PoliteClient()
             alerts = Alerts()

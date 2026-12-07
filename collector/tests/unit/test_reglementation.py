@@ -1,0 +1,261 @@
+"""Rubrique réglementaire : extraction des textes, repérage des documents, collecte, dédoublonnage et export.
+Pages et PDF réels du CGA, de la FTUSA et de jibaya.tn enregistrés le 07/12/2026 ; seules les lignes de texte
+écrites dans les tests de `structure` sont fabriquées (DEMO-TEST)."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import httpx
+import pytest
+
+from oat import textes
+from oat.alerts import Alerts
+from oat.collect_periodic import PeriodicCollector
+from oat.db import Store
+from oat.export_reglementation import build_reglementation
+from oat.sources import StructureChanged
+from oat.sources import reglementation as rg
+from tests.conftest import read_bytes
+
+FIX = "reglementation/"
+
+
+def _html(name: str) -> str:
+    return read_bytes(FIX + name).decode("utf-8", errors="replace")
+
+
+def _rub(fragment: str, langue: str) -> rg.Rubrique:
+    return next(r for r in rg.RUBRIQUES if fragment in r.url and r.langue == langue)
+
+
+# --- extraction -----------------------------------------------------------------------------------------------
+
+def test_extract_french_pdf() -> None:
+    ext = textes.extract_pdf(read_bytes(FIX + "8.2.2_assurance_incendie.pdf"))
+    assert ext.langue == "fr" and ext.lisible and ext.motif is None and ext.pages == 2
+    assert ext.nb_articles == 9
+    arts = [b for b in ext.blocs if b.t == "a"]
+    # article 29 de la loi de finances 1981, puis les articles 1 à 8 du décret d'application
+    assert [a.num for a in arts] == ["29", "1", "2", "3", "4", "5", "6", "7", "8"]
+    assert "incendie" in ext.plain().lower()
+
+
+def test_extract_arabic_pdf() -> None:
+    ext = textes.extract_pdf(read_bytes(FIX + "Traite_de_Nomination-types_des_agents_d_assurance_AR.pdf"))
+    assert ext.langue == "ar" and ext.lisible
+    assert "التأمين" in ext.plain().replace("ّ", "")
+
+
+def test_arabic_pdf_with_swapped_glyphs_is_refused() -> None:
+    # police mal encodée : « على » rendu « عمى », « الهيئة » rendu « الييئة » ; le texte n'est pas repris
+    ext = textes.extract_pdf(read_bytes(FIX + "reglement_2015-1.pdf"))
+    assert not ext.lisible and ext.motif == "police" and ext.blocs == []
+
+
+def test_quality_gates() -> None:
+    assert textes.year_plausibility("لسنة 1992 و لسنة 2991") == 0.5
+    assert textes.year_plausibility("بدون تاريخ") is None
+    assert textes.arabic_quality("قصير") is None
+    assert textes.arabic_quality(" ".join(["عمى الشركة"] * 60)) == "police"
+    assert textes.arabic_quality(" ".join(["ع ل ى"] * 120)) == "police"
+    assert textes.arabic_quality(" ".join(["على الشركة أن تقدم التصريح"] * 20)) is None
+    assert textes.detect_lang("Le contrat d'assurance") == "fr" and textes.detect_lang("عقد التأمين") == "ar"
+
+
+def test_strip_repeated_headers_and_page_numbers() -> None:
+    words = ["premier", "deuxième", "troisième", "quatrième"]
+    pages = [["Journal officiel", f"Le {w} alinéa.", f"- {i} -"] for i, w in enumerate(words, start=1)]
+    assert textes.strip_repeated(pages) == [f"Le {w} alinéa." for w in words]
+
+
+def test_structure_french() -> None:
+    lines = ["TITRE PREMIER", "Des contrats", "Article premier - Le contrat est conclu.", "Il est écrit.",
+             "Article 2 : (Modifié par la loi n° 2008-8 du 13 février 2008) La prime est due.",
+             "Art 53 LF 2013 sans séparateur reste dans l'article", "Art. 3 bis - Fin."]  # DEMO-TEST
+    blocs = textes.structure([("line", s) for s in lines], "fr")
+    assert [b.as_json() for b in blocs] == [
+        {"t": "h", "x": "TITRE PREMIER — Des contrats", "n": 1},
+        {"t": "a", "x": "Le contrat est conclu.\nIl est écrit.", "num": "1"},
+        {"t": "a", "x": "(Modifié par la loi n° 2008-8 du 13 février 2008) La prime est due.\n"
+                        "Art 53 LF 2013 sans séparateur reste dans l'article", "num": "2"},
+        {"t": "a", "x": "Fin.", "num": "3 bis"},
+    ]
+    assert textes.amendments(blocs, "fr") == [{"type": "loi", "annee": 2008, "numero": 8}]
+    assert textes.toc(blocs) == [{"i": 0, "n": 1, "x": "TITRE PREMIER — Des contrats"}]
+
+
+def test_structure_arabic_ordinals() -> None:
+    lines = ["الباب الأول", "الفصل الأوّل: نص.", "الفصل الحادي عشر - نص آخر.",
+             "الفصل 12 - (نقح بالقانون عدد 37 لسنة 2005) نص."]  # DEMO-TEST
+    blocs = textes.structure([("line", s) for s in lines], "ar")
+    assert [(b.t, b.num) for b in blocs] == [("h", None), ("a", "1"), ("a", "11"), ("a", "12")]
+    assert textes.amendments(blocs, "ar") == [{"type": "loi", "annee": 2005, "numero": 37}]
+
+
+@pytest.mark.parametrize(("title", "langue", "cle"), [
+    ("Décret n° 2002-1210 du 21 mai 2002 relatif aux assurances", "fr", "decret:2002:1210"),
+    ("Loi n°92-24 du 9 mars 1992 portant promulgation du code des assurances", "fr", "loi:1992:24"),
+    ("أمر عدد 1210 لسنة 2002 مؤرخ في 21 ماي 2002", "ar", "decret:2002:1210"),
+    ("Arrêté du ministre des finances du 31 décembre 2015", "fr", "arrete:2015-12-31"),
+    ("Circulaire n° 1/2019", "fr", "circulaire:2019:1"),
+    ("Sans référence", "fr", None),
+])
+def test_parse_reference(title: str, langue: str, cle: str | None) -> None:
+    assert textes.parse_reference(title, langue).cle == cle
+
+
+def test_reference_ignores_visas() -> None:
+    body = "Le ministre des finances,\nVu la loi n° 92-24 du 9 mars 1992,\nArrête :"
+    assert textes.parse_reference("Arrêté du 31 décembre 2015", "fr", body).cle == "arrete:2015-12-31"
+
+
+def test_detect_code() -> None:
+    assert textes.detect_code("Code des assurances") == "assurances"
+    assert textes.detect_code("مجلة التأمين") == "assurances"
+    assert textes.detect_code("Code de l’IRPP et IS 2026") == "irpp_is"
+    assert textes.detect_code("Loi n° 2015-26") is None
+
+
+# --- repérage sur les sites -------------------------------------------------------------------------------------
+
+def test_download_url() -> None:
+    assert rg.download_url("https://drive.google.com/file/d/AbC-1_x/view?usp=sharing") == (
+        "https://drive.usercontent.google.com/download?id=AbC-1_x&export=download&confirm=t")
+    assert rg.download_url("https://www.cga.gov.tn/a/B.PDF") == "https://www.cga.gov.tn/a/B.PDF"
+    assert rg.download_url("https://www.cga.gov.tn/index.php?id=29") is None
+
+
+def test_parse_cga_pages() -> None:
+    fr = rg.parse_cga(_html("cga_29.html"), _rub("id=29", "fr"))
+    ar = rg.parse_cga(_html("cga_29_ar.html"), _rub("id=29", "ar"))
+    assert len(fr) == 15 and len(ar) == 11
+    inc = next(c for c in fr if c.url.endswith("8.2.2_assurance_incendie.pdf"))
+    assert inc.titre == "Assurance incendie obligatoire" and inc.theme == "textes_application" and not inc.inline
+    assert all(c.langue == "ar" and c.source_id == rg.SID_CGA for c in ar)
+
+
+def test_parse_cga_without_content_raises() -> None:
+    with pytest.raises(StructureChanged):
+        rg.parse_cga("<html><body><p>maintenance</p></body></html>", _rub("id=29", "fr"))
+
+
+def test_parse_ftusa_sections() -> None:
+    fr = rg.parse_ftusa(_html("ftusa_cadre-institutionnel_les-decrets.html"), _rub("les-decrets", "fr"))
+    ar = rg.parse_ftusa(_html("ftusa_ar_les-decrets.html"), _rub("les-decrets", "ar"))
+    assert len(fr) == 12 and len(ar) == 10
+    first = fr[0]
+    assert first.inline and first.titre.startswith("Dispositions types des statuts")
+    assert "#" in first.url and first.items and len(first.items) > 10
+    blocs = textes.structure(first.items, "fr")
+    assert any(b.t == "a" for b in blocs)
+    assert ar[1].titre == "المجلس الوطني التأمين"
+
+
+def test_parse_ftusa_title_suffix() -> None:
+    soup_html = "<html><head><title>Les décrets - Ftusa - Ftusa</title></head><body></body></html>"
+    from bs4 import BeautifulSoup
+    assert rg._page_title(BeautifulSoup(soup_html, "lxml")) == "Les décrets"
+
+
+def test_parse_jibaya_keeps_latest_code() -> None:
+    out = rg.parse_jibaya(_html("jibaya_irpp.json"), "fr", "Code de l'IRPP et IS", "fiscalite")
+    assert [(c.titre, c.url) for c in out] == [
+        ("Code de l’IRPP et IS 2026", "https://jibaya.tn/wp-content/uploads/2026/03/Code_IRPP_IS_2026_fr.pdf")]
+    assert out[0].date_source == "2026-09-29"
+    with pytest.raises(StructureChanged):
+        rg.parse_jibaya("{pas du json", "fr", "x", "fiscalite")
+    with pytest.raises(StructureChanged):
+        rg.parse_jibaya('{"code": "rest_no_route"}', "fr", "x", "fiscalite")
+
+
+# --- collecte, base et export -------------------------------------------------------------------------------------
+
+def _handler(calls: list[str]) -> httpx.MockTransport | object:
+    pdfs = {"8.2.2_assurance_incendie.pdf", "Traite_de_Nomination-types_des_agents_d_assurance_AR.pdf"}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(str(request.url))
+        host, path, q = request.url.host, request.url.path, request.url.query.decode()
+        if host == "www.cga.gov.tn" and path == "/index.php" and "id=29" in q:
+            name = "cga_29.html" if "L=0" in q else "cga_29_ar.html"
+            return httpx.Response(200, content=read_bytes(FIX + name), headers={"content-type": "text/html"})
+        if host == "www.cga.gov.tn" and path.rsplit("/", 1)[-1] in pdfs:
+            return httpx.Response(200, content=read_bytes(FIX + path.rsplit("/", 1)[-1]),
+                                  headers={"content-type": "application/pdf"})
+        if host == "www.ftusanet.org" and "les-decrets" in httpx.URL(str(request.url)).path:
+            name = "ftusa_ar_les-decrets.html" if "/ar/" in path else "ftusa_cadre-institutionnel_les-decrets.html"
+            return httpx.Response(200, content=read_bytes(FIX + name), headers={"content-type": "text/html"})
+        if host == "jibaya.tn":
+            return httpx.Response(200, content=b"[]", headers={"content-type": "application/json"})
+        return httpx.Response(404)
+    return handler
+
+
+def test_collect_dedup_and_export(store: Store, make_client, tmp_path: Path,  # type: ignore[no-untyped-def]
+                                  monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(rg, "RUBRIQUES", [r for r in rg.RUBRIQUES if "id=29&" in r.url or "les-decrets" in r.url])
+    calls: list[str] = []
+    alerts = Alerts()
+    pc = PeriodicCollector(store, make_client(_handler(calls)), alerts)
+    outs = pc.reglementation(max_docs=None)
+    assert [o.statut for o in outs] == ["succes", "succes", "rien_de_neuf"]
+    rows = store.reg_rows()
+    by_url = {r["url"]: r for r in rows}
+    inc = by_url["https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.2_assurance_incendie.pdf"]
+    assert inc["lisible"] and inc["pages"] == 2 and inc["sha256"]
+    assert len(inc["contenu"]["blocs"]) >= 9
+    # PDF absents du faux site : listés avec leur lien, sans texte
+    missing = [r for r in rows if r["source_id"] == rg.SID_CGA and not r["lisible"]]
+    assert missing and all(r["motif"] == "erreur" and r["contenu"] is None for r in missing)
+    # textes en ligne de la FTUSA : un document par section
+    assert sum(1 for r in rows if r["source_id"] == rg.SID_FTUSA and "#" in r["url"]) == 22
+
+    # second passage : rien de nouveau, aucun PDF retéléchargé
+    n_pdf = sum(1 for c in calls if c.endswith(".pdf"))
+    calls.clear()
+    pc.reglementation(max_docs=None)
+    assert sum(1 for c in calls if c.endswith(".pdf")) <= n_pdf
+    assert not any(c.endswith("8.2.2_assurance_incendie.pdf") for c in calls)
+
+    data = build_reglementation(store, tmp_path / "textes")
+    assert data["documents"] and set(data) >= {"date_export", "themes", "documents", "codes_manquants", "nb_doublons"}
+    # ni le code des assurances ni celui de l IRPP ne sont servis ici : tous les codes sont signalés manquants
+    assert {c["code"] for c in data["codes_manquants"]} == {"assurances", "irpp_is", "obligations_contrats",
+                                                            "commerce_maritime"}
+    slugs = [d["slug"] for d in data["documents"]]
+    assert len(slugs) == len(set(slugs))
+    files = sorted(p.name for p in (tmp_path / "textes").iterdir())
+    referenced = sorted(Path(v["fichier"]).name for d in data["documents"] for v in d["versions"].values()
+                        if v["fichier"])
+    assert files == referenced
+    one = next(d for d in data["documents"] for v in d["versions"].values() if v["url"].endswith("incendie.pdf"))
+    v = one["versions"]["fr"]
+    blocs = json.loads((tmp_path / "textes" / Path(v["fichier"]).name).read_text("utf-8"))["blocs"]
+    assert v["nb_articles"] == sum(1 for b in blocs if b["t"] == "a") == 9
+    # un texte disparu de la page n'est plus exporté et son fichier est supprimé
+    store.reg_mark_absent(rg.RUBRIQUES[0].url, keep=set())
+    data2 = build_reglementation(store, tmp_path / "textes")
+    assert len(data2["documents"]) < len(data["documents"])
+    assert not (tmp_path / "textes" / Path(v["fichier"]).name).exists()
+
+
+def test_dedup_keeps_most_recent_readable(store: Store, tmp_path: Path) -> None:
+    """Un même décret publié par le CGA et la FTUSA : la version la plus à jour est gardée, l'autre listée."""
+    blocs = [{"t": "a", "x": "Texte.", "num": "1"}]
+    common = {"theme": "textes_application", "langue": "fr", "date_source": None, "pages": 1, "motif": None}
+    store.reg_upsert(url="https://www.cga.gov.tn/a.pdf", source_id=rg.SID_CGA, page_url="https://www.cga.gov.tn/p",
+                     titre="Décret n° 2002-1210 du 21 mai 2002", sha256="a", lisible=True,
+                     contenu={"blocs": blocs, "modificatifs": []}, **common)
+    store.reg_upsert(url="https://www.ftusanet.org/d/#x", source_id=rg.SID_FTUSA, page_url="https://www.ftusanet.org/d/",
+                     titre="Décret n° 2002-1210 du 21 mai 2002", sha256="b", lisible=True,
+                     contenu={"blocs": blocs * 2, "modificatifs": [{"type": "decret", "annee": 2010, "numero": 3}]},
+                     **common)
+    data = build_reglementation(store, tmp_path / "t")
+    [doc] = data["documents"]
+    assert doc["cle"] == "decret:2002:1210" and doc["type"] == "decret"
+    assert doc["versions"]["fr"]["source_id"] == rg.SID_FTUSA
+    assert doc["versions"]["fr"]["version"]["annee"] == 2010
+    assert [(x["source_id"], x["raison"]) for x in doc["doublons"]] == [(rg.SID_CGA, "version_plus_ancienne")]
+    assert data["nb_doublons"] == 1

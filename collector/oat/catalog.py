@@ -57,6 +57,16 @@ SOURCES: list[SourceDef] = [
               "Site officiel donné par la CGA ; pages « rapport annuel », « états financiers » ou « investisseurs »."),
     SourceDef("cga_stats", "CGA : statistiques du marché de l'assurance",
               "https://www.cga.gov.tn/index.php?id=53&L=0", "html", "annuelle"),
+    SourceDef("cga_reglementation", "CGA : cadre légal (code des assurances, textes, circulaires, règlements)",
+              "https://www.cga.gov.tn/index.php?id=28&L=0", "pdf", "hebdomadaire",
+              "Rubrique « Cadre légal » en français et en arabe : PDF du site du CGA ou fichiers publics Google Drive "
+              "liés par le CGA. Texte extrait du PDF ; les PDF numérisés restent consultables en lien."),
+    SourceDef("ftusa_reglementation", "FTUSA : cadre institutionnel, notes communes, conventions et tarifs",
+              "https://www.ftusanet.org/cadre-institutionnel/code-des-assurances/", "html", "hebdomadaire",
+              "Textes publiés en ligne sur le site de la FTUSA (français et arabe) et documents qui y sont liés."),
+    SourceDef("jibaya_codes", "jibaya.tn (ministère des Finances) : code de l'IRPP et de l'IS, notes communes",
+              "https://jibaya.tn/docs/code-de-lirpp-et-is-2026/", "pdf", "hebdomadaire",
+              "Édition la plus récente du code (français et arabe) et notes communes relatives à l'assurance."),
     SourceDef("ftusa_rapport", "FTUSA : rapport annuel du marché",
               "https://www.ftusanet.org/rapports-annuels/", "pdf", "annuelle"),
 ]

@@ -8,11 +8,12 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from oat import __version__
+from oat import __version__, config
 from oat.db import Store, now_iso
 from oat.export_agents import build_agents
 from oat.export_analyse import build_analysis
 from oat.export_obs import build_activity, build_companies, build_market, build_news
+from oat.export_reglementation import build_reglementation
 from oat.models import RATE_SPECS
 
 # Délai au-delà duquel une source sans succès passe à l'orange, selon sa fréquence.
@@ -82,9 +83,14 @@ def build_rates(store: Store) -> dict[str, Any]:
     return out
 
 
-def export_public(store: Store, target: Path, now: datetime | None = None) -> list[Path]:
+def export_public(store: Store, target: Path, now: datetime | None = None,
+                  textes_dir: Path | None = None) -> list[Path]:
+    """`textes_dir` : textes intégraux de la rubrique réglementaire, servis tels quels par le site. Par défaut
+    web/public/textes pour l'export public, un sous-dossier de `target` sinon (tests, essais)."""
     now = now or datetime.now(UTC)
     target.mkdir(parents=True, exist_ok=True)
+    if textes_dir is None:
+        textes_dir = config.TEXTES_DIR if target.resolve() == config.PUBLIC_DIR.resolve() else target / "textes"
     last_run = store.conn.execute(
         "SELECT MAX(fin) AS fin FROM collection_runs WHERE statut IN ('succes','rien_de_neuf','partiel')"
     ).fetchone()["fin"]
@@ -102,6 +108,7 @@ def export_public(store: Store, target: Path, now: datetime | None = None) -> li
         "news.json": build_news(store),
         "analyse.json": build_analysis(store),
         "agents.json": build_agents(store),
+        "reglementation.json": build_reglementation(store, textes_dir, now),
     }
     written = []
     for name, payload in files.items():

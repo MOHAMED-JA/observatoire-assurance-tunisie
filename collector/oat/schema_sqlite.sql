@@ -264,3 +264,23 @@ BEGIN
           json_object('valeur', OLD.valeur, 'est_courante', OLD.est_courante),
           json_object('valeur', NEW.valeur, 'est_courante', NEW.est_courante));
 END;
+
+-- Cadre législatif et réglementaire : un document par adresse (PDF ou section de page). Le texte extrait est
+-- conservé compressé (JSON des blocs) ; `present` = encore listé par la source au dernier passage.
+CREATE TABLE IF NOT EXISTS reg_textes (
+  url TEXT PRIMARY KEY,
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  page_url TEXT NOT NULL,
+  theme TEXT NOT NULL,
+  langue TEXT NOT NULL,
+  titre TEXT NOT NULL,
+  date_source TEXT,                      -- date de mise à jour annoncée par la source, s'il y en a une
+  sha256 TEXT,
+  pages INTEGER,
+  lisible INTEGER NOT NULL DEFAULT 0,
+  motif TEXT,                            -- scan, police, chiffres, partiel, erreur
+  contenu BLOB,                          -- zlib(JSON {blocs, modificatifs, reference})
+  present INTEGER NOT NULL DEFAULT 1,
+  date_collecte TEXT NOT NULL,           -- dernière lecture du document
+  date_verification TEXT NOT NULL        -- dernier passage où la source le listait
+);

@@ -8,6 +8,7 @@ from oat import cli, config
 def test_cli_export_and_status(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys) -> None:  # type: ignore[no-untyped-def]
     monkeypatch.setattr(config, "DB_PATH", tmp_path / "x.sqlite")
     monkeypatch.setattr(config, "PUBLIC_DIR", tmp_path / "public")
+    monkeypatch.setattr(config, "TEXTES_DIR", tmp_path / "textes")
     import oat.db
     monkeypatch.setattr(oat.db.Store.__init__, "__defaults__", (tmp_path / "x.sqlite", tmp_path / "raw"))
     assert cli.main(["export"]) == 0
@@ -20,6 +21,7 @@ def test_cli_collect(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, make_clien
     from tests.conftest import site_handler
     monkeypatch.setattr(config, "PUBLIC_DIR", tmp_path / "public")
     monkeypatch.setattr(config, "ALERTS_PATH", tmp_path / "alerts.md")
+    monkeypatch.setattr(config, "TEXTES_DIR", tmp_path / "textes")
     import oat.db
     monkeypatch.setattr(oat.db.Store.__init__, "__defaults__", (tmp_path / "x.sqlite", tmp_path / "raw"))
     monkeypatch.setattr(cli, "PoliteClient", lambda: make_client(site_handler()))
@@ -32,4 +34,7 @@ def test_cli_collect(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, make_clien
     assert "**structure**" not in alerts
     # Le faux site de test ne sert ni la Bourse ni le PDF du rapport annuel (annexe des agents).
     rest = alerts.replace("`bvmt` · lecture impossible", "").replace("`cga_agents` · lecture impossible", "")
+    # Le lundi, la collecte réglementaire tourne aussi ; ses pages ne sont pas dans le faux site.
+    rest = "\n".join(line for line in rest.splitlines()
+                     if "_reglementation`" not in line and "jibaya_codes" not in line)
     assert "lecture impossible" not in rest

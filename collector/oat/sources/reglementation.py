@@ -1,0 +1,259 @@
+"""Cadre législatif et réglementaire : textes publiés par le CGA (rubrique « Cadre légal »), par la FTUSA
+(« Cadre institutionnel », notes communes, conventions) et codes fiscaux de jibaya.tn (ministère des Finances).
+
+Ce module repère les documents sur les pages des sources ; l'extraction du texte est dans `oat.textes`. Aucune
+liste de textes n'est écrite ici : seules les pages de rubrique sont connues, leur contenu est lu à chaque passage."""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass, field
+from typing import Any
+from urllib.parse import quote, unquote, urljoin, urlsplit
+
+from bs4 import BeautifulSoup, Tag
+
+from oat import textes
+from oat.sources import StructureChanged
+
+SID_CGA = "cga_reglementation"
+SID_FTUSA = "ftusa_reglementation"
+SID_JIBAYA = "jibaya_codes"
+
+CGA_BASE = "https://www.cga.gov.tn/"
+FTUSA_BASE = "https://www.ftusanet.org/"
+JIBAYA_BASE = "https://jibaya.tn/"
+_FTUSA_AR_CADRE = "ar/الإطار-التشريعي/"
+
+# Thèmes (rubriques du site) : clé → (libellé FR, libellé AR)
+THEMES: dict[str, tuple[str, str]] = {
+    "code_assurances": ("Code des assurances", "مجلة التأمين"),
+    "textes_application": ("Lois, décrets et arrêtés", "القوانين والأوامر والقرارات"),
+    "circulaires": ("Circulaires", "المناشير"),
+    "cga": ("Règlements et décisions du CGA", "تراتيب وقرارات الهيئة العامة للتأمين"),
+    "mutuelles": ("Mutuelles", "التعاونيات"),
+    "normes_comptables": ("Normes comptables", "المعايير المحاسبية"),
+    "fiscalite": ("Fiscalité", "الجباية"),
+    "lbaft": ("Lutte contre le blanchiment (LBA/FT)", "مكافحة غسل الأموال وتمويل الإرهاب"),
+    "acces_information": ("Accès à l'information", "النفاذ إلى المعلومة"),
+    "deontologie": ("Déontologie des intermédiaires", "قواعد أخلاقيات المهنة"),
+    "conventions": ("Conventions et accords", "الاتفاقيات"),
+    "tarifs": ("Tarifs et bonus-malus", "التعريفات ونظام المكافأة"),
+}
+
+
+@dataclass(frozen=True)
+class Rubrique:
+    source_id: str
+    url: str
+    langue: str
+    theme: str
+    mode: str  # « liens » (documents liés), « page » (la page est un seul texte), « sections » (un texte par titre)
+
+
+def _cga(page_id: int, theme: str) -> list[Rubrique]:
+    return [Rubrique(SID_CGA, f"{CGA_BASE}index.php?id={page_id}&L={i}", lang, theme, "liens")
+            for i, lang in ((0, "fr"), (1, "ar"))]
+
+
+def _ftusa(path_fr: str, path_ar: str, theme: str, mode: str) -> list[Rubrique]:
+    return [Rubrique(SID_FTUSA, FTUSA_BASE + quote(path_fr, safe="/-"), "fr", theme, mode),
+            Rubrique(SID_FTUSA, FTUSA_BASE + quote(path_ar, safe="/-"), "ar", theme, mode)]
+
+
+RUBRIQUES: list[Rubrique] = [
+    *_cga(28, "code_assurances"), *_cga(29, "textes_application"), *_cga(30, "circulaires"),
+    *_cga(31, "mutuelles"), *_cga(32, "fiscalite"), *_cga(33, "cga"), *_cga(222, "lbaft"),
+    *_cga(234, "acces_information"), *_cga(273, "deontologie"), *_cga(274, "deontologie"),
+    *_ftusa("cadre-institutionnel/code-des-assurances/", _FTUSA_AR_CADRE + "code-des-assurances/",
+            "code_assurances", "page"),
+    *_ftusa("cadre-institutionnel/les-decrets/", _FTUSA_AR_CADRE + "les-decrets/", "textes_application", "sections"),
+    *_ftusa("cadre-institutionnel/les-arretes/", _FTUSA_AR_CADRE + "les-arretes/", "textes_application", "sections"),
+    *_ftusa("cadre-institutionnel/les-textes-legislatifs-et-reglementaires/",
+            _FTUSA_AR_CADRE + "les-textes-legislatifs-et-reglementaires/", "textes_application", "sections"),
+    *_ftusa("notes-communes/", "ar/notes-communes/", "fiscalite", "liens"),
+    *_ftusa("conventions-et-accords/", "ar/الإتفاقيات/", "conventions", "liens"),
+    *_ftusa("tarifs/", "ar/تعريفات-التأمين/", "tarifs", "liens"),
+    *_ftusa("bonus-malus/", "ar/نظام-المكافاة/", "tarifs", "liens"),
+]
+
+# jibaya.tn (WordPress) : recherche des documents ; le code le plus récent est choisi d'après l'année du titre.
+JIBAYA_SEARCHES: list[tuple[str, str]] = [
+    ("Code de l'IRPP et IS", "fiscalite"),
+    ("assurance", "fiscalite"),  # notes communes du ministère des Finances sur l'assurance
+]
+
+
+@dataclass
+class Candidat:
+    """Un document repéré sur une page de rubrique."""
+
+    source_id: str
+    page_url: str
+    theme: str
+    langue: str
+    titre: str
+    url: str  # adresse publique du document (PDF) ou de la page avec ancre (texte en ligne)
+    items: list[tuple[str, str]] | None = None  # texte en ligne (HTML), déjà découpé
+    date_source: str | None = None  # date de mise à jour donnée par la source (jibaya)
+    extra: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def inline(self) -> bool:
+        return self.items is not None
+
+
+_DRIVE = re.compile(r"https?://drive\.google\.com/file/d/([\w-]+)")
+
+
+def download_url(url: str) -> str | None:
+    """Adresse de téléchargement : PDF direct, ou fichier public Google Drive (lien de téléchargement)."""
+    m = _DRIVE.match(url)
+    if m:
+        return f"https://drive.usercontent.google.com/download?id={m.group(1)}&export=download&confirm=t"
+    if urlsplit(url).path.lower().endswith(".pdf"):
+        return url
+    return None
+
+
+def _text(el: Tag | None) -> str:
+    return re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip() if el is not None else ""
+
+
+def _page_title(soup: BeautifulSoup) -> str:
+    t = _text(soup.title)
+    t = re.sub(r"^\s*CGA\s*:\s*", "", t)
+    suffix = r"\s*[-–|]\s*(FTUSA|Fédération Tunisienne des Sociétés d.Assurances|الجامعة التونسية.*)$"
+    while True:
+        t2 = re.sub(suffix, "", t, flags=re.I)
+        if t2 == t:
+            return t
+        t = t2
+
+
+def _title_from_file(url: str) -> str:
+    name = unquote(urlsplit(url).path.rsplit("/", 1)[-1])
+    name = re.sub(r"\.pdf$", "", name, flags=re.I)
+    return re.sub(r"[_]+", " ", name).strip()
+
+
+def _link_title(a: Tag) -> str:
+    """Intitulé d'un lien : son texte ; à défaut, le texte du paragraphe qui le porte."""
+    t = _text(a)
+    if len(t) >= 6:
+        return t
+    parent = a.find_parent(["p", "li", "td"])
+    pt = _text(parent)
+    return pt if len(pt) >= 6 and len(pt) < 400 else t
+
+
+def parse_cga(html: str, rub: Rubrique) -> list[Candidat]:
+    soup = BeautifulSoup(html, "lxml")
+    box = soup.find(id="content-left-column-ar" if rub.langue == "ar" else "content-left-column")
+    if not isinstance(box, Tag):
+        box = soup.find(id=re.compile(r"^content-left-column"))
+    if not isinstance(box, Tag):
+        raise StructureChanged(SID_CGA, f"zone de contenu absente : {rub.url}")
+    page_title = _page_title(soup)
+    found: dict[str, Candidat] = {}
+    for a in box.find_all("a", href=True):
+        href = str(a["href"]).strip()
+        url = urljoin(rub.url, href)
+        if download_url(url) is None or "index.php" in url:
+            continue
+        titre = _link_title(a)
+        if url in found:
+            if len(titre) > len(found[url].titre):
+                found[url].titre = titre
+            continue
+        found[url] = Candidat(SID_CGA, rub.url, rub.theme, rub.langue, titre, url)
+    for c in found.values():
+        if len(c.titre) < 6 or c.titre.upper() in ("CGA", "ICI", "LIEN"):
+            c.titre = page_title if len(found) == 1 else _title_from_file(c.url)
+    return list(found.values())
+
+
+def _ftusa_content(soup: BeautifulSoup, url: str) -> Tag:
+    box = soup.select_one("section.interne div.content")
+    if box is None:
+        raise StructureChanged(SID_FTUSA, f"zone de contenu absente : {url}")
+    for junk in box.select(".addtoany_share_save_container, script, style, form"):
+        junk.decompose()
+    return box
+
+
+def _slug_anchor(s: str) -> str:
+    return re.sub(r"[^\w]+", "-", textes._clean(s).lower(), flags=re.U).strip("-")[:80]
+
+
+def parse_ftusa(html: str, rub: Rubrique) -> list[Candidat]:
+    soup = BeautifulSoup(html, "lxml")
+    box = _ftusa_content(soup, rub.url)
+    page_title = _page_title(soup)
+    out: list[Candidat] = []
+    # documents liés (PDF) — conventions, tarifs, notes communes, annexes des arrêtés
+    seen: set[str] = set()
+    for a in box.find_all("a", href=True):
+        url = urljoin(rub.url, str(a["href"]).strip())
+        url = re.sub(r"\?phpMyAdmin=.*$", "", url)
+        if download_url(url) is None or url in seen:
+            continue
+        seen.add(url)
+        out.append(Candidat(SID_FTUSA, rub.url, rub.theme, rub.langue, _link_title(a) or _title_from_file(url), url))
+    if rub.mode == "liens":
+        return out
+    items = textes.html_items(box)
+    if rub.mode == "page":
+        if len(items) < 5:
+            raise StructureChanged(SID_FTUSA, f"texte absent : {rub.url}")
+        out.append(Candidat(SID_FTUSA, rub.url, rub.theme, rub.langue, page_title, rub.url, items=items))
+        return out
+    # « sections » : un texte par titre du plus haut niveau employé dans la page
+    top = "h1" if any(k == "h1" for k, _ in items) else "h2"
+    current: Candidat | None = None
+    for kind, s in items:
+        if kind == top and not textes.article_header(s, rub.langue):
+            current = Candidat(SID_FTUSA, rub.url, rub.theme, rub.langue, s, f"{rub.url}#{_slug_anchor(s)}", items=[])
+            out.append(current)
+            continue
+        if current is not None and current.items is not None:
+            current.items.append((kind, s))
+    return [c for c in out if not c.inline or (c.items and len(c.items) >= 2)]
+
+
+def jibaya_api(langue: str, query: str) -> str:
+    prefix = "ar/" if langue == "ar" else ""
+    return (f"{JIBAYA_BASE}{prefix}wp-json/wp/v2/docs?search={quote(query)}&per_page=50"
+            "&_fields=id,slug,title,modified,link,content")
+
+
+def parse_jibaya(payload: str, langue: str, query: str, theme: str) -> list[Candidat]:
+    """Réponse de l'API WordPress de jibaya.tn : documents et lien du PDF dans leur contenu."""
+    try:
+        docs = json.loads(payload)
+    except json.JSONDecodeError as exc:
+        raise StructureChanged(SID_JIBAYA, f"réponse illisible pour « {query} »") from exc
+    if not isinstance(docs, list):
+        raise StructureChanged(SID_JIBAYA, f"réponse inattendue pour « {query} »")
+    out: list[Candidat] = []
+    codes: list[tuple[int, Candidat]] = []
+    for d in docs:
+        title = BeautifulSoup(d.get("title", {}).get("rendered", ""), "lxml").get_text(" ", strip=True)
+        content = d.get("content", {}).get("rendered", "")
+        pdfs = re.findall(r"https?://[^\"'\s<>]+\.pdf", content)
+        if not pdfs:
+            continue
+        slug = d.get("slug", "")
+        c = Candidat(SID_JIBAYA, d.get("link") or f"{JIBAYA_BASE}docs/{slug}/", theme, langue, title, pdfs[0],
+                     date_source=(d.get("modified") or "")[:10] or None, extra={"slug": slug})
+        if slug.startswith(("code-de-lirpp", "code-irpp", "code-dirpp", "code_irpp")):
+            year = re.search(r"(20\d{2})", slug)
+            if year:
+                codes.append((int(year.group(1)), c))
+            continue
+        if "note-commune" in slug and re.search(r"assurance", title + " " + content[:4000], re.I):
+            out.append(c)
+    if codes:
+        out.append(max(codes, key=lambda t: t[0])[1])  # édition la plus récente du code
+    return out
