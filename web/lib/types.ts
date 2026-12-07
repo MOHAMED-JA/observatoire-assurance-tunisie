@@ -141,3 +141,35 @@ export interface NewsItem {
   /** Société concernée (rapports annuels publiés au CMF). */
   company_id: number | null;
 }
+
+/** analyse.json : postes lus dans les états financiers (NCT 26, CMF) et ratios du cours d'analyse financière. */
+export interface AnalysisPoste { fr: string; ar: string; definition: string }
+export interface AnalysisRatio {
+  code: string; fr: string; ar: string; cible: string | null; groupe: string;
+  numerateur: string[]; moins: string[]; denominateur: string[]; coef: string;
+}
+export interface AnalysisExercise {
+  annee: number;
+  url_document: string;
+  date_publication: string | null;
+  date_collecte: string | null;
+  postes: Record<string, { valeur: string; page: number | null }>;
+  /** Ratio en fraction (0,0912 = 9,12 %), null si un poste manque */
+  ratios: Record<string, string | null>;
+}
+export interface AnalysisAggregate { valeur: string | null; societes: number[] }
+export interface StockSheet {
+  company_id: number; isin: string | null; mnemonique: string | null; marche: string | null;
+  compartiment: string | null; mode_cotation: string | null; url: string | null; verifie_le: string | null;
+  /** clé → année → valeur (dinars, ou dinars par action, ou % ou multiple pour les ratios) */
+  series: Record<string, Record<string, string>>;
+  rapprochement: { annee: number; poste: string; bourse: string; etats_financiers: string; ecart: string | null }[];
+}
+export interface Analysis {
+  postes: Record<string, AnalysisPoste>;
+  ratios: AnalysisRatio[];
+  bourse_items: Record<string, { fr: string; ar: string; unite: string }>;
+  societes: { company_id: number; cotee: boolean; exercices: AnalysisExercise[] }[];
+  marche: { annee: number; secteur: Record<string, AnalysisAggregate>; cotees: Record<string, AnalysisAggregate> }[];
+  bourse: StockSheet[];
+}

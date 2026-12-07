@@ -1,7 +1,7 @@
-export const NAV = ["home", "market", "companies", "compare", "stock", "rates", "news"] as const;
+export const NAV = ["home", "market", "companies", "compare", "analysis", "stock", "rates", "news"] as const;
 export type NavKey = (typeof NAV)[number] | "method" | "sources" | "legal";
 export const PATHS: Record<NavKey, string> = {
-  home: "", market: "marche/", companies: "compagnies/", compare: "comparateur/", stock: "bourse/", rates: "taux/",
+  home: "", market: "marche/", companies: "compagnies/", compare: "comparateur/", analysis: "analyse/", stock: "bourse/", rates: "taux/",
   news: "veille/", method: "methodologie/", sources: "sources/", legal: "mentions-legales/",
 };
 

@@ -3,7 +3,7 @@ import { PageTitle } from "@/components/page-title";
 import { Prose } from "@/components/prose";
 import { Card } from "@/components/ui/card";
 import { TBody, TD, TH, THead, TR, Table } from "@/components/ui/table";
-import { getActivity, getMarket, getRates } from "@/lib/data";
+import { getActivity, getAnalysis, getMarket, getRates } from "@/lib/data";
 import type { Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { CMF_BASES, MARKET_BASES } from "@/lib/series";
@@ -22,7 +22,8 @@ function Fr() {
         <li><strong>CMF</strong> (Conseil du marché financier) : indicateurs d&apos;activité trimestriels publiés par les sociétés d&apos;assurance faisant appel public à l&apos;épargne — lus dans les PDF officiels.</li>
         <li><strong>CGA</strong> (Comité général des assurances) : statistiques annuelles du marché et primes par société.</li>
         <li><strong>FTUSA</strong> : rapports annuels du marché (veille ; servent au recoupement).</li>
-        <li><strong>BVMT</strong> : cours de Bourse — non disponibles (site inaccessible depuis l&apos;étranger), testé à chaque collecte.</li>
+        <li><strong>CMF, états financiers</strong> : bilans et états de résultat annuels (norme NCT 26) déposés par les sociétés faisant appel public à l&apos;épargne — base de l&apos;analyse financière.</li>
+        <li><strong>Bourse de Tunis</strong> (tunis-stockexchange.com) : fiches des sociétés cotées (ISIN, marché, chiffres clés, BPA, PER, PBR, rendement du dividende). Les cours en séance ne sont pas repris.</li>
       </ul>
       <p>La collecte s&apos;exécute deux fois par jour, à 06:00 et 18:30 (heure de Tunis). Chaque document lu est archivé (ou son empreinte SHA-256 s&apos;il est volumineux) pour pouvoir rejouer l&apos;extraction.</p>
 
@@ -49,6 +50,15 @@ function Fr() {
         <li><strong>Évolution</strong> = (valeur − valeur précédente) ÷ valeur précédente.</li>
       </ul>
 
+      <h2>Analyse financière (états financiers NCT 26)</h2>
+      <p>Les ratios reprennent le cours d&apos;analyse financière des entreprises d&apos;assurance du cycle CTFA (séances 1 à 8). Les postes sont lus par leur code dans le bilan et les états de résultat (AC, CP, PA, PRNV, CHNV, PRV, CHV, PRNT, CHNT) ; le tableau ci-dessous donne la composition de chaque poste et de chaque ratio. Les soldes sont bruts de réassurance, vie et non-vie additionnées, comme dans l&apos;exemple du cours ; le résultat technique est net de réassurance.</p>
+      <ul>
+        <li>Chaque document est contrôlé : total de l&apos;actif = total des capitaux propres et du passif, capitaux propres avant résultat = somme des postes CP1 à CP5, résultat net du bilan = résultat de l&apos;état de résultat, résultat technique de l&apos;état de résultat = somme des états techniques. En cas d&apos;écart, le document est mis en quarantaine et n&apos;est pas publié.</li>
+        <li>Les états scannés (images), rédigés en arabe ou au format non standard ne sont pas lus : leurs ratios restent « non disponibles ».</li>
+        <li>Agrégats du secteur et des sociétés cotées : somme des numérateurs ÷ somme des dénominateurs, sur les sociétés lues (indiquées pour chaque valeur), publié à partir de trois sociétés. Le réassureur est exclu du secteur.</li>
+        <li>La marge de solvabilité et la couverture des provisions techniques sont des approximations publiques : leurs versions réglementaires sont calculées par la CGA sur des éléments non publiés.</li>
+      </ul>
+
       <h2>Limites connues</h2>
       <ul>
         <li>Seules les sociétés qui font appel public à l&apos;épargne publient des indicateurs trimestriels au CMF (8 sociétés depuis 2021).</li>
@@ -69,7 +79,8 @@ function Ar() {
         <li><strong>هيئة السوق المالية</strong>: المؤشرات الثلاثية لنشاط شركات التأمين التي تلجأ إلى المساهمة العامة — تُقرأ من الوثائق الرسمية بصيغة PDF.</li>
         <li><strong>الهيئة العامة للتأمين</strong>: الإحصائيات السنوية للسوق والأقساط حسب الشركة.</li>
         <li><strong>الجامعة التونسية لشركات التأمين</strong>: التقارير السنوية للسوق (رصد ومقارنة).</li>
-        <li><strong>بورصة تونس</strong>: أسعار البورصة — غير متوفرة (الموقع غير متاح من الخارج)، ويُختبر النفاذ عند كل عملية جمع.</li>
+        <li><strong>هيئة السوق المالية، القوائم المالية</strong>: الموازنات وقوائم النتائج السنوية (المعيار المحاسبي 26) — أساس التحليل المالي.</li>
+        <li><strong>بورصة تونس</strong> (tunis-stockexchange.com): بطاقات الشركات المدرجة (ISIN، السوق، الأرقام الرئيسية، ربح السهم، PER، PBR، عائد الربح الموزع). لا تُعرض الأسعار الآنية.</li>
       </ul>
       <p>يتم الجمع مرتين يوميًا على الساعة 06:00 و18:30 بتوقيت تونس. تُحفظ كل وثيقة مقروءة (أو بصمتها SHA-256 إن كانت كبيرة) لإمكانية إعادة الاستخراج.</p>
 
@@ -96,6 +107,14 @@ function Ar() {
         <li><strong>التطور</strong> = (القيمة − القيمة السابقة) ÷ القيمة السابقة.</li>
       </ul>
 
+      <h2>التحليل المالي (القوائم المالية، المعيار 26)</h2>
+      <p>تعتمد النسب درس التحليل المالي لشركات التأمين (مرحلة CTFA، الحصص 1 إلى 8). تُقرأ البنود برموزها في الموازنة وقوائم النتائج، ويبيّن الجدول أدناه تركيب كل بند وكل نسبة.</p>
+      <ul>
+        <li>تُراقب كل وثيقة: مجموع الأصول = مجموع الأموال الذاتية والخصوم، والنتيجة الصافية في الموازنة = النتيجة في قائمة النتائج. عند وجود فارق توضع الوثيقة في الحجر ولا تُنشر.</li>
+        <li>القوائم الممسوحة ضوئيًا أو المحررة بالعربية أو بصيغة غير معيارية لا تُقرأ، فتبقى نسبها «غير متوفرة».</li>
+        <li>النسب المجمعة: مجموع البسوط ÷ مجموع المقامات للشركات المقروءة، ابتداءً من ثلاث شركات، مع استثناء معيد التأمين من القطاع.</li>
+      </ul>
+
       <h2>حدود معروفة</h2>
       <ul>
         <li>تنشر المؤشرات الثلاثية فقط الشركات التي تلجأ إلى المساهمة العامة (8 شركات منذ 2021).</li>
@@ -112,6 +131,7 @@ export default async function MethodPage({ params }: { params: Promise<{ locale:
   const activity = getActivity();
   const market = getMarket();
   const rates = getRates();
+  const analysis = getAnalysis();
   const defs: { label: string; unit: string; def: string }[] = [
     ...MARKET_BASES.map((b) => market.series[`${b}.total`]).filter((x) => x !== undefined)
       .map((m) => ({ label: d.bases[m.code.split(".")[0]!] ?? m.code, unit: d.unitMDT, def: m.definition })),
@@ -128,6 +148,31 @@ export default async function MethodPage({ params }: { params: Promise<{ locale:
         <Table>
           <THead><TR><TH scope="col">{d.indicator}</TH><TH scope="col">{d.method.unit}</TH><TH scope="col">{d.method.definition}</TH></TR></THead>
           <TBody>{defs.map((x) => <TR key={x.label}><TD className="font-medium">{x.label}</TD><TD>{x.unit}</TD><TD lang="fr" className="text-ink-2">{x.def}</TD></TR>)}</TBody>
+        </Table>
+      </Card>
+      <Card className="mt-8" data-testid="method-analysis">
+        <h2 className="mb-3 text-lg font-semibold">{d.analysis.title}</h2>
+        <Table>
+          <THead><TR><TH scope="col">{d.analysis.ratio}</TH><TH scope="col">{d.method.definition}</TH><TH scope="col">{d.analysis.target}</TH></TR></THead>
+          <TBody>
+            {analysis.ratios.map((r) => (
+              <TR key={r.code}>
+                <TD className="font-medium">{locale === "ar" ? r.ar : r.fr}</TD>
+                <TD lang="fr" className="tabular text-ink-2">
+                  {`(${r.numerateur.join(" + ")}${r.moins.length ? ` − ${r.moins.join(" − ")}` : ""}) ÷ ${r.coef !== "1" ? `${r.coef} × ` : ""}${r.denominateur.join(" + ")}`}
+                </TD>
+                <TD className="tabular">{r.cible ?? "—"}</TD>
+              </TR>
+            ))}
+          </TBody>
+        </Table>
+        <Table className="mt-6">
+          <THead><TR><TH scope="col">{d.analysis.poste}</TH><TH scope="col">{d.analysis.definitionCol}</TH></TR></THead>
+          <TBody>
+            {Object.entries(analysis.postes).map(([k, p]) => (
+              <TR key={k}><TD className="font-medium">{k} · {locale === "ar" ? p.ar : p.fr}</TD><TD lang="fr" className="text-ink-2">{p.definition}</TD></TR>
+            ))}
+          </TBody>
         </Table>
       </Card>
     </>

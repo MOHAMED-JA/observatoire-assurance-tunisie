@@ -12,6 +12,9 @@ const rates = load<Rates>("rates.json");
 const companies = load<Companies>("companies.json");
 const activity = load<Activity>("activity.json");
 const news = load<News>("news.json");
+type Analyse = { societes: { company_id: number; exercices: { annee: number; url_document: string; ratios: Record<string, string | null> }[] }[];
+  bourse: { isin: string | null }[] };
+const analyse = load<Analyse>("analyse.json");
 const star = companies.find((c) => c.cle === "STAR")!;
 const newsYear = (titre: string) => Math.max(0, ...[...titre.matchAll(/\b(19|20)\d{2}\b/g)].map((m) => Number(m[0])));
 const nf = (v: number, digits: number) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
@@ -75,6 +78,18 @@ test("bandeau des logos : toutes les compagnies, liens vers les sites officiels,
   await expect(rail).toContainText(`02 / ${companies.length}`);
   await page.getByTestId("rail-prev").click();
   await expect(rail).toContainText(`01 / ${companies.length}`);
+  // passage de la première à la dernière tuile et retour : le bandeau s'arrête sur la tuile visée
+  // (régression du 07/12/2026 : il balayait toute la liste sans fin)
+  const n = String(companies.length).padStart(2, "0");
+  await page.getByTestId("rail-prev").click();
+  await expect(rail).toContainText(`${n} / ${n}`);
+  await page.waitForTimeout(1200);
+  await expect(rail).toContainText(`${n} / ${n}`);
+  await page.getByTestId("rail-next").click();
+  await page.getByTestId("rail-next").click();
+  await expect(rail).toContainText(`02 / ${n}`);
+  await page.waitForTimeout(1200);
+  await expect(rail).toContainText(`02 / ${n}`);
   await pause.click();
   await expect(pause).toHaveAttribute("aria-pressed", "false");
 });
@@ -156,18 +171,35 @@ test("export CSV et XLSX d'un tableau", async ({ page }) => {
   expect(xlsx.suggestedFilename()).toBe("compagnies.xlsx");
 });
 
-test("bourse : « non disponible » plutôt que des chiffres non vérifiés", async ({ page }) => {
+test("bourse : fiches lues sur le site de la Bourse, pas de cours non vérifiés", async ({ page }) => {
   await page.goto("/fr/bourse/");
-  await expect(page.getByTestId("stock-na")).toContainText("non disponibles");
+  await expect(page.getByTestId("stock-quotes")).toContainText("ne sont pas repris");
+  await expect(page.getByTestId("stock-sheet")).toHaveCount(analyse.bourse.length);
+  const first = analyse.bourse.find((b) => b.isin);
+  if (first) await expect(page.getByText(first.isin!)).toBeVisible();
   const listed = companies.filter((c) => c.cotee);
   await expect(page.getByTestId("stock-listed").getByRole("listitem")).toHaveCount(listed.length);
-  await expect(page.getByTestId("stock-listed")).toContainText(star.nom);
+  await axe(page);
+});
+
+test("analyse financière : ratios d'une société, document source et agrégats", async ({ page }) => {
+  await page.goto("/fr/analyse/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("analyse financière");
+  if (!analyse.societes.some((s) => s.exercices.length)) return;
+  const selected = Number(await page.locator("#an-company").inputValue());
+  const soc = analyse.societes.find((s) => s.company_id === selected)!;
+  const ex = [...soc.exercices].sort((a, b) => b.annee - a.annee)[0]!;
+  await expect(page.getByTestId("analysis-pdf")).toHaveAttribute("href", ex.url_document);
+  const roe = ex.ratios["roe"];
+  const cell = page.getByTestId("ratio-roe").locator("td").nth(1);
+  await expect(cell).toHaveText(roe ? `${nf(Number(roe) * 100, 1)} %` : "non disponible");
+  await expect(page.getByTestId("analysis-market")).toBeVisible();
   await axe(page);
 });
 
 test("toutes les pages répondent sans erreur, dans les deux langues", async ({ page }) => {
   const errors = collectErrors(page);
-  const paths = ["", "marche/", "compagnies/", "comparateur/", "bourse/", "taux/", "veille/", "methodologie/", "sources/", "mentions-legales/"];
+  const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "bourse/", "taux/", "veille/", "methodologie/", "sources/", "mentions-legales/"];
   for (const lang of ["fr", "ar"]) {
     for (const p of paths) {
       const res = await page.goto(`/${lang}/${p}`);
