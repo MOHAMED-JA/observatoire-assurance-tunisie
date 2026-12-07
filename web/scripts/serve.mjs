@@ -9,7 +9,7 @@ const base = (process.env.BASE_PATH ?? "").replace(/\/$/, "");
 const types = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css",
   ".json": "application/json", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain",
-  ".woff2": "font/woff2", ".png": "image/png", ".webmanifest": "application/manifest+json",
+  ".woff2": "font/woff2", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".webmanifest": "application/manifest+json",
 };
 
 createServer(async (req, res) => {

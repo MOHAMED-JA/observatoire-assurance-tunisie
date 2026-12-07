@@ -2,16 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Languages, Menu, Moon, Sun } from "lucide-react";
+import { Languages, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BrandMark } from "./brand";
+import { CommandPalette, type PaletteCompany } from "./command-palette";
 import type { Locale } from "@/lib/format";
 import type { Dict } from "@/lib/i18n";
+import { NAV, PATHS } from "@/lib/nav";
 import { cn } from "@/lib/utils";
-
-const NAV = ["home", "market", "companies", "compare", "stock", "rates", "news"] as const;
-const PATHS: Record<(typeof NAV)[number], string> = {
-  home: "", market: "marche/", companies: "compagnies/", compare: "comparateur/", stock: "bourse/", rates: "taux/",
-  news: "veille/",
-};
 
 function toggleTheme() {
   const root = document.documentElement;
@@ -21,49 +19,83 @@ function toggleTheme() {
   try { localStorage.setItem("theme", next); } catch { /* stockage indisponible : choix non mémorisé */ }
 }
 
-export function SiteHeader({ locale, d }: { locale: Locale; d: Pick<Dict, "nav" | "site" | "siteShort" | "menu" | "language" | "languageLabel" | "theme"> }) {
+type HeaderDict = Pick<Dict, "nav" | "site" | "siteShort" | "menu" | "language" | "languageLabel" | "theme" | "ui">;
+
+export function SiteHeader({ locale, d, companies }: { locale: Locale; d: HeaderDict; companies: PaletteCompany[] }) {
   const pathname = usePathname() ?? `/${locale}/`;
   const other: Locale = locale === "fr" ? "ar" : "fr";
   // Le chemin courant sans le basePath ni la langue
   const rest = pathname.replace(/^.*?\/(fr|ar)(\/|$)/, "");
-  const links = NAV.map((k) => {
-    const href = `/${locale}/${PATHS[k]}`;
-    const active = k === "home" ? rest === "" : rest.startsWith(PATHS[k]);
-    return (
-      <Link key={k} href={href} aria-current={active ? "page" : undefined}
-        className={cn("rounded-md px-2.5 py-1.5 text-sm hover:bg-surface-2", active ? "font-semibold text-ink" : "text-ink-2")}>
-        {d.nav[k]}
-      </Link>
-    );
-  });
+  const [openFor, setOpenFor] = useState<string | null>(null);
+  const open = openFor === pathname; // le menu mobile se referme dès qu'on change de page
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPaletteOpen((v) => !v); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey); };
+  }, []);
+
+  const isActive = (k: (typeof NAV)[number]) => (k === "home" ? rest === "" : rest.startsWith(PATHS[k]));
+  const link = (k: (typeof NAV)[number], mobile = false) => (
+    <Link key={k} href={`/${locale}/${PATHS[k]}`} aria-current={isActive(k) ? "page" : undefined}
+      className={cn("whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors",
+        mobile && "rounded-lg px-3 py-2.5 text-base",
+        isActive(k) ? "bg-accent-soft font-medium text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink")}>
+      {d.nav[k]}
+    </Link>
+  );
+
   return (
-    <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
-        <Link href={`/${locale}/`} className="flex items-center gap-2 font-semibold">
-          <span aria-hidden className="grid h-8 w-8 place-items-center rounded-lg bg-accent text-accent-ink text-sm">OA</span>
-          <span className="hidden sm:inline">{d.site}</span>
-          <span className="sm:hidden">{d.siteShort}</span>
+    <header className={cn("sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300",
+      scrolled ? "border-line bg-surface/85 shadow-panel backdrop-blur-xl" : "border-transparent bg-page/70 backdrop-blur-md")}>
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
+        <Link href={`/${locale}/`} className="flex items-center gap-3 rounded-lg">
+          <BrandMark />
+          <span className="sr-only font-display text-[15px] font-medium leading-tight tracking-tight sm:not-sr-only xl:sr-only 2xl:not-sr-only">{d.site}</span>
+          <span aria-hidden className="font-display text-sm font-medium tracking-tight sm:hidden">{d.siteShort}</span>
         </Link>
-        <nav aria-label={d.menu} className="ms-4 hidden flex-wrap gap-1 lg:flex">{links}</nav>
+        <nav aria-label={d.menu} className="ms-4 hidden items-center gap-0.5 xl:flex">{NAV.map((k) => link(k))}</nav>
         <div className="ms-auto flex items-center gap-1">
+          <button type="button" onClick={() => setPaletteOpen(true)} data-testid="search-open"
+            className="hidden h-9 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface px-3 text-sm text-ink-2 transition-colors hover:border-accent hover:text-ink md:inline-flex cursor-pointer">
+            <Search size={15} aria-hidden /><span className="xl:hidden 2xl:inline">{d.ui.search}</span>
+            <kbd className="whitespace-nowrap rounded border border-line bg-surface-2 px-1.5 font-sans text-[11px]">Ctrl K</kbd>
+          </button>
+          <button type="button" onClick={() => setPaletteOpen(true)} aria-label={d.ui.search} title={d.ui.search}
+            className="grid h-9 w-9 place-items-center rounded-full hover:bg-surface-2 md:hidden cursor-pointer">
+            <Search size={17} aria-hidden />
+          </button>
           <Link href={`/${other}/${rest}`} hrefLang={other} lang={other} title={d.languageLabel}
-            className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-sm hover:bg-surface-2" data-testid="lang-switch">
+            className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm hover:bg-surface-2" data-testid="lang-switch">
             <Languages size={16} aria-hidden />{d.language}
           </Link>
           <button type="button" onClick={toggleTheme} aria-label={d.theme.toggle} title={d.theme.toggle}
-            className="grid h-9 w-9 place-items-center rounded-md hover:bg-surface-2 cursor-pointer">
+            className="grid h-9 w-9 place-items-center rounded-full hover:bg-surface-2 cursor-pointer">
             <Moon size={16} className="dark:hidden" aria-hidden /><Sun size={16} className="hidden dark:block" aria-hidden />
           </button>
-          <details className="relative lg:hidden">
-            <summary className="grid h-9 w-9 cursor-pointer list-none place-items-center rounded-md hover:bg-surface-2" aria-label={d.menu}>
-              <Menu size={18} aria-hidden />
-            </summary>
-            <nav aria-label={d.menu} className="absolute end-0 z-20 mt-2 flex w-56 flex-col rounded-lg border border-line bg-surface p-2 shadow-lg">
-              {links}
-            </nav>
-          </details>
+          <button type="button" onClick={() => setOpenFor(open ? null : pathname)} aria-expanded={open}
+            aria-controls="menu-mobile" aria-label={d.menu}
+            className="grid h-9 w-9 place-items-center rounded-full hover:bg-surface-2 xl:hidden cursor-pointer">
+            {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
+          </button>
         </div>
       </div>
+      {open && (
+        <nav id="menu-mobile" aria-label={d.menu} className="pop-in border-t border-line bg-surface px-4 py-3 xl:hidden">
+          <div className="mx-auto grid max-w-7xl gap-1 sm:grid-cols-2">{NAV.map((k) => link(k, true))}</div>
+        </nav>
+      )}
+      {paletteOpen && (
+        <CommandPalette locale={locale} onClose={() => setPaletteOpen(false)} companies={companies}
+          d={{ nav: d.nav, ui: d.ui }} />
+      )}
     </header>
   );
 }
