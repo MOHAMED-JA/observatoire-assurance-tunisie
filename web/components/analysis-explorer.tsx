@@ -1,13 +1,19 @@
 "use client";
 
-import { ChevronDown, CircleCheck, CircleX, ExternalLink } from "lucide-react";
-import { useMemo, useState } from "react";
+import { BarChart3, ChevronDown, CircleCheck, CircleX, ExternalLink, Gauge, GitFork, LayoutGrid, ListOrdered, Scale,
+  ScatterChart, Shield, TrendingUp, Users } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { DupontTree, GapAnalysis, PilotageBoard, SectorCompare, type Cession } from "./analysis-company";
+import { ScatterView, SectorDashboard, TechFinView } from "./analysis-market";
 import { CompanyLogo } from "./company-logo";
 import { RatioCard } from "./ratio-card";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { ViewPanel, ViewTabs } from "./view-tabs";
 import { Select } from "./ui/select";
 import { TBody, TD, TH, THead, TR, Table } from "./ui/table";
 import { GROUPS, fmtMDT, fmtRatio, meetsTarget, pageUrl } from "@/lib/analysis";
+import { defaultYear } from "@/lib/analysis-tools";
+import { getToolsDict } from "@/lib/i18n-analysis";
 import { fmtDate, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { GROUP_PLAIN, POSTE_PLAIN, tr } from "@/lib/ratio-guide";
@@ -18,11 +24,22 @@ export interface AnalysisCompany { id: number; nom: string; cle: string; logo: s
 
 const na = (v: string | null, locale: Locale) => v ?? getDict(locale).na;
 
-export function AnalysisExplorer({ locale, data, companies }: {
-  locale: Locale; data: Analysis; companies: AnalysisCompany[];
+const COMPANY_VIEWS = ["ratios", "pilotage", "dupont", "secteur", "ecarts"] as const;
+const MARKET_VIEWS = ["classement", "tableau", "croissance", "solvabilite", "technique"] as const;
+type CompanyView = (typeof COMPANY_VIEWS)[number];
+type MarketView = (typeof MARKET_VIEWS)[number];
+const COMPANY_ICONS = { ratios: LayoutGrid, pilotage: Gauge, dupont: GitFork, secteur: Users, ecarts: Scale };
+const MARKET_ICONS = { classement: ListOrdered, tableau: BarChart3, croissance: TrendingUp, solvabilite: Shield, technique: ScatterChart };
+
+export function AnalysisExplorer({ locale, data, companies, cession }: {
+  locale: Locale; data: Analysis; companies: AnalysisCompany[]; cession: Cession;
 }) {
   const d = getDict(locale);
   const a = d.analysis;
+  const tt = getToolsDict(locale);
+  const companyRef = useRef<HTMLElement>(null);
+  const [view, setView] = useState<CompanyView>("ratios");
+  const [mView, setMView] = useState<MarketView>("classement");
   const byId = useMemo(() => new Map(companies.map((c) => [c.id, c])), [companies]);
   const withData = data.societes.filter((s) => s.exercices.length && byId.has(s.company_id))
     .sort((x, y) => byId.get(x.company_id)!.nom.localeCompare(byId.get(y.company_id)!.nom, "fr"));
@@ -32,12 +49,22 @@ export function AnalysisExplorer({ locale, data, companies }: {
   const years = societe ? societe.exercices.map((e) => e.annee).sort((x, y) => y - x) : [];
   const [year, setYear] = useState<number | undefined>(years[0]);
   const ex = societe?.exercices.find((e) => e.annee === year) ?? societe?.exercices.at(-1);
+  const prev = ex ? societe?.exercices.find((e) => e.annee === ex.annee - 1) : undefined;
   const marketYear = data.marche.find((m) => m.annee === ex?.annee);
 
   const marketYears = data.marche.map((m) => m.annee).sort((x, y) => y - x);
   const [group, setGroup] = useState<(typeof GROUPS)[number]>("roe");
   const [ratioCode, setRatioCode] = useState("roe");
-  const [rankYear, setRankYear] = useState<number | undefined>(marketYears[0]);
+  const [rankYear, setRankYear] = useState<number | undefined>(() =>
+    defaultYear(data.marche.map((m) => ({ annee: m.annee, n: data.societes.filter((s) => s.exercices.some((e) => e.annee === m.annee)).length }))) ?? marketYears[0]);
+  const marketCompanies = useMemo(() => new Map(companies.map((c) => [c.id, { id: c.id, nom: c.nom, cle: c.cle }])), [companies]);
+  const openCompany = (id: number, y = rankYear) => {
+    setCid(id);
+    const ys = withData.find((s) => s.company_id === id)?.exercices.map((x) => x.annee) ?? [];
+    setYear(y !== undefined && ys.includes(y) ? y : Math.max(...ys));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    companyRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
   const ratio = data.ratios.find((r) => r.code === ratioCode) ?? data.ratios[0]!;
   const ranking = withData
     .map((s) => ({ s, v: toNumber(s.exercices.find((e) => e.annee === rankYear)?.ratios[ratio.code]) }))
@@ -61,7 +88,7 @@ export function AnalysisExplorer({ locale, data, companies }: {
           ))}
         </ol>
       </section>
-      <Card data-testid="analysis-company">
+      <Card data-testid="analysis-company" ref={companyRef} className="scroll-mt-24">
         <CardHeader>
           <CardTitle>{a.byCompany}</CardTitle>
         </CardHeader>
@@ -95,6 +122,20 @@ export function AnalysisExplorer({ locale, data, companies }: {
 
         {ex && societe && (
           <div className="mt-6">
+            <ViewTabs id="cv" label={tt.companyViews} value={view} locale={locale} onChange={setView}
+              options={COMPANY_VIEWS.map((v) => ({ value: v, label: tt.views[v], icon: COMPANY_ICONS[v] }))} />
+          </div>
+        )}
+        {ex && societe && view !== "ratios" && (
+          <ViewPanel id="cv" value={view} hint={tt.viewHints[view]}>
+            {view === "pilotage" && <PilotageBoard locale={locale} data={data} ex={ex} prev={prev} cid={societe.company_id} cession={cession} />}
+            {view === "dupont" && <DupontTree locale={locale} data={data} ex={ex} prev={prev} cid={societe.company_id} cession={cession} />}
+            {view === "secteur" && <SectorCompare locale={locale} data={data} ex={ex} prev={prev} cid={societe.company_id} cession={cession} />}
+            {view === "ecarts" && <GapAnalysis locale={locale} data={data} ex={ex} prev={prev} cid={societe.company_id} cession={cession} />}
+          </ViewPanel>
+        )}
+        {ex && societe && view === "ratios" && (
+          <ViewPanel id="cv" value="ratios" hint={tt.viewHints.ratios}>
             <div role="tablist" aria-label={a.families}
               className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden"
               onKeyDown={(e) => {
@@ -123,10 +164,10 @@ export function AnalysisExplorer({ locale, data, companies }: {
                 ))}
               </div>
             </div>
-          </div>
+            {Object.values(ex.ratios).some((v) => v === null) && <p className="mt-4 text-xs text-ink-2">{a.missing}</p>}
+            <p className="mt-2 text-xs text-ink-2">{a.simplified}</p>
+          </ViewPanel>
         )}
-        {ex && Object.values(ex.ratios).some((v) => v === null) && <p className="mt-4 text-xs text-ink-2">{a.missing}</p>}
-        <p className="mt-2 text-xs text-ink-2">{a.simplified}</p>
 
         {ex && (
           <details className="group mt-6 rounded-xl border border-line">
@@ -149,7 +190,8 @@ export function AnalysisExplorer({ locale, data, companies }: {
                         <span className="block text-sm tabular whitespace-nowrap">
                           {v ? `${fmtMDT(v.valeur, locale)} ${d.unitMDT}` : d.na}
                         </span>
-                        {v && (
+                        {v && k === "CA_1" && <span className="text-xs text-ink-2">{ex.annee - 1}</span>}
+                        {v && k !== "CA_1" && (
                           <a href={pageUrl(ex.url_document, v.page)} target="_blank" rel="noopener"
                             className="inline-flex min-h-6 items-center text-xs text-accent hover:underline">
                             {d.page} {v.page ?? "?"}
@@ -170,18 +212,33 @@ export function AnalysisExplorer({ locale, data, companies }: {
           <CardTitle>{a.market}</CardTitle>
           <CardDescription>{a.marketNote}</CardDescription>
         </CardHeader>
-        <div className="mt-3 flex flex-wrap items-end gap-4">
-          <Select id="an-ratio" label={a.ratio} value={ratio.code} onChange={(e) => setRatioCode(e.target.value)}>
-            {data.ratios.map((r) => <option key={r.code} value={r.code}>{label(r)}</option>)}
-          </Select>
-          {ratio.cible && <span className="pb-2 text-sm text-ink-2">{a.target} : <span className="tabular">{ratio.cible}</span></span>}
-        </div>
+        <ViewTabs id="mv" label={tt.marketViews} value={mView} locale={locale} onChange={setMView}
+          options={MARKET_VIEWS.map((v) => ({ value: v, label: tt.mviews[v], icon: MARKET_ICONS[v] }))} />
         <div className="mt-4 flex flex-wrap items-end gap-4">
-          <h3 className="text-sm font-semibold">{t(a.ranking, { annee: rankYear ?? "" })}</h3>
           <Select id="an-rank-year" label={a.exercise} value={rankYear} onChange={(e) => setRankYear(Number(e.target.value))}>
-            {marketYears.map((y) => <option key={y} value={y}>{y}</option>)}
+            {marketYears.map((y) => <option key={y} value={y}>{y} · {t(a.coverage, { n: data.societes.filter((s) => s.exercices.some((e) => e.annee === y)).length })}</option>)}
           </Select>
+          {mView === "classement" && (
+            <>
+              <Select id="an-ratio" label={a.ratio} value={ratio.code} onChange={(e) => setRatioCode(e.target.value)}>
+                {data.ratios.map((r) => <option key={r.code} value={r.code}>{label(r)}</option>)}
+              </Select>
+              {ratio.cible && <span className="pb-2 text-sm text-ink-2">{a.target} : <span className="tabular">{ratio.cible}</span></span>}
+            </>
+          )}
         </div>
+        {rankYear !== undefined && mView !== "classement" && (
+          <ViewPanel id="mv" value={mView} hint={tt.mviewHints[mView]}>
+            {mView === "tableau" && <SectorDashboard locale={locale} data={data} year={rankYear} companies={marketCompanies} onOpen={(id) => openCompany(id)} />}
+            {(mView === "croissance" || mView === "solvabilite") && (
+              <ScatterView kind={mView} locale={locale} data={data} year={rankYear} companies={marketCompanies} onOpen={(id) => openCompany(id)} />
+            )}
+            {mView === "technique" && <TechFinView locale={locale} data={data} year={rankYear} companies={marketCompanies} onOpen={(id) => openCompany(id)} />}
+          </ViewPanel>
+        )}
+        {mView === "classement" && (
+        <ViewPanel id="mv" value="classement" hint={tt.mviewHints.classement}>
+        <h3 className="text-sm font-semibold">{t(a.ranking, { annee: rankYear ?? "" })}</h3>
         <ol className="mt-3 space-y-1.5" data-testid="analysis-ranking">
           {ranking.map(({ s, v }, i) => {
             const c = byId.get(s.company_id)!;
@@ -190,7 +247,7 @@ export function AnalysisExplorer({ locale, data, companies }: {
               <li key={s.company_id} className="grid grid-cols-[1.5rem_1fr_auto] items-center gap-x-3 gap-y-1 text-sm sm:grid-cols-[1.5rem_minmax(8rem,14rem)_1fr_6.5rem]">
                 <span className="tabular text-ink-2">{i + 1}</span>
                 <button type="button" className="min-h-6 break-words text-start font-medium leading-tight hover:text-accent cursor-pointer"
-                  onClick={() => { setCid(s.company_id); setYear(rankYear); }}>{c.nom}</button>
+                  onClick={() => openCompany(s.company_id)}>{c.nom}</button>
                 <span className="order-last col-span-3 col-start-1 h-2.5 rounded-full bg-surface-2 sm:order-none sm:col-span-1 sm:col-start-auto" aria-hidden>
                   <span className="block h-2.5 rounded-full bg-accent" style={{ width: `${Math.max(2, (Math.abs(v) / maxAbs) * 100)}%`, opacity: v < 0 ? 0.45 : 1 }} />
                 </span>
@@ -233,6 +290,8 @@ export function AnalysisExplorer({ locale, data, companies }: {
             })}
           </TBody>
         </Table>
+        </ViewPanel>
+        )}
       </Card>
     </div>
   );
