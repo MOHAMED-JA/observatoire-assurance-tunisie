@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Bouclier (assurance) et barres qui montent (observatoire) ; point rouge du drapeau tunisien -->
+  <style>.s{fill:#0a1a3f}@media (prefers-color-scheme:dark){.s{fill:#13285a;stroke:#a9c2ff;stroke-width:2.5}}</style>
+  <path class="s" d="M32 3 L57 12 V30 C57 46 46 56 32 61 C18 56 7 46 7 30 V12 Z"/>
+  <rect x="17" y="34" width="8" height="14" rx="2" fill="#6e9bff"/>
+  <rect x="28" y="26" width="8" height="22" rx="2" fill="#a9c2ff"/>
+  <rect x="39" y="17" width="8" height="31" rx="2" fill="#fff"/>
+  <circle cx="43" cy="12" r="4" fill="#e70013"/>
+</svg>

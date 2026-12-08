@@ -18,9 +18,14 @@ import { getDict, isLocale } from "@/lib/i18n";
 
 export const dynamicParams = false;
 
+// chemin du site sur GitHub Pages (« /observatoire-assurance-tunisie »), vide en local
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
+
+export const viewport = { themeColor: "#0a1a3f" };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -31,6 +36,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: d.tagline,
     robots: { index: true, follow: true },
     metadataBase: new URL(`${SITE_URL}/`),
+    icons: {
+      icon: [{ url: `${BASE}/favicon.svg`, type: "image/svg+xml" }, { url: `${BASE}/favicon-32.png`, sizes: "32x32", type: "image/png" },
+        { url: `${BASE}/favicon-16.png`, sizes: "16x16", type: "image/png" }],
+      shortcut: `${BASE}/favicon.ico`,
+      apple: { url: `${BASE}/apple-touch-icon.png`, sizes: "180x180" },
+    },
+    manifest: `${BASE}/manifest.webmanifest`,
     ...shareMeta(locale, d.site, d.shareDescription, undefined, d.site),
   };
 }

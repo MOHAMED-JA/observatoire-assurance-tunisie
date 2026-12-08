@@ -63,6 +63,12 @@ Chaque valeur exportée porte : source, URL du document, date de publication, da
 - Code des obligations et des contrats et code de commerce maritime : non disponibles en accès libre auprès d'une
   source officielle joignable (voir [docs/SOURCES.md](docs/SOURCES.md), S20–S22).
 
+## Icône du site
+
+Bouclier (assurance) et barres qui montent (observatoire), point rouge du drapeau : `web/public/favicon.svg` (version
+claire et sombre selon le thème du navigateur), déclinée en PNG 16/32 px, `favicon.ico`, icône d'écran d'accueil iPhone
+(180 px) et Android (192 et 512 px, `manifest.webmanifest`).
+
 ## Mesure d'audience
 
 Depuis le 08/12/2026, les pages vues sont comptées par [GoatCounter](https://www.goatcounter.com/) (compte

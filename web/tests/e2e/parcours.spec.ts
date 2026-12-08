@@ -472,3 +472,13 @@ test.describe("compteur indisponible", () => {
     await expect(page.getByTestId("visit-counter")).toContainText("non disponible");
   });
 });
+
+test("icône d'onglet et raccourci d'écran d'accueil servis", async ({ page, request }) => {
+  await page.goto("/fr/");
+  const hrefs = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="manifest"], link[rel="shortcut icon"]')
+    .evaluateAll((ls) => ls.map((l) => l.getAttribute("href")!));
+  expect(hrefs).toEqual(expect.arrayContaining(["/favicon.svg", "/favicon-32.png", "/apple-touch-icon.png", "/manifest.webmanifest"]));
+  for (const h of hrefs) expect((await request.get(h)).status(), h).toBe(200);
+  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  for (const i of manifest.icons) expect((await request.get(`/${i.src}`)).status(), i.src).toBe(200);
+});
