@@ -22,7 +22,7 @@ LTR_CHAR = re.compile(r"[0-9A-Za-zÀ-ɏ]")
 BIDI_MARKS = {"‪", "‫", "‬", "‭", "‮", "‎", "‏", "⁦", "⁧", "⁩"}
 # Version de l'extraction : à augmenter quand elle change, pour que les documents déjà lus soient relus.
 # 2 : filigranes inclinés ignorés (code des assurances du CGA)
-EXTRACTEUR = 2
+EXTRACTEUR = 3
 MIN_CHARS_PAGE = 80  # en dessous, la page est une image (scan) ou vide
 
 MOIS_FR = {"janvier": 1, "fevrier": 2, "février": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6, "juillet": 7,
@@ -408,7 +408,10 @@ def html_items(container: Any) -> list[tuple[str, str]]:
 # ---------------------------------------------------------------------------------------------- structure
 _ART_FR = re.compile(
     r"^(?:article|art\.)\s*(premier|1\s*er|unique|\d+(?:[-.]\d+)*(?:\s*(?:bis|ter|quater|quinquies|sexies|septies|"
-    r"octies|nonies|decies))?)\s*(?:\((?:nouveau|new|modifi[ée])\)\s*)?(?:[-–—:.]+\s*|$)",
+    r"octies|nonies|decies))?)\s*"
+    # « (nouveau) », « (Modifié par la loi n° 2004-3 du 20 janvier 2004) », « (Ajouté par …) »
+    r"(?:\((?:nouveau|nouvelle|new|modifi[ée]|abrog[ée]|ajout[ée]|compl[ée]t[ée]|ins[ée]r[ée]|r[ée]dig[ée])"
+    r"[^()]{0,160}\)\s*)?(?:[-–—:.]+\s*|$)",
     re.I,
 )
 _ORD_UNITS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"]
