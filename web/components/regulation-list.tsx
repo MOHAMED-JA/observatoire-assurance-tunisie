@@ -87,7 +87,10 @@ export function RegulationList({ locale, data }: { locale: Locale; data: Regleme
         {data.codes_manquants.length > 0 && (
           <div className="mt-4 rounded-2xl border border-dashed border-line bg-surface-2 p-4 text-sm text-ink-2" data-testid="reg-missing">
             <p className="font-medium text-ink">{r.missingTitle}</p>
-            <p className="mt-1 leading-relaxed">{t(r.missingText, { list: data.codes_manquants.map((c) => (locale === "fr" ? c.fr.replace(/^Code/, "code") : c.ar)).join(r.and) })}</p>
+            <ul className="mt-1 list-disc ps-5 text-ink">
+              {data.codes_manquants.map((c) => <li key={c.code}>{c[locale]}</li>)}
+            </ul>
+            <p className="mt-1 leading-relaxed">{r.missingText}</p>
           </div>
         )}
       </section>

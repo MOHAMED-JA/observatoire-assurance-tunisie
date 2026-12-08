@@ -361,15 +361,19 @@ test("réglementation : liste filtrable, codes et codes manquants", async ({ pag
   const errors = collectErrors(page);
   await page.goto("/fr/reglementation/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cadre législatif et réglementaire");
-  await expect(page.getByTestId("reg-list").locator("li")).toHaveCount(reg.documents.length);
-  if (reg.codes_manquants.length) await expect(page.getByTestId("reg-missing")).toContainText(reg.codes_manquants[0]!.fr);
+  // les codes sont présentés à part, en tête de page
   const codes = reg.documents.filter((d) => d.type === "code");
+  await expect(page.getByTestId("reg-list").locator("li")).toHaveCount(reg.documents.length - codes.length);
+  if (reg.codes_manquants.length) await expect(page.getByTestId("reg-missing")).toContainText(reg.codes_manquants[0]!.fr);
   if (codes.length) await expect(page.getByTestId("reg-codes").getByRole("link")).toHaveCount(codes.length);
   // filtre par type : seules les circulaires restent, et l'adresse garde le filtre
   const circ = reg.documents.filter((d) => d.type === "circulaire").length;
   if (circ) {
-    await page.getByTestId("reg-type").selectOption("circulaire");
-    await expect(page.getByTestId("reg-list").locator("li")).toHaveCount(circ);
+    // le filtre n'agit qu'une fois la page interactive : on réessaie jusque-là
+    await expect(async () => {
+      await page.getByTestId("reg-type").selectOption("circulaire");
+      await expect(page.getByTestId("reg-list").locator("li")).toHaveCount(circ, { timeout: 1000 });
+    }).toPass();
     await expect(page).toHaveURL(/type=circulaire/);
   }
   await axe(page);
