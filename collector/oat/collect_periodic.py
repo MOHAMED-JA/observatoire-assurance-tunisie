@@ -416,8 +416,9 @@ class PeriodicCollector(Collector):
     def reglementation(self, *, max_docs: int | None = 40, cache_dir: Path | None = None,
                        recheck_days: int = 60) -> list[SourceOutcome]:
         """Textes du CGA, de la FTUSA, de jibaya.tn et du ministère du Transport : pages de rubrique lues à chaque
-        passage, documents nouveaux téléchargés et extraits ; les documents connus sont revérifiés (requête conditionnelle) après
-        `recheck_days` jours. `max_docs` borne le nombre de téléchargements par source et par passage.
+        passage, documents nouveaux téléchargés et extraits ; les documents connus sont revérifiés (requête
+        conditionnelle) après `recheck_days` jours. `max_docs` borne le nombre de téléchargements par source et
+        par passage.
         `cache_dir` : dossier de PDF déjà téléchargés (nom de fichier = dernier segment de l'adresse)."""
         rg = reglementation
         outs: list[SourceOutcome] = []
