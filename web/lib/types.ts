@@ -170,7 +170,11 @@ export interface Analysis {
   ratios: AnalysisRatio[];
   bourse_items: Record<string, { fr: string; ar: string; unite: string }>;
   societes: { company_id: number; cotee: boolean; exercices: AnalysisExercise[] }[];
-  marche: { annee: number; secteur: Record<string, AnalysisAggregate>; cotees: Record<string, AnalysisAggregate> }[];
+  marche: {
+    annee: number; secteur: Record<string, AnalysisAggregate>; cotees: Record<string, AnalysisAggregate>;
+    /** somme de chaque poste sur les sociétés d'assurance directe lues (au moins trois), en dinars */
+    postes_secteur?: Record<string, { valeur: string; societes: number[] }>;
+  }[];
   bourse: StockSheet[];
 }
 
