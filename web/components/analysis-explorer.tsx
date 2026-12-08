@@ -218,7 +218,7 @@ export function AnalysisExplorer({ locale, data, companies }: {
             return (
               <li key={s.company_id} className="grid grid-cols-[1.5rem_1fr_auto] items-center gap-x-3 gap-y-1 text-sm sm:grid-cols-[1.5rem_minmax(8rem,14rem)_1fr_auto]">
                 <span className="tabular text-ink-2">{i + 1}</span>
-                <button type="button" className="min-h-6 truncate text-start font-medium hover:text-accent cursor-pointer"
+                <button type="button" className="min-h-6 break-words text-start font-medium leading-tight hover:text-accent cursor-pointer"
                   onClick={() => { setCid(s.company_id); setYear(rankYear); }}>{c.nom}</button>
                 <span className="order-last col-span-3 col-start-1 h-2.5 rounded-full bg-surface-2 sm:order-none sm:col-span-1 sm:col-start-auto" aria-hidden>
                   <span className="block h-2.5 rounded-full bg-accent" style={{ width: `${Math.max(2, (Math.abs(v) / maxAbs) * 100)}%`, opacity: v < 0 ? 0.45 : 1 }} />

@@ -188,6 +188,10 @@ test("comparateur : toutes les sociétés, jusqu'à 8", async ({ page }) => {
   await page.getByRole("combobox", { name: "Indicateur" }).selectOption("primes_emises");
   await page.getByRole("radio", { name: "Exercice" }).click();
   await expect(page.getByRole("heading", { name: /Exercice/ })).toBeVisible();
+  // classement : noms complets, jamais coupés par des points de suspension
+  const clipped = await page.getByTestId("compare-ranking").locator("li button > span:nth-child(3)").evaluateAll((els) =>
+    els.filter((e) => e.scrollWidth > e.clientWidth + 1 || getComputedStyle(e).textOverflow === "ellipsis").length);
+  expect(clipped).toBe(0);
   await axe(page);
 });
 
@@ -210,6 +214,10 @@ test("bourse : fiches lues sur le site de la Bourse, pas de cours non vérifiés
   if (first) await expect(page.getByText(first.isin!)).toBeVisible();
   const listed = companies.filter((c) => c.cotee);
   await expect(page.getByTestId("stock-listed").getByRole("listitem")).toHaveCount(listed.length);
+  // chiffres clés et ratios : les colonnes des années tombent au même endroit
+  const edges = await page.getByTestId("stock-sheet").first().locator("table").evaluateAll((ts) =>
+    ts.slice(0, 2).map((t) => [...t.querySelectorAll("thead th")].map((th) => Math.round(th.getBoundingClientRect().right))));
+  expect(edges[1]).toEqual(edges[0]);
   await axe(page);
 });
 

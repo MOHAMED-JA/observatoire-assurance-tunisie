@@ -211,7 +211,7 @@ export function AgentsExplorer({ locale, data, companies }: {
                       <li key={s.nom_publie} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-surface-2">
                         {ref ? <CompanyLogo nom={ref.nom} cle={ref.cle} logo={ref.logo} size="sm" /> : <span className="w-12" />}
                         <div className="min-w-0">
-                          <p className="truncate text-sm">{name(s)}</p>
+                          <p className="break-words text-sm leading-tight">{name(s)}</p>
                           <span aria-hidden className="mt-1 block h-1.5 rounded-full bg-accent/80" style={{ width: `${(100 * n) / maxGov}%` }} />
                         </div>
                         <span className="tabular text-sm font-semibold">{num(n, locale)}</span>

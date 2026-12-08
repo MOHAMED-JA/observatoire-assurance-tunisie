@@ -62,7 +62,7 @@ export default async function CompaniesPage({ params }: { params: Promise<{ loca
                 className="group flex h-full items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-panel transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-accent/50">
                 <CompanyLogo nom={c.nom} cle={c.cle} logo={c.logo} size="md" />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-medium group-hover:text-accent">{c.nom}</span>
+                  <span className="block break-words font-medium leading-tight group-hover:text-accent">{c.nom}</span>
                   <span className="mt-0.5 block text-xs text-ink-2">
                     {c.type ? d.companiesPage.types[c.type] ?? c.type : d.na}{c.cotee ? ` · ${d.ui.listed}` : ""}
                   </span>

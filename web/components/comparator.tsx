@@ -118,7 +118,7 @@ export function Comparator({ locale, data }: { locale: Locale; data: CompareData
                   on ? "border-accent bg-accent-soft" : "border-line hover:border-accent/50", full && "cursor-not-allowed opacity-50")}>
                   <input type="checkbox" checked={on} onChange={() => toggle(c.id)} disabled={full} className="sr-only" />
                   <CompanyLogo nom={c.nom} cle={c.cle} logo={c.logo} size="sm" />
-                  <span className="min-w-0 flex-1 truncate font-medium">{c.nom}</span>
+                  <span className="min-w-0 flex-1 break-words font-medium leading-tight">{c.nom}</span>
                   <span aria-hidden className={cn("grid h-5 w-5 shrink-0 place-items-center rounded-full border transition-colors",
                     on ? "border-transparent text-white" : "border-line")}
                     style={on ? { background: `var(--series-${slots.get(c.id)! + 1})` } : undefined}>
@@ -181,11 +181,11 @@ export function Comparator({ locale, data }: { locale: Locale; data: CompareData
               return (
                 <li key={c.id}>
                   <button type="button" onClick={() => toggle(c.id)} aria-pressed={on}
-                    className="group grid w-full grid-cols-[1.75rem_3rem_minmax(0,11rem)_minmax(0,1fr)_4.5rem] items-center gap-3 rounded-lg px-2 py-1 text-start text-sm hover:bg-surface-2 cursor-pointer">
+                    className="group grid w-full grid-cols-[1.75rem_3rem_minmax(0,1fr)_4.5rem] items-center gap-x-3 gap-y-1 sm:grid-cols-[1.75rem_3rem_minmax(0,15rem)_minmax(3rem,1fr)_4.5rem] rounded-lg px-2 py-1 text-start text-sm hover:bg-surface-2 cursor-pointer">
                     <span className="tabular text-xs text-ink-2">{i + 1}</span>
                     <CompanyLogo nom={c.nom} cle={c.cle} logo={c.logo} size="sm" />
-                    <span className={cn("truncate", on && "font-semibold")}>{c.nom}</span>
-                    <span className="h-2.5 overflow-hidden rounded-full bg-surface-2">
+                    <span className={cn("break-words leading-tight", on && "font-semibold")}>{c.nom}</span>
+                    <span className="order-last col-span-2 col-start-3 h-2.5 overflow-hidden rounded-full bg-surface-2 sm:order-none sm:col-span-1 sm:col-start-auto">
                       <span className="block h-full rounded-full transition-[width] duration-700"
                         style={{ width: `${(v / ranking[0]!.v) * 100}%`, background: on ? `var(--series-${slots.get(c.id)! + 1})` : "var(--accent)", opacity: on ? 1 : 0.55 }} />
                     </span>
