@@ -577,7 +577,7 @@ class Ratio:
 RATIOS: list[Ratio] = [
     Ratio("roe", "Rentabilité des capitaux propres (ROE)", "مردودية الأموال الذاتية", ("RN",), ("CP",), "> 9 %", "roe"),
     Ratio("taux_profit", "Taux de profit", "نسبة الربح", ("RN",), ("PA",), "> 10 %", "roe"),
-    Ratio("rotation_cp", "Rotation des capitaux propres", "دوران الأموال الذاتية", ("PA",), ("CP",), None, "roe"),
+    Ratio("rotation_cp", "Rotation des capitaux propres", "دوران الأموال الذاتية", ("PA",), ("CP",), "< 3 x", "roe"),
     Ratio("trt", "Taux de résultat technique", "نسبة النتيجة الفنية", ("RT",), ("PA",), None, "technique"),
     Ratio("sp", "Taux de sinistralité (S/P)", "نسبة الحوادث", ("CS",), ("PA",), "< 75 %", "technique"),
     Ratio("frais", "Taux de frais", "نسبة المصاريف", ("FG",), ("PA",), "< 20 %", "technique"),
@@ -596,7 +596,25 @@ RATIOS: list[Ratio] = [
           "> 100 %", "prudentiel", Decimal("0.2"), ("AI",)),
     Ratio("couverture", "Taux de couverture des provisions techniques (simplifié)", "نسبة تغطية المدخرات الفنية",
           ("PLAC",), ("PT",), "> 100 %", "prudentiel"),
+    # revue d'activité et structure (cours ANAF, séances 6-7) ; CA_1 = primes émises de l'exercice précédent,
+    # ajouté par l'export quand les états de l'année N-1 ont été lus
+    Ratio("croissance", "Taux de croissance des primes émises", "نسبة نمو الأقساط المصدرة", ("CA",), ("CA_1",), None,
+          "structure", moins=("CA_1",)),
+    Ratio("taux_marge", "Taux de solde de souscription (marge d'assurance)", "نسبة رصيد الاكتتاب (هامش التأمين)",
+          ("PA",), ("PA",), None, "structure", moins=("CS",)),
+    Ratio("taux_primes", "Taux de primes (primes émises / provisions techniques)",
+          "نسبة الأقساط (الأقساط / المدخرات الفنية)", ("CA",), ("PT",), None, "structure"),
+    Ratio("pt_primes", "Provisions techniques / primes émises", "المدخرات الفنية / الأقساط المصدرة", ("PT",), ("CA",),
+          None, "structure"),
+    Ratio("pt_cp", "Provisions techniques / capitaux propres (risque de provisionnement)",
+          "المدخرات الفنية / الأموال الذاتية (خطر التدبير)", ("PT",), ("CP",), "< 3 x", "structure"),
 ]
+
+# postes calculés par l'export (pas lus dans les états) : libellé et définition
+POSTES_DERIVES: dict[str, tuple[str, str, str]] = {
+    "CA_1": ("Primes émises de l'exercice précédent", "أقساط السنة المالية السابقة",
+             "Primes émises et acceptées (CA) lues dans les états financiers de l'année N-1."),
+}
 
 
 def ratio_parts(r: Ratio, v: dict[str, Decimal]) -> tuple[Decimal, Decimal] | None:

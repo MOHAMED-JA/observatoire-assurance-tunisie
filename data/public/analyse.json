@@ -69,6 +69,11 @@
    "fr": "Total des revenus",
    "ar": "مجموع الإيرادات",
    "definition": "Primes acquises, produits des placements (PRNT1, PRV2, PRV3) et autres produits (PRNV2, PRV4, PRNT2, PRNT4)."
+  },
+  "CA_1": {
+   "fr": "Primes émises de l'exercice précédent",
+   "ar": "أقساط السنة المالية السابقة",
+   "definition": "Primes émises et acceptées (CA) lues dans les états financiers de l'année N-1."
   }
  },
  "ratios": [
@@ -106,7 +111,7 @@
    "code": "rotation_cp",
    "fr": "Rotation des capitaux propres",
    "ar": "دوران الأموال الذاتية",
-   "cible": null,
+   "cible": "< 3 x",
    "groupe": "roe",
    "numerateur": [
     "PA"
@@ -329,6 +334,85 @@
     "PT"
    ],
    "coef": "1"
+  },
+  {
+   "code": "croissance",
+   "fr": "Taux de croissance des primes émises",
+   "ar": "نسبة نمو الأقساط المصدرة",
+   "cible": null,
+   "groupe": "structure",
+   "numerateur": [
+    "CA"
+   ],
+   "moins": [
+    "CA_1"
+   ],
+   "denominateur": [
+    "CA_1"
+   ],
+   "coef": "1"
+  },
+  {
+   "code": "taux_marge",
+   "fr": "Taux de solde de souscription (marge d'assurance)",
+   "ar": "نسبة رصيد الاكتتاب (هامش التأمين)",
+   "cible": null,
+   "groupe": "structure",
+   "numerateur": [
+    "PA"
+   ],
+   "moins": [
+    "CS"
+   ],
+   "denominateur": [
+    "PA"
+   ],
+   "coef": "1"
+  },
+  {
+   "code": "taux_primes",
+   "fr": "Taux de primes (primes émises / provisions techniques)",
+   "ar": "نسبة الأقساط (الأقساط / المدخرات الفنية)",
+   "cible": null,
+   "groupe": "structure",
+   "numerateur": [
+    "CA"
+   ],
+   "moins": [],
+   "denominateur": [
+    "PT"
+   ],
+   "coef": "1"
+  },
+  {
+   "code": "pt_primes",
+   "fr": "Provisions techniques / primes émises",
+   "ar": "المدخرات الفنية / الأقساط المصدرة",
+   "cible": null,
+   "groupe": "structure",
+   "numerateur": [
+    "PT"
+   ],
+   "moins": [],
+   "denominateur": [
+    "CA"
+   ],
+   "coef": "1"
+  },
+  {
+   "code": "pt_cp",
+   "fr": "Provisions techniques / capitaux propres (risque de provisionnement)",
+   "ar": "المدخرات الفنية / الأموال الذاتية (خطر التدبير)",
+   "cible": "< 3 x",
+   "groupe": "structure",
+   "numerateur": [
+    "PT"
+   ],
+   "moins": [],
+   "denominateur": [
+    "CP"
+   ],
+   "coef": "1"
   }
  ],
  "bourse_items": {
@@ -463,7 +547,12 @@
       "productivite": "0.3020",
       "levier_fin": "3.7740",
       "tms": "3.6983",
-      "couverture": "1.1231"
+      "couverture": "1.1231",
+      "croissance": null,
+      "taux_marge": "0.0775",
+      "taux_primes": "0.4282",
+      "pt_primes": "2.3351",
+      "pt_cp": "3.1543"
      }
     },
     {
@@ -527,6 +616,10 @@
       "TREV": {
        "valeur": "123273006",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "104937532",
+       "page": null
       }
      },
      "ratios": {
@@ -546,7 +639,12 @@
       "productivite": "0.3204",
       "levier_fin": "3.5124",
       "tms": "3.7544",
-      "couverture": "1.2457"
+      "couverture": "1.2457",
+      "croissance": "0.0437",
+      "taux_marge": "0.3265",
+      "taux_primes": "0.4670",
+      "pt_primes": "2.1415",
+      "pt_cp": "2.8506"
      }
     },
     {
@@ -610,6 +708,10 @@
       "TREV": {
        "valeur": "41544992",
        "page": 3
+      },
+      "CA_1": {
+       "valeur": "109525185",
+       "page": null
       }
      },
      "ratios": {
@@ -629,7 +731,12 @@
       "productivite": "0.1002",
       "levier_fin": "17.5463",
       "tms": "18.4277",
-      "couverture": "1.2486"
+      "couverture": "1.2486",
+      "croissance": "-0.7843",
+      "taux_marge": "0.0913",
+      "taux_primes": "0.0942",
+      "pt_primes": "10.6183",
+      "pt_cp": "2.8804"
      }
     },
     {
@@ -693,6 +800,10 @@
       "TREV": {
        "valeur": "143260560",
        "page": 3
+      },
+      "CA_1": {
+       "valeur": "23622820",
+       "page": null
       }
      },
      "ratios": {
@@ -712,7 +823,12 @@
       "productivite": "0.3650",
       "levier_fin": "3.1520",
       "tms": "3.6897",
-      "couverture": "1.2910"
+      "couverture": "1.2910",
+      "croissance": "4.2714",
+      "taux_marge": "-0.2165",
+      "taux_primes": "0.5691",
+      "pt_primes": "1.7570",
+      "pt_cp": "2.3798"
      }
     },
     {
@@ -776,6 +892,10 @@
       "TREV": {
        "valeur": "152009611",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "124525778",
+       "page": null
       }
      },
      "ratios": {
@@ -795,7 +915,12 @@
       "productivite": "0.3589",
       "levier_fin": "3.2322",
       "tms": "3.6789",
-      "couverture": "1.3223"
+      "couverture": "1.3223",
+      "croissance": "0.0522",
+      "taux_marge": "0.3572",
+      "taux_primes": "0.5455",
+      "pt_primes": "1.8332",
+      "pt_cp": "2.4865"
      }
     },
     {
@@ -859,6 +984,10 @@
       "TREV": {
        "valeur": "166048336",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "131025243",
+       "page": null
       }
      },
      "ratios": {
@@ -878,7 +1007,12 @@
       "productivite": "0.3675",
       "levier_fin": "3.1057",
       "tms": "3.4795",
-      "couverture": "1.3050"
+      "couverture": "1.3050",
+      "croissance": "0.1105",
+      "taux_marge": "0.3588",
+      "taux_primes": "0.5459",
+      "pt_primes": "1.8319",
+      "pt_cp": "2.6238"
      }
     },
     {
@@ -934,6 +1068,10 @@
       "TREV": {
        "valeur": "178887128",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "145502644",
+       "page": null
       }
      },
      "ratios": {
@@ -953,7 +1091,12 @@
       "productivite": "0.3478",
       "levier_fin": "3.3129",
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": "0.0670",
+      "taux_marge": "0.2079",
+      "taux_primes": "0.4873",
+      "pt_primes": "2.0522",
+      "pt_cp": "2.9771"
      }
     },
     {
@@ -1009,6 +1152,10 @@
       "TREV": {
        "valeur": "237559792",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "155246006",
+       "page": null
       }
      },
      "ratios": {
@@ -1028,7 +1175,12 @@
       "productivite": "0.3963",
       "levier_fin": "3.5618",
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": "0.0840",
+      "taux_marge": "0.2741",
+      "taux_primes": "0.4730",
+      "pt_primes": "2.1144",
+      "pt_cp": "3.1617"
      }
     },
     {
@@ -1084,6 +1236,10 @@
       "TREV": {
        "valeur": "216214855",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "168279337",
+       "page": null
       }
      },
      "ratios": {
@@ -1103,7 +1259,12 @@
       "productivite": "0.3428",
       "levier_fin": "3.6195",
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": "0.0357",
+      "taux_marge": "0.3202",
+      "taux_primes": "0.4498",
+      "pt_primes": "2.2230",
+      "pt_cp": "3.0312"
      }
     },
     {
@@ -1159,6 +1320,10 @@
       "TREV": {
        "valeur": "234591743",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "174279439",
+       "page": null
       }
      },
      "ratios": {
@@ -1178,7 +1343,12 @@
       "productivite": "0.3416",
       "levier_fin": "3.6680",
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": "0.0743",
+      "taux_marge": "0.2150",
+      "taux_primes": "0.4156",
+      "pt_primes": "2.4064",
+      "pt_cp": "3.2999"
      }
     },
     {
@@ -1234,6 +1404,10 @@
       "TREV": {
        "valeur": "279778247",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "187233277",
+       "page": null
       }
      },
      "ratios": {
@@ -1253,7 +1427,12 @@
       "productivite": "0.3660",
       "levier_fin": "3.2386",
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": "0.2606",
+      "taux_marge": "0.2299",
+      "taux_primes": "0.4513",
+      "pt_primes": "2.2160",
+      "pt_cp": "3.7150"
      }
     },
     {
@@ -1309,6 +1488,10 @@
       "TREV": {
        "valeur": "302472789",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "236035315",
+       "page": null
       }
      },
      "ratios": {
@@ -1328,7 +1511,12 @@
       "productivite": "0.3501",
       "levier_fin": "3.6166",
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": "0.0122",
+      "taux_marge": "0.2744",
+      "taux_primes": "0.4045",
+      "pt_primes": "2.4721",
+      "pt_cp": "4.0483"
      }
     },
     {
@@ -1392,6 +1580,10 @@
       "TREV": {
        "valeur": "313746628",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "238917382",
+       "page": null
       }
      },
      "ratios": {
@@ -1411,7 +1603,12 @@
       "productivite": "0.3836",
       "levier_fin": "3.2273",
       "tms": "2.9697",
-      "couverture": "1.2017"
+      "couverture": "1.2017",
+      "croissance": "0.0607",
+      "taux_marge": "-0.4953",
+      "taux_primes": "0.4818",
+      "pt_primes": "2.0755",
+      "pt_cp": "3.3850"
      }
     },
     {
@@ -1475,6 +1672,10 @@
       "TREV": {
        "valeur": "341912862",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "253411101",
+       "page": null
       }
      },
      "ratios": {
@@ -1494,7 +1695,12 @@
       "productivite": "0.3881",
       "levier_fin": "3.1726",
       "tms": "2.9366",
-      "couverture": "1.2110"
+      "couverture": "1.2110",
+      "croissance": "0.0959",
+      "taux_marge": "0.2518",
+      "taux_primes": "0.4852",
+      "pt_primes": "2.0612",
+      "pt_cp": "3.3799"
      }
     }
    ]
@@ -1583,7 +1789,12 @@
       "productivite": "0.4956",
       "levier_fin": "2.1928",
       "tms": "2.1113",
-      "couverture": "1.0989"
+      "couverture": "1.0989",
+      "croissance": null,
+      "taux_marge": "0.2702",
+      "taux_primes": "0.7766",
+      "pt_primes": "1.2876",
+      "pt_cp": "3.0387"
      }
     },
     {
@@ -1666,7 +1877,12 @@
       "productivite": "0.4804",
       "levier_fin": "2.3383",
       "tms": "2.1457",
-      "couverture": "1.0873"
+      "couverture": "1.0873",
+      "croissance": null,
+      "taux_marge": "0.3174",
+      "taux_primes": "0.7267",
+      "pt_primes": "1.3761",
+      "pt_cp": "3.1939"
      }
     },
     {
@@ -1730,6 +1946,10 @@
       "TREV": {
        "valeur": "224821631",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "185762427",
+       "page": null
       }
      },
      "ratios": {
@@ -1749,7 +1969,12 @@
       "productivite": "0.5253",
       "levier_fin": "2.1135",
       "tms": "2.2200",
-      "couverture": "1.2216"
+      "couverture": "1.2216",
+      "croissance": "0.0901",
+      "taux_marge": "0.4272",
+      "taux_primes": "0.8320",
+      "pt_primes": "1.2019",
+      "pt_cp": "2.6920"
      }
     },
     {
@@ -1813,6 +2038,10 @@
       "TREV": {
        "valeur": "252159290",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "202499147",
+       "page": null
       }
      },
      "ratios": {
@@ -1832,7 +2061,12 @@
       "productivite": "0.5627",
       "levier_fin": "1.9823",
       "tms": "2.2609",
-      "couverture": "1.3091"
+      "couverture": "1.3091",
+      "croissance": "0.1163",
+      "taux_marge": "0.4245",
+      "taux_primes": "0.9413",
+      "pt_primes": "1.0624",
+      "pt_cp": "2.3407"
      }
     },
     {
@@ -1896,6 +2130,10 @@
       "TREV": {
        "valeur": "278561117",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "226050573",
+       "page": null
       }
      },
      "ratios": {
@@ -1915,7 +2153,12 @@
       "productivite": "0.5479",
       "levier_fin": "2.0338",
       "tms": "2.2964",
-      "couverture": "1.2920"
+      "couverture": "1.2920",
+      "croissance": "0.1058",
+      "taux_marge": "0.3300",
+      "taux_primes": "0.9423",
+      "pt_primes": "1.0612",
+      "pt_cp": "2.2963"
      }
     },
     {
@@ -1979,6 +2222,10 @@
       "TREV": {
        "valeur": "300288871",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "249971967",
+       "page": null
       }
      },
      "ratios": {
@@ -1998,7 +2245,12 @@
       "productivite": "0.5636",
       "levier_fin": "1.9836",
       "tms": "2.3950",
-      "couverture": "1.4248"
+      "couverture": "1.4248",
+      "croissance": "0.0746",
+      "taux_marge": "0.3507",
+      "taux_primes": "1.0434",
+      "pt_primes": "0.9584",
+      "pt_cp": "1.9897"
      }
     },
     {
@@ -2062,6 +2314,10 @@
       "TREV": {
        "valeur": "328118279",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "268629717",
+       "page": null
       }
      },
      "ratios": {
@@ -2081,7 +2337,12 @@
       "productivite": "0.5741",
       "levier_fin": "1.9436",
       "tms": "2.4210",
-      "couverture": "1.4844"
+      "couverture": "1.4844",
+      "croissance": "0.0946",
+      "taux_marge": "0.3545",
+      "taux_primes": "1.0994",
+      "pt_primes": "0.9096",
+      "pt_cp": "1.8619"
      }
     }
    ]
@@ -2138,7 +2399,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.3709"
+      "couverture": "1.3709",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "1.3689"
      }
     },
     {
@@ -2189,7 +2455,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.6389"
+      "couverture": "1.6389",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "1.1082"
      }
     },
     {
@@ -2240,7 +2511,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.5540"
+      "couverture": "1.5540",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "1.1963"
      }
     },
     {
@@ -2319,7 +2595,12 @@
       "productivite": "0.2529",
       "levier_fin": "4.7955",
       "tms": "7.4259",
-      "couverture": "1.4722"
+      "couverture": "1.4722",
+      "croissance": null,
+      "taux_marge": "0.3084",
+      "taux_primes": "0.5168",
+      "pt_primes": "1.9351",
+      "pt_cp": "1.2969"
      }
     },
     {
@@ -2355,6 +2636,10 @@
       "RT": {
        "valeur": "8659100",
        "page": 5
+      },
+      "CA_1": {
+       "valeur": "121672243",
+       "page": null
       }
      },
      "ratios": {
@@ -2374,7 +2659,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.2228"
+      "couverture": "1.2228",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "1.6994"
      }
     },
     {
@@ -2417,7 +2707,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
      }
     },
     {
@@ -2472,7 +2767,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "0.9902"
+      "couverture": "0.9902",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "2.0986"
      }
     },
     {
@@ -2527,7 +2827,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.0664"
+      "couverture": "1.0664",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "2.0019"
      }
     },
     {
@@ -2582,7 +2887,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.1445"
+      "couverture": "1.1445",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "1.9865"
      }
     },
     {
@@ -2665,7 +2975,12 @@
       "productivite": "0.2884",
       "levier_fin": "4.1631",
       "tms": "5.0033",
-      "couverture": "1.0994"
+      "couverture": "1.0994",
+      "croissance": null,
+      "taux_marge": "0.3541",
+      "taux_primes": "0.4901",
+      "pt_primes": "2.0402",
+      "pt_cp": "1.9884"
      }
     },
     {
@@ -2701,6 +3016,10 @@
       "RT": {
        "valeur": "14023745",
        "page": 5
+      },
+      "CA_1": {
+       "valeur": "222533272",
+       "page": null
       }
      },
      "ratios": {
@@ -2720,7 +3039,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.0853"
+      "couverture": "1.0853",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "2.1277"
      }
     },
     {
@@ -2775,7 +3099,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.2168"
+      "couverture": "1.2168",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "1.9882"
      }
     }
    ]
@@ -2864,7 +3193,12 @@
       "productivite": "0.1699",
       "levier_fin": "5.1916",
       "tms": "7.4237",
-      "couverture": "1.4258"
+      "couverture": "1.4258",
+      "croissance": null,
+      "taux_marge": "0.0637",
+      "taux_primes": "0.3656",
+      "pt_primes": "2.7355",
+      "pt_cp": "1.8418"
      }
     },
     {
@@ -2931,7 +3265,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": "0.5758",
+      "taux_primes": "0.3064",
+      "pt_primes": "3.2641",
+      "pt_cp": "3.0759"
      }
     },
     {
@@ -2951,6 +3290,10 @@
       "PT": {
        "valeur": "45894158.528",
        "page": 2
+      },
+      "CA_1": {
+       "valeur": "11839562.469",
+       "page": null
       }
      },
      "ratios": {
@@ -2970,7 +3313,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "3.1858"
      }
     },
     {
@@ -3045,7 +3393,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": "2.2929",
-      "couverture": "0.5069"
+      "couverture": "0.5069",
+      "croissance": null,
+      "taux_marge": "0.4260",
+      "taux_primes": "0.6041",
+      "pt_primes": "1.6552",
+      "pt_cp": "3.6038"
      }
     },
     {
@@ -3128,7 +3481,12 @@
       "productivite": "0.3246",
       "levier_fin": "3.3892",
       "tms": "3.5919",
-      "couverture": "0.3804"
+      "couverture": "0.3804",
+      "croissance": null,
+      "taux_marge": "0.2571",
+      "taux_primes": "0.4819",
+      "pt_primes": "2.0752",
+      "pt_cp": "2.8865"
      }
     },
     {
@@ -3211,7 +3569,12 @@
       "productivite": "0.2940",
       "levier_fin": "3.8373",
       "tms": "3.7484",
-      "couverture": "1.0030"
+      "couverture": "1.0030",
+      "croissance": null,
+      "taux_marge": "0.3361",
+      "taux_primes": "0.4219",
+      "pt_primes": "2.3700",
+      "pt_cp": "3.1505"
      }
     },
     {
@@ -3294,7 +3657,12 @@
       "productivite": "0.3309",
       "levier_fin": "3.2319",
       "tms": "2.9724",
-      "couverture": "0.9758"
+      "couverture": "0.9758",
+      "croissance": null,
+      "taux_marge": "0.4028",
+      "taux_primes": "0.5059",
+      "pt_primes": "1.9768",
+      "pt_cp": "3.3109"
      }
     },
     {
@@ -3325,7 +3693,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
      }
     },
     {
@@ -3408,7 +3781,12 @@
       "productivite": "0.4017",
       "levier_fin": "2.7686",
       "tms": "2.1990",
-      "couverture": "0.9852"
+      "couverture": "0.9852",
+      "croissance": null,
+      "taux_marge": "0.3593",
+      "taux_primes": "0.6208",
+      "pt_primes": "1.6107",
+      "pt_cp": "3.5683"
      }
     },
     {
@@ -3440,6 +3818,10 @@
       "PT": {
        "valeur": "184470771",
        "page": 3
+      },
+      "CA_1": {
+       "valeur": "102086685",
+       "page": null
       }
      },
      "ratios": {
@@ -3459,7 +3841,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.0326"
+      "couverture": "1.0326",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "3.4337"
      }
     },
     {
@@ -3542,7 +3929,12 @@
       "productivite": "0.4304",
       "levier_fin": "2.5927",
       "tms": "2.2400",
-      "couverture": "0.7821"
+      "couverture": "0.7821",
+      "croissance": null,
+      "taux_marge": "0.3180",
+      "taux_primes": "0.6478",
+      "pt_primes": "1.5437",
+      "pt_cp": "3.3706"
      }
     },
     {
@@ -3606,6 +3998,10 @@
       "TREV": {
        "valeur": "183737004",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "147529521",
+       "page": null
       }
      },
      "ratios": {
@@ -3625,7 +4021,12 @@
       "productivite": "0.4143",
       "levier_fin": "2.7435",
       "tms": "2.2959",
-      "couverture": "0.7908"
+      "couverture": "0.7908",
+      "croissance": "0.0957",
+      "taux_marge": "0.2764",
+      "taux_primes": "0.6063",
+      "pt_primes": "1.6493",
+      "pt_cp": "3.4271"
      }
     },
     {
@@ -3677,6 +4078,10 @@
       "TREV": {
        "valeur": "201632638",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "161649621",
+       "page": null
       }
      },
      "ratios": {
@@ -3696,7 +4101,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": "0.0923",
+      "taux_marge": "0.2961",
+      "taux_primes": "0.5703",
+      "pt_primes": "1.7535",
+      "pt_cp": "3.5273"
      }
     },
     {
@@ -3756,6 +4166,10 @@
       "TREV": {
        "valeur": "227000961",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "176569646",
+       "page": null
       }
      },
      "ratios": {
@@ -3775,7 +4189,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": "2.3287",
-      "couverture": "1.0152"
+      "couverture": "1.0152",
+      "croissance": "0.1306",
+      "taux_marge": "0.1930",
+      "taux_primes": "0.5646",
+      "pt_primes": "1.7712",
+      "pt_cp": "3.6467"
      }
     },
     {
@@ -3839,6 +4258,10 @@
       "TREV": {
        "valeur": "238954478",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "199622813",
+       "page": null
       }
      },
      "ratios": {
@@ -3858,7 +4281,12 @@
       "productivite": "0.3910",
       "levier_fin": "2.9283",
       "tms": "2.3974",
-      "couverture": "1.0171"
+      "couverture": "1.0171",
+      "croissance": "0.0455",
+      "taux_marge": "0.2573",
+      "taux_primes": "0.5371",
+      "pt_primes": "1.8618",
+      "pt_cp": "3.7368"
      }
     }
    ]
@@ -3919,7 +4347,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.2592"
+      "couverture": "1.2592",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "2.1800"
      }
     },
     {
@@ -4002,7 +4435,12 @@
       "productivite": "0.4249",
       "levier_fin": "3.2553",
       "tms": "4.2062",
-      "couverture": "1.2958"
+      "couverture": "1.2958",
+      "croissance": null,
+      "taux_marge": "0.3554",
+      "taux_primes": "0.5263",
+      "pt_primes": "1.9000",
+      "pt_cp": "2.2281"
      }
     },
     {
@@ -4066,6 +4504,10 @@
       "TREV": {
        "valeur": "393806167",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "305541625",
+       "page": null
       }
      },
      "ratios": {
@@ -4085,7 +4527,12 @@
       "productivite": "0.3817",
       "levier_fin": "3.2033",
       "tms": "4.7557",
-      "couverture": "1.2086"
+      "couverture": "1.2086",
+      "croissance": "0.0543",
+      "taux_marge": "0.1956",
+      "taux_primes": "0.5218",
+      "pt_primes": "1.9166",
+      "pt_cp": "1.9826"
      }
     },
     {
@@ -4168,7 +4615,12 @@
       "productivite": "0.3783",
       "levier_fin": "3.3900",
       "tms": "4.4221",
-      "couverture": "1.0847"
+      "couverture": "1.0847",
+      "croissance": null,
+      "taux_marge": "0.0781",
+      "taux_primes": "0.4638",
+      "pt_primes": "2.1559",
+      "pt_cp": "2.3781"
      }
     },
     {
@@ -4200,6 +4652,10 @@
       "RPLAC": {
        "valeur": "48473677",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "358733077",
+       "page": null
       }
      },
      "ratios": {
@@ -4219,7 +4675,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": "0.0450",
+      "taux_marge": "0.1930",
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
      }
     },
     {
@@ -4283,6 +4744,10 @@
       "TREV": {
        "valeur": "479033691",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "374867470",
+       "page": null
       }
      },
      "ratios": {
@@ -4302,7 +4767,12 @@
       "productivite": "0.3616",
       "levier_fin": "3.6658",
       "tms": "4.7432",
-      "couverture": "1.1087"
+      "couverture": "1.1087",
+      "croissance": "-0.0359",
+      "taux_marge": "0.1797",
+      "taux_primes": "0.4387",
+      "pt_primes": "2.2797",
+      "pt_cp": "2.3605"
      }
     },
     {
@@ -4385,7 +4855,12 @@
       "productivite": "0.3647",
       "levier_fin": "3.6985",
       "tms": "4.7180",
-      "couverture": "1.0097"
+      "couverture": "1.0097",
+      "croissance": null,
+      "taux_marge": "0.2127",
+      "taux_primes": "0.4366",
+      "pt_primes": "2.2904",
+      "pt_cp": "2.3849"
      }
     },
     {
@@ -4397,6 +4872,10 @@
       "TA": {
        "valeur": "12911703",
        "page": 20
+      },
+      "CA_1": {
+       "valeur": "386270718",
+       "page": null
       }
      },
      "ratios": {
@@ -4416,7 +4895,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
      }
     },
     {
@@ -4499,7 +4983,12 @@
       "productivite": "0.3430",
       "levier_fin": "3.6452",
       "tms": "4.5365",
-      "couverture": "1.1338"
+      "couverture": "1.1338",
+      "croissance": null,
+      "taux_marge": "0.2134",
+      "taux_primes": "0.4394",
+      "pt_primes": "2.2761",
+      "pt_cp": "2.4531"
      }
     },
     {
@@ -4555,6 +5044,10 @@
       "TREV": {
        "valeur": "588620619",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "431209544",
+       "page": null
       }
      },
      "ratios": {
@@ -4574,7 +5067,12 @@
       "productivite": "0.3542",
       "levier_fin": "3.4419",
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": "0.1195",
+      "taux_marge": "0.2615",
+      "taux_primes": "0.4695",
+      "pt_primes": "2.1298",
+      "pt_cp": "2.5061"
      }
     }
    ]
@@ -4655,7 +5153,12 @@
       "productivite": null,
       "levier_fin": "5.5140",
       "tms": "3.2640",
-      "couverture": "1.0794"
+      "couverture": "1.0794",
+      "croissance": null,
+      "taux_marge": "0.0136",
+      "taux_primes": "0.2309",
+      "pt_primes": "4.3315",
+      "pt_cp": "6.6117"
      }
     },
     {
@@ -4719,6 +5222,10 @@
       "TREV": {
        "valeur": "144150179",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "91754145",
+       "page": null
       }
      },
      "ratios": {
@@ -4738,7 +5245,12 @@
       "productivite": "0.2357",
       "levier_fin": "5.9185",
       "tms": "4.8031",
-      "couverture": "1.0817"
+      "couverture": "1.0817",
+      "croissance": "0.1262",
+      "taux_marge": "0.0192",
+      "taux_primes": "0.2288",
+      "pt_primes": "4.3703",
+      "pt_cp": "4.5469"
      }
     },
     {
@@ -4802,6 +5314,10 @@
       "TREV": {
        "valeur": "157595665",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "103333424",
+       "page": null
       }
      },
      "ratios": {
@@ -4821,7 +5337,12 @@
       "productivite": "0.2293",
       "levier_fin": "6.1580",
       "tms": "4.8489",
-      "couverture": "1.1287"
+      "couverture": "1.1287",
+      "croissance": "0.0799",
+      "taux_marge": "0.0406",
+      "taux_primes": "0.2178",
+      "pt_primes": "4.5907",
+      "pt_cp": "4.7337"
      }
     },
     {
@@ -4885,6 +5406,10 @@
       "TREV": {
        "valeur": "182475755",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "111592669",
+       "page": null
       }
      },
      "ratios": {
@@ -4904,7 +5429,12 @@
       "productivite": "0.2390",
       "levier_fin": "5.9464",
       "tms": "4.5927",
-      "couverture": "1.1301"
+      "couverture": "1.1301",
+      "croissance": "0.1504",
+      "taux_marge": "0.0402",
+      "taux_primes": "0.2249",
+      "pt_primes": "4.4455",
+      "pt_cp": "4.8346"
      }
     },
     {
@@ -4968,6 +5498,10 @@
       "TREV": {
        "valeur": "207823943",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "128371243",
+       "page": null
       }
      },
      "ratios": {
@@ -4987,7 +5521,12 @@
       "productivite": "0.2420",
       "levier_fin": "6.0025",
       "tms": "4.5092",
-      "couverture": "1.1030"
+      "couverture": "1.1030",
+      "croissance": "0.1143",
+      "taux_marge": "-0.0438",
+      "taux_primes": "0.2218",
+      "pt_primes": "4.5093",
+      "pt_cp": "4.9944"
      }
     }
    ]
@@ -5076,7 +5615,12 @@
       "productivite": "0.5001",
       "levier_fin": "2.1250",
       "tms": "-1.0148",
-      "couverture": "0.7746"
+      "couverture": "0.7746",
+      "croissance": null,
+      "taux_marge": "0.2706",
+      "taux_primes": "0.4764",
+      "pt_primes": "2.0992",
+      "pt_cp": null
      }
     },
     {
@@ -5131,7 +5675,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "0.8115"
+      "couverture": "0.8115",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "38.5556"
      }
     },
     {
@@ -5214,7 +5763,12 @@
       "productivite": "0.4874",
       "levier_fin": "2.1254",
       "tms": "0.1371",
-      "couverture": "0.7414"
+      "couverture": "0.7414",
+      "croissance": null,
+      "taux_marge": "0.2305",
+      "taux_primes": "0.5039",
+      "pt_primes": "1.9846",
+      "pt_cp": "66.5928"
      }
     },
     {
@@ -5226,6 +5780,10 @@
       "TA": {
        "valeur": "2920044000",
        "page": 30
+      },
+      "CA_1": {
+       "valeur": "118982801",
+       "page": null
       }
      },
      "ratios": {
@@ -5245,7 +5803,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
      }
     },
     {
@@ -5328,7 +5891,12 @@
       "productivite": "0.3603",
       "levier_fin": "3.4890",
       "tms": "1.6997",
-      "couverture": "0.9876"
+      "couverture": "0.9876",
+      "croissance": null,
+      "taux_marge": "0.2843",
+      "taux_primes": "0.3698",
+      "pt_primes": "2.7042",
+      "pt_cp": "7.7952"
      }
     }
    ]
@@ -5417,7 +5985,12 @@
       "productivite": "0.1788",
       "levier_fin": "7.0704",
       "tms": "6.9411",
-      "couverture": "1.1092"
+      "couverture": "1.1092",
+      "croissance": null,
+      "taux_marge": "0.4480",
+      "taux_primes": "0.2231",
+      "pt_primes": "4.4817",
+      "pt_cp": "3.2269"
      }
     },
     {
@@ -5477,6 +6050,10 @@
       "TREV": {
        "valeur": "54384502",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "7839718",
+       "page": null
       }
      },
      "ratios": {
@@ -5496,7 +6073,12 @@
       "productivite": "0.6921",
       "levier_fin": "1.6013",
       "tms": "1.1388",
-      "couverture": null
+      "couverture": null,
+      "croissance": "5.2596",
+      "taux_marge": "0.3893",
+      "taux_primes": "0.9338",
+      "pt_primes": "1.0709",
+      "pt_cp": "4.7018"
      }
     },
     {
@@ -5560,6 +6142,10 @@
       "TREV": {
        "valeur": "54800001",
        "page": 3
+      },
+      "CA_1": {
+       "valeur": "49073448",
+       "page": null
       }
      },
      "ratios": {
@@ -5579,7 +6165,12 @@
       "productivite": "0.5656",
       "levier_fin": "1.9130",
       "tms": "1.1743",
-      "couverture": "0.9546"
+      "couverture": "0.9546",
+      "croissance": "0.0320",
+      "taux_marge": "0.3124",
+      "taux_primes": "0.7381",
+      "pt_primes": "1.3548",
+      "pt_cp": "5.7604"
      }
     },
     {
@@ -5654,7 +6245,12 @@
       "productivite": null,
       "levier_fin": "2.5340",
       "tms": "1.1173",
-      "couverture": "0.8983"
+      "couverture": "0.8983",
+      "croissance": null,
+      "taux_marge": "0.2629",
+      "taux_primes": "0.5064",
+      "pt_primes": "1.9746",
+      "pt_cp": "8.8353"
      }
     },
     {
@@ -5737,7 +6333,12 @@
       "productivite": "0.3738",
       "levier_fin": "2.9743",
       "tms": "1.2168",
-      "couverture": "0.9453"
+      "couverture": "0.9453",
+      "croissance": null,
+      "taux_marge": "0.2969",
+      "taux_primes": "0.4299",
+      "pt_primes": "2.3260",
+      "pt_cp": "9.4933"
      }
     },
     {
@@ -5801,6 +6402,10 @@
       "TREV": {
        "valeur": "87812300",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "69408658",
+       "page": null
       }
      },
      "ratios": {
@@ -5820,7 +6425,12 @@
       "productivite": "0.3664",
       "levier_fin": "3.0680",
       "tms": "1.9544",
-      "couverture": "1.0238"
+      "couverture": "1.0238",
+      "croissance": "0.1255",
+      "taux_marge": "0.3046",
+      "taux_primes": "0.4307",
+      "pt_primes": "2.3219",
+      "pt_cp": "5.9198"
      }
     },
     {
@@ -5884,6 +6494,10 @@
       "TREV": {
        "valeur": "106274317",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "78119923",
+       "page": null
       }
      },
      "ratios": {
@@ -5903,7 +6517,12 @@
       "productivite": "0.3476",
       "levier_fin": "3.1847",
       "tms": "1.6743",
-      "couverture": "1.1330"
+      "couverture": "1.1330",
+      "croissance": "0.2289",
+      "taux_marge": "0.2562",
+      "taux_primes": "0.4484",
+      "pt_primes": "2.2303",
+      "pt_cp": "6.5189"
      }
     },
     {
@@ -5967,6 +6586,10 @@
       "TREV": {
        "valeur": "134821684",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "96005222",
+       "page": null
       }
      },
      "ratios": {
@@ -5986,7 +6609,12 @@
       "productivite": "0.3738",
       "levier_fin": "2.9924",
       "tms": "1.4171",
-      "couverture": "1.1367"
+      "couverture": "1.1367",
+      "croissance": "0.2554",
+      "taux_marge": "0.2361",
+      "taux_primes": "0.4582",
+      "pt_primes": "2.1826",
+      "pt_cp": "7.5483"
      }
     },
     {
@@ -6050,6 +6678,10 @@
       "TREV": {
        "valeur": "148856012",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "120528617",
+       "page": null
       }
      },
      "ratios": {
@@ -6069,7 +6701,12 @@
       "productivite": "0.3628",
       "levier_fin": "3.2683",
       "tms": "1.4296",
-      "couverture": "1.1157"
+      "couverture": "1.1157",
+      "croissance": "0.0415",
+      "taux_marge": "0.1620",
+      "taux_primes": "0.4083",
+      "pt_primes": "2.4490",
+      "pt_cp": "8.3943"
      }
     },
     {
@@ -6133,6 +6770,10 @@
       "TREV": {
        "valeur": "151760608",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "125529691",
+       "page": null
       }
      },
      "ratios": {
@@ -6152,7 +6793,12 @@
       "productivite": "0.3108",
       "levier_fin": "4.0086",
       "tms": "1.6578",
-      "couverture": "1.2715"
+      "couverture": "1.2715",
+      "croissance": "-0.0297",
+      "taux_marge": "0.2043",
+      "taux_primes": "0.3636",
+      "pt_primes": "2.7506",
+      "pt_cp": "8.1630"
      }
     },
     {
@@ -6216,6 +6862,10 @@
       "TREV": {
        "valeur": "157126995",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "121799095",
+       "page": null
       }
      },
      "ratios": {
@@ -6235,7 +6885,12 @@
       "productivite": "0.2961",
       "levier_fin": "4.1543",
       "tms": "1.8213",
-      "couverture": "1.2775"
+      "couverture": "1.2775",
+      "croissance": "0.0488",
+      "taux_marge": "0.2447",
+      "taux_primes": "0.3505",
+      "pt_primes": "2.8527",
+      "pt_cp": "7.7547"
      }
     },
     {
@@ -6318,7 +6973,12 @@
       "productivite": "0.3727",
       "levier_fin": "3.3341",
       "tms": "1.4856",
-      "couverture": "1.0756"
+      "couverture": "1.0756",
+      "croissance": null,
+      "taux_marge": "0.1229",
+      "taux_primes": "0.3580",
+      "pt_primes": "2.7931",
+      "pt_cp": "9.3107"
      }
     },
     {
@@ -6382,6 +7042,10 @@
       "TREV": {
        "valeur": "404147424",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "279570915",
+       "page": null
       }
      },
      "ratios": {
@@ -6401,7 +7065,12 @@
       "productivite": "0.3559",
       "levier_fin": "3.5693",
       "tms": "1.6007",
-      "couverture": "1.0818"
+      "couverture": "1.0818",
+      "croissance": "0.1381",
+      "taux_marge": "0.0447",
+      "taux_primes": "0.3323",
+      "pt_primes": "3.0091",
+      "pt_cp": "9.2832"
      }
     }
    ]
@@ -6450,7 +7119,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
      }
     },
     {
@@ -6525,7 +7199,12 @@
       "productivite": "0.3611",
       "levier_fin": "3.5447",
       "tms": null,
-      "couverture": "4.5448"
+      "couverture": "4.5448",
+      "croissance": null,
+      "taux_marge": "0.2653",
+      "taux_primes": "1.8334",
+      "pt_primes": "0.5454",
+      "pt_cp": null
      }
     },
     {
@@ -6589,6 +7268,10 @@
       "TREV": {
        "valeur": "90291982.302",
        "page": 3
+      },
+      "CA_1": {
+       "valeur": "70815126.255",
+       "page": null
       }
      },
      "ratios": {
@@ -6608,7 +7291,12 @@
       "productivite": "0.3239",
       "levier_fin": "3.8623",
       "tms": "3.0493",
-      "couverture": "5.0626"
+      "couverture": "5.0626",
+      "croissance": "0.0193",
+      "taux_marge": "0.2265",
+      "taux_primes": "1.7307",
+      "pt_primes": "0.5778",
+      "pt_cp": "0.9414"
      }
     },
     {
@@ -6687,7 +7375,12 @@
       "productivite": "0.3752",
       "levier_fin": "3.2390",
       "tms": "3.0548",
-      "couverture": "1.2276"
+      "couverture": "1.2276",
+      "croissance": null,
+      "taux_marge": "0.4294",
+      "taux_primes": "0.4881",
+      "pt_primes": "2.0487",
+      "pt_cp": "3.3296"
      }
     },
     {
@@ -6751,6 +7444,10 @@
       "TREV": {
        "valeur": "142472556.889",
        "page": 3
+      },
+      "CA_1": {
+       "valeur": "115293762",
+       "page": null
       }
      },
      "ratios": {
@@ -6770,7 +7467,12 @@
       "productivite": "0.3415",
       "levier_fin": "3.4869",
       "tms": "3.7074",
-      "couverture": "1.1841"
+      "couverture": "1.1841",
+      "croissance": "0.0377",
+      "taux_marge": "0.2314",
+      "taux_primes": "0.4514",
+      "pt_primes": "2.2151",
+      "pt_cp": "2.9638"
      }
     },
     {
@@ -6853,7 +7555,12 @@
       "productivite": "0.3304",
       "levier_fin": "3.4494",
       "tms": "3.8889",
-      "couverture": "1.1923"
+      "couverture": "1.1923",
+      "croissance": null,
+      "taux_marge": "0.1575",
+      "taux_primes": "0.4565",
+      "pt_primes": "2.1905",
+      "pt_cp": "2.7436"
      }
     },
     {
@@ -6917,6 +7624,10 @@
       "TREV": {
        "valeur": "175644508",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "138458278",
+       "page": null
       }
      },
      "ratios": {
@@ -6936,7 +7647,12 @@
       "productivite": "0.3406",
       "levier_fin": "3.5619",
       "tms": "3.9780",
-      "couverture": "1.2307"
+      "couverture": "1.2307",
+      "croissance": "0.0457",
+      "taux_marge": "0.2585",
+      "taux_primes": "0.4478",
+      "pt_primes": "2.2330",
+      "pt_cp": "2.7155"
      }
     },
     {
@@ -7019,7 +7735,12 @@
       "productivite": "0.3289",
       "levier_fin": "3.7197",
       "tms": "4.6185",
-      "couverture": "1.3190"
+      "couverture": "1.3190",
+      "croissance": null,
+      "taux_marge": "0.3905",
+      "taux_primes": "0.4435",
+      "pt_primes": "2.2548",
+      "pt_cp": "2.3911"
      }
     },
     {
@@ -7102,7 +7823,12 @@
       "productivite": "0.3264",
       "levier_fin": "3.5430",
       "tms": "4.5921",
-      "couverture": "1.3557"
+      "couverture": "1.3557",
+      "croissance": null,
+      "taux_marge": "0.3762",
+      "taux_primes": "0.4918",
+      "pt_primes": "2.0332",
+      "pt_cp": "2.1610"
      }
     },
     {
@@ -7185,7 +7911,12 @@
       "productivite": "0.3275",
       "levier_fin": "3.7223",
       "tms": "4.8495",
-      "couverture": "1.3598"
+      "couverture": "1.3598",
+      "croissance": null,
+      "taux_marge": "0.3965",
+      "taux_primes": "0.4686",
+      "pt_primes": "2.1342",
+      "pt_cp": "2.1487"
      }
     },
     {
@@ -7249,6 +7980,10 @@
       "TREV": {
        "valeur": "259509352",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "212157036",
+       "page": null
       }
      },
      "ratios": {
@@ -7268,7 +8003,12 @@
       "productivite": "0.2988",
       "levier_fin": "3.8957",
       "tms": "4.8947",
-      "couverture": "1.3364"
+      "couverture": "1.3364",
+      "croissance": "0.0510",
+      "taux_marge": "0.2358",
+      "taux_primes": "0.4654",
+      "pt_primes": "2.1487",
+      "pt_cp": "2.1526"
      }
     },
     {
@@ -7332,6 +8072,10 @@
       "TREV": {
        "valeur": "295060061",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "222970298",
+       "page": null
       }
      },
      "ratios": {
@@ -7351,7 +8095,12 @@
       "productivite": "0.3250",
       "levier_fin": "3.8912",
       "tms": "4.8766",
-      "couverture": "1.3869"
+      "couverture": "1.3869",
+      "croissance": "0.0465",
+      "taux_marge": "0.4424",
+      "taux_primes": "0.4771",
+      "pt_primes": "2.0958",
+      "pt_cp": "2.1085"
      }
     },
     {
@@ -7415,6 +8164,10 @@
       "TREV": {
        "valeur": "313584829",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "233346338",
+       "page": null
       }
      },
      "ratios": {
@@ -7434,7 +8187,12 @@
       "productivite": "0.3230",
       "levier_fin": "3.8410",
       "tms": "4.8016",
-      "couverture": "1.3761"
+      "couverture": "1.3761",
+      "croissance": "0.0832",
+      "taux_marge": "0.3643",
+      "taux_primes": "0.4843",
+      "pt_primes": "2.0647",
+      "pt_cp": "2.1064"
      }
     },
     {
@@ -7498,6 +8256,10 @@
       "TREV": {
        "valeur": "359279449",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "252757720",
+       "page": null
       }
      },
      "ratios": {
@@ -7517,7 +8279,12 @@
       "productivite": "0.3443",
       "levier_fin": "3.9586",
       "tms": "4.8188",
-      "couverture": "1.3974"
+      "couverture": "1.3974",
+      "croissance": "0.0430",
+      "taux_marge": "0.3534",
+      "taux_primes": "0.4801",
+      "pt_primes": "2.0831",
+      "pt_cp": "2.1102"
      }
     },
     {
@@ -7581,6 +8348,10 @@
       "TREV": {
        "valeur": "365868649",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "263638651",
+       "page": null
       }
      },
      "ratios": {
@@ -7600,7 +8371,12 @@
       "productivite": "0.3194",
       "levier_fin": "4.2323",
       "tms": "5.0879",
-      "couverture": "1.4610"
+      "couverture": "1.4610",
+      "croissance": "0.0265",
+      "taux_marge": "0.2832",
+      "taux_primes": "0.4777",
+      "pt_primes": "2.0934",
+      "pt_cp": "2.0061"
      }
     },
     {
@@ -7664,6 +8440,10 @@
       "TREV": {
        "valeur": "401918838",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "270631794",
+       "page": null
       }
      },
      "ratios": {
@@ -7683,7 +8463,12 @@
       "productivite": "0.3446",
       "levier_fin": "4.1320",
       "tms": "5.3200",
-      "couverture": "1.5972"
+      "couverture": "1.5972",
+      "croissance": "0.0430",
+      "taux_marge": "0.4157",
+      "taux_primes": "0.5033",
+      "pt_primes": "1.9868",
+      "pt_cp": "1.8206"
      }
     }
    ]
@@ -7772,7 +8557,12 @@
       "productivite": "0.3762",
       "levier_fin": "2.9067",
       "tms": "-3.2562",
-      "couverture": "0.3520"
+      "couverture": "0.3520",
+      "croissance": null,
+      "taux_marge": "0.3816",
+      "taux_primes": "0.3782",
+      "pt_primes": "2.6441",
+      "pt_cp": null
      }
     },
     {
@@ -7855,7 +8645,12 @@
       "productivite": "0.3499",
       "levier_fin": "2.9855",
       "tms": "-2.1647",
-      "couverture": "0.4820"
+      "couverture": "0.4820",
+      "croissance": null,
+      "taux_marge": "0.2804",
+      "taux_primes": "0.4671",
+      "pt_primes": "2.1409",
+      "pt_cp": null
      }
     },
     {
@@ -7919,6 +8714,10 @@
       "TREV": {
        "valeur": "80857475",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "69844432",
+       "page": null
       }
      },
      "ratios": {
@@ -7938,7 +8737,12 @@
       "productivite": "0.2760",
       "levier_fin": "3.8936",
       "tms": "1.4161",
-      "couverture": "0.8167"
+      "couverture": "0.8167",
+      "croissance": "0.0774",
+      "taux_marge": "0.3549",
+      "taux_primes": "0.4696",
+      "pt_primes": "2.1296",
+      "pt_cp": "6.4048"
      }
     },
     {
@@ -7970,6 +8774,10 @@
       "PT": {
        "valeur": "157302434",
        "page": 3
+      },
+      "CA_1": {
+       "valeur": "75251403",
+       "page": null
       }
      },
      "ratios": {
@@ -7989,7 +8797,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "0.8853"
+      "couverture": "0.8853",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "13.2048"
      }
     },
     {
@@ -8072,7 +8885,12 @@
       "productivite": "0.3087",
       "levier_fin": "3.5516",
       "tms": "4.8174",
-      "couverture": "0.9307"
+      "couverture": "0.9307",
+      "croissance": null,
+      "taux_marge": "0.2664",
+      "taux_primes": "0.5355",
+      "pt_primes": "1.8675",
+      "pt_cp": "1.8825"
      }
     },
     {
@@ -8136,6 +8954,10 @@
       "TREV": {
        "valeur": "106661545",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "91186622",
+       "page": null
       }
      },
      "ratios": {
@@ -8155,7 +8977,12 @@
       "productivite": "0.2720",
       "levier_fin": "4.2012",
       "tms": "2.4942",
-      "couverture": "0.9945"
+      "couverture": "0.9945",
+      "croissance": "0.0236",
+      "taux_marge": "0.2382",
+      "taux_primes": "0.4844",
+      "pt_primes": "2.0645",
+      "pt_cp": "3.8755"
      }
     },
     {
@@ -8219,6 +9046,10 @@
       "TREV": {
        "valeur": "122149554",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "93339885",
+       "page": null
       }
      },
      "ratios": {
@@ -8238,7 +9069,12 @@
       "productivite": "0.2833",
       "levier_fin": "3.9742",
       "tms": "4.6830",
-      "couverture": "1.0633"
+      "couverture": "1.0633",
+      "croissance": "0.1623",
+      "taux_marge": "0.3346",
+      "taux_primes": "0.5364",
+      "pt_primes": "1.8643",
+      "pt_cp": "1.9280"
      }
     },
     {
@@ -8302,6 +9138,10 @@
       "TREV": {
        "valeur": "142051114",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "108488310",
+       "page": null
       }
      },
      "ratios": {
@@ -8321,7 +9161,12 @@
       "productivite": "0.3136",
       "levier_fin": "3.4776",
       "tms": "3.6922",
-      "couverture": "1.0297"
+      "couverture": "1.0297",
+      "croissance": "0.2005",
+      "taux_marge": "0.4187",
+      "taux_primes": "0.6104",
+      "pt_primes": "1.6382",
+      "pt_cp": "2.1528"
      }
     },
     {
@@ -8385,6 +9230,10 @@
       "TREV": {
        "valeur": "153442378",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "130240051",
+       "page": null
       }
      },
      "ratios": {
@@ -8404,7 +9253,12 @@
       "productivite": "0.3198",
       "levier_fin": "3.3231",
       "tms": "3.1289",
-      "couverture": "0.9744"
+      "couverture": "0.9744",
+      "croissance": "0.1086",
+      "taux_marge": "0.4332",
+      "taux_primes": "0.6337",
+      "pt_primes": "1.5780",
+      "pt_cp": "2.3753"
      }
     },
     {
@@ -8468,6 +9322,10 @@
       "TREV": {
        "valeur": "182093248",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "144388508",
+       "page": null
       }
      },
      "ratios": {
@@ -8487,7 +9345,12 @@
       "productivite": "0.3986",
       "levier_fin": "2.8680",
       "tms": "2.1656",
-      "couverture": "1.0528"
+      "couverture": "1.0528",
+      "croissance": "0.1031",
+      "taux_marge": "0.3884",
+      "taux_primes": "0.8832",
+      "pt_primes": "1.1322",
+      "pt_cp": "2.5150"
      }
     },
     {
@@ -8551,6 +9414,10 @@
       "TREV": {
        "valeur": "211141302",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "159271851",
+       "page": null
       }
      },
      "ratios": {
@@ -8570,7 +9437,12 @@
       "productivite": "0.4003",
       "levier_fin": "2.6814",
       "tms": "2.0544",
-      "couverture": "1.1518"
+      "couverture": "1.1518",
+      "croissance": "0.2352",
+      "taux_marge": "1.6206",
+      "taux_primes": "0.9548",
+      "pt_primes": "1.0474",
+      "pt_cp": "2.4801"
      }
     },
     {
@@ -8634,6 +9506,10 @@
       "TREV": {
        "valeur": "238271180",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "196724660",
+       "page": null
       }
      },
      "ratios": {
@@ -8653,7 +9529,12 @@
       "productivite": "0.4063",
       "levier_fin": "2.7094",
       "tms": "2.0737",
-      "couverture": "1.1123"
+      "couverture": "1.1123",
+      "croissance": "0.1002",
+      "taux_marge": "0.3779",
+      "taux_primes": "0.9677",
+      "pt_primes": "1.0334",
+      "pt_cp": "2.4245"
      }
     },
     {
@@ -8717,6 +9598,10 @@
       "TREV": {
        "valeur": "276636026",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "216433741",
+       "page": null
       }
      },
      "ratios": {
@@ -8736,7 +9621,12 @@
       "productivite": "0.4324",
       "levier_fin": "2.5927",
       "tms": "1.4880",
-      "couverture": "1.1745"
+      "couverture": "1.1745",
+      "croissance": "0.1402",
+      "taux_marge": "0.3570",
+      "taux_primes": "1.0104",
+      "pt_primes": "0.9897",
+      "pt_cp": "3.2255"
      }
     }
    ]
@@ -8825,7 +9715,12 @@
       "productivite": "0.4139",
       "levier_fin": "2.4583",
       "tms": "-1.4772",
-      "couverture": "0.7121"
+      "couverture": "0.7121",
+      "croissance": null,
+      "taux_marge": "0.4059",
+      "taux_primes": "0.4436",
+      "pt_primes": "2.2544",
+      "pt_cp": null
      }
     }
    ]
@@ -8870,7 +9765,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
      }
     },
     {
@@ -8921,7 +9821,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.0986"
+      "couverture": "1.0986",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "1.6162"
      }
     },
     {
@@ -9004,7 +9909,12 @@
       "productivite": "0.3864",
       "levier_fin": "2.9675",
       "tms": "0.8359",
-      "couverture": "0.9944"
+      "couverture": "0.9944",
+      "croissance": null,
+      "taux_marge": "0.0487",
+      "taux_primes": "0.3755",
+      "pt_primes": "2.6632",
+      "pt_cp": "15.9301"
      }
     },
     {
@@ -9083,7 +9993,12 @@
       "productivite": "0.3482",
       "levier_fin": "3.4449",
       "tms": "0.8221",
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": "-0.0049",
+      "taux_primes": "0.3248",
+      "pt_primes": "3.0791",
+      "pt_cp": "18.7242"
      }
     },
     {
@@ -9166,7 +10081,12 @@
       "productivite": "0.2750",
       "levier_fin": "4.8072",
       "tms": "1.2401",
-      "couverture": "0.9751"
+      "couverture": "0.9751",
+      "croissance": null,
+      "taux_marge": "-0.0759",
+      "taux_primes": "0.2360",
+      "pt_primes": "4.2368",
+      "pt_cp": "17.0274"
      }
     },
     {
@@ -9198,6 +10118,10 @@
       "RT": {
        "valeur": "16042139",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "101028184",
+       "page": null
       }
      },
      "ratios": {
@@ -9217,7 +10141,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "16.3531"
      }
     },
     {
@@ -9300,7 +10229,12 @@
       "productivite": "0.2292",
       "levier_fin": "6.3654",
       "tms": "1.9513",
-      "couverture": "0.9730"
+      "couverture": "0.9730",
+      "croissance": null,
+      "taux_marge": "-0.1474",
+      "taux_primes": "0.1755",
+      "pt_primes": "5.6969",
+      "pt_cp": "14.3892"
      }
     },
     {
@@ -9364,6 +10298,10 @@
       "TREV": {
        "valeur": "194591792",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "112230707",
+       "page": null
       }
      },
      "ratios": {
@@ -9383,7 +10321,12 @@
       "productivite": "0.2326",
       "levier_fin": "6.2449",
       "tms": "2.1282",
-      "couverture": "0.9859"
+      "couverture": "0.9859",
+      "croissance": "0.1934",
+      "taux_marge": "-0.1673",
+      "taux_primes": "0.1803",
+      "pt_primes": "5.5453",
+      "pt_cp": "12.8962"
      }
     },
     {
@@ -9447,6 +10390,10 @@
       "TREV": {
        "valeur": "209181518",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "133936267",
+       "page": null
       }
      },
      "ratios": {
@@ -9466,7 +10413,12 @@
       "productivite": "0.2273",
       "levier_fin": "6.4637",
       "tms": "1.9617",
-      "couverture": "0.9144"
+      "couverture": "0.9144",
+      "croissance": "0.0629",
+      "taux_marge": "-0.1744",
+      "taux_primes": "0.1731",
+      "pt_primes": "5.7773",
+      "pt_cp": "14.6097"
      }
     },
     {
@@ -9530,6 +10482,10 @@
       "TREV": {
        "valeur": "243045121",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "142364241",
+       "page": null
       }
      },
      "ratios": {
@@ -9549,7 +10505,12 @@
       "productivite": "0.2375",
       "levier_fin": "6.0709",
       "tms": "1.7807",
-      "couverture": "0.9670"
+      "couverture": "0.9670",
+      "croissance": "0.1842",
+      "taux_marge": "-0.1697",
+      "taux_primes": "0.1830",
+      "pt_primes": "5.4638",
+      "pt_cp": "15.2483"
      }
     }
    ]
@@ -9626,7 +10587,12 @@
       "productivite": "0.2831",
       "levier_fin": "4.5848",
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": "-0.0015",
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
      }
     },
     {
@@ -9709,7 +10675,12 @@
       "productivite": "0.2206",
       "levier_fin": "6.1239",
       "tms": "1.7193",
-      "couverture": "0.9477"
+      "couverture": "0.9477",
+      "croissance": null,
+      "taux_marge": "-0.0199",
+      "taux_primes": "0.1811",
+      "pt_primes": "5.5218",
+      "pt_cp": "15.4867"
      }
     },
     {
@@ -9792,7 +10763,12 @@
       "productivite": "0.2187",
       "levier_fin": "6.0245",
       "tms": "2.0708",
-      "couverture": "0.9936"
+      "couverture": "0.9936",
+      "croissance": null,
+      "taux_marge": "0.0760",
+      "taux_primes": "0.1871",
+      "pt_primes": "5.3452",
+      "pt_cp": "12.2421"
      }
     },
     {
@@ -9856,6 +10832,10 @@
       "TREV": {
        "valeur": "35425982",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "23249011.306",
+       "page": null
       }
      },
      "ratios": {
@@ -9875,7 +10855,12 @@
       "productivite": "0.2203",
       "levier_fin": "5.9178",
       "tms": "1.9193",
-      "couverture": "0.9766"
+      "couverture": "0.9766",
+      "croissance": "0.1690",
+      "taux_marge": "0.0611",
+      "taux_primes": "0.1903",
+      "pt_primes": "5.2542",
+      "pt_cp": "12.6706"
      }
     },
     {
@@ -9958,7 +10943,12 @@
       "productivite": "0.2051",
       "levier_fin": "6.4510",
       "tms": "1.3296",
-      "couverture": "0.8765"
+      "couverture": "0.8765",
+      "croissance": null,
+      "taux_marge": "-0.0619",
+      "taux_primes": "0.1707",
+      "pt_primes": "5.8595",
+      "pt_cp": "13.8983"
      }
     },
     {
@@ -10022,6 +11012,10 @@
       "TREV": {
        "valeur": "51234543",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "30556834",
+       "page": null
       }
      },
      "ratios": {
@@ -10041,7 +11035,12 @@
       "productivite": "0.2339",
       "levier_fin": "5.6795",
       "tms": "1.1538",
-      "couverture": "0.9056"
+      "couverture": "0.9056",
+      "croissance": "0.2620",
+      "taux_marge": "-0.0612",
+      "taux_primes": "0.1946",
+      "pt_primes": "5.1379",
+      "pt_cp": "14.8519"
      }
     },
     {
@@ -10105,6 +11104,10 @@
       "TREV": {
        "valeur": "64540933.200",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "38563259",
+       "page": null
       }
      },
      "ratios": {
@@ -10124,7 +11127,12 @@
       "productivite": "0.2585",
       "levier_fin": "4.8981",
       "tms": "1.7529",
-      "couverture": "0.9845"
+      "couverture": "0.9845",
+      "croissance": "0.3219",
+      "taux_marge": "0.0003",
+      "taux_primes": "0.2339",
+      "pt_primes": "4.2760",
+      "pt_cp": "9.7352"
      }
     },
     {
@@ -10188,6 +11196,10 @@
       "TREV": {
        "valeur": "60970176",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "50978425.858",
+       "page": null
       }
      },
      "ratios": {
@@ -10207,7 +11219,12 @@
       "productivite": "0.2227",
       "levier_fin": "5.9878",
       "tms": "2.1280",
-      "couverture": "0.9293"
+      "couverture": "0.9293",
+      "croissance": "-0.1031",
+      "taux_marge": "0.0055",
+      "taux_primes": "0.1910",
+      "pt_primes": "5.2348",
+      "pt_cp": "9.9747"
      }
     },
     {
@@ -10290,7 +11307,12 @@
       "productivite": "0.2359",
       "levier_fin": "5.9154",
       "tms": "2.4720",
-      "couverture": "1.0348"
+      "couverture": "1.0348",
+      "croissance": null,
+      "taux_marge": "-0.0053",
+      "taux_primes": "0.1982",
+      "pt_primes": "5.0456",
+      "pt_cp": "9.2629"
      }
     },
     {
@@ -10354,6 +11376,10 @@
       "TREV": {
        "valeur": "106273535",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "58426547",
+       "page": null
       }
      },
      "ratios": {
@@ -10373,7 +11399,12 @@
       "productivite": "0.2787",
       "levier_fin": "4.7315",
       "tms": "2.0584",
-      "couverture": "1.0301"
+      "couverture": "1.0301",
+      "croissance": "0.3793",
+      "taux_marge": "-0.0175",
+      "taux_primes": "0.2514",
+      "pt_primes": "3.9784",
+      "pt_cp": "9.0930"
      }
     },
     {
@@ -10437,6 +11468,10 @@
       "TREV": {
        "valeur": "112147993",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "80589246",
+       "page": null
       }
      },
      "ratios": {
@@ -10456,7 +11491,12 @@
       "productivite": "0.2736",
       "levier_fin": "4.9353",
       "tms": "2.2324",
-      "couverture": "1.0259"
+      "couverture": "1.0259",
+      "croissance": "0.0307",
+      "taux_marge": "-0.0264",
+      "taux_primes": "0.2368",
+      "pt_primes": "4.2229",
+      "pt_cp": "8.9979"
      }
     },
     {
@@ -10520,6 +11560,10 @@
       "TREV": {
        "valeur": "129406074",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "83062854",
+       "page": null
       }
      },
      "ratios": {
@@ -10539,7 +11583,12 @@
       "productivite": "0.2774",
       "levier_fin": "4.9245",
       "tms": "2.1016",
-      "couverture": "1.0287"
+      "couverture": "1.0287",
+      "croissance": "0.1406",
+      "taux_marge": "0.0287",
+      "taux_primes": "0.2345",
+      "pt_primes": "4.2650",
+      "pt_cp": "9.7558"
      }
     },
     {
@@ -10603,6 +11652,10 @@
       "TREV": {
        "valeur": "154808946",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "94739323",
+       "page": null
       }
      },
      "ratios": {
@@ -10622,7 +11675,12 @@
       "productivite": "0.2863",
       "levier_fin": "4.8122",
       "tms": "2.0630",
-      "couverture": "1.0279"
+      "couverture": "1.0279",
+      "croissance": "0.1859",
+      "taux_marge": "-0.0540",
+      "taux_primes": "0.2375",
+      "pt_primes": "4.2101",
+      "pt_cp": "9.8817"
      }
     },
     {
@@ -10686,6 +11744,10 @@
       "TREV": {
        "valeur": "182252896",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "112349958",
+       "page": null
       }
      },
      "ratios": {
@@ -10705,7 +11767,12 @@
       "productivite": "0.2887",
       "levier_fin": "4.7035",
       "tms": "1.8459",
-      "couverture": "1.0380"
+      "couverture": "1.0380",
+      "croissance": "0.1945",
+      "taux_marge": "-0.0640",
+      "taux_primes": "0.2434",
+      "pt_primes": "4.1076",
+      "pt_cp": "10.8336"
      }
     }
    ]
@@ -10774,7 +11841,12 @@
       "productivite": null,
       "levier_fin": "4.8498",
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": "-0.0082",
+      "taux_primes": "0.2869",
+      "pt_primes": "3.4861",
+      "pt_cp": "8.0877"
      }
     },
     {
@@ -10798,6 +11870,10 @@
       "PT": {
        "valeur": "76217132",
        "page": 3
+      },
+      "CA_1": {
+       "valeur": "18572560",
+       "page": null
       }
      },
      "ratios": {
@@ -10817,7 +11893,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "8.8798"
      }
     },
     {
@@ -10880,7 +11961,12 @@
       "productivite": null,
       "levier_fin": "3.1302",
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": "-0.1000",
+      "taux_primes": "0.3695",
+      "pt_primes": "2.7063",
+      "pt_cp": "15.5345"
      }
     },
     {
@@ -10904,6 +11990,10 @@
       "PT": {
        "valeur": "198747040",
        "page": 3
+      },
+      "CA_1": {
+       "valeur": "61834100",
+       "page": null
       }
      },
      "ratios": {
@@ -10923,7 +12013,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "15.5430"
      }
     },
     {
@@ -10966,7 +12061,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "12.3822"
      }
     },
     {
@@ -11009,7 +12109,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "13.4301"
      }
     },
     {
@@ -11052,7 +12157,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "13.9922"
      }
     },
     {
@@ -11095,7 +12205,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "15.0861"
      }
     },
     {
@@ -11178,7 +12293,12 @@
       "productivite": "0.2952",
       "levier_fin": "4.7249",
       "tms": "1.3126",
-      "couverture": "0.9990"
+      "couverture": "0.9990",
+      "croissance": null,
+      "taux_marge": "-0.1825",
+      "taux_primes": "0.2405",
+      "pt_primes": "4.1586",
+      "pt_cp": "15.7550"
      }
     }
    ]
@@ -11239,7 +12359,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "0.8542"
+      "couverture": "0.8542",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "3.5151"
      }
     },
     {
@@ -11322,7 +12447,12 @@
       "productivite": "0.2627",
       "levier_fin": "4.1324",
       "tms": "3.3262",
-      "couverture": "0.8998"
+      "couverture": "0.8998",
+      "croissance": null,
+      "taux_marge": "-0.2593",
+      "taux_primes": "0.5195",
+      "pt_primes": "1.9251",
+      "pt_cp": "2.8379"
      }
     },
     {
@@ -11386,6 +12516,10 @@
       "TREV": {
        "valeur": "15147838",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "6406316",
+       "page": null
       }
      },
      "ratios": {
@@ -11405,7 +12539,12 @@
       "productivite": "0.1254",
       "levier_fin": "14.3384",
       "tms": "2.3732",
-      "couverture": "0.9532"
+      "couverture": "0.9532",
+      "croissance": "0.3146",
+      "taux_marge": "-0.0148",
+      "taux_primes": "0.1127",
+      "pt_primes": "8.8699",
+      "pt_cp": "18.1432"
      }
     },
     {
@@ -11488,7 +12627,12 @@
       "productivite": "0.2153",
       "levier_fin": "6.2539",
       "tms": "1.4875",
-      "couverture": "1.0744"
+      "couverture": "1.0744",
+      "croissance": null,
+      "taux_marge": "0.0277",
+      "taux_primes": "0.2371",
+      "pt_primes": "4.2184",
+      "pt_cp": "14.1565"
      }
     },
     {
@@ -11552,6 +12696,10 @@
       "TREV": {
        "valeur": "52078731",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "22783185",
+       "page": null
       }
      },
      "ratios": {
@@ -11571,7 +12719,12 @@
       "productivite": "0.2827",
       "levier_fin": "4.4747",
       "tms": "0.8514",
-      "couverture": "1.0400"
+      "couverture": "1.0400",
+      "croissance": "0.8068",
+      "taux_marge": "-0.0929",
+      "taux_primes": "0.3055",
+      "pt_primes": "3.2734",
+      "pt_cp": "19.2140"
      }
     }
    ]
@@ -11616,7 +12769,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
      }
     }
    ]
@@ -11661,7 +12819,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
      }
     },
     {
@@ -11728,7 +12891,12 @@
       "productivite": null,
       "levier_fin": "10.6295",
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": "0.1246",
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
      }
     },
     {
@@ -11811,7 +12979,12 @@
       "productivite": "0.5960",
       "levier_fin": "1.5416",
       "tms": "1.1644",
-      "couverture": "0.8475"
+      "couverture": "0.8475",
+      "croissance": null,
+      "taux_marge": "0.4120",
+      "taux_primes": "0.9047",
+      "pt_primes": "1.1054",
+      "pt_cp": "4.6634"
      }
     },
     {
@@ -11894,7 +13067,12 @@
       "productivite": "0.5269",
       "levier_fin": "1.8798",
       "tms": "1.1174",
-      "couverture": "0.9148"
+      "couverture": "0.9148",
+      "croissance": null,
+      "taux_marge": "0.3422",
+      "taux_primes": "0.7215",
+      "pt_primes": "1.3861",
+      "pt_cp": "6.1703"
      }
     },
     {
@@ -11945,7 +13123,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "0.9893"
+      "couverture": "0.9893",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "3.8369"
      }
     },
     {
@@ -11996,7 +13179,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.1028"
+      "couverture": "1.1028",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "4.2650"
      }
     },
     {
@@ -12047,7 +13235,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.0996"
+      "couverture": "1.0996",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "4.7256"
      }
     },
     {
@@ -12098,7 +13291,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.1181"
+      "couverture": "1.1181",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "4.5793"
      }
     },
     {
@@ -12149,7 +13347,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.0623"
+      "couverture": "1.0623",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "5.0319"
      }
     },
     {
@@ -12200,7 +13403,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.0896"
+      "couverture": "1.0896",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "5.2872"
      }
     }
    ]
@@ -12237,7 +13445,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
      }
     },
     {
@@ -12276,7 +13489,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": null
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
      }
     },
     {
@@ -12327,7 +13545,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "0.5987"
+      "couverture": "0.5987",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "4.1383"
      }
     },
     {
@@ -12378,7 +13601,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "0.6784"
+      "couverture": "0.6784",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "4.5955"
      }
     },
     {
@@ -12429,7 +13657,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "0.7450"
+      "couverture": "0.7450",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "5.5827"
      }
     },
     {
@@ -12480,7 +13713,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "0.6199"
+      "couverture": "0.6199",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "2.4577"
      }
     },
     {
@@ -12531,7 +13769,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.0379"
+      "couverture": "1.0379",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "2.9823"
      }
     },
     {
@@ -12582,7 +13825,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "0.9771"
+      "couverture": "0.9771",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "3.8771"
      }
     },
     {
@@ -12633,7 +13881,12 @@
       "productivite": null,
       "levier_fin": null,
       "tms": null,
-      "couverture": "1.0259"
+      "couverture": "1.0259",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "4.7017"
      }
     }
    ]
@@ -12730,6 +13983,28 @@
     "couverture": {
      "valeur": null,
      "societes": []
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      17
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": []
     }
    },
    "cotees": {
@@ -12800,8 +14075,29 @@
     "couverture": {
      "valeur": null,
      "societes": []
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": []
     }
-   }
+   },
+   "postes_secteur": {}
   },
   {
    "annee": 2003,
@@ -12907,6 +14203,34 @@
      "societes": [
       4
      ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
     }
    },
    "cotees": {
@@ -13011,8 +14335,37 @@
      "societes": [
       4
      ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
     }
-   }
+   },
+   "postes_secteur": {}
   },
   {
    "annee": 2004,
@@ -13106,6 +14459,32 @@
      "societes": [
       11
      ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      11
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      11
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      11
+     ]
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": []
     }
    },
    "cotees": {
@@ -13176,8 +14555,29 @@
     "couverture": {
      "valeur": null,
      "societes": []
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": []
     }
-   }
+   },
+   "postes_secteur": {}
   },
   {
    "annee": 2005,
@@ -13283,6 +14683,36 @@
      "societes": [
       11
      ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      11
+     ]
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      11
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      11
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      11
+     ]
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      11
+     ]
     }
    },
    "cotees": {
@@ -13353,8 +14783,29 @@
     "couverture": {
      "valeur": null,
      "societes": []
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": []
     }
-   }
+   },
+   "postes_secteur": {}
   },
   {
    "annee": 2007,
@@ -13469,6 +14920,38 @@
      "societes": [
       9
      ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      4,
+      9
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      4,
+      9
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      4,
+      9
+     ]
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      4,
+      9
+     ]
     }
    },
    "cotees": {
@@ -13557,8 +15040,37 @@
     "couverture": {
      "valeur": null,
      "societes": []
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
     }
-   }
+   },
+   "postes_secteur": {}
   },
   {
    "annee": 2008,
@@ -13678,6 +15190,41 @@
      "societes": [
       11
      ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      9
+     ]
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      9,
+      11
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      9,
+      11
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      9,
+      11
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.4670",
+     "societes": [
+      4,
+      9,
+      11
+     ]
     }
    },
    "cotees": {
@@ -13750,6 +15297,54 @@
     "couverture": {
      "valeur": null,
      "societes": []
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    }
+   },
+   "postes_secteur": {
+    "CP": {
+     "valeur": "96524529.397",
+     "societes": [
+      4,
+      9,
+      11
+     ]
+    },
+    "RN": {
+     "valeur": "33016849.531",
+     "societes": [
+      4,
+      9,
+      11
+     ]
+    },
+    "PT": {
+     "valeur": "334653834.528",
+     "societes": [
+      4,
+      9,
+      11
+     ]
     }
    }
   },
@@ -13919,6 +15514,52 @@
       11,
       17
      ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      9,
+      11
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2639",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4625",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.1620",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.9340",
+     "societes": [
+      4,
+      9,
+      11,
+      17
+     ]
     }
    },
    "cotees": {
@@ -14033,6 +15674,177 @@
      "societes": [
       4,
       8
+     ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      4,
+      8
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      4,
+      8
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      4,
+      8
+     ]
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "813178088.881",
+     "societes": [
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "AI": {
+     "valeur": "1241993.125",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "PLAC": {
+     "valeur": "645352791.837",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "CP": {
+     "valeur": "104299127.053",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "RN": {
+     "valeur": "35987740.314",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "PT": {
+     "valeur": "675127443.831",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "CA": {
+     "valeur": "312269967.289",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "PA": {
+     "valeur": "311263321.896",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "CS": {
+     "valeur": "229106932.701",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "FG": {
+     "valeur": "67520331.880",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "RT": {
+     "valeur": "32830194.548",
+     "societes": [
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "RPLAC": {
+     "valeur": "23143017.445",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "RNT": {
+     "valeur": "-3002711.953",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "TREV": {
+     "valeur": "357835620.199",
+     "societes": [
+      4,
+      8,
+      9,
+      11,
+      17
      ]
     }
    }
@@ -14178,6 +15990,43 @@
       11,
       17
      ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": "0.1682",
+     "societes": [
+      4,
+      11,
+      17
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.3953",
+     "societes": [
+      4,
+      11,
+      17
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.5300",
+     "societes": [
+      4,
+      11,
+      17
+     ]
+    },
+    "pt_cp": {
+     "valeur": "4.6434",
+     "societes": [
+      4,
+      8,
+      11,
+      17
+     ]
     }
    },
    "cotees": {
@@ -14284,6 +16133,159 @@
      "societes": [
       4,
       8
+     ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      4
+     ]
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      4,
+      8
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "1008401983.673",
+     "societes": [
+      4,
+      8,
+      11,
+      17,
+      22
+     ]
+    },
+    "AI": {
+     "valeur": "3843654.156",
+     "societes": [
+      4,
+      8,
+      11,
+      17,
+      22
+     ]
+    },
+    "PLAC": {
+     "valeur": "698906309.561",
+     "societes": [
+      4,
+      8,
+      11,
+      17,
+      22
+     ]
+    },
+    "CP": {
+     "valeur": "155262486.481",
+     "societes": [
+      4,
+      8,
+      11,
+      17
+     ]
+    },
+    "RN": {
+     "valeur": "24780496.510",
+     "societes": [
+      4,
+      8,
+      11,
+      17
+     ]
+    },
+    "PT": {
+     "valeur": "720945215.859",
+     "societes": [
+      4,
+      8,
+      11,
+      17
+     ]
+    },
+    "CA": {
+     "valeur": "202239861.306",
+     "societes": [
+      4,
+      11,
+      17
+     ]
+    },
+    "PA": {
+     "valeur": "198312340.306",
+     "societes": [
+      4,
+      11,
+      17
+     ]
+    },
+    "CS": {
+     "valeur": "164950437.105",
+     "societes": [
+      4,
+      11,
+      17
+     ]
+    },
+    "FG": {
+     "valeur": "42609102.303",
+     "societes": [
+      4,
+      11,
+      17
+     ]
+    },
+    "RT": {
+     "valeur": "23174191.215",
+     "societes": [
+      4,
+      8,
+      11,
+      17
+     ]
+    },
+    "RPLAC": {
+     "valeur": "20578599.737",
+     "societes": [
+      4,
+      11,
+      17
+     ]
+    },
+    "RNT": {
+     "valeur": "-1322832.639",
+     "societes": [
+      4,
+      11,
+      17
+     ]
+    },
+    "TREV": {
+     "valeur": "233047864.789",
+     "societes": [
+      4,
+      11,
+      17
      ]
     }
    }
@@ -14465,6 +16467,53 @@
       12,
       17
      ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      11,
+      17
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2157",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4030",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.4816",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.7748",
+     "societes": [
+      1,
+      9,
+      11,
+      17
+     ]
     }
    },
    "cotees": {
@@ -14569,6 +16618,188 @@
      "societes": [
       1,
       3
+     ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      1,
+      3
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "1429495435",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      16,
+      17,
+      22
+     ]
+    },
+    "AI": {
+     "valeur": "5919029",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      16,
+      17,
+      22
+     ]
+    },
+    "PLAC": {
+     "valeur": "991945388",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      16,
+      17,
+      22
+     ]
+    },
+    "CP": {
+     "valeur": "186459478",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
+    "RN": {
+     "valeur": "29338123",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "PT": {
+     "valeur": "990517492",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
+    "CA": {
+     "valeur": "400644290",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "PA": {
+     "valeur": "399372785",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "CS": {
+     "valeur": "313243713",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "FG": {
+     "valeur": "74271530",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "RT": {
+     "valeur": "29495561",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "RPLAC": {
+     "valeur": "35368182",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "RNT": {
+     "valeur": "-1836628",
+     "societes": [
+      1,
+      11,
+      12,
+      17
+     ]
+    },
+    "TREV": {
+     "valeur": "392761242",
+     "societes": [
+      1,
+      11,
+      12,
+      17
      ]
     }
    }
@@ -14714,6 +16945,45 @@
       8,
       16
      ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2862",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4741",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.1090",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "pt_cp": {
+     "valeur": "4.5925",
+     "societes": [
+      1,
+      4,
+      8,
+      16
+     ]
     }
    },
    "cotees": {
@@ -14847,6 +17117,164 @@
     },
     "couverture": {
      "valeur": "0.9945",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2862",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4741",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.1090",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "pt_cp": {
+     "valeur": "4.8441",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "828671259",
+     "societes": [
+      1,
+      4,
+      8,
+      16
+     ]
+    },
+    "AI": {
+     "valeur": "462259",
+     "societes": [
+      1,
+      4,
+      8,
+      16
+     ]
+    },
+    "PLAC": {
+     "valeur": "587472455",
+     "societes": [
+      1,
+      4,
+      8,
+      16
+     ]
+    },
+    "CP": {
+     "valeur": "128256664",
+     "societes": [
+      1,
+      4,
+      8,
+      16
+     ]
+    },
+    "RN": {
+     "valeur": "13438696",
+     "societes": [
+      1,
+      4,
+      8,
+      16
+     ]
+    },
+    "PT": {
+     "valeur": "589014151",
+     "societes": [
+      1,
+      4,
+      8,
+      16
+     ]
+    },
+    "CA": {
+     "valeur": "271616083",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "PA": {
+     "valeur": "266347615",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "CS": {
+     "valeur": "190123244",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "FG": {
+     "valeur": "60101953",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "RT": {
+     "valeur": "16594313",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "RPLAC": {
+     "valeur": "16448680",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "RNT": {
+     "valeur": "-3859534",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "TREV": {
+     "valeur": "295164158",
      "societes": [
       1,
       4,
@@ -15011,6 +17439,48 @@
       12,
       17
      ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2082",
+     "societes": [
+      1,
+      9,
+      12,
+      17
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.2611",
+     "societes": [
+      1,
+      9,
+      12,
+      17
+     ]
+    },
+    "pt_primes": {
+     "valeur": "3.8301",
+     "societes": [
+      1,
+      9,
+      12,
+      17
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.1071",
+     "societes": [
+      1,
+      5,
+      9,
+      17
+     ]
     }
    },
    "cotees": {
@@ -15117,6 +17587,174 @@
      "societes": [
       1,
       5
+     ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      1,
+      5
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "4842130232.425",
+     "societes": [
+      1,
+      5,
+      8,
+      9,
+      12,
+      17,
+      24
+     ]
+    },
+    "AI": {
+     "valeur": "10791200",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      17
+     ]
+    },
+    "PLAC": {
+     "valeur": "1369569779",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      17
+     ]
+    },
+    "CP": {
+     "valeur": "336353643",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      17
+     ]
+    },
+    "RN": {
+     "valeur": "39798147",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      17
+     ]
+    },
+    "PT": {
+     "valeur": "1276709697",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      17
+     ]
+    },
+    "CA": {
+     "valeur": "193432744",
+     "societes": [
+      1,
+      9,
+      12,
+      17
+     ]
+    },
+    "PA": {
+     "valeur": "191167980",
+     "societes": [
+      1,
+      9,
+      12,
+      17
+     ]
+    },
+    "CS": {
+     "valeur": "151369849",
+     "societes": [
+      1,
+      9,
+      12,
+      17
+     ]
+    },
+    "FG": {
+     "valeur": "42013731",
+     "societes": [
+      1,
+      9,
+      12,
+      17
+     ]
+    },
+    "RT": {
+     "valeur": "27644258",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      17
+     ]
+    },
+    "RPLAC": {
+     "valeur": "23556353",
+     "societes": [
+      1,
+      9,
+      12,
+      17
+     ]
+    },
+    "RNT": {
+     "valeur": "-2686022",
+     "societes": [
+      1,
+      9,
+      12,
+      17
+     ]
+    },
+    "TREV": {
+     "valeur": "232108062",
+     "societes": [
+      1,
+      9,
+      12,
+      17
      ]
     }
    }
@@ -15344,6 +17982,67 @@
       17,
       22
      ]
+    },
+    "croissance": {
+     "valeur": "0.6360",
+     "societes": [
+      1,
+      9,
+      12,
+      17
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2611",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4702",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.1266",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.0064",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
     }
    },
    "cotees": {
@@ -15482,6 +18181,229 @@
       3,
       4,
       5
+     ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2155",
+     "societes": [
+      1,
+      4,
+      5
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.5338",
+     "societes": [
+      1,
+      4,
+      5
+     ]
+    },
+    "pt_primes": {
+     "valeur": "1.8734",
+     "societes": [
+      1,
+      4,
+      5
+     ]
+    },
+    "pt_cp": {
+     "valeur": "1.9818",
+     "societes": [
+      1,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "2980920019",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "AI": {
+     "valeur": "15218321",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "PLAC": {
+     "valeur": "2155671058",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "CP": {
+     "valeur": "617117769",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "RN": {
+     "valeur": "127185971",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "PT": {
+     "valeur": "1855303510",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "CA": {
+     "valeur": "872411974",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "PA": {
+     "valeur": "863063278",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "CS": {
+     "valeur": "637712424",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "FG": {
+     "valeur": "197563973",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "RT": {
+     "valeur": "107685440",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "RPLAC": {
+     "valeur": "110502916",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "RNT": {
+     "valeur": "5728096",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "TREV": {
+     "valeur": "1074412039",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17,
+      22
      ]
     }
    }
@@ -15670,6 +18592,60 @@
       16,
       17
      ]
+    },
+    "croissance": {
+     "valeur": "0.0976",
+     "societes": [
+      1,
+      5,
+      9,
+      17
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2033",
+     "societes": [
+      1,
+      5,
+      9,
+      16,
+      17,
+      19
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4491",
+     "societes": [
+      1,
+      5,
+      9,
+      16,
+      17,
+      19
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.2266",
+     "societes": [
+      1,
+      5,
+      9,
+      16,
+      17,
+      19
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.3599",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17,
+      19
+     ]
     }
    },
    "cotees": {
@@ -15791,6 +18767,199 @@
       1,
       3,
       5
+     ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      1,
+      5
+     ]
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      1,
+      5
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      1,
+      5
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      1,
+      5
+     ]
+    },
+    "pt_cp": {
+     "valeur": "1.8296",
+     "societes": [
+      1,
+      3,
+      5
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "2553700636.219",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17,
+      19
+     ]
+    },
+    "AI": {
+     "valeur": "13570656.485",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17
+     ]
+    },
+    "PLAC": {
+     "valeur": "1800856271.342",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17
+     ]
+    },
+    "CP": {
+     "valeur": "492034395.060",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17,
+      19
+     ]
+    },
+    "RN": {
+     "valeur": "42399833.173",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17,
+      19
+     ]
+    },
+    "PT": {
+     "valeur": "1653183321.200",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17,
+      19
+     ]
+    },
+    "CA": {
+     "valeur": "671824557.858",
+     "societes": [
+      1,
+      5,
+      9,
+      16,
+      17,
+      19
+     ]
+    },
+    "PA": {
+     "valeur": "664251608.858",
+     "societes": [
+      1,
+      5,
+      9,
+      16,
+      17,
+      19
+     ]
+    },
+    "CS": {
+     "valeur": "529198097.472",
+     "societes": [
+      1,
+      5,
+      9,
+      16,
+      17,
+      19
+     ]
+    },
+    "FG": {
+     "valeur": "119355985.392",
+     "societes": [
+      1,
+      5,
+      9,
+      16,
+      17,
+      19
+     ]
+    },
+    "RT": {
+     "valeur": "34825725.259",
+     "societes": [
+      1,
+      5,
+      9,
+      16,
+      17
+     ]
+    },
+    "RPLAC": {
+     "valeur": "71069507.437",
+     "societes": [
+      1,
+      5,
+      9,
+      16,
+      17,
+      19
+     ]
+    },
+    "RNT": {
+     "valeur": "-4038646.700",
+     "societes": [
+      1,
+      5,
+      9,
+      16,
+      17
+     ]
+    },
+    "TREV": {
+     "valeur": "777539876.200",
+     "societes": [
+      1,
+      5,
+      9,
+      16,
+      17
      ]
     }
    }
@@ -15986,6 +19155,59 @@
       17,
       22
      ]
+    },
+    "croissance": {
+     "valeur": "0.1214",
+     "societes": [
+      1,
+      9,
+      17
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.3003",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4596",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.1757",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.2596",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19,
+      22
+     ]
     }
    },
    "cotees": {
@@ -16102,6 +19324,201 @@
      "societes": [
       1,
       3
+     ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      1,
+      3
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      1,
+      3
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      1,
+      3
+     ]
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      1,
+      3
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "2283544518",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      12,
+      17,
+      19,
+      22
+     ]
+    },
+    "AI": {
+     "valeur": "12527264",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "PLAC": {
+     "valeur": "1614361305",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "CP": {
+     "valeur": "450430829",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19,
+      22
+     ]
+    },
+    "RN": {
+     "valeur": "62932235",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19,
+      22
+     ]
+    },
+    "PT": {
+     "valeur": "1468242554",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19,
+      22
+     ]
+    },
+    "CA": {
+     "valeur": "639805924",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "PA": {
+     "valeur": "622052373",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "CS": {
+     "valeur": "435268080",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "FG": {
+     "valeur": "147093282",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "RT": {
+     "valeur": "71341664",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "RPLAC": {
+     "valeur": "62745966",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "RNT": {
+     "valeur": "-3300114",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "TREV": {
+     "valeur": "728300699",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
      ]
     }
    }
@@ -16307,6 +19724,62 @@
       9,
       12
      ]
+    },
+    "croissance": {
+     "valeur": "0.0473",
+     "societes": [
+      1,
+      9,
+      12
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.1675",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4851",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.0614",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.4466",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
+     ]
     }
    },
    "cotees": {
@@ -16460,6 +19933,219 @@
       3,
       4,
       5
+     ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.1793",
+     "societes": [
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.5305",
+     "societes": [
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    "pt_primes": {
+     "valeur": "1.8848",
+     "societes": [
+      1,
+      2,
+      4,
+      5
+     ]
+    },
+    "pt_cp": {
+     "valeur": "2.4316",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "3520814093.655",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16,
+      24
+     ]
+    },
+    "AI": {
+     "valeur": "13269394.969",
+     "societes": [
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
+     ]
+    },
+    "PLAC": {
+     "valeur": "1761266405.282",
+     "societes": [
+      2,
+      4,
+      5,
+      9,
+      12
+     ]
+    },
+    "CP": {
+     "valeur": "652235663.920",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16,
+      24
+     ]
+    },
+    "RN": {
+     "valeur": "73297454.632",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16,
+      24
+     ]
+    },
+    "PT": {
+     "valeur": "2228124411.329",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
+     ]
+    },
+    "CA": {
+     "valeur": "1080876853.115",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
+     ]
+    },
+    "PA": {
+     "valeur": "1068931676.326",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
+     ]
+    },
+    "CS": {
+     "valeur": "889877530.284",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
+     ]
+    },
+    "FG": {
+     "valeur": "226424934.176",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
+     ]
+    },
+    "RT": {
+     "valeur": "68622602.431",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
+     ]
+    },
+    "RPLAC": {
+     "valeur": "119979100.062",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
+     ]
+    },
+    "RNT": {
+     "valeur": "-1801194.350",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
+     ]
+    },
+    "TREV": {
+     "valeur": "1285009582.041",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16
      ]
     }
    }
@@ -16638,6 +20324,59 @@
       22,
       24
      ]
+    },
+    "croissance": {
+     "valeur": "0.0554",
+     "societes": [
+      1,
+      5,
+      9,
+      12
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2455",
+     "societes": [
+      1,
+      5,
+      9,
+      11,
+      12,
+      19
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4445",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      19
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.2499",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      19
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.2286",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      12,
+      19,
+      22,
+      24
+     ]
     }
    },
    "cotees": {
@@ -16742,6 +20481,198 @@
      "valeur": null,
      "societes": [
       4
+     ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      1,
+      5
+     ]
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": [
+      1,
+      5
+     ]
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      1,
+      4
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "3045016302",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      12,
+      19,
+      22,
+      24
+     ]
+    },
+    "AI": {
+     "valeur": "11679834",
+     "societes": [
+      4,
+      9,
+      11,
+      12,
+      22,
+      24
+     ]
+    },
+    "PLAC": {
+     "valeur": "1573578985",
+     "societes": [
+      4,
+      9,
+      11,
+      12,
+      22,
+      24
+     ]
+    },
+    "CP": {
+     "valeur": "570530287",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      12,
+      19,
+      22,
+      24
+     ]
+    },
+    "RN": {
+     "valeur": "113777921",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      12,
+      19,
+      22,
+      24
+     ]
+    },
+    "PT": {
+     "valeur": "1842022916",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      12,
+      19,
+      22,
+      24
+     ]
+    },
+    "CA": {
+     "valeur": "1047425348",
+     "societes": [
+      1,
+      5,
+      9,
+      11,
+      12,
+      19
+     ]
+    },
+    "PA": {
+     "valeur": "1032281469",
+     "societes": [
+      1,
+      5,
+      9,
+      11,
+      12,
+      19
+     ]
+    },
+    "CS": {
+     "valeur": "778847279",
+     "societes": [
+      1,
+      5,
+      9,
+      11,
+      12,
+      19
+     ]
+    },
+    "FG": {
+     "valeur": "238465238",
+     "societes": [
+      1,
+      5,
+      9,
+      11,
+      12,
+      19
+     ]
+    },
+    "RT": {
+     "valeur": "96532569",
+     "societes": [
+      1,
+      5,
+      9,
+      11,
+      12
+     ]
+    },
+    "RPLAC": {
+     "valeur": "157181704",
+     "societes": [
+      1,
+      5,
+      9,
+      11,
+      12,
+      19
+     ]
+    },
+    "RNT": {
+     "valeur": "-6857028",
+     "societes": [
+      1,
+      9,
+      11,
+      12
+     ]
+    },
+    "TREV": {
+     "valeur": "770073427",
+     "societes": [
+      1,
+      9,
+      11,
+      12
      ]
     }
    }
@@ -16988,6 +20919,74 @@
       20,
       24
      ]
+    },
+    "croissance": {
+     "valeur": "0.0315",
+     "societes": [
+      1,
+      5,
+      9,
+      11,
+      12
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2406",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4213",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.3734",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.4736",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      24
+     ]
     }
    },
    "cotees": {
@@ -17124,6 +21123,262 @@
       2,
       3,
       5
+     ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      1,
+      5
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2486",
+     "societes": [
+      1,
+      2,
+      5
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4918",
+     "societes": [
+      1,
+      2,
+      5
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.0333",
+     "societes": [
+      1,
+      2,
+      5
+     ]
+    },
+    "pt_cp": {
+     "valeur": "2.4924",
+     "societes": [
+      1,
+      2,
+      3,
+      5
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "5699992415",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17,
+      19,
+      20,
+      21,
+      24
+     ]
+    },
+    "AI": {
+     "valeur": "19100167",
+     "societes": [
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17,
+      20,
+      21,
+      24
+     ]
+    },
+    "PLAC": {
+     "valeur": "3471830464",
+     "societes": [
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17,
+      20,
+      21,
+      24
+     ]
+    },
+    "CP": {
+     "valeur": "972478829",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17,
+      19,
+      20,
+      24
+     ]
+    },
+    "RN": {
+     "valeur": "135040917",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17,
+      19,
+      20,
+      24
+     ]
+    },
+    "PT": {
+     "valeur": "3773121069",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17,
+      19,
+      20,
+      24
+     ]
+    },
+    "CA": {
+     "valeur": "1483442154",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17
+     ]
+    },
+    "PA": {
+     "valeur": "1467813901",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17
+     ]
+    },
+    "CS": {
+     "valeur": "1114611471",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17
+     ]
+    },
+    "FG": {
+     "valeur": "325771556",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17
+     ]
+    },
+    "RT": {
+     "valeur": "168487205",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17,
+      20
+     ]
+    },
+    "RPLAC": {
+     "valeur": "176974851",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17
+     ]
+    },
+    "RNT": {
+     "valeur": "-45814278",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17
+     ]
+    },
+    "TREV": {
+     "valeur": "1801401393",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17
      ]
     }
    }
@@ -17354,6 +21609,72 @@
       22,
       24
      ]
+    },
+    "croissance": {
+     "valeur": "0.0990",
+     "societes": [
+      1,
+      2,
+      11,
+      12,
+      17
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.3087",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      17,
+      20
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4617",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      17,
+      20
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.1659",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      17,
+      20
+     ]
+    },
+    "pt_cp": {
+     "valeur": "4.0398",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
     }
    },
    "cotees": {
@@ -17504,6 +21825,252 @@
       3,
       4,
       7
+     ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": [
+      1,
+      2
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2778",
+     "societes": [
+      1,
+      2,
+      4,
+      7
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4768",
+     "societes": [
+      1,
+      2,
+      4,
+      7
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.0971",
+     "societes": [
+      1,
+      2,
+      4,
+      7
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.0854",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      7
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "4914011340",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "AI": {
+     "valeur": "15809157",
+     "societes": [
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20,
+      22,
+      24
+     ]
+    },
+    "PLAC": {
+     "valeur": "2357682068",
+     "societes": [
+      2,
+      4,
+      7,
+      11,
+      12,
+      17,
+      20,
+      22,
+      24
+     ]
+    },
+    "CP": {
+     "valeur": "815293960",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "RN": {
+     "valeur": "138352125",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "PT": {
+     "valeur": "3293638701",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "CA": {
+     "valeur": "1093746498",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      17,
+      20
+     ]
+    },
+    "PA": {
+     "valeur": "1087197450",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      17,
+      20
+     ]
+    },
+    "CS": {
+     "valeur": "751581631",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      17,
+      20
+     ]
+    },
+    "FG": {
+     "valeur": "244417236",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      17,
+      20
+     ]
+    },
+    "RT": {
+     "valeur": "130476376",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "RPLAC": {
+     "valeur": "131609376",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      17,
+      20
+     ]
+    },
+    "RNT": {
+     "valeur": "666836",
+     "societes": [
+      1,
+      2,
+      4,
+      11,
+      12,
+      17,
+      20
+     ]
+    },
+    "TREV": {
+     "valeur": "1185785753",
+     "societes": [
+      1,
+      2,
+      4,
+      11,
+      12,
+      17,
+      20
      ]
     }
    }
@@ -17769,6 +22336,82 @@
       22,
       24
      ]
+    },
+    "croissance": {
+     "valeur": "0.1251",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      17,
+      20
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2391",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4183",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.3904",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.5859",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
     }
    },
    "cotees": {
@@ -17939,6 +22582,282 @@
       4,
       5,
       7
+     ]
+    },
+    "croissance": {
+     "valeur": "0.1559",
+     "societes": [
+      1,
+      2,
+      4,
+      7
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2498",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4705",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.1253",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7
+     ]
+    },
+    "pt_cp": {
+     "valeur": "2.7737",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "6996072097",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "AI": {
+     "valeur": "21813047",
+     "societes": [
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20,
+      22,
+      24
+     ]
+    },
+    "PLAC": {
+     "valeur": "4125605056",
+     "societes": [
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20,
+      22,
+      24
+     ]
+    },
+    "CP": {
+     "valeur": "1284270553",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "RN": {
+     "valeur": "174387933",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "PT": {
+     "valeur": "4605233200",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "CA": {
+     "valeur": "1729084349",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "PA": {
+     "valeur": "1728152660",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "CS": {
+     "valeur": "1315031176",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "FG": {
+     "valeur": "379044489",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "RT": {
+     "valeur": "152652410",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "RPLAC": {
+     "valeur": "271243766",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "RNT": {
+     "valeur": "-5032628",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "TREV": {
+     "valeur": "2167644840",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      20
      ]
     }
    }
@@ -18163,6 +23082,74 @@
       22,
       24
      ]
+    },
+    "croissance": {
+     "valeur": "0.0987",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.3974",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4095",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.4417",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17
+     ]
+    },
+    "pt_cp": {
+     "valeur": "4.1597",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      22,
+      24
+     ]
     }
    },
    "cotees": {
@@ -18323,6 +23310,251 @@
       2,
       3,
       7
+     ]
+    },
+    "croissance": {
+     "valeur": "0.0687",
+     "societes": [
+      1,
+      2,
+      4,
+      7
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2829",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      7
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4689",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      7
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.1327",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      7
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.1087",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      7
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "5720856592",
+     "societes": [
+      1,
+      2,
+      5,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      22,
+      24
+     ]
+    },
+    "AI": {
+     "valeur": "12249974",
+     "societes": [
+      2,
+      7,
+      11,
+      12,
+      16,
+      17,
+      22,
+      24
+     ]
+    },
+    "PLAC": {
+     "valeur": "3436717229",
+     "societes": [
+      2,
+      7,
+      11,
+      12,
+      16,
+      17,
+      22,
+      24
+     ]
+    },
+    "CP": {
+     "valeur": "1000750567",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      22,
+      24
+     ]
+    },
+    "RN": {
+     "valeur": "172321421",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      22,
+      24
+     ]
+    },
+    "PT": {
+     "valeur": "4162798736",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17,
+      19,
+      22,
+      24
+     ]
+    },
+    "CA": {
+     "valeur": "1466090565",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17
+     ]
+    },
+    "PA": {
+     "valeur": "1449595075",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17
+     ]
+    },
+    "CS": {
+     "valeur": "873554872",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17
+     ]
+    },
+    "FG": {
+     "valeur": "196820308",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17
+     ]
+    },
+    "RT": {
+     "valeur": "169911847",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17
+     ]
+    },
+    "RPLAC": {
+     "valeur": "243898732",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17
+     ]
+    },
+    "RNT": {
+     "valeur": "-14313128",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17
+     ]
+    },
+    "TREV": {
+     "valeur": "1834680826",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17
      ]
     }
    }
@@ -18606,6 +23838,86 @@
       22,
       24
      ]
+    },
+    "croissance": {
+     "valeur": "0.0858",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      12,
+      16,
+      17
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.1135",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4114",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.4305",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "pt_cp": {
+     "valeur": "4.0379",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
     }
    },
    "cotees": {
@@ -18777,6 +24089,297 @@
       4,
       5,
       7
+     ]
+    },
+    "croissance": {
+     "valeur": "0.0939",
+     "societes": [
+      1,
+      2,
+      4,
+      7
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.0803",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4765",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.0988",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7
+     ]
+    },
+    "pt_cp": {
+     "valeur": "2.8087",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "8906452990",
+     "societes": [
+      1,
+      2,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "AI": {
+     "valeur": "31756824",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20,
+      22,
+      24
+     ]
+    },
+    "PLAC": {
+     "valeur": "6811650537",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20,
+      22,
+      24
+     ]
+    },
+    "CP": {
+     "valeur": "1581335274",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "RN": {
+     "valeur": "247574418",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "PT": {
+     "valeur": "6385238301",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "CA": {
+     "valeur": "2325378252",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "PA": {
+     "valeur": "2302872037",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "CS": {
+     "valeur": "2041409282",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "FG": {
+     "valeur": "473698738",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "RT": {
+     "valeur": "235642040",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "RPLAC": {
+     "valeur": "415351908",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "RNT": {
+     "valeur": "-17527665",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "TREV": {
+     "valeur": "2908871666",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
      ]
     }
    }
@@ -19091,6 +24694,96 @@
       22,
       24
      ]
+    },
+    "croissance": {
+     "valeur": "0.1170",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.1949",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4019",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.4879",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20
+     ]
+    },
+    "pt_cp": {
+     "valeur": "4.3788",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
     }
    },
    "cotees": {
@@ -19278,6 +24971,325 @@
       4,
       7,
       8
+     ]
+    },
+    "croissance": {
+     "valeur": "0.0976",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2513",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8
+     ]
+    },
+    "taux_primes": {
+     "valeur": "0.4674",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8
+     ]
+    },
+    "pt_primes": {
+     "valeur": "2.1397",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8
+     ]
+    },
+    "pt_cp": {
+     "valeur": "3.0764",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8
+     ]
+    }
+   },
+   "postes_secteur": {
+    "TA": {
+     "valeur": "11157766437",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "AI": {
+     "valeur": "26956682",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "PLAC": {
+     "valeur": "7448458014",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "CP": {
+     "valeur": "1752119996",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "RN": {
+     "valeur": "308143264",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "PT": {
+     "valeur": "7672118744",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "CA": {
+     "valeur": "2877117092",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20
+     ]
+    },
+    "PA": {
+     "valeur": "2837816383",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20
+     ]
+    },
+    "CS": {
+     "valeur": "2284684281",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20
+     ]
+    },
+    "FG": {
+     "valeur": "617815141",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20
+     ]
+    },
+    "RT": {
+     "valeur": "305435001",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20
+     ]
+    },
+    "RPLAC": {
+     "valeur": "558852376.991",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20
+     ]
+    },
+    "RNT": {
+     "valeur": "-17637433",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20
+     ]
+    },
+    "TREV": {
+     "valeur": "3629470855",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20
      ]
     }
    }

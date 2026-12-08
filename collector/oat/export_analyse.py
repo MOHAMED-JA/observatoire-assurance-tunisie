@@ -12,7 +12,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
 from oat.db import Store
-from oat.etats_financiers import POSTES, RATIOS, ratio_parts
+from oat.etats_financiers import POSTES, POSTES_DERIVES, RATIOS, ratio_parts
 from oat.referentiel import BOURSE_ITEMS
 
 
@@ -27,6 +27,8 @@ def _rows(store: Store, prefix: str) -> list[Any]:
            WHERE o.est_courante = 1 AND i.code LIKE ? AND o.company_id IS NOT NULL
            ORDER BY o.company_id, o.periode""", (prefix + "%",)).fetchall()
 
+
+TOUS = {**POSTES, **POSTES_DERIVES}
 
 # en dessous, un « agrégat » ne décrit que une ou deux sociétés : il n'est pas publié comme valeur du secteur
 MIN_SOCIETES = 3
@@ -63,6 +65,13 @@ def build_analysis(store: Store) -> dict[str, Any]:
         docs.setdefault((cid, year), {"url_document": r["url_document"], "date_publication": r["date_publication"],
                                       "date_collecte": r["date_collecte"]})
 
+    # primes émises de l'exercice précédent (taux de croissance), quand les deux exercices ont été lus
+    for by_year in values.values():
+        for year, v in by_year.items():
+            prev = by_year.get(str(int(year) - 1), {})
+            if "CA" in prev:
+                v["CA_1"] = prev["CA"]
+
     societes = []
     years: set[str] = set()
     for cid in sorted(values):
@@ -76,7 +85,7 @@ def build_analysis(store: Store) -> dict[str, Any]:
                 ratios[r.code] = _q(parts[0] / parts[1]) if parts else None
             exercices.append({
                 "annee": int(year), **docs[(cid, year)],
-                "postes": {k: {"valeur": str(v[k]), "page": pages[(cid, year)].get(k)} for k in POSTES if k in v},
+                "postes": {k: {"valeur": str(v[k]), "page": pages[(cid, year)].get(k)} for k in TOUS if k in v},
                 "ratios": ratios,
             })
         societes.append({"company_id": cid, "cotee": cid in listed, "exercices": exercices})
@@ -87,8 +96,14 @@ def build_analysis(store: Store) -> dict[str, Any]:
     for year in sorted(years):
         per = {cid: values[cid][year] for cid in values if year in values[cid]}
         direct = {cid for cid in per if kinds.get(cid) != "reassurance"}
+        totaux = {}
+        for k in POSTES:
+            ids = sorted(cid for cid in direct if k in per[cid])
+            if len(ids) >= MIN_SOCIETES:
+                totaux[k] = {"valeur": str(sum((per[cid][k] for cid in ids), Decimal(0))), "societes": ids}
         marche.append({"annee": int(year), "secteur": _aggregate(per, direct),
-                       "cotees": _aggregate(per, {cid for cid in per if cid in listed})})
+                       "cotees": _aggregate(per, {cid for cid in per if cid in listed}),
+                       "postes_secteur": totaux})
 
     # fiches de la Bourse de Tunis et rapprochement avec les états financiers lus
     profiles = {int(r["company_id"]): dict(r) for r in store.conn.execute("SELECT * FROM stock_profiles")}
@@ -116,7 +131,7 @@ def build_analysis(store: Store) -> dict[str, Any]:
                        "rapprochement": sorted(checks, key=lambda c: (c["annee"], c["poste"]))})
 
     return {
-        "postes": {k: {"fr": fr, "ar": ar, "definition": d} for k, (fr, ar, d) in POSTES.items()},
+        "postes": {k: {"fr": fr, "ar": ar, "definition": d} for k, (fr, ar, d) in TOUS.items()},
         "ratios": [{"code": r.code, "fr": r.fr, "ar": r.ar, "cible": r.cible, "groupe": r.groupe,
                     "numerateur": list(r.num), "moins": list(r.moins), "denominateur": list(r.den),
                     "coef": str(r.coef)} for r in RATIOS],
