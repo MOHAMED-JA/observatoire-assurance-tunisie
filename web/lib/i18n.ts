@@ -336,6 +336,12 @@ const fr = {
   },
   legal: { title: "Mentions légales" },
   notFound: { title: "Page introuvable", back: "Retour à l'accueil" },
+  visits: {
+    title: "Visiteurs du site",
+    since: "depuis le {date}",
+    note: "Mesure sans cookie par GoatCounter. Les visiteurs qui bloquent les statistiques ne sont pas comptés : le chiffre est un minimum.",
+    loading: "…",
+  },
   ui: {
     flag: "Drapeau de la Tunisie",
     search: "Rechercher",
@@ -755,6 +761,12 @@ const ar: Dict = {
   },
   legal: { title: "البيانات القانونية" },
   notFound: { title: "الصفحة غير موجودة", back: "العودة إلى الرئيسية" },
+  visits: {
+    title: "زوار الموقع",
+    since: "منذ {date}",
+    note: "قياس دون ملفات تعريف الارتباط عبر GoatCounter. لا يُحتسب الزوار الذين يحجبون الإحصائيات، فالرقم حدّ أدنى.",
+    loading: "…",
+  },
   ui: {
     flag: "علم تونس",
     search: "بحث",

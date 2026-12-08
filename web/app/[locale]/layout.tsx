@@ -8,6 +8,7 @@ import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 import "@fontsource-variable/unbounded/wght.css";
 import "../globals.css";
+import { Analytics } from "@/components/analytics";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getCompanies, getMeta } from "@/lib/data";
@@ -54,6 +55,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           d={{ nav: d.nav, site: d.site, siteShort: d.siteShort, menu: d.menu, language: d.language, languageShort: d.languageShort, languageLabel: d.languageLabel, theme: d.theme, ui: d.ui }} />
         <main id="contenu" className="mx-auto max-w-7xl px-4 pb-10 pt-6">{children}</main>
         <SiteFooter locale={locale} meta={meta} />
+        <Analytics />
       </body>
     </html>
   );

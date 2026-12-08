@@ -63,6 +63,15 @@ Chaque valeur exportée porte : source, URL du document, date de publication, da
 - Code des obligations et des contrats et code de commerce maritime : non disponibles en accès libre auprès d'une
   source officielle joignable (voir [docs/SOURCES.md](docs/SOURCES.md), S20–S22).
 
+## Mesure d'audience
+
+Depuis le 08/12/2026, les pages vues sont comptées par [GoatCounter](https://www.goatcounter.com/) (compte
+`oat-tunisie`, gratuit pour un usage personnel non commercial) : pas de cookie, pas d'adresse IP conservée. Le total
+public des visiteurs (`https://oat-tunisie.goatcounter.com/counter/TOTAL.json`) est affiché en bas de la page
+d'accueil, « non disponible » si le service ne répond pas. Code : `web/lib/analytics.ts`,
+`web/components/analytics.tsx`, `web/components/visit-counter.tsx`. Les tests simulent GoatCounter : ils ne comptent
+aucune visite. La page « Mentions légales » décrit ce qui est mesuré.
+
 ## Organisation
 
 ```

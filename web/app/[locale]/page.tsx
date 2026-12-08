@@ -1,3 +1,4 @@
+import { VisitCounter } from "@/components/visit-counter";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
@@ -222,6 +223,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
             ))}
         </div>
       </Card>
+      <VisitCounter locale={locale} l={{ ...d.visits, na: d.na }} />
     </>
   );
 }

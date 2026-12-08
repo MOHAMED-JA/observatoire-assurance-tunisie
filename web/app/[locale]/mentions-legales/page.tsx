@@ -21,8 +21,9 @@ function Fr() {
 
       <h2>Données personnelles (loi organique n° 2004-63 du 27 juillet 2004)</h2>
       <ul>
-        <li>Le site ne collecte aucune donnée à caractère personnel : pas de compte, pas de formulaire, pas de mesure d&apos;audience, pas de publicité, pas de cookie.</li>
-        <li>Aucun service tiers n&apos;est appelé par les pages (polices, statistiques, cartes) : votre navigateur ne contacte que le serveur du site.</li>
+        <li>Le site ne collecte aucune donnée à caractère personnel : pas de compte, pas de formulaire, pas de publicité, pas de cookie.</li>
+        <li>Mesure d&apos;audience : depuis le 8 décembre 2026, les pages vues sont comptées par <a href="https://www.goatcounter.com/">GoatCounter</a>, service open source qui ne dépose aucun cookie et ne conserve ni adresse IP ni identifiant personnel. Il enregistre la page vue, le site d&apos;où vous venez, le navigateur, la taille de l&apos;écran et le pays déduit de l&apos;adresse IP (non conservée). Seul le nombre total de visiteurs est affiché sur la page d&apos;accueil. Un bloqueur de statistiques suffit à ne pas être compté ; voir la <a href="https://www.goatcounter.com/help/privacy">politique de confidentialité de GoatCounter</a>.</li>
+        <li>En dehors de cette mesure, aucun service tiers n&apos;est appelé par les pages (polices, cartes) : votre navigateur ne contacte que le serveur du site et GoatCounter.</li>
         <li>Le choix du thème clair ou sombre est enregistré uniquement dans votre navigateur (stockage local) et n&apos;est jamais transmis.</li>
         <li>L&apos;hébergeur peut conserver des journaux techniques de connexion (adresse IP, date, page demandée) pour la sécurité du service ; voir la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">déclaration de confidentialité de GitHub</a>. L&apos;éditeur n&apos;a pas accès à ces journaux.</li>
         <li>L&apos;autorité compétente en Tunisie est l&apos;Instance nationale de protection des données personnelles (INPDP).</li>
@@ -53,8 +54,9 @@ function Ar() {
 
       <h2>المعطيات الشخصية (القانون الأساسي عدد 63 لسنة 2004 المؤرخ في 27 جويلية 2004)</h2>
       <ul>
-        <li>لا يجمع الموقع أي معطيات شخصية: لا حسابات، لا استمارات، لا قياس للزيارات، لا إشهار، ولا ملفات تعريف الارتباط.</li>
-        <li>لا تستدعي الصفحات أي خدمة خارجية: لا يتصل متصفحك إلا بخادم الموقع.</li>
+        <li>لا يجمع الموقع أي معطيات شخصية: لا حسابات، لا استمارات، لا إشهار، ولا ملفات تعريف الارتباط.</li>
+        <li>قياس الزيارات: منذ 8 ديسمبر 2026 تُحتسب الصفحات المعروضة عبر <a href="https://www.goatcounter.com/">GoatCounter</a>، وهي خدمة مفتوحة المصدر لا تضع أي ملف تعريف ارتباط ولا تحتفظ بعنوان IP ولا بأي معرّف شخصي. تسجّل الصفحة المعروضة والموقع الذي جئت منه والمتصفح وحجم الشاشة والبلد المستنتج من عنوان IP (دون الاحتفاظ به). لا يُعرض في الصفحة الرئيسية إلا العدد الإجمالي للزوار. يكفي مانع الإحصائيات لعدم احتسابك، انظر <a href="https://www.goatcounter.com/help/privacy">سياسة الخصوصية لـ GoatCounter</a>.</li>
+        <li>باستثناء هذا القياس، لا تستدعي الصفحات أي خدمة خارجية: لا يتصل متصفحك إلا بخادم الموقع وبـ GoatCounter.</li>
         <li>يُحفظ اختيار المظهر الفاتح أو الداكن في متصفحك فقط ولا يُرسل أبدًا.</li>
         <li>قد يحتفظ المستضيف بسجلات اتصال تقنية (عنوان IP، التاريخ، الصفحة المطلوبة) لضمان أمن الخدمة، انظر <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">بيان الخصوصية لـ GitHub</a>. لا يطّلع الناشر على هذه السجلات.</li>
         <li>الهيئة المختصة في تونس هي الهيئة الوطنية لحماية المعطيات الشخصية.</li>

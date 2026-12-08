@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test as base, type Page } from "@playwright/test";
 import { load } from "./data";
 
 type Rates = Record<string, { derniere: { valeur: string } | null }>;
@@ -7,6 +7,19 @@ type Companies = { id: number; nom: string; cle: string; type: string | null; co
   site_web?: string | null; logo?: string | null }[];
 type News = { titre: string; source_id: string; company_id: number | null }[];
 type Activity = { societes: Record<string, { indicateurs: Record<string, [string, string, number, number | null][]> }> };
+
+// GoatCounter n'est jamais appelé pendant les tests (aucune visite comptée) : script et compteur simulés.
+const test = base.extend<{ visits: string | null }>({
+  visits: ["1 234", { option: true }],  // DEMO-TEST
+  page: async ({ page, visits }, use) => {
+    await page.route("https://gc.zgo.at/**", (r) => r.fulfill({ contentType: "text/javascript",
+      body: "window.goatcounter={count:function(o){(window.__gc=window.__gc||[]).push(o.path)}}" }));
+    await page.route("https://*.goatcounter.com/**", (r) => visits === null
+      ? r.fulfill({ status: 503, body: "" })
+      : r.fulfill({ contentType: "application/json", body: JSON.stringify({ count: visits }) }));
+    await use(page);
+  },
+});
 
 const rates = load<Rates>("rates.json");
 const companies = load<Companies>("companies.json");
@@ -441,4 +454,21 @@ test("réglementation : lecture d'un code et recherche par mots clés", async ({
     await expect(page.getByTestId("reader-text")).toHaveAttribute("dir", "rtl");
   }
   expect(errors).toEqual([]);
+});
+
+test("accueil : nombre de visiteurs publié par GoatCounter, page vue comptée", async ({ page }) => {
+  await page.goto("/fr/");
+  await expect(page.getByTestId("visit-counter")).toContainText(nf(1234, 0));
+  await expect(page.getByTestId("visit-counter")).toContainText("08/12/2026");
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __gc?: string[] }).__gc ?? [])).toContain("/fr/");
+  await page.goto("/ar/");
+  await expect(page.getByTestId("visit-counter")).toContainText("زوار الموقع");
+});
+
+test.describe("compteur indisponible", () => {
+  test.use({ visits: null });
+  test("accueil : « non disponible » quand GoatCounter ne répond pas", async ({ page }) => {
+    await page.goto("/fr/");
+    await expect(page.getByTestId("visit-counter")).toContainText("non disponible");
+  });
 });
