@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 export function Table({ className, ...props }: HTMLAttributes<HTMLTableElement>) {
   return (
     // focalisable : un tableau plus large que l'écran se fait défiler au clavier
-    <div tabIndex={0} className="w-full overflow-x-auto rounded-md outline-none focus-visible:ring-2 focus-visible:ring-accent">
+    <div tabIndex={0} className="relative w-full overflow-x-auto rounded-md outline-none focus-visible:ring-2 focus-visible:ring-accent">
       <table className={cn("w-full border-collapse text-sm", className)} {...props} />
     </div>
   );

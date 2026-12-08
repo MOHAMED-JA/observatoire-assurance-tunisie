@@ -1,0 +1,61 @@
+"use client";
+
+import type { LucideIcon } from "lucide-react";
+import type { ReactNode } from "react";
+import type { Locale } from "@/lib/format";
+import { cn } from "@/lib/utils";
+
+/** Onglets (rôle tablist) : flèches gauche / droite (sens inversé en arabe), Début, Fin ; défilement horizontal
+ * sur téléphone. Le panneau associé porte l'id `${id}-panel-${valeur}`. */
+export function ViewTabs<T extends string>({ id, label, value, options, onChange, locale }: {
+  id: string; label: string; value: T; locale: Locale;
+  options: { value: T; label: string; icon?: LucideIcon }[]; onChange: (v: T) => void;
+}) {
+  const go = (v: T) => {
+    onChange(v);
+    document.getElementById(`${id}-tab-${v}`)?.focus();
+  };
+  return (
+    <div role="tablist" aria-label={label}
+      className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden"
+      onKeyDown={(e) => {
+        const i = options.findIndex((o) => o.value === value);
+        if (e.key === "Home") { e.preventDefault(); go(options[0]!.value); return; }
+        if (e.key === "End") { e.preventDefault(); go(options.at(-1)!.value); return; }
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const step = (e.key === "ArrowRight") === (locale !== "ar") ? 1 : -1;
+        go(options[(i + step + options.length) % options.length]!.value);
+      }}>
+      {options.map(({ value: v, label: l, icon: Icon }) => (
+        <button key={v} id={`${id}-tab-${v}`} type="button" role="tab" aria-selected={value === v}
+          aria-controls={`${id}-panel-${v}`} tabIndex={value === v ? 0 : -1} onClick={() => onChange(v)}
+          className={cn("inline-flex min-h-10 shrink-0 snap-start items-center gap-2 rounded-xl border px-3.5 py-2 text-sm transition-colors cursor-pointer",
+            value === v ? "border-accent bg-accent text-accent-ink font-medium shadow-panel" : "border-line bg-surface text-ink-2 hover:border-accent hover:text-ink")}>
+          {Icon && <Icon size={16} aria-hidden className="shrink-0" />}
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function ViewPanel({ id, value, hint, children }: { id: string; value: string; hint?: string; children: ReactNode }) {
+  return (
+    <div id={`${id}-panel-${value}`} role="tabpanel" aria-labelledby={`${id}-tab-${value}`} tabIndex={-1} className="mt-4 outline-none">
+      {hint && <p className="mb-4 max-w-3xl text-sm text-ink-2">{hint}</p>}
+      {children}
+    </div>
+  );
+}
+
+/** Pastille de statut : icône + texte (jamais la couleur seule). */
+export function StatusPill({ ok, labels }: { ok: boolean | null; labels: { yes: string; no: string; none?: string } }) {
+  if (ok === null) return labels.none ? <span className="text-xs text-ink-2">{labels.none}</span> : null;
+  return (
+    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium",
+      ok ? "bg-good/12 text-good-ink" : "bg-critical/12 text-critical-ink")}>
+      <span aria-hidden>{ok ? "✓" : "✕"}</span>{ok ? labels.yes : labels.no}
+    </span>
+  );
+}
