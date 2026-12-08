@@ -15,17 +15,26 @@ export function MarketMap({ locale, year, companies }: { locale: Locale; year: C
   const parts = [...year.parts].sort((a, b) => (toNumber(b.part_pct) ?? 0) - (toNumber(a.part_pct) ?? 0));
   const values = parts.map((p) => toNumber(p.part_pct) ?? 0);
   const max = Math.max(...values, 1);
-  const wide = squarify(values, 160, 80);
+  // En dessous de 2 % la tuile serait trop petite pour être lue : ces sociétés sont regroupées dans une tuile
+  // « Autres » et nommées une à une sous la carte.
+  const SMALL = 2;
+  let shown = parts.filter((_, i) => (values[i] ?? 0) >= SMALL).length;
+  if (parts.length - shown === 1) shown = parts.length; // regrouper une seule société n'a pas de sens
+  const small = parts.slice(shown);
+  const smallTotal = values.slice(shown).reduce((a, b) => a + b, 0);
+  const wide = small.length ? squarify([...values.slice(0, shown), smallTotal], 160, 80, shown) : squarify(values, 160, 80);
 
-  const tiles = (rects: Rect[], W: number, H: number, variant: "wide") => parts.map((p, i) => {
+  const tiles = (rects: Rect[], W: number, H: number, variant: "wide") => parts.slice(0, shown).map((p, i) => {
     const c = byId.get(p.company_id);
     const r = rects[i]!;
     const share = fmtNumber(p.part_pct, locale, 1);
     const fw = r.w / W;
     const fh = r.h / H;
     // ce qui tient dans la tuile : logo + nom + part, nom + part, ou rien (lien accessible quand même)
-    const big = fw > 0.12 && fh > 0.3;
-    const mid = fw > 0.085 && fh > 0.14;
+    const big = fw > 0.1 && fh > 0.34;
+    const mid = fw > 0.06 && fh > 0.12;
+    // tuile basse : nom et part sur une seule ligne pour que la part ne soit pas coupée
+    const flat = mid && !big && fh < 0.15;
     const nom = c?.nom ?? String(p.company_id);
     const court = c?.cle ?? nom;
     // intensité selon la part : du bleu nuit (petites parts) au bleu Sidi Bou Saïd (grandes parts)
@@ -37,13 +46,13 @@ export function MarketMap({ locale, year, companies }: { locale: Locale; year: C
           left: `${(r.x / W) * 100}%`, top: `${(r.y / H) * 100}%`, width: `${(r.w / W) * 100}%`, height: `${(r.h / H) * 100}%`,
           ["--i" as string]: i,
         }}>
-        <span className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[10px] p-2 text-white ring-1 ring-white/10 transition-[transform,filter] duration-300 group-hover:brightness-125 group-focus-visible:ring-2 group-focus-visible:ring-white sm:p-3"
+        <span className={cn("relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[10px] p-2 text-white ring-1 ring-white/10 transition-[transform,filter] duration-300 group-hover:brightness-125 group-focus-visible:ring-2 group-focus-visible:ring-white", flat ? "justify-center" : "sm:p-3")}
           style={{ background: `color-mix(in oklab, #3c7bff ${mix}%, #10224d)` }}>
           {big && c && <span aria-hidden className="self-start"><CompanyLogo nom={nom} cle={c.cle} logo={c.logo} size="sm" /></span>}
           <span className="sr-only">{t(d.ui.mapTile, { nom, part: share ?? d.na, y: year.annee })}</span>
-          <span aria-hidden className={cn("min-w-0", !mid && "hidden")}>
-            <span className={cn("block truncate font-medium leading-tight", big ? "text-sm" : "text-[11px]")}>{court}</span>
-            <span className={cn("tabular block font-display leading-none", big ? "mt-1 text-xl sm:text-2xl" : "text-xs")}>
+          <span aria-hidden className={cn("min-w-0", !mid && "hidden", flat && "flex items-baseline gap-1.5")}>
+            <span className={cn("block min-w-0 truncate font-medium leading-tight", big ? "text-sm" : "text-[11px] sm:text-xs")}>{court}</span>
+            <span className={cn("tabular block whitespace-nowrap font-display leading-none", big ? "mt-1 text-xl sm:text-2xl" : flat ? "shrink-0 text-sm" : "mt-0.5 text-sm")}>
               {share}<span className="text-[0.6em] opacity-70"> %</span>
             </span>
           </span>
@@ -80,7 +89,45 @@ export function MarketMap({ locale, year, companies }: { locale: Locale; year: C
 
   return (
     <div data-testid="market-map">
-      <div className="relative hidden aspect-[2/1] w-full md:block" dir="ltr">{tiles(wide, 160, 80, "wide")}</div>
+      <div className="relative hidden aspect-[2/1] w-full md:block" dir="ltr">
+        {tiles(wide, 160, 80, "wide")}
+        {small.length > 0 && (() => {
+          const r = wide[shown]!;
+          return (
+            <a href="#autres-societes" className="tile-in group absolute p-[2px] outline-none" title={t(d.ui.mapOthers, { n: small.length })}
+              style={{ left: `${(r.x / 160) * 100}%`, top: `${(r.y / 80) * 100}%`, width: `${(r.w / 160) * 100}%`, height: `${(r.h / 80) * 100}%`, ["--i" as string]: shown }}>
+              <span className="flex h-full w-full flex-col justify-end overflow-hidden rounded-[10px] border border-dashed border-white/30 bg-white/5 p-2 text-white transition-colors group-hover:bg-white/10 group-focus-visible:ring-2 group-focus-visible:ring-white">
+                <span className="block truncate text-[11px] font-medium leading-tight sm:text-xs">{t(d.ui.mapOthersShort, { n: small.length })}</span>
+                <span className="tabular mt-0.5 block whitespace-nowrap font-display text-sm leading-none">
+                  {fmtNumber(smallTotal, locale, 1)}<span className="text-[0.6em] opacity-70"> %</span>
+                </span>
+              </span>
+            </a>
+          );
+        })()}
+      </div>
+      {small.length > 0 && (
+        <div id="autres-societes" className="mt-3 hidden scroll-mt-28 md:block" data-testid="market-others">
+          <p className="mb-2 text-xs text-night-ink-2">{t(d.ui.mapOthersList, { n: small.length, s: fmtNumber(SMALL, locale, 0) ?? "2" })}</p>
+          <ul className="flex flex-wrap gap-2">
+            {small.map((p) => {
+              const c = byId.get(p.company_id);
+              const nom = c?.nom ?? String(p.company_id);
+              const share = fmtNumber(p.part_pct, locale, 1);
+              return (
+                <li key={p.company_id}>
+                  <Link href={`/${locale}/compagnies/${p.company_id}/`}
+                    className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 ps-1 pe-3 text-xs text-white outline-none transition-colors hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white">
+                    {c && <CompanyLogo nom={nom} cle={c.cle} logo={c.logo} size="sm" />}
+                    <span className="font-medium">{nom}</span>
+                    <span className="tabular font-display">{share} %</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
       <div className="md:hidden" data-testid="market-list">
         <ol className="-mx-2 space-y-0.5">{parts.slice(0, TOP).map(row)}</ol>
         {parts.length > TOP && (

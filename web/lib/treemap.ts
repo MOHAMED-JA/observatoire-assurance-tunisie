@@ -9,13 +9,14 @@ function worst(row: number[], side: number): number {
   return Math.max((side * side * max) / (s * s), (s * s) / (side * side * min));
 }
 
-export function squarify(values: number[], width = 100, height = 100): Rect[] {
+/** `last` : indice placé en dernier quelle que soit sa valeur (tuile « Autres », en bas à droite). */
+export function squarify(values: number[], width = 100, height = 100, last?: number): Rect[] {
   const total = values.reduce((a, b) => a + (b > 0 ? b : 0), 0);
   const out: Rect[] = values.map(() => ({ x: 0, y: 0, w: 0, h: 0 }));
   if (total <= 0) return out;
   // ordre décroissant, en gardant l'indice d'origine
   const items = values.map((v, i) => ({ i, a: (Math.max(v, 0) / total) * width * height }))
-    .filter((it) => it.a > 0).sort((p, q) => q.a - p.a);
+    .filter((it) => it.a > 0).sort((p, q) => (p.i === last ? 1 : 0) - (q.i === last ? 1 : 0) || q.a - p.a);
   let x = 0, y = 0, w = width, h = height;
   let row: typeof items = [];
   const layout = (r: typeof items) => {

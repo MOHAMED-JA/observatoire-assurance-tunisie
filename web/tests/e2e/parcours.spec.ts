@@ -22,6 +22,8 @@ const agents = load<AgentsData>("agents.json");
 type RegData = { documents: { slug: string; type: string; code: string | null; titres: { fr?: string; ar?: string };
   versions: Record<string, { fichier: string | null; nb_articles: number; url: string }> }[]; codes_manquants: { fr: string }[] };
 const reg = load<RegData>("reglementation.json");
+type Market = { concentration: { annees: { annee: number; parts: { company_id: number; part_pct: string | null }[] }[] } };
+const market = load<Market>("market.json");
 const star = companies.find((c) => c.cle === "STAR")!;
 const newsYear = (titre: string) => Math.max(0, ...[...titre.matchAll(/\b(19|20)\d{2}\b/g)].map((m) => Number(m[0])));
 const nf = (v: number, digits: number) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
@@ -61,6 +63,22 @@ test("accueil en français : indicateurs clés sourcés et fraîcheur", async ({
   await expect(page.locator("svg").first()).toBeVisible();
   await axe(page);
   expect(errors).toEqual([]);
+});
+
+test("carte du marché : les petites parts sont regroupées dans « Autres » et nommées sous la carte", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 768, "pavage réservé aux écrans larges");
+  const conc = market.concentration.annees.at(-1)!;
+  let small = conc.parts.filter((p) => Number(p.part_pct) < 2);
+  if (small.length === 1) small = [];
+  await page.goto("/fr/");
+  const others = page.getByTestId("market-others");
+  if (!small.length) { await expect(others).toHaveCount(0); return; }
+  await expect(page.getByTestId("market-map").getByRole("link", { name: new RegExp(`Autres \\(${small.length}\\)`) })).toBeVisible();
+  await expect(others).toBeVisible();
+  for (const p of small) {
+    const c = companies.find((x) => x.id === p.company_id)!;
+    await expect(others.locator(`a[href$="/compagnies/${c.id}/"]`)).toContainText(nf(Number(p.part_pct), 1));
+  }
 });
 
 test("bandeau des logos : toutes les compagnies, liens vers les sites officiels, pause et flèches", async ({ page }) => {
