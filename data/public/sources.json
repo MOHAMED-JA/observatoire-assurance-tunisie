@@ -90,8 +90,8 @@
   "frequence": "hebdomadaire",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-08T00:09:38Z",
-  "dernier_succes": "2026-12-08T00:09:38Z",
+  "derniere_verification": "2026-12-08T07:54:29Z",
+  "dernier_succes": "2026-12-08T07:54:29Z",
   "derniere_publication": null,
   "message": null
  },
@@ -225,6 +225,18 @@
   "derniere_verification": "2026-12-07T14:37:19Z",
   "dernier_succes": "2026-12-07T14:37:19Z",
   "derniere_publication": "2025-12-31",
+  "message": null
+ },
+ {
+  "id": "transport_reglementation",
+  "nom": "Ministère du Transport : code de commerce maritime",
+  "url": "https://www.transport.tn/fr/maritime/reglement",
+  "frequence": "hebdomadaire",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-08T08:08:36Z",
+  "dernier_succes": "2026-12-08T08:08:36Z",
+  "derniere_publication": null,
   "message": null
  }
 ]
