@@ -20,6 +20,7 @@ export const POSTE_PLAIN: Record<string, Text> = {
   RPLAC: { fr: "Gains des placements", ar: "أرباح التوظيفات" },
   RNT: { fr: "Résultat hors assurance", ar: "النتيجة خارج نشاط التأمين" },
   TREV: { fr: "Tous les revenus (primes et produits financiers)", ar: "كل الإيرادات (أقساط وعائدات مالية)" },
+  CA_1: { fr: "Primes facturées l'année précédente", ar: "الأقساط المفوترة في السنة السابقة" },
 };
 
 /** Pour chaque ratio : la question à laquelle il répond et comment lire la valeur. */
@@ -34,7 +35,7 @@ export const RATIO_PLAIN: Record<string, { q: Text; read: Text }> = {
   },
   rotation_cp: {
     q: { fr: "Combien de primes la société encaisse-t-elle pour 1 dinar de fonds propres ?", ar: "كم من الأقساط تحصّل الشركة مقابل دينار واحد من أموالها الذاتية؟" },
-    read: { fr: "Un chiffre élevé signifie beaucoup d'activité sur peu de fonds propres : plus de rendement possible, mais plus de risque.", ar: "رقم مرتفع يعني نشاطًا كبيرًا بأموال ذاتية قليلة: مردود ممكن أعلى ومخاطر أكبر." },
+    read: { fr: "Un chiffre élevé signifie beaucoup d'activité sur peu de fonds propres : plus de rendement possible, mais plus de risque (risque de tarification). Repère du cours pour un assureur : 1 dinar de fonds propres pour 1 à 3 dinars de primes.", ar: "رقم مرتفع يعني نشاطًا كبيرًا بأموال ذاتية قليلة: مردود ممكن أعلى ومخاطر أكبر (خطر التسعير). مرجع الدرس لشركة تأمين: دينار من الأموال الذاتية مقابل 1 إلى 3 دنانير من الأقساط." },
   },
   trt: {
     q: { fr: "Sur 100 dinars de primes, combien l'assureur gagne-t-il sur son métier même (assurer) ?", ar: "من كل 100 دينار من الأقساط، كم يربح المؤمِّن من نشاط التأمين نفسه؟" },
@@ -92,6 +93,26 @@ export const RATIO_PLAIN: Record<string, { q: Text; read: Text }> = {
     q: { fr: "Les placements couvrent-ils ce qui est dû aux assurés ?", ar: "هل تغطي التوظيفات ما هو مستحق للمؤمَّن لهم؟" },
     read: { fr: "Les provisions techniques sont l'argent dû aux assurés (sinistres à payer, épargne). Au-dessus de 100 %, chaque dinar dû est couvert par un dinar placé.", ar: "المدخرات الفنية هي الأموال المستحقة للمؤمَّن لهم (حوادث للدفع، ادخار). فوق 100 % كل دينار مستحق يقابله دينار موظف." },
   },
+  croissance: {
+    q: { fr: "Les primes facturées ont-elles augmenté par rapport à l'année précédente ?", ar: "هل زادت الأقساط المفوترة مقارنة بالسنة السابقة؟" },
+    read: { fr: "Mesure le développement de l'activité. À comparer au secteur : croître plus vite que le marché fait gagner des parts de marché, mais une croissance trop rapide peut cacher des affaires mal tarifées.", ar: "يقيس تطور النشاط. يُقارن بالقطاع: النمو أسرع من السوق يكسب حصصًا، لكن النمو السريع جدًا قد يخفي عقودًا سيئة التسعير." },
+  },
+  taux_marge: {
+    q: { fr: "Sur 100 dinars de primes, combien reste-t-il une fois les sinistres payés ?", ar: "من كل 100 دينار من الأقساط، كم يبقى بعد دفع الحوادث؟" },
+    read: { fr: "C'est le solde de souscription (primes − sinistres). Il doit couvrir les frais de gestion : s'il est plus petit que le taux de frais, le métier d'assurer perd de l'argent.", ar: "هو رصيد الاكتتاب (الأقساط − الحوادث). يجب أن يغطي مصاريف التصرف: إذا كان أصغر من نسبة المصاريف فنشاط التأمين يخسر." },
+  },
+  taux_primes: {
+    q: { fr: "Quelle production de l'année face à ce qui est dû aux assurés ?", ar: "ما حجم إنتاج السنة مقارنة بما هو مستحق للمؤمَّن لهم؟" },
+    read: { fr: "Plus il est élevé, plus les primes nouvelles peuvent renforcer les placements qui couvrent les engagements.", ar: "كلما ارتفع زادت قدرة الأقساط الجديدة على تدعيم التوظيفات التي تغطي الالتزامات." },
+  },
+  pt_primes: {
+    q: { fr: "Combien d'années de primes la société garde-t-elle en réserve pour les assurés ?", ar: "كم سنة من الأقساط تحتفظ بها الشركة احتياطيًا للمؤمَّن لهم؟" },
+    read: { fr: "Donne une idée de la durée des engagements : faible en santé (quelques mois), plusieurs années en automobile, en responsabilité ou en vie.", ar: "يعطي فكرة عن مدة الالتزامات: قصيرة في الصحة (بضعة أشهر)، وعدة سنوات في السيارات والمسؤولية والحياة." },
+  },
+  pt_cp: {
+    q: { fr: "Combien de dinars dus aux assurés pour 1 dinar de fonds propres ?", ar: "كم دينارًا مستحقًا للمؤمَّن لهم مقابل دينار واحد من الأموال الذاتية؟" },
+    read: { fr: "Mesure le risque de provisionnement : si les provisions sont sous-estimées, ce sont les fonds propres qui paient. Repère du cours pour un assureur : rapport de 1 à 3.", ar: "يقيس خطر التدبير: إذا قُدّرت المدخرات بأقل من الواقع فالأموال الذاتية هي التي تدفع. مرجع الدرس لشركة تأمين: نسبة من 1 إلى 3." },
+  },
 };
 
 /** Une phrase par famille de ratios. */
@@ -101,6 +122,7 @@ export const GROUP_PLAIN: Record<string, Text> = {
   placements: { fr: "Ce que rapporte l'argent placé en attendant de payer les sinistres.", ar: "ما تدره الأموال الموظفة في انتظار دفع الحوادث." },
   roa: { fr: "La rentabilité de tout le bilan, décomposée en marge et productivité.", ar: "مردودية كامل الموازنة، مفككة إلى هامش وإنتاجية." },
   prudentiel: { fr: "La solidité : la société peut-elle tenir ses engagements ?", ar: "الصلابة: هل تستطيع الشركة الوفاء بالتزاماتها؟" },
+  structure: { fr: "Croissance de l'activité et équilibre du bilan : primes, sinistres, provisions et fonds propres.", ar: "نمو النشاط وتوازن الموازنة: الأقساط والحوادث والمدخرات والأموال الذاتية." },
 };
 
 export const tr = (x: Text | undefined, locale: Locale) => (x ? x[locale] : "");
