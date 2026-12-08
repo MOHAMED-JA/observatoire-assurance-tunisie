@@ -183,3 +183,31 @@ export interface Agents {
   historique?: { annee: number; total: number }[];
   rapports_non_lus: { annee: number; url: string }[];
 }
+
+/** Cadre législatif et réglementaire (reglementation.json) */
+export interface RegAmendment { type: string; annee: number; numero: number }
+export interface RegVersion {
+  source_id: string; url: string; page: string; lisible: boolean;
+  /** pourquoi le texte n'est pas lisible : scan, police, chiffres, partiel, erreur, vide */
+  motif: string | null; pages: number | null; nb_articles: number; nb_caracteres: number;
+  /** base : « source » (mise à jour annoncée), « modificatifs » (dernier texte modificatif cité), « texte » (année du texte) */
+  version: { annee: number | null; date: string | null; base: string | null };
+  modificatifs: RegAmendment[]; date_collecte: string;
+  /** chemin du texte intégral sous la racine du site (textes/….json), null si non extrait */
+  fichier: string | null;
+}
+export interface RegDuplicate { langue: string; source_id: string; url: string; version_annee: number | null; raison: string }
+export interface RegDocument {
+  slug: string; cle: string | null; type: string; numero: number | null; annee: number | null; date: string | null;
+  code: string | null; theme: string; titres: Partial<Record<"fr" | "ar", string>>;
+  versions: Partial<Record<"fr" | "ar", RegVersion>>; doublons: RegDuplicate[];
+}
+export interface Reglementation {
+  date_export: string;
+  themes: Record<string, { fr: string; ar: string }>;
+  documents: RegDocument[];
+  codes_manquants: { code: string; fr: string; ar: string }[];
+  nb_doublons: number;
+}
+/** Bloc de texte : h titre (niveau n), a article (numéro num, alinéas séparés par \n), p paragraphe */
+export interface RegBlock { t: "h" | "a" | "p"; x: string; n?: number; num?: string }

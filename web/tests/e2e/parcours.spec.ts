@@ -19,6 +19,9 @@ type AgentsData = { annee: number | null; total?: number; page?: number; url_doc
   gouvernorats?: { code: string; nom_fr: string; total: number }[];
   societes?: { nom_publie: string; company_id: number | null; total: number; valeurs: Record<string, number> }[] };
 const agents = load<AgentsData>("agents.json");
+type RegData = { documents: { slug: string; type: string; code: string | null; titres: { fr?: string; ar?: string };
+  versions: Record<string, { fichier: string | null; nb_articles: number; url: string }> }[]; codes_manquants: { fr: string }[] };
+const reg = load<RegData>("reglementation.json");
 const star = companies.find((c) => c.cle === "STAR")!;
 const newsYear = (titre: string) => Math.max(0, ...[...titre.matchAll(/\b(19|20)\d{2}\b/g)].map((m) => Number(m[0])));
 const nf = (v: number, digits: number) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
@@ -220,7 +223,7 @@ test("analyse financière : ratios d'une société, document source et agrégats
 test("téléphone : aucune page ne déborde en largeur, même avec un texte agrandi", async ({ page }) => {
   // régression du 07/12/2026 : liste « Ratio » plus large que l'écran, en-tête trop large avec un texte agrandi
   await page.setViewportSize({ width: 412, height: 915 });
-  const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "agents/", "bourse/", "taux/", "veille/"];
+  const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "agents/", "reglementation/", "bourse/", "taux/", "veille/"];
   for (const lang of ["fr", "ar"]) {
     for (const p of paths) {
       await page.goto(`/${lang}/${p}`);
@@ -252,7 +255,7 @@ test("compagnies : le réassureur est expliqué au lieu d'un tiret", async ({ pa
 
 test("toutes les pages répondent sans erreur, dans les deux langues", async ({ page }) => {
   const errors = collectErrors(page);
-  const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "agents/", "bourse/", "taux/", "veille/", "methodologie/", "sources/", "mentions-legales/"];
+  const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "agents/", "reglementation/", "bourse/", "taux/", "veille/", "methodologie/", "sources/", "mentions-legales/"];
   for (const lang of ["fr", "ar"]) {
     for (const p of paths) {
       const res = await page.goto(`/${lang}/${p}`);
@@ -350,5 +353,62 @@ test("agents : carte des gouvernorats, filtre par compagnie et détail d'un gouv
   await page.goto("/ar/agents/");
   await expect(page.getByTestId("agents-map")).toBeVisible();
   await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("réglementation : liste filtrable, codes et codes manquants", async ({ page }) => {
+  test.skip(!reg.documents.length, "aucun texte collecté");
+  const errors = collectErrors(page);
+  await page.goto("/fr/reglementation/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cadre législatif et réglementaire");
+  await expect(page.getByTestId("reg-list").locator("li")).toHaveCount(reg.documents.length);
+  if (reg.codes_manquants.length) await expect(page.getByTestId("reg-missing")).toContainText(reg.codes_manquants[0]!.fr);
+  const codes = reg.documents.filter((d) => d.type === "code");
+  if (codes.length) await expect(page.getByTestId("reg-codes").getByRole("link")).toHaveCount(codes.length);
+  // filtre par type : seules les circulaires restent, et l'adresse garde le filtre
+  const circ = reg.documents.filter((d) => d.type === "circulaire").length;
+  if (circ) {
+    await page.getByTestId("reg-type").selectOption("circulaire");
+    await expect(page.getByTestId("reg-list").locator("li")).toHaveCount(circ);
+    await expect(page).toHaveURL(/type=circulaire/);
+  }
+  await axe(page);
+  await page.goto("/ar/reglementation/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  expect(errors).toEqual([]);
+});
+
+test("réglementation : lecture d'un code et recherche par mots clés", async ({ page }) => {
+  const doc = reg.documents.find((d) => d.type === "code" && d.versions.fr?.fichier && d.versions.fr.nb_articles > 50)
+    ?? reg.documents.find((d) => d.versions.fr?.fichier);
+  test.skip(!doc, "aucun texte intégral");
+  const errors = collectErrors(page);
+  await page.goto(`/fr/reglementation/${doc!.slug}/`);
+  await expect(page.getByTestId("reader-text")).toBeVisible();
+  const nArt = doc!.versions.fr!.nb_articles;
+  await expect(page.getByTestId("reader-article")).toHaveCount(nArt);
+  const first = await page.getByTestId("reader-article").first().locator("p").innerText();
+  const word = (first.match(/[A-Za-zÀ-ÿ]{7,}/) ?? ["assurance"])[0];
+  await page.getByTestId("reader-search").fill(word);
+  await expect(page.getByTestId("reader-count")).toContainText(/1 sur \d+/);
+  await expect(page.locator("mark").first()).toBeVisible();
+  await page.getByTestId("reader-search").press("Enter");
+  await expect(page.getByTestId("reader-count")).toContainText(/2 sur \d+|1 sur 1/);
+  await page.getByTestId("reader-only").check();
+  const shown = await page.getByTestId("reader-article").count();
+  expect(shown).toBeGreaterThan(0);
+  expect(shown).toBeLessThanOrEqual(nArt);
+  // aller à un article
+  await page.getByTestId("reader-only").uncheck();
+  if (nArt >= 2) {
+    await page.getByTestId("reader-goto").fill("2");
+    await page.getByTestId("reader-goto").press("Enter");
+    await expect(page.locator("#art-2")).toBeInViewport();
+  }
+  await axe(page);
+  if (doc!.versions.ar?.fichier) {
+    await page.getByTestId("reader-lang-ar").click();
+    await expect(page.getByTestId("reader-text")).toHaveAttribute("dir", "rtl");
+  }
   expect(errors).toEqual([]);
 });

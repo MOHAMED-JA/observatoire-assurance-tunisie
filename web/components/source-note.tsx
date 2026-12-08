@@ -18,6 +18,9 @@ export const SOURCE_LABELS: Record<string, { fr: string; ar: string }> = {
   cga_stats: { fr: "CGA", ar: "الهيئة العامة للتأمين" },
   cga_rapports: { fr: "CGA", ar: "الهيئة العامة للتأمين" },
   cga_agents: { fr: "CGA, rapport annuel", ar: "الهيئة العامة للتأمين، التقرير السنوي" },
+  cga_reglementation: { fr: "CGA, cadre légal", ar: "الهيئة العامة للتأمين، الإطار القانوني" },
+  ftusa_reglementation: { fr: "FTUSA, cadre institutionnel", ar: "الجامعة التونسية لشركات التأمين، الإطار التشريعي" },
+  jibaya_codes: { fr: "jibaya.tn, ministère des Finances", ar: "jibaya.tn، وزارة المالية" },
   ftusa_rapport: { fr: "FTUSA", ar: "الجامعة التونسية لشركات التأمين" },
   sites_rapports: { fr: "Site de la société", ar: "موقع الشركة" },
 };
