@@ -84,6 +84,18 @@
   "message": null
  },
  {
+  "id": "cga_reglementation",
+  "nom": "CGA : cadre légal (code des assurances, textes, circulaires, règlements)",
+  "url": "https://www.cga.gov.tn/index.php?id=28&L=0",
+  "frequence": "hebdomadaire",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-08T00:09:38Z",
+  "dernier_succes": "2026-12-08T00:09:38Z",
+  "derniere_publication": null,
+  "message": null
+ },
+ {
   "id": "cga_societes",
   "nom": "CGA : liste des sociétés (sites officiels), logos pris sur ces sites",
   "url": "https://www.cga.gov.tn/index.php?id=148&L=0",
@@ -168,6 +180,18 @@
   "message": null
  },
  {
+  "id": "ftusa_reglementation",
+  "nom": "FTUSA : cadre institutionnel, notes communes, conventions et tarifs",
+  "url": "https://www.ftusanet.org/cadre-institutionnel/code-des-assurances/",
+  "frequence": "hebdomadaire",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-08T00:28:07Z",
+  "dernier_succes": "2026-12-08T00:28:07Z",
+  "derniere_publication": null,
+  "message": null
+ },
+ {
   "id": "ins_ipc",
   "nom": "INS : indice des prix à la consommation",
   "url": "https://www.ins.tn/",
@@ -177,6 +201,18 @@
   "derniere_verification": "2026-12-07T07:40:39Z",
   "dernier_succes": "2026-12-07T07:40:39Z",
   "derniere_publication": "2026-12-05",
+  "message": null
+ },
+ {
+  "id": "jibaya_codes",
+  "nom": "jibaya.tn (ministère des Finances) : code de l'IRPP et de l'IS, notes communes",
+  "url": "https://jibaya.tn/docs/code-de-lirpp-et-is-2026/",
+  "frequence": "hebdomadaire",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-08T00:32:30Z",
+  "dernier_succes": "2026-12-08T00:32:30Z",
+  "derniere_publication": null,
   "message": null
  },
  {
