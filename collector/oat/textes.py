@@ -20,6 +20,9 @@ import pdfplumber
 AR_CHAR = re.compile(r"[؀-ۿﭐ-﷿ﹰ-﻿]")
 LTR_CHAR = re.compile(r"[0-9A-Za-zÀ-ɏ]")
 BIDI_MARKS = {"‪", "‫", "‬", "‭", "‮", "‎", "‏", "⁦", "⁧", "⁩"}
+# Version de l'extraction : à augmenter quand elle change, pour que les documents déjà lus soient relus.
+# 2 : filigranes inclinés ignorés (code des assurances du CGA)
+EXTRACTEUR = 2
 MIN_CHARS_PAGE = 80  # en dessous, la page est une image (scan) ou vide
 
 MOIS_FR = {"janvier": 1, "fevrier": 2, "février": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6, "juillet": 7,
@@ -55,9 +58,12 @@ class Reference:
     annee: int | None = None
     date: str | None = None
     code: str | None = None  # « assurances », « irpp_is »… pour les codes
+    cle_force: str | None = None  # clé de rapprochement imposée (notes communes, référence lue dans le texte)
 
     @property
     def cle(self) -> str | None:
+        if self.cle_force:
+            return self.cle_force
         if self.code:
             return f"code:{self.code}"
         if self.type and self.annee and self.numero is not None:
@@ -218,8 +224,14 @@ def _clean(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def _straight(c: dict[str, Any]) -> bool:
+    m = c.get("matrix") or (1, 0, 0, 1)
+    return bool(abs(m[1]) < 0.05 * abs(m[0] or 1) and abs(m[2]) < 0.05 * abs(m[3] or 1))
+
+
 def page_lines(page: Any, digits: bool = True) -> list[str]:
-    chars = [c for c in page.chars if c.get("upright", True) and c["text"]]
+    # glyphes inclinés ou tournés : filigrane (« REPUBLIQUE TUNISIENNE » en diagonale), jamais le texte courant
+    chars = [c for c in page.chars if c.get("upright", True) and c["text"] and _straight(c)]
     if not chars:
         return []
     full = "".join(c["text"] for c in chars)
@@ -582,7 +594,9 @@ CODE_TITLES = {
 
 _NUM = r"n\s*[°ºo]?\s*\.?\s*(\d{1,4})\s*([-/–_])\s*(\d{1,4})"
 _DATE_FR = r"(?:du|en\s+date\s+du)\s*(1\s*er|\d{1,2})\s+([a-zéû]+)\s+(\d{4})"
-_DATE_AR = r"(?:مؤرخ|المؤرخ|مؤرخة|المؤرخة)\s+في\s+(\d{1,2})\s+(\S+)\s+(\d{4})"
+_DATE_AR = r"(?:(?:ال)?مؤرخة?\s+في|بتاريخ)\s+(\d{1,2})\s+(\S+)\s+(\d{4})"
+_DATE_NUM = r"(?:du|en\s+date\s+du|مؤرخة?\s+في|بتاريخ|في)\s*(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})"
+_NUM_YEAR = r"n\s*[°ºo]?\s*\.?\s*(\d{1,4})\s+(?:pour\s+l.ann[ée]e|de\s+l.ann[ée]e|de|ann[ée]e)\s+(\d{4})"
 
 
 def _yy(v: int) -> int:
@@ -613,6 +627,23 @@ def _date_fr(m: re.Match[str]) -> str | None:
     return f"{int(m.group(3)):04d}-{month:02d}-{day:02d}" if month and 1 <= day <= 31 else None
 
 
+def _date_num(m: re.Match[str]) -> str | None:
+    day, month, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    return f"{year:04d}-{month:02d}-{day:02d}" if 1 <= month <= 12 and 1 <= day <= 31 else None
+
+
+def _find_date(tail: str, langue: str) -> tuple[int, str | None] | None:
+    """Première date du texte (« du 9 mars 1992 », « du 18/05/2018 », « مؤرخ في 9 مارس 1992 ») : (position, ISO)."""
+    found = []
+    m = re.search(_DATE_AR if langue == "ar" else _DATE_FR, tail)
+    if m:
+        found.append((m.start(), _date_ar(m) if langue == "ar" else _date_fr(m)))
+    n = re.search(_DATE_NUM, tail)
+    if n:
+        found.append((n.start(), _date_num(n)))
+    return min(found, key=lambda t: t[0]) if found else None
+
+
 def _date_ar(m: re.Match[str]) -> str | None:
     month = MOIS_AR.get(m.group(2))
     day = int(m.group(1))
@@ -635,7 +666,7 @@ def parse_reference(title: str, langue: str, body: str = "") -> Reference:
             break
         head.append(line)
     for text in (title, " ".join(head)[:500]):
-        text = _clean(text)
+        text = _HARAKAT.sub("", _clean(text))
         if not text:
             continue
         ref = _parse_ar(text) if langue == "ar" or detect_lang(text) == "ar" else _parse_fr(text)
@@ -653,14 +684,17 @@ def _parse_fr(text: str) -> Reference:
                   key=lambda h: h[0])
     for _start, end, kind in hits:
         tail = low[end:end + 160]
-        dm = re.search(_DATE_FR, tail)
-        date = _date_fr(dm) if dm else None
+        dm = _find_date(tail, "fr")
+        date = dm[1] if dm else None
         nm = re.search(_NUM, tail[:90])
-        if nm and (dm is None or nm.start() < dm.start() + 60):
+        if nm and (dm is None or nm.start() < dm[0] + 60):
             year, num = _split_number(kind, nm.group(1), nm.group(2), nm.group(3),
                                       int(date[:4]) if date else None)
             return Reference(type=kind, numero=num, annee=year, date=date)
-        if dm and dm.start() < 70:
+        ny = re.search(_NUM_YEAR, tail[:90])
+        if ny:
+            return Reference(type=kind, numero=int(ny.group(1)), annee=int(ny.group(2)), date=date)
+        if dm and dm[0] < 70 and date:
             return Reference(type=kind, annee=int(date[:4]) if date else None, date=date)
     return Reference()
 
@@ -673,8 +707,8 @@ def _parse_ar(text: str) -> Reference:
         k = kind
         if kind == "arrete" and re.search(r"الهيئة العامة للتأمين|لجنة التحاليل المالية|هيئة", tail[:60]):
             k = "decision"
-        dm = re.search(_DATE_AR, tail)
-        date = _date_ar(dm) if dm else None
+        dm = _find_date(tail, "ar")
+        date = dm[1] if dm else None
         nm = re.search(r"عدد\s*(\d{1,4})\s*(?:لسنة\s*(\d{4})|([-/])\s*(\d{2,4}))?", tail[:90])
         if nm:
             if nm.group(2):
@@ -687,8 +721,8 @@ def _parse_ar(text: str) -> Reference:
             else:
                 continue
             return Reference(type=k, numero=num, annee=year, date=date)
-        if dm and dm.start() < 70:
-            return Reference(type=k, annee=int(date[:4]) if date else None, date=date)
+        if dm and dm[0] < 70 and date:
+            return Reference(type=k, annee=int(date[:4]), date=date)
     return Reference()
 
 

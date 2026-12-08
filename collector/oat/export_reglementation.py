@@ -14,6 +14,7 @@ import unicodedata
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import unquote
 
 from oat import textes
 from oat.db import Store
@@ -30,6 +31,29 @@ def _slugify(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:70]
 
 
+_NC_TITLE = re.compile(r"note\s+commune\s+(?:n\s*[°º]?\s*|num[ée]ro\s*)(\d{1,3})", re.I)
+_NC_URL = re.compile(r"/nc(\d{1,3})_(\d{4})_|note-?commune-?n?[°º]?-?(\d{1,3})(?:-|\.pdf)", re.I)
+
+
+def _note_commune(row: dict[str, Any]) -> textes.Reference | None:
+    """Note commune de la direction générale des impôts : son numéro (intitulé ou nom du fichier) et la loi qu'elle
+    commente. Deux notes qui commentent la même loi restent distinctes ; l'année n'est retenue que si la source la
+    donne (nom du fichier `nc10_2008`)."""
+    titre, url = str(row["titre"]), unquote(str(row["url"]))
+    t, u = _NC_TITLE.search(titre), _NC_URL.search(url)
+    if not t and not (u and row["theme"] == "fiscalite"):
+        return None
+    num = int(t.group(1)) if t else int(u.group(1) or u.group(3)) if u else None
+    if num is None:
+        return None
+    year = int(u.group(2)) if u and u.group(2) else None
+    commented = _NC_TITLE.sub(" ", titre)  # la loi commentée, pas la note elle-même
+    commented = re.sub(r"^\W*(?:note\s+commune)?\W*", "", commented, flags=re.I)
+    law = textes.parse_reference(commented, str(row["langue"]))
+    key = f"note_commune:{num}:{law.cle}" if law.cle else (f"note_commune:{year}:{num}" if year else None)
+    return textes.Reference(type="note_commune", numero=num, annee=year, cle_force=key)
+
+
 def _reference(row: dict[str, Any], blocs: list[dict[str, Any]]) -> textes.Reference:
     titre = str(row["titre"])
     langue = str(row["langue"])
@@ -40,8 +64,20 @@ def _reference(row: dict[str, Any], blocs: list[dict[str, Any]]) -> textes.Refer
         code = "irpp_is"
     if code is not None:
         return textes.Reference(type="code", code=code)
-    body = "\n".join(str(b["x"]) for b in blocs[:12])
-    ref = textes.parse_reference(titre, langue, body)
+    nc = _note_commune(row)
+    if nc is not None:
+        return nc
+    ref = textes.parse_reference(titre, langue)
+    if ref.cle is None:
+        # Référence lue au début du texte : souvent celle de la loi dont le document reprend un article (loi de
+        # finances), commune à plusieurs textes. Pour ne pas fusionner des textes différents, la clé inclut le
+        # premier article repris ; sans article, le document n'est rapproché d'aucun autre.
+        body = "\n".join(str(b["x"]) for b in blocs[:12])
+        ref = textes.parse_reference("", langue, body)
+        first = next((str(b.get("num")) for b in blocs if b.get("t") == "a"), None)
+        if ref.cle:
+            ref = textes.Reference(type=ref.type, numero=ref.numero, annee=ref.annee, date=ref.date,
+                                   cle_force=f"{ref.cle}:art{first}" if first else f"url:{row['url']}")
     if _AVENANT.search(titre) and ref.type:
         return textes.Reference(type="avenant", numero=ref.numero, annee=ref.annee, date=ref.date)
     return ref
@@ -61,13 +97,15 @@ def _version(row: dict[str, Any], ref: textes.Reference, modifs: list[dict[str, 
         return {"annee": max(years), "date": None, "base": "modificatifs"}
     if ref.annee:
         return {"annee": ref.annee, "date": ref.date, "base": "texte"}
-    if row.get("date_source"):
+    if row.get("date_source") and ref.type == "code":  # pour un autre texte, c'est la date de mise en ligne
         return {"annee": int(str(row["date_source"])[:4]), "date": row["date_source"], "base": "source"}
     return {"annee": None, "date": None, "base": None}
 
 
-def _rank(v: dict[str, Any]) -> tuple[int, int, int, int]:
-    return (-(v["version"]["annee"] or 0), 0 if v["lisible"] else 1, SOURCE_RANK.get(v["source_id"], 9),
+def _rank(v: dict[str, Any]) -> tuple[int, int, int, int, int]:
+    # un document injoignable (lien mort) ne l'emporte jamais sur une copie lue
+    return (1 if v["row"].get("motif") == "erreur" else 0, -(v["version"]["annee"] or 0),
+            0 if v["lisible"] else 1, SOURCE_RANK.get(v["source_id"], 9),
             -v["nb_blocs"])
 
 
@@ -138,7 +176,8 @@ def build_reglementation(store: Store, textes_dir: Path, now: datetime | None = 
                 doublons.append({
                     "langue": langue, "source_id": o["source_id"], "url": o["url"],
                     "version_annee": o["version"]["annee"],
-                    "raison": "version_plus_ancienne" if (o["version"]["annee"] or 0) < (best["version"]["annee"] or 0)
+                    "raison": "lien_mort" if o["row"].get("motif") == "erreur"
+                    else "version_plus_ancienne" if (o["version"]["annee"] or 0) < (best["version"]["annee"] or 0)
                     else ("texte_illisible" if not o["lisible"] and best["lisible"] else "meme_version"),
                 })
         theme = TYPE_THEME.get(ref.type or "", "") or str(first["row"]["theme"])

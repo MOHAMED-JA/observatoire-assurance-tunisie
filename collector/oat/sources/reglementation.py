@@ -117,6 +117,14 @@ def download_url(url: str) -> str | None:
     return None
 
 
+def cache_name(url: str) -> str:
+    """Nom du fichier en cache local : identifiant Google Drive, sinon dernier segment de l'adresse."""
+    m = _DRIVE.match(url)
+    if m:
+        return f"drive-{m.group(1)}.pdf"
+    return unquote(urlsplit(url).path.rsplit("/", 1)[-1]) or "document.pdf"
+
+
 def _text(el: Tag | None) -> str:
     return re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip() if el is not None else ""
 

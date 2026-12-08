@@ -280,6 +280,7 @@ CREATE TABLE IF NOT EXISTS reg_textes (
   lisible INTEGER NOT NULL DEFAULT 0,
   motif TEXT,                            -- scan, police, chiffres, partiel, erreur
   contenu BLOB,                          -- zlib(JSON {blocs, modificatifs, reference})
+  extracteur INTEGER NOT NULL DEFAULT 1, -- version de l'extraction (oat.textes.EXTRACTEUR)
   present INTEGER NOT NULL DEFAULT 1,
   date_collecte TEXT NOT NULL,           -- dernière lecture du document
   date_verification TEXT NOT NULL        -- dernier passage où la source le listait

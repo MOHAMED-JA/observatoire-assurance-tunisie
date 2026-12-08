@@ -485,7 +485,9 @@ class PeriodicCollector(Collector):
                 todo.append((0, "", c))
                 continue
             age = (today - datetime.fromisoformat(row["date_collecte"])).days
-            if age >= recheck_days:
+            if (row["extracteur"] or 1) < textes.EXTRACTEUR:
+                todo.append((1, "", c))  # lu par une version antérieure de l'extraction : à relire
+            elif age >= recheck_days:
                 todo.append((1, row["date_collecte"], c))
             else:
                 store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url)
@@ -494,15 +496,16 @@ class PeriodicCollector(Collector):
             if max_docs is not None and n >= max_docs:
                 store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url) if c.url in known else None
                 continue
-            content, sha = self._reg_download(sid, c, cache_dir)
+            row = known.get(c.url)
+            stale = row is not None and (row["extracteur"] or 1) < textes.EXTRACTEUR
+            content, sha = self._reg_download(sid, c, cache_dir, conditional=not stale)
             if content is None:
                 if c.url in known:
                     store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url, checked=True)
                 else:
                     changed += store.reg_upsert(**self._reg_payload(c, None, None, motif="erreur"))
                 continue
-            row = known.get(c.url)
-            if row is not None and row["sha256"] == sha:
+            if row is not None and row["sha256"] == sha and not stale:
                 store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url, checked=True)
                 continue
             try:
@@ -513,23 +516,25 @@ class PeriodicCollector(Collector):
             changed += store.reg_upsert(**self._reg_payload(c, ext, sha))
         return changed, 0, None
 
-    def _reg_download(self, sid: str, c: Candidat, cache_dir: Path | None
+    def _reg_download(self, sid: str, c: Candidat, cache_dir: Path | None, conditional: bool = True
                       ) -> tuple[bytes | None, str | None]:
         dl = reglementation.download_url(c.url)
         if dl is None:
             return None, None
-        if cache_dir is not None:
-            local = cache_dir / Path(dl.split("?")[0]).name
-            if local.exists():
-                data = local.read_bytes()
-                return (data, hashlib.sha256(data).hexdigest()) if data.startswith(b"%PDF") else (None, None)
+        local = cache_dir / reglementation.cache_name(c.url) if cache_dir is not None else None
+        if local is not None and local.exists():
+            data = local.read_bytes()
+            return (data, hashlib.sha256(data).hexdigest()) if data.startswith(b"%PDF") else (None, None)
         try:
-            res = self._fetch(sid, dl, conditional=True)
+            res = self._fetch(sid, dl, conditional=conditional)
         except FetchError as exc:
             self.alerts.add("info", sid, f"document {c.url} : {exc.reason}")
             return None, None
         if res.not_modified or not res.content.startswith(b"%PDF"):
             return None, None
+        if local is not None:  # copie locale (dossier de travail), pour relire sans retélécharger
+            local.parent.mkdir(parents=True, exist_ok=True)
+            local.write_bytes(res.content)
         return res.content, res.sha256
 
     @staticmethod
@@ -547,7 +552,8 @@ class PeriodicCollector(Collector):
             "url": c.url, "source_id": c.source_id, "page_url": c.page_url, "theme": c.theme,
             "langue": ext.langue if ext is not None and ext.blocs else c.langue, "titre": c.titre,
             "date_source": c.date_source, "sha256": sha, "pages": ext.pages if ext is not None else None,
-            "lisible": bool(contenu), "motif": motif or (ext.motif if ext is not None else None) or
+            "lisible": bool(contenu), "extracteur": textes.EXTRACTEUR,
+            "motif": motif or (ext.motif if ext is not None else None) or
             (None if contenu else "vide"), "contenu": contenu,
         }
 

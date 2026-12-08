@@ -259,3 +259,55 @@ def test_dedup_keeps_most_recent_readable(store: Store, tmp_path: Path) -> None:
     assert doc["versions"]["fr"]["version"]["annee"] == 2010
     assert [(x["source_id"], x["raison"]) for x in doc["doublons"]] == [(rg.SID_CGA, "version_plus_ancienne")]
     assert data["nb_doublons"] == 1
+
+
+def test_notes_communes_and_body_references_are_not_merged(store: Store, tmp_path: Path) -> None:
+    """Deux notes communes qui commentent la même loi, et deux textes reprenant des articles différents d'une même
+    loi de finances, restent distincts ; un lien mort ne l'emporte pas sur une copie lue (titres réels)."""
+    base = {"theme": "fiscalite", "langue": "fr", "date_source": None, "pages": 1, "sha256": "x"}
+    blocs = {"blocs": [{"t": "p", "x": "Texte."}], "modificatifs": []}
+    law = "de la loi n° 2007-70 du 27 décembre 2007 portant loi de finances pour l’année 2008"
+    up = "https://jibaya.tn/wp-content/uploads/2024/02/"
+    store.reg_upsert(url=up + "Note-commune-n-10-5.pdf", source_id=rg.SID_JIBAYA,
+                     page_url="https://jibaya.tn/docs/a/", titre=f"Note Commune numéro 10 : Commentaire {law}",
+                     lisible=True, motif=None, contenu=blocs, **base)
+    store.reg_upsert(url=up + "Note-commune-n-02-5.pdf", source_id=rg.SID_JIBAYA,
+                     page_url="https://jibaya.tn/docs/b/", titre=f"Note Commune numéro 2 : Commentaire {law}",
+                     lisible=True, motif=None, contenu=blocs, **base)
+    store.reg_upsert(url="http://www.impots.finances.gov.tn/documentation/notes_communes_fr/NC2008/nc10_2008_fr.pdf",
+                     source_id=rg.SID_FTUSA, page_url="https://www.ftusanet.org/notes-communes/",
+                     titre=f"Commentaire des dispositions de l’article 23 {law}", lisible=False, motif="erreur",
+                     contenu=None, **base)
+    for art, url in (("29", "https://www.cga.gov.tn/i.pdf"), ("30", "https://www.cga.gov.tn/t.pdf")):
+        store.reg_upsert(url=url, source_id=rg.SID_CGA, page_url="https://www.cga.gov.tn/p", titre="Assurance",
+                         lisible=True, motif=None, contenu={"blocs": [
+                             {"t": "p", "x": "Loi n°80-88 du 31 décembre 1980 portant loi de Finances pour 1981."},
+                             {"t": "a", "x": "Texte.", "num": art}], "modificatifs": []},
+                         **{**base, "theme": "textes_application"})
+    data = build_reglementation(store, tmp_path / "t")
+    by = {d["slug"]: d for d in data["documents"]}
+    assert set(by) == {"note-commune-10-loi-2007-70", "note-commune-2-loi-2007-70", "loi-1980-88-art29",
+                       "loi-1980-88-art30"}
+    nc10 = by["note-commune-10-loi-2007-70"]
+    assert nc10["type"] == "note_commune" and nc10["numero"] == 10
+    assert nc10["versions"]["fr"]["source_id"] == rg.SID_JIBAYA
+    assert [x["raison"] for x in nc10["doublons"]] == ["lien_mort"]
+
+
+def test_outdated_extraction_is_read_again_and_cached(store: Store, make_client, tmp_path: Path,  # type: ignore[no-untyped-def]
+                                                      monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(rg, "RUBRIQUES", [r for r in rg.RUBRIQUES if "id=29&" in r.url])
+    calls: list[str] = []
+    pc = PeriodicCollector(store, make_client(_handler(calls)), Alerts())
+    cache = tmp_path / "cache"
+    pc.reglementation(max_docs=None, cache_dir=cache)
+    url = "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.2_assurance_incendie.pdf"
+    assert (cache / "8.2.2_assurance_incendie.pdf").exists()
+    store.conn.execute("UPDATE reg_textes SET extracteur=1, contenu=NULL WHERE url=?", (url,))
+    store.conn.commit()
+    calls.clear()
+    pc.reglementation(max_docs=None)  # sans cache : le PDF est retéléchargé et relu
+    assert url in calls
+    row = next(r for r in store.reg_rows() if r["url"] == url)
+    assert row["extracteur"] == textes.EXTRACTEUR and row["contenu"]["blocs"]
+    assert rg.cache_name("https://drive.google.com/file/d/AbC/view") == "drive-AbC.pdf"

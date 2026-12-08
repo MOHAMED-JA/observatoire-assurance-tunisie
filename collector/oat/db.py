@@ -217,6 +217,9 @@ def _migrate(conn: sqlite3.Connection) -> None:
     for col in ("site_web", "logo", "logo_url", "logo_verifie_le"):
         if col not in cols:
             conn.execute(f"ALTER TABLE companies ADD COLUMN {col} TEXT")
+    reg_cols = {r[1] for r in conn.execute("PRAGMA table_info(reg_textes)")}
+    if reg_cols and "extracteur" not in reg_cols:
+        conn.execute("ALTER TABLE reg_textes ADD COLUMN extracteur INTEGER NOT NULL DEFAULT 1")
     news_cols = {r[1] for r in conn.execute("PRAGMA table_info(news)")}
     if news_cols and "company_id" not in news_cols:
         conn.execute("ALTER TABLE news ADD COLUMN company_id INTEGER REFERENCES companies(id)")
@@ -486,11 +489,11 @@ class Store(_BaseStore):
     # -------------------------------------------------------------- cadre législatif et réglementaire
     def reg_known(self) -> dict[str, sqlite3.Row]:
         return {r["url"]: r for r in self.conn.execute(
-            "SELECT url, sha256, date_collecte, lisible, titre, langue FROM reg_textes")}
+            "SELECT url, sha256, date_collecte, lisible, titre, langue, extracteur FROM reg_textes")}
 
     def reg_upsert(self, *, url: str, source_id: str, page_url: str, theme: str, langue: str, titre: str,
                    date_source: str | None, sha256: str | None, pages: int | None, lisible: bool,
-                   motif: str | None, contenu: dict[str, object] | None) -> bool:
+                   motif: str | None, contenu: dict[str, object] | None, extracteur: int = 1) -> bool:
         """Enregistre un document lu ; renvoie True s'il est nouveau ou si son contenu a changé."""
         packed = zlib.compress(json.dumps(contenu, ensure_ascii=False).encode("utf-8"), 9) if contenu else None
         old = self.conn.execute("SELECT sha256, contenu FROM reg_textes WHERE url=?", (url,)).fetchone()
@@ -498,15 +501,16 @@ class Store(_BaseStore):
         now = now_iso()
         self.conn.execute(
             """INSERT INTO reg_textes(url, source_id, page_url, theme, langue, titre, date_source, sha256, pages,
-               lisible, motif, contenu, present, date_collecte, date_verification)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,1,?,?)
+               lisible, motif, contenu, extracteur, present, date_collecte, date_verification)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?)
                ON CONFLICT(url) DO UPDATE SET source_id=excluded.source_id, page_url=excluded.page_url,
                theme=excluded.theme, langue=excluded.langue, titre=excluded.titre, date_source=excluded.date_source,
                sha256=excluded.sha256, pages=excluded.pages, lisible=excluded.lisible, motif=excluded.motif,
-               contenu=excluded.contenu, present=1, date_collecte=excluded.date_collecte,
+               contenu=excluded.contenu, extracteur=excluded.extracteur, present=1,
+               date_collecte=excluded.date_collecte,
                date_verification=excluded.date_verification""",
             (url, source_id, page_url, theme, langue, titre, date_source, sha256, pages, int(lisible), motif, packed,
-             now, now))
+             extracteur, now, now))
         if changed and old is not None:
             self.conn.execute(
                 "INSERT INTO audit_log(table_name, operation, avant, apres) VALUES ('reg_textes', 'mise_a_jour', ?, ?)",
