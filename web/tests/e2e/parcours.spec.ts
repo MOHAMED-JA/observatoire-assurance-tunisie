@@ -259,6 +259,94 @@ test("analyse financière : ratios d'une société, document source et agrégats
   await axe(page);
 });
 
+test("analyse : tableau de pilotage, arbre DuPont, face au secteur et écarts d'une société", async ({ page }) => {
+  await page.goto("/fr/analyse/");
+  const selected = Number(await page.locator("#an-company").inputValue());
+  const soc = analyse.societes.find((s) => s.company_id === selected);
+  if (!soc?.exercices.length) return;
+  const ex = [...soc.exercices].sort((a, b) => b.annee - a.annee)[0]!;
+  const prev = soc.exercices.find((e) => e.annee === ex.annee - 1);
+  const pct = (v: string | null | undefined) => (v ? `${nf(Number(v) * 100, 1)} %` : "non disponible");
+  const tabs = page.getByRole("tablist", { name: "Vues de la société" });
+  // nouvelle famille « Activité et structure » dans les ratios détaillés
+  await page.getByRole("tab", { name: "Activité et structure" }).click();
+  await expect(page.getByTestId("ratio-pt_cp")).toContainText("Combien de dinars dus aux assurés");
+
+  await tabs.getByRole("tab", { name: "Tableau de pilotage" }).click();
+  const pilot = page.getByTestId("view-pilotage");
+  await expect(pilot.getByTestId("pilot-roe")).toContainText(pct(ex.ratios["roe"]));
+  await expect(pilot).toContainText("Clients");
+  await expect(pilot).toContainText("Non disponible");
+  // flèches gauche / droite entre les onglets
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.getByRole("tab", { name: "Arbre DuPont" })).toHaveAttribute("aria-selected", "true");
+  const dp = page.getByTestId("view-dupont");
+  await expect(dp.getByTestId("dupont-roe")).toContainText(pct(ex.ratios["roe"]));
+  await expect(dp.getByTestId("dupont-sp")).toContainText(pct(ex.ratios["sp"]));
+  if (prev?.ratios["taux_profit"] && ex.ratios["taux_profit"] && prev.ratios["rotation_cp"] && ex.ratios["rotation_cp"]) {
+    await expect(dp.getByTestId("dupont-attribution")).toContainText(`passe de ${pct(prev.ratios["roe"])}`);
+  }
+
+  await tabs.getByRole("tab", { name: "Face au secteur" }).click();
+  await expect(page.getByTestId("compare-amounts")).toContainText("Primes émises et acceptées");
+  await expect(page.getByTestId("cmp-sp")).toContainText(pct(ex.ratios["sp"]));
+
+  await tabs.getByRole("tab", { name: "Écarts avec l'année précédente" }).click();
+  const gap = page.getByTestId("view-ecarts");
+  if (prev) {
+    await expect(gap.getByTestId("gap-CS")).toContainText(/favorable|défavorable|—/);
+    await expect(gap.getByTestId("gap-ratios")).toBeVisible();
+  } else {
+    await expect(gap).toContainText("n'ont pas pu être lus");
+  }
+  await axe(page);
+});
+
+test("analyse : tableau de bord sectoriel (tri, ouverture d'une société) et nuages de points", async ({ page }) => {
+  await page.goto("/fr/analyse/");
+  if (!analyse.societes.some((s) => s.exercices.length)) return;
+  const year = Number(await page.locator("#an-rank-year").inputValue());
+  const mtabs = page.getByRole("tablist", { name: "Vues du marché" });
+  await mtabs.getByRole("tab", { name: "Tableau de bord sectoriel" }).click();
+  const rows = page.getByTestId("dashboard-row");
+  const known = new Set(companies.map((c) => c.id));
+  const n = analyse.societes.filter((s) => known.has(s.company_id) && s.exercices.some((e) => e.annee === year)).length;
+  await expect(rows).toHaveCount(n);
+  const table = page.getByTestId("dashboard-table");
+  for (const label of ["Secteur (pondéré)", "Moyenne", "Médiane", "Minimum", "Maximum", "Objectif"]) await expect(table).toContainText(label);
+  // tri décroissant sur le ROE : la première ligne a le ROE le plus élevé de l'exercice
+  await table.getByRole("button", { name: "Trier par Rentabilité des capitaux propres (ROE)" }).click();
+  const best = analyse.societes.map((s) => ({ id: s.company_id, v: s.exercices.find((e) => e.annee === year)?.ratios["roe"] }))
+    .filter((x) => x.v && known.has(x.id)).sort((a, b) => Number(b.v) - Number(a.v))[0]!;
+  const bestName = companies.find((c) => c.id === best.id)!.nom;
+  await expect(rows.first()).toContainText(bestName);
+  await expect(table.getByRole("columnheader", { name: /ROE/ })).toHaveAttribute("aria-sort", "descending");
+  // un nom ouvre la fiche de la société
+  await rows.first().getByRole("button", { name: bestName }).click();
+  await expect(page.locator("#an-company")).toHaveValue(String(best.id));
+  await expect(page.locator("#an-year")).toHaveValue(String(year));
+  await expect(page.getByTestId("analysis-company")).toBeInViewport();
+  // la page défile en douceur jusqu'à la fiche : attendre la fin du défilement
+  await page.waitForFunction(() => new Promise((ok) => {
+    const y = window.scrollY;
+    setTimeout(() => ok(window.scrollY === y), 400);
+  }));
+
+  await mtabs.scrollIntoViewIfNeeded();
+  await mtabs.getByRole("tab", { name: "Solvabilité et couverture" }).click();
+  const pts = analyse.societes.filter((s) => known.has(s.company_id)).filter((s) => {
+    const e = s.exercices.find((x) => x.annee === year);
+    return e?.ratios["tms"] && e.ratios["couverture"];
+  }).length;
+  await expect(page.getByTestId("view-solvabilite").getByTestId("scatter-point")).toHaveCount(pts);
+  if (pts >= 3) await expect(page.getByTestId("scatter-equation")).toContainText("R² =");
+  await mtabs.getByRole("tab", { name: "Croissance et rentabilité" }).click();
+  await expect(page.getByTestId("view-croissance")).toContainText("Croissance des primes émises");
+  await mtabs.getByRole("tab", { name: "Technique ou financier" }).click();
+  await expect(page.getByTestId("techfin-table")).toContainText("Secteur (pondéré)");
+  await axe(page);
+});
+
 test("téléphone : aucune page ne déborde en largeur, même avec un texte agrandi", async ({ page }) => {
   // régression du 07/12/2026 : liste « Ratio » plus large que l'écran, en-tête trop large avec un texte agrandi
   await page.setViewportSize({ width: 412, height: 915 });
