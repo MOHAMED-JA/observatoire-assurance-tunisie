@@ -58,7 +58,7 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
         <Link href={`/${locale}/`} className="flex min-w-0 items-center gap-3 rounded-lg">
           <BrandMark />
-          <span className="sr-only font-display text-[15px] font-medium leading-tight tracking-tight sm:not-sr-only xl:sr-only 2xl:not-sr-only">{d.site}</span>
+          <span className="sr-only font-display text-[15px] font-medium leading-tight tracking-tight sm:not-sr-only xl:sr-only">{d.site}</span>
           <span aria-hidden className="min-w-0 font-display text-sm font-medium leading-tight tracking-tight sm:hidden">{d.siteShort}</span>
         </Link>
         <nav aria-label={d.menu} className="ms-4 hidden items-center gap-0.5 xl:flex">{NAV.map((k) => link(k))}</nav>
