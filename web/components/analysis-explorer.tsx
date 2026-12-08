@@ -176,7 +176,36 @@ export function AnalysisExplorer({ locale, data, companies }: {
           </Select>
           {ratio.cible && <span className="pb-2 text-sm text-ink-2">{a.target} : <span className="tabular">{ratio.cible}</span></span>}
         </div>
-        <Table className="mt-4">
+        <div className="mt-4 flex flex-wrap items-end gap-4">
+          <h3 className="text-sm font-semibold">{t(a.ranking, { annee: rankYear ?? "" })}</h3>
+          <Select id="an-rank-year" label={a.exercise} value={rankYear} onChange={(e) => setRankYear(Number(e.target.value))}>
+            {marketYears.map((y) => <option key={y} value={y}>{y}</option>)}
+          </Select>
+        </div>
+        <ol className="mt-3 space-y-1.5" data-testid="analysis-ranking">
+          {ranking.map(({ s, v }, i) => {
+            const c = byId.get(s.company_id)!;
+            const ok = meetsTarget(ratio.cible, String(v));
+            return (
+              <li key={s.company_id} className="grid grid-cols-[1.5rem_1fr_auto] items-center gap-x-3 gap-y-1 text-sm sm:grid-cols-[1.5rem_minmax(8rem,14rem)_1fr_6.5rem]">
+                <span className="tabular text-ink-2">{i + 1}</span>
+                <button type="button" className="min-h-6 break-words text-start font-medium leading-tight hover:text-accent cursor-pointer"
+                  onClick={() => { setCid(s.company_id); setYear(rankYear); }}>{c.nom}</button>
+                <span className="order-last col-span-3 col-start-1 h-2.5 rounded-full bg-surface-2 sm:order-none sm:col-span-1 sm:col-start-auto" aria-hidden>
+                  <span className="block h-2.5 rounded-full bg-accent" style={{ width: `${Math.max(2, (Math.abs(v) / maxAbs) * 100)}%`, opacity: v < 0 ? 0.45 : 1 }} />
+                </span>
+                <span className="flex items-center justify-end gap-2 tabular whitespace-nowrap">
+                  {fmtRatio(ratio.code, String(v), locale)}
+                  {ok !== null && (ok
+                    ? <CircleCheck size={14} className="text-good-ink" aria-label={a.reached} />
+                    : <CircleX size={14} className="text-critical-ink" aria-label={a.missed} />)}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+
+        <Table className="mt-6">
           <THead>
             <TR>
               <TH scope="col">{d.year}</TH>
@@ -204,35 +233,6 @@ export function AnalysisExplorer({ locale, data, companies }: {
             })}
           </TBody>
         </Table>
-
-        <div className="mt-6 flex flex-wrap items-end gap-4">
-          <h3 className="text-sm font-semibold">{t(a.ranking, { annee: rankYear ?? "" })}</h3>
-          <Select id="an-rank-year" label={a.exercise} value={rankYear} onChange={(e) => setRankYear(Number(e.target.value))}>
-            {marketYears.map((y) => <option key={y} value={y}>{y}</option>)}
-          </Select>
-        </div>
-        <ol className="mt-3 space-y-1.5" data-testid="analysis-ranking">
-          {ranking.map(({ s, v }, i) => {
-            const c = byId.get(s.company_id)!;
-            const ok = meetsTarget(ratio.cible, String(v));
-            return (
-              <li key={s.company_id} className="grid grid-cols-[1.5rem_1fr_auto] items-center gap-x-3 gap-y-1 text-sm sm:grid-cols-[1.5rem_minmax(8rem,14rem)_1fr_auto]">
-                <span className="tabular text-ink-2">{i + 1}</span>
-                <button type="button" className="min-h-6 break-words text-start font-medium leading-tight hover:text-accent cursor-pointer"
-                  onClick={() => { setCid(s.company_id); setYear(rankYear); }}>{c.nom}</button>
-                <span className="order-last col-span-3 col-start-1 h-2.5 rounded-full bg-surface-2 sm:order-none sm:col-span-1 sm:col-start-auto" aria-hidden>
-                  <span className="block h-2.5 rounded-full bg-accent" style={{ width: `${Math.max(2, (Math.abs(v) / maxAbs) * 100)}%`, opacity: v < 0 ? 0.45 : 1 }} />
-                </span>
-                <span className="flex items-center gap-2 tabular whitespace-nowrap">
-                  {fmtRatio(ratio.code, String(v), locale)}
-                  {ok !== null && (ok
-                    ? <CircleCheck size={14} className="text-good-ink" aria-label={a.reached} />
-                    : <CircleX size={14} className="text-critical-ink" aria-label={a.missed} />)}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
       </Card>
     </div>
   );
