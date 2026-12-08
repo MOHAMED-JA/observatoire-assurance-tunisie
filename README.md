@@ -42,6 +42,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | Statut coté des assureurs (7 sociétés admises à la cote) | CMF (liste APE) | à chaque mise à jour | `data/public/companies.json` |
 | États financiers annuels des assureurs (bilan, états de résultat NCT 26) et 17 ratios d'analyse financière par société, pour le secteur et pour les sociétés cotées | CMF (calculs de l'observatoire) | annuelle, page d'accueil lue chaque jour | `data/public/analyse.json` (page « Analyse financière ») |
 | Agents d'assurance par gouvernorat et par compagnie (carte des 24 gouvernorats) | CGA, rapport annuel (annexe), fond de carte geoBoundaries / OpenStreetMap (ODbL) | annuelle, vérifiée chaque jour | `data/public/agents.json` (page « Agents ») |
+| Cadre législatif et réglementaire : code des assurances, code de l'IRPP et de l'IS, lois, décrets, arrêtés, circulaires, règlements et décisions du CGA, notes communes, conventions (français et arabe, textes intégraux cherchables) | CGA, FTUSA, ministère des Finances (jibaya.tn) | hebdomadaire (lundi) | `data/public/reglementation.json`, `web/public/textes/` (page « Réglementation ») |
 | Fiches des assureurs cotés : ISIN, marché, chiffres clés, BPA, PER, PBR, rendement du dividende | Bourse de Tunis (tunis-stockexchange.com) | quotidienne | `data/public/analyse.json` (page « Bourse ») ; cours en séance non repris |
 
 Reprise de l'historique CMF : 150 publications lues (T1 2021 → T3 2026) ; 96 sans réserve, 46 partielles (une
@@ -49,6 +50,18 @@ section mise en quarantaine car la somme des branches ne donne pas le total publ
 n'indique aucune unité (on ne la devine pas). Détail : [docs/SOURCES.md](docs/SOURCES.md).
 
 Chaque valeur exportée porte : source, URL du document, date de publication, date de collecte et empreinte SHA-256 du document brut.
+
+## Rubrique « Réglementation »
+
+- Liste filtrable (thème, type de texte, langue, source, texte intégral) ; les codes en tête.
+- Lecteur de chaque texte : sommaire, accès direct à un article, lien copiable vers un article, bascule
+  français / arabe, recherche par mots clés (insensible aux accents et aux voyelles arabes ; plusieurs mots =
+  tous dans le même article ; expression exacte entre guillemets), occurrences surlignées et navigation
+  (Entrée / Maj+Entrée), affichage des seuls passages trouvés.
+- Un texte publié par plusieurs sources n'apparaît qu'une fois, dans sa version la plus à jour ; les autres sont
+  listées comme doublons écartés.
+- Code des obligations et des contrats et code de commerce maritime : non disponibles en accès libre auprès d'une
+  source officielle joignable (voir [docs/SOURCES.md](docs/SOURCES.md), S20–S22).
 
 ## Organisation
 
@@ -62,7 +75,8 @@ data/
   public/         JSON lus par le site
 db/schema.sql     schéma PostgreSQL équivalent (migration Supabase possible)
 web/              site Next.js (export statique) : FR sous /fr/, AR (RTL) sous /ar/
-  app/[locale]/   pages : accueil, marché, compagnies (+ fiches), comparateur, analyse financière, agents, bourse, taux,
+  app/[locale]/   pages : accueil, marché, compagnies (+ fiches), comparateur, analyse financière, agents,
+                  réglementation (+ lecteur de chaque texte), bourse, taux,
                   veille, méthodologie, sources, mentions légales
   components/     graphiques ECharts (+ vue tableau), tableaux exportables, source de chaque valeur
   lib/            lecture des JSON, formats FR/AR, séries, dictionnaires
@@ -84,6 +98,7 @@ oat backfill rapports                       # rapports annuels CMF (toutes soci�
 oat backfill etats                          # états financiers annuels (CMF, tout l'historique) et fiches de la Bourse
 oat agents                                  # agents par gouvernorat, plus récent rapport annuel du CGA (site ou Google Drive)
 oat agents --pdf rapport.pdf --annee 2024 --url <lien publié par le CGA>   # rapport déjà téléchargé
+oat reglementation                          # textes du CGA, de la FTUSA et de jibaya.tn (--max 0 : sans limite)
 oat carte                                   # régénère le fond de carte des gouvernorats (web/lib/tunisia-map.json)
 oat status
 ```

@@ -285,6 +285,53 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   https://github.com/wmgeolab/geoBoundaries/tree/main/releaseData/gbOpen/TUN/ADM1 . Fichier et métadonnées
   conservés dans `data/geo/` ; `oat carte` produit `web/lib/tunisia-map.json`. Attribution affichée sur la page.
 
+## S20 — CGA : cadre législatif et réglementaire ✅ (vérifié le 07/12/2026)
+
+- Pages de rubrique `https://www.cga.gov.tn/index.php?id=N&L=0` (français) et `&L=1` (arabe), contenu dans
+  `#content-left-column` / `#content-left-column-ar` :
+  `28` code des assurances, `29` textes d'application, `30` circulaires, `31` mutuelles, `32` fiscalité,
+  `33` textes relatifs au CGA (règlements, décisions, avenants), `222` lutte contre le blanchiment (LBA/FT),
+  `234` accès à l'information, `273` et `274` déontologie des intermédiaires.
+- Documents : PDF sous `fileadmin/contenus/pdf/` et fichiers publics Google Drive (téléchargés par le lien
+  `drive.usercontent.google.com/download?id=…&export=download&confirm=t`, autorisé).
+- Lecture : texte extrait du PDF (français et arabe), découpé en titres, articles et alinéas. Un PDF scanné, à la
+  police mal encodée (lettres arabes permutées, par exemple « عمى » pour « على ») ou aux années illisibles
+  (chiffres inversés) n'est **pas** repris : il est listé avec son lien et la raison.
+- Les PDF bruts ne sont pas stockés (≈ 90 Mo) : URL, empreinte SHA-256 et date de collecte suffisent à retrouver
+  la source ; le texte extrait est conservé compressé dans `reg_textes`.
+
+## S21 — FTUSA : cadre institutionnel ✅ (vérifié le 07/12/2026)
+
+- Pages WordPress, contenu dans `section.interne div.content` :
+  `cadre-institutionnel/code-des-assurances/` (texte intégral en ligne), `…/les-decrets/`, `…/les-arretes/`,
+  `…/les-textes-legislatifs-et-reglementaires/` (un texte par titre de section), `notes-communes/`,
+  `conventions-et-accords/`, `tarifs/`, `bonus-malus/` (documents liés).
+- Pages arabes : `/ar/الإطار-التشريعي/{code-des-assurances,les-decrets,les-arretes,les-textes-legislatifs-et-reglementaires}/`,
+  `/ar/notes-communes/`, `/ar/الإتفاقيات/`, `/ar/تعريفات-التأمين/`, `/ar/نظام-المكافاة/`.
+
+## S22 — Ministère des Finances (jibaya.tn) : codes fiscaux et notes communes ✅ (vérifié le 07/12/2026)
+
+- API WordPress publique `https://jibaya.tn/wp-json/wp/v2/docs?search=…` (arabe : `/ar/wp-json/…`).
+- Code de l'IRPP et de l'IS : seule l'édition la plus récente est retenue (2026 en français :
+  `wp-content/uploads/2026/03/Code_IRPP_IS_2026_fr.pdf` ; arabe : `wp-content/uploads/2025/07/code-IS-et-IRPP-arabe-1.pdf`).
+- Notes communes de la direction générale des impôts qui traitent de l'assurance.
+
+### Doublons entre sources
+
+Un même texte (même type, numéro et année, ou même code) publié par plusieurs sites n'est affiché qu'une fois.
+Par langue, on garde la version la plus à jour (dernier texte modificatif cité, ou mise à jour annoncée par la
+source), puis la version lisible, puis, à égalité, le CGA avant jibaya.tn et la FTUSA. Les autres versions sont
+listées sous « Doublons écartés », avec leur lien et la raison.
+
+### Codes non disponibles
+
+- **Code des obligations et des contrats** et **Code de commerce maritime** : aucune version consolidée
+  officielle en accès libre n'est joignable par le collecteur. `legislation.tn` refuse les connexions venant de
+  l'étranger, `e-justice.tn` ne répond pas et l'Imprimerie officielle (IORT) vend les codes. Ils sont signalés
+  sur la page « Réglementation » et seront ajoutés dès qu'une version officielle pourra être lue.
+- Le JORT reste la seule référence qui fait foi : les versions consolidées des sites sont présentées comme
+  telles, avec la date de mise à jour déduite des textes modificatifs cités.
+
 ## Changements de nom et noms courts (rapprochement des sociétés)
 
 Chaque rapprochement repose sur un document officiel ; il est appliqué partout (CMF, CGA, FTUSA, veille) par la
