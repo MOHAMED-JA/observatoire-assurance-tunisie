@@ -482,3 +482,18 @@ test("icône d'onglet et raccourci d'écran d'accueil servis", async ({ page, re
   const manifest = await (await request.get("/manifest.webmanifest")).json();
   for (const i of manifest.icons) expect((await request.get(`/${i.src}`)).status(), i.src).toBe(200);
 });
+
+test("en-tête : le logo ne touche pas le menu, quelle que soit la largeur de l'écran", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 768, "menu complet réservé aux écrans larges");
+  for (const width of [1280, 1440, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/fr/");
+    const gap = await page.evaluate(() => {
+      const logo = document.querySelector('header a[href$="/fr/"]')!;
+      const edge = Math.max(...[...logo.querySelectorAll("*")].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 1)
+        .map((r) => r.right));
+      return document.querySelector("header nav")!.getBoundingClientRect().left - edge;
+    });
+    expect(gap, `${width}px`).toBeGreaterThanOrEqual(24);
+  }
+});

@@ -56,16 +56,16 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
     <header className={cn("sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300",
       scrolled ? "border-line bg-surface/85 shadow-panel backdrop-blur-xl" : "border-transparent bg-page/70 backdrop-blur-md")}>
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
-        <Link href={`/${locale}/`} className="flex min-w-0 items-center gap-3 rounded-lg">
+        <Link href={`/${locale}/`} className="flex min-w-0 items-center gap-3 rounded-lg xl:shrink-0">
           <BrandMark />
           <span className="sr-only font-display text-[15px] font-medium leading-tight tracking-tight sm:not-sr-only xl:sr-only">{d.site}</span>
           <span aria-hidden className="min-w-0 font-display text-sm font-medium leading-tight tracking-tight sm:hidden">{d.siteShort}</span>
         </Link>
-        <nav aria-label={d.menu} className="ms-4 hidden items-center gap-0.5 xl:flex">{NAV.map((k) => link(k))}</nav>
+        <nav aria-label={d.menu} className="ms-7 hidden items-center gap-0.5 xl:flex">{NAV.map((k) => link(k))}</nav>
         <div className="ms-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
           <button type="button" onClick={() => setPaletteOpen(true)} data-testid="search-open"
             className="hidden h-9 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface px-3 text-sm text-ink-2 transition-colors hover:border-accent hover:text-ink md:inline-flex cursor-pointer">
-            <Search size={15} aria-hidden /><span className="xl:hidden 2xl:inline">{d.ui.search}</span>
+            <Search size={15} aria-hidden /><span className="xl:hidden">{d.ui.search}</span>
             <kbd className="whitespace-nowrap rounded border border-line bg-surface-2 px-1.5 font-sans text-[11px]">Ctrl K</kbd>
           </button>
           <button type="button" onClick={() => setPaletteOpen(true)} aria-label={d.ui.search} title={d.ui.search}
