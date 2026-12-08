@@ -67,6 +67,10 @@ SOURCES: list[SourceDef] = [
     SourceDef("jibaya_codes", "jibaya.tn (ministère des Finances) : code de l'IRPP et de l'IS, notes communes",
               "https://jibaya.tn/docs/code-de-lirpp-et-is-2026/", "pdf", "hebdomadaire",
               "Édition la plus récente du code (français et arabe) et notes communes relatives à l'assurance."),
+    SourceDef("transport_reglementation", "Ministère du Transport : code de commerce maritime",
+              "https://www.transport.tn/fr/maritime/reglement", "pdf", "hebdomadaire",
+              "Page « Réglementation » du transport maritime (français et arabe) ; seuls les codes suivis par "
+              "l'observatoire sont retenus (le code de commerce maritime régit l'assurance maritime)."),
     SourceDef("ftusa_rapport", "FTUSA : rapport annuel du marché",
               "https://www.ftusanet.org/rapports-annuels/", "pdf", "annuelle"),
 ]

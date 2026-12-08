@@ -28,7 +28,8 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--pdf", help="rapport annuel déjà téléchargé (PDF), pour un rapport hébergé hors du site du CGA")
     a.add_argument("--annee", type=int, help="exercice du rapport (avec --pdf)")
     a.add_argument("--url", help="adresse publique du rapport, citée comme source (avec --pdf)")
-    r = sub.add_parser("reglementation", help="cadre législatif et réglementaire (CGA, FTUSA, jibaya.tn)")
+    r = sub.add_parser("reglementation",
+                       help="cadre législatif et réglementaire (CGA, FTUSA, jibaya.tn, ministère du Transport)")
     r.add_argument("--max", type=int, default=40, help="téléchargements au plus par source (0 = sans limite)")
     r.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
     sub.add_parser("logos", help="sites officiels (liste de la CGA) et logos des sociétés")

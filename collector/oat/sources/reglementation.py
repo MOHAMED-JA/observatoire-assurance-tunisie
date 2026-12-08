@@ -1,5 +1,6 @@
 """Cadre législatif et réglementaire : textes publiés par le CGA (rubrique « Cadre légal »), par la FTUSA
-(« Cadre institutionnel », notes communes, conventions) et codes fiscaux de jibaya.tn (ministère des Finances).
+(« Cadre institutionnel », notes communes, conventions), codes fiscaux de jibaya.tn (ministère des Finances) et
+codes publiés par le ministère du Transport (code de commerce maritime : assurances maritimes).
 
 Ce module repère les documents sur les pages des sources ; l'extraction du texte est dans `oat.textes`. Aucune
 liste de textes n'est écrite ici : seules les pages de rubrique sont connues, leur contenu est lu à chaque passage."""
@@ -20,10 +21,12 @@ from oat.sources import StructureChanged
 SID_CGA = "cga_reglementation"
 SID_FTUSA = "ftusa_reglementation"
 SID_JIBAYA = "jibaya_codes"
+SID_TRANSPORT = "transport_reglementation"
 
 CGA_BASE = "https://www.cga.gov.tn/"
 FTUSA_BASE = "https://www.ftusanet.org/"
 JIBAYA_BASE = "https://jibaya.tn/"
+TRANSPORT_BASE = "https://www.transport.tn/"
 _FTUSA_AR_CADRE = "ar/الإطار-التشريعي/"
 
 # Thèmes (rubriques du site) : clé → (libellé FR, libellé AR)
@@ -40,6 +43,7 @@ THEMES: dict[str, tuple[str, str]] = {
     "deontologie": ("Déontologie des intermédiaires", "قواعد أخلاقيات المهنة"),
     "conventions": ("Conventions et accords", "الاتفاقيات"),
     "tarifs": ("Tarifs et bonus-malus", "التعريفات ونظام المكافأة"),
+    "maritime": ("Commerce et assurance maritimes", "التجارة والتأمين البحري"),
 }
 
 
@@ -76,6 +80,9 @@ RUBRIQUES: list[Rubrique] = [
     *_ftusa("conventions-et-accords/", "ar/الإتفاقيات/", "conventions", "liens"),
     *_ftusa("tarifs/", "ar/تعريفات-التأمين/", "tarifs", "liens"),
     *_ftusa("bonus-malus/", "ar/نظام-المكافاة/", "tarifs", "liens"),
+    # ministère du Transport, « Réglementation » du transport maritime : seuls les codes reconnus sont retenus
+    Rubrique(SID_TRANSPORT, f"{TRANSPORT_BASE}fr/maritime/reglement", "fr", "maritime", "liens"),
+    Rubrique(SID_TRANSPORT, f"{TRANSPORT_BASE}ar/maritime/reglement", "ar", "maritime", "liens"),
 ]
 
 # jibaya.tn (WordPress) : recherche des documents ; le code le plus récent est choisi d'après l'année du titre.
@@ -264,4 +271,25 @@ def parse_jibaya(payload: str, langue: str, query: str, theme: str) -> list[Cand
             out.append(c)
     if codes:
         out.append(max(codes, key=lambda t: t[0])[1])  # édition la plus récente du code
+    return out
+
+
+def parse_transport(html: str, rub: Rubrique) -> list[Candidat]:
+    """Page « Réglementation » du transport maritime (transport.tn) : un tableau « objet, thème, télécharger ».
+    Seuls les codes que l'observatoire suit (`textes.CODES`) sont retenus : les autres textes (ports, travail
+    maritime…) ne concernent pas l'assurance."""
+    soup = BeautifulSoup(html, "html.parser")
+    rows = soup.select("table tr")
+    if not rows:
+        raise StructureChanged(SID_TRANSPORT, f"tableau des textes introuvable sur {rub.url}")
+    out: list[Candidat] = []
+    for tr in rows:
+        cells = tr.find_all("td")
+        a = tr.find("a", href=re.compile(r"\.pdf$", re.I))
+        if not cells or not isinstance(a, Tag):
+            continue
+        titre = _text(cells[0])
+        if not titre or textes.detect_code(titre) is None:
+            continue
+        out.append(Candidat(SID_TRANSPORT, rub.url, rub.theme, rub.langue, titre, urljoin(rub.url, str(a["href"]))))
     return out

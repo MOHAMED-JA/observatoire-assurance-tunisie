@@ -316,6 +316,16 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   `wp-content/uploads/2026/03/Code_IRPP_IS_2026_fr.pdf` ; arabe : `wp-content/uploads/2025/07/code-IS-et-IRPP-arabe-1.pdf`).
 - Notes communes de la direction générale des impôts qui traitent de l'assurance.
 
+## S23 — Ministère du Transport (transport.tn) : code de commerce maritime ✅ (vérifié le 08/12/2026)
+
+- Page « Réglementation » du transport maritime : `https://www.transport.tn/fr/maritime/reglement` (arabe :
+  `/ar/maritime/reglement`), un tableau « objet, thème, télécharger ». Seuls les codes suivis par l'observatoire
+  sont retenus ; les autres textes (ports, travail maritime, police administrative) ne concernent pas l'assurance.
+- Code de commerce maritime (loi n° 62-13 du 24 avril 1962), édition de l'Imprimerie officielle revue et corrigée
+  le 19 février 2016 : `uploads/Loi/commaritime.pdf` (français, 145 pages, texte extrait) et
+  `uploads/Loi/commaritime_ar.pdf` (arabe : police à encodage non standard, texte non extractible, listé avec son
+  lien). Le code régit notamment les assurances maritimes. Source signalée par l'auteur du projet le 08/12/2026.
+
 ### Doublons entre sources
 
 Un même texte (même type, numéro et année, ou même code) publié par plusieurs sites n'est affiché qu'une fois.
@@ -325,10 +335,10 @@ listées sous « Doublons écartés », avec leur lien et la raison.
 
 ### Codes non disponibles
 
-- **Code des obligations et des contrats** et **Code de commerce maritime** : aucune version consolidée
-  officielle en accès libre n'est joignable par le collecteur. `legislation.tn` refuse les connexions venant de
-  l'étranger, `e-justice.tn` ne répond pas et l'Imprimerie officielle (IORT) vend les codes. Ils sont signalés
-  sur la page « Réglementation » et seront ajoutés dès qu'une version officielle pourra être lue.
+- **Code des obligations et des contrats** : aucune version consolidée officielle en accès libre n'est joignable
+  par le collecteur. `legislation.tn` refuse les connexions venant de l'étranger, `e-justice.tn` ne répond pas et
+  l'Imprimerie officielle (IORT) vend les codes. Il est signalé sur la page « Réglementation » et sera ajouté dès
+  qu'une version officielle pourra être lue.
 - Le JORT reste la seule référence qui fait foi : les versions consolidées des sites sont présentées comme
   telles, avec la date de mise à jour déduite des textes modificatifs cités.
 

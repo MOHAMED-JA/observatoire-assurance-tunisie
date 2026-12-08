@@ -415,13 +415,13 @@ class PeriodicCollector(Collector):
     # ------------------------------------------------------------------ cadre législatif et réglementaire
     def reglementation(self, *, max_docs: int | None = 40, cache_dir: Path | None = None,
                        recheck_days: int = 60) -> list[SourceOutcome]:
-        """Textes du CGA, de la FTUSA et de jibaya.tn : pages de rubrique lues à chaque passage, documents nouveaux
-        téléchargés et extraits ; les documents connus sont revérifiés (requête conditionnelle) après
+        """Textes du CGA, de la FTUSA, de jibaya.tn et du ministère du Transport : pages de rubrique lues à chaque
+        passage, documents nouveaux téléchargés et extraits ; les documents connus sont revérifiés (requête conditionnelle) après
         `recheck_days` jours. `max_docs` borne le nombre de téléchargements par source et par passage.
         `cache_dir` : dossier de PDF déjà téléchargés (nom de fichier = dernier segment de l'adresse)."""
         rg = reglementation
         outs: list[SourceOutcome] = []
-        for sid in (rg.SID_CGA, rg.SID_FTUSA, rg.SID_JIBAYA):
+        for sid in (rg.SID_CGA, rg.SID_FTUSA, rg.SID_JIBAYA, rg.SID_TRANSPORT):
             job = partial(self._reg_job, sid, max_docs=max_docs, cache_dir=cache_dir, recheck_days=recheck_days)
             outs.append(self._run(sid, job))
         return outs
@@ -455,7 +455,7 @@ class PeriodicCollector(Collector):
                     failures += 1
                     self.alerts.add("info", sid, f"page {rub.url} : {exc.reason}")
                     continue
-                parse = rg.parse_cga if sid == rg.SID_CGA else rg.parse_ftusa
+                parse = {rg.SID_CGA: rg.parse_cga, rg.SID_TRANSPORT: rg.parse_transport}.get(sid, rg.parse_ftusa)
                 items = parse(res.text("utf-8"), rub)
                 found.extend(items)
                 self.store.reg_mark_absent(rub.url, {c.url for c in items})

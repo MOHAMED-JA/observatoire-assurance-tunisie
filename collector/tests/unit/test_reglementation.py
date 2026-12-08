@@ -170,6 +170,28 @@ def test_parse_jibaya_keeps_latest_code() -> None:
         rg.parse_jibaya('{"code": "rest_no_route"}', "fr", "x", "fiscalite")
 
 
+def test_parse_transport_keeps_followed_codes_only() -> None:
+    fr = next(r for r in rg.RUBRIQUES if r.source_id == rg.SID_TRANSPORT and r.langue == "fr")
+    ar = next(r for r in rg.RUBRIQUES if r.source_id == rg.SID_TRANSPORT and r.langue == "ar")
+    out = rg.parse_transport(_html("transport_maritime_reglement_fr.html"), fr)
+    assert [(c.titre, c.url, c.theme) for c in out] == [
+        ("code de commerce Maritime", "https://www.transport.tn/uploads/Loi/commaritime.pdf", "maritime")]
+    out = rg.parse_transport(_html("transport_maritime_reglement_ar.html"), ar)
+    assert [(c.titre, c.url, c.langue) for c in out] == [
+        ("مجلة التجارة البحرية", "https://www.transport.tn/uploads/Loi/commaritime_ar.pdf", "ar")]
+    with pytest.raises(StructureChanged):
+        rg.parse_transport("<html><body><p>maintenance</p></body></html>", fr)
+
+
+def test_article_header_with_amending_law() -> None:
+    lines = ["Article 14 - Le navire est meuble.",  # DEMO-TEST
+             "Article 15 (Modifié par la loi n° 2004-3 du 20 janvier 2004).- Celui qui construit un navire.",
+             "Article 16 (Ajouté par la loi n° 2004-3 du 20 janvier 2004) : Tout acte est écrit."]
+    blocs = textes.structure([("line", s) for s in lines], "fr")
+    assert [(b.num, b.x) for b in blocs] == [("14", "Le navire est meuble."), ("15", "Celui qui construit un navire."),
+                                            ("16", "Tout acte est écrit.")]
+
+
 # --- collecte, base et export -------------------------------------------------------------------------------------
 
 def _handler(calls: list[str]) -> httpx.MockTransport | object:
@@ -200,7 +222,7 @@ def test_collect_dedup_and_export(store: Store, make_client, tmp_path: Path,  # 
     alerts = Alerts()
     pc = PeriodicCollector(store, make_client(_handler(calls)), alerts)
     outs = pc.reglementation(max_docs=None)
-    assert [o.statut for o in outs] == ["succes", "succes", "rien_de_neuf"]
+    assert [o.statut for o in outs] == ["succes", "succes", "rien_de_neuf", "rien_de_neuf"]
     rows = store.reg_rows()
     by_url = {r["url"]: r for r in rows}
     inc = by_url["https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.2_assurance_incendie.pdf"]
