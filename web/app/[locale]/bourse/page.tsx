@@ -44,7 +44,9 @@ function Sheet({ s, locale }: { s: StockSheet; locale: Locale }) {
   const table = (title: string, keys: string[]) => (
     <div className="mt-4">
       <h3 className="mb-1 text-sm font-semibold">{title}</h3>
-      <Table>
+      {/* largeurs fixes, identiques d'un tableau à l'autre : les colonnes des années restent alignées */}
+      <Table className="min-w-[30rem] table-fixed">
+        <colgroup><col className="w-[40%]" />{years.map((y) => <col key={y} />)}</colgroup>
         <THead><TR><TH scope="col"><span className="sr-only">{title}</span></TH>{years.map((y) => <TH key={y} scope="col" className="text-end">{y}</TH>)}</TR></THead>
         <TBody>{keys.filter((k) => s.series[k]).map(row)}</TBody>
       </Table>
