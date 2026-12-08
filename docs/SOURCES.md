@@ -103,6 +103,9 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 - **robots.txt** : `Crawl-delay: 10`. Seuls les dossiers techniques Drupal sont interdits (`/includes/`, `/modules/`…). `/sites/default/files/` (les PDF) et `/?q=` sont autorisés.
 - **Fréquence** : trimestrielle. Publication vers le 20 du mois qui suit le trimestre (20–21 janv., avril, juil., oct.).
 - **Historique** : pagination jusqu'à 2025 au moins sur 13 pages ; profondeur de 5 ans **à confirmer** en phase 3.
+- **Usage dérivé (page « Analyse financière »)** : taux de cession = primes cédées / primes émises de l'exercice,
+  taux de rétention = 1 − taux de cession, calculés sur les valeurs annuelles des indicateurs d'activité (colonne de
+  l'exercice complet du PDF qui les publie ; lien et page affichés). Agrégat des cotées seulement à partir de trois sociétés. Aucune valeur n'est estimée.
 
 ## S8 — CMF : rapports annuels des sociétés et liste APE ✅
 
@@ -254,6 +257,10 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   réserve, 69 partiels (bilan seul ou une section écartée), 42 en quarantaine (contrôle en écart), 75 non lus (scannés,
   en arabe, sans unité ou présentation non standard). Les valeurs qu'un document ne donne plus après relecture sont
   retirées (`est_courante = 0`, journalisé), jamais effacées.
+- **Ratios ajoutés (cours d'analyse financière et de contrôle de gestion)** : croissance des primes émises
+  (N / N-1), taux de marge de souscription, taux de primes (primes / provisions techniques), provisions / primes,
+  provisions / fonds propres (objectif < 3 x) ; totaux du secteur (assurance directe, au moins trois sociétés) pour
+  la fiche « face au secteur ». Tout est calculé sur les postes lus ; un poste absent rend le ratio « non disponible ».
 - **Mise à jour** : la page d'accueil de la liste est lue chaque jour (nouveaux dépôts) ; la liste filtrée de chaque
   assureur le 1er du mois. Un document déjà lu n'est relu que si le lecteur a changé de version.
 

@@ -32,7 +32,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | TMM (historique depuis janvier 2021) | BCT | mensuelle | idem |
 | EUR/TND, USD/TND (cours moyen interbancaire) | BCT | quotidienne | idem |
 | Inflation (glissement annuel et mensuel) | INS | mensuelle | idem |
-| Indicateurs d'activité par société (primes, sinistres, commissions, placements…) — 8 sociétés, T1 2021 à T3 2026 | CMF | trimestrielle | `data/public/activity.json` |
+| Indicateurs d'activité par société (primes, sinistres, commissions, placements…) — 8 sociétés, T1 2021 à T3 2026 | CMF | trimestrielle | `data/public/activity.json` (aussi : taux de cession et de rétention des sociétés cotées, page « Analyse financière ») |
 | Primes, indemnisations, charges techniques du marché par branche (2021–2025) | CGA | annuelle | `data/public/market.json` |
 | Primes nettes par société (2024–2025), parts de marché, indice HHI (≈ 590 : marché peu concentré) | CGA (HHI calculé) | annuelle | idem |
 | Référentiel des sociétés (24 : 21 SA, 2 mutuelles, 1 réassureur ; anciens noms rapprochés) | CGA, CMF | — | `data/public/companies.json` |
@@ -40,7 +40,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | Rapports annuels du secteur (CGA : 17 exercices 2006–2024) | CGA et FTUSA | annuelle | `data/public/news.json` (veille) |
 | Rapports annuels et états financiers des sociétés (148 documents, 22 sociétés sur 24) | CMF et sites officiels | annuelle / mensuelle | `data/public/news.json` (veille et fiche société) |
 | Statut coté des assureurs (7 sociétés admises à la cote) | CMF (liste APE) | à chaque mise à jour | `data/public/companies.json` |
-| États financiers annuels des assureurs (bilan, états de résultat NCT 26) et 17 ratios d'analyse financière par société, pour le secteur et pour les sociétés cotées | CMF (calculs de l'observatoire) | annuelle, page d'accueil lue chaque jour | `data/public/analyse.json` (page « Analyse financière ») |
+| États financiers annuels des assureurs (bilan, états de résultat NCT 26) et 22 ratios d'analyse financière par société, pour le secteur et pour les sociétés cotées ; outils d'analyse tirés des cours d'analyse financière et de contrôle de gestion : tableau de pilotage par axes, arbre DuPont, fiche « face au secteur », analyse des écarts (effet volume / effet taux), tableau de bord sectoriel, nuages de points avec droite de tendance et R², comparaison technique / financier | CMF (calculs de l'observatoire) | annuelle, page d'accueil lue chaque jour | `data/public/analyse.json` (page « Analyse financière ») |
 | Agents d'assurance par gouvernorat et par compagnie (carte des 24 gouvernorats) | CGA, rapport annuel (annexe), fond de carte geoBoundaries / OpenStreetMap (ODbL) | annuelle, vérifiée chaque jour | `data/public/agents.json` (page « Agents ») |
 | Cadre législatif et réglementaire : code des assurances, code de l'IRPP et de l'IS, code de commerce maritime, lois, décrets, arrêtés, circulaires, règlements et décisions du CGA, notes communes, conventions (français et arabe, textes intégraux cherchables) | CGA, FTUSA, ministère des Finances (jibaya.tn), ministère du Transport (code de commerce maritime) | hebdomadaire (lundi) | `data/public/reglementation.json`, `web/public/textes/` (page « Réglementation ») |
 | Fiches des assureurs cotés : ISIN, marché, chiffres clés, BPA, PER, PBR, rendement du dividende | Bourse de Tunis (tunis-stockexchange.com) | quotidienne | `data/public/analyse.json` (page « Bourse ») ; cours en séance non repris |
