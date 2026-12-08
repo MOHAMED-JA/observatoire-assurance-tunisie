@@ -52,8 +52,10 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: "1"
       - name: Navigateur des tests
+        timeout-minutes: 10
         run: npx playwright install --with-deps chromium
       - name: Tests de bout en bout et accessibilité (WCAG AA)
+        timeout-minutes: 15
         run: npm run e2e
       - name: Rapport en cas d'échec
         if: failure()
