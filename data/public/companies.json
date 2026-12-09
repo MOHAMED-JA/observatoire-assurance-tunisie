@@ -188,6 +188,7 @@
   "cle": "BH",
   "type": "mixte",
   "alias": [
+   "ASSURANCES SALIM",
    "BH ASSURANCE"
   ],
   "cotee": true,
@@ -250,7 +251,8 @@
   "logo_url": "https://www.ftusanet.org/wp-content/uploads/2015/09/Carte-Assurance.jpg",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_indic_trim"
   ]
  },
  {

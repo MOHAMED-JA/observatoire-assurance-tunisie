@@ -468,6 +468,542 @@
    "cotee": true,
    "exercices": [
     {
+     "annee": 2003,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD3112_2003.pdf",
+     "date_publication": "2003-12-31",
+     "date_collecte": "2026-12-09T19:25:13Z",
+     "postes": {
+      "TA": {
+       "valeur": "129980659",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "160098",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "80326323",
+       "page": 1
+      },
+      "CP": {
+       "valeur": "27564069",
+       "page": 2
+      },
+      "RN": {
+       "valeur": "2688586",
+       "page": 2
+      },
+      "PT": {
+       "valeur": "77818828",
+       "page": 2
+      },
+      "RT": {
+       "valeur": "764673",
+       "page": 3
+      }
+     },
+     "ratios": {
+      "roe": "0.0975",
+      "taux_profit": null,
+      "rotation_cp": null,
+      "trt": null,
+      "sp": null,
+      "frais": null,
+      "combine": null,
+      "trp": null,
+      "rendement_plac": null,
+      "levier_plac": null,
+      "trnt": null,
+      "roa": "0.0207",
+      "marge": null,
+      "productivite": null,
+      "levier_fin": null,
+      "tms": null,
+      "couverture": "1.0322",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "2.8232"
+     }
+    },
+    {
+     "annee": 2004,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD3112_2004.pdf",
+     "date_publication": "2004-12-31",
+     "date_collecte": "2026-12-09T19:24:43Z",
+     "postes": {
+      "TA": {
+       "valeur": "139060926",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "91679",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "89618183",
+       "page": 1
+      },
+      "CP": {
+       "valeur": "28855024",
+       "page": 2
+      },
+      "RN": {
+       "valeur": "4005467",
+       "page": 2
+      },
+      "PT": {
+       "valeur": "83346971",
+       "page": 2
+      },
+      "CA": {
+       "valeur": "42101973",
+       "page": 3
+      },
+      "PA": {
+       "valeur": "42618984",
+       "page": 3
+      },
+      "CS": {
+       "valeur": "30077184",
+       "page": 3
+      },
+      "FG": {
+       "valeur": "6753769",
+       "page": 3
+      },
+      "RT": {
+       "valeur": "0",
+       "page": 3
+      },
+      "RPLAC": {
+       "valeur": "3400991",
+       "page": 3
+      },
+      "RNT": {
+       "valeur": "0",
+       "page": 4
+      },
+      "TREV": {
+       "valeur": "43160033",
+       "page": 3
+      }
+     },
+     "ratios": {
+      "roe": "0.1388",
+      "taux_profit": "0.0940",
+      "rotation_cp": "1.4770",
+      "trt": "0.0000",
+      "sp": "0.7057",
+      "frais": "0.1585",
+      "combine": "0.8642",
+      "trp": "0.0798",
+      "rendement_plac": "0.0379",
+      "levier_plac": "2.1028",
+      "trnt": "0.0000",
+      "roa": "0.0288",
+      "marge": "0.0928",
+      "productivite": "0.3104",
+      "levier_fin": "3.3030",
+      "tms": "3.4159",
+      "couverture": "1.0752",
+      "croissance": null,
+      "taux_marge": "0.2943",
+      "taux_primes": "0.5051",
+      "pt_primes": "1.9796",
+      "pt_cp": "2.8885"
+     }
+    },
+    {
+     "annee": 2005,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD3112_2005.pdf",
+     "date_publication": "2005-12-31",
+     "date_collecte": "2026-12-09T19:24:03Z",
+     "postes": {
+      "TA": {
+       "valeur": "154357607",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "49476",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "104421751",
+       "page": 1
+      },
+      "RN": {
+       "valeur": "0",
+       "page": 2
+      },
+      "CA": {
+       "valeur": "6227450",
+       "page": 3
+      },
+      "PA": {
+       "valeur": "6227450",
+       "page": 3
+      },
+      "CS": {
+       "valeur": "4435348",
+       "page": 3
+      },
+      "FG": {
+       "valeur": "305479",
+       "page": 3
+      },
+      "RT": {
+       "valeur": "1854999",
+       "page": 3
+      },
+      "RPLAC": {
+       "valeur": "646326",
+       "page": 3
+      },
+      "CA_1": {
+       "valeur": "42101973",
+       "page": null
+      }
+     },
+     "ratios": {
+      "roe": null,
+      "taux_profit": "0.0000",
+      "rotation_cp": null,
+      "trt": "0.2979",
+      "sp": "0.7122",
+      "frais": "0.0491",
+      "combine": "0.7613",
+      "trp": "0.1038",
+      "rendement_plac": "0.0062",
+      "levier_plac": "16.7680",
+      "trnt": null,
+      "roa": "0.0000",
+      "marge": null,
+      "productivite": null,
+      "levier_fin": "24.7866",
+      "tms": null,
+      "couverture": null,
+      "croissance": "-0.8521",
+      "taux_marge": "0.2878",
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
+     }
+    },
+    {
+     "annee": 2007,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311207.pdf",
+     "date_publication": "2007-12-31",
+     "date_collecte": "2026-12-09T19:22:23Z",
+     "postes": {
+      "TA": {
+       "valeur": "203701981",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "30810",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "157600259",
+       "page": 1
+      },
+      "CP": {
+       "valeur": "39087085",
+       "page": 3
+      },
+      "RN": {
+       "valeur": "10602633",
+       "page": 3
+      },
+      "PT": {
+       "valeur": "131488023",
+       "page": 3
+      }
+     },
+     "ratios": {
+      "roe": "0.2713",
+      "taux_profit": null,
+      "rotation_cp": null,
+      "trt": null,
+      "sp": null,
+      "frais": null,
+      "combine": null,
+      "trp": null,
+      "rendement_plac": null,
+      "levier_plac": null,
+      "trnt": null,
+      "roa": "0.0520",
+      "marge": null,
+      "productivite": null,
+      "levier_fin": null,
+      "tms": null,
+      "couverture": "1.1986",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "3.3640"
+     }
+    },
+    {
+     "annee": 2008,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311208.pdf",
+     "date_publication": "2008-12-31",
+     "date_collecte": "2026-12-09T19:21:53Z",
+     "postes": {
+      "TA": {
+       "valeur": "224779169",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "38464",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "177361145",
+       "page": 1
+      },
+      "RN": {
+       "valeur": "13706646",
+       "page": 3
+      },
+      "PT": {
+       "valeur": "139702799",
+       "page": 3
+      },
+      "CA": {
+       "valeur": "78597551",
+       "page": 4
+      },
+      "PA": {
+       "valeur": "76822633",
+       "page": 4
+      },
+      "CS": {
+       "valeur": "43755980",
+       "page": 4
+      },
+      "FG": {
+       "valeur": "11323582",
+       "page": 4
+      },
+      "RT": {
+       "valeur": "14326360",
+       "page": 4
+      },
+      "RPLAC": {
+       "valeur": "6434768",
+       "page": 4
+      }
+     },
+     "ratios": {
+      "roe": null,
+      "taux_profit": "0.1784",
+      "rotation_cp": null,
+      "trt": "0.1865",
+      "sp": "0.5696",
+      "frais": "0.1474",
+      "combine": "0.7170",
+      "trp": "0.0838",
+      "rendement_plac": "0.0363",
+      "levier_plac": "2.3087",
+      "trnt": null,
+      "roa": "0.0610",
+      "marge": null,
+      "productivite": null,
+      "levier_fin": "2.8599",
+      "tms": null,
+      "couverture": "1.2696",
+      "croissance": null,
+      "taux_marge": "0.4304",
+      "taux_primes": "0.5626",
+      "pt_primes": "1.7774",
+      "pt_cp": null
+     }
+    },
+    {
+     "annee": 2009,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311209.pdf",
+     "date_publication": "2009-12-31",
+     "date_collecte": "2026-12-09T19:21:23Z",
+     "postes": {
+      "TA": {
+       "valeur": "252386111",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "25874",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "198034434",
+       "page": 1
+      },
+      "CP": {
+       "valeur": "53396364",
+       "page": 2
+      },
+      "RN": {
+       "valeur": "15779076",
+       "page": 2
+      },
+      "PT": {
+       "valeur": "151902939",
+       "page": 2
+      },
+      "CA": {
+       "valeur": "83714473",
+       "page": 3
+      },
+      "PA": {
+       "valeur": "82483158",
+       "page": 3
+      },
+      "CS": {
+       "valeur": "68543807",
+       "page": 3
+      },
+      "FG": {
+       "valeur": "9792562",
+       "page": 3
+      },
+      "RT": {
+       "valeur": "16834675",
+       "page": 3
+      },
+      "RPLAC": {
+       "valeur": "5579546",
+       "page": 3
+      },
+      "RNT": {
+       "valeur": "115840",
+       "page": 5
+      },
+      "TREV": {
+       "valeur": "94262743",
+       "page": 3
+      },
+      "CA_1": {
+       "valeur": "78597551",
+       "page": null
+      }
+     },
+     "ratios": {
+      "roe": "0.2955",
+      "taux_profit": "0.1913",
+      "rotation_cp": "1.5447",
+      "trt": "0.2041",
+      "sp": "0.8310",
+      "frais": "0.1187",
+      "combine": "0.9497",
+      "trp": "0.0676",
+      "rendement_plac": "0.0282",
+      "levier_plac": "2.4009",
+      "trnt": "0.0014",
+      "roa": "0.0625",
+      "marge": "0.1674",
+      "productivite": "0.3735",
+      "levier_fin": "3.0148",
+      "tms": "3.1877",
+      "couverture": "1.3037",
+      "croissance": "0.0651",
+      "taux_marge": "0.1690",
+      "taux_primes": "0.5511",
+      "pt_primes": "1.8145",
+      "pt_cp": "2.8448"
+     }
+    },
+    {
+     "annee": 2011,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311211.pdf",
+     "date_publication": "2011-12-31",
+     "date_collecte": "2026-12-09T19:19:43Z",
+     "postes": {
+      "TA": {
+       "valeur": "321474198",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "87258",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "247715878",
+       "page": 1
+      },
+      "CP": {
+       "valeur": "70866010",
+       "page": 2
+      },
+      "RN": {
+       "valeur": "13218138",
+       "page": 2
+      },
+      "PT": {
+       "valeur": "201674415",
+       "page": 2
+      },
+      "CA": {
+       "valeur": "101226388",
+       "page": 3
+      },
+      "PA": {
+       "valeur": "100224728",
+       "page": 3
+      },
+      "CS": {
+       "valeur": "76274942",
+       "page": 3
+      },
+      "FG": {
+       "valeur": "13355515",
+       "page": 3
+      },
+      "RT": {
+       "valeur": "11760675",
+       "page": 3
+      },
+      "RPLAC": {
+       "valeur": "8267218",
+       "page": 3
+      },
+      "RNT": {
+       "valeur": "141767",
+       "page": 5
+      },
+      "TREV": {
+       "valeur": "116264374",
+       "page": 3
+      }
+     },
+     "ratios": {
+      "roe": "0.1865",
+      "taux_profit": "0.1319",
+      "rotation_cp": "1.4143",
+      "trt": "0.1173",
+      "sp": "0.7610",
+      "frais": "0.1333",
+      "combine": "0.8943",
+      "trp": "0.0825",
+      "rendement_plac": "0.0334",
+      "levier_plac": "2.4716",
+      "trnt": "0.0014",
+      "roa": "0.0411",
+      "marge": "0.1137",
+      "productivite": "0.3617",
+      "levier_fin": "3.1758",
+      "tms": "3.4961",
+      "couverture": "1.2283",
+      "croissance": null,
+      "taux_marge": "0.2390",
+      "taux_primes": "0.5019",
+      "pt_primes": "1.9923",
+      "pt_cp": "2.8459"
+     }
+    },
+    {
      "annee": 2012,
      "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311212.pdf",
      "date_publication": "2012-12-31",
@@ -528,6 +1064,10 @@
       "TREV": {
        "valeur": "119613879",
        "page": 3
+      },
+      "CA_1": {
+       "valeur": "101226388",
+       "page": null
       }
      },
      "ratios": {
@@ -548,7 +1088,7 @@
       "levier_fin": "3.7740",
       "tms": "3.6983",
       "couverture": "1.1231",
-      "croissance": null,
+      "croissance": "0.0367",
       "taux_marge": "0.0775",
       "taux_primes": "0.4282",
       "pt_primes": "2.3351",
@@ -2352,6 +2892,446 @@
    "cotee": true,
    "exercices": [
     {
+     "annee": 2003,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TunisRe_EFD3112_2003.pdf",
+     "date_publication": "2003-12-31",
+     "date_collecte": "2026-12-09T19:25:32Z",
+     "postes": {
+      "TA": {
+       "valeur": "180505408",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "23002",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "81465639",
+       "page": 1
+      }
+     },
+     "ratios": {
+      "roe": null,
+      "taux_profit": null,
+      "rotation_cp": null,
+      "trt": null,
+      "sp": null,
+      "frais": null,
+      "combine": null,
+      "trp": null,
+      "rendement_plac": null,
+      "levier_plac": null,
+      "trnt": null,
+      "roa": null,
+      "marge": null,
+      "productivite": null,
+      "levier_fin": null,
+      "tms": null,
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
+     }
+    },
+    {
+     "annee": 2005,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNISRE_EFD3112_2005.pdf",
+     "date_publication": "2005-12-31",
+     "date_collecte": "2026-12-09T19:24:33Z",
+     "postes": {
+      "TA": {
+       "valeur": "213223108",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "27194",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "92100484",
+       "page": 1
+      }
+     },
+     "ratios": {
+      "roe": null,
+      "taux_profit": null,
+      "rotation_cp": null,
+      "trt": null,
+      "sp": null,
+      "frais": null,
+      "combine": null,
+      "trp": null,
+      "rendement_plac": null,
+      "levier_plac": null,
+      "trnt": null,
+      "roa": null,
+      "marge": null,
+      "productivite": null,
+      "levier_fin": null,
+      "tms": null,
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
+     }
+    },
+    {
+     "annee": 2006,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNISRE_EFD311206.pdf",
+     "date_publication": "2006-12-31",
+     "date_collecte": "2026-12-09T19:23:53Z",
+     "postes": {
+      "TA": {
+       "valeur": "204862947",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "27056",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "103374909",
+       "page": 1
+      },
+      "CP": {
+       "valeur": "42839328",
+       "page": 2
+      },
+      "PT": {
+       "valeur": "93226606",
+       "page": 2
+      }
+     },
+     "ratios": {
+      "roe": null,
+      "taux_profit": null,
+      "rotation_cp": null,
+      "trt": null,
+      "sp": null,
+      "frais": null,
+      "combine": null,
+      "trp": null,
+      "rendement_plac": null,
+      "levier_plac": null,
+      "trnt": null,
+      "roa": null,
+      "marge": null,
+      "productivite": null,
+      "levier_fin": null,
+      "tms": null,
+      "couverture": "1.1089",
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "2.1762"
+     }
+    },
+    {
+     "annee": 2007,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNIS_RE_EFD311207.pdf",
+     "date_publication": "2007-12-31",
+     "date_collecte": "2026-12-09T19:22:53Z",
+     "postes": {
+      "TA": {
+       "valeur": "213844817",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "40604",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "114258678",
+       "page": 1
+      }
+     },
+     "ratios": {
+      "roe": null,
+      "taux_profit": null,
+      "rotation_cp": null,
+      "trt": null,
+      "sp": null,
+      "frais": null,
+      "combine": null,
+      "trp": null,
+      "rendement_plac": null,
+      "levier_plac": null,
+      "trnt": null,
+      "roa": null,
+      "marge": null,
+      "productivite": null,
+      "levier_fin": null,
+      "tms": null,
+      "couverture": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": null
+     }
+    },
+    {
+     "annee": 2008,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNIS_RE_EFD311208.pdf",
+     "date_publication": "2008-12-31",
+     "date_collecte": "2026-12-09T19:22:13Z",
+     "postes": {
+      "TA": {
+       "valeur": "229518279",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "22450",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "112598824",
+       "page": 1
+      },
+      "CP": {
+       "valeur": "46400821",
+       "page": 2
+      },
+      "PT": {
+       "valeur": "104237950",
+       "page": 2
+      },
+      "CA": {
+       "valeur": "59713083",
+       "page": 3
+      },
+      "PA": {
+       "valeur": "54665708",
+       "page": 3
+      },
+      "CS": {
+       "valeur": "21660921",
+       "page": 3
+      },
+      "FG": {
+       "valeur": "15761983",
+       "page": 3
+      },
+      "RT": {
+       "valeur": "1192602",
+       "page": 3
+      },
+      "RPLAC": {
+       "valeur": "0",
+       "page": 3
+      },
+      "RNT": {
+       "valeur": "-143084",
+       "page": 4
+      },
+      "TREV": {
+       "valeur": "66603150",
+       "page": 3
+      }
+     },
+     "ratios": {
+      "roe": null,
+      "taux_profit": null,
+      "rotation_cp": "1.1781",
+      "trt": "0.0218",
+      "sp": "0.3962",
+      "frais": "0.2883",
+      "combine": "0.6846",
+      "trp": "0.0000",
+      "rendement_plac": "0.0000",
+      "levier_plac": "2.0598",
+      "trnt": "-0.0026",
+      "roa": null,
+      "marge": null,
+      "productivite": "0.2902",
+      "levier_fin": "3.8437",
+      "tms": "3.8834",
+      "couverture": "1.0802",
+      "croissance": null,
+      "taux_marge": "0.6038",
+      "taux_primes": "0.5729",
+      "pt_primes": "1.7456",
+      "pt_cp": "2.2465"
+     }
+    },
+    {
+     "annee": 2009,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNIS_RE_EFD311209.pdf",
+     "date_publication": "2009-12-31",
+     "date_collecte": "2026-12-09T19:21:43Z",
+     "postes": {
+      "TA": {
+       "valeur": "242250838",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "77270",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "116408834",
+       "page": 1
+      },
+      "CP": {
+       "valeur": "48704891",
+       "page": 2
+      },
+      "PT": {
+       "valeur": "116170656",
+       "page": 2
+      },
+      "CA": {
+       "valeur": "60776719",
+       "page": 3
+      },
+      "PA": {
+       "valeur": "55429663",
+       "page": 3
+      },
+      "CS": {
+       "valeur": "28443364",
+       "page": 3
+      },
+      "FG": {
+       "valeur": "15093668",
+       "page": 3
+      },
+      "RT": {
+       "valeur": "739447",
+       "page": 3
+      },
+      "RPLAC": {
+       "valeur": "0",
+       "page": 3
+      },
+      "RNT": {
+       "valeur": "641523",
+       "page": 4
+      },
+      "TREV": {
+       "valeur": "66028078",
+       "page": 3
+      },
+      "CA_1": {
+       "valeur": "59713083",
+       "page": null
+      }
+     },
+     "ratios": {
+      "roe": null,
+      "taux_profit": null,
+      "rotation_cp": "1.1381",
+      "trt": "0.0133",
+      "sp": "0.5131",
+      "frais": "0.2723",
+      "combine": "0.7854",
+      "trp": "0.0000",
+      "rendement_plac": "0.0000",
+      "levier_plac": "2.1001",
+      "trnt": "0.0116",
+      "roa": null,
+      "marge": null,
+      "productivite": "0.2726",
+      "levier_fin": "3.9859",
+      "tms": "4.0005",
+      "couverture": "1.0021",
+      "croissance": "0.0178",
+      "taux_marge": "0.4869",
+      "taux_primes": "0.5232",
+      "pt_primes": "1.9114",
+      "pt_cp": "2.3852"
+     }
+    },
+    {
+     "annee": 2011,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Tunis_Re_EFD311211.pdf",
+     "date_publication": "2011-12-31",
+     "date_collecte": "2026-12-09T19:20:03Z",
+     "postes": {
+      "TA": {
+       "valeur": "383784205",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "70717",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "170037697",
+       "page": 1
+      },
+      "CP": {
+       "valeur": "65917081",
+       "page": 2
+      },
+      "PT": {
+       "valeur": "168065648",
+       "page": 2
+      },
+      "CA": {
+       "valeur": "67563672",
+       "page": 3
+      },
+      "PA": {
+       "valeur": "68841465",
+       "page": 3
+      },
+      "CS": {
+       "valeur": "51884106",
+       "page": 3
+      },
+      "FG": {
+       "valeur": "19185594",
+       "page": 3
+      },
+      "RT": {
+       "valeur": "-1457112",
+       "page": 3
+      },
+      "RPLAC": {
+       "valeur": "0",
+       "page": 3
+      },
+      "RNT": {
+       "valeur": "1471269",
+       "page": 5
+      },
+      "TREV": {
+       "valeur": "81879744",
+       "page": 3
+      }
+     },
+     "ratios": {
+      "roe": null,
+      "taux_profit": null,
+      "rotation_cp": "1.0444",
+      "trt": "-0.0212",
+      "sp": "0.7537",
+      "frais": "0.2787",
+      "combine": "1.0324",
+      "trp": "0.0000",
+      "rendement_plac": "0.0000",
+      "levier_plac": "2.4700",
+      "trnt": "0.0214",
+      "roa": null,
+      "marge": null,
+      "productivite": "0.2133",
+      "levier_fin": "5.6803",
+      "tms": "4.8729",
+      "couverture": "1.0117",
+      "croissance": null,
+      "taux_marge": "0.2463",
+      "taux_primes": "0.4020",
+      "pt_primes": "2.4875",
+      "pt_cp": "2.5497"
+     }
+    },
+    {
      "annee": 2012,
      "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Tunis_Re_EFD311212.pdf",
      "date_publication": "2012-12-31",
@@ -2380,6 +3360,10 @@
       "RT": {
        "valeur": "2389889",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "67563672",
+       "page": null
       }
      },
      "ratios": {
@@ -14105,6 +15089,7 @@
     "roe": {
      "valeur": null,
      "societes": [
+      1,
       4
      ]
     },
@@ -14171,6 +15156,7 @@
     "roa": {
      "valeur": null,
      "societes": [
+      1,
       4
      ]
     },
@@ -14201,6 +15187,7 @@
     "couverture": {
      "valeur": null,
      "societes": [
+      1,
       4
      ]
     },
@@ -14229,6 +15216,7 @@
     "pt_cp": {
      "valeur": null,
      "societes": [
+      1,
       4
      ]
     }
@@ -14237,6 +15225,7 @@
     "roe": {
      "valeur": null,
      "societes": [
+      1,
       4
      ]
     },
@@ -14303,6 +15292,7 @@
     "roa": {
      "valeur": null,
      "societes": [
+      1,
       4
      ]
     },
@@ -14333,6 +15323,7 @@
     "couverture": {
      "valeur": null,
      "societes": [
+      1,
       4
      ]
     },
@@ -14361,102 +15352,159 @@
     "pt_cp": {
      "valeur": null,
      "societes": [
+      1,
       4
      ]
     }
    },
-   "postes_secteur": {}
+   "postes_secteur": {
+    "TA": {
+     "valeur": "395395391.916",
+     "societes": [
+      1,
+      4,
+      11
+     ]
+    },
+    "AI": {
+     "valeur": "395186.970",
+     "societes": [
+      1,
+      4,
+      11
+     ]
+    },
+    "PLAC": {
+     "valeur": "267286628.501",
+     "societes": [
+      1,
+      4,
+      11
+     ]
+    },
+    "RT": {
+     "valeur": "-81871",
+     "societes": [
+      1,
+      4,
+      11
+     ]
+    }
+   }
   },
   {
    "annee": 2004,
    "secteur": {
     "roe": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "taux_profit": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "rotation_cp": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "trt": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "sp": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "frais": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "combine": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "trp": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "rendement_plac": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "levier_plac": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "trnt": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "roa": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "marge": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "productivite": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "levier_fin": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "tms": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "couverture": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
@@ -14467,94 +15515,133 @@
     "taux_marge": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "taux_primes": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "pt_primes": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "pt_cp": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     }
    },
    "cotees": {
     "roe": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "taux_profit": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "rotation_cp": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "trt": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "sp": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "frais": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "combine": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "trp": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "rendement_plac": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "levier_plac": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "trnt": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "roa": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "marge": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "productivite": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "levier_fin": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "tms": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "couverture": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "croissance": {
      "valeur": null,
@@ -14562,19 +15649,27 @@
     },
     "taux_marge": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "taux_primes": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "pt_primes": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "pt_cp": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     }
    },
    "postes_secteur": {}
@@ -14591,6 +15686,7 @@
     "taux_profit": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
@@ -14603,42 +15699,49 @@
     "trt": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "sp": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "frais": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "combine": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "trp": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "rendement_plac": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "levier_plac": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
@@ -14651,6 +15754,7 @@
     "roa": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
@@ -14669,6 +15773,7 @@
     "levier_fin": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
@@ -14687,12 +15792,14 @@
     "croissance": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "taux_marge": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
@@ -14722,7 +15829,9 @@
     },
     "taux_profit": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "rotation_cp": {
      "valeur": null,
@@ -14730,31 +15839,45 @@
     },
     "trt": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "sp": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "frais": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "combine": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "trp": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "rendement_plac": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "levier_plac": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "trnt": {
      "valeur": null,
@@ -14762,7 +15885,9 @@
     },
     "roa": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "marge": {
      "valeur": null,
@@ -14774,7 +15899,9 @@
     },
     "levier_fin": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "tms": {
      "valeur": null,
@@ -14786,11 +15913,15 @@
     },
     "croissance": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "taux_marge": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "taux_primes": {
      "valeur": null,
@@ -14808,11 +15939,200 @@
    "postes_secteur": {}
   },
   {
-   "annee": 2007,
+   "annee": 2006,
    "secteur": {
     "roe": {
      "valeur": null,
+     "societes": []
+    },
+    "taux_profit": {
+     "valeur": null,
+     "societes": []
+    },
+    "rotation_cp": {
+     "valeur": null,
+     "societes": []
+    },
+    "trt": {
+     "valeur": null,
+     "societes": []
+    },
+    "sp": {
+     "valeur": null,
+     "societes": []
+    },
+    "frais": {
+     "valeur": null,
+     "societes": []
+    },
+    "combine": {
+     "valeur": null,
+     "societes": []
+    },
+    "trp": {
+     "valeur": null,
+     "societes": []
+    },
+    "rendement_plac": {
+     "valeur": null,
+     "societes": []
+    },
+    "levier_plac": {
+     "valeur": null,
+     "societes": []
+    },
+    "trnt": {
+     "valeur": null,
+     "societes": []
+    },
+    "roa": {
+     "valeur": null,
+     "societes": []
+    },
+    "marge": {
+     "valeur": null,
+     "societes": []
+    },
+    "productivite": {
+     "valeur": null,
+     "societes": []
+    },
+    "levier_fin": {
+     "valeur": null,
+     "societes": []
+    },
+    "tms": {
+     "valeur": null,
+     "societes": []
+    },
+    "couverture": {
+     "valeur": null,
+     "societes": []
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": []
+    }
+   },
+   "cotees": {
+    "roe": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_profit": {
+     "valeur": null,
+     "societes": []
+    },
+    "rotation_cp": {
+     "valeur": null,
+     "societes": []
+    },
+    "trt": {
+     "valeur": null,
+     "societes": []
+    },
+    "sp": {
+     "valeur": null,
+     "societes": []
+    },
+    "frais": {
+     "valeur": null,
+     "societes": []
+    },
+    "combine": {
+     "valeur": null,
+     "societes": []
+    },
+    "trp": {
+     "valeur": null,
+     "societes": []
+    },
+    "rendement_plac": {
+     "valeur": null,
+     "societes": []
+    },
+    "levier_plac": {
+     "valeur": null,
+     "societes": []
+    },
+    "trnt": {
+     "valeur": null,
+     "societes": []
+    },
+    "roa": {
+     "valeur": null,
+     "societes": []
+    },
+    "marge": {
+     "valeur": null,
+     "societes": []
+    },
+    "productivite": {
+     "valeur": null,
+     "societes": []
+    },
+    "levier_fin": {
+     "valeur": null,
+     "societes": []
+    },
+    "tms": {
+     "valeur": null,
+     "societes": []
+    },
+    "couverture": {
+     "valeur": null,
      "societes": [
+      3
+     ]
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      3
+     ]
+    }
+   },
+   "postes_secteur": {}
+  },
+  {
+   "annee": 2007,
+   "secteur": {
+    "roe": {
+     "valeur": "0.2237",
+     "societes": [
+      1,
       4,
       9
      ]
@@ -14887,6 +16207,7 @@
     "roa": {
      "valeur": null,
      "societes": [
+      1,
       9
      ]
     },
@@ -14918,6 +16239,7 @@
     "couverture": {
      "valeur": null,
      "societes": [
+      1,
       9
      ]
     },
@@ -14947,8 +16269,9 @@
      ]
     },
     "pt_cp": {
-     "valeur": null,
+     "valeur": "3.2822",
      "societes": [
+      1,
       4,
       9
      ]
@@ -14958,6 +16281,7 @@
     "roe": {
      "valeur": null,
      "societes": [
+      1,
       4
      ]
     },
@@ -15017,7 +16341,9 @@
     },
     "roa": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "marge": {
      "valeur": null,
@@ -15039,7 +16365,9 @@
     },
     "couverture": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "croissance": {
      "valeur": null,
@@ -15066,11 +16394,37 @@
     "pt_cp": {
      "valeur": null,
      "societes": [
+      1,
       4
      ]
     }
    },
-   "postes_secteur": {}
+   "postes_secteur": {
+    "CP": {
+     "valeur": "62539169.858",
+     "societes": [
+      1,
+      4,
+      9
+     ]
+    },
+    "RN": {
+     "valeur": "13992124.815",
+     "societes": [
+      1,
+      4,
+      9
+     ]
+    },
+    "PT": {
+     "valeur": "205268438.015",
+     "societes": [
+      1,
+      4,
+      9
+     ]
+    }
+   }
   },
   {
    "annee": 2008,
@@ -15084,8 +16438,9 @@
      ]
     },
     "taux_profit": {
-     "valeur": null,
+     "valeur": "0.1817",
      "societes": [
+      1,
       9,
       11
      ]
@@ -15100,33 +16455,38 @@
     "trt": {
      "valeur": null,
      "societes": [
+      1,
       9
      ]
     },
     "sp": {
-     "valeur": null,
+     "valeur": "0.5787",
      "societes": [
+      1,
       9,
       11
      ]
     },
     "frais": {
-     "valeur": null,
+     "valeur": "0.1713",
      "societes": [
+      1,
       9,
       11
      ]
     },
     "combine": {
-     "valeur": null,
+     "valeur": "0.7499",
      "societes": [
+      1,
       9,
       11
      ]
     },
     "trp": {
-     "valeur": null,
+     "valeur": "0.0821",
      "societes": [
+      1,
       9,
       11
      ]
@@ -15134,12 +16494,14 @@
     "rendement_plac": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
     "levier_plac": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
@@ -15151,8 +16513,9 @@
      ]
     },
     "roa": {
-     "valeur": null,
+     "valeur": "0.0657",
      "societes": [
+      1,
       9,
       11
      ]
@@ -15172,8 +16535,9 @@
      ]
     },
     "levier_fin": {
-     "valeur": null,
+     "valeur": "2.7856",
      "societes": [
+      1,
       9,
       11
      ]
@@ -15188,6 +16552,7 @@
     "couverture": {
      "valeur": null,
      "societes": [
+      1,
       11
      ]
     },
@@ -15198,22 +16563,25 @@
      ]
     },
     "taux_marge": {
-     "valeur": null,
+     "valeur": "0.4213",
      "societes": [
+      1,
       9,
       11
      ]
     },
     "taux_primes": {
-     "valeur": null,
+     "valeur": "0.5671",
      "societes": [
+      1,
       9,
       11
      ]
     },
     "pt_primes": {
-     "valeur": null,
+     "valeur": "1.7635",
      "societes": [
+      1,
       9,
       11
      ]
@@ -15236,47 +16604,76 @@
     },
     "taux_profit": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "rotation_cp": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      3
+     ]
     },
     "trt": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1,
+      3
+     ]
     },
     "sp": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1,
+      3
+     ]
     },
     "frais": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1,
+      3
+     ]
     },
     "combine": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1,
+      3
+     ]
     },
     "trp": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1,
+      3
+     ]
     },
     "rendement_plac": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1,
+      3
+     ]
     },
     "levier_plac": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1,
+      3
+     ]
     },
     "trnt": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      3
+     ]
     },
     "roa": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "marge": {
      "valeur": null,
@@ -15284,19 +16681,29 @@
     },
     "productivite": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      3
+     ]
     },
     "levier_fin": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1,
+      3
+     ]
     },
     "tms": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      3
+     ]
     },
     "couverture": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1,
+      3
+     ]
     },
     "croissance": {
      "valeur": null,
@@ -15304,24 +16711,50 @@
     },
     "taux_marge": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1,
+      3
+     ]
     },
     "taux_primes": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1,
+      3
+     ]
     },
     "pt_primes": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1,
+      3
+     ]
     },
     "pt_cp": {
      "valeur": null,
      "societes": [
+      3,
       4
      ]
     }
    },
    "postes_secteur": {
+    "TA": {
+     "valeur": "676797370",
+     "societes": [
+      1,
+      9,
+      11
+     ]
+    },
+    "AI": {
+     "valeur": "540947",
+     "societes": [
+      1,
+      9,
+      11
+     ]
+    },
     "CP": {
      "valeur": "96524529.397",
      "societes": [
@@ -15331,17 +16764,59 @@
      ]
     },
     "RN": {
-     "valeur": "33016849.531",
+     "valeur": "46723495.531",
      "societes": [
+      1,
       4,
       9,
       11
      ]
     },
     "PT": {
-     "valeur": "334653834.528",
+     "valeur": "474356633.528",
      "societes": [
+      1,
       4,
+      9,
+      11
+     ]
+    },
+    "CA": {
+     "valeur": "242964761",
+     "societes": [
+      1,
+      9,
+      11
+     ]
+    },
+    "PA": {
+     "valeur": "244804914",
+     "societes": [
+      1,
+      9,
+      11
+     ]
+    },
+    "CS": {
+     "valeur": "141662781",
+     "societes": [
+      1,
+      9,
+      11
+     ]
+    },
+    "FG": {
+     "valeur": "41927296",
+     "societes": [
+      1,
+      9,
+      11
+     ]
+    },
+    "RPLAC": {
+     "valeur": "20096049",
+     "societes": [
+      1,
       9,
       11
      ]
@@ -15352,8 +16827,9 @@
    "annee": 2009,
    "secteur": {
     "roe": {
-     "valeur": "0.2005",
+     "valeur": "0.2293",
      "societes": [
+      1,
       4,
       9,
       11,
@@ -15361,8 +16837,9 @@
      ]
     },
     "taux_profit": {
-     "valeur": "0.1156",
+     "valeur": "0.1315",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15371,8 +16848,9 @@
      ]
     },
     "rotation_cp": {
-     "valeur": "1.8061",
+     "valeur": "1.7268",
      "societes": [
+      1,
       4,
       9,
       11,
@@ -15380,8 +16858,9 @@
      ]
     },
     "trt": {
-     "valeur": "0.1187",
+     "valeur": "0.1383",
      "societes": [
+      1,
       8,
       9,
       11,
@@ -15389,8 +16868,9 @@
      ]
     },
     "sp": {
-     "valeur": "0.7361",
+     "valeur": "0.7559",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15399,8 +16879,9 @@
      ]
     },
     "frais": {
-     "valeur": "0.2169",
+     "valeur": "0.1964",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15409,8 +16890,9 @@
      ]
     },
     "combine": {
-     "valeur": "0.9530",
+     "valeur": "0.9523",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15419,8 +16901,9 @@
      ]
     },
     "trp": {
-     "valeur": "0.0744",
+     "valeur": "0.0729",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15429,8 +16912,9 @@
      ]
     },
     "rendement_plac": {
-     "valeur": "0.0359",
+     "valeur": "0.0341",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15439,8 +16923,9 @@
      ]
     },
     "levier_plac": {
-     "valeur": "2.0733",
+     "valeur": "2.1420",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15449,8 +16934,9 @@
      ]
     },
     "trnt": {
-     "valeur": "-0.0096",
+     "valeur": "-0.0073",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15459,8 +16945,9 @@
      ]
     },
     "roa": {
-     "valeur": "0.0401",
+     "valeur": "0.0454",
      "societes": [
+      1,
       8,
       9,
       11,
@@ -15468,8 +16955,9 @@
      ]
     },
     "marge": {
-     "valeur": "0.1006",
+     "valeur": "0.1145",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15478,8 +16966,9 @@
      ]
     },
     "productivite": {
-     "valeur": "0.3908",
+     "valeur": "0.3867",
      "societes": [
+      1,
       8,
       9,
       11,
@@ -15487,8 +16976,9 @@
      ]
     },
     "levier_fin": {
-     "valeur": "2.9141",
+     "valeur": "2.9373",
      "societes": [
+      1,
       8,
       9,
       11,
@@ -15496,8 +16986,9 @@
      ]
     },
     "tms": {
-     "valeur": "1.6501",
+     "valeur": "1.9752",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15506,8 +16997,9 @@
      ]
     },
     "couverture": {
-     "valeur": "0.9559",
+     "valeur": "1.0198",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15516,15 +17008,17 @@
      ]
     },
     "croissance": {
-     "valeur": null,
+     "valeur": "0.0454",
      "societes": [
+      1,
       9,
       11
      ]
     },
     "taux_marge": {
-     "valeur": "0.2639",
+     "valeur": "0.2441",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15533,8 +17027,9 @@
      ]
     },
     "taux_primes": {
-     "valeur": "0.4625",
+     "valeur": "0.4788",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15543,8 +17038,9 @@
      ]
     },
     "pt_primes": {
-     "valeur": "2.1620",
+     "valeur": "2.0885",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15553,8 +17049,9 @@
      ]
     },
     "pt_cp": {
-     "valeur": "3.9340",
+     "valeur": "3.6036",
      "societes": [
+      1,
       4,
       9,
       11,
@@ -15566,73 +17063,93 @@
     "roe": {
      "valeur": null,
      "societes": [
+      1,
       4
      ]
     },
     "taux_profit": {
-     "valeur": null,
+     "valeur": "0.1477",
      "societes": [
+      1,
       4,
       8
      ]
     },
     "rotation_cp": {
-     "valeur": null,
+     "valeur": "1.4699",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "trt": {
-     "valeur": null,
+     "valeur": "0.1257",
      "societes": [
+      1,
+      3,
       8
      ]
     },
     "sp": {
-     "valeur": null,
+     "valeur": "0.6952",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
     },
     "frais": {
-     "valeur": null,
+     "valeur": "0.2161",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
     },
     "combine": {
-     "valeur": null,
+     "valeur": "0.9113",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
     },
     "trp": {
-     "valeur": null,
+     "valeur": "0.0328",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
     },
     "rendement_plac": {
-     "valeur": null,
+     "valeur": "0.0175",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
     },
     "levier_plac": {
-     "valeur": null,
+     "valeur": "1.8742",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
     },
     "trnt": {
-     "valeur": null,
+     "valeur": "0.0102",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
@@ -15640,78 +17157,100 @@
     "roa": {
      "valeur": null,
      "societes": [
+      1,
       8
      ]
     },
     "marge": {
-     "valeur": null,
+     "valeur": "0.1318",
      "societes": [
+      1,
       4,
       8
      ]
     },
     "productivite": {
-     "valeur": null,
+     "valeur": "0.3738",
      "societes": [
+      1,
+      3,
       8
      ]
     },
     "levier_fin": {
-     "valeur": null,
+     "valeur": "2.9190",
      "societes": [
+      1,
+      3,
       8
      ]
     },
     "tms": {
-     "valeur": null,
+     "valeur": "1.8296",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
     },
     "couverture": {
-     "valeur": null,
+     "valeur": "0.9532",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
     },
     "croissance": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1,
+      3
+     ]
     },
     "taux_marge": {
-     "valeur": null,
+     "valeur": "0.3048",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
     },
     "taux_primes": {
-     "valeur": null,
+     "valeur": "0.5225",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
     },
     "pt_primes": {
-     "valeur": null,
+     "valeur": "1.9137",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
     },
     "pt_cp": {
-     "valeur": null,
+     "valeur": "2.7527",
      "societes": [
+      1,
+      3,
       4
      ]
     }
    },
    "postes_secteur": {
     "TA": {
-     "valeur": "813178088.881",
+     "valeur": "1065564199.881",
      "societes": [
+      1,
       8,
       9,
       11,
@@ -15719,8 +17258,9 @@
      ]
     },
     "AI": {
-     "valeur": "1241993.125",
+     "valeur": "1267867.125",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15729,8 +17269,9 @@
      ]
     },
     "PLAC": {
-     "valeur": "645352791.837",
+     "valeur": "843387225.837",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15739,8 +17280,9 @@
      ]
     },
     "CP": {
-     "valeur": "104299127.053",
+     "valeur": "157695491.053",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15749,8 +17291,9 @@
      ]
     },
     "RN": {
-     "valeur": "35987740.314",
+     "valeur": "51766816.314",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15759,8 +17302,9 @@
      ]
     },
     "PT": {
-     "valeur": "675127443.831",
+     "valeur": "827030382.831",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15769,8 +17313,9 @@
      ]
     },
     "CA": {
-     "valeur": "312269967.289",
+     "valeur": "395984440.289",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15779,8 +17324,9 @@
      ]
     },
     "PA": {
-     "valeur": "311263321.896",
+     "valeur": "393746479.896",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15789,8 +17335,9 @@
      ]
     },
     "CS": {
-     "valeur": "229106932.701",
+     "valeur": "297650739.701",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15799,8 +17346,9 @@
      ]
     },
     "FG": {
-     "valeur": "67520331.880",
+     "valeur": "77312893.880",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15809,8 +17357,9 @@
      ]
     },
     "RT": {
-     "valeur": "32830194.548",
+     "valeur": "49664869.548",
      "societes": [
+      1,
       8,
       9,
       11,
@@ -15818,8 +17367,9 @@
      ]
     },
     "RPLAC": {
-     "valeur": "23143017.445",
+     "valeur": "28722563.445",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15828,8 +17378,9 @@
      ]
     },
     "RNT": {
-     "valeur": "-3002711.953",
+     "valeur": "-2886871.953",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15838,8 +17389,9 @@
      ]
     },
     "TREV": {
-     "valeur": "357835620.199",
+     "valeur": "452098363.199",
      "societes": [
+      1,
       4,
       8,
       9,
@@ -15853,8 +17405,9 @@
    "annee": 2011,
    "secteur": {
     "roe": {
-     "valeur": "0.1596",
+     "valeur": "0.1680",
      "societes": [
+      1,
       4,
       8,
       11,
@@ -15862,88 +17415,99 @@
      ]
     },
     "taux_profit": {
-     "valeur": "0.0981",
+     "valeur": "0.1094",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "rotation_cp": {
-     "valeur": "1.3235",
+     "valeur": "1.3527",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "trt": {
-     "valeur": "0.0907",
+     "valeur": "0.0996",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "sp": {
-     "valeur": "0.8318",
+     "valeur": "0.8080",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "frais": {
-     "valeur": "0.2149",
+     "valeur": "0.1875",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "combine": {
-     "valeur": "1.0466",
+     "valeur": "0.9955",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "trp": {
-     "valeur": "0.1038",
+     "valeur": "0.0966",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "rendement_plac": {
-     "valeur": "0.0398",
+     "valeur": "0.0377",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "levier_plac": {
-     "valeur": "2.6074",
+     "valeur": "2.5618",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "trnt": {
-     "valeur": "-0.0067",
+     "valeur": "-0.0040",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "roa": {
-     "valeur": "0.0250",
+     "valeur": "0.0289",
      "societes": [
+      1,
       4,
       8,
       11,
@@ -15951,40 +17515,45 @@
      ]
     },
     "marge": {
-     "valeur": "0.0834",
+     "valeur": "0.0935",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "productivite": {
-     "valeur": "0.3087",
+     "valeur": "0.3245",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "levier_fin": {
-     "valeur": "3.7334",
+     "valeur": "3.5474",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "tms": {
-     "valeur": "3.6204",
+     "valeur": "3.5789",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "couverture": {
-     "valeur": "0.9528",
+     "valeur": "1.0130",
      "societes": [
+      1,
       4,
       8,
       11,
@@ -15996,32 +17565,36 @@
      "societes": []
     },
     "taux_marge": {
-     "valeur": "0.1682",
+     "valeur": "0.1920",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "taux_primes": {
-     "valeur": "0.3953",
+     "valeur": "0.4254",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "pt_primes": {
-     "valeur": "2.5300",
+     "valeur": "2.3506",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "pt_cp": {
-     "valeur": "4.6434",
+     "valeur": "4.0801",
      "societes": [
+      1,
       4,
       8,
       11,
@@ -16031,8 +17604,9 @@
    },
    "cotees": {
     "roe": {
-     "valeur": null,
+     "valeur": "0.2065",
      "societes": [
+      1,
       4,
       8
      ]
@@ -16040,66 +17614,86 @@
     "taux_profit": {
      "valeur": null,
      "societes": [
+      1,
       4
      ]
     },
     "rotation_cp": {
-     "valeur": null,
+     "valeur": "1.2623",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "trt": {
-     "valeur": null,
+     "valeur": "0.0658",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "sp": {
-     "valeur": null,
+     "valeur": "0.7551",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "frais": {
-     "valeur": null,
+     "valeur": "0.2205",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "combine": {
-     "valeur": null,
+     "valeur": "0.9756",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "trp": {
-     "valeur": null,
+     "valeur": "0.0524",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "rendement_plac": {
-     "valeur": null,
+     "valeur": "0.0244",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "levier_plac": {
-     "valeur": null,
+     "valeur": "2.1473",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "trnt": {
-     "valeur": null,
+     "valeur": "0.0080",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "roa": {
-     "valeur": null,
+     "valeur": "0.0313",
      "societes": [
+      1,
       4,
       8
      ]
@@ -16107,30 +17701,39 @@
     "marge": {
      "valeur": null,
      "societes": [
+      1,
       4
      ]
     },
     "productivite": {
-     "valeur": null,
+     "valeur": "0.2881",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "levier_fin": {
-     "valeur": null,
+     "valeur": "4.0255",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "tms": {
-     "valeur": null,
+     "valeur": "3.9590",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "couverture": {
-     "valeur": null,
+     "valeur": "0.9343",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
@@ -16140,26 +17743,34 @@
      "societes": []
     },
     "taux_marge": {
-     "valeur": null,
+     "valeur": "0.2449",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "taux_primes": {
-     "valeur": null,
+     "valeur": "0.4612",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "pt_primes": {
-     "valeur": null,
+     "valeur": "2.1682",
      "societes": [
+      1,
+      3,
       4
      ]
     },
     "pt_cp": {
-     "valeur": null,
+     "valeur": "3.8700",
      "societes": [
+      1,
+      3,
       4,
       8
      ]
@@ -16167,8 +17778,9 @@
    },
    "postes_secteur": {
     "TA": {
-     "valeur": "1008401983.673",
+     "valeur": "1329876181.673",
      "societes": [
+      1,
       4,
       8,
       11,
@@ -16177,8 +17789,9 @@
      ]
     },
     "AI": {
-     "valeur": "3843654.156",
+     "valeur": "3930912.156",
      "societes": [
+      1,
       4,
       8,
       11,
@@ -16187,8 +17800,9 @@
      ]
     },
     "PLAC": {
-     "valeur": "698906309.561",
+     "valeur": "946622187.561",
      "societes": [
+      1,
       4,
       8,
       11,
@@ -16197,8 +17811,9 @@
      ]
     },
     "CP": {
-     "valeur": "155262486.481",
+     "valeur": "226128496.481",
      "societes": [
+      1,
       4,
       8,
       11,
@@ -16206,8 +17821,9 @@
      ]
     },
     "RN": {
-     "valeur": "24780496.510",
+     "valeur": "37998634.510",
      "societes": [
+      1,
       4,
       8,
       11,
@@ -16215,8 +17831,9 @@
      ]
     },
     "PT": {
-     "valeur": "720945215.859",
+     "valeur": "922619630.859",
      "societes": [
+      1,
       4,
       8,
       11,
@@ -16224,40 +17841,45 @@
      ]
     },
     "CA": {
-     "valeur": "202239861.306",
+     "valeur": "303466249.306",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "PA": {
-     "valeur": "198312340.306",
+     "valeur": "298537068.306",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "CS": {
-     "valeur": "164950437.105",
+     "valeur": "241225379.105",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "FG": {
-     "valeur": "42609102.303",
+     "valeur": "55964617.303",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "RT": {
-     "valeur": "23174191.215",
+     "valeur": "34934866.215",
      "societes": [
+      1,
       4,
       8,
       11,
@@ -16265,24 +17887,27 @@
      ]
     },
     "RPLAC": {
-     "valeur": "20578599.737",
+     "valeur": "28845817.737",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "RNT": {
-     "valeur": "-1322832.639",
+     "valeur": "-1181065.639",
      "societes": [
+      1,
       4,
       11,
       17
      ]
     },
     "TREV": {
-     "valeur": "233047864.789",
+     "valeur": "349312238.789",
      "societes": [
+      1,
       4,
       11,
       17
@@ -16469,8 +18094,9 @@
      ]
     },
     "croissance": {
-     "valeur": null,
+     "valeur": "0.0531",
      "societes": [
+      1,
       11,
       17
      ]
@@ -16622,7 +18248,9 @@
     },
     "croissance": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      1
+     ]
     },
     "taux_marge": {
      "valeur": null,
