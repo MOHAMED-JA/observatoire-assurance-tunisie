@@ -1,24 +1,70 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowUpRight, MessageCircleQuestion, Send } from "lucide-react";
-import { answer, type Answer, type Kb } from "@/lib/assistant";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, FileText, MessageCircleQuestion, Send, Trash2 } from "lucide-react";
+import { answer, type Answer, type Ctx, type Kb } from "@/lib/assistant";
 import type { Locale } from "@/lib/format";
-import { getPlusDict } from "@/lib/i18n-plus";
+import { fill, getPlusDict } from "@/lib/i18n-plus";
+import { rankPassages, type Passage, type ReportText } from "@/lib/report-search";
 import { cn } from "@/lib/utils";
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+/** Rapports parcourus quand les données ne répondent pas (les plus récents). */
+const REPORTS_SEARCHED = 8;
+
+interface Entry { id: number; q: string; a: Answer; follow: boolean; passages?: (Passage & { url: string; titre: string })[] | null }
+
 /** Questions-réponses calculées dans le navigateur à partir des données publiées (aucun service externe). */
-export function AssistantChat({ locale, kb }: { locale: Locale; kb: Kb }) {
+export function AssistantChat({ locale }: { locale: Locale }) {
   const t = getPlusDict(locale).assistant;
+  const [kb, setKb] = useState<Kb | null>(null);
   const [q, setQ] = useState("");
-  const [log, setLog] = useState<{ q: string; a: Answer }[]>([]);
+  const [log, setLog] = useState<Entry[]>([]);
+  const ctx = useRef<Ctx | undefined>(undefined);
+  const texts = useRef(new Map<string, ReportText>());
+  const pending = useRef<string[]>([]);
+
+  useEffect(() => {
+    let alive = true;
+    fetch(`${BASE}/donnees/assistant.json`).then((r) => r.json()).then((j: Kb) => { if (alive) setKb(j); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
+  const searchReports = async (id: number, words: string[], k: Kb) => {
+    const reps = k.rapports.slice(0, REPORTS_SEARCHED);
+    await Promise.all(reps.filter((r) => !texts.current.has(r.slug)).map(async (r) => {
+      try {
+        const res = await fetch(`${BASE}/rapports/${r.slug}.json`);
+        if (res.ok) texts.current.set(r.slug, { slug: r.slug, pages: ((await res.json()) as { pages: string[] }).pages });
+      } catch { /* hors connexion : pas de passage */ }
+    }));
+    const found = rankPassages(words, reps.map((r) => texts.current.get(r.slug)).filter((x): x is ReportText => !!x), 3)
+      .map((p) => { const r = reps.find((x) => x.slug === p.slug)!; return { ...p, url: r.url, titre: r.titre }; });
+    setLog((l) => l.map((e) => (e.id === id ? { ...e, passages: found } : e)));
+  };
+
   const ask = (question: string) => {
     const s = question.trim();
     if (!s) return;
-    setLog((l) => [{ q: s, a: answer(s, kb, locale) }, ...l].slice(0, 20));
+    if (!kb) { pending.current.push(s); setQ(""); return; }
+    const prev = ctx.current;
+    const a = answer(s, kb, locale, prev);
+    const follow = !!prev && a.ok && !!a.ctx && (a.ctx.metric === prev.metric || JSON.stringify(a.ctx.companies) === JSON.stringify(prev.companies)) && s.split(/\s+/).length <= 5;
+    if (a.ok) ctx.current = a.ctx;
+    const id = Date.now() + Math.random();
+    setLog((l) => [{ id, q: s, a, follow, passages: a.search ? undefined : null }, ...l].slice(0, 30));
     setQ("");
+    if (a.search) void searchReports(id, a.search, kb);
   };
+
+  // questions posées pendant le chargement des données
+  useEffect(() => {
+    if (!kb || !pending.current.length) return;
+    pending.current.splice(0).forEach(ask);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kb]);
+
   return (
     <div className="max-w-3xl">
       <form onSubmit={(e) => { e.preventDefault(); ask(q); }} className="flex gap-2">
@@ -35,30 +81,79 @@ export function AssistantChat({ locale, kb }: { locale: Locale; kb: Kb }) {
           <button key={e} type="button" onClick={() => ask(e)} className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink-2 hover:border-accent hover:text-ink cursor-pointer">{e}</button>
         ))}
       </div>
+      {!kb && <p className="mt-4 text-sm text-ink-2" data-testid="as-loading">{t.loading}</p>}
+      {log.length > 0 && (
+        <button type="button" onClick={() => { setLog([]); ctx.current = undefined; }} className="mt-4 inline-flex items-center gap-1 text-xs text-ink-2 hover:text-ink cursor-pointer">
+          <Trash2 size={13} aria-hidden />{t.clear}
+        </button>
+      )}
 
-      <ol className="mt-6 space-y-4" aria-live="polite" data-testid="as-log">
-        {log.map(({ q: question, a }, i) => (
-          <li key={log.length - i} className="rounded-2xl border border-line bg-surface p-4">
-            <p className="flex items-start gap-2 text-sm text-ink-2"><MessageCircleQuestion size={16} className="mt-0.5 shrink-0" aria-hidden /><span dir="auto">{question}</span></p>
-            <div className={cn("mt-2 text-[15px] leading-relaxed", !a.ok && "text-ink-2")} data-testid="as-answer">
-              {a.ok ? <p dir="auto">{a.text}</p> : <p>{a.source || a.page ? t.noValue : t.notUnderstood}</p>}
-              {a.list && <ul className="mt-2 space-y-0.5 text-sm tabular" dir="auto">{a.list.map((x) => <li key={x}>{x}</li>)}</ul>}
-            </div>
-            {(a.source || a.page) && (
-              <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-                {a.source && (
-                  <a href={a.source.page ? `${a.source.url}${/\.pdf($|\?)/i.test(a.source.url) ? `#page=${a.source.page}` : ""}` : a.source.url}
-                    target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-accent hover:underline" data-testid="as-source">
-                    {t.source} : {a.source.label}{a.source.page ? ` (p. ${a.source.page})` : ""}<ArrowUpRight size={12} aria-hidden />
-                  </a>
-                )}
-                {a.page && <Link href={`/${locale}/${a.page}`} className="text-accent hover:underline">{t.seePage}</Link>}
-              </p>
-            )}
-          </li>
-        ))}
+      <ol className="mt-4 space-y-4" aria-live="polite" data-testid="as-log">
+        {log.map((e) => <AnswerCard key={e.id} e={e} locale={locale} onAsk={ask} />)}
       </ol>
       <p className="mt-8 rounded-xl border border-line bg-surface-2 px-3 py-2 text-xs text-ink-2">{t.how}</p>
     </div>
+  );
+}
+
+function AnswerCard({ e, locale, onAsk }: { e: Entry; locale: Locale; onAsk: (q: string) => void }) {
+  const t = getPlusDict(locale).assistant;
+  const { a } = e;
+  const fallback = !a.ok && !a.text;
+  return (
+    <li className="rounded-2xl border border-line bg-surface p-4">
+      <p className="flex items-start gap-2 text-sm text-ink-2">
+        <MessageCircleQuestion size={16} className="mt-0.5 shrink-0" aria-hidden /><span dir="auto">{e.q}</span>
+        {e.follow && <span className="ms-auto shrink-0 rounded-full bg-surface-2 px-2 py-0.5 text-[11px]">{t.followUp}</span>}
+      </p>
+      <div className={cn("mt-2 text-[15px] leading-relaxed", !a.ok && "text-ink-2")} data-testid="as-answer">
+        {a.text ? <p dir="auto">{a.text}</p>
+          : fallback && e.passages === undefined ? <p>{t.searching}</p>
+          : fallback && e.passages?.length ? <p>{t.fromReports}</p>
+          : <p>{a.page ? t.noValue : t.notUnderstood}</p>}
+        {a.list && a.list.length > 0 && <ul className="mt-2 space-y-0.5 text-sm tabular" dir="auto">{a.list.map((x) => <li key={x}>{x}</li>)}</ul>}
+        {a.table && (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[18rem] text-sm tabular" data-testid="as-table">
+              <thead><tr className="border-b border-line text-xs text-ink-2">{a.table.head.map((h, i) => <th key={i} scope="col" className="px-2 py-1 text-start font-medium">{h}</th>)}</tr></thead>
+              <tbody>{a.table.rows.map((r, i) => (
+                <tr key={i} className="border-b border-line last:border-0">{r.map((c, j) => (j === 0 ? <th key={j} scope="row" className="px-2 py-1 text-start font-medium text-ink">{c}</th> : <td key={j} className="px-2 py-1">{c}</td>))}</tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )}
+        {e.passages && e.passages.length > 0 && (
+          <ul className="mt-3 space-y-3" data-testid="as-passages">
+            {e.passages.map((p) => (
+              <li key={`${p.slug}-${p.page}`} className="rounded-xl border border-line bg-surface-2 p-3 text-sm text-ink">
+                <a href={`${p.url}${/\.pdf($|\?)/i.test(p.url) ? `#page=${p.page}` : ""}`} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline" data-testid="as-source">
+                  <FileText size={12} aria-hidden />{p.titre} – {fill(t.page, { p: p.page })}<ArrowUpRight size={12} aria-hidden />
+                </a>
+                <p className="mt-1 text-[13px] leading-relaxed text-ink-2" dir="auto">{p.extrait}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      {(a.sources.length > 0 || a.page) && (
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+          {a.sources.filter((s) => s.url).map((s) => (
+            <a key={s.url + s.label} href={s.page && /\.pdf($|\?)/i.test(s.url) ? `${s.url}#page=${s.page}` : s.url}
+              target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-accent hover:underline" data-testid="as-source">
+              {t.source} : {s.label}{s.page ? ` (p. ${s.page})` : ""}<ArrowUpRight size={12} aria-hidden />
+            </a>
+          ))}
+          {a.page && <Link href={`/${locale}/${a.page}`} className="text-accent hover:underline">{t.seePage}</Link>}
+        </p>
+      )}
+      {a.suggestions && a.suggestions.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="text-xs text-ink-2">{t.tryAlso} :</span>
+          {a.suggestions.slice(0, 3).map((s) => (
+            <button key={s} type="button" onClick={() => onAsk(s)} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-ink-2 hover:border-accent hover:text-ink cursor-pointer" dir="auto">{s}</button>
+          ))}
+        </div>
+      )}
+    </li>
   );
 }

@@ -722,18 +722,26 @@ test("tableaux de bord : semestre, trimestres seuls et 12 mois, signaux, notatio
   expect(errors).toEqual([]);
 });
 
-test("assistant : réponses sourcées en français et en arabe, aucune invention", async ({ page }) => {
+test("assistant : phrases libres, tableau de comparaison, suite de conversation, aucune invention", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/assistant/");
-  await page.getByTestId("as-input").fill("Quelle société a la plus grande part de marché ?");
+  await expect(page.getByTestId("as-loading")).toBeHidden({ timeout: 20_000 });
+  await page.getByTestId("as-input").fill("Résultat comar");
   await page.getByTestId("as-submit").click();
-  await expect(page.getByTestId("as-answer").first()).toContainText("Plus grande part de marché");
-  await expect(page.getByTestId("as-source").first()).toHaveAttribute("href", /cga\.gov\.tn/);
+  await expect(page.getByTestId("as-answer").first()).toContainText(/Résultat net.*COMAR en \d{4}/);
+  await expect(page.getByTestId("as-source").first()).toHaveAttribute("href", /cmf\.tn/);
+  await page.getByTestId("as-input").fill("et en 2023 ?");
+  await page.getByTestId("as-submit").click();
+  await expect(page.getByTestId("as-answer").first()).toContainText("COMAR en 2023");
+  await page.getByTestId("as-input").fill("comparer star et astree");
+  await page.getByTestId("as-submit").click();
+  await expect(page.getByTestId("as-table").first()).toContainText("ASTREE");
   await page.getByTestId("as-input").fill("Quelle est la capitale du Japon ?");
   await page.getByTestId("as-submit").click();
-  await expect(page.getByTestId("as-answer").first()).toContainText("Je n'ai pas compris");
+  await expect(page.getByTestId("as-answer").first()).toContainText("Je n'ai pas trouvé", { timeout: 20_000 });
   await axe(page);
   await page.goto("/ar/assistant/");
+  await expect(page.getByTestId("as-loading")).toBeHidden({ timeout: 20_000 });
   await page.getByRole("button", { name: "نسبة الفائدة المديرية للبنك المركزي" }).click();
   await expect(page.getByTestId("as-source").first()).toHaveAttribute("href", /bct\.gov\.tn/);
   expect(errors).toEqual([]);
