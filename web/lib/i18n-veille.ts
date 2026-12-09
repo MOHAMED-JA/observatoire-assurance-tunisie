@@ -3,11 +3,12 @@ import type { Locale } from "./format";
 
 const fr = {
   tabsLabel: "Rubriques de la veille",
-  tabs: { rapports: "Rapports annuels", etats: "États financiers", indicateurs: "Indicateurs trimestriels" },
+  tabs: { rapports: "Rapports annuels", etats: "États financiers", indicateurs: "Indicateurs trimestriels", recherche: "Recherche dans les rapports" },
   hints: {
     rapports: "Rapports annuels du secteur (Comité général des assurances, FTUSA) et rapports annuels des sociétés d'assurance (rapport de gestion et comptes, publiés au CMF ou sur leur site). Les états financiers et les indicateurs trimestriels déposés au CMF ont leurs propres onglets.",
     etats: "États financiers (bilan, états de résultat) déposés par les sociétés d'assurance au Conseil du marché financier (CMF) : annuels au 31/12 et intermédiaires au 30/06 (premier semestre), avec les chiffres clés lus dans chaque document. Les chiffres d'un semestre sont comparés au même semestre de l'année précédente, jamais à un exercice complet.",
     indicateurs: "Indicateurs d'activité publiés chaque trimestre par les sociétés d'assurance faisant appel public à l'épargne, déposés au Conseil du marché financier (CMF), avec les chiffres clés lus dans chaque document.",
+    recherche: "Texte intégral des rapports annuels de la CGA et de la FTUSA, avec une synthèse automatique de chaque rapport (phrases extraites telles quelles). La recherche se fait dans votre navigateur ; chaque passage renvoie à sa page dans le PDF.",
   },
   company: "Société",
   allCompanies: "Toutes les sociétés",
@@ -75,11 +76,12 @@ type VeilleDict = typeof fr;
 
 const ar: VeilleDict = {
   tabsLabel: "أبواب الرصد",
-  tabs: { rapports: "التقارير السنوية", etats: "القوائم المالية", indicateurs: "المؤشرات الفصلية" },
+  tabs: { rapports: "التقارير السنوية", etats: "القوائم المالية", indicateurs: "المؤشرات الفصلية", recherche: "البحث في التقارير" },
   hints: {
     rapports: "التقارير السنوية للقطاع (الهيئة العامة للتأمين، الجامعة التونسية لشركات التأمين) والتقارير السنوية لشركات التأمين (تقرير التصرف والحسابات، المنشورة لدى هيئة السوق المالية أو في مواقعها). للقوائم المالية والمؤشرات الفصلية المودعة لدى الهيئة تبويبات خاصة.",
     etats: "القوائم المالية (الموازنة، جداول النتائج) التي أودعتها شركات التأمين لدى هيئة السوق المالية: السنوية في 31/12 والوسيطة في 30/06 (السداسي الأول)، مع الأرقام الأساسية المقروءة في كل وثيقة. تُقارن أرقام السداسي بالسداسي نفسه من السنة السابقة، لا بسنة مالية كاملة.",
     indicateurs: "مؤشرات النشاط التي تنشرها كل ثلاثة أشهر شركات التأمين اللاجئة إلى المساهمة العامة لدى هيئة السوق المالية، مع الأرقام الأساسية المقروءة في كل وثيقة.",
+    recherche: "النص الكامل للتقارير السنوية للهيئة العامة للتأمين والجامعة التونسية لشركات التأمين، مع ملخّص آلي لكل تقرير (جمل مستخرجة كما هي). يجري البحث في متصفحك؛ ويحيل كل مقطع إلى صفحته في الوثيقة.",
   },
   company: "الشركة",
   allCompanies: "كل الشركات",

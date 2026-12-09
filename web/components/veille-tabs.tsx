@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { BarChart3, FileSpreadsheet, FileText } from "lucide-react";
+import { BarChart3, FileSearch, FileSpreadsheet, FileText } from "lucide-react";
 import { ViewPanel, ViewTabs } from "./view-tabs";
 import type { Locale } from "@/lib/format";
 import { getVeilleDict } from "@/lib/i18n-veille";
 
-const TABS = ["rapports", "etats", "indicateurs"] as const;
+const TABS = ["rapports", "etats", "indicateurs", "recherche"] as const;
 type Tab = (typeof TABS)[number];
 // l'onglet est porté par l'ancre de l'adresse : un lien partagé ouvre la bonne rubrique
-const HASH: Record<Tab, string> = { rapports: "", etats: "#etats-financiers", indicateurs: "#indicateurs-trimestriels" };
-const ICONS = { rapports: FileText, etats: FileSpreadsheet, indicateurs: BarChart3 };
+const HASH: Record<Tab, string> = { rapports: "", etats: "#etats-financiers", indicateurs: "#indicateurs-trimestriels", recherche: "#recherche-rapports" };
+const ICONS = { rapports: FileText, etats: FileSpreadsheet, indicateurs: BarChart3, recherche: FileSearch };
 
 function fromHash(h: string): Tab {
   return (TABS.find((t) => HASH[t] && HASH[t] === h) ?? "rapports");
