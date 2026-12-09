@@ -129,3 +129,9 @@ def test_unit_split_over_two_lines_maghrebia_vie_2024() -> None:
     epargne = next(c.valeur for c in r.cells if c.indicateur == "primes_emises" and c.branche == "vie_epargne"
                    and c.periode == "2024-T1")
     assert epargne == Decimal("23557")
+
+
+def test_non_insurers_of_the_listing_are_recognised() -> None:
+    # ELECTROSTAR figure dans la liste « assurance » du CMF (2006 à 2010) sans être un assureur
+    assert not cmf.is_insurer("ELECTROSTAR") and not cmf.is_insurer("Electrostar")
+    assert cmf.is_insurer("STAR") and cmf.is_insurer("ASSURANCES SALIM") and cmf.is_insurer("CARTE")

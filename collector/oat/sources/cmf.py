@@ -37,6 +37,14 @@ def list_page_url(page: int = 0) -> str:
 
 # ---------------------------------------------------------------------------- liste des publications
 
+# Émetteurs présents dans la liste « Secteur d'assurance et de réassurance » du CMF sans être des assureurs.
+NON_ASSUREURS = frozenset({"ELECTROSTAR"})
+
+
+def is_insurer(societe: str) -> bool:
+    return squash(societe).upper() not in {squash(n).upper() for n in NON_ASSUREURS}
+
+
 @dataclass(frozen=True)
 class Publication:
     societe: str
