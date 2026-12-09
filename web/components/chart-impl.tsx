@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { ImageDown } from "lucide-react";
 import * as echarts from "echarts/core";
 import { BarChart, LineChart } from "echarts/charts";
 import { AriaComponent, GridComponent, TooltipComponent } from "echarts/components";
 import { SVGRenderer } from "echarts/renderers";
 import type { ChartProps } from "./chart";
-import { numberFormat } from "@/lib/format";
+import { numberFormat, type Locale } from "@/lib/format";
+import { getDict } from "@/lib/i18n";
+import { slugify } from "@/lib/utils";
 
 echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, AriaComponent, SVGRenderer]);
 
@@ -22,11 +25,13 @@ function readTheme() {
 export default function ChartImpl({ kind, categories, xType = "category", series, digits = 1, unit, locale,
   height = 280, ariaLabel }: ChartProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const inst = useRef<echarts.ECharts | null>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const chart = echarts.init(el, undefined, { renderer: "svg" });
+    inst.current = chart;
     const nf = numberFormat(locale,
       { minimumFractionDigits: digits, maximumFractionDigits: digits });
     const axisNf = numberFormat(locale, { maximumFractionDigits: digits });
@@ -107,13 +112,19 @@ export default function ChartImpl({ kind, categories, xType = "category", series
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     mq.addEventListener("change", render);
-    return () => { ro.disconnect(); mo.disconnect(); mq.removeEventListener("change", render); chart.dispose(); };
+    return () => { ro.disconnect(); mo.disconnect(); mq.removeEventListener("change", render); chart.dispose(); inst.current = null; };
   }, [kind, categories, xType, series, digits, unit, locale, ariaLabel]);
 
+  const png = () => { if (inst.current && ref.current) void exportPng(inst.current, ref.current, ariaLabel, series, locale); };
   return (
-    <div>
+    <div className="group relative">
+      <button type="button" onClick={png} data-testid="export-png" title={getDict(locale).ui.downloadPng}
+        aria-label={`${getDict(locale).ui.downloadPng} : ${ariaLabel}`}
+        className="no-print absolute -top-1 end-0 z-10 inline-flex h-8 items-center gap-1 rounded-lg border border-line bg-surface px-2 text-xs text-ink-2 transition hover:border-accent hover:text-ink cursor-pointer">
+        <ImageDown size={14} aria-hidden />PNG
+      </button>
       {series.length > 1 && (
-        <ul className="mb-2 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-ink-2" aria-hidden>
+        <ul className="mb-2 flex flex-wrap gap-x-4 gap-y-1.5 pe-16 text-sm text-ink-2" aria-hidden>
           {series.map((s, i) => (
             <li key={s.name} className="flex min-w-0 items-center gap-2">
               <span className="size-3 shrink-0 rounded-[3px]" style={{ background: `var(--series-${((s.slot ?? i) % 8) + 1})` }} />
@@ -125,4 +136,58 @@ export default function ChartImpl({ kind, categories, xType = "category", series
       <div ref={ref} dir="ltr" style={{ height }} className="w-full" role="img" aria-label={ariaLabel} />
     </div>
   );
+}
+
+/** Image PNG du graphique (double résolution) avec son titre, sa légende et la mention de la source. */
+async function exportPng(chart: echarts.ECharts, el: HTMLElement, title: string, series: ChartProps["series"], locale: Locale) {
+  const th = readTheme();
+  const w = el.clientWidth, h = el.clientHeight, scale = 2, pad = 16;
+  const svg = (chart as unknown as { renderToSVGString: () => string }).renderToSVGString();
+  const img = new Image();
+  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
+  await new Promise<void>((ok, ko) => { img.onload = () => ok(); img.onerror = () => ko(new Error("svg")); img.src = url; });
+  const font = "system-ui, -apple-system, 'Segoe UI', sans-serif";
+  const probe = document.createElement("canvas").getContext("2d")!;
+  probe.font = `13px ${font}`;
+  // légende sur plusieurs lignes si nécessaire
+  const items = series.length > 1 ? series.map((s, i) => ({ name: s.name, color: th.series[(s.slot ?? i) % 8] ?? th.ink })) : [];
+  const rows: { name: string; color: string; x: number }[][] = [];
+  let x = 0;
+  for (const it of items) {
+    const iw = 18 + probe.measureText(it.name).width + 16;
+    if (!rows.length || x + iw > w) { rows.push([]); x = 0; }
+    rows.at(-1)!.push({ ...it, x });
+    x += iw;
+  }
+  const top = pad + 22 + rows.length * 20 + (rows.length ? 6 : 0);
+  const H = top + h + 28;
+  const c = document.createElement("canvas");
+  c.width = (w + pad * 2) * scale; c.height = H * scale;
+  const g = c.getContext("2d")!;
+  g.scale(scale, scale);
+  g.fillStyle = th.surface || "#fff"; g.fillRect(0, 0, w + pad * 2, H);
+  g.fillStyle = th.ink; g.font = `600 15px ${font}`; g.textBaseline = "top";
+  g.direction = locale === "ar" ? "rtl" : "ltr";
+  g.textAlign = locale === "ar" ? "right" : "left";
+  const tx = locale === "ar" ? w + pad : pad;
+  g.fillText(title, tx, pad, w);
+  g.direction = "ltr"; g.textAlign = "left";
+  g.font = `13px ${font}`;
+  rows.forEach((r, ri) => r.forEach((it) => {
+    const y = pad + 26 + ri * 20;
+    g.fillStyle = it.color; g.fillRect(pad + it.x, y + 2, 12, 12);
+    g.fillStyle = th.ink2; g.fillText(it.name, pad + it.x + 18, y + 1);
+  }));
+  g.drawImage(img, pad, top, w, h);
+  URL.revokeObjectURL(url);
+  g.fillStyle = th.ink2; g.font = `11px ${font}`;
+  g.fillText(`Observatoire Assurance Tunisie · ${window.location.host}${window.location.pathname}`, pad, top + h + 10, w);
+  c.toBlob((blob) => {
+    if (!blob) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${slugify(title) || "graphique"}.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }, "image/png");
 }

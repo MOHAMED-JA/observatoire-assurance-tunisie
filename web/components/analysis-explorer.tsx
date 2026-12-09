@@ -9,6 +9,7 @@ import { CompanyLogo } from "./company-logo";
 import { RatioCard } from "./ratio-card";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { ViewPanel, ViewTabs } from "./view-tabs";
+import { intIn, oneOf, useUrlState } from "@/lib/url-state";
 import { Select } from "./ui/select";
 import { TBody, TD, TH, THead, TR, Table } from "./ui/table";
 import { GROUPS, fmtMDT, fmtRatio, meetsTarget, pageUrl } from "@/lib/analysis";
@@ -38,16 +39,16 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
   const a = d.analysis;
   const tt = getToolsDict(locale);
   const companyRef = useRef<HTMLElement>(null);
-  const [view, setView] = useState<CompanyView>("ratios");
-  const [mView, setMView] = useState<MarketView>("classement");
+  const [view, setView] = useUrlState<CompanyView>("vue", "ratios", oneOf(COMPANY_VIEWS));
+  const [mView, setMView] = useUrlState<MarketView>("marche", "classement", oneOf(MARKET_VIEWS));
   const byId = useMemo(() => new Map(companies.map((c) => [c.id, c])), [companies]);
   const withData = data.societes.filter((s) => s.exercices.length && byId.has(s.company_id))
     .sort((x, y) => byId.get(x.company_id)!.nom.localeCompare(byId.get(y.company_id)!.nom, "fr"));
   const defaultId = withData.find((s) => byId.get(s.company_id)?.cle === "STAR")?.company_id ?? withData[0]?.company_id;
-  const [cid, setCid] = useState<number | undefined>(defaultId);
+  const [cid, setCid] = useUrlState<number | undefined>("societe", defaultId, intIn(withData.map((x) => x.company_id)), (v) => (v === undefined ? "" : String(v)));
   const societe = withData.find((s) => s.company_id === cid);
   const years = societe ? societe.exercices.map((e) => e.annee).sort((x, y) => y - x) : [];
-  const [year, setYear] = useState<number | undefined>(years[0]);
+  const [year, setYear] = useUrlState<number | undefined>("exercice", years[0], (r) => (/^\d{4}$/.test(r) ? Number(r) : undefined), (v) => (v === undefined ? "" : String(v)));
   const ex = societe?.exercices.find((e) => e.annee === year) ?? societe?.exercices.at(-1);
   const prev = ex ? societe?.exercices.find((e) => e.annee === ex.annee - 1) : undefined;
   const marketYear = data.marche.find((m) => m.annee === ex?.annee);

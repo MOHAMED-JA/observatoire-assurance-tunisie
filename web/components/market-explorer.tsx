@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { oneOf, useUrlState } from "@/lib/url-state";
 import { Chart } from "./chart";
 import { ChartTable, type Cell } from "./data-table";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
@@ -17,8 +18,8 @@ type Base = (typeof MARKET_BASES)[number];
 export function MarketExplorer({ locale, market, names }: { locale: Locale; market: Market; names: Record<number, string> }) {
   const d = getDict(locale);
   const years = marketYears(market);
-  const [base, setBase] = useState<Base>("primes_nettes_marche");
-  const [year, setYear] = useState(years.at(-1) ?? "");
+  const [base, setBase] = useUrlState<Base>("indicateur", "primes_nettes_marche", oneOf(MARKET_BASES));
+  const [year, setYear] = useUrlState("annee", years.at(-1) ?? "", (r) => (years.includes(r) ? r : undefined));
   const concYears = market.concentration.annees.map((a) => String(a.annee));
   const [shareYear, setShareYear] = useState(concYears.at(-1) ?? "");
   const n1 = (v: number | null, digits = 1) => fmtNumber(v, locale, digits) ?? d.na;

@@ -1,7 +1,8 @@
 "use client";
 
 import { Check, Search, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useUrlState } from "@/lib/url-state";
 import { Chart } from "./chart";
 import { CompanyLogo } from "./company-logo";
 import { ChartTable } from "./data-table";
@@ -44,9 +45,26 @@ function assignSlots(ids: number[], prev: Map<number, number>): Map<number, numb
 
 export function Comparator({ locale, data }: { locale: Locale; data: CompareData }) {
   const d = getDict(locale);
-  const [slots, setSlots] = useState<Map<number, number>>(() => assignSlots(data.defaults, new Map()));
+  const [slots, setSlotsState] = useState<Map<number, number>>(() => assignSlots(data.defaults, new Map()));
+  // les sociétés choisies sont portées par l'adresse (?societes=3,12,7) : un lien partagé rouvre la comparaison
+  const known = useMemo(() => new Set(data.companies.map((c) => c.id)), [data.companies]);
+  useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get("societes");
+    if (!raw) return;
+    const ids = raw.split(",").map(Number).filter((n) => known.has(n)).slice(0, MAX_SELECTED);
+    if (ids.length) setSlotsState(assignSlots(ids, new Map()));
+  }, [known]);
+  const setSlots = (f: (cur: Map<number, number>) => Map<number, number>) => setSlotsState((cur) => {
+    const next = f(cur);
+    const p = new URLSearchParams(window.location.search);
+    const ids = [...next.keys()];
+    if (ids.join(",") === data.defaults.join(",")) p.delete("societes"); else p.set("societes", ids.join(","));
+    const q = p.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${q ? `?${q}` : ""}${window.location.hash}`);
+    return next;
+  });
   const selected = [...slots.keys()];
-  const [base, setBase] = useState<string>(CGA_BASES[0]);
+  const [base, setBase] = useUrlState<string>("indicateur", CGA_BASES[0], (r) => (r in data.values || (CGA_BASES as readonly string[]).includes(r) ? r : undefined));
   const [kind, setKind] = useState<PeriodKind>("cumul");
   const [q, setQ] = useState("");
   const isCga = (CGA_BASES as readonly string[]).includes(base);
@@ -101,7 +119,7 @@ export function Comparator({ locale, data }: { locale: Locale; data: CompareData
               <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={d.ui.compareSearch}
                 className="h-10 w-56 rounded-xl border border-line bg-surface ps-9 pe-3 text-sm outline-none hover:border-accent focus-visible:border-accent" />
             </label>
-            <button type="button" onClick={() => setSlots(new Map())} disabled={!selected.length}
+            <button type="button" onClick={() => setSlots(() => new Map())} disabled={!selected.length}
               className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-line px-3 text-sm hover:border-accent disabled:opacity-40 cursor-pointer disabled:cursor-default">
               <X size={14} aria-hidden />{d.ui.clear}
             </button>
