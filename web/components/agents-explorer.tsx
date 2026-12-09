@@ -23,8 +23,10 @@ const LABEL_SHIFT: Record<string, [number, number]> = { "TN-52": [14, -4], "TN-5
 
 const num = (v: number, locale: Locale) => fmtNumber(v, locale, 0) ?? String(v);
 
-export function AgentsExplorer({ locale, data, companies }: {
+export function AgentsExplorer({ locale, data, companies, years = [], onYear }: {
   locale: Locale; data: Required<Agents> & { annee: number }; companies: AgentsCompanyRef[];
+  /** exercices disponibles (sélecteur affiché s'il y en a plusieurs) */
+  years?: number[]; onYear?: (year: number) => void;
 }) {
   const d = getDict(locale);
   const a = d.agents;
@@ -107,12 +109,18 @@ export function AgentsExplorer({ locale, data, companies }: {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+      <div className={cn("grid gap-3 sm:items-end", years.length > 1 ? "sm:grid-cols-[minmax(0,1fr)_10rem_auto]" : "sm:grid-cols-[minmax(0,1fr)_auto]")}>
         <Select id="agents-company" label={a.company} value={societe ?? ""} data-testid="agents-company"
           onChange={(e) => { setSociete(e.target.value || null); setGov(null); }}>
           <option value="">{a.all} ({num(data.total, locale)})</option>
           {data.societes.map((s) => <option key={s.nom_publie} value={s.nom_publie}>{name(s)} ({num(s.total, locale)})</option>)}
         </Select>
+        {years.length > 1 && onYear && (
+          <Select id="agents-year" label={a.year} value={String(data.annee)} data-testid="agents-year"
+            onChange={(e) => onYear(Number(e.target.value))}>
+            {years.map((y) => <option key={y} value={y}>{y}</option>)}
+          </Select>
+        )}
         <p className="text-sm text-ink-2 sm:pb-2.5">{t(a.reportYear, { year: String(data.annee) })}</p>
       </div>
 

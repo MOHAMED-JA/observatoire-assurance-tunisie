@@ -179,6 +179,12 @@ export interface Analysis {
 }
 
 export interface AgentsCompany { nom_publie: string; company_id: number | null; total: number; valeurs: Record<string, number> }
+/** Tableau d'un rapport annuel du CGA (un exercice). */
+export interface AgentsYear {
+  annee: number; source_id: string; url_document: string; page: number; date_collecte: string; total: number;
+  gouvernorats: { code: string; nom_fr: string; nom_ar: string; total: number }[];
+  societes: AgentsCompany[];
+}
 export interface Agents {
   annee: number | null;
   source_id?: string; url_document?: string; page?: number; date_collecte?: string; total?: number;
@@ -186,6 +192,8 @@ export interface Agents {
   societes?: AgentsCompany[];
   historique?: { annee: number; total: number }[];
   rapports_non_lus: { annee: number; url: string }[];
+  /** tous les exercices lus, du plus récent au plus ancien */
+  exercices?: AgentsYear[];
 }
 
 /** Cadre législatif et réglementaire (reglementation.json) */
@@ -218,7 +226,7 @@ export interface RegBlock { t: "h" | "a" | "p"; x: string; n?: number; num?: str
 
 /** publications.json : documents déposés au CMF (états financiers annuels, indicateurs d'activité trimestriels),
  *  lus ou non, avec les chiffres clés lus dans chaque document. */
-/** « non_repris » : état financier intermédiaire, recensé avec son lien sans que ses chiffres soient lus. */
+/** « non_repris » : état financier intermédiaire recensé avec son lien sans que ses chiffres soient lus (autre date que le 30/06). */
 export type ReadStatus = "lu" | "partiel" | "non_lu" | "non_repris";
 export interface EfDocument {
   company_id: number | null; societe: string; annee: number | null; date_publication: string | null; url: string;

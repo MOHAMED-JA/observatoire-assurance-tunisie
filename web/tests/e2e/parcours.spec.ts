@@ -28,11 +28,13 @@ const news = load<News>("news.json");
 type Analyse = { societes: { company_id: number; exercices: { annee: number; url_document: string; ratios: Record<string, string | null> }[] }[];
   bourse: { isin: string | null }[] };
 const analyse = load<Analyse>("analyse.json");
-type PubDoc = { company_id: number | null; annee: number | null; trimestre?: number; nature?: string; statut: string; url: string };
+type PubDoc = { company_id: number | null; annee: number | null; trimestre?: number; nature?: string; statut: string; url: string;
+  periode?: string; chiffres: Record<string, string | undefined> };
 const publications = load<{ etats_financiers: PubDoc[]; indicateurs_trimestriels: PubDoc[] }>("publications.json");
 type AgentsData = { annee: number | null; total?: number; page?: number; url_document?: string;
   gouvernorats?: { code: string; nom_fr: string; total: number }[];
-  societes?: { nom_publie: string; company_id: number | null; total: number; valeurs: Record<string, number> }[] };
+  societes?: { nom_publie: string; company_id: number | null; total: number; valeurs: Record<string, number> }[];
+  exercices?: { annee: number; total: number; page: number; url_document: string }[] };
 const agents = load<AgentsData>("agents.json");
 type RegData = { documents: { slug: string; type: string; code: string | null; titres: { fr?: string; ar?: string };
   versions: Record<string, { fichier: string | null; nb_articles: number; url: string }> }[]; codes_manquants: { fr: string }[] };
@@ -449,11 +451,22 @@ test("veille : onglets états financiers et indicateurs trimestriels du CMF (fil
     await expect(page.getByTestId("veille-ef-item").first().getByRole("link")).toHaveAttribute("href", /^https:\/\/www\.cmf\.tn\//);
   }
   await page.getByTestId("veille-ef-reset").click();
-  // états intermédiaires (semestriels) : listés à part, sans chiffres
+  // états intermédiaires (semestriels) : filtre propre ; un semestre lu est présenté comme tel, comparé au
+  // même semestre de l'année précédente quand il est lu lui aussi
   const interim = ef.filter((x) => x.nature === "intermediaire");
   await page.getByRole("radio", { name: /Intermédiaires/ }).click();
   await expect(page.getByTestId("veille-ef-count")).toContainText(String(interim.length));
   if (interim.length) await expect(page.getByTestId("veille-ef-item").first()).toContainText("États financiers intermédiaires au");
+  const lus = (y: number | null, cid: number | null) => interim.find((x) => x.annee === y && x.company_id === cid
+    && x.periode === "30/06" && (x.statut === "lu" || x.statut === "partiel"));
+  const s1 = interim.find((x) => x.periode === "30/06" && x.chiffres.primes_emises && lus((x.annee ?? 0) - 1, x.company_id)?.chiffres.primes_emises);
+  if (s1) {
+    await page.getByRole("combobox", { name: "Société" }).selectOption(String(s1.company_id));
+    await page.getByRole("combobox", { name: "Exercice" }).selectOption(String(s1.annee));
+    const item = page.getByTestId("veille-ef-item").filter({ hasText: "intermédiaires au 30/06" }).first();
+    await expect(item.getByTestId("veille-ef-semestre")).toContainText(`1er semestre : du 1er janvier au 30 juin ${s1.annee}`);
+    await expect(item).toContainText(`par rapport au 1er semestre ${(s1.annee ?? 0) - 1}`);
+  }
   await page.getByTestId("veille-ef-reset").click();
   const starEf = ef.filter((x) => x.company_id === star.id);
   await page.getByRole("combobox", { name: "Société" }).selectOption(String(star.id));
@@ -537,6 +550,15 @@ test("agents : carte des gouvernorats, filtre par compagnie et détail d'un gouv
   await page.getByText("Tableau complet").click();
   await expect(page.getByTestId("agents-table").locator("tbody tr")).toHaveCount(agents.societes!.length + 1);
   await axe(page);
+  // chaque rapport lu reste consultable : choix de l'exercice (carte, chiffres et source de cet exercice)
+  const older = (agents.exercices ?? []).slice(1);
+  if (older.length) {
+    const ex = older[0]!;
+    await page.getByTestId("agents-year").selectOption(String(ex.annee));
+    await expect(page.getByText(`Rapport annuel ${ex.annee} du CGA`, { exact: true })).toBeVisible();
+    await expect(page.getByTestId("agents-kpi-total")).toContainText(nf(ex.total, 0));
+    await expect(page.getByRole("link", { name: new RegExp(`page ${ex.page}`) })).toHaveAttribute("href", ex.url_document);
+  }
   await page.goto("/ar/agents/");
   await expect(page.getByTestId("agents-map")).toBeVisible();
   await axe(page);

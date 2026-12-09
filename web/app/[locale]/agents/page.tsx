@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { AgentsExplorer } from "@/components/agents-explorer";
+import { AgentsView } from "@/components/agents-view";
 import { PageTitle } from "@/components/page-title";
-import { SourceNote } from "@/components/source-note";
 import { Card } from "@/components/ui/card";
 import { getAgents, getCompanies } from "@/lib/data";
 import type { Locale } from "@/lib/format";
@@ -26,10 +25,7 @@ export default async function AgentsPage({ params }: { params: Promise<{ locale:
       {data.annee === null || !data.societes?.length ? (
         <Card><p className="text-ink-2">{d.agents.noData}</p></Card>
       ) : (
-        <>
-          <AgentsExplorer locale={locale} data={data as Required<Agents> & { annee: number }} companies={companies} />
-          <SourceNote locale={locale} sourceId="cga_agents" url={data.url_document} page={data.page} collected={data.date_collecte} />
-        </>
+        <AgentsView locale={locale} data={{ exercices: [], ...data } as Required<Agents> & { annee: number }} companies={companies} />
       )}
     </>
   );

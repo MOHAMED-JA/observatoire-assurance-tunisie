@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { CompanyLogo } from "./company-logo";
 import { Select } from "./ui/select";
-import { fmtDate, fmtNumber, toNumber, type Locale } from "@/lib/format";
+import { fmtDate, fmtNumber, pctChange, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { getVeilleDict } from "@/lib/i18n-veille";
 import type { EfDocument, ReadStatus, TrimDocument } from "@/lib/types";
@@ -57,6 +57,13 @@ export function CmfDocsExplorer(props: Props) {
     && (nature === "all" || ("nature" in x && x.nature === nature))
     && (reading === "all" || (reading === "read" ? hasFigures(x.statut) : !hasFigures(x.statut)))), [docs, company, year, quarter, nature, reading]);
   const page = shown.slice(0, limit);
+  // chiffres du même semestre de l'année précédente, pour comparer un semestre à un semestre
+  const semesters = useMemo(() => {
+    const m = new Map<string, Record<string, string | undefined>>();
+    for (const x of docs) if ("nature" in x && x.nature === "intermediaire" && hasFigures(x.statut))
+      m.set(`${x.company_id}|${x.periode}|${x.annee}`, x.chiffres as Record<string, string | undefined>);
+    return m;
+  }, [docs]);
   const groups = useMemo(() => {
     const g = new Map<number, (EfDocument | TrimDocument)[]>();
     for (const x of page) g.set(x.annee ?? 0, [...(g.get(x.annee ?? 0) ?? []), x]);
@@ -149,6 +156,8 @@ export function CmfDocsExplorer(props: Props) {
                       : TRIM_KEYS.map((k) => k === "sinistres_regles" && !x.chiffres.sinistres_regles && x.chiffres.charges_sinistres ? "charges_sinistres" : k);
                     const labels: Record<string, string> = isTrim ? v.trim : v.ef;
                     const figures = x.chiffres as Record<string, string | undefined>;
+                    const semester = !isTrim && x.nature === "intermediaire";
+                    const prev = semester && x.annee ? semesters.get(`${x.company_id}|${x.periode}|${x.annee - 1}`) : undefined;
                     return (
                       <li key={x.url} className="px-4 py-3" data-testid={`${id}-item`}>
                         <div className="flex items-start gap-3">
@@ -176,15 +185,22 @@ export function CmfDocsExplorer(props: Props) {
                         ) : (
                           <div className="mt-2 sm:ms-15">
                             {isTrim && <p className="mb-1 text-xs text-ink-2">{t(v.cumul, { fin: v.quarterEnd[x.trimestre] ?? "", annee: x.annee })}</p>}
+                            {semester && <p className="mb-1 text-xs text-ink-2" data-testid={`${id}-semestre`}>{t(v.semester, { fin: v.semesterEnd[x.periode] ?? x.periode, annee: x.annee ?? "" })}</p>}
                             <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3 xl:grid-cols-5">
                               {keys.map((k) => {
                                 const val = mdt(figures[k]);
+                                const ch = prev && x.annee ? pctChange(toNumber(figures[k]), toNumber(prev[k])) : null;
                                 return (
                                   <div key={k} className="min-w-0">
                                     <dt className="truncate text-xs text-ink-2">{labels[k]}</dt>
                                     <dd className={cn("tabular text-sm", val === null ? "text-ink-2" : "font-medium")}>
                                       {val === null ? d.na : <>{val} <abbr title={v.unitLong} className="text-xs font-normal text-ink-2 no-underline">{v.unit}</abbr></>}
                                     </dd>
+                                    {ch !== null && val !== null && x.annee && (
+                                      <dd className="tabular text-xs text-ink-2">
+                                        {t(v.vsPrevSemester, { pct: `${ch > 0 ? "+" : ch < 0 ? "−" : ""}${fmtNumber(Math.abs(ch), locale, 1)} %`, annee: x.annee - 1 })}
+                                      </dd>
+                                    )}
                                   </div>
                                 );
                               })}
