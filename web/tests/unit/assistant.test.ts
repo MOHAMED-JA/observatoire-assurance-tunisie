@@ -149,3 +149,36 @@ describe("contexte", () => {
     expect(ok(fr("2023", a1.ctx)).text).toMatch(/^Sfax : \d+ agents.* 2023/);
   });
 });
+
+describe("toutes les familles de questions, en français et en arabe", () => {
+  const qs = [
+    "bonjour", "merci", "primes semestrielles de bna", "résultat net au premier semestre", "sinistres réglés au 3e trimestre",
+    "classement des primes cédées", "commissions de star et astree au T2", "nombre de sinistres déclarés de la star",
+    "dividende le plus élevé", "per de star depuis 2020", "isin de la star", "action comar", "bourse",
+    "évolution de la concentration", "hhi 2010", "évolution de la part de marché de la star", "part de marché star et comar 2024",
+    "plus petite part de marché", "part de marché 1990", "évolution du roe de star et comar", "primes de star et comar en 2024",
+    "agents de star", "agents de cotunace", "agents 2023 à Sousse", "évolution des agents à Sfax", "classement des agents par gouvernorat",
+    "société avec le moins d'agents", "évolution du nombre d'agents", "agents 1999", "densité la plus faible",
+    "évolution du taux directeur", "c'est quoi le tmm", "site de la comar", "site de la mae", "est-ce que la star est cotée",
+    "sociétés d'assurance vie", "les réassureurs", "c'est quoi la part de marché", "définition de la concentration",
+    "c'est quoi un agent", "c'est quoi les indemnisations", "définition du résultat net", "c'est quoi les primes cédées",
+    "indemnisations 1980", "évolution des charges techniques sur les 5 dernières années", "évolution du roe du secteur",
+    "ratio combiné le pire", "résultat net 2025", "primes de star de 2020 à 2024", "résultat de la star l'an dernier",
+    "primes de la carte", "comparer gat et carte", "levier financier de comar", "primes de gat vie au T4",
+  ];
+  for (const loc of ["fr", "ar"] as const) {
+    it(`${loc} : chaque question reçoit une réponse cohérente`, () => {
+      for (const q of qs) {
+        const a = answer(q, kb, loc);
+        expect(a.ok ? a.text.length > 0 || !!a.list : true, q).toBe(true);
+        expect(a.sources.every((s) => typeof s.url === "string"), q).toBe(true);
+      }
+    });
+  }
+  it("questions arabes variées", () => {
+    for (const q of ["مرحبا", "شكرا", "تطور الحصة في السوق لستار", "كثافة الوكلاء", "الوكلاء حسب الولاية", "التضخم", "الشركات المدرجة",
+      "شركات التكافل", "تعريف مردودية الأموال الذاتية", "مقارنة مردودية ستار و كومار", "الأقساط الصادرة لستار في 2019", "التركيز في السوق"]) {
+      expect(() => arQ(q), q).not.toThrow();
+    }
+  });
+});
