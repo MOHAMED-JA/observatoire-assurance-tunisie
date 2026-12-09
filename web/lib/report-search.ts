@@ -34,3 +34,28 @@ export function findPassages(q: string, reports: ReportText[], radius = 160): { 
   }
   return { words, passages };
 }
+
+/** Pages les plus proches d'une liste de mots (tous s'il y en a deux au plus, sinon au moins la moitié), pour l'assistant :
+ *  score = mots distincts trouvés, puis nombre d'occurrences ; un extrait autour du premier mot trouvé. */
+export function rankPassages(words: string[], reports: ReportText[], limit = 3, radius = 180): Passage[] {
+  const ws = [...new Set(words.map(foldText).filter((x) => x.length >= 3))];
+  if (!ws.length) return [];
+  // un ou deux mots : tous ; au-delà : au moins la moitié
+  const need = ws.length <= 2 ? ws.length : Math.ceil(ws.length / 2);
+  const out: Passage[] = [];
+  for (const r of reports) {
+    r.pages.forEach((raw, i) => {
+      const text = raw.replace(/[-_.·]{6,}/g, " … ").replace(/\s+/g, " ").trim();
+      const f = foldText(text);
+      const found = ws.filter((w) => f.includes(w));
+      if (found.length < need) return;
+      const occ = found.reduce((s, w) => s + (f.split(w).length - 1), 0);
+      const at = Math.min(...found.map((w) => f.indexOf(w)));
+      const start = Math.max(0, at - radius);
+      const end = Math.min(text.length, at + radius);
+      const extrait = `${start > 0 ? "… " : ""}${text.slice(start, end).trim()}${end < text.length ? " …" : ""}`;
+      out.push({ slug: r.slug, page: i + 1, start, extrait, score: found.length * 1000 + Math.min(occ, 999) });
+    });
+  }
+  return out.sort((a, b) => b.score - a.score).slice(0, limit);
+}
