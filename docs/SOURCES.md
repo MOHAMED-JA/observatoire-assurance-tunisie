@@ -269,10 +269,19 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   (N / N-1), taux de marge de souscription, taux de primes (primes / provisions techniques), provisions / primes,
   provisions / fonds propres (objectif < 3 x) ; totaux du secteur (assurance directe, au moins trois sociétés) pour
   la fiche « face au secteur ». Tout est calculé sur les postes lus ; un poste absent rend le ratio « non disponible ».
-- **États intermédiaires** : la liste donne aussi les états intermédiaires (au 30/06, parfois au 30/09). Ils sont
-  recensés (`ef_interim_documents`) et listés dans l'onglet « États financiers » de la veille avec leur lien, sans que
-  leurs chiffres soient repris : le lecteur ne traite que les exercices complets, et un semestre mêlé à une année
-  fausserait les ratios.
+- **États intermédiaires** : la liste donne aussi les états intermédiaires. Tous sont recensés
+  (`ef_interim_documents`) et listés dans l'onglet « États financiers » de la veille avec leur lien.
+  - **Au 30/06 (premier semestre), lus depuis le 09/12/2026** : même modèle NCT 26, même lecteur ; la première
+    colonne de chiffres est celle du semestre (colonnes 30/06/N, 30/06/N-1, 31/12/N-1). La date du semestre est
+    cherchée au 30/06 (sinon la colonne de comparaison « 31/12/N-1 » serait prise pour l'exercice).
+  - **Contrôles** : ceux des états annuels, plus une vraisemblance face au dernier exercice publié de la société
+    (primes du semestre entre 20 % et 120 % des primes de l'exercice N-1, total du bilan entre la moitié et le double)
+    et charge de sinistres entre 10 % et 200 % des primes acquises. Exemple réel : STAR S1 2026, deux lignes CP5 et
+    charge de sinistres lue à 10,8 MDT pour 244,9 MDT de primes acquises : en quarantaine, aucun chiffre affiché.
+  - **Gardés à part** (`ef_interim_values`) : les chiffres d'un semestre ne rejoignent jamais les séries annuelles
+    (analyse, ratios, comparateur). Dans la veille, ils sont présentés comme « 1er semestre » et comparés au même
+    semestre de l'année précédente quand il est lu, jamais à un exercice complet.
+  - **Autres dates** (un dépôt « intermédiaires au 31/12 ») : listés avec leur lien, chiffres non repris.
 - **Pagination** : la liste filtrée d'une société est paginée (30 dépôts par page) ; toutes les pages sont lues lors du
   balayage mensuel (10 pages au plus), et pas seulement la première comme avant le 09/12/2026.
 - **Rapports annuels ≠ états financiers** : la rubrique « Rapports annuels » du CMF publie d'autres fichiers (rapport
@@ -292,6 +301,9 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
 - **Rapports lus** :
   - 2024 : https://drive.google.com/file/d/1p9lNuly9JRxA9sxxRVWWKWTK29LcbLMY/view, page 40 du PDF,
     **1 163 agents** (Tunis 331, Sfax 140, Sousse 107 ; STAR 172, GAT 131, COMAR 127) ;
+  - 2023 : https://drive.google.com/file/d/1jcF5JJ219VNz1iGbqfjBIgx2VP6-CY9S/view, page 42 du PDF,
+    **1 121 agents** (lu le 09/12/2026 ; « ASSURANCES BIAT » y est imprimé en deux blocs, réunis par le lecteur :
+    sans cette ligne, les contrôles signalaient 16 agents manquants et le tableau était en quarantaine) ;
   - 2022 : https://www.cga.gov.tn/fileadmin/contenus/pdf/RAP_CGA_FR_ANG_2022.pdf, page 42, **1 100 agents** ;
   - 2021 (essai de lecture, non publié) : page 44, 1 099 agents, total annoncé dans l'intitulé identique.
 - **Lecture** : le tableau est imprimé en paysage sur une page en portrait (caractères tournés, noms des
@@ -303,7 +315,11 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   (AMI → BNA Assurances, El Amana Takaful → Al Baraka). Une société non reconnue est publiée sous son nom
   imprimé et signalée, jamais devinée.
 - **Mise à jour** : chaque jour, si la veille a trouvé un rapport plus récent que le dernier lu, il est
-  téléchargé et lu. Export : `data/public/agents.json`, page « Agents ».
+  téléchargé et lu ; sinon, un exercice manquant entre deux exercices lus (le rapport 2023 n'avait pas été lu,
+  corrigé le 09/12/2026), sauf s'il a déjà été mis en quarantaine. Un rapport par passage. Export :
+  `data/public/agents.json` (le plus récent à la racine, chaque exercice dans `exercices`), page « Agents » avec un
+  choix de l'exercice. Rapport 2025 : pas encore publié par le CGA au 09/12/2026 (page `id=96` vérifiée) ; il sera
+  lu le jour où il apparaît dans la liste.
 - **Fond de carte** : geoBoundaries, TUN ADM1, version simplifiée (OpenStreetMap, Wambacher ; licence
   **ODbL 1.0**), 24 gouvernorats avec codes ISO 3166-2:TN :
   https://github.com/wmgeolab/geoBoundaries/tree/main/releaseData/gbOpen/TUN/ADM1 . Fichier et métadonnées

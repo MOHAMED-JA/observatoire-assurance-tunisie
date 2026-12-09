@@ -19,8 +19,9 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 - Accueil « salle de contrôle » : carte du marché (parts CGA par société), indicateurs clés, dernières publications.
 - Recherche globale `Ctrl+K` (pages et sociétés), en-tête avec le drapeau tunisien.
 - Veille filtrable par texte, source, exercice et société ; filtres conservés dans l'URL (lien partageable).
-- Veille en trois onglets : rapports annuels (secteur et sociétés), états financiers déposés au CMF (annuels avec
-  chiffres clés, intermédiaires avec leur lien) et indicateurs trimestriels du CMF (2005–2026, chiffres clés) ; chaque
+- Veille en trois onglets : rapports annuels (secteur et sociétés), états financiers déposés au CMF (annuels et
+  semestriels au 30/06, avec chiffres clés ; un semestre est comparé au semestre de l'année précédente, jamais
+  mêlé aux séries annuelles) et indicateurs trimestriels du CMF (2005–2026, chiffres clés) ; chaque
   document est listé, lu ou non, avec son lien officiel ; lien direct vers un onglet (`#etats-financiers`,
   `#indicateurs-trimestriels`).
 - Comparateur ouvert à toutes les sociétés (jusqu'à 8 à la fois), bases CGA (toutes) et CMF (sociétés cotées), classement.
@@ -46,7 +47,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | Veille des dépôts au CMF : états financiers (annuels et intermédiaires) et indicateurs trimestriels, avec statut de lecture et chiffres clés lus dans chaque document | CMF | quotidienne / mensuelle | `data/public/publications.json` (veille) |
 | Statut coté des assureurs (7 sociétés admises à la cote) | CMF (liste APE) | à chaque mise à jour | `data/public/companies.json` |
 | États financiers annuels des assureurs (bilan, états de résultat NCT 26) et 22 ratios d'analyse financière par société, pour le secteur et pour les sociétés cotées ; outils d'analyse tirés des cours d'analyse financière et de contrôle de gestion : tableau de pilotage par axes, arbre DuPont, fiche « face au secteur », analyse des écarts (effet volume / effet taux), tableau de bord sectoriel, nuages de points avec droite de tendance et R², comparaison technique / financier | CMF (calculs de l'observatoire) | annuelle, page d'accueil lue chaque jour | `data/public/analyse.json` (page « Analyse financière ») |
-| Agents d'assurance par gouvernorat et par compagnie (carte des 24 gouvernorats) | CGA, rapport annuel (annexe), fond de carte geoBoundaries / OpenStreetMap (ODbL) | annuelle, vérifiée chaque jour | `data/public/agents.json` (page « Agents ») |
+| Agents d'assurance par gouvernorat et par compagnie (carte des 24 gouvernorats, chaque exercice lu : 2022 à 2024) | CGA, rapport annuel (annexe), fond de carte geoBoundaries / OpenStreetMap (ODbL) | annuelle, vérifiée chaque jour | `data/public/agents.json` (page « Agents ») |
 | Cadre législatif et réglementaire : code des assurances, code de l'IRPP et de l'IS, code de commerce maritime, lois, décrets, arrêtés, circulaires, règlements et décisions du CGA, notes communes, conventions (français et arabe, textes intégraux cherchables) | CGA, FTUSA, ministère des Finances (jibaya.tn), ministère du Transport (code de commerce maritime) | hebdomadaire (lundi) | `data/public/reglementation.json`, `web/public/textes/` (page « Réglementation ») |
 | Fiches des assureurs cotés : ISIN, marché, chiffres clés, BPA, PER, PBR, rendement du dividende | Bourse de Tunis (tunis-stockexchange.com) | quotidienne | `data/public/analyse.json` (page « Bourse ») ; cours en séance non repris |
 
@@ -116,7 +117,7 @@ oat collect daily      # collecte réelle
 oat backfill cmf --depuis 2021 --pages 13   # reprise de l'historique CMF
 oat backfill rapports                       # rapports annuels CMF (toutes sociétés) et archives CGA
 oat backfill etats                          # états financiers annuels (CMF, tout l'historique) et fiches de la Bourse
-oat agents                                  # agents par gouvernorat, plus récent rapport annuel du CGA (site ou Google Drive)
+oat agents                                  # agents par gouvernorat, rapport du CGA plus récent, ou exercice manquant (site ou Google Drive)
 oat agents --pdf rapport.pdf --annee 2024 --url <lien publié par le CGA>   # rapport déjà téléchargé
 oat reglementation                          # textes du CGA, de la FTUSA, de jibaya.tn et du ministère du Transport (--max 0 : sans limite)
 oat carte                                   # régénère le fond de carte des gouvernorats (web/lib/tunisia-map.json)

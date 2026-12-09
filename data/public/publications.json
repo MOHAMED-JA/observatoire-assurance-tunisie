@@ -12,9 +12,9 @@
    "periode": "30/06",
    "date_publication": "2026-09-16",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efi_30.06.2026.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:43:22Z"
   },
   {
    "company_id": 8,
@@ -24,9 +24,15 @@
    "periode": "30/06",
    "date_publication": "2026-09-09",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/bna_assurances_efi30062026.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "82966716",
+    "resultat_net": "8482386",
+    "total_bilan": "679320211",
+    "primes_emises": "99917715",
+    "resultat_technique": "9771216"
+   },
+   "date_collecte": "2026-12-09T20:43:32Z"
   },
   {
    "company_id": 3,
@@ -36,9 +42,14 @@
    "periode": "30/06",
    "date_publication": "2026-09-09",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_efi30062026.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "263862571",
+    "resultat_net": "25123802",
+    "total_bilan": "1034335656",
+    "resultat_technique": "28574937"
+   },
+   "date_collecte": "2026-12-09T20:43:43Z"
   },
   {
    "company_id": 2,
@@ -48,9 +59,9 @@
    "periode": "30/06",
    "date_publication": "2026-09-04",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_mag_efi30062026.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:43:51Z"
   },
   {
    "company_id": 7,
@@ -60,9 +71,15 @@
    "periode": "30/06",
    "date_publication": "2026-09-03",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_mag_vie_efi30062026.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "141983562",
+    "resultat_net": "13330413",
+    "total_bilan": "900776471",
+    "primes_emises": "75720412",
+    "resultat_technique": "11231590"
+   },
+   "date_collecte": "2026-12-09T20:44:01Z"
   },
   {
    "company_id": 4,
@@ -72,9 +89,9 @@
    "periode": "30/06",
    "date_publication": "2026-09-02",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/bh_assurance_efi30062026.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:44:11Z"
   },
   {
    "company_id": 1,
@@ -84,9 +101,15 @@
    "periode": "30/06",
    "date_publication": "2026-09-01",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/efi_astree_30062026.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "186130685",
+    "resultat_net": "31282624",
+    "total_bilan": "958783063",
+    "primes_emises": "176544340",
+    "resultat_technique": "33018394"
+   },
+   "date_collecte": "2026-12-09T20:44:22Z"
   },
   {
    "company_id": 12,
@@ -403,9 +426,15 @@
    "periode": "30/06",
    "date_publication": "2025-09-05",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efi300625.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "410262645",
+    "resultat_net": "21317114",
+    "total_bilan": "1654265562",
+    "primes_emises": "250943934",
+    "resultat_technique": "12543467"
+   },
+   "date_collecte": "2026-12-09T20:44:31Z"
   },
   {
    "company_id": 4,
@@ -415,9 +444,15 @@
    "periode": "30/06",
    "date_publication": "2025-09-03",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300625.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "103982832",
+    "resultat_net": "3121907",
+    "total_bilan": "598880016",
+    "primes_emises": "109339574",
+    "resultat_technique": "10605448"
+   },
+   "date_collecte": "2026-12-09T20:44:41Z"
   },
   {
    "company_id": 8,
@@ -427,9 +462,9 @@
    "periode": "30/06",
    "date_publication": "2025-09-02",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bna_assurances_efi300625.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:44:52Z"
   },
   {
    "company_id": 7,
@@ -439,9 +474,9 @@
    "periode": "30/06",
    "date_publication": "2025-09-01",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_vie_efi300625.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:45:12Z"
   },
   {
    "company_id": 2,
@@ -451,9 +486,11 @@
    "periode": "30/06",
    "date_publication": "2025-09-01",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi300625.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "total_bilan": "579817098"
+   },
+   "date_collecte": "2026-12-09T20:45:01Z"
   },
   {
    "company_id": 3,
@@ -463,9 +500,9 @@
    "periode": "30/06",
    "date_publication": "2025-08-29",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efi300625.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:45:32Z"
   },
   {
    "company_id": 1,
@@ -475,9 +512,15 @@
    "periode": "30/06",
    "date_publication": "2025-08-29",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/astree_efi300625.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "169361541",
+    "resultat_net": "22517428",
+    "total_bilan": "905750238",
+    "primes_emises": "122874824",
+    "resultat_technique": "15980714"
+   },
+   "date_collecte": "2026-12-09T20:45:21Z"
   },
   {
    "company_id": 12,
@@ -785,9 +828,9 @@
    "periode": "30/06",
    "date_publication": "2024-11-12",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_assurances_efi300624.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:45:41Z"
   },
   {
    "company_id": 4,
@@ -797,9 +840,9 @@
    "periode": "30/06",
    "date_publication": "2024-09-06",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300624.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:45:51Z"
   },
   {
    "company_id": 5,
@@ -809,9 +852,9 @@
    "periode": "30/06",
    "date_publication": "2024-09-04",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efi300624.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:46:01Z"
   },
   {
    "company_id": 7,
@@ -821,9 +864,15 @@
    "periode": "30/06",
    "date_publication": "2024-09-02",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_vie_efi300624.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "118022818",
+    "resultat_net": "10453080",
+    "total_bilan": "733372086",
+    "primes_emises": "61118273",
+    "resultat_technique": "9134410"
+   },
+   "date_collecte": "2026-12-09T20:46:21Z"
   },
   {
    "company_id": 2,
@@ -833,9 +882,15 @@
    "periode": "30/06",
    "date_publication": "2024-09-02",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi300624.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "129422854",
+    "resultat_net": "17027883",
+    "total_bilan": "558219791",
+    "primes_emises": "153081424",
+    "resultat_technique": "16424107"
+   },
+   "date_collecte": "2026-12-09T20:46:13Z"
   },
   {
    "company_id": 3,
@@ -845,9 +900,14 @@
    "periode": "30/06",
    "date_publication": "2024-08-30",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efi300624.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "237661178",
+    "resultat_net": "12929416",
+    "total_bilan": "989374782",
+    "resultat_technique": "7526422"
+   },
+   "date_collecte": "2026-12-09T20:46:32Z"
   },
   {
    "company_id": 1,
@@ -857,9 +917,15 @@
    "periode": "30/06",
    "date_publication": "2024-08-27",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/astree_efi300624.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "155375789",
+    "resultat_net": "18031738",
+    "total_bilan": "933649550",
+    "primes_emises": "160878339",
+    "resultat_technique": "22924835"
+   },
+   "date_collecte": "2026-12-09T20:46:41Z"
   },
   {
    "company_id": 12,
@@ -1152,9 +1218,9 @@
    "periode": "30/06",
    "date_publication": "2023-12-15",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_assurances_efi300623.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:46:52Z"
   },
   {
    "company_id": 7,
@@ -1164,9 +1230,15 @@
    "periode": "30/06",
    "date_publication": "2023-09-04",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_vie_efi_30-06-2023.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "108196810",
+    "resultat_net": "9265102",
+    "total_bilan": "644790012",
+    "primes_emises": "54398282",
+    "resultat_technique": "7686238"
+   },
+   "date_collecte": "2026-12-09T20:47:11Z"
   },
   {
    "company_id": 2,
@@ -1176,9 +1248,15 @@
    "periode": "30/06",
    "date_publication": "2023-09-04",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi_30-06-2023_2.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "115433200",
+    "resultat_net": "17220194",
+    "total_bilan": "501157819",
+    "primes_emises": "143070018",
+    "resultat_technique": "15547516"
+   },
+   "date_collecte": "2026-12-09T20:47:01Z"
   },
   {
    "company_id": 5,
@@ -1188,9 +1266,15 @@
    "periode": "30/06",
    "date_publication": "2023-09-01",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efi300623.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "388224164",
+    "resultat_net": "16842697",
+    "total_bilan": "1478758437",
+    "primes_emises": "207219319",
+    "resultat_technique": "23445795"
+   },
+   "date_collecte": "2026-12-09T20:47:21Z"
   },
   {
    "company_id": 4,
@@ -1200,9 +1284,15 @@
    "periode": "30/06",
    "date_publication": "2023-08-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300623.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "87776973",
+    "resultat_net": "5029084",
+    "total_bilan": "477226767",
+    "primes_emises": "91260114",
+    "resultat_technique": "4333585"
+   },
+   "date_collecte": "2026-12-09T20:47:32Z"
   },
   {
    "company_id": 1,
@@ -1212,9 +1302,15 @@
    "periode": "30/06",
    "date_publication": "2023-08-29",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/astree_efi300623.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "145897503",
+    "resultat_net": "16752805",
+    "total_bilan": "844231458",
+    "primes_emises": "147991346",
+    "resultat_technique": "19133595"
+   },
+   "date_collecte": "2026-12-09T20:47:41Z"
   },
   {
    "company_id": 3,
@@ -1224,9 +1320,14 @@
    "periode": "30/06",
    "date_publication": "2023-08-28",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efi300623.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "228569756",
+    "resultat_net": "10816359",
+    "total_bilan": "1039795153",
+    "resultat_technique": "7503907"
+   },
+   "date_collecte": "2026-12-09T20:47:52Z"
   },
   {
    "company_id": 12,
@@ -1529,9 +1630,9 @@
    "periode": "30/06",
    "date_publication": "2023-01-06",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_assurances_efi300622.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:48:01Z"
   },
   {
    "company_id": 4,
@@ -1541,9 +1642,15 @@
    "periode": "30/06",
    "date_publication": "2022-09-05",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi_30-06-2022.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "77790653",
+    "resultat_net": "4008481",
+    "total_bilan": "417438310",
+    "primes_emises": "86727035",
+    "resultat_technique": "3945230"
+   },
+   "date_collecte": "2026-12-09T20:48:11Z"
   },
   {
    "company_id": 2,
@@ -1553,9 +1660,15 @@
    "periode": "30/06",
    "date_publication": "2022-09-02",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi300622.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "102521749",
+    "resultat_net": "15344053",
+    "total_bilan": "448828282",
+    "primes_emises": "130112655",
+    "resultat_technique": "14640547"
+   },
+   "date_collecte": "2026-12-09T20:48:21Z"
   },
   {
    "company_id": 1,
@@ -1565,9 +1678,15 @@
    "periode": "30/06",
    "date_publication": "2022-08-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/astree_efi300622.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "140793632",
+    "resultat_net": "15391147",
+    "total_bilan": "763220882",
+    "primes_emises": "98532580",
+    "resultat_technique": "11619786"
+   },
+   "date_collecte": "2026-12-09T20:48:41Z"
   },
   {
    "company_id": 3,
@@ -1577,9 +1696,14 @@
    "periode": "30/06",
    "date_publication": "2022-08-26",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efi_30-06-2022.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "217220333",
+    "resultat_net": "13334997",
+    "total_bilan": "937861022",
+    "resultat_technique": "8593491"
+   },
+   "date_collecte": "2026-12-09T20:48:52Z"
   },
   {
    "company_id": 12,
@@ -1887,9 +2011,9 @@
    "periode": "30/06",
    "date_publication": "2021-12-30",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efi300621.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:49:02Z"
   },
   {
    "company_id": 4,
@@ -1899,9 +2023,13 @@
    "periode": "30/06",
    "date_publication": "2021-09-07",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi_30-06-2021.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "67565994",
+    "resultat_net": "2111839",
+    "total_bilan": "361196209"
+   },
+   "date_collecte": "2026-12-09T20:49:12Z"
   },
   {
    "company_id": 5,
@@ -1911,9 +2039,15 @@
    "periode": "30/06",
    "date_publication": "2021-09-02",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_assurances_efi_30-06-2021.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "358587014",
+    "resultat_net": "8504099",
+    "total_bilan": "1359167590",
+    "primes_emises": "194122201",
+    "resultat_technique": "-5279724"
+   },
+   "date_collecte": "2026-12-09T20:49:22Z"
   },
   {
    "company_id": 2,
@@ -1923,9 +2057,15 @@
    "periode": "30/06",
    "date_publication": "2021-09-01",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_maghrebia_efi_indiv_30_06_2021.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "90336599",
+    "resultat_net": "14012433",
+    "total_bilan": "440842113",
+    "primes_emises": "114292292",
+    "resultat_technique": "15987155"
+   },
+   "date_collecte": "2026-12-09T20:49:33Z"
   },
   {
    "company_id": 1,
@@ -1935,9 +2075,9 @@
    "periode": "30/06",
    "date_publication": "2021-08-30",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/astree_efi300621.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:49:41Z"
   },
   {
    "company_id": 3,
@@ -1947,9 +2087,14 @@
    "periode": "30/06",
    "date_publication": "2021-08-25",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efi300621.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "207884236",
+    "resultat_net": "12906747",
+    "total_bilan": "919838071",
+    "resultat_technique": "5216217"
+   },
+   "date_collecte": "2026-12-09T20:49:51Z"
   },
   {
    "company_id": 13,
@@ -2261,9 +2406,9 @@
    "periode": "30/06",
    "date_publication": "2020-09-17",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300620.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:50:01Z"
   },
   {
    "company_id": 5,
@@ -2273,9 +2418,14 @@
    "periode": "30/06",
    "date_publication": "2020-09-01",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efi300620.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "349205355",
+    "resultat_net": "6273745",
+    "total_bilan": "1301058890",
+    "resultat_technique": "8932917"
+   },
+   "date_collecte": "2026-12-09T20:50:11Z"
   },
   {
    "company_id": 1,
@@ -2285,9 +2435,15 @@
    "periode": "30/06",
    "date_publication": "2020-08-28",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/astree_efi300620.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "127812392",
+    "resultat_net": "12620915",
+    "total_bilan": "674286757",
+    "primes_emises": "109734745",
+    "resultat_technique": "18790660"
+   },
+   "date_collecte": "2026-12-09T20:50:21Z"
   },
   {
    "company_id": 3,
@@ -2297,9 +2453,14 @@
    "periode": "30/06",
    "date_publication": "2020-08-25",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efi300620.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "200908739",
+    "resultat_net": "10388992",
+    "total_bilan": "791428995",
+    "resultat_technique": "5565833"
+   },
+   "date_collecte": "2026-12-09T20:50:32Z"
   },
   {
    "company_id": 24,
@@ -2548,9 +2709,9 @@
    "periode": "30/06",
    "date_publication": "2019-09-03",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/bh_assurance_efi300619.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:50:41Z"
   },
   {
    "company_id": 3,
@@ -2560,9 +2721,14 @@
    "periode": "30/06",
    "date_publication": "2019-08-30",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_efi300619_0.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "189541852",
+    "resultat_net": "6104637",
+    "total_bilan": "735796204",
+    "resultat_technique": "1588625"
+   },
+   "date_collecte": "2026-12-09T20:50:51Z"
   },
   {
    "company_id": 5,
@@ -2572,9 +2738,15 @@
    "periode": "30/06",
    "date_publication": "2019-08-29",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efi300619.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "335813612",
+    "resultat_net": "9291463",
+    "total_bilan": "1233597658",
+    "primes_emises": "207267505",
+    "resultat_technique": "1969672"
+   },
+   "date_collecte": "2026-12-09T20:51:11Z"
   },
   {
    "company_id": 1,
@@ -2584,9 +2756,15 @@
    "periode": "30/06",
    "date_publication": "2019-08-29",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_efi300619.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "112535403",
+    "resultat_net": "44029279",
+    "total_bilan": "589819856",
+    "primes_emises": "104177028",
+    "resultat_technique": "35521157"
+   },
+   "date_collecte": "2026-12-09T20:51:01Z"
   },
   {
    "company_id": 8,
@@ -2851,9 +3029,9 @@
    "periode": "30/06",
    "date_publication": "2018-09-03",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_salim_efi300618.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:51:21Z"
   },
   {
    "company_id": 5,
@@ -2863,9 +3041,15 @@
    "periode": "30/06",
    "date_publication": "2018-08-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efi300618.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "325001249",
+    "resultat_net": "9014919",
+    "total_bilan": "1188357138",
+    "primes_emises": "205013144",
+    "resultat_technique": "966455"
+   },
+   "date_collecte": "2026-12-09T20:51:41Z"
   },
   {
    "company_id": 1,
@@ -2875,9 +3059,9 @@
    "periode": "30/06",
    "date_publication": "2018-08-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_efi300618.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:51:31Z"
   },
   {
    "company_id": 3,
@@ -2887,9 +3071,14 @@
    "periode": "30/06",
    "date_publication": "2018-08-30",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_efi300618.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "183750402",
+    "resultat_net": "15179573",
+    "total_bilan": "629664025",
+    "resultat_technique": "9099906"
+   },
+   "date_collecte": "2026-12-09T20:51:51Z"
   },
   {
    "company_id": 8,
@@ -3126,9 +3315,15 @@
    "periode": "30/06",
    "date_publication": "2017-09-05",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_salim_efi300617.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "42587491",
+    "resultat_net": "3202144",
+    "total_bilan": "235345566",
+    "primes_emises": "49751511",
+    "resultat_technique": "3903669"
+   },
+   "date_collecte": "2026-12-09T20:52:01Z"
   },
   {
    "company_id": 5,
@@ -3138,9 +3333,9 @@
    "periode": "30/06",
    "date_publication": "2017-09-04",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efi300617.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:52:11Z"
   },
   {
    "company_id": 3,
@@ -3150,9 +3345,13 @@
    "periode": "30/06",
    "date_publication": "2017-08-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_efi300617.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "181271913",
+    "total_bilan": "566430223",
+    "resultat_technique": "4836486"
+   },
+   "date_collecte": "2026-12-09T20:52:21Z"
   },
   {
    "company_id": 1,
@@ -3162,9 +3361,15 @@
    "periode": "30/06",
    "date_publication": "2017-08-29",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_efi300617.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "101586824",
+    "resultat_net": "10876139",
+    "total_bilan": "448459584",
+    "primes_emises": "90494677",
+    "resultat_technique": "13604938"
+   },
+   "date_collecte": "2026-12-09T20:52:31Z"
   },
   {
    "company_id": 12,
@@ -3409,9 +3614,15 @@
    "periode": "30/06",
    "date_publication": "2016-09-02",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/salim_efi300616.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "40122260",
+    "resultat_net": "3157911",
+    "total_bilan": "206928046",
+    "primes_emises": "38068591",
+    "resultat_technique": "4270960"
+   },
+   "date_collecte": "2026-12-09T20:52:41Z"
   },
   {
    "company_id": 5,
@@ -3421,9 +3632,9 @@
    "periode": "30/06",
    "date_publication": "2016-08-30",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efi300616.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:52:51Z"
   },
   {
    "company_id": 3,
@@ -3433,9 +3644,13 @@
    "periode": "30/06",
    "date_publication": "2016-08-19",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_efi300616.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "175603969",
+    "total_bilan": "558652702",
+    "resultat_technique": "1900521"
+   },
+   "date_collecte": "2026-12-09T20:53:11Z"
   },
   {
    "company_id": 1,
@@ -3445,9 +3660,9 @@
    "periode": "30/06",
    "date_publication": "2016-08-19",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_efi300616.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:53:01Z"
   },
   {
    "company_id": 12,
@@ -3701,9 +3916,9 @@
    "periode": "30/06",
    "date_publication": "2015-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300615.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:53:41Z"
   },
   {
    "company_id": 4,
@@ -3713,9 +3928,15 @@
    "periode": "30/06",
    "date_publication": "2015-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCES_SALIM_EFI300615.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "36725144",
+    "resultat_net": "2920569",
+    "total_bilan": "190318276",
+    "primes_emises": "30797453",
+    "resultat_technique": "4282080"
+   },
+   "date_collecte": "2026-12-09T20:53:31Z"
   },
   {
    "company_id": 3,
@@ -3725,9 +3946,13 @@
    "periode": "30/06",
    "date_publication": "2015-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNIS_RE_EFI300615.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "171333117",
+    "total_bilan": "491232136",
+    "resultat_technique": "4820217"
+   },
+   "date_collecte": "2026-12-09T20:53:51Z"
   },
   {
    "company_id": 1,
@@ -3737,9 +3962,9 @@
    "periode": "30/06",
    "date_publication": "2015-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300615.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:53:21Z"
   },
   {
    "company_id": 25,
@@ -3920,9 +4145,14 @@
    "periode": "30/06",
    "date_publication": "2014-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300614.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "245667286",
+    "resultat_net": "13253738",
+    "total_bilan": "884262275",
+    "resultat_technique": "12623789"
+   },
+   "date_collecte": "2026-12-09T20:54:21Z"
   },
   {
    "company_id": 4,
@@ -3944,9 +4174,9 @@
    "periode": "30/06",
    "date_publication": "2014-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCES_SALIM_EFI300614.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:54:11Z"
   },
   {
    "company_id": 3,
@@ -3968,9 +4198,9 @@
    "periode": "30/06",
    "date_publication": "2014-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNIS_RE_EFI300614.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:54:31Z"
   },
   {
    "company_id": 2,
@@ -4010,9 +4240,15 @@
    "periode": "30/06",
    "date_publication": "2014-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300614.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "87084473",
+    "resultat_net": "9284824",
+    "total_bilan": "422209010",
+    "primes_emises": "73637417",
+    "resultat_technique": "10148651"
+   },
+   "date_collecte": "2026-12-09T20:54:01Z"
   },
   {
    "company_id": 25,
@@ -4128,9 +4364,9 @@
    "periode": "30/06",
    "date_publication": "2013-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300613.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:55:01Z"
   },
   {
    "company_id": 4,
@@ -4158,9 +4394,15 @@
    "periode": "30/06",
    "date_publication": "2013-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/SALIM_EFI300613.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "32429407",
+    "resultat_net": "1519851",
+    "total_bilan": "158434593",
+    "primes_emises": "22418644",
+    "resultat_technique": "2684885"
+   },
+   "date_collecte": "2026-12-09T20:54:51Z"
   },
   {
    "company_id": 3,
@@ -4182,9 +4424,13 @@
    "periode": "30/06",
    "date_publication": "2013-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNIS_RE_EFI300613.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "126132295",
+    "total_bilan": "439362330",
+    "resultat_technique": "1546566"
+   },
+   "date_collecte": "2026-12-09T20:55:11Z"
   },
   {
    "company_id": 2,
@@ -4224,9 +4470,15 @@
    "periode": "30/06",
    "date_publication": "2013-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300613.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "82281832",
+    "resultat_net": "8856087",
+    "total_bilan": "421770620",
+    "primes_emises": "66899054",
+    "resultat_technique": "10188927"
+   },
+   "date_collecte": "2026-12-09T20:54:41Z"
   },
   {
    "company_id": 25,
@@ -4375,9 +4627,9 @@
    "periode": "30/06",
    "date_publication": "2012-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300612.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:55:41Z"
   },
   {
    "company_id": 4,
@@ -4399,9 +4651,11 @@
    "periode": "30/06",
    "date_publication": "2012-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCES_SALIM_EFI300612.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "resultat_net": "2092526.333"
+   },
+   "date_collecte": "2026-12-09T20:55:31Z"
   },
   {
    "company_id": 3,
@@ -4427,9 +4681,9 @@
    "periode": "30/06",
    "date_publication": "2012-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNIS_RE_EFI300612.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:55:51Z"
   },
   {
    "company_id": 2,
@@ -4469,9 +4723,15 @@
    "periode": "30/06",
    "date_publication": "2012-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300612.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "77684148",
+    "resultat_net": "9221087",
+    "total_bilan": "348291412",
+    "primes_emises": "64061800",
+    "resultat_technique": "10916173"
+   },
+   "date_collecte": "2026-12-09T20:55:21Z"
   },
   {
    "company_id": 25,
@@ -4596,9 +4856,9 @@
    "periode": "30/06",
    "date_publication": "2011-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300611.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:56:21Z"
   },
   {
    "company_id": 4,
@@ -4626,9 +4886,13 @@
    "periode": "30/06",
    "date_publication": "2011-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/SALIM_EFI300611.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "28557790.886",
+    "resultat_net": "1203553.813",
+    "primes_emises": "21538217.533"
+   },
+   "date_collecte": "2026-12-09T20:56:11Z"
   },
   {
    "company_id": 3,
@@ -4655,9 +4919,14 @@
    "periode": "30/06",
    "date_publication": "2011-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Tunis_Re_EFI300611.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "66192453",
+    "total_bilan": "373462923",
+    "primes_emises": "31261122",
+    "resultat_technique": "92184"
+   },
+   "date_collecte": "2026-12-09T20:56:31Z"
   },
   {
    "company_id": 2,
@@ -4697,9 +4966,15 @@
    "periode": "30/06",
    "date_publication": "2011-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300611.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "70866010",
+    "resultat_net": "9796215",
+    "total_bilan": "312449689",
+    "primes_emises": "60558523",
+    "resultat_technique": "11118848"
+   },
+   "date_collecte": "2026-12-09T20:56:01Z"
   },
   {
    "company_id": 25,
@@ -4757,9 +5032,9 @@
    "periode": "30/06",
    "date_publication": "2010-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300610.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:57:01Z"
   },
   {
    "company_id": 4,
@@ -4769,9 +5044,12 @@
    "periode": "30/06",
    "date_publication": "2010-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/SALIM_EFI300610.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "26664127",
+    "resultat_net": "2017913"
+   },
+   "date_collecte": "2026-12-09T20:56:51Z"
   },
   {
    "company_id": 3,
@@ -4781,9 +5059,14 @@
    "periode": "30/06",
    "date_publication": "2010-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Tunis_Re_EFI300610.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "65085888",
+    "total_bilan": "284341978",
+    "primes_emises": "27213767",
+    "resultat_technique": "2033966"
+   },
+   "date_collecte": "2026-12-09T20:57:11Z"
   },
   {
    "company_id": 2,
@@ -4805,9 +5088,15 @@
    "periode": "30/06",
    "date_publication": "2010-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300610.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "61175441",
+    "resultat_net": "9710283",
+    "total_bilan": "285705360",
+    "primes_emises": "54656207",
+    "resultat_technique": "9397168"
+   },
+   "date_collecte": "2026-12-09T20:56:41Z"
   },
   {
    "company_id": 25,
@@ -4937,9 +5226,9 @@
    "periode": "30/06",
    "date_publication": "2009-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300609.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:57:31Z"
   },
   {
    "company_id": 4,
@@ -5012,9 +5301,14 @@
    "periode": "30/06",
    "date_publication": "2009-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300609.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "53396364",
+    "resultat_net": "6362287",
+    "total_bilan": "248551336",
+    "resultat_technique": "7295006"
+   },
+   "date_collecte": "2026-12-09T20:57:21Z"
   },
   {
    "company_id": 25,
@@ -5119,9 +5413,9 @@
    "periode": "30/06",
    "date_publication": "2008-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300608.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:57:51Z"
   },
   {
    "company_id": 4,
@@ -5192,9 +5486,15 @@
    "periode": "30/06",
    "date_publication": "2008-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300608.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "45689718",
+    "resultat_net": "6257103",
+    "total_bilan": "226691919",
+    "primes_emises": "8742546",
+    "resultat_technique": "213765"
+   },
+   "date_collecte": "2026-12-09T20:57:41Z"
   },
   {
    "company_id": 12,
@@ -5258,9 +5558,9 @@
    "periode": "30/06",
    "date_publication": "2007-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300607.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:58:11Z"
   },
   {
    "company_id": 4,
@@ -5328,9 +5628,14 @@
    "periode": "30/06",
    "date_publication": "2007-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300607.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "39087085",
+    "resultat_net": "5090903",
+    "total_bilan": "200901420",
+    "resultat_technique": "4532294"
+   },
+   "date_collecte": "2026-12-09T20:58:01Z"
   },
   {
    "company_id": 12,
@@ -5376,9 +5681,9 @@
    "periode": "30/06",
    "date_publication": "2006-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_EFI3006_2006.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:58:31Z"
   },
   {
    "company_id": 3,
@@ -5427,9 +5732,9 @@
    "periode": "30/06",
    "date_publication": "2006-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Astree_EFI3006_2006.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:58:21Z"
   },
   {
    "company_id": 12,
@@ -5493,9 +5798,9 @@
    "periode": "30/06",
    "date_publication": "2005-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI3006_2005.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:58:51Z"
   },
   {
    "company_id": 4,
@@ -5548,9 +5853,9 @@
    "periode": "30/06",
    "date_publication": "2005-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI3006_2005.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:58:41Z"
   },
   {
    "company_id": 25,
@@ -5612,9 +5917,9 @@
    "periode": "30/06",
    "date_publication": "2004-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI3006_2004.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:59:11Z"
   },
   {
    "company_id": 2,
@@ -5654,9 +5959,9 @@
    "periode": "30/06",
    "date_publication": "2004-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Astree_EFI3006_2004.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:59:01Z"
   },
   {
    "company_id": 25,
@@ -5729,9 +6034,9 @@
    "periode": "30/06",
    "date_publication": "2003-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI3006_2003.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:59:31Z"
   },
   {
    "company_id": 4,
@@ -5816,9 +6121,9 @@
    "periode": "30/06",
    "date_publication": "2003-12-31",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI3006_2003.pdf",
-   "statut": "non_repris",
+   "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "date_collecte": "2026-12-09T20:59:21Z"
   },
   {
    "company_id": 17,
@@ -5892,9 +6197,15 @@
    "periode": "30/06",
    "date_publication": "2022-09-02",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efi300622.pdf",
-   "statut": "non_repris",
-   "chiffres": {},
-   "date_collecte": "2026-12-09T19:19:22Z"
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "370960543",
+    "resultat_net": "12853529",
+    "total_bilan": "1395395252",
+    "primes_emises": "203978600",
+    "resultat_technique": "-4173108"
+   },
+   "date_collecte": "2026-12-09T20:48:31Z"
   }
  ],
  "indicateurs_trimestriels": [
