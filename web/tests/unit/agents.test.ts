@@ -40,3 +40,13 @@ describe("agents d'assurance par gouvernorat", () => {
     expect(classFill(1, 1)).toContain("100%");
   });
 });
+
+describe("densité d'agents", () => {
+  it("agents pour 100 000 habitants, arrondi au dixième", async () => {
+    const { density, classLabels } = await import("@/lib/agents");
+    expect(density(321, 1_075_306)).toBe(29.9);
+    expect(density(0, 1000)).toBe(0);
+    expect(density(5, undefined)).toBeNull();
+    expect(classLabels([2.4, 5.1, 9], 0.1)).toEqual(["0.1–2.4", "2.5–5.1", "5.2–9"]);
+  });
+});

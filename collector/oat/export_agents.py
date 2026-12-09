@@ -4,9 +4,11 @@ signalés, pour que la page dise toujours de quel exercice viennent les chiffres
 
 from __future__ import annotations
 
+import json
 import re
 from typing import Any
 
+from oat import config
 from oat.db import Store
 from oat.gouvernorats import GOUVERNORATS
 
@@ -27,6 +29,7 @@ def build_agents(store: Store) -> dict[str, Any]:
     latest = exercices[0]
     return {
         **latest,
+        "population": population(),
         "historique": historique,
         "rapports_non_lus": sorted((r for r in reports if r["annee"] > annee), key=lambda x: -x["annee"]),
         # tous les exercices lus, du plus récent au plus ancien (le premier est aussi repris à la racine)
@@ -57,3 +60,16 @@ def _exercice(store: Store, annee: int) -> dict[str, Any]:
                          for c, (fr, ar, _) in GOUVERNORATS.items()],
         "societes": sorted(societes.values(), key=lambda s: (-s["total"], s["nom_publie"])),
     }
+
+
+def population() -> dict[str, Any] | None:
+    """Population par gouvernorat (INS, RGPH 2024), pour la densité d'agents : fichier de référence vérifié
+    (data/reference), contrôlé à nouveau ici (24 gouvernorats, somme égale au total annoncé)."""
+    path = config.DATA_DIR / "reference" / "population_2024.json"
+    if not path.exists():
+        return None
+    ref = json.loads(path.read_text("utf-8"))
+    pop = ref["population"]
+    if sorted(pop) != sorted(GOUVERNORATS) or sum(pop.values()) != 11_972_169:
+        raise ValueError("population de référence incohérente (24 gouvernorats, total 11 972 169)")
+    return {k: ref[k] for k in ("source", "url", "page", "date_reference", "verifie_le")} | {"valeurs": pop}

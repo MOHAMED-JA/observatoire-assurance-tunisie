@@ -236,3 +236,10 @@ def test_company_name_printed_in_two_blocks() -> None:
     assert _name_first([Token("STAR", 10), *nums]) == [Token("STAR", 10), *nums]
     assert _name_first(nums) is None                                   # pas de nom
     assert _name_first([Token("DISTRIBUTION", 1), Token("DES", 2)]) is None
+
+
+def test_population_reference_for_density() -> None:
+    from oat.export_agents import population
+    pop = population()
+    assert pop is not None and pop["valeurs"]["TN-11"] == 1_075_306 and pop["valeurs"]["TN-61"] == 1_047_468
+    assert sum(pop["valeurs"].values()) == 11_972_169 and pop["url"].startswith("https://www.ins.tn/")

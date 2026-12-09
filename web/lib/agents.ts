@@ -32,12 +32,19 @@ export function classOf(value: number, breaks: number[]): number {
   return (i === -1 ? breaks.length - 1 : i) + 1;
 }
 
-/** Libellés des classes : « 1–5 », « 6–10 », … */
-export function classLabels(breaks: number[]): string[] {
+/** Libellés des classes : « 1–5 », « 6–10 », … ; avec un pas décimal (densité) : « 2,1–5,4 », « 5,5–9,0 ». */
+export function classLabels(breaks: number[], step = 1, fmt: (v: number) => string = String): string[] {
+  const first = step === 1 ? 1 : step;
   return breaks.map((b, i) => {
-    const lo = i === 0 ? 1 : breaks[i - 1]! + 1;
-    return lo === b ? String(b) : `${lo}–${b}`;
+    const lo = i === 0 ? Math.min(first, b) : Math.round((breaks[i - 1]! + step) * 10) / 10;
+    return lo === b ? fmt(b) : `${fmt(lo)}–${fmt(b)}`;
   });
+}
+
+/** Agents pour 100 000 habitants, arrondi au dixième ; null sans population connue. */
+export function density(agents: number, population: number | undefined): number | null {
+  if (!population) return null;
+  return Math.round((agents * 1e6) / population) / 10;
 }
 
 /** Teinte de la classe i sur n (même teinte, du clair au foncé ; s'adapte au thème). */

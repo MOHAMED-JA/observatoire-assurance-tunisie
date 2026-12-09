@@ -194,6 +194,8 @@ export interface Agents {
   rapports_non_lus: { annee: number; url: string }[];
   /** tous les exercices lus, du plus récent au plus ancien */
   exercices?: AgentsYear[];
+  /** population par gouvernorat (INS, RGPH 2024), pour la densité */
+  population?: { source: string; url: string; page: number; date_reference: string; verifie_le: string; valeurs: Record<string, number> } | null;
 }
 
 /** Cadre législatif et réglementaire (reglementation.json) */

@@ -6,7 +6,7 @@ import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { CompanyLogo } from "./company-logo";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Select } from "./ui/select";
-import { GRAND_TUNIS, classBreaks, classFill, classLabels, classOf, valuesFor } from "@/lib/agents";
+import { GRAND_TUNIS, classBreaks, classFill, classLabels, classOf, density, valuesFor } from "@/lib/agents";
 import { fmtNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import geo from "@/lib/tunisia-map.json";
@@ -23,10 +23,16 @@ const LABEL_SHIFT: Record<string, [number, number]> = { "TN-52": [14, -4], "TN-5
 
 const num = (v: number, locale: Locale) => fmtNumber(v, locale, 0) ?? String(v);
 
-export function AgentsExplorer({ locale, data, companies, years = [], onYear }: {
+export type AgentsMeasure = "count" | "density";
+
+export function AgentsExplorer({ locale, data, companies, years = [], onYear, measure = "count", onMeasure, population, toolbar }: {
   locale: Locale; data: Required<Agents> & { annee: number }; companies: AgentsCompanyRef[];
   /** exercices disponibles (sélecteur affiché s'il y en a plusieurs) */
   years?: number[]; onYear?: (year: number) => void;
+  /** couleurs de la carte et classement : nombre d'agents, ou agents pour 100 000 habitants */
+  measure?: AgentsMeasure; onMeasure?: (m: AgentsMeasure) => void;
+  population?: Record<string, number>;
+  toolbar?: React.ReactNode;
 }) {
   const d = getDict(locale);
   const a = d.agents;
@@ -40,9 +46,13 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear }: 
 
   const values = useMemo(() => valuesFor(data.societes, societe), [data.societes, societe]);
   const total = Object.values(values).reduce((x, y) => x + y, 0);
-  const breaks = classBreaks(Object.values(values));
-  const labels = classLabels(breaks);
-  const ranked = data.gouvernorats.map((g) => ({ code: g.code, n: values[g.code] ?? 0 })).sort((x, y) => y.n - x.n);
+  const dens = measure === "density" && population !== undefined;
+  // valeur représentée (couleur, classement) : nombre, ou densité pour 100 000 habitants
+  const metric = (code: string) => (dens ? density(values[code] ?? 0, population[code]) ?? 0 : values[code] ?? 0);
+  const fmtMetric = (v: number) => (dens ? fmtNumber(v, locale, 1) ?? String(v) : num(v, locale));
+  const breaks = classBreaks(data.gouvernorats.map((g) => metric(g.code)));
+  const labels = classLabels(breaks, dens ? 0.1 : 1, fmtMetric);
+  const ranked = data.gouvernorats.map((g) => ({ code: g.code, n: metric(g.code) })).sort((x, y) => y.n - x.n);
   const covered = ranked.filter((g) => g.n > 0).length;
   const gt = GRAND_TUNIS.reduce((s, c) => s + (values[c] ?? 0), 0);
   const top = ranked[0];
@@ -63,8 +73,8 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear }: 
   const renderMap = (p: Projection, hide: string[], font: number) => (
     <>
       {p.shapes.map((s) => {
-        const n = values[s.code] ?? 0;
-        const label = `${govName.get(s.code)} : ${agentsText(n)}`;
+        const n = metric(s.code);
+        const label = `${govName.get(s.code)} : ${agentsText(values[s.code] ?? 0)}${dens ? ` (${t(a.perPop, { v: fmtMetric(n) })})` : ""}`;
         return (
           <path key={s.code} d={s.d} data-code={s.code} data-value={n} role="button" tabIndex={0} aria-label={label}
             aria-pressed={gov === s.code}
@@ -124,6 +134,22 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear }: 
         <p className="text-sm text-ink-2 sm:pb-2.5">{t(a.reportYear, { year: String(data.annee) })}</p>
       </div>
 
+      {(population || toolbar) && (
+        <div className="flex flex-wrap items-center gap-3">
+          {population && onMeasure && (
+            <div role="radiogroup" aria-label={a.measure} className="inline-flex rounded-xl border border-line bg-surface p-1" data-testid="agents-measure">
+              {(["count", "density"] as const).map((m) => (
+                <button key={m} type="button" role="radio" aria-checked={measure === m} onClick={() => onMeasure(m)}
+                  className={cn("h-8 rounded-lg px-3 text-sm transition-colors cursor-pointer", measure === m ? "bg-accent text-accent-ink font-medium" : "text-ink-2 hover:text-ink")}>
+                  {m === "count" ? a.measureCount : a.measureDensity}
+                </button>
+              ))}
+            </div>
+          )}
+          {toolbar}
+        </div>
+      )}
+
       {current && (
         <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface p-3 shadow-panel">
           {current.company_id !== null && byId.get(current.company_id) && (
@@ -181,11 +207,12 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear }: 
                 style={{ left: tip.left, top: tip.top - 6 }} data-testid="agents-tip">
                 <p className="font-semibold text-ink">{govName.get(tip.code)}</p>
                 <p className="tabular text-ink-2">{agentsText(values[tip.code] ?? 0)} · {share(values[tip.code] ?? 0)}</p>
+                {dens && <p className="tabular text-ink-2">{t(a.perPop, { v: fmtMetric(metric(tip.code)) })}</p>}
               </div>
             )}
           </div>
           <div className="mt-4" aria-label={a.legend} role="group">
-            <p className="mb-2 text-xs font-medium text-ink-2">{a.legend}</p>
+            <p className="mb-2 text-xs font-medium text-ink-2">{dens ? a.legendDensity : a.legend}</p>
             <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-ink-2" data-testid="agents-legend">
               <li className="flex items-center gap-1.5">
                 <span aria-hidden className="size-3.5 rounded ring-1 ring-line" style={{ background: classFill(0, breaks.length) }} />{a.none}
@@ -210,6 +237,9 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear }: 
                 <MapPin size={18} aria-hidden className="text-accent" />{govName.get(gov)}
               </h2>
               <p className="tabular mt-1 text-sm text-ink-2">{agentsText(values[gov] ?? 0)} · {share(values[gov] ?? 0)}</p>
+              {population?.[gov] !== undefined && (
+                <p className="tabular mt-0.5 text-sm text-ink-2">{t(a.perPop, { v: fmtNumber(density(values[gov] ?? 0, population[gov]) ?? 0, locale, 1) ?? "" })} · {t(a.inhabitants, { n: num(population[gov]!, locale) })}</p>
+              )}
               <h3 className="mt-5 text-sm font-medium text-ink-2">{t(a.byCompany, { gov: govName.get(gov) ?? "" })}</h3>
               {govCompanies.length ? (
                 <ol className="mt-2 space-y-1.5">
@@ -231,7 +261,7 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear }: 
             </div>
           ) : (
             <div>
-              <h2 className="text-lg font-semibold">{a.ranking}</h2>
+              <h2 className="text-lg font-semibold">{dens ? a.rankingDensity : a.ranking}</h2>
               <ol className="mt-3 space-y-0.5" data-testid="agents-ranking">
                 {ranked.map((g, i) => (
                   <li key={g.code}>
@@ -240,7 +270,7 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear }: 
                       <span className="tabular text-xs text-ink-2">{i + 1}</span>
                       <span className="truncate">{govName.get(g.code)}</span>
                       <span aria-hidden className="h-2 rounded-full" style={{ width: `${(100 * g.n) / maxRank}%`, background: classFill(classOf(g.n, breaks), breaks.length) }} />
-                      <span className="tabular font-medium">{num(g.n, locale)}</span>
+                      <span className="tabular font-medium">{fmtMetric(g.n)}</span>
                     </button>
                   </li>
                 ))}
