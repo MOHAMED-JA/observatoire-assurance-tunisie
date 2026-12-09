@@ -9,7 +9,7 @@ const fr = {
   skip: "Aller au contenu",
   nav: {
     home: "Accueil", market: "Marché", companies: "Compagnies", compare: "Comparateur", analysis: "Analyse financière", agents: "Agents", regulation: "Réglementation", stock: "Bourse",
-    rates: "Taux et macro", news: "Veille", method: "Méthodologie", sources: "Sources", legal: "Mentions légales",
+    rates: "Taux et macro", news: "Veille", updates: "Nouveautés", dashboards: "Tableaux de bord", assistant: "Assistant", more: "Plus", method: "Méthodologie", sources: "Sources", legal: "Mentions légales",
   },
   menu: "Menu",
   language: "العربية",
@@ -355,6 +355,10 @@ const fr = {
   },
   ui: {
     flag: "Drapeau de la Tunisie",
+    shareView: "Partager cette vue",
+    linkCopied: "Lien copié",
+    downloadPng: "Image PNG",
+    installApp: "Installer l'application (consultation hors connexion)",
     search: "Rechercher",
     searchPlaceholder: "Une page, une société…",
     searchEmpty: "Aucun résultat pour « {q} ».",
@@ -445,7 +449,7 @@ const ar: Dict = {
   skip: "الانتقال إلى المحتوى",
   nav: {
     home: "الرئيسية", market: "السوق", companies: "الشركات", compare: "المقارنة", analysis: "التحليل المالي", agents: "الوكلاء", regulation: "التشريع", stock: "البورصة",
-    rates: "النسب والاقتصاد", news: "الرصد", method: "المنهجية", sources: "المصادر", legal: "البيانات القانونية",
+    rates: "النسب والاقتصاد", news: "الرصد", updates: "المستجدات", dashboards: "لوحات القيادة", assistant: "المساعد", more: "المزيد", method: "المنهجية", sources: "المصادر", legal: "البيانات القانونية",
   },
   menu: "القائمة",
   language: "Français",
@@ -791,6 +795,10 @@ const ar: Dict = {
   },
   ui: {
     flag: "علم تونس",
+    shareView: "مشاركة هذا العرض",
+    linkCopied: "تم نسخ الرابط",
+    downloadPng: "صورة PNG",
+    installApp: "تثبيت التطبيق (التصفح دون اتصال)",
     search: "بحث",
     searchPlaceholder: "صفحة أو شركة…",
     searchEmpty: "لا توجد نتائج لـ«{q}».",

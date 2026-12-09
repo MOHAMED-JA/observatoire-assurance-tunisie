@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Languages, Menu, Moon, Search, Sun, X } from "lucide-react";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { ChevronDown, Languages, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BrandMark } from "./brand";
 import { CommandPalette, type PaletteCompany } from "./command-palette";
+import { InstallButton } from "./pwa";
 import type { Locale } from "@/lib/format";
 import type { Dict } from "@/lib/i18n";
-import { NAV, PATHS } from "@/lib/nav";
+import { NAV, NAV_MORE, PATHS } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 function toggleTheme() {
@@ -72,7 +73,12 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
           <span className="sr-only font-display text-[15px] font-medium leading-tight tracking-tight sm:not-sr-only xl:sr-only">{d.site}</span>
           <span aria-hidden className="min-w-0 font-display text-sm font-medium leading-tight tracking-tight sm:hidden">{d.siteShort}</span>
         </Link>
-        <nav aria-label={d.menu} className="ms-7 hidden items-center gap-0.5 xl:flex">{NAV.map((k) => link(k))}</nav>
+        <nav aria-label={d.menu} className="ms-7 hidden items-center gap-0.5 xl:flex">
+          {NAV.filter((k) => !NAV_MORE.includes(k)).map((k) => link(k))}
+          <MoreMenu label={d.nav.more} active={NAV_MORE.some(isActive)} key={pathname}>
+            {NAV_MORE.map((k) => link(k, true))}
+          </MoreMenu>
+        </nav>
         <div className="ms-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
           <button type="button" onClick={() => setPaletteOpen(true)} data-testid="search-open"
             className="hidden h-9 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface px-3 text-sm text-ink-2 transition-colors hover:border-accent hover:text-ink md:inline-flex cursor-pointer">
@@ -87,6 +93,7 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
             className="inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 text-sm hover:bg-surface-2 sm:px-3" data-testid="lang-switch">
             <Languages size={16} aria-hidden /><span aria-hidden className="sm:hidden">{d.languageShort}</span><span className="sr-only sm:not-sr-only">{d.language}</span>
           </Link>
+          <InstallButton label={d.ui.installApp} />
           <button type="button" onClick={toggleTheme} aria-label={d.theme.toggle} title={d.theme.toggle}
             className="grid h-9 w-9 place-items-center rounded-full hover:bg-surface-2 cursor-pointer">
             <Moon size={16} className="dark:hidden" aria-hidden /><Sun size={16} className="hidden dark:block" aria-hidden />
@@ -108,5 +115,33 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
           d={{ nav: d.nav, ui: d.ui }} />
       )}
     </header>
+  );
+}
+
+/** Sous-menu « Plus » du grand écran : s'ouvre au clic, se ferme avec Échap ou un clic à l'extérieur. */
+function MoreMenu({ label, active, children }: { label: string; active: boolean; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); ref.current?.querySelector("button")?.focus(); } };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [open]);
+  return (
+    <div ref={ref} className="relative">
+      <button type="button" aria-expanded={open} aria-controls="menu-plus" onClick={() => setOpen((v) => !v)} data-testid="nav-more"
+        className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors cursor-pointer",
+          active ? "bg-accent-soft font-medium text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink")}>
+        {label}<ChevronDown size={14} aria-hidden className={cn("transition-transform", open && "rotate-180")} />
+      </button>
+      {open && (
+        <div id="menu-plus" className="pop-in absolute end-0 top-full z-50 mt-2 grid min-w-52 gap-0.5 rounded-xl border border-line bg-surface p-1.5 shadow-panel">
+          {children}
+        </div>
+      )}
+    </div>
   );
 }

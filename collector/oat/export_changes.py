@@ -53,7 +53,8 @@ def build_changes(store: Store) -> dict[str, Any]:
 
     marks = ",".join("?" * len(REVISED_CODES))
     revisions = [dict(r) for r in q(
-        f"""SELECT i.code AS indicateur, o.company_id, o.periode, old.valeur AS ancienne_valeur,
+        f"""SELECT i.code AS indicateur, i.libelle_fr, i.libelle_ar, i.unite, o.company_id, o.periode,
+                   old.valeur AS ancienne_valeur,
                    o.valeur AS nouvelle_valeur, old.url_document AS document_initial, o.url_document AS document,
                    o.date_publication AS date, o.source_id
             FROM observations old JOIN observations o ON o.id = old.remplace_par

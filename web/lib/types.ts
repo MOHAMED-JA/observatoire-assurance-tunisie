@@ -251,3 +251,46 @@ export interface Publications {
   etats_financiers: EfDocument[];
   indicateurs_trimestriels: TrimDocument[];
 }
+
+/** Journal des nouveautés (changes.json) : documents détectés et valeurs corrigées par un document plus récent. */
+export interface ChangeEvent {
+  type: "indicateurs" | "etats" | "etats_semestre" | "rapport" | "actualite";
+  company_id: number | null;
+  annee?: number | null;
+  trimestre?: number | null;
+  titre?: string;
+  url: string;
+  date: string | null;
+  date_collecte: string | null;
+  source_id: string;
+  lu?: boolean;
+}
+export interface Revision {
+  indicateur: string;
+  libelle_fr: string;
+  libelle_ar: string;
+  unite: string;
+  company_id: number;
+  periode: string;
+  ancienne_valeur: string;
+  nouvelle_valeur: string;
+  document_initial: string | null;
+  document: string | null;
+  date: string | null;
+  source_id: string;
+}
+export interface Changes { evenements: ChangeEvent[]; revisions: Revision[] }
+
+/** Rapports CGA / FTUSA dont le texte est extrait (rapports.json) ; le texte page par page est dans public/rapports. */
+export interface RapportTexte {
+  slug: string;
+  source_id: string;
+  titre: string;
+  annee: number;
+  url: string;
+  nb_pages: number;
+  lisible: boolean;
+  fichier: string | null;
+  synthese: { texte: string; page: number }[];
+  date_collecte: string | null;
+}
