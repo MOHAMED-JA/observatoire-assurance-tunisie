@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Bell, BellRing, Check, Copy, History, ListChecks, Rss, Star } from "lucide-react";
+import { ArrowUpRight, Bell, BellRing, History, ListChecks, Star } from "lucide-react";
+import { AlertsGuide } from "./alerts-guide";
 import { CompanyLogo } from "./company-logo";
 import { DataTable, type Column } from "./data-table";
 import { Select } from "./ui/select";
@@ -20,26 +21,11 @@ const TABS = ["journal", "revisions", "suivi"] as const;
 type Tab = (typeof TABS)[number];
 const ICONS = { journal: History, revisions: ListChecks, suivi: Star };
 const PAGE = 50;
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
-function FeedLink({ href, label, copy, copied }: { href: string; label: string; copy: string; copied: string }) {
-  const [done, setDone] = useState(false);
-  const abs = typeof window === "undefined" ? href : new URL(href, window.location.origin).href;
-  return (
-    <li className="flex flex-wrap items-center gap-2">
-      <Rss size={15} className="text-[var(--series-3)]" aria-hidden />
-      <a href={href} className="font-medium text-accent hover:underline" data-testid="feed-link">{label}</a>
-      <button type="button" className="inline-flex h-8 items-center gap-1 rounded-lg border border-line px-2 text-xs text-ink-2 hover:border-accent hover:text-ink cursor-pointer"
-        onClick={async () => { try { await navigator.clipboard.writeText(abs); setDone(true); setTimeout(() => setDone(false), 2000); } catch { /* refus */ } }}>
-        {done ? <Check size={13} aria-hidden /> : <Copy size={13} aria-hidden />}<span aria-live="polite">{done ? copied : copy}</span>
-      </button>
-    </li>
-  );
-}
 
 export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; data: Changes; companies: UpdatesCompany[] }) {
   const d = getDict(locale);
   const t = getPlusDict(locale).updates;
+  const a = getPlusDict(locale).alerts;
   const byId = useMemo(() => new Map(companies.map((c) => [c.id, c])), [companies]);
   const [tab, setTab] = useUrlState<Tab>("vue", "journal", oneOf(TABS));
   const [type, setType] = useUrlState("type", "all", (r) => (r in t.type ? r : undefined));
@@ -47,7 +33,6 @@ export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; d
   const [onlyMine, setOnlyMine] = useState(false);
   const [lastVisit, setLastVisit] = useState<string | null | undefined>(undefined);
   const [limit, setLimit] = useState(PAGE);
-  const [feedCompany, setFeedCompany] = useState<string>("");
 
   useEffect(() => {
     setFollowed(readFollowed());
@@ -107,6 +92,13 @@ export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; d
           {newCount ? <BellRing size={16} className="shrink-0 text-accent" aria-hidden /> : <Bell size={16} className="shrink-0" aria-hidden />}
           {banner}
         </p>
+      )}
+      {tab !== "suivi" && (
+        <a href="?vue=suivi#alertes" onClick={(e) => { e.preventDefault(); setTab("suivi"); setTimeout(() => document.getElementById("alertes")?.scrollIntoView({ behavior: "smooth" }), 50); }}
+          className="mb-5 flex items-center gap-3 rounded-2xl border border-accent bg-accent/8 px-4 py-3 text-sm text-ink hover:bg-accent/12" data-testid="alerts-cta">
+          <BellRing size={18} className="shrink-0 text-accent" aria-hidden />
+          <span><span className="font-medium">{a.cta}</span> <span className="text-ink-2">— {a.ctaHint}</span></span>
+        </a>
       )}
       <ViewTabs id="maj" bleed="-mx-4 px-4" label={t.tabsLabel} value={tab} locale={locale} onChange={setTab}
         options={TABS.map((v) => ({ value: v, label: t.tabs[v], icon: ICONS[v] }))} />
@@ -192,22 +184,7 @@ export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; d
             })}
           </ul>
 
-          <section className="mt-8 rounded-2xl border border-line bg-surface p-5" aria-labelledby="feeds-title">
-            <h2 id="feeds-title" className="font-display text-lg font-semibold">{t.feeds}</h2>
-            <p className="mt-1 max-w-3xl text-sm text-ink-2">{t.feedsHint}</p>
-            <ul className="mt-4 space-y-3">
-              <FeedLink href={`${BASE}/flux/${locale}.xml`} label={t.feedAll} copy={t.copy} copied={t.copied} />
-            </ul>
-            <div className="mt-4 flex flex-wrap items-end gap-3">
-              <Select id="feed-company" label={t.feedCompany} value={feedCompany} onChange={(e) => setFeedCompany(e.target.value)} className="w-72">
-                <option value="">—</option>
-                {withEvents.map((c) => <option key={c.id} value={String(c.id)}>{c.nom}</option>)}
-              </Select>
-              {feedCompany && (
-                <ul><FeedLink href={`${BASE}/flux/${locale}-${feedCompany}.xml`} label={byId.get(Number(feedCompany))?.nom ?? ""} copy={t.copy} copied={t.copied} /></ul>
-              )}
-            </div>
-          </section>
+          <AlertsGuide locale={locale} companies={withEvents.map((c) => ({ id: c.id, nom: c.nom }))} />
         </ViewPanel>
       )}
     </div>

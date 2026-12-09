@@ -681,8 +681,14 @@ test("nouveautés : journal sourcé, chiffres corrigés, suivi d'une société e
   await expect(page.getByTestId("maj-item").first().getByRole("link")).toHaveAttribute("href", first.url);
   await page.getByRole("tab", { name: "Chiffres corrigés" }).click();
   await expect(page).toHaveURL(/vue=revisions/);
-  if (changes.revisions.length) await expect(page.getByRole("link", { name: "nouveau" }).first()).toHaveAttribute("href", changes.revisions[0]!.document!);
-  await page.getByRole("tab", { name: "Mes sociétés" }).click();
+  if (changes.revisions.length) await expect(page.getByRole("link", { name: "nouveau", exact: true }).first()).toHaveAttribute("href", changes.revisions[0]!.document!);
+  // guide des alertes : un bouton mène aux 3 étapes, l'abonnement Feedly est prérempli
+  await page.getByTestId("alerts-cta").click();
+  await expect(page.getByTestId("alerts-guide")).toBeVisible();
+  await expect(page.getByTestId("alert-feedly")).toHaveAttribute("href", /feedly\.com\/i\/subscription\/feed%2F.*flux%2Ffr\.xml$/);
+  await page.locator("#alert-company").selectOption({ index: 1 });
+  await expect(page.getByTestId("alert-inoreader")).toHaveAttribute("href", /add_feed=.*flux%2Ffr-\d+\.xml$/);
+  await expect(page.getByRole("tab", { name: "Mes sociétés" })).toHaveAttribute("aria-selected", "true");
   await page.getByTestId("follow-toggle").first().click();
   await expect(page.getByTestId("follow-toggle").first()).toHaveAttribute("aria-pressed", "true");
   await axe(page);
