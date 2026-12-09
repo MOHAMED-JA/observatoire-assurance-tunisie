@@ -1,0 +1,1373 @@
+{
+ "rapports": [
+  {
+   "slug": "ftusa-2025",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2025",
+   "annee": 2025,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+   "nb_pages": 102,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2025.json",
+   "synthese": [
+    {
+     "page": 27,
+     "texte": "Résultat Technique Net: Le résultat technique net dégage un excédent de 419,690 MD en 2025 (9,94% des primes émises des affaires directes) contre un excédent de 337,969 MD en 2024 (8,88% des primes émises des affaires directes) et un excédent 269,764 MD en 2023 (7,87% des primes émises des affaires directes)."
+    },
+    {
+     "page": 32,
+     "texte": "Les primes En 2025, le chiffre d’affaires de Tunis Ré a atteint 243,176 MD contre 241,269 MD en 2024 et 222,533 MD en 2023 marquant ainsi une croissance de 1 %."
+    },
+    {
+     "page": 35,
+     "texte": "Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie nationale (total des primes émises par rapport au produit intérieur brut) est passé de 2,40% en 2023 et 2,45% en 2024 à 2,47 % en 2025 Taux de Pénétration en % 2,47% 2,45% 2,40% 2023 2024 2025 A.2."
+    },
+    {
+     "page": 41,
+     "texte": "Les Résultat aux bilans : Les bilans consolidés des entreprises d’assurances dégagent un résultat bénéficiaire de 404,295 MD en 2025 (9,57 % des primes émises) contre 319,165 MD en 2024 (8,36 % des primes émises) et un bénéfice de 277,321MD en 2023 (8,05 % des primes émises)."
+    },
+    {
+     "page": 44,
+     "texte": "Les primes En 2025, le chiffre d’affaires global du secteur des assurances s’élève à 4 242,598 MD contre 3 819,632 MD en 2024 et 3 445,888 MD en 2023 soit un taux de croissance de 11,07 % en 2025 contre 10,85 % en 2024 et 8,19 % en 2023."
+    },
+    {
+     "page": 44,
+     "texte": "Les primes émises en assurance non vie s’élèvent à 2 906,138 MD en 2025 contre 2 671,446 MD en 2024 et 2 490,870 MD en 2023, enregistrant une augmentation de 8,78 % par rapport à 2024, elles représentent 69,50 % du total des émissions contre 69,94 % en 2024 et 72,29 % en 2023."
+    },
+    {
+     "page": 48,
+     "texte": "Les Primes : En 2025, le montant des primes émises en assurance automobile s’élève à 1 658,818 MD contre 1 514,267 MD en 2024 et 1 405,827 MD en 2023, soit un taux de croissance de 9,55 % en 2025 contre 7,71 % en 2024 et 9,25% en 2023."
+    },
+    {
+     "page": 53,
+     "texte": "Les Primes : En 2025, le montant des primes émises en assurance groupe maladie s’élève à 640,962 MD contre 580,747 MD en 2024 et 529,647 MD en 2023, soit un taux de croissance de 10,37 % en 2025."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:29:31Z"
+  },
+  {
+   "slug": "cga-2024",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2024",
+   "annee": 2024,
+   "url": "https://drive.google.com/file/d/1p9lNuly9JRxA9sxxRVWWKWTK29LcbLMY/view?usp=sharing",
+   "nb_pages": 98,
+   "lisible": true,
+   "fichier": "rapports/cga-2024.json",
+   "synthese": [
+    {
+     "page": 36,
+     "texte": "V - L’activité technique et financière : Le résultat technique : La gestion de l’activité d’assurance directe en 2024 a dégagé pour l’ensemble du marché un résultat technique global bénéficiaire dépassant 338 MD, réalisé à raison de 149 MD par l'assurance vie et capitalisation et 189 MD par l'assurance non vie."
+    },
+    {
+     "page": 36,
+     "texte": "Les fonds propres : L'année 2024 a enregistré une mobilisation d’environ 2190 MD de fonds propres (en tenant compte des résultats reportés et sans tenir compte du résultat net de cette année) contre 2015 MD en 2023, soit un taux d’évolution important de 8,7% (contre 8,9% en 2023, 9% en 2022 et environ 18% en 2021)."
+    },
+    {
+     "page": 37,
+     "texte": "Comité Général des Assurances Rapport Annuel Les placements nets cumulés : En tant qu’investisseur institutionnel, les placements nets cumulés du secteur d'assurance ont marqué une croissance de 10,4% et ont atteint 10251 MD à la fin de l’année 2024 (contre environ 9289 MD l’année précédente)."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:29:48Z"
+  },
+  {
+   "slug": "ftusa-2024",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2024",
+   "annee": 2024,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2026/01/Rapport-FTUSA2024-version-finale.pdf",
+   "nb_pages": 102,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2024.json",
+   "synthese": [
+    {
+     "page": 27,
+     "texte": "Résultat Technique Net: Le résultat technique net dégage un excédent de 337,969 MD en 2024 (8,88% des primes émises des affaires directes) contre un excédent 269,764 MD en 2023 (7,87% des primes émises des affaires directes) et un excédent 213,575 MD en 2022 (6,74% des primes émises des affaires directes)."
+    },
+    {
+     "page": 32,
+     "texte": "Les primes En 2024, le chiffre d’affaires de Tunis Ré a atteint 241,269 MD contre 222,533 MD en 2023 et 195,339 MD en 2022 marquant ainsi une croissance de 8 %."
+    },
+    {
+     "page": 35,
+     "texte": "Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie nationale (total des primes émises par rapport au produit intérieur brut) est passé de 2,40% en 2022 et 2,45% en 2023 à 240 % en 2024."
+    },
+    {
+     "page": 41,
+     "texte": "Les Résultat aux bilans : Les bilans consolidés des entreprises d’assurances dégagent un résultat bénéficiaire de 319,165 MD en 2024 (8,36 % des primes émises) contre 277,321 MD en 2023 (8,05 % des primes émises) et un bénéfice de 259,738 MD en 2022 (8,15 % des primes émises)."
+    },
+    {
+     "page": 44,
+     "texte": "Les primes En 2024, le chiffre d’affaires global du secteur des assurances s’élève à 3 819, 632 MD contre 3 445,888 MD en 2023 et 3 184,955 MD en 2022 soit un taux de croissance de 1,85 % en 2024 contre 8,19 % en 2023 et 12,42 % en 2022."
+    },
+    {
+     "page": 44,
+     "texte": "Les primes émises en assurance non vie s’élèvent à 2 671,446 MD en 2024 contre 2 490,870 MD en 2023 et 2 281,770 MD en 2022 enregistrant une augmentation de 7,25 % par rapport à 2023, elles représentent 69,94 % du total des émissions contre 72,29 %en 2023 et 71,64 % en 2022."
+    },
+    {
+     "page": 48,
+     "texte": "Les Primes : En 2024, le montant des primes émises en assurance automobile s’élève à 1 514,267 MD contre 1 405,827 MD en 2023 et 1 286,798 MD en 2022, soit un taux de croissance de 7,71 % en 2024 contre 9,25% en 2023 et 7,26% en 2022."
+    },
+    {
+     "page": 53,
+     "texte": "Les Primes : En 2024, le montant des primes émises en assurance groupe maladie s’élève à 580,747 MD contre 529,647 MD en 2023 et 465,186 MD en 2022, soit un taux de croissance de 9,65 % en 2024."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:29:41Z"
+  },
+  {
+   "slug": "cga-2023",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2023",
+   "annee": 2023,
+   "url": "https://drive.google.com/file/d/1jcF5JJ219VNz1iGbqfjBIgx2VP6-CY9S/view?usp=sharing",
+   "nb_pages": 98,
+   "lisible": true,
+   "fichier": "rapports/cga-2023.json",
+   "synthese": [
+    {
+     "page": 36,
+     "texte": "Cette évolution à un rythme important a concerné notamment la catégorie d’assurance vie et capitalisation (soit 17,1% contre 19,2% en 2022, 15% en 2021 et 17,2% en 2020), et avec un degré de croissance moins notable pour la catégorie non vie (soit 8,9% contre 4,8% en 2022 (6,1% en 2021 et 3,6% en 2020)."
+    },
+    {
+     "page": 36,
+     "texte": "Pour leur part, le volume des provisions techniques constituées par la Compagnie Tunisienne de Réassurance Tunis-Ré a augmenté de 5,3% contre 3,7% l'année écoulée (après une légère baisse de 1,3% en 2021 et une évolution significative de 24,5% en 2020), et a atteint 454 MD contre 431 MD en 2022."
+    },
+    {
+     "page": 37,
+     "texte": "Automobile V - L’activité technique et financière : Le résultat technique : La gestion de l’activité d’assurance directe en 2023 a dégagé pour l’ensemble du marché un résultat technique global bénéficiaire de l’ordre de 259 MD, réalisé à raison de 147 MD par l'assurance vie et capitalisation et 112 MD par l'assurance non vie."
+    },
+    {
+     "page": 37,
+     "texte": "Les fonds propres : L'année 2023 a enregistré une mobilisation de plus d’environ 2015 MD de fonds propres (en tenant compte des résultats reportés et sans tenir compte du résultat net de cette année) contre 1849 MD en 2022, soit un taux d’évolution important de 8,9% (légèrement inférieure au taux de 9% enregistré l'année précédente)."
+    },
+    {
+     "page": 38,
+     "texte": "Les placements cumulés : En tant qu’investisseur institutionnel, les placements cumulés du secteur d'assurance ont marqué une croissance de 11,4% et ont atteint 9289 MD à la fin de l’année 2023 contre environ 8337 MD l’année précédente."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:29:55Z"
+  },
+  {
+   "slug": "ftusa-2023",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2023",
+   "annee": 2023,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2026/03/Rapport-annuel-2023.pdf",
+   "nb_pages": 99,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2023.json",
+   "synthese": [
+    {
+     "page": 26,
+     "texte": "Résultat Technique Net: Le résultat technique net dégage un excédent de 269,764 MD en 2023 (7,87 % des primes émises des affaires directes) contre un excédent 213,575 MD en 2022 (6,74 % des primes émises des affaires directes) et un excédent 197,285 MD en 2021 (6,99 % des primes émises des affaires directes)."
+    },
+    {
+     "page": 31,
+     "texte": "Les primes En 2023, le chiffre d’affaires de Tunis Ré a atteint 222,533 MD contre 195,339 MD en 2022 et 163,185 MD en 2021 marquant ainsi une croissance de 14 %."
+    },
+    {
+     "page": 34,
+     "texte": "Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie nationale (total des primes émises par rapport au produit intérieur brut) est passé de 2,50 % en 2021 et 2,40 % en 2022 à 2,45 % en 2023."
+    },
+    {
+     "page": 40,
+     "texte": "Les Résultats aux bilans : Les bilans consolidés des entreprises d’assurances dégagent un résultat bénéficiaire de 277,321 MD en 2023 (8,05 % des primes émises) contre 259,738 MD en 2022 (8,15 % des primes émises) et un bénéfice de 225,041MD en 2021 (9,94 % des primes émises)."
+    },
+    {
+     "page": 42,
+     "texte": "Les primes En 2023, le chiffre d’affaires global du secteur des assurances s’élève à 3 445,888 MD contre 3 184,955 MD en 2022 et 2 833,204 MD en 2021 soit un taux de croissance de 8,19 % en 2023 contre 12,42 % en 2022 et 10,15 % en 2021."
+    },
+    {
+     "page": 42,
+     "texte": "Les primes émises en assurance non vie s’élèvent à 2 490,870 MD en 2023 contre 2 281,770 MD en 2022 et 2 111,221 MD en 2021 enregistrant une augmentation de 9,16 % par rapport à 2022, elles représentent 72,29 % du total des émissions contre 71,64 % en 2022 et 74,52 % en 2021."
+    },
+    {
+     "page": 46,
+     "texte": "Les Primes : En 2023, le montant des primes émises en assurance automobile s’élève à 1 405,827 MD contre 1 286,798 MD en 2022 et 1 199,738 MD en 2021, soit un taux de croissance de 9,25 % en 2023 contre 7,26 % en 2022 et 8,30 % en 2021."
+    },
+    {
+     "page": 51,
+     "texte": "Les Primes : En 2023, le montant des primes émises en assurance groupe maladie s’élève à 529,647 MD contre 465,186 MD en 2022 et 418,723 MD en 2021, soit un taux de croissance de 13,86 % en 2023."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:29:51Z"
+  },
+  {
+   "slug": "cga-2022",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2022",
+   "annee": 2022,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAP_CGA_FR_ANG_2022.pdf",
+   "nb_pages": 101,
+   "lisible": true,
+   "fichier": "rapports/cga-2022.json",
+   "synthese": [
+    {
+     "page": 19,
+     "texte": "Ces résultats positifs seront probablement contrebalancés par une baisse du volume des primes de santé (estimée à 0,6%), principalement en raison de la fin des politiques de soutien aux soins de santé face à la pandémie aux États-Unis."
+    },
+    {
+     "page": 33,
+     "texte": "Quant à l’assurance groupe maladie, elle a conservé sa 2ième position dans le montant global des indemnisations payées par le secteur (avec une part de 23,6%), suite à la poursuite de sa croissance importante de 11,7% en 2022 contre 19,9 % en 2021 (et 2,5% en 2020), avec des sinistres totalisant 410 MD contre 367 MD en 2021 (et 306 MD en 2020)."
+    },
+    {
+     "page": 36,
+     "texte": "Cette tendance haussière du rythme d’évolution a concerné notamment la catégorie d’assurance vie et capitalisation (soit 19,3% en 2022 contre 15% en 2021 et 17,2% en 2020) et avec un degré de croissance moins important la catégorie non vie (soit 8,2% contre 6,1% en 2021 et 3,6% en 2020)."
+    },
+    {
+     "page": 37,
+     "texte": "Les fonds propres: L’année 2022 a enregistré une mobilisation de plus de 1864 MD de fonds propres (en tenant compte des résultats reportés et sans tenir compte du résultat net de cette année) contre 1711 MD en 2021, soit un taux d’évolution important de 9% (contre 17,7% l’année précédente)."
+    },
+    {
+     "page": 37,
+     "texte": "Les placements cumulés : En tant qu’investisseur institutionnel, les placements cumulés du secteur d’assurance ont marqué une croissance de 11,7% et ont atteint plus que 8432 MD à la fin de l’année 2022 contre 7550 MD en 2021."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:30:07Z"
+  },
+  {
+   "slug": "ftusa-2022",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2022",
+   "annee": 2022,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2023/09/Rapport-FTUSA-2022-1.pdf",
+   "nb_pages": 103,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2022.json",
+   "synthese": [
+    {
+     "page": 28,
+     "texte": "Résultat Technique Net: Le résultat technique net dégage un excédent de 213,575 MD en 2022 (6,74 % des primes émises des affaires directes) contre un excédent 197,285 MD en 2021 (6,99 % des primes émises des affaires directes) et un excédent 285,695 MD en 2020 (11,16 % des primes émises des affaires directes)."
+    },
+    {
+     "page": 33,
+     "texte": "Les primes En 2022, le chiffre d’affaires de Tunis Ré a atteint 195,339 MD contre 163,185 MD en 2021 et 158,267 MD en 2020 marquant ainsi une croissance de 20 %."
+    },
+    {
+     "page": 36,
+     "texte": "Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie nationale (total des primes émises par rapport au produit intérieur brut) est passé de 2,30% en 2020 et 2,50 % en 2021 à 2,40 % en 2022."
+    },
+    {
+     "page": 42,
+     "texte": "Les Résultat aux bilans : Les bilans consolidés des entreprises d’assurances dégagent un résultat bénéficiaire de 259,738 MD en 2022 (8,15 % des primes émises) contre 225,041 MD en 2021 (7,94 % des primes émises) et un bénéfice de 231,547 MD en 2020 (9 % des primes émises)."
+    },
+    {
+     "page": 45,
+     "texte": "Les primes En 2022, le chiffre d’affaires global du secteur des assurances s’élève à 3 184,955 MD contre 2 833,204 MD en 2021 et 2 572,083 MD en 2020 soit un taux de croissance de 12,42 % en 2022 contre 10,15 % en 2021 et 6,53 % en 2020."
+    },
+    {
+     "page": 45,
+     "texte": "Les primes émises en assurance non vie s’élèvent à 2 281,770 MD en 2022 contre 2 111,221 MD en 2021 et 1 948,106 MD en 2020 enregistrant une augmentation de 8,08 % par rapport à 2021, elles représentent 71,64 % du total des émissions contre 74,52 % en 2021 et 75,74 % en 2020."
+    },
+    {
+     "page": 49,
+     "texte": "Les Primes : En 2022, le montant des primes émises en assurance automobile s’élève à 1 286,798 MD contre 1 199,738 MD en 2021 et 1 107,798 MD en 2020, soit un taux de croissance de 7,26 % en 2022 contre 8,30% en 2021 et 3,80% en 2020."
+    },
+    {
+     "page": 54,
+     "texte": "Les Primes : En 2022, le montant des primes émises en assurance groupe maladie s’élève à 465,186 MD contre 418,723 MD en 2021 et 382,441 MD en 2020, soit un taux de croissance de 11,10% en 2022."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:30:00Z"
+  },
+  {
+   "slug": "cga-2021",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2021",
+   "annee": 2021,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAP_CGA_FR_ANG_2021_nouvelle_version.pdf",
+   "nb_pages": 104,
+   "lisible": true,
+   "fichier": "rapports/cga-2021.json",
+   "synthese": [
+    {
+     "page": 25,
+     "texte": "Rapport Annuel 2021 Densité d’assurance : La densité d’assurance en Tunisie n’a cessé de croitre durant les dernières années, en passant de 206,2 dinars Tunisien en 2019, 217,8 dinars en 2020 et à 235,8 dinars en 2021, enregistrant ainsi une évolution d’environ 8,3 % par rapport à 2020."
+    },
+    {
+     "page": 33,
+     "texte": "I - Le chiffre d’affaires : • Les primes totales émises en 2021 ont enregistré une croissance significative de 10,2 % contre 6,5 % l’année précédente et un taux moyen enregistré au cours des cinq dernières années (2017-2021) qui est de l’ordre de 8,8 %, et ont dépassé 2833 MD (contre 2571 MD en 2020)."
+    },
+    {
+     "page": 33,
+     "texte": "Quant à la société tunisienne de réassurance «TUNIS-RE», son chiffre d’affaires, a enregistré un retour à la hausse de 3,1 %, contre une baisse d’environ 2,3 % au cours de l’année écoulée (après sa croissance positive significative de 14,2 % à la fin de 2019), dépassant ainsi 163 MD contre respectivement 158 MD et 162 MD en 2020 et 2019."
+    },
+    {
+     "page": 33,
+     "texte": "En conséquence, le chiffre d’affaires global du marché, compte tenu de «TUNIS-RE» a atteint plus que 2996 MD contre 2729 MD en 2020, soit une croissance de 9,8 % (contre 5,9 % en 2020) (annexe 4-1)."
+    },
+    {
+     "page": 34,
+     "texte": "Grèle & Moralité du Bétail 25,5% • Pour ce qui est de la densité d’assurance en Tunisie, elle reste assez faible malgré sa croissance continue durant les dernières années, en passant de 206,2 dinars Tunisien en 2019 à 217,8 dinars en 2020 et à 235,8 dinars en 2021, enregistrant ainsi une évolution d’environ 8,3 % par rapport à 2020."
+    },
+    {
+     "page": 35,
+     "texte": "Par la même, le montant global des indemnisations a progressé au cours des cinq dernières années (2017-2021) selon un taux moyen annuel d’environ 10 %, dépassant le taux de croissance moyen des primes émises, qui s’est élevé à 8,8 % au cours de la même période (annexe 5)."
+    },
+    {
+     "page": 35,
+     "texte": "Quant à l’assurance groupe maladie, elle a conservé sa 2ème position dans le montant global des indemnisations payées par le secteur (avec une part de 22,4 %) avec des sinistres totalisant 367 MD contre 306 MD en 2020, suite à une croissance importante de 19,8 % contre respectivement 2,5 % et 4,8 % au cours des années 2020-2019."
+    },
+    {
+     "page": 39,
+     "texte": "Rapport Annuel 2021 Le résultat net comptable: Parallèlement à ce résultat technique important, l’exercice comptable 2021 a été clôturé avec un résultat net global de 228,3 MD."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:30:15Z"
+  },
+  {
+   "slug": "ftusa-2021",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2021",
+   "annee": 2021,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2021-DEF.pdf",
+   "nb_pages": 102,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2021.json",
+   "synthese": [
+    {
+     "page": 27,
+     "texte": "Résultat Technique Net: Le résultat technique net dégage un excédent de 197,285 MD en 2021 (6,99 % des primes émises des affaires directes) contre un excédent 285,695 MD en 2020 (11,16 % des primes émises des affaires directes) et un excédent 175,247 MD en 2019 (7,31 % des primes émises des affaires directes)."
+    },
+    {
+     "page": 32,
+     "texte": "Les primes En 2021, le chiffre d’affaires de Tunis Re a atteint 163,185 MD contre 158,267 MD en 2020 et 162,136 MD en 2019 marquant ainsi une croissance de 3 %."
+    },
+    {
+     "page": 35,
+     "texte": "Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie nationale (total des primes émises par rapport au produit intérieur brut) est passé de 2,12% en 2019 et 2,30 % en 2020 à 2,5 % en 2021."
+    },
+    {
+     "page": 41,
+     "texte": "Les Résultat aux bilans : Les bilans consolidés des entreprises d’assurances dégagent un résultat bénéficiaire de 225,041 MD en 2021 (7,94 % des primes émises) contre 231,547 MD en 2020 (9 % des primes émises) et un bénéfice de 186,844 MD en 2019 (7,74 % des primes émises)."
+    },
+    {
+     "page": 44,
+     "texte": "Les primes En 2021 le chiffre d’affaires global du secteur des assurances s’élève à 2 833,204 MD contre 2 572,083 MD en 2020 et 2 414,358 MD en 2019 soit un taux de croissance de 10,15 % en 2021 contre 6,53 % en 2020 et 7,22% en 2019."
+    },
+    {
+     "page": 48,
+     "texte": "48 F é d e r at i o n Tu n i s i e n n e d e s S o c i é t é s d’A s s u r a n c e s 2- Les Primes : En 2021 le montant des primes émises en assurance automobile s’élève à 1 199,738 MD contre 1 107,798 MD en 2020 et 1 067,214 MD en 2019, soit un taux de croissance de 8,30% en 2021 contre 3,80% en 2020 et 9,09% en 2019."
+    },
+    {
+     "page": 51,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 98,77% en 2021 contre 91,12 % en 2020 et 99,82 % en 2019. 5- Résultats Techniques : Le solde de souscription est excédentaire de 319,741 MD en 2021 contre un excédent de 400,691 MD en 2020 et un excédent de 254,001 MD en 2019."
+    },
+    {
+     "page": 53,
+     "texte": "L’ASSURANCE GROUPE MALADIE 1- Les Primes : En 2021, le montant des primes émises en assurance groupe maladie s’élève à 418,723 MD contre 382,441 MD en 2019 et 342,444 MD en 2019, soit un taux de croissance de 9,49% en 2021."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:30:11Z"
+  },
+  {
+   "slug": "cga-2020",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2020",
+   "annee": 2020,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAPPORT_CGA_FR_ANG_2020.pdf",
+   "nb_pages": 126,
+   "lisible": true,
+   "fichier": "rapports/cga-2020.json",
+   "synthese": [
+    {
+     "page": 19,
+     "texte": "Les primes émises au titre de l’assurance vie ont été les plus touchées, puisqu’elles ont enregistré une rétraction de plus de 4%, notamment avec la baisse de la croissance dans les marchés développés à cause de la faiblesse des opérations d’épargne et de l’effondrement brutal des revenus parallèlement avec la crise épidémique."
+    },
+    {
+     "page": 37,
+     "texte": "I - Le chiffre d’affaires : • Les primes totales émises en 2020 ont augmenté à un taux de croissance égal à 6,5% contre 7,2% en 2019, soit à un rythme moins important comparé à l’année précédente ainsi qu’au taux moyen enregistré au cours des cinq dernières années (2016-2020) qui est de l’ordre de 8,9%, et ont atteint 2.571,8 MD (contre 2.414,4 MD en 2019)."
+    },
+    {
+     "page": 37,
+     "texte": "Quant au chiffre d’affaires de la société tunisienne de réassurance «TUNIS-RE», il a enregistré à l’inverse de deux années précédentes une récession de 2,3% contre une évolution significative de (+16,7%) et de (+14,2%) respectivement en 2018-2019 pour atteindre 158,3 MD contre 162,1 MD en 2019 et 142 MD en 2018."
+    },
+    {
+     "page": 37,
+     "texte": "En conséquence, le chiffre d’affaires global du marché, compte tenu de «TUNIS-RE» a atteint 2.730,1 MD contre 2.576,5 MD en 2019, soit une croissance de 6% (contre 7,6% en 2019) (annexe 4-1)."
+    },
+    {
+     "page": 38,
+     "texte": "Groupe Maladie 9,9%dernières années), suivi par l’assurance des risques de la santé avec une durant les cinq Autres Risques Divers part de marché de 14,9% et un volume total des primes émises dépassant 382,5 MD Ass."
+    },
+    {
+     "page": 40,
+     "texte": "Quant à l’assurance groupe maladie, elle a conservé sa 2ème position dans le montant global des indemnisations payées par le secteur (avec une part de 22,6%) avec des sinistres totalisant 305,5 MD contre 298,5 MD en 2019, suite à une évolution moins forte que celle de deux années précédentes (soit 2,3% contre 4,9% en 2019 et 9,9% en 2018)."
+    },
+    {
+     "page": 40,
+     "texte": "Enfin, l’évolution des indemnisations payées au profit des victimes des sinistres liés à l’assurance grêle et mortalité du bétail s’est maintenue avec le rythme important, en enregistrant une hausse considérable de plus de 70% (contre 38,5% l’année précédente et 56% en 2018), avoisinant 9,2 MD contre 5,4 MD (et 3,9 MD en 2018)."
+    },
+    {
+     "page": 43,
+     "texte": "Le résultat net comptable: Parallèlement à ce résultat technique important, l’exercice comptable 2020 a été clôturé avec un résultat net global de 208,7 MD (sans compter les résultats de deux sociétés «CTAMA» et «Assurances UIB»). 42 Comité Général des Assurances - CGA"
+    }
+   ],
+   "date_collecte": "2026-12-09T21:30:25Z"
+  },
+  {
+   "slug": "ftusa-2020",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2020",
+   "annee": 2020,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2022/04/Rapport-FTUSA-2020.pdf",
+   "nb_pages": 102,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2020.json",
+   "synthese": [
+    {
+     "page": 27,
+     "texte": "Résultat Technique Net: Le résultat technique net dégage un excédent de 285,695 MD en 2020 (11,16 % des primes émises des affaires directes) contre un excédent 175,247 MD en 2019 (7,31 % des primes émises des affaires directes) et un excédent 69,600 MD en 2018 (3,13 % des primes émises des affaires directes)."
+    },
+    {
+     "page": 35,
+     "texte": "Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie nationale (total des primes émises par rapport au produit intérieur brut) est passé de 2,10% en 2018 et 2,12 % en 2019 à 2,30 % en 2020 Taux de Pénétration en % 2,30% 2,12% 2,10% 2018 2019 2020 A.2."
+    },
+    {
+     "page": 41,
+     "texte": "Les Résultat aux bilans : Les bilans consolidés des entreprises d’assurances dégagent un résultat bénéficiaire de 231,547 MD en 2020 (9% des primes émises) contre 186,844 MD en 2019 (7,74 % des primes émises) et un bénéfice de 81,784 MD en 2018 (3,63 % des primes émises)."
+    },
+    {
+     "page": 44,
+     "texte": "Les primes En 2020 le chiffre d’affaires global du secteur des assurances s’élève à 2 572,083 MD contre 2 214,358 MD en 2019 et 2 251,749 MD en 2018 soit un taux de croissance de 6,53 % en 2020 contre 7,22 % en 2019 et 7,85 % en 2018."
+    },
+    {
+     "page": 48,
+     "texte": "48 F é d e r at i o n Tu n i s i e n n e d e s S o c i é t é s d’A s s u r a n c e s 2- Les Primes : En 2020 le montant des primes émises en assurance automobile s’élève à 1 107,798 MD contre 1 067,214 MD en 2019 et 978,283 MD en 2018, soit un taux de croissance de 3,80% en 2020 contre 9,09 % en 2019 et 3,95% en 2018."
+    },
+    {
+     "page": 53,
+     "texte": "L’ASSURANCE GROUPE MALADIE 1- Les Primes : En 2020 le montant des primes émises en assurance groupe maladie s’élève à 382,441 MD contre 342,444 MD en 2019 et 321,875 MD en 2018, soit un taux de croissance de 11,68 % en 2020."
+    },
+    {
+     "page": 56,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 99,66 % en 2019 contre 106,25 % en 2019 et 106,38% en 2018. 4- Résultats Techniques : Le solde de souscription est excédentaire de 62,912 MD en 2020 contre 37,066 MD en 2019 et 37,044 MD en 2018."
+    },
+    {
+     "page": 60,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 49,50 % en 2020 contre 51,21% en 2019 et 100,61 % en 2018. 4- Résultats Techniques : Le solde de souscription est excédentaire de 55,548 MD en 2020 contre un excédent de 61,137 MD en 2019 et un excédent de 16,858 MD en 2018."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:30:21Z"
+  },
+  {
+   "slug": "cga-2019",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2019",
+   "annee": 2019,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR-ANG_-_CGA_2019_-_VF.pdf",
+   "nb_pages": 112,
+   "lisible": true,
+   "fichier": "rapports/cga-2019.json",
+   "synthese": [
+    {
+     "page": 33,
+     "texte": "Le chiffre d'affaires: Les primes totales émises en 2019 ont augmenté à un taux de croissance égal à soit 7,2 % contre 7,8 % en 2018, soit à un rythme moins important comparé à l'année précédente ainsi qu’au taux moyen enregistré au cours des cinq dernières années (2015-2019) qui est de l’ordre de 9,2 %, et ont atteint 2.414,3 MD (contre 2.251,8 MD en 2018)."
+    },
+    {
+     "page": 33,
+     "texte": "Quant au chiffre d'affaires de la société tunisienne de réassurance «TUNIS-RE », il a enregistré à l’instar de l’année précédente (+16,7 %) une évolution significative de 14,2%, pour atteindre 162.1 MD (contre 142 MD en 2018)."
+    },
+    {
+     "page": 33,
+     "texte": "En conséquence, le chiffre d’affaires global du marché, compte tenu de «TUNIS-RE » a atteint 2.576,4 MD contre 2.393,8 MD en 2018, soit une croissance de 7,6 % (contre 8,3 % en 2018) (annexe 4-1)."
+    },
+    {
+     "page": 33,
+     "texte": "Par ailleurs, les primes d’assurance vie, malgré leur décélération en 2019 (soit 10,2 % contre 14,7 % une année auparavant et une croissance annuelle moyenne de 15,7 % pendant la période (2015-2019)) demeurent le potentiel de croissance le plus important du secteur."
+    },
+    {
+     "page": 33,
+     "texte": "D'autre part, Les primes d’assurance non vie, ont enregistré une légère évolution par rapport à l'année précédente à un rythme de 6,3 % (contre 6 % en 2018) qui demeure inférieur à la moyenne enregistrée sur les cinq dernières années (7,6 %), et ont représenté ainsi 76,8 % du chiffre d'affaires global (contre 77,5 % en 2018)."
+    },
+    {
+     "page": 34,
+     "texte": "La deuxième activité d’assurance non vie la plus importante réside dans la couverture des risques de la santé avec une part de marché de 14,2 % et un volume total des primes émises dépassant 342,4 MD (suite à une augmentation de (+6,4 %) en 2019 contre (+9,5 %) en 2018)."
+    },
+    {
+     "page": 38,
+     "texte": "RAPPORT ANNUEL 2019 2017 Activité technique et financière du secteur d'assurance: Le résultat technique: La gestion de l’activité d’assurance en 2019 a dégagé pour l’ensemble du marché un résultat technique global bénéficiaire de l’ordre de 163,2 MD, réalisé à raison de 105,4 MD par l'assurance vie et 57,8 MD par l'assurance non vie."
+    },
+    {
+     "page": 38,
+     "texte": "Le résultat net comptable: Parallèlement à ce résultat technique important, l’exercice comptable 2019 a été clôturé avec un résultat net global de 172,5 MD."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:30:35Z"
+  },
+  {
+   "slug": "ftusa-2019",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2019",
+   "annee": 2019,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2019.pdf",
+   "nb_pages": 100,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2019.json",
+   "synthese": [
+    {
+     "page": 29,
+     "texte": "Résultat Technique Net: Le résultat technique net dégage un excédent de 175,247 MD en 2019 (7,31 % des primes émises des affaires directes) contre un excédent 69,600 MD en 2018 (3,13 % des primes émises des affaires directes) et un excédent 75,532 MD en 2017 (3,64 % des primes émises des affaires directes)."
+    },
+    {
+     "page": 37,
+     "texte": "Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie (total des primes émises par rapport au produit intérieur brut) est passé de 2,20% en 2017 et 2,10 % en 2018 à 2,12 % en 2019."
+    },
+    {
+     "page": 45,
+     "texte": "Les primes En 2019 le chiffre d’affaires global du secteur des assurances s’élève à 2 414,358 MD contre 2 251,749 MD en 2018 et 2 087,846 MD en 2017 soit un taux de croissance de 7,22 % en 2019 contre 7,85 % en 2018 et 123,50% en 2017."
+    },
+    {
+     "page": 49,
+     "texte": "F é d e r a t i o n Tu n i s i e n n e d e s S o c i é t é d ’A s s u r a n c e s 49 2- Les Primes : En 2019 le montant des primes émises en assurance automobile s’élève à 1 067,214 MD contre 978,283 MD en 2018 et 941,092 MD en 2017, soit un taux de croissance de 9,09 % en 2019 contre 3,95 % en 2018 et 12,81 % en 2017."
+    },
+    {
+     "page": 52,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 99,82 % en 2019 contre 110,70% en 2018 et 102,41% en 2017. 5-Résultats Techniques: Le solde de souscription est excédentaire de 254,001 MD en 2019 contre un excédent de 161,803 MD en 2018 et un excédent de 194,074 MD en 2017."
+    },
+    {
+     "page": 54,
+     "texte": "L’ASSURANCE GROUPE MALADIE 1- Les Primes : En 2019 le montant des primes émises en assurance groupe maladie s’élève à 342,444 MD contre 321,875 MD en 2018 et 291,185 MD en 2017, soit un taux de croissance de 6,39 % en 2019."
+    },
+    {
+     "page": 57,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 106,25 % en 2019 contre 106,38% en 2018 et 108,75% en 2017. 4- Résultats Techniques : Le solde de souscription est excédentaire de 37,066 MD en 2019 contre 37,044 MD en 2018 et 24,897 MD en 2017."
+    },
+    {
+     "page": 61,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 51,21 % en 2019 contre 100,61 % en 2018 et 53,93% en 2017. 4- Résultats Techniques : Le solde de souscription est excédentaire de 61,137 MD en 2019 contre un excédent de 16,858 MD en 2018 et un excédent de 47,176 MD en 2017."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:30:31Z"
+  },
+  {
+   "slug": "cga-2018",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2018",
+   "annee": 2018,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_CGA_FR-ANG_-_2018_final.pdf",
+   "nb_pages": 108,
+   "lisible": true,
+   "fichier": "rapports/cga-2018.json",
+   "synthese": [
+    {
+     "page": 23,
+     "texte": "L’examen des données des cinq dernières années (2014-2018) fait ressortir une croissance régulière du chiffre d’affaires global du marché à un taux annuel moyen de 9,8 %."
+    },
+    {
+     "page": 23,
+     "texte": "Cependant, les primes émises en 2018 se sont accrues à un taux annuel de 7,9 % (contre 12,5 % en 2017) pour atteindre 2.252,4 MD (contre 2.087,9 MD l’année précédente)."
+    },
+    {
+     "page": 23,
+     "texte": "Ainsi, elle reste toujours la locomotive du marché avec une part de 43,5 % des primes et une progression de son chiffre d’affaires à un rythme inférieur à la moyenne du secteur (soit une croissance annuelle de 4,3 %)."
+    },
+    {
+     "page": 23,
+     "texte": "La deuxième activité d’assurance réside dans la couverture des risques de la santé avec une part de marché de 14,3 % et un volume total des primes émises dépassant 322 MD."
+    },
+    {
+     "page": 23,
+     "texte": "Avec un chiffre d’affaires réalisé en 2018 de l’ordre de 314,3 MD, l’assurance des risques professionnels et industriels (Incendie et risques divers) occupe la 3ème position dans l’activité globale de l’assurance non vie du secteur (14 %) et ce après une progression annuelle de 4 % par rapport à 2017."
+    },
+    {
+     "page": 26,
+     "texte": "Enfin, la gestion de l’activité d’assurance en 2018 a dégagé pour l’ensemble du marché un résultat technique global bénéficiaire de l’ordre de 115,9 MD."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:34:25Z"
+  },
+  {
+   "slug": "ftusa-2018",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2018",
+   "annee": 2018,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2018.pdf",
+   "nb_pages": 130,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2018.json",
+   "synthese": [
+    {
+     "page": 41,
+     "texte": "Résultat Technique Net: Le résultat technique net dégage un excédent de 69,600 MD en 2018 (3,13 % des primes émises des affaires directes) contre un excédent 75,532 MD en 2017 (3,64 % des primes émises des affaires directes) et un excédent 40,738 MD en 2016 (2,12 % des primes émises des affaires directes). 41"
+    },
+    {
+     "page": 51,
+     "texte": "Les primes En 2018 le chiffre d’affaires global du secteur des assurances (affaires directes et acceptations) s’élève à 2 251,749 MD contre 2 087,846 MD en 2017 et 1 855,801 MD en 2016 soit un taux de croissance de 7,85 % en 2018 contre 12,50 % en 2017 et 10,58% en 2016."
+    },
+    {
+     "page": 52,
+     "texte": "Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie (total des primes émises par rapport au produit intérieur brut) est passé de 2,04% en 2016 et 2,20 % en 2017 à 2,1 % en 2018."
+    },
+    {
+     "page": 62,
+     "texte": "L’Activité globale E.4.Résultat aux bilans : Les bilans consolidés des entreprises d’assurances dégagent un résultat bénéficiaire de 81,784 MD en 2018 (3,63 % des primes émises) contre 86,170 MD en 2017 (4,13 % des primes émises) et un bénéfice de 53,474 MD en 2016 (2,88 % des primes émises)."
+    },
+    {
+     "page": 64,
+     "texte": "Les primes En 2018 le chiffre d’affaires global du secteur des assurances s’élève à 2 251,749 MD contre 2 087,846 MD en 2017 et 1 855,801 MD en 2016 soit un taux de croissance de 7,85 % en 2018 contre 12,50 % en 2017 et 10,58 % en 2016."
+    },
+    {
+     "page": 75,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 110,70 % en 2018 contre 102,41% en 2017 et 106,38% en 2016. 5- Résultats Techniques: Le solde de souscription est excédentaire de 161,803 MD en 2018 contre un excédent de 194,074 MD en 2017 et un excédent de 197,241 MD en 2016."
+    },
+    {
+     "page": 77,
+     "texte": "L’Assurance Groupe Maladie 1- Les Primes : En 2018 le montant des primes émises en assurance groupe maladie s’élève à 321,875 MD contre 291,185 MD en 2017 et 265,353 MD en 2016, soit un taux de croissance de 10,54 % en 2018."
+    },
+    {
+     "page": 81,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 106,38 % en 2018 contre 108,75% en 2017 et 104,59% en 2016. 4- Résultats Techniques : Le solde de souscription est excédentaire de 37,044 MD en 2018 contre 24,897 MD en 2017 et 27,538 MD en 2016."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:30:40Z"
+  },
+  {
+   "slug": "cga-2017",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2017",
+   "annee": 2017,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/rapport_FR___ANG_2017.pdf",
+   "nb_pages": 115,
+   "lisible": true,
+   "fichier": "rapports/cga-2017.json",
+   "synthese": [
+    {
+     "page": 23,
+     "texte": "L’examen des données des cinq dernières années (2013-2017) fait ressortir une croissance régulière du chiffre d’affaires global du marché à un taux annuel moyen de 10,2 %."
+    },
+    {
+     "page": 23,
+     "texte": "Cependant, les primes émises en 2017 ont atteint 2.088,6 MD contre 1.855,3 MD en 2016 permettant ainsi un accroissement annuel de 12,6 %."
+    },
+    {
+     "page": 23,
+     "texte": "La branche automobile constitue toujours la locomotive du marché avec une part de 45 % des primes et une progression de son chiffre d’affaires au même rythme que la moyenne du secteur (soit une croissance annuelle de 12,6 %)."
+    },
+    {
+     "page": 23,
+     "texte": "Avec un chiffre d’affaires réalisé en 2017 de l’ordre de 302,3 MD, et ce après une progression de 5,8 %, l’assurance des risques industriels (Incendie et risques divers) conserve sa 2ème position dans l’activité globale de l’assurance non vie du secteur (14,5 %)."
+    },
+    {
+     "page": 24,
+     "texte": "D’autre part, la croissance des primes d'assurance (12 ,6 % en 2017) étant plus élevée que celle de la population totale (1,3%), a induit une progression de la densité d'assurance (production d'assurance rapportée à la population totale) de 11,1%."
+    },
+    {
+     "page": 25,
+     "texte": "RAPPORT ANNUEL 2017 Au niveau des indemnisations, l’année 2017 a connu une baisse du rythme d’évolution des sinistres réglés qui n’a pas dépassé 3,2 % contre 7,6 % en 2016 en totalisant 1.050,6 MD contre 1.017,6 MD en 2016."
+    },
+    {
+     "page": 55,
+     "texte": "Placements représentatifs des contrats en unités de compte 0,0 22,4 22,4 0,5 % 0,0 28,0 28,0 0,6 % 24,8 % TOTAL 3 242,2 1 295,5 4 537,7 100,0 % 3 326,9 1 564,2 4 891,2 100,0 % 7,8 % -100 % du montant total des provisions techniques (*) : A NVIE = Assurance Non Vie ;"
+    }
+   ],
+   "date_collecte": "2026-12-09T21:48:27Z"
+  },
+  {
+   "slug": "cga-2016",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2016",
+   "annee": 2016,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAPPORT_FR_-ANG_2016.pdf",
+   "nb_pages": 106,
+   "lisible": true,
+   "fichier": "rapports/cga-2016.json",
+   "synthese": [
+    {
+     "page": 4,
+     "texte": "Notre ambition à travers ce plan stratégique est de renforcer le taux de pénétration du secteur des assurances dans l’économie en le ramenant de 2,1% cette année à 3% en 2022."
+    },
+    {
+     "page": 49,
+     "texte": "Placements représentatifs des contrats en unités de compte 0,0 18,5 18,5 0,4% 0,0 22,4 22,4 0,5% 21,1% -100 % du montant total des provisions techniques TOTAL 3 067,0 1 066,3 4 133,3 100,0% 3 261,9 1 283,9 4 545,8 100,0% 10,0% (*) : A NVIE = Assurance Non Vie ;"
+    }
+   ],
+   "date_collecte": "2026-12-09T21:48:37Z"
+  },
+  {
+   "slug": "ftusa-2016",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2016",
+   "annee": 2016,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2017/11/FTUSA-RAPPORT-2016.pdf",
+   "nb_pages": 114,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2016.json",
+   "synthese": [
+    {
+     "page": 34,
+     "texte": "Résultat Technique: Le résultat technique dégage un excédent de 122,505 MD en 2016 (6,53 % des primes émises des affaires directes) contre un excédent 125,679 MD en 2015 ( 7,56 % des primes émises des affaires directes) et un excédent 87,547 MD en 2014 (5,68 % des primes émises des affaires directes). 33"
+    },
+    {
+     "page": 41,
+     "texte": "Les primes En 2016 le chiffre d’affaires global du secteur des assurances (affaires directes et acceptations) s’élève à 1 857,027 MD contre 1 678,235 MD en 2015 et 1 556,069 MD en 2014 soit un taux de croissance de 10,65 % en 2016 contre 7,85% en 2015 et 10,15% en 2014."
+    },
+    {
+     "page": 42,
+     "texte": "Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie (total des primes émises par rapport au produit intérieur brut) est passé de 1,88% en 2014 et 1,96 % en 2015 à 2,04 % en 2016."
+    },
+    {
+     "page": 51,
+     "texte": "Les primes En 2016 le chiffre d’affaires global du secteur des assurances s’élève à 1 857,027 MD contre 1 678,235 MD en 2015 et 1 556,069 MD en 2014 soit un taux de croissance de 10,65 % en 2016 contre 7,85 % en 2015 et 10,15% en 2014."
+    },
+    {
+     "page": 55,
+     "texte": "L’ASSURANCE TUNISIENNE en 2016 2- Les Primes : En 2016 le montant des primes émises en assurance automobile s’élève à 833,949 MD contre 765,964 MD en 2015 et 706,943 MD en 2014, soit un taux de croissance de 8,88 % en 2016 contre 8,35 % en 2015 et 10,20 % en 2014."
+    },
+    {
+     "page": 58,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 97,47 % en 2016 contre 101,54% en 2015 et 101,82% en 2014. 5- Résultat Technique Le solde de souscription est excédentaire de 211,104 MD en 2016 contre un excédent de 172,067 MD en 2015 et un excédent de 158,390 MD en 2014."
+    },
+    {
+     "page": 60,
+     "texte": "II. l’Assurance Groupe Maladie 1- Les Primes : En 2016 le montant des primes émises en assurance groupe maladie s’élève à 265,353 MD contre 238,077 MD en 2015 et 217,755 MD en 2014, soit un taux de croissance de 11,46 % en 2016."
+    },
+    {
+     "page": 63,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 104,32 % en 2016 contre 101,56 % en 2015 et 105,11% en 2014. 4- Résultats Techniques : Le solde de souscription est excédentaire de 27,538 MD en 2016 contre 31,566 MD en 2015 et 21,078 MD en 2014."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:48:31Z"
+  },
+  {
+   "slug": "cga-2015",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2015",
+   "annee": 2015,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAPPORT_FR-ANG2015.pdf",
+   "nb_pages": 106,
+   "lisible": true,
+   "fichier": "rapports/cga-2015.json",
+   "synthese": [
+    {
+     "page": 4,
+     "texte": "Notre ambition est d’atteindre à travers ce plan stratégique (2016-2020) un taux de pénétration du secteur des assurances de 3% en 2020."
+    },
+    {
+     "page": 16,
+     "texte": "L’examen des données des cinq dernières années (2011-2015) fait ressortir une croissance régulière du chiffre d’affaires global du marché à un taux annuel moyen de 8,4 %."
+    },
+    {
+     "page": 16,
+     "texte": "Cependant, les primes émises en 2015 ont atteint 1.679,2 MD contre 1.556,3 MD en 2014 permettant ainsi un accroissement annuel de 7,9 %."
+    },
+    {
+     "page": 16,
+     "texte": "Le marché reste influencé par la branche automobile qui a généré en moyenne 45,8 % des primes et dont le chiffre d’affaires a progressé selon un rythme supérieur à la moyenne du secteur (soit une croissance annuelle de 8,7 %)."
+    },
+    {
+     "page": 16,
+     "texte": "Avec un chiffre d’affaires réalisé en 2015 de l’ordre de 264,5 MD, et ce après une progression de 4,3 % contre 3,3 % en 2014 et une hausse importante de 18 % enregistrée en 2013, l’assurance des risques industriels (Incendie et risques divers) conserve sa 2ème position dans l’activité globale de l’assurance non vie du secteur (15,8%)."
+    },
+    {
+     "page": 16,
+     "texte": "D’autre part, la croissance des primes d’assurance (7,9 % en 2015) étant plus élevée que celle de la population totale (1,6%), induit une progression de la densité d’assurance (production d’assurance rapportée à la population totale)."
+    },
+    {
+     "page": 17,
+     "texte": "Cette progression importante des indemnisations concernait essentiellement la catégorie d’assurance vie dont le volume des indemnisations a augmenté de plus de 111 % (équivalent à 74,3 MD dont 48,2 MD ont été payées par la société « Astree» au titre des « sinistres et capitaux échus » relatives à des contrats collectifs de capitalisation)."
+    },
+    {
+     "page": 49,
+     "texte": "Placements représentatifs des contrats en unités de compte 0,0 14,4 14,4 0,4% 0,0 18,5 18,5 0,5% 28,5% TOTAL 2 745,3 944,0 3 689,3 100,0% 3 061,5 1 044,0 4 105,5 100,0% 11,3% -100 % du montant total des provisions techniques (*) : A NVIE = Assurance Non Vie ;"
+    }
+   ],
+   "date_collecte": "2026-12-09T21:48:46Z"
+  },
+  {
+   "slug": "ftusa-2015",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2015",
+   "annee": 2015,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2016/11/FTUSA-RAPPORT-2015-fini.pdf",
+   "nb_pages": 108,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2015.json",
+   "synthese": [
+    {
+     "page": 4,
+     "texte": "En effet, 2015 a enregistré une mobilisation des placements de 4 106 MD, contre un total 3 674 MD en 2014 soit une croissance importante de 11,8 %."
+    },
+    {
+     "page": 30,
+     "texte": "Résultat Technique Net: Le résultat technique net dégage un excédent de 153,477 MD en 2015 (9,23 % des primes émises des affaires directes) contre un excédent 87,547 MD en 2014 (5,68 % des primes émises des affaires directes) et un excédent 86,491 MD en 2013 (6,19% des primes émises des affaires directes). 29"
+    },
+    {
+     "page": 37,
+     "texte": "Les primes En 2015 le chiffre d’affaires global du secteur des assurances (affaires directes et acceptations) s’élève à 1 679,012 MD contre 1 556,069 MD en 2014 et 1 412,670 MD en 2013 soit un taux de croissance de 7,90 % en 2015 contre 10,15% en 2014 et 9,90 % en 2013."
+    },
+    {
+     "page": 47,
+     "texte": "Les primes En 2015 le chiffre d’affaires global du secteur des assurances s’élève à 1 679,012 MD contre 1 556,069 MD en 2014 et 1 412,670 MD en 2013 soit un taux de croissance de 7,90 % en 2015 contre 10,15% en 2014 et 9,90% en 2013."
+    },
+    {
+     "page": 54,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 100,54% en 2015 contre 101,82% en 2014 et 103,49% en 2013. 5- Résultat Technique Net Le solde de souscription est excédentaire de 173,978 MD en 2015 contre un excédent de 158,390 MD en 2014 et un excédent de 100,665 MD en 2013."
+    },
+    {
+     "page": 55,
+     "texte": "L’ASSURANCE TUNISIENNE en 2015 II. l’Assurance Groupe Maladie 1- Les Primes : En 2015 le montant des primes émises en assurance groupe maladie s’élève à 238,077 MD contre 217,755 MD en 2014 et 202,376 MD en 2013, soit un taux de croissance de 9,33 % en 2015."
+    },
+    {
+     "page": 58,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 101,56 % en 2015 contre 105,11% en 2014 et 106,25% en 2013. 4- Résultats Techniques Nets : Le solde de souscription est excédentaire de 31,554 MD en 2015 contre 21,078 MD en 2014 et 16,546 MD en 2013."
+    },
+    {
+     "page": 62,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 45,08 % en 2015 contre 48,49% en 2014 et 46,98% en 2013. 4- Résultats Techniques Nets : Le solde de souscription est excédentaire de 53,787 MD en 2015 contre un excédent de 49,378 MD en 2014 et un excédent de 53,920 MD en 2013."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:48:39Z"
+  },
+  {
+   "slug": "cga-2014",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2014",
+   "annee": 2014,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAP_FR_ANG_2014.pdf",
+   "nb_pages": 106,
+   "lisible": true,
+   "fichier": "rapports/cga-2014.json",
+   "synthese": [
+    {
+     "page": 16,
+     "texte": "L’examen des données des cinq dernières années (2010-2014) fait ressortir une croissance régulière du chiffre d’affaires global du marché à un taux annuel moyen de 8,8 %."
+    },
+    {
+     "page": 16,
+     "texte": "Cependant, les primes émises en 2014 ont atteint 1396,9 MD contre 1275,5 MD en 2013 permettant ainsi un accroissement annuel de 9,5 %."
+    },
+    {
+     "page": 16,
+     "texte": "Le marché reste influencé par la branche automobile qui a généré en moyenne 43 % des primes et dont le chiffre d’affaires a progressé selon un rythme supérieur à la moyenne du secteur (soit une croissance annuelle de 11,4 %)."
+    },
+    {
+     "page": 16,
+     "texte": "Avec un chiffre d’affaires réalisé en 2014 de l’ordre de 239,2 MD, l’assurance des risques industriels (Incendie et risques divers) conserve sa 2ème position dans l’activité globale du secteur (17,1%) et ce en dépit de sa progression beaucoup moins importante que l’année dernière (3,6 % contre 18,7 % en 2013)."
+    },
+    {
+     "page": 16,
+     "texte": "D’autre part, la croissance des primes d’assurance (9,5 % en 2014) étant plus élevée que celle de la population totale (0,9%), induit une progression de la densité d’assurance (production d’assurance rapportée à la population totale)."
+    },
+    {
+     "page": 18,
+     "texte": "Enfin, la gestion de l’activité d’assurance en 2014 a dégagé pour l’ensemble du marché un résultat global bénéficiaire de l’ordre de 99,3 MD contre 83,3 MD en 2013 et 50,5 MD en 2012."
+    },
+    {
+     "page": 48,
+     "texte": "Placements représentatifs des contrats en unités de compte 0,0 10,3 10,3 0,4% 0,0 14,4 14,4 0,5% ‫ــــ‬ RAPPORT ANNUEL 2 0 1 4 COMITÉ GÉNÉRAL DES ASSURANCES TOTAL 2 145,3 742,3 2 887,6 100,0% 2 233,8 896,1 3 129,9 100,0% 8,4% -100 % du montant total des provisions techniques (*) : A NVIE = Assurance Non Vie ;"
+    }
+   ],
+   "date_collecte": "2026-12-09T21:48:56Z"
+  },
+  {
+   "slug": "ftusa-2014",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2014",
+   "annee": 2014,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2015/12/FTUSA-RAPPORT-2014-1.pdf",
+   "nb_pages": 114,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2014.json",
+   "synthese": [
+    {
+     "page": 29,
+     "texte": "Primes Le montant des primes émises des entreprises d’assurances qui pratiquent les opérations directes totalise 1 540,015 MD en 2014 contre 1 397,597 MD en 2013 et 1 272,049 MD en 2012, soit une progression de 10,19 % en 2014 contre une évolution de 9,87% en 2013."
+    },
+    {
+     "page": 30,
+     "texte": "Résultat technique net: Le résultat technique net dégage un excédent de 87,547 MD en 2014 (5,68 % des primes émises des affaires directes) contre un excédent 86,491 MD en 2013 (6,19 % des primes émises des affaires directes) et un excédent 54,695 MD en 2012 (4,30 % des primes émises des affaires directes). 29"
+    },
+    {
+     "page": 39,
+     "texte": "L’ACTIVITÉ GLOBALE (Assurances Directes et Acceptations) A- Les Primes : En 2014 le chiffre d’affaires global du secteur des assurances (affaires directes et acceptations) s’élève à 1 556,069 MD contre 1 412,670 MD en 2013 et 1 285,469 MD en 2012 soit un taux de croissance de 10,15 % en 2014 contre 9,90% en 2013 et 9,13 % en 2012."
+    },
+    {
+     "page": 48,
+     "texte": "Résultat aux bilans : Les bilans consolidés des entreprises d’assurances dégagent un résultat bénéficiaire de 106,815 MD en 2014 (6,06% des primes émises) contre 82,495 MD en 2013 (5,84% des primes émises) et un bénéfice de 56,088 MD en 2012 (4,36% des primes émises))."
+    },
+    {
+     "page": 51,
+     "texte": "DEUXIÈME PARTIE A – Assurance non Vie & Assurance vie 1- Les Primes : En 2014 le chiffre d’affaires global du secteur des assurances s’élève à 1 556,069 MD contre 1 412,670 MD en 2013 et 1 285,469 MD en 2012 soit un taux de croissance de 10,15% en 2014 contre 9,90% en 2013 et 9,13% en 2012."
+    },
+    {
+     "page": 53,
+     "texte": "Evolution des Produits financiers Non Vie & Vie 2012 - 2014 En M DT 142,475 2014 43,885 98,590 120,746 2013 33,226 87,520 P F global P F vie PF non vie 104,400 2012 29,013 75,387 0 50 100 5- Résultat technique Le résultat technique a connu en 2014 une augmentation de 7,44 %, passant de 55,106 MD en 2012 et 87,818 MD en 2013 à 94,355 MD en 2014."
+    },
+    {
+     "page": 54,
+     "texte": "Les Primes : En 2014 le montant des primes émises en assurance automobile s’élève à 706,943 MD contre 641,486 MD en 2013 et 587,731 MD en 2012, soit un taux de croissance de 10,20% en 2014 contre 9,15 % en 2013 et 9,18% en 2012. 53"
+    },
+    {
+     "page": 59,
+     "texte": "Les Primes : En 2014 le montant des primes émises en assurance groupe maladie s’élève à 217,755 MD contre 202,376 MD en 2013 et 185,130 MD en 2012, soit un taux de croissance de 7,60 % en 2014."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:48:50Z"
+  },
+  {
+   "slug": "cga-2013",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2013",
+   "annee": 2013,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/rapport_annuel__FR_2013.pdf",
+   "nb_pages": 30,
+   "lisible": true,
+   "fichier": "rapports/cga-2013.json",
+   "synthese": [
+    {
+     "page": 5,
+     "texte": "Cependant, les primes émises en 2013 ont atteint 1412,7 MD contre 1285,7 MD en 2012 permettant ainsi un accroissement annuel de 9,9 %."
+    },
+    {
+     "page": 5,
+     "texte": "Avec un chiffre d’affaires réalisé en 2013 de l’ordre de 245,4 MD et ce après une progression importante de 18 % par rapport à 2012, l’assurance des risques industriels 2 0 1 3 2 0 1 3 (Incendie et risques divers) conserve sa 2ème position dans l’activité globale du secteur (17,4 %)."
+    },
+    {
+     "page": 6,
+     "texte": "D’autre part, les sinistres 109,2 % en 2011. liés à l’assurance transport ontFigures Key atteint of17,9 MD Evolution activity contre 6,6(M.D) MD en 2012 (+171,2 %)."
+    },
+    {
+     "page": 6,
+     "texte": "Enﬁn, l’assurance groupe maladie résultat global bénéﬁciaire assez important de l’ordre de 82,5 MD contre 53,7 MD en 2012 avec des sinistres totalisant 178 MD conserve sa 2ème position dans le montant global des et 70,1 MD en 2011. indemnisations payées par le secteur (21 %). 3076,1 2900,1 2645,5 1412,7 1285,7 10 1178,6 11 848,1 723,9"
+    },
+    {
+     "page": 23,
+     "texte": "Placements représentatifs des contrats en unités de compte 0,0 9,3 9,3 0,3% 0,0 10,3 10,3 0,3% ‫ــــ‬ TOTAL 2 473,6 644,5 3 118,1 100,0% 2 635,2 779,4 3 414,6 100,0% 9,5% -100 % du montant total des provisions techniques (*) : A NVIE = Assurance Non Vie ;"
+    }
+   ],
+   "date_collecte": "2026-12-09T21:51:58Z"
+  },
+  {
+   "slug": "ftusa-2013",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2013",
+   "annee": 2013,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUZA-RAPPORT-2013-FINI-1.pdf",
+   "nb_pages": 114,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2013.json",
+   "synthese": [
+    {
+     "page": 27,
+     "texte": "Primes Le montant des primes émises des entreprises d’assurances qui pratiquent les opérations directes totalise 1 397,597 MD en 2013 contre 1 272,049 MD en 2012 et 1 165,715 MD en 2011, soit une progression de 9,87% en 2013 contre une évolution de 9,12% en 2012."
+    },
+    {
+     "page": 28,
+     "texte": "Résultat technique net: Le résultat technique net dégage un excédent de 86,491 MD en 2013 (6,19% des primes émises des affaires directes) contre un excédent 54,695 MD en 2012 (4,30% des primes émises des affaires directes) et un excédent 44,965 MD en 2011 (3,86% des primes émises des affaires directes). 27"
+    },
+    {
+     "page": 37,
+     "texte": "L’ACTIVITÉ GLOBALE (Assurances Directes et Acceptations) A- Les Primes : En 2013 le chiffre d’affaires global du secteur des assurances (affaires directes et acceptations) s’élève à 1 412,670 MD contre 1 285,469 MD en 2012 et 1 177,905 MD en 2011 soit un taux de croissance de 9,90 % en 2013 contre 9,13% en 2012 et 5,14 % en 2011."
+    },
+    {
+     "page": 46,
+     "texte": "Résultat aux bilans : Les bilans consolidés des entreprises d’assurances dégagent un résultat bénéficiaire de 82,495 MD en 2013 (5,84% des primes émises) contre 56,088 MD en 2012 (4,36% des primes émises) et un bénéfice de 44,899 MD en 2011 (3,81% des primes émises)."
+    },
+    {
+     "page": 49,
+     "texte": "DEUXIÈME PARTIE A – Assurance non Vie & Assurance vie 1- Les Primes : En 2013 le chiffre d’affaires global du secteur des assurances s’élève à 1 412,670 MD contre 1 285,469 MD en 2012 et 1 177,905 MD en 2011 soit un taux de croissance de 9,90% en 2013 contre 9,13% en 2012 et 5,14% en 2011."
+    },
+    {
+     "page": 51,
+     "texte": "Evolution des Produits financiers Non Vie & Vie 2011 - 2013 En M DT 120,746 2013 33,226 87,520 104,400 2012 29,013 75,387 P F global P F vie 2011 20,448 76,867 PF non vie 56,419 0 50 100 5- Résultat technique Le résultat technique a connu en 2013 une augmentation de 76,46%, passant de 47,402 MD en 2011 et 55,106 MD en 2012 à 87,818 MD en 2013."
+    },
+    {
+     "page": 52,
+     "texte": "Les Primes : En 2013 le montant des primes émises en assurance automobile s’élève à 641,486 MD contre 587,731 MD en 2012 et 538,300 MD en 2011, soit un taux de croissance de 9,15% en 2013 contre 9,18 % en 2012 et 4,05% en 2011. 51"
+    },
+    {
+     "page": 57,
+     "texte": "Les Primes : En 2013 le montant des primes émises en assurance groupe maladie s’élève à 202,376 MD contre 185,130 MD en 2012 et 167,589 MD en 2011, soit un taux de croissance de 9,32% en 2013."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:49:00Z"
+  },
+  {
+   "slug": "cga-2012",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2012",
+   "annee": 2012,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2012.pdf",
+   "nb_pages": 85,
+   "lisible": true,
+   "fichier": "rapports/cga-2012.json",
+   "synthese": [
+    {
+     "page": 60,
+     "texte": "Placements représentatifs des contrats en unités de compte 0,0 8,0 8,0 100,0% 0,0 9,3 9,3 100,0% ‫ــــ‬ TOTAL 2 320,6 567,0 2 887,6 100,0% 2 473,6 644,5 3 118,1 100,0% 8,0% -100 % du montant total des provisions techniques (*) : A N VIE = Assurance Non Vie ;"
+    }
+   ],
+   "date_collecte": "2026-12-09T21:52:48Z"
+  },
+  {
+   "slug": "ftusa-2012",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2012",
+   "annee": 2012,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2012.pdf",
+   "nb_pages": 115,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2012.json",
+   "synthese": [
+    {
+     "page": 29,
+     "texte": "Résultat technique net: Le résultat technique net dégage un excédent de 54,695 MD en 2012 (4,30 % des primes émises des affaires directes) contre un excédent de 44,965 MD en 2011 (3,86 % des primes émises des affaires directes) et un excédent 102,217 MD en 2010 (7,66 % des primes émises des affaires directes). 27"
+    },
+    {
+     "page": 38,
+     "texte": "L’ACTIVITÉ GLOBALE (Assurances Directes et Acceptations) A- Les Primes : En 2012 le chiffre d’affaires global du secteur des assurances (affaires directes et acceptations) s’élève à 1 285,469 MD contre 1 177,905 MD en 2011 et 1 120,357 MD en 2010 soit un taux de croissance de 9,13 % en 2012 contre 5,14 % en 2011 et 9,17 % en 2010."
+    },
+    {
+     "page": 39,
+     "texte": "• Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie (total des primes émises par rapport au produit intérieur brut) est passé de 1,77 % en 2010 et 1,82 % en 2011 à 1,80 % en 2012."
+    },
+    {
+     "page": 47,
+     "texte": "Résultat aux bilans : Les bilans consolidés des entreprises d’assurances dégagent un résultat bénéficiaire de 18,079 MD en 2012 (1,41 % des primes émises) contre 44,899 MD en 2011 (3,81 % des primes émises) et un bénéfice de 107,726 MD en 2010 (9,62 % des primes émises)."
+    },
+    {
+     "page": 50,
+     "texte": "L’ ASSURANCE TUNISIENNE en 2012 A – Assurance non Vie & Assurance vie 1- Les Primes : En 2012 le chiffre d’affaires global du secteur des assurances s’élève à 1 285,469 MD contre 1 177,905 MD en 2011 et 1 120,357 MD en 2010 soit un taux de croissance de 9,13 % en 2012 contre 5,14 % en 2011 et 9,17 % en 2010."
+    },
+    {
+     "page": 52,
+     "texte": "Evolution des Produits financiers Non Vie & Vie 2010 - 2012 En M DT 104,400 2012 29,013 75,387 88,328 2011 23,863 64,464 109,099 2010 23,614 85,485 0 60 120 P F global P F vie PF non vie 5- Résultat technique Le résultat technique a connu en 2012 une augmentation de 16,25 %, passant de 101,690 MD en 2010 et 47,402 MD en 2011 à 55,106 MD en 2012."
+    },
+    {
+     "page": 52,
+     "texte": "Pour les assurances non vie le résultat technique passe de 89,045 MD en 2010 et 24,954 MD en 2011 à 36,996 MD en 2012, pour l’assurance vie le résultat technique atteint 18,110 MD en 2012 contre 22,448 MD en 2011 et 12,641 MD en 2010."
+    },
+    {
+     "page": 54,
+     "texte": "Les Primes : En 2012 le montant des primes émises en assurance automobile s’élève à 587,731 MD contre 538,300 MD en 2011 et 517,345 MD en 2010, soit un taux de croissance de 9,18 % en 2012 contre 4,05 % en 2011 et 8,84 % en 2010."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:52:02Z"
+  },
+  {
+   "slug": "cga-2011",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2011",
+   "annee": 2011,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2011.pdf",
+   "nb_pages": 44,
+   "lisible": false,
+   "fichier": null,
+   "synthese": [],
+   "date_collecte": "2026-12-09T21:56:44Z"
+  },
+  {
+   "slug": "cga-2010",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2010",
+   "annee": 2010,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2010.pdf",
+   "nb_pages": 0,
+   "lisible": false,
+   "fichier": null,
+   "synthese": [],
+   "date_collecte": "2026-12-09T22:00:32Z"
+  },
+  {
+   "slug": "ftusa-2010",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2010",
+   "annee": 2010,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2010-version-final.pdf",
+   "nb_pages": 114,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2010.json",
+   "synthese": [
+    {
+     "page": 30,
+     "texte": "Résultat technique net: Le résultat technique net dégage un excédent de 102,217 MD en 2010 (9,21 % des primes émises des affaires directes) contre un excédent 124,551 MD en 2009 (12,25 % des primes émises des affaires directes) et un excédent 131,733 MD en 2008 (13,78 % des primes émises des affaires directes). 29"
+    },
+    {
+     "page": 40,
+     "texte": "• Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie (total des primes émises par rapport au produit intérieur brut) est passé de 1,91 % en 2008 et 1,75 % en 2009 à 1,77 % en 2010."
+    },
+    {
+     "page": 52,
+     "texte": "A – ASSURANCE NON VIE & ASSURANCE VIE 1- Les Primes : En 2010 le chiffre d’affaires global du secteur des assurances s’élève à 1 120,357 MD contre 1 026,223 MD en 2009 et 961,920 MD en 2008 soit un taux de croissance de 9,17 % en 2010 contre 6,68 % en 2009 et 9,67 % en 2008."
+    },
+    {
+     "page": 54,
+     "texte": "Evolution des Produits financiers Non Vie & Vie 2008-2010 En MD 102,449 2010 21,430 81,019 93,997 2009 22,312 71,685 P F global 83,077 P F vie 2008 16,657 PF non vie 66,420 0 50 100 5- Résultat technique Le résultat technique a connu en 2010 une diminution passant de 125,529 MD en 2009 à 101,686 MD en 2010."
+    },
+    {
+     "page": 54,
+     "texte": "Pour les assurances non vie le résultat technique passe de 118,738 MD en 2008 et de 116,585 MD en 2009 à 89,045 MD en 2010, de même pour l’assurance vie le résultat technique atteint 12,641 MD en 2010 contre 8,944 MD en 2009 et 13,324 MD en 2008."
+    },
+    {
+     "page": 56,
+     "texte": "Les Primes : En 2010 le montant des primes émises en assurance automobile s’élève à 517,345 MD contre 475,336 MD en 2009 et 435,820 MD en 2008, soit un taux de croissance de 8,84 % en 2010 contre 9,07 % en 2009."
+    },
+    {
+     "page": 60,
+     "texte": "Les Primes : En 2010 le montant des primes émises en assurance groupe maladie s’élève à 146,257 MD contre 144,499 MD en 2009 et 133,526 MD en 2008, soit un taux de croissance de 1,22 % en 2010."
+    },
+    {
+     "page": 87,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 97,60 % en 2010 contre 221,69 % en 2009 et 93,18 % en 2008. 4- Résultats Techniques : Le solde de souscription s’est soldé par un excédent de 1,799 MD en 2010 contre un déficit de 10,274 MD en 2009 et un déficit de 1,901 MD en 2008."
+    }
+   ],
+   "date_collecte": "2026-12-09T21:56:46Z"
+  },
+  {
+   "slug": "ftusa-2009",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2009",
+   "annee": 2009,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2009.pdf",
+   "nb_pages": 98,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2009.json",
+   "synthese": [
+    {
+     "page": 30,
+     "texte": "Résultat technique net: Le résultat technique net dégage un excédent de 124,551 MD en 2009 (12,25 % des primes émises des affaires directes) contre 131,733 MD en 2008 (13,78 % des primes émises des affaires directes) et 78,860 MD en 2007 (9,04 % des primes émises des affaires directes). 29"
+    },
+    {
+     "page": 40,
+     "texte": "• Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie (total des primes émises par rapport au produit intérieur brut) est passé de 1,96 % en 2007 et 1,91 % en 2008 à 1,75 % en 2009."
+    },
+    {
+     "page": 52,
+     "texte": "A – ASSURANCE NON VIE & ASSURANCE VIE 1- Les Primes : En 2009 le chiffre d’affaires global du secteur des assurances s’élève à 1 026,223 MD contre 961,921 MD en 2008 et 877,114 MD en 2007 soit un taux de croissance de 6,68 % en 2009 contre 9,67 % en 2008 et 9,48 % en 2007."
+    },
+    {
+     "page": 54,
+     "texte": "Evolution des Produits financiers Non Vie & Vie 2007-2009 En M DT 93,997 2009 22,312 71,685 83,077 2008 16,657 66,420 P F global 73,738 P F vie 2007 13,495 PF non vie 60,243 0 50 100 5- Résultat technique Le résultat technique a connu en 2009 une légère diminution passant de 132,061 MD en 2008 à 125,529 MD en 2008."
+    },
+    {
+     "page": 54,
+     "texte": "Pour les assurances non vie le résultat technique passe de 66,017 MD en 2007 et de 118,738 MD en 2008 à 116,585 MD en 2009, de même pour l’assurance vie le résultat technique atteint 8,944 MD en 2009 contre 13,324 MD en 2008 et 13,249 MD en 2007."
+    },
+    {
+     "page": 56,
+     "texte": "Les Primes : En 2009 le montant des primes émises en assurance automobile s’élève à 475,336 MD contre 435,820 MD en 2008 et 392,169 MD en 2007, soit un taux de croissance de 9,07 % en 2009 contre 11,13 % en 2008."
+    },
+    {
+     "page": 60,
+     "texte": "Les Primes : En 2009 le montant des primes émises en assurance groupe maladie s’élève à 144,499 MD contre 133,526 MD en 2008 et 128,783 MD en 2007, soit un taux de croissance de 8,22 % en 2009."
+    },
+    {
+     "page": 87,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 221,69 % en 2009 contre 93,18 % en 2008 et 94,12 % en 2007. 4- Résultats Techniques : Le solde de souscription s’est soldé par un déficit de 10,274 MD en 2009 contre 1,901 MD en 2008 et 1,516 MD en 2007."
+    }
+   ],
+   "date_collecte": "2026-12-09T22:00:33Z"
+  },
+  {
+   "slug": "cga-2008",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2008",
+   "annee": 2008,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2008.pdf",
+   "nb_pages": 38,
+   "lisible": true,
+   "fichier": "rapports/cga-2008.json",
+   "synthese": [],
+   "date_collecte": "2026-12-09T22:00:45Z"
+  },
+  {
+   "slug": "ftusa-2008",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2008",
+   "annee": 2008,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/rapport2008.pdf",
+   "nb_pages": 98,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2008.json",
+   "synthese": [
+    {
+     "page": 27,
+     "texte": "Primes Le montant des primes émises des 17 entreprises d’assurances qui pratiquent les assurances directes totalise 955,631 MD en 2008 contre 872,121 MD en 2007, soit une progression de 9,58 % contre une évolution de 9,60 % en 2007."
+    },
+    {
+     "page": 30,
+     "texte": "Résultat technique net: Le résultat technique net dégage un excédent de 131,733 MD en 2008 (13,78 % des primes émises des affaires directes) contre 78,860 MD en 2007 (9,04 % des primes émises des affaires directes) et 29, 811 MD en 2006 (3,75 % des primes émises des affaires directes). 29"
+    },
+    {
+     "page": 37,
+     "texte": "La réassurance B - Les opérations de réassurance effectuées par tunis Ré 1- Les primes En 2008, le chiffre d’affaires de Tunis Ré a atteint 59,713 MD contre 52,300 MD en 2007 et 52,607 MD en 2006 marquant ainsi une augmentation de 14 %."
+    },
+    {
+     "page": 38,
+     "texte": "Les revenus de ces placements ont atteint 6,121 MD contre 5,285 MD en 2007 et 4,664 MD en 2006 soit une augmentation de 16 %. 5 - Les résultats : L’ensemble des activités de Tunis Ré a dégagé au titre de l’exercice 2008 un résultat bénéficiaire de 5,054 MD contre 4,558 MD en 2007 soit une évolution de 11% et représentant 15% du capital social. 37"
+    },
+    {
+     "page": 40,
+     "texte": "• Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie (total des primes émises par rapport au produit intérieur brut) est passé de 1,95 % en 2006 et 1,96 % en 2007 à 1,91 % en 2008."
+    },
+    {
+     "page": 54,
+     "texte": "Les Primes : En 2008 le montant des primes émises en assurance automobile s’élève à 435,820 MD contre 392,169 MD en 2007 et 363,370 MD en 2006, soit un taux de croissance de 11,13 % en 2008 contre 7,93 % en 2007."
+    },
+    {
+     "page": 58,
+     "texte": "Les Primes : En 2008, le montant des primes émises en assurance groupe maladie s’élève à 133,526 MD contre 128,783 MD en 2007 et 120,220 MD en 2006, soit un taux de croissance de 3,68 % en 2008."
+    },
+    {
+     "page": 85,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 93,18 % en 2008 contre 94,12 % en 2007 et 93,45 % en 2006. 4- Résultats Techniques : Le solde de souscription s’est soldé par un excédent de 1,901 MD en 2008 contre 1,516 MD en 2007 et 1,802 MD en 2006."
+    }
+   ],
+   "date_collecte": "2026-12-09T22:00:44Z"
+  },
+  {
+   "slug": "ftusa-2007",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2007",
+   "annee": 2007,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport2007.pdf",
+   "nb_pages": 98,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2007.json",
+   "synthese": [
+    {
+     "page": 24,
+     "texte": "Primes Le montant des primes émises des 17 entreprises d’assurances qui pratiquent les opérations directes totalise 872,121 MD en 2007 contre 795,765 MD en 2006, soit une progression de 9,60 % contre une évolution de 12,55 % en 2006."
+    },
+    {
+     "page": 27,
+     "texte": "Résultat technique net : Le résultat technique net dégage un excédent de 78,860 MD en 2007 (9,04 % des primes émises des aﬀaires directes) contre 29, 811 MD en 2006 (3,75 % des primes émises des aﬀaires directes) et un excédent de 11,519 MD en 2005 (1,63 % des primes émises des aﬀaires directes). 26 L’assurance tunisienne en 2007"
+    },
+    {
+     "page": 36,
+     "texte": "L’ACTIVITE GLOBALE (Aﬀaires Directes et Acceptations) A- Les Primes : En 2007 le chiﬀre d’aﬀaires global du secteur des assurances (aﬀaires directes et acceptations) s’élève à 877,114 MD contre 801,139 MD en 2006 et 712,019 MD en 2005 soit un taux de croissance de 9,48 % en 2007 contre 12,52 % en 2006 et 10,61 % en 2005."
+    },
+    {
+     "page": 37,
+     "texte": "Activité globale 2007 • Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie (total des primes émises par rapport au produit intérieur brut) est passé de 1,91 % en 2005 et 1,95 % en 2006 à 1,96 % en 2007."
+    },
+    {
+     "page": 48,
+     "texte": "Résultat aux Bilans : Les bilans consolidés des entreprises d’assurances dégagent un résultat bénéﬁciaire de 68,641 MD en 2007 (7,77 % des primes émises) contre 29,661 MD en 2006 (3,70 % des primes émises) et un bénéﬁce de 7,978 MD en 2005 (1,12 % des primes émises)."
+    },
+    {
+     "page": 51,
+     "texte": "Les Primes : En 2007 le montant des primes émises en assurance automobile s’élève à 392,169 MD contre 363,370 MD en 2006 et 318,260 MD en 2005, soit un taux de croissance de 7,93 % en 2007 contre 14,17 % en 2006."
+    },
+    {
+     "page": 55,
+     "texte": "Les Primes : En 2007 le montant des primes émises en assurance groupe maladie s’élève à 128,783 MD contre 120,220 MD en 2006 et 117,175 MD en 2005, soit un taux de croissance de 7,12 % en 2007."
+    },
+    {
+     "page": 81,
+     "texte": "Le rapport sinistre aux primes émises après frais de gestion s’élève à 94,12 % en 2007 contre 93,45 % en 2006 et 101,68 % en 2005. 4- Résultats Techniques : Le solde de souscription s’est soldé par un excédent de 1,516 MD en 2007 contre 1,802 MD en 2006 et 1,255 MD en 2005."
+    }
+   ],
+   "date_collecte": "2026-12-09T22:00:53Z"
+  },
+  {
+   "slug": "cga-2006",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2006",
+   "annee": 2006,
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2006.pdf",
+   "nb_pages": 74,
+   "lisible": true,
+   "fichier": "rapports/cga-2006.json",
+   "synthese": [
+    {
+     "page": 6,
+     "texte": "Ainsi les primes émises emitted premiums in 2006 reached en 2006 ont atteint 801,1 MD contre 801,1 MD against 712 MD in 2005 712 MD en 2005 permettant ainsi un allowing an annual increase average accroissement annuel moyen de 11,2%. of 11,2 %."
+    }
+   ],
+   "date_collecte": "2026-12-09T22:01:06Z"
+  },
+  {
+   "slug": "ftusa-2006",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2006",
+   "annee": 2006,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/Rapport-2006.pdf",
+   "nb_pages": 98,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2006.json",
+   "synthese": [
+    {
+     "page": 23,
+     "texte": "Primes Le montant des primes émises des 17 entreprises d’assurances qui pratiquent les opérations directes totalise 795,765 MD en 2006 contre 707,021 MD en 2005, soit une progression de 12,55 % contre une évolution de 10,80 % en 2005."
+    },
+    {
+     "page": 34,
+     "texte": "Après intégration des frais d’administration qui se sont élevés à 2,925 MD en 2006 le résultat technique a dégagé un bénéfice de 1,052 MD contre 0,168 MD l’année précédente. 33 Fédération Tunisienne des Sociétés d’Assurances"
+    },
+    {
+     "page": 35,
+     "texte": "L’ACTIVITE GLOBALE (Affaires Directes et Acceptations) A- Les Primes : En 2006 le chiffre d’affaires global du secteur des assurances (affaires directes et acceptations) s’élève à 801,139 MD contre 712,019 MD en 2005 et 643,726 MD en 2004 soit un taux de croissance de 12,52 % en 2006 contre 10,61 % en 2005 et 9,91% en 2004."
+    },
+    {
+     "page": 36,
+     "texte": "• Taux de pénétration : Le taux de pénétration de l’assurance tunisienne dans l’économie (total des primes émises par rapport au produit intérieur brut) est passé de 1,83 % en 2004 et 1,91 % en 2005 à 1,95 % en 2006."
+    },
+    {
+     "page": 46,
+     "texte": "Résultat aux Bilans : Les bilans consolidés des entreprises d’assurances dégagent un résultat bénéficiaire de 29,661 MD en 2006 (3,70 % des primes émises) contre un bénéfice de 7,978 MD en 2005 (1,12 % des primes émises) et un déficit de 15,457 MD en 2004 (2,40 % des primes émises)."
+    },
+    {
+     "page": 50,
+     "texte": "Les Primes : En 2006 le montant des primes émises en assurance automobile s’élève à 343,961 MD contre 308,654 MD en 2005 et 275,360 MD en 2004 , soit un taux de croissance de 11,44 % en 2006 contre 12,19 % en 2005."
+    },
+    {
+     "page": 54,
+     "texte": "Les Primes : En 2006 le montant des primes émises en assurance groupe maladie s’élève à 120,220 MD contre 117,175 MD en 2005 et 110,414 MD en 2004, soit un taux de croissance de 2,60 % en 2006."
+    },
+    {
+     "page": 82,
+     "texte": "Les Primes : En 2006 le montant des primes émises de la branche assurance vie s’élève à 78,409 MD contre 63,568 MD en 2005 et 56,493 MD en 2004, soit une augmentation en 2006 de 23,35 %."
+    }
+   ],
+   "date_collecte": "2026-12-09T22:01:03Z"
+  },
+  {
+   "slug": "ftusa-2005",
+   "source_id": "ftusa_rapport",
+   "titre": "Rapport annuel de la FTUSA – exercice 2005",
+   "annee": 2005,
+   "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-2005.pdf",
+   "nb_pages": 92,
+   "lisible": true,
+   "fichier": "rapports/ftusa-2005.json",
+   "synthese": [
+    {
+     "page": 7,
+     "texte": "II - LE MARCHE TUNISIEN DES ASSURANCES En 2005, le marché tunisien des assurances a enregistré les résultats suivants : Les primes émises du secteur des assurances se sont élevées à 712,019 MD en 2005 contre 643,726 MD en 2004, soit une augmentation de 10,61 %."
+    },
+    {
+     "page": 7,
+     "texte": "Les montants des placements inscrits aux actifs des bilans se sont élevés à 1 149,151 MD en 2005 contre 1 042,811 MD en 2004, soit un taux de croissance de 10,20 %."
+    },
+    {
+     "page": 7,
+     "texte": "Le résultat technique de l’exercice s’est amélioré en 2005, il dégage un excédent de 11,722 MD contre un déficit de 9,112 MD en 2004."
+    },
+    {
+     "page": 18,
+     "texte": "Primes Le montant des primes émises des 17 entreprises d’assurances qui pratiquent les opérations directes totalise 707,021 MD en 2005 contre 638,128 MD en 2004, soit une progression de 10,80 % en 2005 contre une évolution de 10,09 % en 2004."
+    },
+    {
+     "page": 18,
+     "texte": "Les deux entreprises privées spécialisées en assurance vie AMINA et HAYETT ont réalisé en 2005 un chiffre d’affaires de 12,504 MD contre 13,374 MD en 2004, soit une diminution de 6,51 %."
+    },
+    {
+     "page": 18,
+     "texte": "Les primes émises de ces deux entreprises représentent 1,77 % du chiffre des émissions directes du secteur en 2005 contre 2,10 % en 2004."
+    },
+    {
+     "page": 21,
+     "texte": "Résultat technique net: Le résultat technique net dégage un excédent de 11,519 MD en 2005 (1,63 % des primes émises des affaires directes) contre un déficit de 8,620 MD en 2004 (1,35% des primes émises des affaires directes) et un déficit de 45,277 MD en 2003 (7,81% des primes émises des affaires directes). 21 Fédération Tunisienne des Sociétés d’Assurances"
+    },
+    {
+     "page": 41,
+     "texte": "C.Résultat aux Bilans : Les bilans consolidés des entreprises d’assurances dégagent un résultat bénéficiaire de 7,978 MD en 2005 (1,12 % des primes émises) contre un déficit de 15,457 MD en 2004 (2,40 % des primes émises) et un déficit de 48,237 MD en 2003 (8,23 % des primes émises)."
+    }
+   ],
+   "date_collecte": "2026-12-09T22:01:14Z"
+  }
+ ]
+}

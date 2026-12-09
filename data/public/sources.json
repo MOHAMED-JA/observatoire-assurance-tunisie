@@ -216,6 +216,18 @@
   "message": null
  },
  {
+  "id": "rapports_texte",
+  "nom": "CGA et FTUSA : texte intégral des rapports annuels du secteur (recherche, synthèse)",
+  "url": "https://www.cga.gov.tn/index.php?id=96&L=0",
+  "frequence": "annuelle",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-09T22:01:14Z",
+  "dernier_succes": "2026-12-09T22:01:14Z",
+  "derniere_publication": null,
+  "message": null
+ },
+ {
   "id": "sites_rapports",
   "nom": "Sites officiels des sociétés : rapports annuels et états financiers",
   "url": "https://www.cga.gov.tn/index.php?id=148&L=0",
