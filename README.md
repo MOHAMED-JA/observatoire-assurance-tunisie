@@ -42,9 +42,16 @@ navigateur du visiteur.
   l'historique, variation sur un an, valeur négative ; chaque signal renvoie au PDF) et **notation multicritère
   non officielle** dont l'utilisateur règle les poids (ROE, ratio combiné, marge de solvabilité, couverture,
   marge, croissance).
-- **Assistant FR/AR** (`/fr/assistant/`) : questions en langage courant (« primes émises de STAR en 2024 »,
-  « كم عدد الوكلاء في صفاقس؟ »), réponses calculées par règles sur les données publiées, toujours avec leur
-  source ; une question non reconnue reçoit « non compris », jamais une réponse inventée.
+- **Assistant FR/AR** (`/fr/assistant/`) : questions libres en français, en arabe ou en derja (« Résultat comar »,
+  « comparer star et astree », « quelle compagnie est la plus rentable », « ارباح كومار », « et en 2023 ? »).
+  L'analyse se fait dans le navigateur, sans IA ni service payant (`web/lib/assistant.ts`, lexique dans
+  `assistant-lexicon.ts`) : tolérance aux fautes de frappe (distance d'édition), synonymes, préfixes arabes collés,
+  sociétés, gouvernorat, indicateur (postes et 22 ratios des états financiers, indicateurs trimestriels, marché par
+  branche, parts de marché, HHI, agents, taux BCT/INS, Bourse), années, trimestre, semestre et intention (valeur,
+  classement, comparaison en tableau, évolution, définition avec formule). Les questions de suite reprennent le
+  contexte. Les données viennent d'un fichier statique `/donnees/assistant.json` construit au build. Chaque réponse
+  cite sa source ; si les données ne répondent pas, les passages les plus proches des rapports CGA / FTUSA sont
+  proposés, et une question hors sujet ne reçoit jamais de chiffre inventé.
 - **Recherche plein texte** dans les 36 rapports annuels CGA / FTUSA (onglet « Recherche dans les rapports » de
   la Veille), avec la page du PDF, et **synthèse automatique extractive** de chaque rapport.
 - **Agents** : densité pour 100 000 habitants (population INS, RGPH 2024) et lecture animée des exercices.
