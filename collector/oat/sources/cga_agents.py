@@ -104,13 +104,28 @@ def _column_kind(label: str) -> str | None:
     return gouvernorat_code(label)
 
 
+def _name_first(line: list[Token]) -> list[Token] | None:
+    """Ligne de société : nom puis au moins 19 nombres. Un nom imprimé en deux blocs (« ASSURANCES » et « BIAT »,
+    rapport 2023) est réuni en un seul. None si la ligne n'est pas une ligne du tableau."""
+    k = 0
+    while k < len(line) and not _is_int(line[k].text):
+        k += 1
+    nums = line[k:]
+    if k == 0 or len(nums) < 19 or not all(_is_int(t.text) for t in nums):
+        return None
+    if k == 1:
+        return line
+    name = Token(" ".join(t.text for t in line[:k]), (line[0].pos + line[k - 1].pos) / 2)
+    return [name, *nums]
+
+
 def parse_page(chars: list[dict[str, Any]], page_no: int) -> AgentsTable | None:
     """Lit le tableau d'une page ; None si la page ne le contient pas."""
     lines = _rotated_lines(chars)
     text = squash(" ".join(t.text for line in lines for t in line))
     if "DISTRIBUTIONGEOGRAPHIQUE" not in text or "AGENTS" not in text:
         return None
-    rows = [ln for ln in lines if len(ln) >= 20 and not _is_int(ln[0].text) and all(_is_int(t.text) for t in ln[1:])]
+    rows = [r for r in map(_name_first, lines) if r is not None]
     total_row = next((r for r in rows if squash(r[0].text) == "TOTAL"), None)
     if total_row is None:
         return None

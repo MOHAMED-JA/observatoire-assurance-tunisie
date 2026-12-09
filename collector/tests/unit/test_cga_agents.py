@@ -197,3 +197,42 @@ def test_cli_carte(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(oat.carte.write_map, "__defaults__", (out,))
     assert cli.main(["carte"]) == 0
     assert json.loads(out.read_text())["pays"]["shapes"]
+
+
+def test_missing_year_between_two_read_years(store: Store, make_client, fake_pdf: None) -> None:  # type: ignore[no-untyped-def]
+    # adresse réelle du rapport 2023 publiée par le CGA ; le tableau lu est celui de la fixture (DEMO-TEST)
+    drive_2023 = "https://drive.google.com/file/d/1jcF5JJ219VNz1iGbqfjBIgx2VP6-CY9S/view?usp=sharing"
+    _seed(store)
+    store.add_news(titre="CGA – Rapport annuel du secteur des assurances 2023", source_id="cga_rapports",
+                   url=drive_2023, date_=None, categorie="publication")
+    store.add_news(titre="CGA – Rapport annuel du secteur des assurances 2020", source_id="cga_rapports",
+                   url="https://www.cga.gov.tn/fileadmin/contenus/pdf/DEMO_2020.pdf", date_=None,
+                   categorie="publication")
+    seen: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(str(request.url))
+        return httpx.Response(200, content=b"%PDF-1.7")
+
+    pc = PeriodicCollector(store, make_client(handler), Alerts())
+    assert pc.cga_agents((b"%PDF", 2022, PDF_2022)).added == 360
+    assert pc.cga_agents().added == 360 and seen == [cga_agents.download_url(DRIVE)]          # le plus récent
+    assert pc.cga_agents().added == 360 and seen[-1] == cga_agents.download_url(drive_2023)   # puis le trou
+    seen.clear()
+    assert pc.cga_agents().added == 0 and seen == []      # 2020 est plus ancien que le premier exercice lu
+    assert store.agents_years() == {2022, 2023, 2024}
+    data = build_agents(store)
+    assert [e["annee"] for e in data["exercices"]] == [2024, 2023, 2022]
+    assert data["exercices"][1]["url_document"] == drive_2023 and data["exercices"][0]["annee"] == data["annee"]
+    assert sum(g["total"] for g in data["exercices"][2]["gouvernorats"]) == data["exercices"][2]["total"]
+
+
+def test_company_name_printed_in_two_blocks() -> None:
+    # rapport 2023, page 42 : « ASSURANCES » et « BIAT » sont deux blocs séparés sur la ligne de la société
+    from oat.sources.cga_agents import Token, _name_first
+    nums = [Token(str(i), 10.0 * i + 100) for i in range(27)]
+    row = _name_first([Token("ASSURANCES", 10), Token("BIAT", 40), *nums])
+    assert row is not None and row[0].text == "ASSURANCES BIAT" and row[1:] == nums
+    assert _name_first([Token("STAR", 10), *nums]) == [Token("STAR", 10), *nums]
+    assert _name_first(nums) is None                                   # pas de nom
+    assert _name_first([Token("DISTRIBUTION", 1), Token("DES", 2)]) is None
