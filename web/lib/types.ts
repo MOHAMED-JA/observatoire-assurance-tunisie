@@ -215,3 +215,29 @@ export interface Reglementation {
 }
 /** Bloc de texte : h titre (niveau n), a article (numéro num, alinéas séparés par \n), p paragraphe */
 export interface RegBlock { t: "h" | "a" | "p"; x: string; n?: number; num?: string }
+
+/** publications.json : documents déposés au CMF (états financiers annuels, indicateurs d'activité trimestriels),
+ *  lus ou non, avec les chiffres clés lus dans chaque document. */
+/** « non_repris » : état financier intermédiaire, recensé avec son lien sans que ses chiffres soient lus. */
+export type ReadStatus = "lu" | "partiel" | "non_lu" | "non_repris";
+export interface EfDocument {
+  company_id: number | null; societe: string; annee: number | null; date_publication: string | null; url: string;
+  /** annuel (au 31/12) ou intermédiaire (semestriel au 30/06, parfois au 30/09) */
+  nature: "annuel" | "intermediaire"; periode: string;
+  statut: ReadStatus;
+  /** en dinars */
+  chiffres: Partial<Record<"primes_emises" | "resultat_technique" | "resultat_net" | "fonds_propres" | "total_bilan", string>>;
+  date_collecte: string | null;
+}
+export interface TrimDocument {
+  company_id: number | null; societe: string; annee: number; trimestre: number; date_publication: string | null;
+  url: string; statut: ReadStatus; periode_chiffres: string;
+  /** en milliers de dinars, cumul depuis le 1er janvier */
+  chiffres: Partial<Record<"primes_emises" | "primes_cedees" | "sinistres_regles" | "charges_sinistres" | "produits_placements", string>>;
+  date_collecte: string | null;
+}
+export interface Publications {
+  unites: { etats_financiers: string; indicateurs_trimestriels: string };
+  etats_financiers: EfDocument[];
+  indicateurs_trimestriels: TrimDocument[];
+}

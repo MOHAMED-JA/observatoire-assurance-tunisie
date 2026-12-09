@@ -28,8 +28,8 @@ export function NewsExplorer({ locale, items, companies }: { locale: Locale; ite
   // Filtres initiaux lus dans l'adresse (lien partagé), puis tenus à jour dans l'adresse.
   useEffect(() => { setF(filtersFromQuery(window.location.search)); }, []);
   useEffect(() => {
-    const url = `${window.location.pathname}${filtersToQuery(f)}`;
-    if (url !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", url);
+    const url = `${window.location.pathname}${filtersToQuery(f)}${window.location.hash}`;
+    if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(null, "", url);
   }, [f]);
 
   const byId = useMemo(() => new Map(companies.map((c) => [c.id, c])), [companies]);

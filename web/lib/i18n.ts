@@ -314,7 +314,7 @@ const fr = {
   },
   news: {
     title: "Veille",
-    intro: "Rapports annuels du marché (CGA, FTUSA) et des sociétés d'assurance (CMF), détectés automatiquement sur les sites des sources.",
+    intro: "Publications détectées automatiquement sur les sites des sources : rapports annuels du marché et des sociétés, états financiers et indicateurs trimestriels déposés au Conseil du marché financier (CMF).",
     empty: "Aucune publication détectée pour l'instant.",
     filter: "Source",
     all: "Toutes",
@@ -739,7 +739,7 @@ const ar: Dict = {
   },
   news: {
     title: "الرصد",
-    intro: "التقارير السنوية للسوق (الهيئة العامة للتأمين، الجامعة التونسية لشركات التأمين) ولشركات التأمين (هيئة السوق المالية)، يتم رصدها آليًا في مواقع المصادر.",
+    intro: "منشورات يتم رصدها آليًا في مواقع المصادر: التقارير السنوية للسوق وللشركات، والقوائم المالية والمؤشرات الفصلية المودعة لدى هيئة السوق المالية.",
     empty: "لم يتم رصد أي منشور حتى الآن.",
     filter: "المصدر",
     all: "الكل",

@@ -7,8 +7,10 @@ import { cn } from "@/lib/utils";
 
 /** Onglets (rôle tablist) : flèches gauche / droite (sens inversé en arabe), Début, Fin ; défilement horizontal
  * sur téléphone. Le panneau associé porte l'id `${id}-panel-${valeur}`. */
-export function ViewTabs<T extends string>({ id, label, value, options, onChange, locale }: {
+export function ViewTabs<T extends string>({ id, label, value, options, onChange, locale, bleed = "-mx-5 px-5" }: {
   id: string; label: string; value: T; locale: Locale;
+  /** débord sur téléphone, égal à la marge du conteneur (carte : 1,25 rem ; page : 1 rem) */
+  bleed?: string;
   options: { value: T; label: string; icon?: LucideIcon }[]; onChange: (v: T) => void;
 }) {
   const go = (v: T) => {
@@ -17,7 +19,7 @@ export function ViewTabs<T extends string>({ id, label, value, options, onChange
   };
   return (
     <div role="tablist" aria-label={label}
-      className="-mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden"
+      className={cn(bleed, "flex snap-x gap-2 overflow-x-auto pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden")}
       onKeyDown={(e) => {
         const i = options.findIndex((o) => o.value === value);
         if (e.key === "Home") { e.preventDefault(); go(options[0]!.value); return; }

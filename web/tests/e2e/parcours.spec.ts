@@ -28,6 +28,8 @@ const news = load<News>("news.json");
 type Analyse = { societes: { company_id: number; exercices: { annee: number; url_document: string; ratios: Record<string, string | null> }[] }[];
   bourse: { isin: string | null }[] };
 const analyse = load<Analyse>("analyse.json");
+type PubDoc = { company_id: number | null; annee: number | null; trimestre?: number; nature?: string; statut: string; url: string };
+const publications = load<{ etats_financiers: PubDoc[]; indicateurs_trimestriels: PubDoc[] }>("publications.json");
 type AgentsData = { annee: number | null; total?: number; page?: number; url_document?: string;
   gouvernorats?: { code: string; nom_fr: string; total: number }[];
   societes?: { nom_publie: string; company_id: number | null; total: number; valeurs: Record<string, number> }[] };
@@ -428,6 +430,47 @@ for (const scheme of ["dark", "light"] as const) {
     await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
   });
 }
+
+test("veille : onglets états financiers et indicateurs trimestriels du CMF (filtres, documents non lus, lien direct)", async ({ page }) => {
+  const ef = publications.etats_financiers;
+  const tr = publications.indicateurs_trimestriels;
+  expect(ef.length).toBeGreaterThan(0);
+  expect(tr.length).toBeGreaterThan(0);
+  await page.goto("/fr/veille/");
+  await page.getByRole("tab", { name: "États financiers" }).click();
+  await expect(page).toHaveURL(/#etats-financiers$/);
+  await expect(page.getByTestId("veille-ef-count")).toContainText(String(ef.length));
+  // un document non lu reste listé, avec son lien vers le CMF
+  const unread = ef.filter((x) => x.statut !== "lu" && x.statut !== "partiel");   // non lus + intermédiaires
+  await page.getByRole("radio", { name: /Non lus/ }).click();
+  await expect(page.getByTestId("veille-ef-count")).toContainText(String(unread.length));
+  if (unread.length) {
+    await expect(page.getByTestId("veille-ef-item").first().getByText(/Chiffres non (lus|repris)/)).toBeVisible();
+    await expect(page.getByTestId("veille-ef-item").first().getByRole("link")).toHaveAttribute("href", /^https:\/\/www\.cmf\.tn\//);
+  }
+  await page.getByTestId("veille-ef-reset").click();
+  // états intermédiaires (semestriels) : listés à part, sans chiffres
+  const interim = ef.filter((x) => x.nature === "intermediaire");
+  await page.getByRole("radio", { name: /Intermédiaires/ }).click();
+  await expect(page.getByTestId("veille-ef-count")).toContainText(String(interim.length));
+  if (interim.length) await expect(page.getByTestId("veille-ef-item").first()).toContainText("États financiers intermédiaires au");
+  await page.getByTestId("veille-ef-reset").click();
+  const starEf = ef.filter((x) => x.company_id === star.id);
+  await page.getByRole("combobox", { name: "Société" }).selectOption(String(star.id));
+  await expect(page.getByTestId("veille-ef-count")).toContainText(String(starEf.length));
+  await axe(page);
+
+  // lien direct vers les indicateurs trimestriels ; filtre exercice + trimestre
+  await page.goto("/fr/veille/#indicateurs-trimestriels");
+  await expect(page.getByRole("tab", { name: "Indicateurs trimestriels" })).toHaveAttribute("aria-selected", "true");
+  const last = tr[0]!;
+  const n = tr.filter((x) => x.annee === last.annee && x.trimestre === last.trimestre).length;
+  await page.getByRole("combobox", { name: "Exercice" }).selectOption(String(last.annee));
+  await page.getByRole("combobox", { name: "Trimestre" }).selectOption(String(last.trimestre));
+  await expect(page.getByTestId("veille-trim-item")).toHaveCount(n);
+  await expect(page.getByTestId("veille-trim-item").first()).toContainText(`T${last.trimestre} ${last.annee}`);
+  await axe(page);
+});
 
 test("veille : rapports CGA, FTUSA et CMF filtrables par source", async ({ page }) => {
   await page.goto("/fr/veille/");
