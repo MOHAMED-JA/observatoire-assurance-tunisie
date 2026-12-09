@@ -13,6 +13,7 @@ from oat.db import Store, now_iso
 from oat.export_agents import build_agents
 from oat.export_analyse import build_analysis
 from oat.export_obs import build_activity, build_companies, build_market, build_news
+from oat.export_publications import build_publications
 from oat.export_reglementation import build_reglementation
 from oat.models import RATE_SPECS
 
@@ -109,6 +110,7 @@ def export_public(store: Store, target: Path, now: datetime | None = None,
         "analyse.json": build_analysis(store),
         "agents.json": build_agents(store),
         "reglementation.json": build_reglementation(store, textes_dir, now),
+        "publications.json": build_publications(store),
     }
     written = []
     for name, payload in files.items():
