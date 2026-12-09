@@ -4,12 +4,42 @@
   "description": "Le secteur de l'assurance en Tunisie : chiffres officiels sourcés (CGA, FTUSA, CMF, BCT, INS).",
   "start_url": "./fr/",
   "scope": "./",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#f3f5fa",
   "theme_color": "#0a1a3f",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
-    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "id": "./fr/",
+  "lang": "fr",
+  "shortcuts": [
+    {
+      "name": "Nouveautés",
+      "url": "./fr/nouveautes/"
+    },
+    {
+      "name": "Tableaux de bord",
+      "url": "./fr/tableaux-de-bord/"
+    },
+    {
+      "name": "Assistant",
+      "url": "./fr/assistant/"
+    }
   ]
 }

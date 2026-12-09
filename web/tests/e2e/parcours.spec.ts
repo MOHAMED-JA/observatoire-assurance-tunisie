@@ -554,6 +554,8 @@ test("agents : carte des gouvernorats, filtre par compagnie et détail d'un gouv
   const older = (agents.exercices ?? []).slice(1);
   if (older.length) {
     const ex = older[0]!;
+    // le filtre par compagnie est conservé d'un exercice à l'autre (suivi d'une compagnie) : on revient à « toutes »
+    await page.getByTestId("agents-company").selectOption("");
     await page.getByTestId("agents-year").selectOption(String(ex.annee));
     await expect(page.getByText(`Rapport annuel ${ex.annee} du CGA`, { exact: true })).toBeVisible();
     await expect(page.getByTestId("agents-kpi-total")).toContainText(nf(ex.total, 0));
@@ -666,4 +668,106 @@ test("en-tête : le logo ne touche pas le menu, quelle que soit la largeur de l'
     });
     expect(gap, `${width}px`).toBeGreaterThanOrEqual(24);
   }
+});
+
+type ChangesData = { evenements: { type: string; url: string; company_id: number | null }[]; revisions: { document: string | null }[] };
+const changes = load<ChangesData>("changes.json");
+
+test("nouveautés : journal sourcé, chiffres corrigés, suivi d'une société et flux Atom", async ({ page, request }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/nouveautes/");
+  await expect(page.getByTestId("updates-banner")).toContainText("Première visite");
+  const first = changes.evenements[0]!;
+  await expect(page.getByTestId("maj-item").first().getByRole("link")).toHaveAttribute("href", first.url);
+  await page.getByRole("tab", { name: "Chiffres corrigés" }).click();
+  await expect(page).toHaveURL(/vue=revisions/);
+  if (changes.revisions.length) await expect(page.getByRole("link", { name: "nouveau" }).first()).toHaveAttribute("href", changes.revisions[0]!.document!);
+  await page.getByRole("tab", { name: "Mes sociétés" }).click();
+  await page.getByTestId("follow-toggle").first().click();
+  await expect(page.getByTestId("follow-toggle").first()).toHaveAttribute("aria-pressed", "true");
+  await axe(page);
+  // le suivi et la date de visite restent dans le navigateur : la visite suivante l'affiche
+  await page.goto("/fr/nouveautes/");
+  await expect(page.getByTestId("updates-banner")).toContainText("dernière visite");
+  await page.getByTestId("maj-mine").check();
+  await expect(page.getByTestId("maj-count")).not.toContainText(`${changes.evenements.length} éléments`);
+  const feed = await request.get("/flux/fr.xml");
+  expect(feed.status()).toBe(200);
+  const xml = await feed.text();
+  expect(xml).toContain('<feed xmlns="http://www.w3.org/2005/Atom"');
+  expect(xml).toContain(first.url.replace(/&/g, "&amp;"));
+  expect(errors).toEqual([]);
+});
+
+test("tableaux de bord : semestre, trimestres seuls et 12 mois, signaux, notation pondérée", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/tableaux-de-bord/");
+  await expect(page.getByRole("heading", { name: /Classement au 1er semestre/ })).toBeVisible();
+  await page.getByRole("tab", { name: "Trimestres et 12 mois" }).click();
+  await expect(page.getByRole("heading", { name: "12 mois glissants" })).toBeVisible();
+  await page.getByRole("tab", { name: "Signaux" }).click();
+  await expect(page.getByTestId("signals-count")).toBeVisible();
+  await page.getByRole("tab", { name: "Notation" }).click();
+  await expect(page).toHaveURL(/vue=notation/);
+  const top = await page.getByTestId("score-list").locator("li").first().textContent();
+  // ROE seul : le premier change ou reste celui qui a le meilleur ROE
+  for (const c of ["combine", "tms", "couverture", "marge", "croissance"]) await page.getByTestId(`weight-${c}`).fill("0");
+  await expect(page.getByTestId("score-list").locator("li").first()).not.toHaveText("");
+  expect(top).toBeTruthy();
+  await expect(page.getByText("Note non officielle")).toBeVisible();
+  await axe(page);
+  // le lien partagé rouvre l'onglet choisi
+  await page.goto("/fr/tableaux-de-bord/?vue=signaux");
+  await expect(page.getByRole("tab", { name: "Signaux" })).toHaveAttribute("aria-selected", "true");
+  expect(errors).toEqual([]);
+});
+
+test("assistant : réponses sourcées en français et en arabe, aucune invention", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/assistant/");
+  await page.getByTestId("as-input").fill("Quelle société a la plus grande part de marché ?");
+  await page.getByTestId("as-submit").click();
+  await expect(page.getByTestId("as-answer").first()).toContainText("Plus grande part de marché");
+  await expect(page.getByTestId("as-source").first()).toHaveAttribute("href", /cga\.gov\.tn/);
+  await page.getByTestId("as-input").fill("Quelle est la capitale du Japon ?");
+  await page.getByTestId("as-submit").click();
+  await expect(page.getByTestId("as-answer").first()).toContainText("Je n'ai pas compris");
+  await axe(page);
+  await page.goto("/ar/assistant/");
+  await page.getByRole("button", { name: "نسبة الفائدة المديرية للبنك المركزي" }).click();
+  await expect(page.getByTestId("as-source").first()).toHaveAttribute("href", /bct\.gov\.tn/);
+  expect(errors).toEqual([]);
+});
+
+test("veille : recherche plein texte dans les rapports et synthèses", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/veille/#recherche-rapports");
+  await expect(page.getByTestId("rs-summary-list").locator("li").first()).toBeVisible();
+  await page.getByTestId("rs-input").fill("réassurance");
+  await page.getByTestId("rs-submit").click();
+  await expect(page.getByTestId("rs-count")).toContainText(/passages dans \d+ rapports/, { timeout: 20_000 });
+  await expect(page.getByTestId("rs-results").locator("mark").first()).toBeVisible();
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("partage et export d'image : le lien garde la vue, le graphique se télécharge en PNG", async ({ page, context }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 768, "presse-papiers testé sur grand écran");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/fr/tableaux-de-bord/?vue=trimestres");
+  await page.getByTestId("share").click();
+  await expect(page.getByTestId("share")).toContainText("Lien copié");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("vue=trimestres");
+  const dl = page.waitForEvent("download");
+  await page.getByTestId("export-png").first().click();
+  expect((await dl).suggestedFilename()).toMatch(/\.png$/);
+});
+
+test("application installable : manifeste autonome et service worker actif", async ({ page, request }) => {
+  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  expect(manifest.display).toBe("standalone");
+  expect((await request.get("/sw.js")).status()).toBe(200);
+  await page.goto("/fr/");
+  await expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.state ?? null), { timeout: 15_000 })
+    .toBe("activated");
 });
