@@ -59,7 +59,7 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
       <Link href={`/${locale}/${PATHS.regulation}`} className="mb-4 inline-flex items-center gap-1.5 text-sm text-ink-2 hover:text-accent">
         <ArrowLeft size={15} className="rtl:rotate-180" aria-hidden />{r.back}
       </Link>
-      <PageTitle title={docTitle(doc, locale)} intro={`${refLine(doc, locale)} · ${theme}`} />
+      <PageTitle locale={locale} title={docTitle(doc, locale)} intro={`${refLine(doc, locale)} · ${theme}`} />
 
       <div className="mb-6 grid gap-4 md:grid-cols-2" data-testid="reg-meta">
         {langs.map((l) => {

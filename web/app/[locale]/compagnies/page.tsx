@@ -52,7 +52,7 @@ export default async function CompaniesPage({ params }: { params: Promise<{ loca
   });
   return (
     <>
-      <PageTitle title={d.companiesPage.title} intro={d.companiesPage.intro} />
+      <PageTitle locale={locale} title={d.companiesPage.title} intro={d.companiesPage.intro} />
       <ul className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-testid="company-grid">
         {companies.map((c, i) => {
           const s = shareOf.get(c.id);

@@ -118,7 +118,7 @@ export default async function StockPage({ params }: { params: Promise<{ locale: 
   const listedAt = listed.find((c) => c.cotee_verifiee_le);
   return (
     <>
-      <PageTitle title={d.stock.title} intro={d.stock.intro} />
+      <PageTitle locale={locale} title={d.stock.title} intro={d.stock.intro} />
       <Card data-testid="stock-quotes" className="mb-6">
         <div className="flex items-start gap-3">
           <Info className="mt-0.5 shrink-0 text-ink-2" size={20} aria-hidden />

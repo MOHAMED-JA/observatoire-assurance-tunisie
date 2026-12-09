@@ -18,7 +18,7 @@ export default async function SourcesPage({ params }: { params: Promise<{ locale
   const s = d.sourcesPage;
   return (
     <>
-      <PageTitle title={s.title} intro={s.intro} />
+      <PageTitle locale={locale} title={s.title} intro={s.intro} />
       <Card>
         <Table data-testid="sources-table">
           <caption className="sr-only">{s.title}</caption>

@@ -78,7 +78,7 @@ export default async function LegalPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   return (
     <>
-      <PageTitle title={getDict(locale).legal.title} />
+      <PageTitle locale={locale} title={getDict(locale).legal.title} />
       {locale === "ar" ? <Ar /> : <Fr />}
     </>
   );

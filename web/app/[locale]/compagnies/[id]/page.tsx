@@ -62,7 +62,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
           </a>
         )}
       </div>
-      <PageTitle title={company.nom}>
+      <PageTitle locale={locale} title={company.nom}>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
           {company.type && <Badge>{d.companiesPage.types[company.type]}</Badge>}
           <Badge variant="outline">{d.companiesPage.listed} : {company.cotee === null ? d.companiesPage.listedUnknown : company.cotee ? "✓" : "—"}</Badge>

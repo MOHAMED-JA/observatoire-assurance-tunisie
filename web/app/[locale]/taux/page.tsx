@@ -14,7 +14,7 @@ export default async function RatesPage({ params }: { params: Promise<{ locale: 
   const d = getDict(locale);
   return (
     <>
-      <PageTitle title={d.rates.title} intro={d.rates.intro} />
+      <PageTitle locale={locale} title={d.rates.title} intro={d.rates.intro} />
       <RatesExplorer locale={locale} rates={getRates()} />
     </>
   );

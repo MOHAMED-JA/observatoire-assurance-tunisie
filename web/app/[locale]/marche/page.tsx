@@ -15,7 +15,7 @@ export default async function MarketPage({ params }: { params: Promise<{ locale:
   const names = Object.fromEntries(getCompanies().map((c) => [c.id, c.nom]));
   return (
     <>
-      <PageTitle title={d.market.title} intro={d.market.intro} />
+      <PageTitle locale={locale} title={d.market.title} intro={d.market.intro} />
       <MarketExplorer locale={locale} market={getMarket()} names={names} />
     </>
   );

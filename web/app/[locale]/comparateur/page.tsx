@@ -43,7 +43,7 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
   };
   return (
     <>
-      <PageTitle title={d.compare.title} intro={d.compare.intro} />
+      <PageTitle locale={locale} title={d.compare.title} intro={d.compare.intro} />
       <Comparator locale={locale} data={data} />
     </>
   );

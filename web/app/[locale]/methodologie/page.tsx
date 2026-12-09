@@ -141,7 +141,7 @@ export default async function MethodPage({ params }: { params: Promise<{ locale:
   ];
   return (
     <>
-      <PageTitle title={d.method.title} />
+      <PageTitle locale={locale} title={d.method.title} />
       {locale === "ar" ? <Ar /> : <Fr />}
       <Card className="mt-8">
         <h2 className="mb-3 text-lg font-semibold">{d.method.defsTitle}</h2>

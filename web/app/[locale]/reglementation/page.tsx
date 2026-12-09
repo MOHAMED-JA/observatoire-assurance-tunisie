@@ -19,7 +19,7 @@ export default async function RegulationPage({ params }: { params: Promise<{ loc
   const data = getReglementation();
   return (
     <>
-      <PageTitle title={d.regulation.title} intro={d.regulation.intro} />
+      <PageTitle locale={locale} title={d.regulation.title} intro={d.regulation.intro} />
       {!data.documents?.length ? (
         <Card><p className="text-ink-2">{d.regulation.noData}</p></Card>
       ) : (

@@ -22,7 +22,7 @@ export default async function AnalysisPage({ params }: { params: Promise<{ local
   const src = getSources().find((s) => s.id === "cmf_etats");
   return (
     <>
-      <PageTitle title={d.analysis.title} intro={d.analysis.intro} />
+      <PageTitle locale={locale} title={d.analysis.title} intro={d.analysis.intro} />
       <AnalysisExplorer locale={locale} data={data} companies={companies} cession={cessionRates(getActivity())} />
       <SourceNote locale={locale} sourceId="cmf_etats" url={src?.url} collected={src?.dernier_succes} calculated />
     </>

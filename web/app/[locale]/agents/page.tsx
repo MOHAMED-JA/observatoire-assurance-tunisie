@@ -21,7 +21,7 @@ export default async function AgentsPage({ params }: { params: Promise<{ locale:
   const companies = getCompanies().map((c) => ({ id: c.id, nom: c.nom, cle: c.cle, logo: c.logo ?? null }));
   return (
     <>
-      <PageTitle title={d.agents.title} intro={d.agents.intro} />
+      <PageTitle locale={locale} title={d.agents.title} intro={d.agents.intro} />
       {data.annee === null || !data.societes?.length ? (
         <Card><p className="text-ink-2">{d.agents.noData}</p></Card>
       ) : (
