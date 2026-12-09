@@ -189,6 +189,18 @@ CREATE TABLE IF NOT EXISTS ef_documents (
   traite_le TEXT NOT NULL
 );
 
+-- États financiers intermédiaires (semestriels) déposés au CMF : recensés avec leur lien, chiffres non lus
+-- (le lecteur des états financiers ne traite que les exercices complets).
+CREATE TABLE IF NOT EXISTS ef_interim_documents (
+  url TEXT PRIMARY KEY,
+  societe TEXT NOT NULL,
+  company_id INTEGER REFERENCES companies(id),
+  annee INTEGER,
+  periode TEXT NOT NULL,
+  date_publication TEXT,
+  vu_le TEXT NOT NULL
+);
+
 -- Fiche boursière (Bourse de Tunis) des sociétés cotées.
 CREATE TABLE IF NOT EXISTS stock_profiles (
   company_id INTEGER PRIMARY KEY REFERENCES companies(id),

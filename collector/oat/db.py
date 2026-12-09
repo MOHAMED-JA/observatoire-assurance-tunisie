@@ -390,6 +390,15 @@ class Store(_BaseStore):
         )
         self.conn.commit()
 
+    def record_ef_interim(self, *, url: str, societe: str, company_id: int, annee: int | None, periode: str,
+                          date_publication: str | None) -> bool:
+        """Recense un état financier intermédiaire. Renvoie True s'il est nouveau."""
+        cur = self.conn.execute(
+            """INSERT INTO ef_interim_documents(url, societe, company_id, annee, periode, date_publication, vu_le)
+               VALUES (?,?,?,?,?,?,?) ON CONFLICT(url) DO NOTHING""",
+            (url, societe, company_id, annee, periode, date_publication, now_iso()))
+        return cur.rowcount > 0
+
     def retire_document_values(self, source_id: str, url_document: str, keep: set[str]) -> int:
         """Une nouvelle lecture d'un document ne retrouve plus certains postes : leurs valeurs cessent d'être
         courantes (elles restent dans l'historique, la modification est tracée par le journal d'audit)."""

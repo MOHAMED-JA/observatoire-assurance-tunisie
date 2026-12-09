@@ -41,6 +41,8 @@ log = logging.getLogger("oat")
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
 EF_PARSER_VERSION = 3
+# Pages de liste lues au plus par société lors du balayage mensuel des états financiers.
+SWEEP_MAX_PAGES = 10
 
 
 @dataclass
@@ -62,6 +64,12 @@ class PeriodicCollector(Collector):
                 if since_year is not None and all(p.annee < since_year for p in found):
                     break
             pubs = list({p.url_pdf: p for p in pubs}.values())  # la liste du CMF répète parfois un PDF
+            # La liste filtrée « assurance » du CMF contient aussi des émetteurs d'autres secteurs (ELECTROSTAR,
+            # 2006 à 2010) : ils sont écartés, et signalés.
+            hors = sorted({p.societe for p in pubs if not cmf.is_insurer(p.societe)})
+            if hors:
+                self.alerts.add("info", sid, "publications ignorées (émetteurs hors assurance) : " + ", ".join(hors))
+                pubs = [p for p in pubs if cmf.is_insurer(p.societe)]
             todo = []
             for p in pubs:
                 known = store.cmf_document(p.url_pdf)
@@ -727,18 +735,29 @@ class PeriodicCollector(Collector):
             docs = cmf_etats.parse_listing(home)
             if sweep:
                 for opt in options:
-                    if cmf_etats.match_option(opt, companies, aliases) is not None:
-                        docs += cmf_etats.parse_listing(self._fetch(sid, cmf_etats.filter_url(opt),
-                                                                    conditional=False).text())
+                    if cmf_etats.match_option(opt, companies, aliases) is None:
+                        continue
+                    for page in range(SWEEP_MAX_PAGES):  # liste paginée quand une société a beaucoup de dépôts
+                        html = self._fetch(sid, cmf_etats.filter_url(opt, page), conditional=False).text()
+                        docs += cmf_etats.parse_listing(html)
+                        if not cmf_etats.has_next_page(html):
+                            break
             insurers = set(options)
             todo: dict[str, tuple[int, StatementDoc]] = {}
             for d in docs:
                 cid = cmf_etats.match_option(d.societe, companies, aliases) if d.societe in insurers else None
-                if cid is None or not d.annuel:
+                if cid is None:
+                    continue
+                if not d.annuel:
+                    # états intermédiaires : recensés pour la veille (lien officiel), chiffres non lus
+                    store.record_ef_interim(url=d.url, societe=d.societe, company_id=cid, annee=d.annee,
+                                            periode=d.periode,
+                                            date_publication=d.date_depot.isoformat() if d.date_depot else None)
                     continue
                 known = store.ef_document(d.url)
                 if known is None or (known["statut"] != "ok" and known["parser_version"] < EF_PARSER_VERSION):
                     todo[d.url] = (cid, d)
+            store.commit()
             # les plus récents d'abord : une reprise interrompue a déjà lu les derniers exercices
             items = sorted(todo.values(), key=lambda x: (x[1].date_depot or date.min, x[1].annee or 0), reverse=True)
             if max_docs is not None:

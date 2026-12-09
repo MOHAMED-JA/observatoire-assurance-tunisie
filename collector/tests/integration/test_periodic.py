@@ -236,6 +236,11 @@ def test_etats_financiers_and_bourse_to_analysis(store: Store, make_client, tmp_
     again = pc.cmf_etats(sweep=True, max_docs=1)            # déjà lu : on passe au suivant (STAR 2024)…
     assert again.added == 0 and "PDF illisible" in alerts.render()   # … absent du faux réseau : réessayé plus tard
     assert store.conn.execute("SELECT COUNT(*) FROM ef_documents").fetchone()[0] == 1
+    # états intermédiaires (30/06) de la liste de STAR : recensés pour la veille, sans être lus
+    interim = store.conn.execute("SELECT * FROM ef_interim_documents").fetchall()
+    assert len(interim) == 16 and all("interm" in r["periode"] for r in interim)
+    star_id = store.conn.execute("SELECT id FROM companies WHERE cle='STAR'").fetchone()[0]
+    assert {r["company_id"] for r in interim} == {star_id}
 
     b = pc.bourse()
     assert b.statut == "succes" and b.added > 0
@@ -245,6 +250,11 @@ def test_etats_financiers_and_bourse_to_analysis(store: Store, make_client, tmp_
     export_public(store, tmp_path / "pub")
     analyse = json.loads((tmp_path / "pub" / "analyse.json").read_text("utf-8"))
     ids = {r["cle"]: r["id"] for r in store.conn.execute("SELECT id, cle FROM companies")}
+    pubs = json.loads((tmp_path / "pub" / "publications.json").read_text("utf-8"))
+    natures = [d["nature"] for d in pubs["etats_financiers"]]
+    assert natures.count("annuel") == 1 and natures.count("intermediaire") == 16
+    semestre = next(d for d in pubs["etats_financiers"] if d["nature"] == "intermediaire")
+    assert semestre["statut"] == "non_repris" and semestre["chiffres"] == {} and "30/06" in semestre["periode"]
     star = next(s for s in analyse["societes"] if s["company_id"] == ids["STAR"])
     ex = next(e for e in star["exercices"] if e["annee"] == 2025)
     assert ex["url_document"].endswith("star_efd311225.pdf") and ex["date_publication"]
