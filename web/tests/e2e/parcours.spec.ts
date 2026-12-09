@@ -412,6 +412,23 @@ test("thème sombre mémorisé", async ({ page }) => {
   await axe(page);
 });
 
+for (const scheme of ["dark", "light"] as const) {
+  test(`thème choisi conservé en changeant de langue (système ${scheme === "dark" ? "sombre" : "clair"})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto("/fr/");
+    // choix contraire au système
+    await page.getByRole("button", { name: "Changer de thème" }).click();
+    const choix = scheme === "dark" ? "light" : "dark";
+    await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
+    await page.locator('header a[hreflang="ar"]').first().click();
+    await expect(page).toHaveURL(/\/ar\//);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
+    await page.locator('header a[hreflang="fr"]').first().click();
+    await expect(page).toHaveURL(/\/fr\//);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
+  });
+}
+
 test("veille : rapports CGA, FTUSA et CMF filtrables par source", async ({ page }) => {
   await page.goto("/fr/veille/");
   const count = page.getByTestId("news-count");

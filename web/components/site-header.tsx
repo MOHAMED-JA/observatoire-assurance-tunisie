@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Languages, Menu, Moon, Search, Sun, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { BrandMark } from "./brand";
 import { CommandPalette, type PaletteCompany } from "./command-palette";
 import type { Locale } from "@/lib/format";
@@ -19,6 +19,15 @@ function toggleTheme() {
   try { localStorage.setItem("theme", next); } catch { /* stockage indisponible : choix non mémorisé */ }
 }
 
+/** Réapplique le thème mémorisé. Le script du <head> ne s'exécute qu'au premier chargement : en passant d'une
+ *  langue à l'autre, Next reconstruit <html> sans l'attribut data-theme, et la page reprenait le thème du système. */
+function applyStoredTheme() {
+  try {
+    const t = localStorage.getItem("theme");
+    if ((t === "dark" || t === "light") && document.documentElement.dataset.theme !== t) document.documentElement.dataset.theme = t;
+  } catch { /* stockage indisponible : thème du système */ }
+}
+
 type HeaderDict = Pick<Dict, "nav" | "site" | "siteShort" | "menu" | "language" | "languageShort" | "languageLabel" | "theme" | "ui">;
 
 export function SiteHeader({ locale, d, companies }: { locale: Locale; d: HeaderDict; companies: PaletteCompany[] }) {
@@ -27,6 +36,8 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
   // Le chemin courant sans le basePath ni la langue
   const rest = pathname.replace(/^.*?\/(fr|ar)(\/|$)/, "");
   const [openFor, setOpenFor] = useState<string | null>(null);
+  // avant l'affichage, à chaque langue : pas de passage par le mauvais thème
+  useLayoutEffect(applyStoredTheme, [locale]);
   const open = openFor === pathname; // le menu mobile se referme dès qu'on change de page
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
