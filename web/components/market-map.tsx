@@ -35,6 +35,12 @@ export function MarketMap({ locale, year, companies }: { locale: Locale; year: C
     const mid = fw > 0.06 && fh > 0.12;
     // tuile basse : nom et part sur une seule ligne pour que la part ne soit pas coupée
     const flat = mid && !big && fh < 0.15;
+    // tuile moyenne assez haute : logo en haut ; sinon logo sur la ligne de la part (le nom reste dans le titre
+    // et le texte lu par les lecteurs d'écran, et s'affiche à côté quand la tuile est assez large)
+    const logoTop = mid && !big && !flat && fh > 0.2;
+    const inline = mid && !big && !logoTop;
+    // carte d'au moins ~700 px de large : logo (36) + part (40) + marges (28) + ~7 px par lettre du nom
+    const inlineName = inline && fw * 700 >= 104 + 7 * (c?.cle ?? String(p.company_id)).length;
     const nom = c?.nom ?? String(p.company_id);
     const court = c?.cle ?? nom;
     // intensité selon la part : du bleu nuit (petites parts) au bleu Sidi Bou Saïd (grandes parts)
@@ -46,13 +52,16 @@ export function MarketMap({ locale, year, companies }: { locale: Locale; year: C
           left: `${(r.x / W) * 100}%`, top: `${(r.y / H) * 100}%`, width: `${(r.w / W) * 100}%`, height: `${(r.h / H) * 100}%`,
           ["--i" as string]: i,
         }}>
-        <span className={cn("relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[10px] p-2 text-white ring-1 ring-white/10 transition-[transform,filter] duration-300 group-hover:brightness-125 group-focus-visible:ring-2 group-focus-visible:ring-white", flat ? "justify-center" : "sm:p-3")}
+        <span className={cn("relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[10px] p-2 text-white ring-1 ring-white/10 transition-[transform,filter] duration-300 group-hover:brightness-125 group-focus-visible:ring-2 group-focus-visible:ring-white", flat ? "justify-center" : inline ? "justify-end" : "sm:p-3")}
           style={{ background: `color-mix(in oklab, #3c7bff ${mix}%, #10224d)` }}>
-          {big && c && <span aria-hidden className="self-start"><CompanyLogo nom={nom} cle={c.cle} logo={c.logo} size="sm" /></span>}
+          {c && (big || logoTop) && (
+            <span aria-hidden className="self-start"><CompanyLogo nom={nom} cle={c.cle} logo={c.logo} size={big ? "sm" : "xs"} /></span>
+          )}
           <span className="sr-only">{t(d.ui.mapTile, { nom, part: share ?? d.na, y: year.annee })}</span>
-          <span aria-hidden className={cn("min-w-0", !mid && "hidden", flat && "flex items-baseline gap-1.5")}>
-            <span className={cn("block min-w-0 truncate font-medium leading-tight", big ? "text-sm" : "text-[11px] sm:text-xs")}>{court}</span>
-            <span className={cn("tabular block whitespace-nowrap font-display leading-none", big ? "mt-1 text-xl sm:text-2xl" : flat ? "shrink-0 text-sm" : "mt-0.5 text-sm")}>
+          <span aria-hidden className={cn("min-w-0", !mid && "hidden", inline && "flex items-center gap-1.5")}>
+            {inline && c && <CompanyLogo nom={nom} cle={c.cle} logo={c.logo} size="xs" />}
+            {(!inline || inlineName) && <span className={cn("block min-w-0 truncate font-medium leading-tight", big ? "text-sm" : "text-[11px] sm:text-xs")}>{court}</span>}
+            <span className={cn("tabular block whitespace-nowrap font-display leading-none", big ? "mt-1 text-xl sm:text-2xl" : inline ? "shrink-0 text-sm" : "mt-0.5 text-sm")}>
               {share}<span className="text-[0.6em] opacity-70"> %</span>
             </span>
           </span>

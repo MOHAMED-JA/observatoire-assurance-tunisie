@@ -11,9 +11,9 @@ export function monogram(cle: string): string {
 
 /** Logo officiel sur plaque blanche (lisible en thème sombre) ou, à défaut, monogramme aux initiales. */
 export function CompanyLogo({ nom, cle, logo, size = "md", className }: {
-  nom: string; cle: string; logo: string | null | undefined; size?: "sm" | "md" | "lg"; className?: string;
+  nom: string; cle: string; logo: string | null | undefined; size?: "xs" | "sm" | "md" | "lg"; className?: string;
 }) {
-  const box = { sm: "h-8 w-12 rounded-md p-1", md: "h-11 w-16 rounded-lg p-1.5", lg: "h-16 w-24 rounded-xl p-2" }[size];
+  const box = { xs: "h-6 w-9 rounded p-0.5", sm: "h-8 w-12 rounded-md p-1", md: "h-11 w-16 rounded-lg p-1.5", lg: "h-16 w-24 rounded-xl p-2" }[size];
   if (logo) {
     return (
       <span className={cn("inline-grid shrink-0 place-items-center bg-white ring-1 ring-black/5", box, className)}>
@@ -26,7 +26,7 @@ export function CompanyLogo({ nom, cle, logo, size = "md", className }: {
   return (
     <span role="img" aria-label={nom} title={nom}
       className={cn("inline-grid shrink-0 place-items-center bg-surface-2 font-display font-semibold tracking-tight text-ink-2 ring-1 ring-line",
-        box, size === "lg" ? "text-base" : "text-[11px]", className)}>
+        box, size === "lg" ? "text-base" : size === "xs" ? "text-[9px]" : "text-[11px]", className)}>
       <span aria-hidden>{monogram(cle)}</span>
     </span>
   );
