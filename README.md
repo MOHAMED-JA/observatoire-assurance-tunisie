@@ -10,7 +10,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 |---|---|
 | 1 — Cadrage (plan, sources vérifiées, schéma) | ✅ |
 | 2 — Collecte quotidienne (BCT, INS, sonde BVMT, alertes, CI) | ✅ code livré, première collecte réelle le 06/12/2026 |
-| 3 — Collecte périodique (CMF, CGA, veille FTUSA) | ✅ code livré, historique CMF 2021–2026 chargé le 06/12/2026 |
+| 3 — Collecte périodique (CMF, CGA, veille FTUSA) | ✅ code livré, historique CMF 2005–2026 chargé le 09/12/2026 |
 | 4 — Front-end FR/AR (Next.js statique, 10 pages, graphiques, export CSV/XLSX) | ✅ code livré et testé (e2e + accessibilité) ; publication en phase 5 |
 | 5 — Qualité et déploiement | 🟢 site en ligne depuis le 07/12/2026 : https://mohamed-ja.github.io/observatoire-assurance-tunisie/ — suivi des 7 jours d'autonomie en cours |
 
@@ -19,6 +19,10 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 - Accueil « salle de contrôle » : carte du marché (parts CGA par société), indicateurs clés, dernières publications.
 - Recherche globale `Ctrl+K` (pages et sociétés), en-tête avec le drapeau tunisien.
 - Veille filtrable par texte, source, exercice et société ; filtres conservés dans l'URL (lien partageable).
+- Veille en trois onglets : rapports annuels (secteur et sociétés), états financiers déposés au CMF (annuels avec
+  chiffres clés, intermédiaires avec leur lien) et indicateurs trimestriels du CMF (2005–2026, chiffres clés) ; chaque
+  document est listé, lu ou non, avec son lien officiel ; lien direct vers un onglet (`#etats-financiers`,
+  `#indicateurs-trimestriels`).
 - Comparateur ouvert à toutes les sociétés (jusqu'à 8 à la fois), bases CGA (toutes) et CMF (sociétés cotées), classement.
 - Bandeau animé des logos (toutes de même taille, classées par part de marché, pause et flèches), chaque logo menant au site officiel.
 - Annuaire des compagnies avec logos ; animations sobres, désactivées si le système demande moins de mouvement.
@@ -39,6 +43,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | Sites officiels et logos (24 logos sur 24 ; initiales sinon) | CGA (`id=148`), sites des sociétés, à défaut FTUSA (logo, et site quand la CGA n’en donne pas) | mensuelle | `companies.json`, `web/public/logos/` |
 | Rapports annuels du secteur (CGA : 17 exercices 2006–2024) | CGA et FTUSA | annuelle | `data/public/news.json` (veille) |
 | Rapports annuels et états financiers des sociétés (148 documents, 22 sociétés sur 24) | CMF et sites officiels | annuelle / mensuelle | `data/public/news.json` (veille et fiche société) |
+| Veille des dépôts au CMF : états financiers (annuels et intermédiaires) et indicateurs trimestriels, avec statut de lecture et chiffres clés lus dans chaque document | CMF | quotidienne / mensuelle | `data/public/publications.json` (veille) |
 | Statut coté des assureurs (7 sociétés admises à la cote) | CMF (liste APE) | à chaque mise à jour | `data/public/companies.json` |
 | États financiers annuels des assureurs (bilan, états de résultat NCT 26) et 22 ratios d'analyse financière par société, pour le secteur et pour les sociétés cotées ; outils d'analyse tirés des cours d'analyse financière et de contrôle de gestion : tableau de pilotage par axes, arbre DuPont, fiche « face au secteur », analyse des écarts (effet volume / effet taux), tableau de bord sectoriel, nuages de points avec droite de tendance et R², comparaison technique / financier | CMF (calculs de l'observatoire) | annuelle, page d'accueil lue chaque jour | `data/public/analyse.json` (page « Analyse financière ») |
 | Agents d'assurance par gouvernorat et par compagnie (carte des 24 gouvernorats) | CGA, rapport annuel (annexe), fond de carte geoBoundaries / OpenStreetMap (ODbL) | annuelle, vérifiée chaque jour | `data/public/agents.json` (page « Agents ») |

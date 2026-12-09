@@ -102,7 +102,15 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 - **Présentation propre à chaque société** : un gabarit de parseur par émetteur, avec tests sur PDF réels.
 - **robots.txt** : `Crawl-delay: 10`. Seuls les dossiers techniques Drupal sont interdits (`/includes/`, `/modules/`…). `/sites/default/files/` (les PDF) et `/?q=` sont autorisés.
 - **Fréquence** : trimestrielle. Publication vers le 20 du mois qui suit le trimestre (20–21 janv., avril, juil., oct.).
-- **Historique** : pagination jusqu'à 2025 au moins sur 13 pages ; profondeur de 5 ans **à confirmer** en phase 3.
+- **Historique (vérifié le 09/12/2026)** : 13 pages de liste (30 lignes par page), du T1 2005 au T3 2026 ; la page 13
+  est vide. Reprise complète le 09/12/2026 : 345 PDF (ASTREE 2005–2026, STAR 2006–2026, TUNIS RE 2010–2026,
+  ASSURANCES SALIM 2010–2019 rattachée à BH Assurance, CARTE 2006–2007, puis Maghrebia, Maghrebia Vie, BH, AMI et BNA) ;
+  221 lus, 71 partiels (une section en quarantaine), 53 non reconnus (unité absente, présentation ancienne).
+- **Émetteur hors assurance dans la liste filtrée** : ELECTROSTAR (2006 à 2010) apparaît dans la liste « Secteur
+  d'assurance et de réassurance » ; il est écarté (`NON_ASSUREURS`) et signalé dans les alertes.
+- **Veille** : chaque PDF est listé dans l'onglet « Indicateurs trimestriels » (`data/public/publications.json`),
+  lu ou non, avec le cumul depuis janvier des primes émises, primes cédées, sinistres réglés (ou charge de sinistres,
+  selon ce que publie la société) et produits des placements lus dans ce document.
 - **Usage dérivé (page « Analyse financière »)** : taux de cession = primes cédées / primes émises de l'exercice,
   taux de rétention = 1 − taux de cession, calculés sur les valeurs annuelles des indicateurs d'activité (colonne de
   l'exercice complet du PDF qui les publie ; lien et page affichés). Agrégat des cotées seulement à partir de trois sociétés. Aucune valeur n'est estimée.
@@ -261,6 +269,15 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   (N / N-1), taux de marge de souscription, taux de primes (primes / provisions techniques), provisions / primes,
   provisions / fonds propres (objectif < 3 x) ; totaux du secteur (assurance directe, au moins trois sociétés) pour
   la fiche « face au secteur ». Tout est calculé sur les postes lus ; un poste absent rend le ratio « non disponible ».
+- **États intermédiaires** : la liste donne aussi les états intermédiaires (au 30/06, parfois au 30/09). Ils sont
+  recensés (`ef_interim_documents`) et listés dans l'onglet « États financiers » de la veille avec leur lien, sans que
+  leurs chiffres soient repris : le lecteur ne traite que les exercices complets, et un semestre mêlé à une année
+  fausserait les ratios.
+- **Pagination** : la liste filtrée d'une société est paginée (30 dépôts par page) ; toutes les pages sont lues lors du
+  balayage mensuel (10 pages au plus), et pas seulement la première comme avant le 09/12/2026.
+- **Rapports annuels ≠ états financiers** : la rubrique « Rapports annuels » du CMF publie d'autres fichiers (rapport
+  de gestion et comptes ; LLOYD 2023 : 1,4 Mo contre 0,4 Mo pour les états financiers). Les deux sont conservés,
+  dans deux onglets distincts de la veille.
 - **Mise à jour** : la page d'accueil de la liste est lue chaque jour (nouveaux dépôts) ; la liste filtrée de chaque
   assureur le 1er du mois. Un document déjà lu n'est relu que si le lecteur a changé de version.
 
