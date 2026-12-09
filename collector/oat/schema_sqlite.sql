@@ -313,3 +313,20 @@ CREATE TABLE IF NOT EXISTS reg_textes (
   date_collecte TEXT NOT NULL,           -- dernière lecture du document
   date_verification TEXT NOT NULL        -- dernier passage où la source le listait
 );
+
+-- Texte intégral des rapports annuels du secteur (CGA, FTUSA) : un rapport par ligne ; le texte page par page
+-- est publié dans web/public/rapports/<slug>.json, la synthèse (phrases du rapport, avec leur page) ici.
+CREATE TABLE IF NOT EXISTS rapports_texte (
+  url TEXT PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  source_id TEXT NOT NULL,
+  titre TEXT NOT NULL,
+  annee INTEGER NOT NULL,
+  sha256 TEXT,
+  nb_pages INTEGER NOT NULL DEFAULT 0,
+  lisible INTEGER NOT NULL DEFAULT 0,
+  synthese TEXT NOT NULL DEFAULT '[]',
+  message TEXT,
+  version INTEGER NOT NULL DEFAULT 1,
+  traite_le TEXT NOT NULL
+);

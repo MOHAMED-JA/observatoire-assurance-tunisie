@@ -6,6 +6,7 @@ celui-ci) ; un chiffre que le document ne donne pas, ou qui n'a pas pu être lu,
 
 from __future__ import annotations
 
+import json
 import re
 from typing import Any
 
@@ -90,3 +91,15 @@ def build_publications(store: Store) -> dict[str, Any]:
         "etats_financiers": etats,
         "indicateurs_trimestriels": trims,
     }
+
+
+def build_rapports(store: Store) -> dict[str, Any]:
+    """Rapports annuels du secteur dont le texte intégral est publié (recherche plein texte) et leur synthèse
+    extractive : phrases du rapport lui-même, avec leur page."""
+    rows = store.conn.execute(
+        """SELECT slug, source_id, titre, annee, url, nb_pages, lisible, synthese, traite_le FROM rapports_texte
+           ORDER BY annee DESC, source_id""").fetchall()
+    return {"rapports": [{"slug": r["slug"], "source_id": r["source_id"], "titre": r["titre"], "annee": r["annee"],
+                          "url": r["url"], "nb_pages": r["nb_pages"], "lisible": bool(r["lisible"]),
+                          "fichier": f"rapports/{r['slug']}.json" if r["lisible"] else None,
+                          "synthese": json.loads(r["synthese"]), "date_collecte": r["traite_le"]} for r in rows]}

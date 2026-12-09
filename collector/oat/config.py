@@ -12,6 +12,7 @@ RAW_DIR = DATA_DIR / "raw"
 PUBLIC_DIR = DATA_DIR / "public"
 LOGOS_DIR = Path(os.environ.get("OAT_LOGOS_DIR", PROJECT_ROOT / "web" / "public" / "logos"))
 TEXTES_DIR = Path(os.environ.get("OAT_TEXTES_DIR", PROJECT_ROOT / "web" / "public" / "textes"))
+RAPPORTS_DIR = Path(os.environ.get("OAT_RAPPORTS_DIR", PROJECT_ROOT / "web" / "public" / "rapports"))
 ALERTS_PATH = Path(os.environ.get("OAT_ALERTS_PATH", DATA_DIR / "alerts.md"))
 
 USER_AGENT = os.environ.get(

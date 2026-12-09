@@ -13,7 +13,7 @@ from functools import partial
 from pathlib import Path
 from typing import Any
 
-from oat import config, etats_financiers, textes
+from oat import config, etats_financiers, rapports_texte, textes
 from oat.collect import Collector, SourceOutcome
 from oat.http import FetchError, FetchResult
 from oat.referentiel import bourse_indicator_def, company_key, ef_indicator_def
@@ -422,6 +422,70 @@ class PeriodicCollector(Collector):
             return 0, 0, None
 
         return self._run(sid, job)
+
+    def rapports_texte(self, max_docs: int | None = 2, out_dir: Path | None = None) -> SourceOutcome:
+        """Texte intégral des rapports annuels du CGA et de la FTUSA (veille `cga_rapports`, `ftusa_rapport`) :
+        chaque rapport est lu une fois (le plus récent d'abord), puis relu seulement si son adresse change."""
+        sid = "rapports_texte"
+        store = self.store
+        target = out_dir or config.RAPPORTS_DIR
+
+        def job(_run_id: int) -> tuple[int, int, str | None]:
+            known = {r["url"] for r in store.conn.execute(
+                "SELECT url FROM rapports_texte WHERE version >= ?", (rapports_texte.VERSION,))}
+            todo = []
+            for r in store.conn.execute(
+                    "SELECT titre, url, source_id FROM news WHERE source_id IN ('cga_rapports', 'ftusa_rapport')"):
+                y = re.search(r"(?:19|20)\d{2}", r["titre"])
+                if y and r["url"] not in known:
+                    todo.append((int(y.group(0)), r["source_id"], r["titre"], r["url"]))
+            # un même exercice annoncé deux fois (liste et actualité) : une seule lecture
+            seen: set[str] = set()
+            items = []
+            for annee, src, titre, url in sorted(todo, reverse=True):
+                key = rapports_texte.slug(src, annee)
+                if key not in seen and store.conn.execute(
+                        "SELECT 1 FROM rapports_texte WHERE slug=? AND version >= ?",
+                        (key, rapports_texte.VERSION)).fetchone() is None:
+                    seen.add(key)
+                    items.append((annee, src, titre, url))
+            added = 0
+            for annee, src, titre, url in items[:max_docs] if max_docs is not None else items:
+                added += self._rapport_texte(sid, annee, src, titre, url, target)
+            return added, 0, None
+
+        return self._run(sid, job)
+
+    def _rapport_texte(self, sid: str, annee: int, src: str, titre: str, url: str, target: Path) -> int:
+        store = self.store
+        key = rapports_texte.slug(src, annee)
+        dl = cga_agents.download_url(url) or url
+        try:
+            res = self._fetch(sid, dl, conditional=False)
+            cga_agents.check_pdf(res.content, url)
+            pages = rapports_texte.clean_pages(cmf.pdf_to_text(res.content))
+        except (FetchError, StructureChanged) as exc:
+            self.alerts.add("info", sid, f"{titre} : texte non extrait ({exc}), nouvel essai au prochain passage")
+            return 0
+        ok = rapports_texte.readable(pages)
+        summary = rapports_texte.synthese(pages) if ok else []
+        if ok:
+            target.mkdir(parents=True, exist_ok=True)
+            (target / f"{key}.json").write_text(json.dumps(
+                {"slug": key, "titre": titre, "annee": annee, "source_id": src, "url": url, "pages": pages},
+                ensure_ascii=False, separators=(",", ":")), "utf-8")
+        store.conn.execute(
+            """INSERT INTO rapports_texte(url, slug, source_id, titre, annee, sha256, nb_pages, lisible, synthese,
+               message, version, traite_le) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+               ON CONFLICT(slug) DO UPDATE SET url=excluded.url, sha256=excluded.sha256, nb_pages=excluded.nb_pages,
+               lisible=excluded.lisible, synthese=excluded.synthese, message=excluded.message,
+               version=excluded.version, traite_le=excluded.traite_le, titre=excluded.titre""",
+            (url, key, src, titre, annee, res.sha256, len(pages), int(ok), json.dumps(summary, ensure_ascii=False),
+             None if ok else "PDF sans texte (scanné) : recherche impossible", rapports_texte.VERSION,
+             datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")))
+        store.conn.commit()
+        log.info("Rapport %s : %d pages, lisible=%s, %d phrases de synthèse", key, len(pages), ok, len(summary))
+        return 1
 
     def _store_agents(self, sid: str, run_id: int, res: FetchResult, annee: int) -> tuple[int, int, str | None]:
         store = self.store
@@ -976,6 +1040,7 @@ class PeriodicCollector(Collector):
         self.ftusa()
         self.cga_rapports()
         self.cga_agents()
+        self.rapports_texte()
         if date.today().weekday() == 0:  # textes réglementaires : une fois par semaine (le lundi)
             self.reglementation(max_docs=25)
         if date.today().day == 1:  # logos et rapports des sites changent rarement : une fois par mois
