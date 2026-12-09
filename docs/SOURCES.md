@@ -382,6 +382,42 @@ listées sous « Doublons écartés », avec leur lien et la raison.
 - Le JORT reste la seule référence qui fait foi : les versions consolidées des sites sont présentées comme
   telles, avec la date de mise à jour déduite des textes modificatifs cités.
 
+## S24 — INS : population par gouvernorat (RGPH 2024) ✅ (vérifié le 09/12/2026)
+
+- **Document** : INS, « Flash démographie », recensement général de la population et de l'habitat 2024,
+  tableau 1 (population au 6 novembre 2024 par gouvernorat), publié en septembre 2025 :
+  https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/DEMOGRAPHIE-FR.pdf (page 2).
+- **Usage** : dénominateur de la densité d'agents d'assurance (agents pour 100 000 habitants, page « Agents »).
+  Valeurs recopiées une fois dans `data/reference/population_2024.json` (24 codes ISO 3166-2:TN) ; le collecteur
+  vérifie à chaque export qu'il y a 24 gouvernorats et que la somme égale le total national publié
+  (**11 972 169** habitants), sinon la densité n'est pas publiée.
+- **Limite** : la même population (2024) sert pour tous les exercices des agents (2022 à 2024) ; l'écart est
+  mentionné sur la page.
+
+## Texte intégral et synthèse des rapports annuels CGA / FTUSA (dérivé de S10 et S15)
+
+- **Documents** : les rapports annuels déjà suivis par la veille (S10 FTUSA, S15 CGA), 36 rapports 2006–2025.
+- **Lecture** : `pdftotext` page par page (`oat/rapports_texte.py`, version 1) ; un rapport dont le texte n'est pas
+  lisible (PDF image) est marqué « non lisible », jamais deviné. Texte publié dans `web/public/rapports/<slug>.json`
+  (une entrée par page du PDF) et index dans `data/public/rapports.json`.
+- **Synthèse automatique** : extractive, sans IA ni service payant : jusqu'à 8 phrases recopiées telles quelles du
+  rapport, choisies par mots-clés pondérés (primes, sinistres, résultat technique, marché tunisien, montants en
+  dinars) ; les phrases sur les marchés étrangers (USD, mondial…) sont écartées. Chaque phrase garde son numéro
+  de page.
+- **Mise à jour** : chaque jour, au plus 2 nouveaux rapports lus (les plus récents d'abord) ;
+  reprise complète : `python -m oat.cli backfill textes-rapports`.
+
+## Journal des nouveautés et chiffres corrigés (dérivé)
+
+- `data/public/changes.json`, calculé à chaque export à partir des tables de la base : documents CMF (indicateurs,
+  états financiers annuels et semestriels) et rapports de la veille, du plus récent au plus ancien (400 au plus) ;
+  un élément sans date de publication n'y figure que s'il a été trouvé après la première collecte de sa source
+  (sinon toute la reprise historique apparaîtrait comme « nouvelle »).
+- Chiffres corrigés : valeur remplacée par un document plus récent de la même société (versionnement des
+  observations : `est_courante`, `remplace_par`), avec l'ancienne et la nouvelle valeur et les deux documents.
+- Flux Atom statiques générés à la construction du site : `/flux/fr.xml`, `/flux/ar.xml` et un flux par société
+  (`/flux/fr-<id>.xml`) ; gratuits, sans compte ni envoi de courriel par le site.
+
 ## Changements de nom et noms courts (rapprochement des sociétés)
 
 Chaque rapprochement repose sur un document officiel ; il est appliqué partout (CMF, CGA, FTUSA, veille) par la

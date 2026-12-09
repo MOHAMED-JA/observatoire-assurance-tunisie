@@ -11,7 +11,7 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | 1 — Cadrage (plan, sources vérifiées, schéma) | ✅ |
 | 2 — Collecte quotidienne (BCT, INS, sonde BVMT, alertes, CI) | ✅ code livré, première collecte réelle le 06/12/2026 |
 | 3 — Collecte périodique (CMF, CGA, veille FTUSA) | ✅ code livré, historique CMF 2005–2026 chargé le 09/12/2026 |
-| 4 — Front-end FR/AR (Next.js statique, 10 pages, graphiques, export CSV/XLSX) | ✅ code livré et testé (e2e + accessibilité) ; publication en phase 5 |
+| 4 — Front-end FR/AR (Next.js statique, 14 rubriques, graphiques, export CSV/XLSX/PNG) | ✅ code livré et testé (e2e + accessibilité) ; publication en phase 5 |
 | 5 — Qualité et déploiement | 🟢 site en ligne depuis le 07/12/2026 : https://mohamed-ja.github.io/observatoire-assurance-tunisie/ — suivi des 7 jours d'autonomie en cours |
 
 ## Interface (refonte du 07/12/2026)
@@ -27,6 +27,30 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 - Comparateur ouvert à toutes les sociétés (jusqu'à 8 à la fois), bases CGA (toutes) et CMF (sociétés cotées), classement.
 - Bandeau animé des logos (toutes de même taille, classées par part de marché, pause et flèches), chaque logo menant au site officiel.
 - Annuaire des compagnies avec logos ; animations sobres, désactivées si le système demande moins de mouvement.
+
+## Fonctions avancées (09/12/2026), toutes gratuites
+
+Aucun service payant, aucun compte, aucune IA externe : tout est calculé à la construction du site ou dans le
+navigateur du visiteur.
+
+- **Nouveautés** (`/fr/nouveautes/`) : journal des documents officiels détectés et des chiffres corrigés par un
+  document plus récent ; sociétés suivies et « nouveau depuis votre dernière visite » (gardés dans le navigateur) ;
+  **flux d'alertes Atom** (`/flux/fr.xml`, un flux par société) à brancher sur un lecteur de flux ou un service
+  gratuit flux → courriel.
+- **Tableaux de bord** (`/fr/tableaux-de-bord/`) : 1er semestre (états au 30/06, comparés au S1 N-1),
+  trimestres seuls et **12 mois glissants** avec variation sur un an, **signaux inhabituels** (score z sur
+  l'historique, variation sur un an, valeur négative ; chaque signal renvoie au PDF) et **notation multicritère
+  non officielle** dont l'utilisateur règle les poids (ROE, ratio combiné, marge de solvabilité, couverture,
+  marge, croissance).
+- **Assistant FR/AR** (`/fr/assistant/`) : questions en langage courant (« primes émises de STAR en 2024 »,
+  « كم عدد الوكلاء في صفاقس؟ »), réponses calculées par règles sur les données publiées, toujours avec leur
+  source ; une question non reconnue reçoit « non compris », jamais une réponse inventée.
+- **Recherche plein texte** dans les 36 rapports annuels CGA / FTUSA (onglet « Recherche dans les rapports » de
+  la Veille), avec la page du PDF, et **synthèse automatique extractive** de chaque rapport.
+- **Agents** : densité pour 100 000 habitants (population INS, RGPH 2024) et lecture animée des exercices.
+- **Partage et export** : bouton « Partager cette vue » (l'adresse garde la société, l'exercice et l'onglet),
+  export **PNG** de chaque graphique (titre, légende et source inclus), CSV et Excel des tableaux.
+- **Application installable** (PWA) : ajout à l'écran d'accueil, pages déjà consultées lisibles hors connexion.
 
 ## Données collectées aujourd'hui
 
@@ -49,6 +73,9 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 | États financiers annuels des assureurs (bilan, états de résultat NCT 26) et 22 ratios d'analyse financière par société, pour le secteur et pour les sociétés cotées ; outils d'analyse tirés des cours d'analyse financière et de contrôle de gestion : tableau de pilotage par axes, arbre DuPont, fiche « face au secteur », analyse des écarts (effet volume / effet taux), tableau de bord sectoriel, nuages de points avec droite de tendance et R², comparaison technique / financier | CMF (calculs de l'observatoire) | annuelle, page d'accueil lue chaque jour | `data/public/analyse.json` (page « Analyse financière ») |
 | Agents d'assurance par gouvernorat et par compagnie (carte des 24 gouvernorats, chaque exercice lu : 2022 à 2024) | CGA, rapport annuel (annexe), fond de carte geoBoundaries / OpenStreetMap (ODbL) | annuelle, vérifiée chaque jour | `data/public/agents.json` (page « Agents ») |
 | Cadre législatif et réglementaire : code des assurances, code de l'IRPP et de l'IS, code de commerce maritime, lois, décrets, arrêtés, circulaires, règlements et décisions du CGA, notes communes, conventions (français et arabe, textes intégraux cherchables) | CGA, FTUSA, ministère des Finances (jibaya.tn), ministère du Transport (code de commerce maritime) | hebdomadaire (lundi) | `data/public/reglementation.json`, `web/public/textes/` (page « Réglementation ») |
+| Population par gouvernorat (dénominateur de la densité d'agents) | INS, RGPH 2024 (vérifié, total national contrôlé) | décennale | `data/reference/population_2024.json` |
+| Texte intégral et synthèse extractive des rapports annuels du secteur (36 rapports) | CGA, FTUSA | annuelle, vérifiée chaque jour | `data/public/rapports.json`, `web/public/rapports/` |
+| Journal des nouveautés et des chiffres corrigés, flux Atom | calculé à partir des documents collectés | à chaque collecte | `data/public/changes.json`, `/flux/*.xml` |
 | Fiches des assureurs cotés : ISIN, marché, chiffres clés, BPA, PER, PBR, rendement du dividende | Bourse de Tunis (tunis-stockexchange.com) | quotidienne | `data/public/analyse.json` (page « Bourse ») ; cours en séance non repris |
 
 Reprise de l'historique CMF : 150 publications lues (T1 2021 → T3 2026) ; 96 sans réserve, 46 partielles (une
