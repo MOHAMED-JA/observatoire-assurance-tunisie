@@ -18,8 +18,8 @@ TRIM_CHIFFRES = {"primes_emises.total": "primes_emises", "primes_cedees.total": 
                  "sinistres_regles.total": "sinistres_regles", "charges_sinistres.total": "charges_sinistres",
                  "produits_placements.total": "produits_placements"}
 
-# statut de lecture enregistré par le collecteur → statut publié (« non_repris » : état intermédiaire, recensé
-# sans être lu)
+# statut de lecture enregistré par le collecteur → statut publié (« non_repris » : état intermédiaire recensé
+# sans être lu : autre date que le 30/06, ou pas encore traité)
 STATUTS = {"ok": "lu", "partiel": "partiel", "quarantaine": "non_lu", "echec": "non_lu"}
 
 
@@ -55,15 +55,22 @@ def build_publications(store: Store) -> dict[str, Any]:
                       "nature": "annuel", "periode": "31/12",
                       "date_publication": d["date_publication"], "url": d["url"], "statut": statut,
                       "chiffres": chiffres, "date_collecte": d["traite_le"]})
-    # États intermédiaires : recensés avec leur lien, chiffres non repris (le lecteur ne traite que l'exercice
-    # complet ; mêler un semestre à une année fausserait les ratios).
+    # États intermédiaires : les états au 30/06 sont lus (chiffres du premier semestre, gardés à part des séries
+    # annuelles) ; les autres, et ceux pas encore lus, sont recensés avec leur lien (« non_repris »).
+    interim_values: dict[str, dict[str, str]] = {}
+    for v in store.conn.execute("SELECT url, poste, valeur FROM ef_interim_values"):
+        if (key := EF_CHIFFRES.get(f"ef.{v['poste']}")) is not None:
+            interim_values.setdefault(v["url"], {})[key] = v["valeur"]
     for d in store.conn.execute(
-            """SELECT url, societe, company_id, annee, periode, date_publication, vu_le FROM ef_interim_documents"""):
+            """SELECT url, societe, company_id, annee, periode, date_publication, vu_le, statut, traite_le
+               FROM ef_interim_documents"""):
         m = re.search(r"\d{2}/\d{2}", d["periode"])
+        statut = STATUTS.get(d["statut"], "non_lu") if d["statut"] else "non_repris"
         etats.append({"company_id": d["company_id"], "societe": d["societe"], "annee": d["annee"],
                       "nature": "intermediaire", "periode": m.group(0) if m else d["periode"],
-                      "date_publication": d["date_publication"], "url": d["url"], "statut": "non_repris",
-                      "chiffres": {}, "date_collecte": d["vu_le"]})
+                      "date_publication": d["date_publication"], "url": d["url"], "statut": statut,
+                      "chiffres": interim_values.get(d["url"], {}) if statut in ("lu", "partiel") else {},
+                      "date_collecte": d["traite_le"] or d["vu_le"]})
     # plus récent d'abord : exercice, puis date de dépôt (l'état annuel d'un exercice est déposé après ses états
     # intermédiaires)
     etats.sort(key=lambda e: (e["annee"] or 0, e["date_publication"] or "", e["company_id"] or 0), reverse=True)

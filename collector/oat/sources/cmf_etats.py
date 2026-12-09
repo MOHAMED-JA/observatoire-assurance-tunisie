@@ -41,6 +41,11 @@ class StatementDoc:
     def annuel(self) -> bool:
         return "31/12" in self.periode and "interm" not in self.periode.lower()
 
+    @property
+    def semestriel(self) -> bool:
+        """États intermédiaires du premier semestre (au 30/06)."""
+        return "30/06" in self.periode and "interm" in self.periode.lower()
+
 
 def filter_url(option: str, page: int = 0) -> str:
     params = {"q": "consultation-des-tats-financier-des-soci-t-s-faisant-ape", FILTER: option}

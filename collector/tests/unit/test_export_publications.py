@@ -56,3 +56,30 @@ def test_documents_listed_with_their_own_figures(store: Store) -> None:
     assert tr[2]["statut"] == "partiel" and tr[2]["chiffres"] == {"primes_emises": "650"}   # lu dans le T2
     assert tr[3]["chiffres"] == {"primes_emises": "990"}
     assert data["unites"] == {"etats_financiers": "TND", "indicateurs_trimestriels": "kTND"}
+
+
+def test_interim_statements_figures_kept_apart(store: Store) -> None:
+    # DEMO-TEST : semestre lu, semestre en quarantaine, état intermédiaire à une autre date (non lu)
+    cid = store.ensure_company("ALPHA DEMO")
+    s1_ok, s1_q, autre = ("https://demo.test/alpha_efi_30062026.pdf", "https://demo.test/alpha_efi_30062025.pdf",
+                          "https://demo.test/alpha_efi_31122024.pdf")
+    for url, annee, per in ((s1_ok, 2026, "30/06"), (s1_q, 2025, "30/06"), (autre, 2024, "31/12")):
+        store.record_ef_interim(url=url, societe="ALPHA DEMO", company_id=cid, annee=annee,
+                                periode=f"Etats financiers intermédiaires au {per}", date_publication=f"{annee}-09-01")
+    store.record_ef_interim_reading(url=s1_ok, sha256="s", statut="partiel", message=None, parser_version=3,
+                                    values={"CA": (Decimal("520"), 3), "RN": (Decimal("41"), 2),
+                                            "PA": (Decimal("500"), 3)})
+    # une relecture remplace les chiffres de la lecture précédente
+    store.record_ef_interim_reading(url=s1_q, sha256="q", statut="ok", message=None, parser_version=3,
+                                    values={"CA": (Decimal("1"), 1)})
+    store.record_ef_interim_reading(url=s1_q, sha256="q", statut="quarantaine", message="contrôle", parser_version=3,
+                                    values={})
+    store.commit()
+    ef = {d["url"]: d for d in build_publications(store)["etats_financiers"]}
+    assert ef[s1_ok]["statut"] == "partiel" and ef[s1_ok]["periode"] == "30/06"
+    assert ef[s1_ok]["chiffres"] == {"primes_emises": "520", "resultat_net": "41"}   # PA n'est pas un chiffre clé
+    assert ef[s1_q]["statut"] == "non_lu" and ef[s1_q]["chiffres"] == {}
+    assert ef[autre]["statut"] == "non_repris" and ef[autre]["periode"] == "31/12"
+    # les chiffres du semestre ne rejoignent jamais les séries (observations)
+    assert store.conn.execute("SELECT COUNT(*) FROM observations").fetchone()[0] == 0
+    assert store.conn.execute("SELECT COUNT(*) FROM ef_interim_values").fetchone()[0] == 3

@@ -220,6 +220,12 @@ def _migrate(conn: sqlite3.Connection) -> None:
     reg_cols = {r[1] for r in conn.execute("PRAGMA table_info(reg_textes)")}
     if reg_cols and "extracteur" not in reg_cols:
         conn.execute("ALTER TABLE reg_textes ADD COLUMN extracteur INTEGER NOT NULL DEFAULT 1")
+    interim_cols = {r[1] for r in conn.execute("PRAGMA table_info(ef_interim_documents)")}
+    for col, decl in (("sha256", "TEXT"), ("statut", "TEXT CHECK (statut IN ('ok','partiel','echec','quarantaine'))"),
+                      ("message", "TEXT"), ("nb_valeurs", "INTEGER NOT NULL DEFAULT 0"),
+                      ("parser_version", "INTEGER"), ("traite_le", "TEXT")):
+        if interim_cols and col not in interim_cols:
+            conn.execute(f"ALTER TABLE ef_interim_documents ADD COLUMN {col} {decl}")
     news_cols = {r[1] for r in conn.execute("PRAGMA table_info(news)")}
     if news_cols and "company_id" not in news_cols:
         conn.execute("ALTER TABLE news ADD COLUMN company_id INTEGER REFERENCES companies(id)")
@@ -398,6 +404,25 @@ class Store(_BaseStore):
                VALUES (?,?,?,?,?,?,?) ON CONFLICT(url) DO NOTHING""",
             (url, societe, company_id, annee, periode, date_publication, now_iso()))
         return cur.rowcount > 0
+
+    def ef_interim(self, url: str) -> sqlite3.Row | None:
+        row: sqlite3.Row | None = self.conn.execute(
+            "SELECT * FROM ef_interim_documents WHERE url=?", (url,)).fetchone()
+        return row
+
+    def record_ef_interim_reading(self, *, url: str, sha256: str | None, statut: str, message: str | None,
+                                  values: dict[str, tuple[Decimal, int | None]], parser_version: int) -> None:
+        """Résultat de la lecture d'un état intermédiaire : remplace les chiffres de la lecture précédente (aucun
+        chiffre n'est gardé pour un document en échec ou en quarantaine)."""
+        self.conn.execute("DELETE FROM ef_interim_values WHERE url=?", (url,))
+        self.conn.executemany(
+            "INSERT INTO ef_interim_values(url, poste, valeur, page) VALUES (?,?,?,?)",
+            [(url, poste, str(v), page) for poste, (v, page) in values.items()])
+        self.conn.execute(
+            """UPDATE ef_interim_documents SET sha256=?, statut=?, message=?, nb_valeurs=?, parser_version=?,
+               traite_le=? WHERE url=?""",
+            (sha256, statut, message, len(values), parser_version, now_iso(), url))
+        self.conn.commit()
 
     def retire_document_values(self, source_id: str, url_document: str, keep: set[str]) -> int:
         """Une nouvelle lecture d'un document ne retrouve plus certains postes : leurs valeurs cessent d'être

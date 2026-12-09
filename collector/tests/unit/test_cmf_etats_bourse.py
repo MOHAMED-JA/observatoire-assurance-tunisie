@@ -66,3 +66,24 @@ def test_bourse_sheet_astree() -> None:
     assert s.chiffres[("resultat_net", 2025)] == Decimal("34769144")
     assert s.chiffres[("dividende_action", 2025)] == Decimal("3.000")
     assert s.ratios[("per", 2025)] == Decimal("7.9") and s.ratios[("rendement_dividende", 2025)] == Decimal("5.4")
+
+
+def test_interim_plausibility() -> None:
+    from decimal import Decimal as D
+
+    from oat.collect_periodic import interim_plausibility
+    annuel = {"CA": D(200), "TA": D(1000)}
+    assert interim_plausibility({"CA": D(110), "TA": D(1050), "CS": D(70), "PA": D(100)}, annuel) == []
+    assert interim_plausibility({}, {}) == []
+    out = interim_plausibility({"CA": D(300), "TA": D(3000), "CS": D(4), "PA": D(100)}, annuel)
+    assert len(out) == 3 and "primes du semestre" in out[0]
+    assert interim_plausibility({"CA": D(30)}, annuel)                 # 15 % des primes de l'exercice
+    assert interim_plausibility({"CA": D(30)}, {}) == []               # pas d'exercice de référence
+
+
+def test_statement_doc_semestriel() -> None:
+    from oat.sources.cmf_etats import StatementDoc
+    s1 = StatementDoc("STAR", None, 2026, "Etats financiers intermédiaires au 30/06", "u")
+    assert s1.semestriel and not s1.annuel
+    assert not StatementDoc("STAR", None, 2025, "Etats financiers au 31/12", "u").semestriel
+    assert not StatementDoc("STAR", None, 2025, "Etats financiers intermédiaires au 31/12", "u").semestriel

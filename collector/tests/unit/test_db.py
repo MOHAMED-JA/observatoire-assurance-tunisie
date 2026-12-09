@@ -87,3 +87,20 @@ def test_large_raw_kept_as_hash_only(store: Store, monkeypatch: pytest.MonkeyPat
     res = FetchResult("https://x.test/big", 200, os.urandom(5000), "application/pdf", datetime.now(UTC))
     store.store_raw("bct_tmm", res)
     assert store.conn.execute("SELECT chemin_stockage FROM raw_documents").fetchone()[0] is None
+
+
+def test_migration_adds_interim_reading_columns(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    import sqlite3
+
+    from oat.db import Store
+    path = tmp_path / "old.sqlite"
+    conn = sqlite3.connect(path)
+    conn.executescript("""CREATE TABLE companies (id INTEGER PRIMARY KEY, nom TEXT);
+        CREATE TABLE ef_interim_documents (url TEXT PRIMARY KEY, societe TEXT NOT NULL, company_id INTEGER,
+          annee INTEGER, periode TEXT NOT NULL, date_publication TEXT, vu_le TEXT NOT NULL);""")
+    conn.close()
+    s = Store(path)
+    s.init()
+    cols = {r[1] for r in s.conn.execute("PRAGMA table_info(ef_interim_documents)")}
+    assert {"statut", "sha256", "nb_valeurs", "parser_version", "traite_le", "message"} <= cols
+    s.close()

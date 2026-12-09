@@ -1,0 +1,2045 @@
+                                  AVIS DES SOCIÉTÉS
+
+
+
+
+ETATS FINANCIERS INTERMEDIAIRES
+
+
+
+
+     SOCIETE TUNISIENNE D’ASSURANCES ET DE REASSURANCES -STAR
+      Siège social : 09 rue de Palestine cite des affaires Kheireddine -La Goulette 2060
+
+
+
+
+La société Tunisienne d’Assurances et de Réassurances STAR publie, ci-dessous, ses états
+financiers intermédiaires arrêtés au 30 juin 2026 accompagnés du rapport d’examen limité des
+commissaires aux comptes : M Mohamed Hedi KAMMOUN (ECC MAZARS) et Mme Abir
+MATMTI (Conseil Audit Formation).
+STAR                                                                                 Etats financiers intermédiaires arrêtés au 30 juin 2026
+
+
+
+
+                               SOCIETE TUNISIENNE D'ASSURANCES ET DE REASSURANCES
+                                                   Bilan au 30/06/2026
+                                              (Chiffres arrondis en dinars)
+
+
+                                                                                    Au 30/06/2026                     Au 30/06/2025      Au 31/12/2025
+ACTIFS                                                                  Brut        Amortisseme          Net               Net                Net
+                                                                                         nts
+                                                                                    et provisions
+AC1         Actifs incorporels
+AC12        Concessions, brevets, licences, marques                   30 008 561      20 166 738         9 841 823          9 458 983           10 464 360
+AC13        Fonds commercial                                                   -               -                 -                  -                    -
+                                                                      30 008 561      20 166 738         9 841 823          9 458 983           10 464 360
+AC2         Actifs corporels d'exploitation                                                                      -
+AC21        Installations techniques et machines                      23 415 904      18 448 738         4 967 166          5 013 732            5 538 552
+AC22        Autres installations, outillage et mobilier                3 790 294       3 501 547           288 747            367 799              332 127
+                                                                      27 206 198      21 950 285         5 255 913          5 381 531            5 870 679
+AC3         Placements                                                                                           -
+AC31        Terrains et constructions                                 60 402 887       6 767 674        53 635 213         53 984 846           53 803 749
+AC311       Terrains et constructions d'exploitation                  16 750 492       4 635 096        12 115 396         12 387 263           12 248 244
+AC312       Terrains et constructions hors exploitation               43 652 395       2 132 578        41 519 817         41 597 583           41 555 505
+            Placements dans les entreprises liées et
+AC32                                                                 218 899 512                       202 538 218        189 310 679          199 945 015
+            participations                                                            16 361 294
+            Bons et obligations émis par les entreprises liées et
+AC322                                                                 53 000 000                -       53 000 000         53 000 000           53 000 000
+            créances
+            Parts dans les entreprises avec un lien de
+AC323                                                                165 899 512      16 361 294       149 538 218        136 310 679          146 945 015
+            participation
+AC33        Autres placements financiers                             968 154 053       9 364 681       958 789 372        860 399 044          911 490 679
+AC331       Actions, autres titres à revenu variable                  57 258 290       6 413 821        50 844 469         29 021 744           51 758 207
+AC332       Obligations et autres titres à revenu fixe               877 025 502         650 502       876 375 000        805 762 101          830 679 000
+AC334       Autres prêts                                              14 937 898          28 975        14 908 923         15 340 239           15 264 066
+AC336       Autres                                                    18 932 363                        16 660 980         10 274 960           13 789 406
+                                                                                       2 271 383
+            Créances pour espèces déposées auprès des
+AC34                                                                   4 188 337                -        4 188 337          4 624 584            4 372 420
+            entreprises cédantes
+                                                                    1 251 644 789     32 493 649     1 219 151 140      1 108 319 153      1 169 611 863
+            Placements représentant les provisions
+AC4         techniques afférentes aux contrats en unités de
+            compte
+            Part des réassureurs dans les provisions
+AC5
+            techniques
+AC510       Provision pour primes non acquises                        12 899 360                -       12 899 360         12 880 926           12 168 264
+AC530       Provision pour sinistres (vie)                             2 234 225                -        2 234 225          1 779 924            1 066 134
+AC531       Provision pour sinistres (non-vie)                        82 947 140                -       82 947 140         82 447 008           79 681 397
+            Provision pour participation aux bénéfices et
+AC541                                                                  3 050 743                -        3 050 743          3 672 097            2 501 284
+            ristournes (non-vie)
+                                                                     101 131 468                -      101 131 468        100 779 955           95 417 079
+AC6         Créances
+AC61        Créances nées d'opérations d'assurance directe           295 259 591      83 075 500       212 184 091        212 247 593          187 498 575
+AC611       Primes acquises et non émises                             17 131 294               -        17 131 294         17 434 655           18 048 227
+            Autres créances nées d'opération d'assurance
+AC612                                                                242 707 941      72 692 853       170 015 088        156 295 640          138 617 719
+            directe
+            Créances indemnisées subrogées à l'entreprise
+AC613                                                                 35 420 356      10 382 647        25 037 709         38 517 298           30 832 629
+            d'assurance
+AC62        Créances nées d'opérations de réassurance                 16 958 060       6 984 278         9 973 782          9 855 303            5 505 127
+AC63        Autres créances                                           72 042 216       2 581 438        69 460 778         68 732 791           66 011 756
+AC631       Personnel                                                  3 644 459                         3 528 411          4 129 187             827 315
+                                                                                         116 048
+            Etat, organismes de sécurité sociale, collectivités
+AC632                                                                 60 530 847                -       60 530 847         61 794 746           60 170 365
+            publiques
+AC633       Débiteurs divers                                           7 866 910                         5 401 520          2 808 858            5 014 076
+                                                                                       2 465 390
+AC64        Créances sur ressources spéciales                                  -               -                 -                  -                    -
+                                                                     384 259 867      92 641 216       291 618 651        290 835 687          259 015 458
+AC7         Autres éléments d'actif
+AC71        Avoirs en banque, CCP, chèques et caisse                   72 217 332      1 296 485        70 920 847         62 810 966         52 226 765
+AC72        Charges reportées                                          29 960 405              -        29 960 405         26 039 019         25 682 110
+AC721       Frais d'acquisition reportés                               29 960 405              -        29 960 405         26 039 019         25 682 111
+AC722       Autres charges à repartir                                           -              -                 -                  -                  -
+AC73        Comptes de régularisation Actif                            45 152 285              -        45 152 285         48 661 897         41 391 396
+AC731       Intérêts et loyers acquis non échus                        43 449 519              -        43 449 519         47 299 810         39 513 237
+AC732       Estimations de réassurance                                    108 862              -           108 862            403 447            108 862
+AC733       Autres comptes de régularisation                            1 593 904              -         1 593 904            958 640          1 769 297
+AC74        Ecart de conversion                                         1 933 063              -         1 933 063          1 978 371          1 933 063
+                                                                      149 263 085      1 296 485       147 966 600        139 490 252        121 233 336
+Total de l'actif                                                    1 943 513 968    168 548 373     1 774 965 595      1 654 265 560      1 661 612 774
+STAR                                                               Etats financiers intermédiaires arrêtés au 30 juin 2026
+
+
+
+
+                SOCIETE TUNISIENNE D'ASSURANCES ET DE REASSURANCES
+                                    Bilan au 30/06/2026
+                               (Chiffres arrondis en dinars)
+
+CAPITAUX PROPRES ET PASSIFS                                     30/06/2026           30/06/2025            31/12/2025
+
+
+CAPITAUX PROPRES :
+
+CP1     Capital social ou fonds équivalent                      50 000 015           23 076 930            50 000 015
+CP2     Réserves et primes liées au capital                    173 019 560          173 336 160           173 336 160
+CP3     Rachat d'actions propres                                         -                    -                     -
+CP4     Autres capitaux propres                                  1 926 258            1 926 258             1 926 258
+CP5     Résultat en instance d'affectation                      39 891 012                    -                     -
+CP5     Résultat reporté                                       185 000 212          211 923 297           185 000 212
+Total capitaux propres avant résultat de l'exercice            449 837 057          410 262 645           410 262 645
+CP6     Résultat de l'exercice                                  28 124 924           21 317 114            39 891 012
+Total capitaux propres avant affectation                       477 961 981          431 579 759           450 153 657
+PASSIF :
+PA2    Provisions pour autres risques et charges
+PA23   Autres provisions                                        14 942 944           15 053 066            16 393 384
+                                                                14 942 944           15 053 066            16 393 384
+PA3     Provisions techniques brutes
+PA310   Provision pour primes non acquises                     154 562 604          140 518 755           128 489 131
+PA320   Provision d'assurance vie                              152 912 894          122 594 568           138 870 787
+PA330   Provision pour sinistres (vie)                          33 530 308           32 481 460            29 103 310
+PA331   Provision pour sinistres (non vie)                     713 906 663          701 875 747           707 140 390
+        Provisions pour participations aux bénéfices et
+PA340                                                            4 612 266             2 498 717             3 398 853
+        ristournes (vie)
+        Provisions pour participations aux bénéfices et
+PA341                                                           14 630 402           12 256 201            12 465 136
+        ristournes (non vie)
+PA350   Provision pour égalisation et équilibrage                  935 793              597 504                935 793
+PA360   Autres provisions techniques (vie)                               -                    -                      -
+PA361   Autres provisions techniques (non vie)                   7 402 940           18 608 505              7 774 475
+                                                              1 082 493 870      1 031 431 457         1 028 177 875
+        Dettes pour dépôts en espèces reçus des
+PA5                                                             36 001 800           36 231 094            30 879 797
+        cessionnaires
+PA6     Autres dettes
+PA61    Dettes nées d'opérations d'assurance directe            32 728 578           32 675 692            26 073 617
+PA62    Dettes nées d'opérations de réassurance                 20 530 401           19 565 470            16 824 154
+PA63    Autres dettes                                           63 241 998           50 469 230            55 864 900
+PA631   Dépôts et cautionnements reçus                           6 457 833            5 865 555             5 766 246
+PA632   Personnel                                                3 650 153            5 431 751             2 133 622
+        Etat, organismes de sécurité sociale, collectivités
+PA633                                                            8 702 884           10 099 171            10 829 914
+        publiques
+PA634   Créditeurs divers                                       44 431 128           29 072 753            37 135 118
+                                                               116 500 977          102 710 392            98 762 671
+PA7     Autres passifs
+PA71    Comptes de régularisation Passif                        43 610 686           33 744 678            33 792 052
+PA710   Report de commissions reçues des réassureurs             3 204 511            3 035 750             2 514 605
+PA711   Estimations de réassurance                                       -                    -                     -
+PA712   Autres comptes de régularisation Passif                 40 406 175           30 708 928            31 277 447
+PA72    Ecart de conversion                                      3 453 337            3 515 116             3 453 337
+                                                                47 064 023           37 259 794            37 245 389
+Total des passifs                                             1 297 003 614      1 222 685 803         1 211 459 116
+TOTAL DES CAPITAUX PROPRES ET PASSIFS                         1 774 965 595      1 654 265 562         1 661 612 773
+STAR                                                               Etats financiers intermédiaires arrêtés au 30 juin 2026
+
+                   SOCIETE TUNISIENNE D'ASSURANCES ET DE REASSURANCES
+           L'état de résultat technique de l'assurance non-vie arrêté au 30/06/2026
+                                  (Chiffres arrondis en dinars)
+
+                                                     Cessions
+                                  Opérations                       Opérations         Opérations          Opérations
+                                                       et/ou
+                                    brutes                           nettes             nettes              nettes
+                                                   Rétrocessions
+                                  30/06/2026                       30/06/2026         30/06/2025          31/12/2025
+                                                    30/06/2026
+       Primes
+PRNV1
+       acquises
+       Primes émises et
+PRNV11                       +    235 781 356         28 140 509   207 640 847         193 974 905        366 997 677
+       acceptées
+       Variation de la
+                             .
+       provision pour
+PRNV12                       +    -26 073 473           -731 096    -25 342 377        -30 007 073         -18 690 112
+       primes non
+                             /-
+       acquises
+                                  209 707 883         27 409 413   182 298 470         163 967 832        348 307 565
+        Produits de
+        placements
+PRNT3   alloués,             +     44 044 475                  -     44 044 475         39 758 638         65 510 276
+        transférés de
+        l'état de résultat
+        Autres produits
+PRNV2                        +        771 699                  -         771 699            180 419            468 127
+        techniques
+        Charge de
+CHNV1
+        sinistres
+CHNV1
+        Montants payés       -    155 240 490         -2 568 362   152 672 128         146 756 459        289 193 059
+1
+        Variation de la      .
+CHNV1
+        provision pour       +      6 766 273         -3 265 742      3 500 531             771 247          8 801 500
+2
+        sinistres            /-
+                                  162 006 763         -5 834 104   156 172 659         147 527 706        297 994 559
+        Variation des
+                             .
+        autres
+CHNV2                        +       -371 535                  -        -371 535           -392 034        -11 226 064
+        provisions
+                             /-
+        techniques
+        Participation
+CHNV3   aux bénéfices et            4 242 543            549 459      3 693 084           2 774 012          6 102 333
+        ristournes
+        Frais
+CHNV4
+        d'exploitation
+CHNV4   Frais
+                             -     41 637 402                  -     41 637 402         38 540 187         75 311 110
+1       d'acquisition
+        Variation du
+                             .
+CHNV4   montant des frais
+                             +     -4 278 294                  -     -4 278 294          -5 604 575         -5 247 667
+2       d'acquisition
+                             /-
+        reportés
+CHNV4   Frais
+                             -     24 595 404                  -     24 595 404         19 135 549         35 038 038
+3       d'administration
+        Commissions
+CHNV4
+        reçues des           +                 -       6 718 117     -6 718 117           6 478 205        12 351 878
+4
+        réassureurs
+                                   61 954 512          6 718 117     55 236 395         45 592 956         92 749 603
+        Autres charges
+CHNV5                        -      7 462 162                  -      7 462 162           7 469 376        15 572 648
+        techniques
+        Variation de la
+                             .
+        provision pour
+CHNV6                        +                 -               -                  -                  -                   -
+        égalisation et
+                             /-
+        équilibrage
+        Résultat
+        technique de
+                             .
+        l'assurance
+RTNV                         +     19 229 612         14 307 733      4 921 879             934 873        13 092 890
+        et/ou de la
+                             /-
+        réassurance
+        non-vie
+STAR                                                                          Etats financiers intermédiaires arrêtés au 30 juin 2026
+
+                  SOCIETE TUNISIENNE D'ASSURANCES ET DE REASSURANCES
+                 L'état de résultat technique de l'assurance vie arrêté au 30/06/2026
+                                      (Chiffres arrondis en dinars)
+
+
+                                                                           Cessions
+                                                        Opérations           et/ou        Opération     Opérations       Opération
+                                                          brutes         rétrocession      s nettes       nettes          s nettes
+                                                        30/06/2026             s          30/06/2026    30/06/2025       31/12/2025
+                                                                          30/06/2026
+PRV1    Primes
+PRV11   Primes émises et acceptées                 +     35 214 427           402 508 34 811 919         29 962 927      63 062 423
+PRV2    Produits de placements
+PRV21   Revenus des placements                     +      6 202 585                   -    6 202 585      5 703 561      14 428 004
+PRV22   Produits des autres placements             +                 -                -             -                -              -
+                                                          6 202 585                   -    6 202 585      5 703 561      14 428 004
+        Reprise de corrections de valeur sur
+PRV23
+        placements
+                                                   +                 -                -             -                -              -
+        Profits provenant de la réalisation des
+PRV24                                              +        101 593                   -     101 593          108 873        219 550
+        placements et de change
+                                                            101 593                   -     101 593          108 873        219 550
+PRV4    Autres produits techniques                 +                 -                -             -                -              -
+CHV1    Charge de sinistres
+CHV11   Montants payés                             -      6 739 104                   -    6 739 104      6 560 512      19 661 804
+                                                   .+
+CHV12   Variation de la provision pour sinistres          4 426 998        -1 168 091      3 258 907         313 284     -2 351 076
+                                                   /-
+                                                         11 166 102        -1 168 091      9 998 011      6 873 796      17 310 728
+
+        Variation des autres provisions
+CHV2
+        techniques
+                                                   .+
+CHV21   Provision d'assurance vie
+                                                   /-
+                                                         14 042 107                   - 14 042 107       11 453 425      28 067 933
+                                                         14 042 107                   - 14 042 107       11 453 425      28 067 933
+        Participation aux bénéfices et
+CHV3
+        ristournes
+                                                          1 213 709                   -    1 213 709         723 848      1 623 798
+CHV4    Frais d'exploitation
+CHV41   Frais d'acquisition                        -      3 696 238                   -    3 696 238      3 400 264       7 474 613
+        Variation du montant des frais             .+                -                -             -                -              -
+CHV42
+        d'acquisition reportés                     /-
+CHV43   Frais d'administration                     -      1 954 839                   -    1 954 839      1 177 908       1 910 595
+CHV44   Commissions reçues des réassureurs         +                 -             252          -252                 -        1 207
+                                                          5 651 077                252     5 650 825      4 578 172       9 384 001
+CHV5    Autres charges techniques                  -        688 628                   -      688 628        507 587       1 041 438
+CHV9    Charges de placements
+        Charges de gestion des placements, y
+CHV91
+        compris les charges d'intérêt
+                                                   -         34 913                   -       34 913          29 939         66 713
+CHV92   Correction de valeur sur placements        -                 -                -             -                -              -
+        Pertes provenant de la réalisation des                       -                -             -                -              -
+CHV93                                              -
+        placements
+                                                             34 913                  0        34 913          29 939         66 713
+
+        Moins-values non réalisées sur                               -                -             -                -              -
+CHV10                                              -
+        placements
+        Produits de placements alloués,                              -                -             -                -              -
+CHNT2                                              -
+        transférés à l'état de résultat
+        Sous total (résultat technique de
+RTV     l'assurance et/ou de la réassurance               8 722 069          -765 835      9 487 904     11 608 594      20 215 366
+        vie)
+STAR                                                               Etats financiers intermédiaires arrêtés au 30 juin 2026
+
+                SOCIETE TUNISIENNE D'ASSURANCES ET DE REASSURANCES
+                           L'état de résultat arrêté au 30/06/2026
+                                (Chiffres arrondis en dinars)
+
+
+
+
+                                                                       30/06/2026        30/06/2025        31/12/2025
+
+
+       Résultat technique de l'assurance et/ou de la
+RTNV                                                          .+/-       4 921 879           934 873       13 092 890
+       réassurance non-vie
+       Résultat technique de l'assurance et/ou de la
+RTV                                                           .+/-       9 487 904       11 608 594        20 215 366
+       réassurance vie
+       Produits des placements (assurance et/ou
+PRNT1
+       réassurance non-vie)
+PRNT11 Revenus des placements                                  +        57 479 140       54 157 603        89 136 854
+PRNT12 Produits des autres placements                          +                 -                -                 -
+                                                                        57 479 140       54 157 603        89 136 854
+PRNT13 Reprise de corrections de valeur sur placements         +         7 686 376          443 657         5 009 869
+PRNT14 Profits provenant de la réalisation des placements      +         3 967 759        6 247 790         7 603 641
+                                                                        11 654 135        6 691 447        12 613 510
+       Charges des placements (assurance et/ou
+CHNT1
+       réassurance non-vie)
+       Charges de gestion des placements, y compris les
+CHNT11                                                         -         1 018 488           904 377         2 724 944
+       charges d'intérêt
+CHNT12 Correction de valeur sur placements                     -         1 852 215         1 506 959         1 674 519
+CHNT13 Pertes provenant de la réalisation des placements       -           -30 954           219 138           438 138
+                                                                         2 839 749         2 411 555         4 837 601
+          Produits des placements alloués, transférés à
+CHNT2     l'état de résultat technique de l'assurance et/ou    -        44 044 475       39 758 638        65 510 276
+          de la réassurance non-vie
+PRNT2     Autres produits non techniques                       +         2 630 471         2 978 138         7 239 385
+
+CHNT3 Autres charges non techniques                            -         1 377 032        2 469 538         6 069 165
+Résultat provenant des activités ordinaires                             37 912 273       31 730 924        65 880 963
+
+CHNT4     Impôts sur le résultat                               -         8 117 200         8 633 200       21 379 600
+
+Résultat provenant des activités ordinaires après impôts                29 795 073       23 097 724        44 501 363
+
+PRNT4     Gains extraordinaires                                +
+
+CHNT5     Pertes extraordinaires                               -         1 670 149         1 780 610         4 610 351
+
+Résultat extraordinaire                                                 -1 670 149        -1 780 610        -4 610 351
+
+Résultat net de l'exercice                                              28 124 924       21 317 114        39 891 012
+
+CHNT6/    Effet des modifications comptables (nets
+PRNT5     d'impôt)
+
+Résultat net de l'exercice après modifications comptables               28 124 924       21 317 114        39 891 012
+STAR                                                                   Etats financiers intermédiaires arrêtés au 30 juin 2026
+
+                    SOCIETE TUNISIENNE D'ASSURANCES ET DE REASSURANCES
+
+                                ETAT DE FLUX DE TRESORERIE AU 30/06/2026
+                                        (Chiffres arrondis en dinars)
+
+
+                                                                                AU                AU               AU
+Désignation
+                                                                            30/06/2026        30/06/2025       31/12/2025
+
+
+Flux de trésorerie liés à l'exploitation
+Encaissements des primes reçues des assurés                                 196 600 062       215 405 358       450 799 307
+Sommes versées pour paiement des sinistres                                 -123 880 763      -125 972 553      -310 600 969
+Encaissements des primes reçues (acceptation)                                         -                 -                 -
+Sommes versées pour paiement des sinistres (acceptation)                              -                 -                 -
+Commissions versés sur les acceptations                                               -                 -                 -
+Décaissements des primes pour les cessions                                  -28 543 017       -24 577 211       -57 267 323
+Encaissements des sinistres pour les cessions                                 2 568 362         3 235 002        12 760 703
+Commissions reçues sur les cessions                                           6 718 369         5 507 796        13 565 076
+Commissions versées aux intermédiaires                                      -29 992 807       -21 023 351       -44 818 719
+Sommes versées aux fournisseurs et au personnel                             -96 962 097       -23 802 746       -50 813 402
+Variation des dépôts auprès des cédantes                                              -                 -                 -
+Variation des espéces reçus des cessionnaires                                -5 122 005        -1 032 622        -1 053 244
+Décaissements liés à l'acquisition de placements financiers                 -10 663 953       -22 000 000      -130 866 886
+Encaissements liés à la cession de placements financiers                     20 221 000        47 373 904       102 886 850
+Taxes et impôts versés au trésor                                             -6 576 118       -52 053 448       -95 882 787
+Produits financiers reçus                                                    55 934 458        57 466 600       110 075 132
+Autres mouvements                                                            35 316 534        15 718 887        73 067 108
+
+
+Flux de trésorerie provenant de l'exploitation                                15 618 025       74 245 617        71 850 846
+
+
+Flux de trésorerie liés aux activités d'investissement
+
+
+Décaissement provenant de l'acquisition d'immobilisations corporelles et
+                                                                                -364 584        -3 222 122       -6 281 543
+incorporelles
+Décaissements provenant de l'acquisition de placements auprès
+                                                                                         -    -20 626 800       -26 626 650
+d'entreprises liés ou avec lien de participation
+Encaissements provenant de la cession de placements auprès d'entreprises
+                                                                               3 567 069         5 908 605        6 058 605
+liés ou avec lien de participation
+
+
+Flux de trésorerie affectés aux activités d'investissement                     3 202 485      -17 940 317       -26 849 588
+Flux de trésorerie liés aux activités de financement
+
+
+Encaissements suite à l'émission d'actions                                               -              -                 -
+Dividendes et autres distributions                                                       -    -19 376 590       -19 785 381
+
+
+Flux de trésorerie affectés aux activités de financement                                 -    -19 376 590       -19 785 381
+
+
+Variation de trésorerie                                                       18 820 510       36 928 710        25 215 877
+
+
+Trésorerie au début de la période                                             53 396 822       28 180 945        28 180 945
+
+
+Trésorerie à la clôture de la période                                         72 217 332       65 109 655        53 396 822
+STAR                                                 Etats financiers intermédiaires arrêtés au 30 juin 2026
+
+               SOCIETE TUNISIENNE D'ASSURANCES ET DE REASSURANCES
+
+                     TABLEAU DES ENGAGEMENTS RECUS ET DONNES
+
+                                                     30/06/2026        30/06/2025          31/12/2025
+Engagements Reçus
+Cautions reçues                                       3 428 198           3 505 525           3 456 452
+Cautions Agents Généraux                              4 483 500           4 347 000           4 491 500
+TOTAL                                                 7 911 698           7 852 525           7 947 952
+Engagements donnés
+Cautions données                                     11 039 592          8 276 302          10 214 512
+Titres et actifs acquis avec engagement de revente      332 800            332 800             332 800
+Autres                                               55 000 000         40 000 000          55 000 000
+TOTAL                                                66 372 392         48 609 102          65 547 312
+STAR                Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+
+
+
+  NOTES AUX ETATS FINANCIERS ARRETES
+             AU 30/06/2026
+
+
+
+
+                                                                  P a g e 9 | 45
+STAR                                                   Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+PRESENTATION DE LA SOCIETE
+
+          Dénomination sociale : Société Tunisienne d’Assurances et de Réassurances –STAR-
+          Date de constitution : Décembre 1958
+          Capital social : 50 000 015 D composé de 10 000 003 actions de 5D chacune
+          Siège social : 9 Rue de Palestine Cité des Affaires Kheireddine La Goulette
+          Forme juridique : Société Anonyme faisant appel public à l’épargne
+          Activité : Assurance et Réassurance toutes branches
+          Référence RNE : 0002388V
+          Matricule fiscal : 0002388V P M 000
+          E-mail : star@star.com.tn Site web : www.star.com.tn
+          Effectif : 505
+1. FAITS MARQUANTS
+
+1.1. Les faits saillants ayant marqué le premier semestre de l’exercice 2026 :
+
+          Le bilan au 30 juin 2026 totalise 1 766,966 MD contre 1 654,265 MD à fin juin 2025 accusant
+           ainsi une augmentation de 7,29 % ;
+          La situation au 30 juin 2026 dégage un bénéfice net d’impôt de 28,124 MD contre un bénéfice
+           de 21,317 MD au 30 juin de l’exercice précédent ;
+          Les primes acquises s’élèvent à 244,922 MD contre 220,674 MD à fin juin 2025 soit une
+           augmentation de 10,98% ;
+          Les charges de sinistres (y compris les frais de gestion) s’élèvent à 173,172 MD contre
+           161,036 MD à fin juin 2025, soit une augmentation de 7,53% ;
+          Les provisions techniques nettes de recours s’élèvent à 1 082,493 MD contre 1 031,431 MD
+           à fin juin 2025 enregistrant une augmentation de 51,062 MD ;
+          Les placements totalisent au 30 juin 2026 un montant net de 1 219,151 MD contre 1 108,319
+           MD au 30 juin 2025 soit une augmentation de 10 % ;
+          Les produits de placements nets totalisent au 30 juin 2026 un montant de 72,562 MD contre
+           64,220 MD au 30 juin 2025 soit une augmentation de 12,98% ;
+          La STAR a continué en 2026 les démarches de la création de la filiale spécialisée dans la
+           commercialisation des produits vie.
+
+1.2. L’évolution de l’outil comptable
+
+La Société Tunisienne d’Assurances et de Réassurances « STAR » poursuit les travaux de la mise en
+place du nouvel ERP comptable et financier (SAGE 1000) ayant commencé le 1er janvier 2025,
+
+Durant le premier semestre de l’année 2026, la compagnie a continué les travaux de réconciliation, de
+justification et de rapprochement des postes des états financiers impactés par le changement des
+procédures de comptabilisation et les interfaces correspondantes, dont notamment les créances et les
+comptes d’attente.
+
+Le montant des provisions sur les postes de bilan reflète l'application de sa politique comptable dans
+ce contexte.
+
+2. NORMALISATION COMPTABLE
+
+Les états financiers relatifs à la période allant du 1er janvier 2026 au 30 juin 2026, sont préparés par
+application de la loi 96-112 du 30 décembre 1996 portant promulgation du système comptable des
+entreprises et conformément aux principes et méthodes comptables prévues par le décret 96-2459
+portant promulgation du cadre conceptuel comptable.
+
+L’évaluation, la comptabilisation et la présentation des divers postes des états financiers sont effectués
+conformément aux normes comptables sectorielles 26 ; 27 ; 28 ; 29 ; 30 et 31 relatives aux opérations
+
+                                                                                                    P a g e 10 | 45
+STAR                                                       Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+spécifiques aux entreprises d’assurance et/ ou de réassurance (arrêté du ministre des Finances du 26
+juin 2000).
+
+3. PRINCIPES ET METHODES COMPTABLES
+
+Les méthodes comptables les plus significatives, retenues pour la préparation des comptes arrêtés au
+30 juin 2026, se résument comme suit :
+
+4-1 Les Actifs incorporels et corporels d’exploitation :
+
+Ces actifs sont inscrits à l’actif du bilan à leur coût d’acquisition. Ils font l’objet d’un amortissement
+linéaire sur la base des taux suivants :
+
+Logiciels                                            33%
+Matériels de Transport                             20%
+Matériels informatiques                            15%
+Mobiliers et Matériels de bureau                                  10%
+Agence. Aménagement et Installations               10%
+
+4-2 Placements :
+
+        a- Les placements immobiliers :
+
+Les terrains et les constructions figurent pour leur valeur réévaluée en 2001, les constructions font l’objet
+d’un amortissement sur la durée de vie restante. Les parts dans les sociétés à objet foncier non cotées
+sont évaluées à leur coût d’acquisition. A la date de l’arrêté des états financiers, il est procédé à
+l’évaluation :
+
+       Des terrains et des constructions à leur valeur comptable nette des amortissements (pour les
+        biens amortissables),
+       Des parts dans les sociétés à objet foncier à leur valeur mathématique. Les moins-values par
+        rapport à la valeur comptable font l’objet d’une provision pour dépréciation.
+        b- Placements financiers et placements dans les entreprises avec lien de participation :
+
+        b-1 Actions et autres titres à revenus variables :
+
+Cette catégorie de placement comprend les titres dont le revenu dépend du résultat ou de l’un des
+éléments du résultat de l’émetteur. Ainsi sont considérées comme titres à revenus variables les actions
+ordinaires, les actions à dividende prioritaire sans droit de vote, les certificats d’investissements ainsi
+que les parts des organismes de placements collectifs.
+
+Les actions et autres titres à revenus variables sont enregistrés à leurs coûts d’acquisition hors frais
+d’acquisition, impôts, droits et taxes récupérables, à l’exception des titres réévalués.
+
+La valeur d’inventaire retenue pour chacune des catégories est la suivante :
+
+       Actions cotées : Cours boursier du 30 juin 2026
+       Actions non cotées : Valeur mathématique au 31 décembre 2025
+       Parts d’OPCVM : Valeur liquidative du 30 juin 2026
+
+Les moins-values font l’objet d’une dotation aux provisions inscrites en charges de l’exercice, les plus-
+values ne sont pas constatées.
+
+        b-2 Obligations et autres titres à revenu fixe :
+
+Les obligations et titres à revenus fixes sont comptabilisés à leur prix d’acquisition hors frais accessoires
+sur achats et hors coupons courus à l’achat.
+
+
+                                                                                                        P a g e 11 | 45
+STAR                                                      Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+Lorsqu’un risque de recouvrement du principal et/ou des intérêts est constaté, une provision est
+constituée à due concurrence.
+
+4-3 Créances :
+
+Cette rubrique comporte les créances nées d’opérations d’assurance directe, les créances nées
+d’opérations de réassurance et les autres créances :
+
+           Les créances nées d’opérations d’assurance directe enregistrent les créances sur les assurés
+            et les intermédiaires d’assurance, les créances sur les Co-assureurs, les primes à annuler, les
+            primes acquises et non émises ainsi que les créances indemnisées subrogées à l’entreprise
+            d’assurance.
+           Les créances nées d’opérations de réassurance enregistrent les créances sur les réassureurs
+            et les cédantes.
+           Les autres créances enregistrent les créances qui ne sont pas liées directement à l’activité
+            d’assurance et /ou de réassurance tels sont les cas des créances sur le personnel, l’État, les
+            organismes sociaux et les collectivités publiques ainsi que les autres débiteurs divers.
+
+           Les provisions sur créances :
+
+Les créances nées d’opérations d’assurance directe sont provisionnées conformément à la décision n°
+01/2021 du premier décembre 2021 fixant la base et la méthode de calcul des provisions pour
+dépréciation des créances sur les assurés et les intermédiaires d’assurance :
+
+            Les créances sur les assurés sont provisionnées par ancienneté aux taux suivants :
+
+              2024 et antérieurs                                                                     100%
+              2025                                                                                   20%
+              2026                                                                                   0%
+
+            Les créances sur les intermédiaires sont provisionnées en totalité.
+            Les créances contentieuses sont provisionnées en totalité.
+            La provision des autres postes de créances est calculée au cas par cas en tenant compte de
+             l’échéance de l'impayé, la qualité du créancier et de l'avancement de la procédure du
+             contentieux le cas échéant.
+
+4-4 Les charges à répartir – frais d’acquisition reportés :
+
+Les frais d’acquisition reportés comprennent la fraction imputable aux exercices ultérieurs des
+commissions versées aux intermédiaires ainsi sur les coûts internes d’acquisition, tel qu’ils ressortent
+de la répartition des charges par nature vers les charges par destination.
+
+4-5 Les primes acquises et non émises :
+
+Elles sont afférentes à l’exercice 2026 mais n’ayant pu être émises. Elles sont estimées à partir des
+primes émises sur exercices antérieurs des cinq derniers exercices. Les commissions relatives aux
+primes acquises et non émises sont constatées au 30 juin 2026.
+
+
+
+
+4-6 Les primes à annuler :
+
+Les primes à annuler sont évaluées par référence à une méthode statistique conformément à la norme
+comptable n° 28.
+
+
+
+                                                                                                       P a g e 12 | 45
+STAR                                                   Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+4-7 Autres éléments d’actif :
+
+Ce poste recense les liquidités et équivalents de liquidités, les charges reportées, les comptes de
+régularisation et les écarts de conversion.
+
+4-8 Capitaux propres :
+
+Les capitaux propres représentent les apports en capital, les réserves et primes liées au capital, les
+autres réserves, les résultats reportés ainsi que le résultat de la période.
+
+4-9 Provisions Techniques :
+
+L’évaluation des provisions techniques est déterminée selon les méthodes prévues par l’arrêté du
+ministre des Finances du 27 février 2001 fixant la liste, le mode de calcul des provisions techniques et
+les conditions de leur représentation tel qu’il a été modifié par l’arrêté du ministre des Finances du 28
+mars 2005.
+
+Les provisions techniques portées au passif concernent les engagements de la compagnie envers ses
+assurés, réassurance comprise. Les provisions techniques à la charge des réassureurs sont portées à
+l’actif du bilan.
+
+           a- Provisions pour primes non acquises :
+
+Ces provisions sont destinées à constater pour l’ensemble des contrats en cours la part des primes
+émises et des primes restant à émettre se rapportant à la période comprise entre la date d’inventaire et
+la date de la prochaine échéance de prime. Ces provisions sont calculées séparément pour chaque
+contrat sur la base de la méthode du Prorata- Temporis.
+
+Les provisions PNA afférentes aux primes RC décennales et les contrats pluriannuels font l’objet d’un
+traitement spécial.
+
+En réassurance conventionnelle, la provision pour primes non acquises à la charge des réassureurs est
+calculée selon les méthodes stipulées dans les traités de réassurance.
+
+En réassurance facultative, la provision est calculée au Prorata-Temporis.
+
+La provision pour primes non acquises relative aux acceptations est calculée à partir des comptes
+envoyés par les cédantes.
+
+Le contrôle des provisions PNA prorata-Temporis et des dépôts de réassurance a été effectué
+conformément à l'article 15 du code des assurances.
+
+           b- Provisions mathématique vie :
+
+La provision mathématique d’assurance vie correspond à la différence à la date d’inventaire entre les
+valeurs actuelles des engagements respectivement pris par l’assureur et les assurés.
+
+
+
+           c- Provisions pour sinistres à payer :
+
+Les provisions pour sinistres à payer Auto, Incendie, A.R.D.S, Aviation et transport sont déterminées
+selon la méthode de l’inventaire permanent qui engendre une mise à jour permanente par les jeux des
+aggravations et des améliorations.
+
+Les provisions pour sinistres à payer des branches groupe, vie et Accidents de travail sont évaluées
+dossier par dossier à la date d’arrêté comptable.
+
+
+                                                                                                    P a g e 13 | 45
+STAR                                                   Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+La provision pour sinistres à payer automobile dégâts matériels, est calculée suivant les cadences de
+règlements observées dans l’entreprise au cours des exercices antérieurs, le coût moyen et le dossier
+par dossier, l’évaluation la plus élevée est retenue.
+
+La provision pour sinistres à payer des diverses branches tient compte également des sinistres
+survenus mais non déclarés à la date de clôture du bilan (IBNR) et des chargements pour frais de
+gestion.
+
+Les provisions pour sinistres à payer sont présentées au passif après déduction des prévisions de
+sauvetages et recours à encaisser.
+
+La provision pour sinistre à payer à la charge des réassureurs est calculée par application des traités
+de réassurance.
+
+La provision pour sinistre à payer relative aux acceptations est estimée par référence aux comptes
+envoyés par les cédantes.
+
+           d- Provisions mathématiques des rentes :
+
+Les provisions mathématiques des rentes correspondent à la valeur actuelle des montants qui seront
+versés, sous forme de rentes et accessoires de rentes. Son montant est majoré de 5% à titre de
+chargement de gestion.
+
+           e- Provisions pour participation aux bénéfices et Ristournes :
+
+La provision pour participation aux bénéfices et ristournes comprend les montants destinés aux assurés
+ou aux bénéficiaires de contrats d'assurance sous la forme de participation aux bénéfices et ristournes
+dans la mesure où ces derniers n'ont pas été crédités aux assurés.
+
+Le montant de la participation aux bénéfices est évalué selon les engagements contractuels de la
+compagnie.
+
+Le montant des ristournes est évalué par référence à une méthode statistique.
+
+           f- Provisions pour risques en cours :
+
+Cette provision représente les montants à provisionner en supplément des primes non acquises pour
+couvrir les risques à assumer.
+
+Elle est destinée à couvrir la charge des sinistres et des frais afférents aux contrats d'assurance en
+cours susceptibles de se produire postérieurement à la date d’inventaire dans la mesure où cette charge
+n’est pas couverte par la provision pour primes non acquises.
+
+           g- Provisions pour égalisation :
+
+Cette provision permet d’égaliser les fluctuations de sinistres pour les années à venir.
+
+4-10 Les revenus :
+
+Les revenus sont constitués par les produits provenant des activités techniques et financières.
+
+Les primes souscrites par les assurés sont constatées à leur émission et font l’objet d’une régularisation
+en fin d’exercice pour la partie non courue.
+
+4-11 Les charges par destination :
+
+
+
+
+                                                                                                    P a g e 14 | 45
+STAR                                                      Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+Les charges de fonctionnement sont considérées comme des charges techniques qui contribuent à la
+formation du résultat technique. Ces charges comptabilisées initialement dans les comptes de la classe
+9 sont réparties suivant les destinations suivantes :
+
+       - Frais de règlement de sinistres
+       - Frais d’acquisition
+       - Frais d’administration
+       - Frais de gestion des placements
+       - Autres charges techniques.
+
+Le déversement des charges par nature se base sur des clés fondées sur des critères qualitatifs,
+objectifs appropriés et contrôlables et les principales clés de répartition sont les suivants : l’effectif, la
+masse salariale, primes émises, primes encaissées, …
+
+4-12 Affectation des produits nets des placements :
+
+Les produits nets de placements incluent les charges et produits des placements, les frais généraux
+affectés aux placements, les profits et pertes de change, les dotations aux amortissements des
+immeubles de placement, les provisions pour dépréciation des titres et leurs reprises, les plus ou moins-
+values de cession des titres.
+
+Ils sont répartis entre les états techniques non-vie et vie et l’état de résultat.
+
+Les produits nets vie sont relatifs aux actifs affectés à l’activité vie selon l’opération du cantonnement.
+
+Le reste des produits nets est réparti entre l’état technique non-vie et l’état de résultat au prorata des
+provisions techniques non-vie et des capitaux propres.
+
+4-13 Méthode de comptabilisation de l’impôt sur les bénéfices :
+
+La STAR applique la méthode de l’impôt exigible pour la comptabilisation de l’impôt sur les bénéfices.
+
+4-14 L’état de flux de trésorerie :
+
+La méthode adoptée pour la présentation de l’état des flux de trésorerie est la méthode directe (méthode
+de référence) qui consiste à fournir des informations sur les principales catégories de rentrées et de
+sorties de fonds et ce, par un système de recensement individuel par flux.
+
+Les encaissements et les décaissements de fonds de l’exercice sont classés en activité d’exploitation,
+d’investissement et de financement.
+
+La trésorerie se compose des avoirs en dinars et en devises auprès des banques, du Centre des
+chèques Postaux et de la caisse.
+
+Les encaissements des primes reçus des assurés sont présentés nets de ristournes et de la quote-part
+des Co-assureurs.
+
+Les sommes versées pour paiement des sinistres sont présentés nets de la quote-part des                                Co-
+assureurs.
+
+Les décaissements ou encaissements liés aux opérations d’acquisition ou de cessions de placements
+financiers enregistrent les flux de trésorerie compensés des opérations de souscription et de cession
+des bons de trésor, des bons de trésor assimilables et des placements en devises.
+
+4-15 L’état des engagements hors bilan :
+
+
+
+
+                                                                                                       P a g e 15 | 45
+STAR                                                  Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+Le tableau des engagements reçus et donnés est présenté conformément à la norme NC26 § 47, la
+compagnie ne présente aucun engagement à l'égard des dirigeants.
+
+4. COMPARABILITE DES COMPTES :
+
+Le changement de système n’a entraîné aucune modification des méthodes comptables utilisées par la
+Société. Les états financiers du premier semestre 2026 ont été préparés conformément aux mêmes
+normes comptables retenues pour l’arrêté des comptes au 31-12- 2025. Aucun ajustement ni
+retraitement des données comparatives n’a été nécessaire.
+
+5. NOTE SUR LES PASSIFS EVENTUELS
+
+La Société Tunisienne d’Assurances et de Réassurances « STAR » traite actuellement un volume
+important de dossiers juridiques non techniques, auxquels le département juridique de la compagnie
+assure un suivi régulier.
+
+L’impact financier de ces affaires est évalué à chaque arrêté selon les informations disponibles, puis
+inscrit dans les comptes de la compagnie par des provisions pour risques et charges.
+
+Selon les informations disponibles à ce jour, il est improbable que la majorité des dossiers entraînent
+une incidence financière nettement supérieure à la provision enregistrée au 30 juin 2026.
+
+Pour le reste des affaires, l'impact ne peut pas être raisonnablement estimé compte tenu des délais
+actioninhérents au déroulement des procédures judiciaires.
+
+6. NOTE SUR UN CONTROLE SOCIAL EN COURS
+
+Il est à noter qu’une notification d’un contrôle social a été adressée à la compagnie en date du 18 mai
+2026, portant sur les obligations sociales auxquelles elle est soumise et couvrant la période allant du
+1er janvier 2023 au 31 décembre 2025. A la date d’arrêté des comptes au 30 juin 2026, les travaux dudit
+contrôle social demeurent en cours et aucune information n’a été communiquée à la compagnie.
+
+7. EVENEMENTS POSTERIEURS A LA DATE DE CLOTURE :
+
+Aucun événement important n’est survenu après la clôture de l’exercice.
+
+
+
+
+                                                                                                   P a g e 16 | 45
+STAR                                                  Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+8. NOTES SUR LE BILAN (les chiffres sont exprimés en DT : Dinars Tunisiens)
+   I. NOTES SUR L’ACTIF DU BILAN
+         AC1 - Actifs incorporels
+Les actifs incorporels totalisent au 30 juin 2026 une valeur comptable nette de 9 841 822 dinars contre
+9 458 983 dinars au 30 juin 2025. Le détail de ce poste se présente comme suit :
+
+Libellés      Valeur Brute       Amortissements     Valeur Nette Valeur Nette Valeur Nette
+              au 30/06/2026       au 30/06/2026    au 30/06/2026 au 30/06/2025 au 31/12/2025
+Droit au bail        41 000                 41 000              -             -             -
+Logiciels        29 864 310             20 022 488     9 841 822     9 458 983    10 464 360
+Autres actifs       103 251                103 251              -             -             -
+TOTAL            30 008 561             20 166 739     9 841 822     9 458 983    10 464 360
+
+         AC2- Actifs corporels d’Exploitation
+Les actifs corporels totalisent au 30 juin 2026 une valeur comptable nette de 5 255 913 dinars contre
+5 381 530 dinars au 30 juin 2025. Le détail de ce poste se présente comme suit :
+
+                            Valeur                               Valeur             Valeur              Valeur
+                                        Amortissements
+Libellés                   Brute au                             Nette au           Nette au            Nette au
+                                         au 30/06/2026
+                          30/06/2026                           30/06/2026         30/06/2025          31/12/2025
+Matériels de transport         66 000              66 000                -                   -                   -
+MMB                         3 790 294           3 501 547          288 747             367 799             332 128
+AAI                        11 999 411           9 888 485        2 110 926           2 202 740           2 315 864
+Matériels Informatique     11 350 493           8 494 253        2 856 241           2 810 991           3 222 687
+TOTAL                      27 206 198          21 950 285        5 255 913           5 381 530           5 870 679
+
+         AC3 - Placements
+AC31- Placements Immobiliers
+
+Les placements immobiliers totalisent au 30 juin 2026 une valeur comptable nette de 53 635 213 dinars
+contre 53 984 846 dinars au 30 juin 2025. Le détail de ce poste se présente comme suit :
+
+                                                                                 Valeur     Valeur
+                         Valeur Brute       Amortissement       Valeur Nette
+Libellés                                                                          Nette      Nette
+                          30/06/2026        s au 30/06/2026      30/06/2026
+                                                                               30/06/2025 31/12/2025
+Terrains                   8 411 208                    -            8 411 208 8 411 208 8 411 208
+Constructions             14 101 739            6 743 806            7 357 933 7 701 998 7 520 901
+Parts dans les
+sociétés à objet          37 889 940               23 868           37 866 072 37 871 640 37 871 640
+foncier
+TOTAL                     60 402 887            6 767 674           53 635 213 53 984 846 53 803 749
+
+AC32- Placements dans les entreprises avec lien de participation
+
+Ce poste présente un solde net de 202 538 218 dinars au 30 juin 2026 contre 189 310 679 dinars au
+30 juin 2025 qui se détaille comme suit :
+
+Libellés                                                        30/06/2026         30/06/2025          31/12/2025
+
+                                                                                                   P a g e 17 | 45
+STAR                                                  Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+Actions Cotées                                                 72 109 323 72 107 398 72 301 393
+Actions OPCVM                                                  83 768 948 81 294 224 87 143 948
+Actions Non Cotées                                             10 021 240 10 021 240 10 021 240
+Titres Participatifs                                           53 000 000 53 000 000 53 000 000
+Valeur brute                                                  218 899 512 216 422 862 222 466 581
+Provisions                                                     16 361 294 27 112 183 22 521 566
+Valeur nette                                                  202 538 218 189 310 679 199 945 015
+
+AC33- Placements Financiers
+
+       AC331 - Actions et autres titres à revenus variables :
+
+Ce poste présente un solde net de 50 844 469 dinars au 30 juin 2026 contre 29 021 744 dinars au 30
+juin 2025 qui se détaille comme suit :
+
+Libellés                                                        30/06/2026         30/06/2025          31/12/2025
+Actions Cotées                                                   8 077 627         11 641 404          11 641 404
+Actions OPCVM                                                   45 702 723         20 740 791          42 980 829
+Actions Non Cotées                                               2 520 666          2 519 166           2 520 666
+Actions étrangères                                                 957 274            957 274             957 274
+Valeur brute                                                    57 258 290         35 858 635          58 100 173
+Provisions Actions                                               6 413 821          6 836 891           6 341 966
+Valeur nette                                                    50 844 469         29 021 744          51 758 207
+
+       AC332 - Obligations et autres titres à revenus fixes :
+
+Ce poste présente un solde net de 876 375 000 dinars au 30 juin 2026 contre 805 762 101 dinars au
+30 juin 2025 qui se détaille comme suit :
+
+Libellés                                                       30/06/2026          30/06/2025         31/12/2025
+Emprunts obligataires                                         321 906 502         320 293 602        318 210 502
+Emprunts indivis                                                  150 000             150 000            150 000
+Placements bons de trésor                                     280 500 000         280 500 000        260 500 000
+Placements BTA                                                274 469 000         205 469 000        252 469 000
+Valeur brute                                                  877 025 502         806 412 602        831 329 502
+Provisions obligations                                            650 502             650 501            650 502
+Valeur nette                                                  876 375 000         805 762 101        830 679 000
+
+       AC334 - Prêts
+
+La rubrique « Prêts » présente un solde net de 14 908 923 dinars au 30 juin 2026 contre 15 340 239
+dinars au 30 juin 2025 qui se détaille comme suit :
+
+Libellés                                                        30/06/2026         30/06/2025          31/12/2025
+Prêts au personnel                                              13 990 595         14 575 032          14 398 173
+Prêts sur police vie                                               947 304            794 183             894 869
+Valeur brute                                                    14 937 898         15 369 215          15 293 042
+Provisions                                                          28 976             28 976              28 976
+Valeur nette                                                    14 908 923         15 340 239          15 264 066
+
+       AC336 - Autres placements
+
+
+
+
+                                                                                                   P a g e 18 | 45
+STAR                                                  Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+La rubrique « Autres placements » présente un solde net de 16 660 980 dinars au 30 juin 2026 contre
+10 274 960 dinars au 30 juin 2025 qui se détaille comme suit :
+
+Libellés                                                          30/06/2026         30/06/2025        31/12/2025
+Dépôt auprès de la TGT                                            18 535 573         11 698 418        15 544 425
+Autres dépôts                                                        396 790            266 315           396 789
+Valeur brute                                                      18 932 363         11 964 733        15 941 216
+Provisions                                                         2 271 383          1 689 773         2 151 810
+Valeur nette                                                      16 660 980         10 274 960        13 789 406
+
+AC34- Créances pour espèces déposées auprès des entreprises cédantes
+
+Cette rubrique englobe les dépôts prélevés à l’encontre de la STAR par les compagnies cédantes sur
+les affaires acceptées.
+
+Libellés                                                          30/06/2026         30/06/2025 31/12/2025
+Dépôts en garantie des PPNA                                        1 630 854          1 816 690 1 734 504
+Dépôts en garantie des PSAP                                        2 557 483          2 807 894 2 637 915
+TOTAL                                                              4 188 337          4 624 584 4 372 420
+
+         AC5 - Parts des réassureurs dans les provisions techniques :
+Ce poste présente un solde au bilan de 101 131 468 dinars au 30 juin 2026 contre 100 779 955 dinars
+au 30 juin 2025.
+
+Ce montant représente la quote-part des réserves techniques mise à la charge des réassureurs. Le
+détail de ce poste par nature de réserves se présente comme suit :
+
+Libellés                                                         30/06/2026 30/06/2025                 31/12/2025
+Provision pour primes non acquises                               12 899 360 12 880 926                 12 168 264
+Provision pour sinistres vie                                      2 234 225   1 779 924                 1 066 134
+Provision pour sinistres non-vie                                 82 947 140 82 447 008                 79 681 397
+Prov. pour part. des assurés aux bénéfices                        3 050 743   3 672 097                 2 501 284
+                                     TOTAL                      101 131 468 100 779 955                95 417 079
+
+         AC6 – Créances
+Les créances totalisent au 30 juin 2026 une valeur comptable nette 291 618 652 dinars contre 290 835
+687 dinars au 30 juin 2025. Le détail de ce poste se présente comme suit :
+
+
+
+
+                                                                                                   P a g e 19 | 45
+STAR                                                      Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+                              Valeur                Montant net                       Valeur Net          Valeur Net
+Libellés                     Brute au   Provision        au                               au                  au
+                            30/06/2026               30/06/2026                       30/06/2025          31/12/2025
+AC61 Créances nées d'opérations d'assurances directe
+
+AC611 Primes acquises et
+                                    17 131 294                 -    17 131 294         17 434 655          18 048 227
+non émises
+Primes acquises et non
+                                    23 067 039                 -    23 067 039         22 096 548          23 584 794
+émises brutes
+Primes à annuler                     -5 935 745                -    -5 935 745          -4 661 893          -5 536 567
+AC612 Créances nées
+                                                       72 692
+d'opérations d'assurance           242 707 941                170 015 088 156 295 640 138 617 719
+                                                          853
+direct
+Créances sur les assurés et                            36 853
+                                   183 548 166                146 694 954 150 189 739 135 356 786
+sur intermédiaires                                        212
+                                                       21 252
+                                    23 084 881                  1 832 270   1 861 798   1 832 270
+Créances contentieuses                                    611
+                                                       14 587
+                                    36 074 894                 21 487 864   4 244 103   1 428 663
+Autres créances                                           030
+AC613 Créances
+                                                       10 382
+indemnisées subrogées à             35 420 356                      25 037 709         38 517 298          30 832 629
+                                                          647
+l'entreprise d'assurances
+                                            83 075
+Total                              295 259 591     212 184 091 212 247 593 187 498 575
+                                               500
+AC62 Créances nées d'opérations de réassurance
+
+Rétrocessionnaires (*)                 180 439         59 117          121 322             116 520             121 323
+Cédants (*)                          3 764 740      1 526 631        2 238 108           2 117 702           2 009 017
+Cessionnaires                       13 012 881      5 398 529        7 614 352           7 621 081           3 374 787
+TOTAL                               16 958 060      6 984 278        9 973 782           9 855 303           5 505 127
+AC63 autres créances
+Personnel                             3 644 459       116 048        3 528 411          4 129 187             827 315
+Etat, Orga,sécurité sociale          60 530 847             -       60 530 847         61 794 746          60 170 365
+Autres débiteurs divers               7 866 910     2 465 390        5 401 520          2 808 858           5 014 076
+Total                               72 042 216      2 581 438 69 460 778 68 732 791 66 011 756
+                                                       92 641
+Total General                      384 259 867                291 618 651 290 835 687 259 015 458
+                                                          216
+
+(*) Les colonnes comparatives arrêtées au 30 juin 2025 et au 31 décembre 2025 ont été retraitées à des fins de
+comparabilité.
+
+         AC7–Autres éléments d'actif
+        AC71 Avoirs en banque, CCP et Caisse :
+
+Cette rubrique totalise au 30 juin 2026 une valeur comptable de 70 920 847 dinars contre
+62 810 966 dinars au 30 juin 2025 et se détaille comme suit :
+
+Libellés                                                            30/06/2026         30/06/2025          31/12/2025
+Avoirs en banque                                                    72 280 434         66 642 282          53 348 096
+CCP                                                                   -115 854         -1 612 373              43 450
+Caisse                                                                  52 752             79 746               5 276
+TOTAL                                                               72 217 332         65 109 655          53 396 822
+Provisions                                                           1 296 485          2 298 689           1 170 057
+
+
+                                                                                                       P a g e 20 | 45
+STAR                                                   Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+Valeur nette                                                     70 920 847         62 810 966          52 226 765
+
+       AC 72 Charges reportées
+
+Cette rubrique totalise au 30 juin 2026 une valeur comptable de 29 960 405 dinars contre
+26 039 019 dinars au 30 juin 2025 et se détaille comme suit :
+
+Libellés                                                         30/06/2026         30/06/2025          31/12/2025
+Frais d'acquisition reportés                                     29 960 405         26 039 019          25 682 110
+TOTAL                                                            29 960 405         26 039 019          25 682 110
+
+       AC 73 Comptes de régularisation Actif
+
+Cette rubrique totalise au 30 Juin 2026 une valeur de 45 152 285 dinars contre 48 661 897 dinars au
+30 juin 2025 et se détaille comme suit :
+
+Libellés                                                         30/06/2026         30/06/2025          31/12/2025
+AC731 Intérêts et loyers acquis non échus                        43 449 519         47 299 810          39 513 237
+AC732 Estimation de réassurance                                     108 862            403 447             108 862
+AC733 Autres comptes de régularisation                            1 593 904            958 640           1 769 297
+Charges constatées d'avance                                         907 178            227 893           1 082 571
+Autres produits à recevoir                                           18 734             24 000              18 734
+Commissions à recevoir                                              667 992            706 747             667 992
+TOTAL                                                            45 152 285         48 661 897          41 391 396
+
+       II. NOTES SUR LES CAPITAUX PROPRES ET PASSIFS DU BILAN
+         CP- Capitaux propres
+Les mouvements sur les capitaux propres de la société se détaillent comme suit :
+
+                                 Capitaux
+                                                                                                            Capitaux
+                               Propres 2026 Affectations Et                               Résultat
+                                                                    Dividendes                             Propres Au
+                                   avant      Imputations                                  2026
+                                                                                                           30/06/2026
+                                affectation
+Capital Social                     50 000 015             -                          -          - 50 000 015
+Primes liées au capital          126 623 070              -                          -          - 126 623 070
+Réserves Légales                    2 307 693             -                          -          -   2 307 693
+Autres réserves                    46 331 655   - 316 600                            -          - 46 015 055
+Résultats reportés               185 000 212              -                          -          - 185 000 212
+Résultat décembre 2025             39 891 012             -                          -          - 39 891 012
+Résultat juin 2026                          -             -                          - 28 124 924 28 124 924
+TOTAL                            450 153 657         -316 600                        - 28 124 924 477 961 981
+
+Le bénéfice distribuable est constitué du résultat comptable net majoré des résultats reportes après
+déduction des réserves prévues par les textes législatifs spéciaux et les réserves statutaires.
+
+Le résultat net rapporté au nombre d’actions en circulation se présente comme suit :
+
+Libellés                                                         30/06/2026         30/06/2025          31/12/2025
+Résultat par action                                                   2,812             9,241(*)             3,989
+
+                                                                                                    P a g e 21 | 45
+STAR                                                     Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+(*) Il est à noter que le résultat par action au 30/06/2025 est basé sur le nombre d’action en circulation
+
+
+avant l’opération de « split » de l’action par réduction de la valeur nominale de 10 TND à 5 TND, et
+ayant ramené le nombre d’action en circulation de 2 307 693 à 4 615 386 actions, suivie de l’opération
+d’augmentation de capital par incorporation de réserves et la création de 5 384 617 actions gratuites,
+ramenant le nombre d’actions en circulation à 10 000 003 actions. En utilisant le nombre d’action en
+circulation actuel, le résultat par action au 30/06/2025 aurait été 2,133 TND contre 2,812 TND au
+30/06/2026.
+
+
+         PA2-Provision pour risques et charges
+Les provisions pour risques et charges s’élèvent au 30 juin 2026 à 14 942 944 dinars et représentent
+des provisions pour risque fiscal, provision pour litiges et une provision pour indemnité de départ à la
+retraite. Elles incluent notamment, les provisions constituées pour couvrir les passifs éventuels liés aux
+agissements délictueux d’un intermédiaire d’assurance. Ces agissements ont conduit la compagnie à
+révoquer le mandat de l’intermédiaire concerné, ainsi qu’à réaliser plusieurs dépôts de plaintes pénales
+afin de préserver les droits de la société et de ses assurés. Cette démarche s’inscrit dans le strict respect
+du cadre légal et réglementaire applicable. L’intermédiaire concerné a également fait l’objet d’une
+radiation par le Comité Général des Assurances.
+
+Le montant de la provision pour indemnité de départ à la retraite au 30 Juin 2026 est de 326 584 dinars
+compte tenu des provisions mathématiques et des provisions pour PB comptabilisées sur ce contrat.
+
+
+         PA3- Provisions techniques brutes
+Les provisions techniques brutes s’élèvent au 30 juin 2026 à 1 082 493 871 dinars contre
+1 031 431 458 dinars au 30 juin 2025 et se détaillent comme suit :
+
+Désignation                                           30/06/2026    30/06/2025    31/12/2025
+Provision pour primes non acquises                   154 562 604   140 518 755   128 489 131
+Provision Mathématiques Vie                          152 912 894   122 594 568   138 870 787
+Provision pour Sinistres à Payer Vie                  33 530 308    32 481 460    29 103 310
+Provision pour Sinistres à Payer non-Vie             713 906 663   701 875 747   707 140 390
+Provision Mathématiques des Rentes                     7 032 832     7 739 499     7 404 367
+Provision pour Part. des Ass. Aux Bénéfices Vie        4 612 266     2 498 717     3 398 853
+Prov Provision Part. des Ass. Aux Bénéfices et aux
+                                                      14 630 402    12 256 201    12 465 136
+ristournes non-Vie
+Provision pour Égalisation décès                         935 793       597 504       935 793
+Provision pour risques en cours                          370 108    10 869 006       370 108
+TOTAL                                              1 082 493 870 1 031 431 457 1 028 177 875
+
+
+
+
+         PA5 Dettes pour dépôts en espèces reçus des cessionnaires
+Cette rubrique totalise au 30 Juin 2026 une valeur comptable de 36 001 800 dinars contre 36 231 094
+dinars au 30 Juin 2025 et se détaille comme suit :
+
+Libellés                                                             30/06/2026         30/06/2025 31/12/2025
+
+                                                                                                      P a g e 22 | 45
+STAR                                                 Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+Dépôts en garantie des PPNA                                       6 550 254          6 099 654 6 345 163
+Dépôts en garantie des PSAP                                      29 451 546         30 131 440 24 534 634
+TOTAL                                                            36 001 800         36 231 094 30 879 797
+
+        PA6 Autres dettes
+Les autres dettes totalisent au 30 Juin 2026 une valeur comptable de 116 500 975 dinars contre de
+102 710 392 dinars au 30 juin 2025. Le détail de ce poste se présente comme suit :
+
+       PA61- Dettes nées d’opérations d’assurance directe
+
+Désignation                                                      30/06/2026          30/06/2025         31/12/2025
+Siège, agents d'assurances et succursales                        32 465 734          32 412 849         25 810 774
+Autres Créditeurs                                                   262 844             262 843            262 843
+TOTAL                                                            32 728 578          32 675 692         26 073 617
+
+       PA62- Dettes nées d’opérations de réassurance
+
+Désignation                                                    30/06/2026         30/06/2025          31/12/2025
+Rétrocessionnaires                                                350 108            344 040             350 108
+Cédants                                                         2 096 341          2 257 167           2 123 585
+Cessionnaires                                                  18 083 952         16 964 263          14 350 461
+TOTAL                                                          20 530 401         19 565 470          16 824 154
+
+       PA63- Autres dettes
+
+Désignation                                                    30/06/2026         30/06/2025          31/12/2025
+Dépôts et cautionnements reçus                                   6 457 833          5 865 555           5 766 246
+Personnel                                                        3 650 153          5 431 751           2 133 622
+État, Organisme de sécurité sociale                              8 702 884        10 099 171          10 829 914
+Autres Créditeurs divers                                       44 431 128         29 072 753          37 135 118
+TOTAL                                                          63 241 998         50 469 230          55 864 900
+
+        PA7 Autres passifs
+       PA71- Comptes de régularisation Passif
+
+       PA710- Report des commissions reçues des réassureurs :
+
+Ce poste présente un solde de 3 204 511 dinars au 30 juin 2026. Ce poste représente la part des
+commissions reçues des réassureurs qui doit être reportée aux exercices ultérieurs. Cette commission
+à reporter est évaluée en appliquant au montant des commissions reçues le taux des provisions pour
+primes non acquises sur les primes cédées par catégorie d’assurance.
+
+       PA712- Autres comptes de régularisation passif :
+
+Ce poste présente un solde de 40 406 175 dinars au 30 juin 2026 contre 30 708 928 dinars au 30 juin
+2025 qui se détaille comme suit :
+
+Désignation                                                     30/06/2026         30/06/2025         31/12/2025
+
+
+                                                                                                  P a g e 23 | 45
+STAR                                                    Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+Charges à payer                                                    28 793 490         19 429 600         20 779 797
+Produits perçus ou comptabilisés d'avance                              92 543             92 543             92 543
+Intérêts de retard des traites                                        415 449            415 449            415 449
+Intérêts sur les cautions                                             700 256            429 716            700 256
+Différence sur les prix de remboursements à percevoir              10 404 437         10 341 620          9 289 402
+TOTAL                                                              40 406 175         30 708 928         31 277 447
+
+       III. NOTES SUR LES ETATS DE RESULTAT (les chiffres sont exprimés en
+           DT : Dinars Tunisiens)
+
+   1-Primes émises et acceptées
+
+Les primes émises et acceptées nettes des cessions et rétrocessions des branches vie et non vie de la
+STAR ont atteint 242 452 766 dinars en juin 2026 contre 223 937 832 dinars en juin 2025, soit une
+augmentation de 18 514 934 dinars.
+
+                              Opérations                    Opérations           Opérations           Opérations
+                                             Cessions
+Libellés                        brutes                       nettes au            nettes au            nettes au
+                                               2026
+                              30/06/2026                    30/06/2026           30/06/2025           31/12/2025
+Primes émises
+non-vie       PRNV1           235 781 356    28 140 509     207 640 847          193 974 905           366 997 678
+Primes émises
+vie           PRV1             35 214 427       402 508      34 811 919           29 962 927            63 062 423
+Total                         270 995 783    28 543 017     242 452 766          223 937 832           430 060 101
+
+
+
+   2 - Charges de sinistres
+
+Les charges de sinistres nettes des cessions et rétrocession des branches vie et non vie se sont élevées
+à 166 170 670 dinars en juin 2026 contre 154 401 502 dinars en juin 2025 enregistrant une augmentation
+de 11 769 168 dinars qui se détaille comme suit :
+
+                                         Opérations          Opérations Opérations                         Opérations
+                                                    Cessions
+Libellés                                   brutes             nettes au  nettes au                          nettes au
+                                                      2026
+                                         30/06/2026          30/06/2026 30/06/2025                         31/12/2025
+Non vie
+                               CHNV1         155 240        -2 568         152 672
+Montants payés                                                                     146 756 459 289 193 059
+                               1                 490           362             128
+                               CHNV1                        -3 265
+Variation de la PSAP                        6 766 273                   3 500 531             771 247          8 801 500
+                               2                               742
+Total non-vie                                162 006        -5 834         156 172
+                                                                                   147 527 706 297 994 559
+                                                 763           104             659
+Vie
+Montants payés Cession vie CHV11            6 739 104            -      6 739 104          6 560 512         19 661 804
+Variation de la PSAP Cession                                -1 168
+                             CHV12          4 426 998                   3 258 907             313 284         -2 351 076
+vie                                                            091
+                                                            -1 168
+Total vie                                  11 166 102                   9 998 011          6 873 796         17 310 728
+                                                               091
+                                             173 172        -7 002         166 170
+Total général                                                                      154 401 502 315 305 287
+                                                 865           195             670
+
+
+
+
+                                                                                                     P a g e 24 | 45
+STAR                                                  Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+   3-Variation des autres provisions techniques
+
+Cette rubrique totalise au 30 juin 2026 une valeur comptable de 13 670 572 dinars contre 11 061 391
+dinars au 30 juin 2025 et se détaille comme suit :
+
+Libellés                                                    30/06/2026         30/06/2025              31/12/2025
+Non vie
+var. Provisions mathématiques rentes                              -371 535          -392 034             -727 166
+var. Provisions pour risques en cours                                    -                 -         - 10 498 898
+Total non-vie                                 CHNV2               -371 535          -392 034         - 11 226 064
+Vie
+var. Provisions mathématiques                               14 042 107           11 453 425            28 067 933
+var. Provision égalisation                                           -                    -                     -
+Total vie                                     CHV2          14 042 107           11 453 425            28 067 933
+Total général                                               13 670 572           11 061 391            16 841 869
+
+   4- Participations aux bénéfices et ristournes
+
+Cette rubrique présente au 30 juin 2026 un solde net de cession pour les branches vie et non vie de
+4 906 793 dinars contre 3 497 860 dinars au 30 juin 2025 et se détaille comme suit :
+
+                                      Opération                    Opération Opération Opération
+                                                 Cession
+Libellés                              s   brutes                   s nettes au s nettes au s nettes au
+                                                 s 2026
+                                      30/06/2026                   30/06/2026 30/06/2025 31/12/2025
+Non vie
+PB payés                                3 795 263     549 459        3 245 804        2 475 384          5 700 002
+Ristournes                                418 639           -          418 639          269 987            373 690
+Provisions pour PB                          8 139           -            8 139            8 139              8 139
+Provisions pour ristournes                 20 502           -           20 502           20 502             20 502
+                             CHNV
+Total non-vie                           4 242 543     549 459        3 693 084        2 774 012          6 102 333
+                             3
+Vie
+PB payés                                        -             -              -                -                  -
+Provisions pour PB                      1 213 709             -      1 213 709          723 848          1 623 798
+Total vie                    CHV3       1 213 709             -      1 213 709          723 848          1 623 798
+Total général                           5 456 252     549 459        4 906 793        3 497 860          7 726 131
+
+
+
+
+5-Frais d'exploitation
+
+Les frais d’exploitation totalisent un montant pour les branches vie et non vie de 60 887 221 dinars au
+30 juin 2026 contre 50 171 128 dinars au 30 juin 2025 et se détaillent comme suit :
+
+Libellés                                                     30/06/2026          30/06/2025          31/12/2025
+Non vie
+Frais d'acquisition                            -                  41 637 402       38 540 187          75 311 110
+Var. des frais d'acquisition reportés          -                   4 278 294        5 604 575           5 247 667
+Frais d'administration                         -                  24 595 404       19 135 549          35 038 038
+Commissions reçues des réassureurs             +                   6 718 117        6 478 205          12 351 878
+Total non-vie                                  CHNV4              55 236 395       45 592 956          92 749 603
+
+
+                                                                                                   P a g e 25 | 45
+STAR                                                  Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+Vie
+Frais d'acquisition                           -                  3 696 238           3 400 264           7 474 613
+Frais d'administration                        -                  1 954 839           1 177 908           1 910 595
+Commissions reçues des réassureurs Vie        +                        252                   -               1 207
+Total vie                                     CHV4               5 650 825           4 578 172           9 384 002
+Total Général                                                  60 887 221          50 171 128 102 133 605
+
+   6-Autres charges techniques
+
+Les autres charges techniques totalisent un montant pour les branches vie et non vie de 8 150 789
+dinars
+au 30 juin 2026 contre 7 976 963 dinars au 30 juin 2025 et se détaillent comme suit :
+
+Libellés                                                     30/06/2026          30/06/2025          31/12/2025
+Non vie
+Autres charges techniques                     -                  7 462 162           7 469 376         15 572 648
+Total non-vie                                 CHNV5              7 462 162           7 469 376         15 572 648
+
+Vie
+Autres charges techniques                     -                     688 628            507 587           1 041 438
+Total vie                                     CHV5                  688 628            507 587           1 041 438
+Total Général                                                    8 150 789           7 976 963         16 614 086
+
+   7-Autres Produits techniques
+
+Les autres produits techniques totalisent un montant pour les branches vie et non vie de 771 699 dinars
+au 30 juin 2026 contre 180 419 au 30 juin 2025 et se détaillent comme suit :
+
+Libellés                                                       30/06/2026          30/06/2025          31/12/2025
+Non vie
+                   Produits techniques PRNV2                        771 699            180 419             468 127
+Vie
+                   Produits techniques PRV4                               -                  -                   -
+Total                                                               771 699            180 419             468 127
+
+
+
+
+   8-Produits et charges des placements
+
+Les produits des placements nets des charges totalisent un montant de 72 562 792 dinars au 30 juin
+2026 contre 64 219 991 dinars au 30 juin 2025 et se détaillent comme suit :
+
+Désignation                                                     30/06/2026         30/06/2025          31/12/2025
+Produits des placements
+Revenus des placements             PRNT13 + PRV23               63 681 725         59 861 164 103 564 859
+Revenus des placements
+                                                                 1 078 156               80 447          1 172 205
+immobiliers
+Revenus des obligations et autres titres à revenus
+                                                                37 889 548         38 804 784          77 879 096
+fixes
+Revenus des participations                                      21 488 581         17 718 223          17 931 669
+Autres revenus                                                   3 225 440          3 257 709           6 581 889
+
+                                                                                                   P a g e 26 | 45
+STAR                                                  Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+Reprise de corrections de
+                                      PRNT13 + PRV23             7 686 376              443 657          5 009 869
+valeurs sur placements
+Profits provenant de la
+                                      PRNT14 + PRV24             4 069 352           6 356 663           7 823 191
+réalisation des placements
+TOTAL                                                           75 437 453         66 661 484 116 397 919
+Charges des placements
+Charges de gestion des
+                                      CHNT11 + CHV91             1 053 400              934 315          2 791 657
+placements
+Corrections de valeurs sur
+                                      CHNT12 + CHV92             1 852 215           1 506 959           1 674 519
+placements
+Pertes provenant de la
+                                      CHNT13 + CHV93                 -30 954            219 138            438 138
+réalisation des placements
+TOTAL                                                            2 874 661           2 441 493           4 904 314
+Revenus nets                                                    72 562 792         64 219 991 111 493 605
+
+     9-Frais Généraux par nature
+
+Les frais généraux totalisent un montant 55 959 278 dinars au 30 juin 2026 contre 52 336 688 dinars
+au     30 juin 2025 et se détaillent comme suit :
+
+Désignation                                                      30/06/2026         30/06/2025         31/12/2025
+Charges de personnel
+Salaires et compléments de salaires                              22 067 390         19 920 935         48 369 716
+Charges sociales                                                  9 395 029          8 208 507         18 822 786
+Autres charges                                                    2 732 232          2 888 836          1 988 859
+Total charges de personnel                                       34 194 651         31 018 278         69 181 361
+Impôts et taxes                                                    9 673 657         8 721 197         16 685 861
+Autres charges                                                   12 090 970         12 597 213         25 756 134
+Total des charges par nature                                     55 959 278         52 336 688 111 623 356
+
+     10- Charges de commissions
+
+Le montant des commissions servies aux Intermédiaires s’élevant à 29 517 266 dinars en juin 2026
+contre
+26 456 290 en juin 2025.
+
+Désignation                                                       30/06/2026         30/06/2025 31/12/2025
+Commissions des agents d’assurances, courtiers
+                                                                  29 517 266         26 456 290 51 338 874
+et bancassurances
+
+     11-Dotations aux amortissements et aux provisions
+
+Les dotations aux amortissements et aux provisions des créances totalisent un montant de 13 555 027
+dinars au 30 juin 2026 contre 7 399 387 dinars au 30 juin 2025 et se détaillent comme suit :
+
+Désignation                                                     30/06/2026         30/06/2025          31/12/2025
+Dotations aux amortissements                                     1 635 738           1 562 158           3 068 795
+Dotations aux provisions des créances                           16 662 132           8 486 630           8 539 072
+Reprises des provisions des créances                            -4 742 843          -2 649 401          -1 802 292
+TOTAL                                                           13 555 027           7 399 387           9 805 575
+
+
+
+
+                                                                                                   P a g e 27 | 45
+STAR                                                   Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+   12- Ventilation par destination des frais généraux et des dotations
+
+La réglementation impose d’affecter aux comptes techniques les frais généraux, les commissions, les
+frais de gestion des placements ainsi que les dotations aux amortissements et aux provisions. Ces
+derniers sont repartis par des clés dans les destinations suivantes :
+
+Désignation                                                       30/06/2026         30/06/2025         31/12/2025
+Total des charges affectées au compte technique Vie                7 085 334          5 767 899 11 963 815
+Total des charges affectées au compte technique Non-Vie           90 043 289         79 321 275 157 911 150
+Frais de gestion des placements                                      709 917            628 654   1 397 752
+Total des charges non techniques                                   1 193 031            474 538   1 495 089
+TOTAL                                                             99 031 571         86 192 365 172 767 806
+
+   13- Passage du résultat comptable au résultat fiscal
+
+Résultat comptable                                                                                      37 912 273
+Réintégrations                                                                                          24 249 399
+Déductions                                                                                             -41 868 068
+Résultat fiscal                                                                                         20 293 604
+Impôt sur les sociétés                                                                                   -8 117 200
+Contributions                                                                                            -1 670 148
+Résultat Net au 30/06/2026                                                                              28 124 924
+
+   14-Ventilation des éléments extraordinaires et non techniques
+
+    1- Les produits non techniques se détaillent comme suit :
+Désignation                                                      30/06/2026         30/06/2025          31/12/2025
+Profits exceptionnels et sur exercices antérieurs                   776 796             194 268           3 347 968
+Reprise sur provision pour risques et charges                     1 634 440           2 576 418           3 543 265
+Produits nets de cession                                             15 100                   -                   -
+Autres produits                                                     204 134             207 450             348 150
+TOTAL                                                             2 630 471           2 978 136           7 239 383
+
+    2- Les charges non techniques se détaillent comme suit :
+Désignation                                                      30/06/2026         30/06/2025          31/12/2025
+Dotation provision pour risques et charges                          184 000           1 995 000           4 302 167
+Autres charges non techniques                                     1 193 031             474 538           1 495 089
+Rémunérations des cautions                                                -                   -             271 910
+TOTAL                                                             1 377 031           2 469 538           6 069 166
+
+
+
+
+                                                                                                    P a g e 28 | 45
+STAR                                                    Notes aux états financiers intermédiaires arrêtés au 30 juin 2026
+
+
+
+       IV. NOTES SUR L'ETAT DE FLUX DE TRESORERIE
+La trésorerie a atteint au 30 Juin 2026 un montant de 72 217 332 dinars contre 53 396 822 dinars au
+31 décembre 2025, soit une variation positive de 18 820 510 dinars.
+
+Cette variation positive de trésorerie résulte principalement des flux de trésorerie liés à des activités
+d’exploitation.
+
+- Les activités d’exploitation ont dégagé au cours de l’exercice 2026, un flux de trésorerie net positif de
+15 618 025 dinars contre un flux de trésorerie positif de de 71 850 846 dinars en 2025.
+
+- Les activités d’investissement ont dégagé au cours de l’exercice 2026, un flux de trésorerie net positif
+de 3 202 485 dinars contre un flux de trésorerie net négatif de 26 849 588 dinars en 2025.
+
+
+
+
+                                                                                                     P a g e 29 | 45
+               ANNEXES
+
+(Les chiffres exprimés en Dinars Tunisiens)
+STAR                                                                                                                                                                             Etats financiers intermédiaires arrêtés au 30 juin 2026
+
+
+                                                                     Annexe 8 : Mouvements ayant affecté les éléments d'actifs
+
+
+
+                                                                                                                                                                                                                              V.C.N. à la
+                                                                Valeur brute                                                                      Amortissements et provisions
+            Désignation :
+                                                                                                                                                                                                                               clôture
+                                                                                                                 Ouverture               Augmentations                    Diminutions                      Clôture
+                                           Ouverture       Acquisitions   Cessions          Clôture
+                                                                                                          Amorts       Provisions     Amorts    Provisions           Amorts      Provisions          Amorts     Provisions
+1. Actifs incorporels                        29 708 051        300 510                -     30 008 561   19 243 692               -    923 047             -                -               -       20 166 739           -       9 841 822
+Logiciels                                    29 563 800        300 510                -     29 864 310   19 099 441               -    923 047             -                 -              -       20 022 488           -       9 841 822
+Droit au bail                                    41 000              -                -         41 000       41 000               -                        -                 -              -           41 000           -                  -
+Autres immobilisations incorporel               103 251              -                -        103 251      103 251               -                        -                 -              -          103 251           -                  -
+2. Actifs corporels d'exploitation           27 142 123         64 075                 -    27 206 198   21 271 445               -    678 840             -                 -              -       21 950 285           -       5 255 913
+Matériel de transport                            66 000              -                 -        66 000       66 000               -                        -                 -              -           66 000           -                  -
+Mobilier et Matériel de bureau                3 782 445          7 850                -      3 790 295    3 450 317               -     51 230             -                 -              -        3 501 547           -         288 748
+Matériel informatique                        11 349 757            735                -     11 350 492    8 127 072               -    367 180             -                 -              -        8 494 252           -       2 856 240
+Installation agencement                                                                                                                                    -                 -              -                            -
+aménagement
+                                             11 943 921         55 490                -     11 999 411    9 628 056               -    260 430                                                       9 888 486                   2 110 925
+3. Placements                               282 869 468               -        3 567 069   279 302 399    6 580 838      22 539 866    162 968          1 353 371                -      7 508 075    6 743 806   16 385 162    256 173 431
+Terrains et immeubles bâtis
+d'exploitation et hors exploitation
+                                             22 512 947              -                -     22 512 947    6 580 838               -    162 968                 -             -                 -     6 743 806           -      15 769 141
+Participations aux société objet foncier     37 889 940               -               -     37 889 940            -          18 300          -              5568             -                 -            -       23 868      37 866 072
+Placements dans les entreprises avec
+un lien de participation
+                                            222 466 581               -        3 567 069   218 899 512            -      22 521 566          -          1 347 803            -          7 508 075           -    16 361 294    202 538 218
+Autres placements financiers                920 663 934    180 759 490    133 269 369      968 154 053            -       9 173 255          -           369 728             -           178 300            -     9 364 681    958 789 370
+  Actions, autres titres à revenu var.       58 100 173      2 721 894      3 563 777       57 258 290            -       6 341 966          -           250 156             -           178 300            -     6 413 821     50 844 469
+  Obligations et autres titres à revenu
+fixe
+                                            831 329 502    173 400 000    127 704 000      877 025 502            -         650 502          -                 -             -                 -            -      650 502     876 375 000
+  Prêts au Personnel                         15 264 066       1 646 449        2 001 592    14 937 898            -          28 976          -                 -             -                 -            -        28 976     14 908 922
+  Autres prêts                               15 941 216       2 991 147                     18 932 363            -       2 151 811          -           119 572             -                 -            -     2 271 383     16 660 980
+Créances pour espèces déposées                4 372 420               -         184 083      4 188 337            -                          -                 -             -                 -            -                    4 188 337
+                                                                                             1 308 859
+TOTAL :                                    1 264 755 996   181 124 073    137 020 521
+                                                                                                   548
+                                                                                                         47 095 975      31 713 121   1 764 855         1 723 099                -      7 686 375   48 860 830   25 749 845   1 234 248 873
+
+
+
+
+                                                                                                                                                                                                                     P a g e 31 | 45
+Société Tunisienne d’Assurances et de Réassurances « STAR »
+Juin 2026
+
+
+
+
+Annexe n° 9 : Etat récapitulatif des placements 30/06/2026
+                                         (Exprimé en dinar tunisien)
+
+                                                                        Valeur                         Juste
+                                                                                    Valeur nette
+                                                                        brute                          valeur
+Placements immobiliers et placements immobiliers en cours              60 402 887     53 635 213     87 849 390
+Actions et autres titres à revenu variable autres que les parts
+                                                                       93 686 130     74 489 641 276 360 425
+d'OPCVM
+Parts d'OPCVM                                                         129 471 671    125 893 046 140 282 950
+Obligations et autres titres à revenu fixe                            877 025 502    876 375 000 876 375 000
+Prêts au personnel                                                     14 937 898     14 908 923     14 908 923
+Dépôts auprès des entreprises cédantes                                  4 188 337      4 188 337     4 188 337
+Autres                                                                 71 932 363     69 660 980     69 126 427
+                                                                        1 251 644      1 219 151       1 469 091
+Total
+                                                                              788            140             451
+
+
+
+Annexe N°11 : Ventilation des charges et des produits des placements
+
+                                              Revenus et frais
+                                                  financiers
+                                               concernant les    Autres revenus
+Désignation                                   placements dans        et frais                 Total
+                                               des entreprises     financiers
+                                                 avec lien de
+                                                participation
+Revenus des placements immobiliers                             -        1 078 156                   1 078 156
+Revenus des participations                             18 704 812        2 783 769                 21 488 581
+Revenus des autres placements                                     -     37 889 548                 37 889 548
+Autres revenus financiers                                       -        3 225 441                  3 225 441
+Total produits des placements                          18 704 812       44 976 914                 63 681 726
+Intérêts                                                          -        152 141                   152 141
+Frais externes et internes                                        -        191 342                   191 342
+Autres frais                                                      -        709 917                    709 917
+Total charges des placements                                      -      1 053 400                  1 053 400
+
+
+
+
+                                                                                             P a g e 32 | 45
+Société Tunisienne d’Assurances et de Réassurances « STAR »
+Juin 2026
+
+
+   Annexe N° 12 : Résultat technique de la catégorie d’Assurance Vie au 30/06/2026
+                               (Exprimé en dinar tunisien)
+
+CATEGORIES                                                  Vie        Décès        Mixte       Acceptation         Total
+
+
+Primes émises                                            18 418 163 16 505 791      290 473                   -   35 214 427
+Charges de prestations                                    -2 591 300 -7 329 916 -1 244 886                    -   -11 166 102
+Charges des provisions d'assurance vie et des autres
+                                                         -17 704 948   3 364 463    298 378                   -   -14 042 107
+provisions techniques
+Solde de Souscription                                     -1 878 085 12 540 338     -656 035                  -   10 006 218
+
+
+Frais d'acquisition                                       -2 094 325 -1 464 406     -137 507                  -    -3 696 238
+Autres charges de gestion nettes                          -1 497 815 -1 047 310      -98 342                  -    -2 643 467
+Charges d'acquisition et de gestion nettes                -3 592 140 -2 511 716     -235 849                  -    -6 339 705
+
+
+Produits nets de placements                               2 942 684    3 133 601    192 980                   -    6 269 265
+Participation aux résultats                               -1 223 108           -      9 399                   -    -1 213 709
+Solde Financier                                           1 719 576    3 133 601    202 379                   -    5 055 556
+
+
+Part réassureurs /rétrocessionnaires dans
+Les primes cédées                                                  -    -402 508            -                 -     -402 508
+Les prestations payés                                              -   1 168 091            -                 -    1 168 091
+Les charges de provi. Pour prestations                             -           -            -                 -            -
+La participation aux résultats                                     -           -            -                 -             -
+Commissions reçues des réassureurs /rétrocessionnaires             -        252             -                 -          252
+Solde de réassurance / rétrocession                                -    765 835             -                 -      765 835
+Résultat technique                                        -3 750 649 13 928 058     -689 505                  -    9 487 904
+
+
+Informations complémentaires
+Montant des rachats                                       2 593 065            -   1 234 229                  -    3 827 294
+Intérêts techniques bruts de l'exercice                            -           -            -                 -             -
+Provisions techniques brutes à la clôture                91 292 226 94 732 691     5 965 000           1 345 191 991 262
+Provisions techniques brutes à l'ouverture               72 396 172 93 649 106     6 262 120           1 345 172 308 743
+
+
+
+
+                                                                                            P a g e 33 | 45
+Société Tunisienne d’Assurances et de Réassurances « STAR »
+Juin 2026
+
+
+                      Annexe N° 13 : Résultat technique de la catégorie d’Assurance Non-Vie au 30/06/2026
+                                                    (Exprimé en dinar tunisien)
+
+
+                     CATEGORIES                     GROUPE       A. TRAVAIL   INCENDIE     Risques divers TRANSPORT    AVIATION       AUTO       Acceptation      Total
+PRIMES ACQUISES                                     74 444 254            0    6 666 836     14 258 949    4 416 801   2 182 937   106 925 938      812 168 209 707 883
+Primes émises                                       79 116 720            0   11 932 866     15 491 679    3 971 795     974 513   123 585 265      708 518 235 781 356
+Variation des primes non acquises                   -4 672 466            0   -5 266 030     -1 232 730      445 006   1 208 424   -16 659 327      103 650 -26 073 473
+CHARGES DE PRESTATION                              -68 566 506     -499 984   -2 545 449    -10 380 707   -1 964 017    -255 771   -77 234 554     -188 242 -161 635 228
+Prestations et frais payés                         -70 360 653     -871 519   -3 705 495     -5 329 393     -857 536    -255 771   -73 586 081     -274 042 -155 240 490
+Charges des provisions pour prestations diverses     1 794 147      371 535    1 160 046     -5 051 314   -1 106 481           0    -3 648 472       85 800   -6 394 738
+Solde de souscription                                5 877 748     -499 984    4 121 387      3 878 242    2 452 784   1 927 166    29 691 384      623 926   48 072 655
+Frais d'acquisition                                 -9 682 163            0   -1 838 226     -2 973 528     -839 699    -286 514   -21 633 584     -105 395 -37 359 108
+Autres charges de gestion nettes                    -6 008 786     -386 888   -3 920 652     -4 398 181   -1 342 209    -294 734   -14 539 334     -395 082 -31 285 867
+Charges d'acquisition et de gestion nettes         -15 690 949     -386 888   -5 758 877     -7 371 710   -2 181 908    -581 248   -36 172 918     -500 476 -68 644 975
+Produits nets placements                             1 402 361      480 795    1 172 214      3 572 819    1 802 165     305 764    35 065 989      242 368   44 044 475
+Participation aux résultats et ristournes           -2 054 543            0     -668 712       -442 670      245 605    -131 886    -1 190 338            0   -4 242 543
+Solde Financier                                       -652 182      480 795      503 502      3 130 149    2 047 770     173 878    33 875 651      242 368   39 801 932
+Part réassureurs/rétrocessionnaires dans :
+Les primes acquises                                  -123 565            0 -7 179 403        -7 406 467   -3 378 691 -2 063 934     -7 202 259      -55 096    -27 409 413
+Les prestations payées                                 31 328            0 1 537 914            878 048      121 072          0              0            0      2 568 362
+Les charges de prov. pour prestations                       0            0    755 080          -114 594    1 323 313     16 250      1 285 694            0      3 265 742
+la participation aux résultats                              0            0    482 417            67 042            0          0              0            0        549 459
+Commissions reçues des
+réassureurs/rétrocessionnaires
+                                                       27 184            0     1 831 059      1 251 125     731 431      -29 437     2 906 756            0      6 718 117
+Solde réassurance/rétrocession                         -65 053            0 -2 572 933       -5 324 846   -1 202 875 -2 077 121     -3 009 809      -55 096    -14 307 733
+Résultat technique                                 -10 530 436     -406 076 -3 706 921       -5 688 164    1 115 771   -557 326     24 384 309      310 722      4 921 879
+Informations complémentaires
+Provisions pour primes non acquises clôture         5 397 770             0 11 171 012       12 374 222    1 514 508   2 119 025   120 355 213    1 630 854    154 562 604
+Provisions pour primes non acquises Réouverture       725 303             0 5 904 982        11 141 492    1 959 515   3 327 449   103 695 886    1 734 504    128 489 131
+Provisions pour sinistres à payer clôture          20 448 645     1 444 512 12 246 332       67 906 325   32 847 483   2 214 063   574 115 292    2 684 011    713 906 663
+Provisions pour sinistres à payer Réouverture      22 242 792     1 444 512 13 406 378       62 855 011   31 741 002   2 214 063   570 466 819    2 769 812    707 140 390
+
+
+
+
+                                                                                                                                                           P a g e 34 | 45
+   Annexe N° 14 : Tableau récapitulatif des éléments constitutifs de la
+    participation des assurés aux résultats techniques et financiers
+                                          (Exprimé en dinars tunisien)
+
+Année                                                                  Exercice
+d'inventaire                 2022               2023                 2024            2025                  2026
+Participation aux
+                           356 740             667 948              506 780        1 623 798             1 213 413
+résultats
+
+Participation
+                               -                   -                   -               -                     -
+attribuée et payée
+
+Variation Prov.
+Participation              356 740             667 948              506 780        1 623 798             1 213 413
+bénéfice
+
+Provisions
+mathématiques            72 702 706          83 629 100         100 624 848       125 005 965           145 891 841
+moyennes
+
+
+
+       Annexe n°15 : Tableau de raccordement du Résultat technique de la
+                          catégorie Vie au 30/06/2026
+
+  (Exprimé en Dinars tunisiens)
+                                                                                                            Total
+
+  Primes Acquises                                                                   PRV1 _1°Colonne        35 214 427
+  Charges de prestations                                                            CHV1 _1°Colonne       (6 739 104)
+  Charges des provisions d'assurance Vie et des autres provisions techniques        CHV2 _1°Colonne      (18 469 105)
+  Solde de souscription                                                                                    10 006 218
+
+  Frais d'acquisition                                                               CHV41+CHV42           (3 696 238)
+                                                                                    PRV4-
+  Autres charges de gestion nettes                                                                        (2 643 467)
+                                                                                    CHV43+CHV5
+  Charges d’acquisition et de gestion nettes                                                              (6 339 705)
+  Produits alloués, transférés à l'état de résultat non technique                   PRV2-CHV9               6 269 265
+  Participation aux résultats                                                       CHV3_1°Colonne        (1 213 709)
+  Solde Financier                                                                                           5 055 556
+  Part des réassureurs dans les primes acquises                                     PRV11 _ 2°Colonne        -402 508
+  Part des réassureurs dans les prestations payées                                  CHV11_ 2°Colonne                -
+  Part des réassureurs dans les charges de provisions                               CHV21_ 2°Colonne        1 168 091
+  Part des réassureurs dans les participations aux résultats                        CHV3_ 2°Colonne                 -
+  Commissions reçues des réassureurs                                                CHV44_ 2°Colonne              252
+  Solde de réassurance                                                                                        765 835
+
+
+  Résultat technique                                                                                       9 487 904
+
+  Informations complémentaires
+  Montant des rachats                                                                                      3 827 294
+  Intérêts technique bruts de l'exercice                                                                           -
+  Provisions techniques brutes à la clôture                                                              191 991 261
+  Provisions techniques brutes à l'ouverture                                                             172 308 743
+
+                                                                                                        P a g e 0 | 45
+ Annexe n°16 : Tableau de raccordement du Résultat technique de la catégorie Non
+                                Vie au 30/06/2026
+
+(Exprimé en Dinars tunisiens)
+                                                                                    Total
+
+                                                                                     209 707
+Primes Acquises
+                                                                                         883
+                                                                                     235 781
+Primes émises                                      PRNV11_1°Colonne
+                                                                                         356
+                                                                                     (26 073
+Variation des primes non acquises                  PRNV12
+                                                                                        473)
+                                                                                    (161 635
+Charges de prestations
+                                                                                        228)
+                                                                                    (155 240
+Prestations et frais payés                         CHNV11_1°Colonne
+                                                                                        490)
+                                                   CHNV12+CHNV2+CHNV6_1°Colo
+Charges des provisions pour prestations diverses                                 (6 394 738)
+                                                   nne
+Solde de souscription                                                            48 072 655
+
+                                                                                     (37 359
+Frais d'acquisition                                CHNV41+CHNV42
+                                                                                        108)
+                                                                                     (31 285
+Autres charges de gestion nettes                   CHNV43+CHNV5-PRNV2
+                                                                                        867)
+                                                                                     (68 644
+Charges d’acquisition et de gestion nettes
+                                                                                        975)
+Produits nets des placements                       PRNT3                         44 044 475
+Participations aux résultats                       CHNV3                         (4 242 543)
+Solde Financier                                                                  39 801 932
+                                                                                     (27 409
+Part des réassureurs dans les primes acquises      PRNV11+PRNV12 _ 2°Colonne
+                                                                                        413)
+Part des réassureurs dans les prestations payées   CHNV11 _ 2°Colonne              2 568 362
+Part des réassureurs dans les charges de
+                                                   CHNV12 _ 2°Colonne              3 265 742
+provisions
+Part des réassureurs dans les autres provisions
+                                                                                                -
+techniques
+Part des réassureurs dans la participation aux
+                                                   CHNV3_ 2°Colonne                  549 459
+résultats
+Commissions reçues des réassureurs                 CHNV44 _ 2°Colonne              6 718 117
+                                                                                     (14 307
+Solde de réassurance
+                                                                                        733)
+
+Résultat technique                                                                 4 921 879
+
+Informations complémentaires
+                                                                                     154 562
+Provisions pour Primes non Acquises clôture
+                                                                                         604
+Provisions pour Primes non Acquises                                                  128 489
+Réouverture                                                                              131
+                                                                                     713 906
+Provisions pour Sinistres à Payer Clôture
+                                                                                         663
+
+
+                                                                               P a g e 1 | 45
+                                                     707 140
+Provisions pour Sinistres à Payer Réouverture
+                                                         390
+Autres provisions techniques clôture              22 033 342
+Autres provisions techniques Réouverture          20 239 611
+
+
+
+
+                                                P a g e 2 | 45
+           RAPPORT D’EXAMEN LIMITÉ SUR LES ÉTATS FINANCIERS
+                            INTERMÉDIAIRES AU 30 JUIN 2026
+
+
+
+Mesdames, Messieurs les actionnaires
+de la Société Tunisienne d’Assurances et de Réassurances « STAR »
+9 rue de Palestine, cité des affaires Kheireddine, 2060, La Goulette
+
+En exécution du mandat de commissariat aux comptes et en application des dispositions de
+l’article 21 bis de la loi n°94‐117 du 14 novembre 1994 portant sur la réorganisation du marché
+financier, telle que modifiée par la loi n°2005‐96 du 18 octobre 2005 relative au renforcement
+de la sécurité des relations financières, nous avons effectué l’examen limité du bilan et de l’état
+des engagements hors bilan de la Société Tunisienne d’Assurances et de Réassurances («
+STAR » ou « la compagnie ») arrêtés au 30 juin 2026 ainsi que de l’état de résultat et de l’état
+des flux de trésorerie pour la période de six mois se terminant à cette date, des notes contenant
+un résumé des principales méthodes comptables et d’autres notes explicatives. Ces états
+financiers intermédiaires font apparaître un total bilan de 1 774 965 595 dinars et des capitaux
+propres de 477 961 981 dinars y compris le bénéfice net de la période s’élevant à 28 124 924
+dinars.
+
+La direction est responsable de l'établissement et de la présentation sincère de ces états
+financiers intermédiaires conformément aux normes comptables tunisiennes. Notre
+responsabilité est d'exprimer une conclusion sur ces états financiers intermédiaires sur la base
+de notre examen limité.
+
+Etendue de l'examen limité
+
+Nous avons effectué notre examen limité selon les normes de la profession applicables en
+Tunisie et relatives aux missions d’examen limité d’informations financières intermédiaires.
+
+Un examen limité d'informations financières intermédiaires consiste à obtenir les informations
+nécessaires, principalement auprès des personnes responsables des aspects comptables et
+financiers et à mettre en œuvre des procédures analytiques ainsi que toute autre procédure
+d’examen appropriée. Un examen de cette nature ne comprend pas tous les contrôles propres à
+un audit effectué selon les normes professionnelles applicables en Tunisie. Il ne permet donc
+pas d’obtenir l’assurance d’avoir identifié tous les points significatifs qui auraient pu l’être dans
+le cadre d’un audit et, de ce fait, nous n’exprimons pas une opinion d’audit.
+
+Conclusion
+
+Sur la base de notre examen limité, nous n'avons pas relevé de faits qui nous laissent à penser
+que les états financiers intermédiaires ci-joints ne donnent pas une image fidèle de la situation
+                                                                                       P a g e 3 | 45
+financière de la STAR au 30 juin 2026, ainsi que de sa performance financière et de ses flux de
+trésorerie pour la période de six mois se terminant à cette date, conformément aux normes
+comptables généralement admises en Tunisie.
+
+Paragraphes d’observation
+
+Sans remettre en cause la conclusion exprimée ci-dessus, nous estimons utile d’attirer votre
+attention sur :
+
+   -   La note aux états financiers intermédiaires « 2.2- L’évolution de l’outil comptable », qui
+       décrit les travaux de réconciliation, de justification et d'apurement entrepris par la
+       compagnie dans le cadre de la mise en œuvre du nouvel ERP comptable Sage, mis en
+       production depuis le 1er janvier 2025. Ces travaux concernent notamment certains
+       comptes de créances, de trésorerie et de comptes d'attente ayant fait l'objet d'adaptations
+       des procédures et interfaces comptables associées. À la date du présent rapport, la
+       compagnie poursuit les diligences nécessaires à la finalisation de ces travaux.
+
+   -   La note aux états financiers intermédiaires « 6- Note sur les passifs éventuels », qui
+       mentionne que la compagnie traite actuellement un volume important de dossiers
+       juridiques non techniques, auxquels le département juridique de la compagnie assure un
+       suivi régulier. L’impact financier de ces affaires est évalué selon les informations
+       disponibles à la date de l’arrêté des comptes.
+
+   -   La note aux états financiers intermédiaires « 7- Note sur le contrôle social en cours »,
+       qui précise que la STAR a reçu en date du 18 mai 2026, un avis de contrôle social
+       couvrant la période allant du 01 janvier 2023 au 31 décembre 2025. Les procédures liées
+       à ce contrôle étant toujours en cours, et sur la base des informations disponibles à ce
+       jour, l’impact définitif ne peut être estimé de façon précise à la date du présent rapport.
+
+
+
+Notre conclusion n’est pas modifiée à l’égard de ces points.
+
+
+
+Fait à Tunis, le 3 septembre 2026
+
+
+                             Les commissaires aux comptes
+
+       ECC MAZARS                                               Conseil Audit Formation
+
+
+Mohamed Hédi KAMMOUN                                                 Abir MATMTI
+
+                                                                                    P a g e 4 | 45
+

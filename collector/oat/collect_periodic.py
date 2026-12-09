@@ -8,6 +8,7 @@ import logging
 import re
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
+from decimal import Decimal
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -41,6 +42,23 @@ log = logging.getLogger("oat")
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
 EF_PARSER_VERSION = 3
+
+
+def interim_plausibility(s1: dict[str, Decimal], annuel: dict[str, Decimal]) -> list[str]:
+    """Vraisemblance des chiffres d'un semestre : une colonne mal lue (exercice précédent, autre état) donne des
+    montants hors de proportion. Primes du semestre entre 20 % et 120 % de celles du dernier exercice publié,
+    total du bilan entre la moitié et le double, charge de sinistres entre 10 % et 200 % des primes acquises."""
+    out = []
+    ca, ca_n1 = s1.get("CA"), annuel.get("CA")
+    if ca is not None and ca_n1 and ca_n1 > 0 and not (Decimal("0.2") <= ca / ca_n1 <= Decimal("1.2")):
+        out.append(f"primes du semestre {ca} hors de proportion avec celles du dernier exercice {ca_n1}")
+    ta, ta_n1 = s1.get("TA"), annuel.get("TA")
+    if ta is not None and ta_n1 and ta_n1 > 0 and not (Decimal("0.5") <= ta / ta_n1 <= Decimal("2")):
+        out.append(f"total du bilan {ta} hors de proportion avec celui du dernier exercice {ta_n1}")
+    cs, pa = s1.get("CS"), s1.get("PA")
+    if cs is not None and pa and pa > 0 and not (Decimal("0.1") <= cs / pa <= Decimal("2")):
+        out.append(f"charge de sinistres {cs} hors de proportion avec les primes acquises {pa}")
+    return out
 # Pages de liste lues au plus par société lors du balayage mensuel des états financiers.
 SWEEP_MAX_PAGES = 10
 
@@ -363,11 +381,12 @@ class PeriodicCollector(Collector):
 
     # ------------------------------------------------------------------ CGA : agents par gouvernorat
     def cga_agents(self, local: tuple[bytes, int, str] | None = None) -> SourceOutcome:
-        """Annexe « Distribution géographique des agents d'assurance » du plus récent rapport annuel lisible.
+        """Annexe « Distribution géographique des agents d'assurance » des rapports annuels du CGA.
 
         Les rapports sont ceux de la veille `cga_rapports` (site du CGA ou fichier public Google Drive, selon
-        l'année). Seul un exercice plus récent que le dernier lu est téléchargé. `local` = (contenu du PDF,
-        exercice, adresse publique) permet de charger un rapport déjà téléchargé."""
+        l'année). Un rapport par passage : d'abord un exercice plus récent que le dernier lu, sinon un exercice
+        manquant entre deux exercices lus (rapport 2023, par exemple), sauf s'il a déjà été mis en quarantaine.
+        `local` = (contenu du PDF, exercice, adresse publique) permet de charger un rapport déjà téléchargé."""
         store = self.store
         sid = cga_agents.SID
 
@@ -383,9 +402,15 @@ class PeriodicCollector(Collector):
                 y = re.search(r"(?:19|20)\d{2}", r["titre"])
                 if y:
                     reports.append((int(y.group(0)), r["url"]))
+            # en quarantaine : ne pas retélécharger chaque jour un tableau déjà refusé
+            refused = {json.loads(r["payload"]).get("annee") for r in store.conn.execute(
+                "SELECT payload FROM quarantine WHERE source_id=? AND cible='agents_repartition'", (sid,))}
             for annee, url in sorted(set(reports), reverse=True):
-                if done and annee <= max(done):
-                    break
+                # un exercice plus récent que le dernier lu, ou un exercice manquant entre deux exercices lus
+                newer = not done or annee > max(done)
+                gap = bool(done) and min(done) < annee < max(done) and annee not in done and annee not in refused
+                if not (newer or gap):
+                    continue
                 dl = cga_agents.download_url(url)
                 if dl is None:
                     self.alerts.add("info", sid, f"rapport {annee} du CGA : adresse non reconnue ({url})")
@@ -749,22 +774,29 @@ class PeriodicCollector(Collector):
                 if cid is None:
                     continue
                 if not d.annuel:
-                    # états intermédiaires : recensés pour la veille (lien officiel), chiffres non lus
+                    # états intermédiaires : recensés pour la veille (lien officiel) ; ceux du 30/06 sont lus,
+                    # leurs chiffres restent à part des séries annuelles
                     store.record_ef_interim(url=d.url, societe=d.societe, company_id=cid, annee=d.annee,
                                             periode=d.periode,
                                             date_publication=d.date_depot.isoformat() if d.date_depot else None)
+                    seen = store.ef_interim(d.url)
+                    if d.semestriel and (seen is None or seen["statut"] is None or (
+                            seen["statut"] != "ok" and (seen["parser_version"] or 0) < EF_PARSER_VERSION)):
+                        todo[d.url] = (cid, d)
                     continue
                 known = store.ef_document(d.url)
                 if known is None or (known["statut"] != "ok" and known["parser_version"] < EF_PARSER_VERSION):
                     todo[d.url] = (cid, d)
             store.commit()
-            # les plus récents d'abord : une reprise interrompue a déjà lu les derniers exercices
-            items = sorted(todo.values(), key=lambda x: (x[1].date_depot or date.min, x[1].annee or 0), reverse=True)
+            # les exercices complets d'abord (ils alimentent l'analyse), puis les semestres ; les plus récents
+            # d'abord : une reprise interrompue a déjà lu les derniers documents
+            items = sorted(todo.values(), key=lambda x: (x[1].annuel, x[1].date_depot or date.min, x[1].annee or 0),
+                           reverse=True)
             if max_docs is not None:
                 items = items[:max_docs]
             added = quarantined = 0
             for cid, d in items:
-                a, q = self._ef_document(cid, d, run_id)
+                a, q = self._ef_document(cid, d, run_id) if d.annuel else self._ef_interim_document(cid, d, run_id)
                 added += a
                 quarantined += q
             latest = max((d.date_depot for _, d in todo.values() if d.date_depot), default=None)
@@ -833,6 +865,59 @@ class PeriodicCollector(Collector):
             self.alerts.add("info", sid, f"{label} : {len(ext.values)} postes des états financiers lus")
         log.info("États financiers %s : %d postes, %d nouveaux", label, len(ext.values), added)
         return added, 0
+
+    def _ef_interim_document(self, cid: int, doc: StatementDoc, run_id: int) -> tuple[int, int]:
+        """Lit un état financier semestriel (30/06). Mêmes contrôles que pour l'exercice, plus une vraisemblance
+        face au dernier exercice publié ; les chiffres sont gardés à part des séries annuelles."""
+        sid = "cmf_etats"
+        store = self.store
+        label = f"{doc.societe} S1 {doc.annee or ''}".strip()
+        try:
+            res = self._fetch(sid, doc.url, conditional=False)
+        except FetchError as exc:
+            self.alerts.add("erreur", sid, f"{label} : PDF illisible ({exc.reason}), nouvel essai au prochain passage")
+            return 0, 0
+        store.store_raw(sid, res, doc.date_depot.isoformat() if doc.date_depot else None)
+
+        def record(statut: str, message: str | None, values: dict[str, tuple[Decimal, int | None]]) -> None:
+            store.record_ef_interim_reading(url=doc.url, sha256=res.sha256, statut=statut, message=message,
+                                            values=values, parser_version=EF_PARSER_VERSION)
+
+        try:
+            ext = etats_financiers.extract(cmf.pdf_to_text(res.content), fin="30/06")
+        except StructureChanged as exc:
+            record("echec", exc.detail, {})
+            return 0, 0
+        problems = list(ext.problems)
+        if ext.exercice is None:
+            problems.append("date du semestre (30/06) introuvable")
+        elif doc.annee and ext.exercice != doc.annee:
+            problems.append(f"semestre du document {ext.exercice} ≠ année annoncée par le CMF {doc.annee}")
+        problems += interim_plausibility(ext.values, self._annual_values(cid, (doc.annee or 0) - 1))
+        if problems:
+            payload: dict[str, object] = {"document": doc.url, "societe": doc.societe, "semestre": doc.annee,
+                                          "valeurs": {k: str(v) for k, v in ext.values.items()}}
+            new = store.add_quarantine("ef_interim_values", payload, "controle_etats_financiers",
+                                       {"problemes": problems}, sid, run_id)
+            record("quarantaine", "; ".join(problems)[:500], {})
+            if new:
+                self.alerts.add("anomalie", sid, f"{label} : états intermédiaires en quarantaine ({problems[0]})")
+            return 0, 1 if new else 0
+        if not ext.values:
+            record("echec", "; ".join(ext.notes) or "aucun poste lisible", {})
+            return 0, 0
+        complete = len(ext.values) == len(etats_financiers.POSTES)
+        record("ok" if complete else "partiel", "; ".join(ext.notes) or None,
+               {k: (v, ext.pages.get(k)) for k, v in ext.values.items()})
+        log.info("États intermédiaires %s : %d postes", label, len(ext.values))
+        return len(ext.values), 0
+
+    def _annual_values(self, cid: int, annee: int) -> dict[str, Decimal]:
+        rows = self.store.conn.execute(
+            """SELECT i.code, o.valeur FROM observations o JOIN indicators i ON i.id = o.indicator_id
+               WHERE o.company_id=? AND o.periode=? AND o.source_id='cmf_etats' AND o.est_courante=1
+                 AND i.code IN ('ef.CA', 'ef.TA')""", (cid, str(annee))).fetchall()
+        return {r["code"][3:]: Decimal(str(r["valeur"])) for r in rows}
 
     # ------------------------------------------------------------------ Bourse de Tunis
     def bourse(self, max_pages: int = 8) -> SourceOutcome:

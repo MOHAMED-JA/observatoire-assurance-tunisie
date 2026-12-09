@@ -332,9 +332,17 @@ def detect_unit(text: str) -> int | None:
     return None
 
 
-def detect_year(text: str) -> int | None:
+# date de clôture → (jour, mois en chiffres, mois en lettres)
+_FINS = {"31/12": ("31", "12", "decembre"), "30/06": ("30", "06", "juin")}
+
+
+def detect_year(text: str, fin: str = "31/12") -> int | None:
+    """Exercice des états : la première date de clôture `fin` (31/12, ou 30/06 pour un semestre) en tête du
+    document. Pour un semestre, la colonne de comparaison « 31/12/N-1 » n'est donc pas prise pour l'exercice."""
+    jour, mois, nom = _FINS[fin]
     head = _plain(" ".join(text.split("\f")[:4]))
-    m = re.search(r"31\s*[/.-]\s*12\s*[/.-]\s*((?:19|20)\d{2})|31\s+decembre\s+((?:19|20)\d{2})", head)
+    m = re.search(rf"{jour}\s*[/.-]\s*0?{mois.lstrip('0')}\s*[/.-]\s*((?:19|20)\d{{2}})"
+                  rf"|{jour}\s+{nom}\s+((?:19|20)\d{{2}})", head)
     return int(m.group(1) or m.group(2)) if m else None
 
 
@@ -396,11 +404,13 @@ def _ok(a: Decimal, b: Decimal) -> bool:
 MAX_PLAUSIBLE = Decimal(100_000_000_000)
 
 
-def extract(text: str) -> Extraction:
+def extract(text: str, fin: str = "31/12") -> Extraction:
+    """Lit les états financiers arrêtés au `fin` (31/12 : exercice ; 30/06 : premier semestre). Les états
+    semestriels suivent le même modèle, la première colonne de chiffres étant celle du semestre."""
     lines = split_lines(text)
     bl = blocks(lines)
     unit = detect_unit(text)
-    year = detect_year(text)
+    year = detect_year(text, fin)
     vals: dict[str, Decimal] = {}
     pages: dict[str, int] = {}
     problems: list[str] = []

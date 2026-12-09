@@ -97,3 +97,20 @@ def test_spaced_letters_in_total_label() -> None:
     # Hayett 2025 : « TOTAL DES C APITAUX PROPRES ET DU PASSIF », unité absente déduite du bilan
     e = extract(read("hayett_assurances_efd311225"))
     assert e.values["TA"] == Decimal("631233004") and e.unite == 1
+
+
+def test_semestre_bna_2026_read_with_the_semester_column() -> None:
+    # états intermédiaires au 30/06/2026 : colonnes 30/06/2026, 30/06/2025, 31/12/2025
+    e = extract(read("bna_assurances_efi30062026"), fin="30/06")
+    assert e.exercice == 2026 and e.unite == 1 and e.problems == []
+    assert e.values["CA"] == Decimal("99917715") and e.values["RN"] == Decimal("8482386")
+    assert e.values["TA"] == Decimal("679320211")
+    # lu comme un exercice, le document serait daté de la colonne de comparaison (31/12/2025)
+    assert extract(read("bna_assurances_efi30062026")).exercice == 2025
+
+
+def test_semestre_star_2026_controls_fail() -> None:
+    # deux lignes CP5 (résultat en instance d'affectation et résultat reporté) : le contrôle des capitaux
+    # propres échoue, le document ira en quarantaine
+    e = extract(read("star_efi_30062026"), fin="30/06")
+    assert e.exercice == 2026 and e.problems
