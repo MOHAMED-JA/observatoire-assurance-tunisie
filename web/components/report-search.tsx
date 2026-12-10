@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Search, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { Select } from "./ui/select";
+import { PATHS } from "@/lib/nav";
 import type { Locale } from "@/lib/format";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { findPassages, type Passage, type ReportText } from "@/lib/report-search";
@@ -83,6 +85,11 @@ export function ReportSearch({ locale, rapports }: { locale: Locale; rapports: R
 
   return (
     <div>
+      <p className="mb-3 text-sm">
+        <Link href={`/${locale}/${PATHS.search}`} className="inline-flex items-center gap-1.5 text-accent hover:underline">
+          <Sparkles size={15} aria-hidden />{getPlusDict(locale).semantic.title}
+        </Link>
+      </p>
       <form role="search" onSubmit={(e) => { e.preventDefault(); setQuery(q.trim()); }} className="flex flex-wrap items-end gap-3">
         <label className="flex min-w-0 flex-1 flex-col gap-1 text-xs font-medium text-ink-2" htmlFor="rs-q">
           {t.title}

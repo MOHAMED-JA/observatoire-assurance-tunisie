@@ -1,0 +1,8 @@
+{
+  "name": "observatoire-semantique",
+  "private": true,
+  "type": "module",
+  "description": "Index de recherche par le sens (plongements multilingual-e5-small, calculés hors ligne)",
+  "scripts": { "build": "node build-index.mjs" },
+  "dependencies": { "@huggingface/transformers": "^3.7.0" }
+}

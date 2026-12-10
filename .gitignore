@@ -9,3 +9,5 @@ __pycache__/
 node_modules/
 .next/
 .env*
+# modèle de plongements (≈ 118 Mo) : téléchargé à la demande, jamais versionné
+tools/semantique/models/

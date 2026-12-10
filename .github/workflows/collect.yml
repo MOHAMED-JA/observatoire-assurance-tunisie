@@ -18,7 +18,7 @@ concurrency:
 jobs:
   collecte:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,8 +26,8 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: collector/pyproject.toml
-      - name: pdftotext (lecture des PDF du CMF)
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: pdftotext et OCR Tesseract français / arabe (lecture des PDF, y compris numérisés)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-fra tesseract-ocr-ara
       - run: pip install -e collector
 
       - name: Collecte
@@ -37,11 +37,36 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: oat collect daily
 
+      # Recherche par le sens : vecteurs des passages nouveaux ou modifiés (les autres sont repris de l'index).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/semantique/package-lock.json
+      - name: Modèle de plongements (multilingual-e5-small, licence MIT), gardé en cache
+        uses: actions/cache@v4
+        with:
+          path: tools/semantique/models
+          key: e5-small-q8-v1
+      - name: Index de recherche par le sens
+        continue-on-error: true   # un échec ici ne doit pas empêcher d'enregistrer les données collectées
+        working-directory: tools/semantique
+        run: |
+          M=models/Xenova/multilingual-e5-small
+          if [ ! -f "$M/onnx/model_quantized.onnx" ]; then
+            mkdir -p "$M/onnx"
+            for f in config.json tokenizer.json tokenizer_config.json special_tokens_map.json onnx/model_quantized.onnx; do
+              curl -sSfL --retry 3 -o "$M/$f" "https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/$f"
+            done
+          fi
+          npm ci --no-audit --no-fund
+          node build-index.mjs
+
       - name: Enregistrer les données
         run: |
           git config user.name "observatoire-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ web/public/textes/ web/public/rapports/
+          git add data/ web/public/textes/ web/public/rapports/ web/public/semantique/
           if git diff --cached --quiet; then
             echo "Aucune donnée nouvelle."
           else

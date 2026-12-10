@@ -9,7 +9,7 @@ import type { Meta } from "@/lib/types";
 
 export function SiteFooter({ locale, meta }: { locale: Locale; meta: Meta }) {
   const d = getDict(locale);
-  const about = ["method", "sources", "legal"] as const;
+  const about = ["search", "api", "method", "sources", "legal"] as const;
   return (
     <footer className="bg-night text-night-ink">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-[1.4fr_1fr_1fr]">

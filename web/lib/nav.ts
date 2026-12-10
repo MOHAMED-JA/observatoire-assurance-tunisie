@@ -6,10 +6,10 @@ export const NAV_BAR: readonly (typeof NAV)[number][] = NAV.filter((k) => k !== 
 /** Rubriques de la barre qui ne s'y affichent qu'à partir de 1536 px ; en dessous, elles passent dans « Plus »
  *  (la largeur des polices du système varie : Windows, macOS, Linux). */
 export const NAV_WIDE_ONLY: readonly (typeof NAV)[number][] = ["dashboards", "regulation"];
-export type NavKey = (typeof NAV)[number] | "method" | "sources" | "legal";
+export type NavKey = (typeof NAV)[number] | "method" | "sources" | "legal" | "search" | "api";
 export const PATHS: Record<NavKey, string> = {
   home: "", market: "marche/", companies: "compagnies/", compare: "comparateur/", analysis: "analyse/", agents: "agents/", regulation: "reglementation/", stock: "bourse/", rates: "taux/",
-  news: "veille/", updates: "nouveautes/", dashboards: "tableaux-de-bord/", assistant: "assistant/", method: "methodologie/", sources: "sources/", legal: "mentions-legales/",
+  news: "veille/", updates: "nouveautes/", dashboards: "tableaux-de-bord/", assistant: "assistant/", method: "methodologie/", sources: "sources/", legal: "mentions-legales/", search: "recherche/", api: "donnees-ouvertes/",
 };
 
 /** Texte sans accents ni casse, pour une recherche tolérante (« astree » trouve « ASTRÉE »). */

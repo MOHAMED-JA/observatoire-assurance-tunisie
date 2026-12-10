@@ -69,6 +69,7 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
               <div className="flex flex-wrap items-center gap-2">
                 <Badge>{r[l]}</Badge>
                 <Badge variant={v.fichier ? "neutral" : "outline"}>{v.fichier ? r.textAvailable : r.pdfOnly}</Badge>
+                {v.ocr && <Badge variant="outline" data-testid="reg-ocr">{r.ocrBadge}</Badge>}
                 {v.pages ? <span className="text-ink-2">{t(r.pages, { n: v.pages })}</span> : null}
               </div>
               <p><span className="text-ink-2">{r.version} : </span>{versionText(v, locale)}</p>
@@ -80,6 +81,7 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
                   <ExternalLink size={14} aria-hidden />{r.sourceOf} : {sourceLabel(v.source_id, locale)}
                 </a>
               </p>
+              {v.ocr && <p className="text-ink-2">{r.ocrNote}</p>}
               {!v.fichier && v.motif && <p className="text-ink-2">{r.notText[v.motif] ?? r.notText.erreur}</p>}
               <p className="text-xs text-ink-2">{t(r.collectedOn, { date: fmtDate(v.date_collecte, locale) ?? "" })}</p>
             </Card>
