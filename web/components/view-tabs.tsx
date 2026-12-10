@@ -19,7 +19,7 @@ export function ViewTabs<T extends string>({ id, label, value, options, onChange
   };
   return (
     <div role="tablist" aria-label={label}
-      className={cn(bleed, "flex snap-x gap-2 overflow-x-auto pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden")}
+      className={cn(bleed, "overflow-x-auto pb-1 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden")}
       onKeyDown={(e) => {
         const i = options.findIndex((o) => o.value === value);
         if (e.key === "Home") { e.preventDefault(); go(options[0]!.value); return; }
@@ -29,15 +29,18 @@ export function ViewTabs<T extends string>({ id, label, value, options, onChange
         const step = (e.key === "ArrowRight") === (locale !== "ar") ? 1 : -1;
         go(options[(i + step + options.length) % options.length]!.value);
       }}>
+      {/* Contrôle segmenté (« segmented control ») : un rail gris, le segment choisi en relief. */}
+      <div className="inline-flex snap-x gap-0.5 rounded-[12px] bg-surface-2 p-[3px] md:flex-wrap">
       {options.map(({ value: v, label: l, icon: Icon }) => (
         <button key={v} id={`${id}-tab-${v}`} type="button" role="tab" aria-selected={value === v}
           aria-controls={`${id}-panel-${v}`} tabIndex={value === v ? 0 : -1} onClick={() => onChange(v)}
-          className={cn("inline-flex min-h-10 shrink-0 snap-start items-center gap-2 rounded-xl border px-3.5 py-2 text-sm transition-colors cursor-pointer",
-            value === v ? "border-accent bg-accent text-accent-ink font-medium shadow-panel" : "border-line bg-surface text-ink-2 hover:border-accent hover:text-ink")}>
+          className={cn("inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-[9px] px-3.5 py-1.5 text-[15px] leading-5 transition-[background-color,color,box-shadow] duration-300 cursor-pointer md:min-h-9 md:text-sm",
+            value === v ? "bg-segment text-ink font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.12),0_0_0_0.5px_rgba(0,0,0,0.04)]" : "text-ink-2 hover:text-ink")}>
           {Icon && <Icon size={16} aria-hidden className="shrink-0" />}
           {l}
         </button>
       ))}
+      </div>
     </div>
   );
 }

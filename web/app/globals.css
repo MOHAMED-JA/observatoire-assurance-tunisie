@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* Le thème sombre suit le système, sauf choix explicite de l'utilisateur (data-theme). */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* L'apparence suit le réglage clair/sombre du système (Apple HIG, Dark Mode › Best practices : pas de réglage
+   propre à l'application). La variante dark: de Tailwind repose donc sur prefers-color-scheme. */
 
 /* Palette de référence validée (daltonisme, contraste) : voir PLAN.md § 11. */
 /* Refonte « salle de contrôle méditerranéenne » (PLAN.md § 14). Les couleurs des séries restent celles de la
@@ -29,20 +29,13 @@
   --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d;
   --good-ink: #006c10; --critical-ink: #b42324;
   --shadow: 0 1px 2px rgba(11, 22, 48, 0.04), 0 8px 24px -12px rgba(11, 22, 48, 0.12);
+  /* couche flottante (en-tête, barre d'onglets) : seul endroit translucide */
+  --glass: rgba(255, 255, 255, 0.86);
+  --segment: #ffffff;
+  --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
 }
 @media (prefers-color-scheme: dark) {
-  :root:where(:not([data-theme="light"])) {
-    color-scheme: dark;
-    --page: #070f22; --surface: #0e1a33; --surface-2: #16264a; --ink: #e8eef8; --ink-2: #9aa8c4;
-    --grid: #1d2c4d; --axis: #33466e; --line: rgba(232, 238, 248, 0.1); --accent: #6e9bff; --accent-ink: #070f22;
-    --accent-soft: rgba(110, 155, 255, 0.14); --night: #050c1d; --night-2: #0e1a33;
-    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
-    --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
-    --good-ink: #53c556; --critical-ink: #eb6263;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
-  }
-}
-:root[data-theme="dark"] {
+:root {
   color-scheme: dark;
   --page: #070f22; --surface: #0e1a33; --surface-2: #16264a; --ink: #e8eef8; --ink-2: #9aa8c4;
   --grid: #1d2c4d; --axis: #33466e; --line: rgba(232, 238, 248, 0.1); --accent: #6e9bff; --accent-ink: #070f22;
@@ -51,12 +44,16 @@
   --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
   --good-ink: #53c556; --critical-ink: #eb6263;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  --glass: rgba(14, 26, 51, 0.86);
+  --segment: #2a3d66;
+}
 }
 
 @theme inline {
   --color-page: var(--page);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-segment: var(--segment);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-line: var(--line);
@@ -75,12 +72,24 @@
   --color-night-ink: var(--night-ink);
   --color-night-ink-2: var(--night-ink-2);
   --color-flag: var(--flag);
-  --font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  /* Police du système pour le texte et les commandes (SF Pro sur Apple, Segoe UI sur Windows, Roboto sur Android) ;
+     IBM Plex Sans Arabic en secours pour l'arabe. La personnalité reste dans les titres (Unbounded). */
+  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, "IBM Plex Sans Arabic", sans-serif;
   --font-display: "Unbounded Variable", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --shadow-panel: var(--shadow);
 }
 
-html { background: var(--page); color: var(--ink); }
+html { background: var(--page); color: var(--ink); scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+/* Téléphone et tablette : la barre d'onglets du bas ne masque ni le pied de page ni le contenu atteint au clavier. */
+@media (max-width: 79.999rem) {
+  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+}
+
+/* Matériau de la couche de navigation : flou + saturation, comme le verre d'iOS. Contenu jamais translucide. */
+.glass { background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(30px); backdrop-filter: saturate(180%) blur(30px); }
+@media (prefers-reduced-transparency: reduce) { .glass { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-contrast: more) { .glass { background: var(--surface); } :root { --line: rgba(127, 127, 127, 0.55); } }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 /* En arabe, les titres gardent la police arabe : Unbounded n'a pas de glyphes arabes. */
 :lang(ar) .font-display { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; letter-spacing: 0; }
@@ -96,11 +105,14 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 
 /* Moment orchestré du chargement : les tuiles de la carte du marché apparaissent en cascade. */
 @keyframes tile-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
-.tile-in { animation: tile-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.tile-in { animation: tile-in 0.4s var(--ease-apple) both; animation-delay: calc(var(--i, 0) * 30ms); }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 .fade-in { animation: fade-in 0.25s ease-out both; }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
-.pop-in { animation: pop-in 0.18s ease-out both; }
+.pop-in { animation: pop-in 0.3s var(--ease-apple) both; }
+/* Feuille modale : monte depuis le bas, courbe d'Apple (0,35 s). */
+@keyframes sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+.sheet-in { animation: sheet-in 0.35s var(--ease-apple) both; }
 
 /* Cadre de la signature : bordure en dégradé qui tourne lentement (désactivée si moins d'animations). */
 @property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }

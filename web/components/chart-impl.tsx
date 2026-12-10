@@ -108,11 +108,9 @@ export default function ChartImpl({ kind, categories, xType = "category", series
       if (Math.abs(el.clientWidth - lastW) > 40) { lastW = el.clientWidth; render(); }
     });
     ro.observe(el);
-    const mo = new MutationObserver(render);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     mq.addEventListener("change", render);
-    return () => { ro.disconnect(); mo.disconnect(); mq.removeEventListener("change", render); chart.dispose(); inst.current = null; };
+    return () => { ro.disconnect(); mq.removeEventListener("change", render); chart.dispose(); inst.current = null; };
   }, [kind, categories, xType, series, digits, unit, locale, ariaLabel]);
 
   const png = () => { if (inst.current && ref.current) void exportPng(inst.current, ref.current, ariaLabel, series, locale); };

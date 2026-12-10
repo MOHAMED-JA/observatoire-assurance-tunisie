@@ -24,7 +24,7 @@ export function InstallButton({ label }: { label: string }) {
   return (
     <button type="button" title={label} aria-label={label} data-testid="pwa-install"
       onClick={async () => { await evt.prompt(); await evt.userChoice.catch(() => undefined); setEvt(null); }}
-      className="grid h-9 w-9 place-items-center rounded-full hover:bg-surface-2 cursor-pointer">
+      className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface-2 cursor-pointer xl:h-9 xl:w-9">
       <Download size={16} aria-hidden />
     </button>
   );

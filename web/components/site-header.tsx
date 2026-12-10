@@ -2,44 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Languages, Menu, Moon, Search, Sun, X } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ChevronDown, Languages, Search } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { BrandMark } from "./brand";
 import { CommandPalette, type PaletteCompany } from "./command-palette";
 import { InstallButton } from "./pwa";
+import { TabBar } from "./tab-bar";
 import type { Locale } from "@/lib/format";
 import type { Dict } from "@/lib/i18n";
 import { NAV, NAV_MORE, PATHS } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
-function toggleTheme() {
-  const root = document.documentElement;
-  const current = root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const next = current === "dark" ? "light" : "dark";
-  root.dataset.theme = next;
-  try { localStorage.setItem("theme", next); } catch { /* stockage indisponible : choix non mémorisé */ }
-}
-
-/** Réapplique le thème mémorisé. Le script du <head> ne s'exécute qu'au premier chargement : en passant d'une
- *  langue à l'autre, Next reconstruit <html> sans l'attribut data-theme, et la page reprenait le thème du système. */
-function applyStoredTheme() {
-  try {
-    const t = localStorage.getItem("theme");
-    if ((t === "dark" || t === "light") && document.documentElement.dataset.theme !== t) document.documentElement.dataset.theme = t;
-  } catch { /* stockage indisponible : thème du système */ }
-}
-
-type HeaderDict = Pick<Dict, "nav" | "site" | "siteShort" | "menu" | "language" | "languageShort" | "languageLabel" | "theme" | "ui">;
+type HeaderDict = Pick<Dict, "nav" | "site" | "siteShort" | "menu" | "language" | "languageShort" | "languageLabel" | "ui" | "tabBar">;
 
 export function SiteHeader({ locale, d, companies }: { locale: Locale; d: HeaderDict; companies: PaletteCompany[] }) {
   const pathname = usePathname() ?? `/${locale}/`;
   const other: Locale = locale === "fr" ? "ar" : "fr";
   // Le chemin courant sans le basePath ni la langue
   const rest = pathname.replace(/^.*?\/(fr|ar)(\/|$)/, "");
-  const [openFor, setOpenFor] = useState<string | null>(null);
-  // avant l'affichage, à chaque langue : pas de passage par le mauvais thème
-  useLayoutEffect(applyStoredTheme, [locale]);
-  const open = openFor === pathname; // le menu mobile se referme dès qu'on change de page
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -55,18 +35,19 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
   }, []);
 
   const isActive = (k: (typeof NAV)[number]) => (k === "home" ? rest === "" : rest.startsWith(PATHS[k]));
-  const link = (k: (typeof NAV)[number], mobile = false) => (
+  const link = (k: (typeof NAV)[number], inMenu = false) => (
     <Link key={k} href={`/${locale}/${PATHS[k]}`} aria-current={isActive(k) ? "page" : undefined}
       className={cn("whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors",
-        mobile && "rounded-lg px-3 py-2.5 text-base",
+        inMenu && "rounded-lg px-3 py-2.5 text-base",
         isActive(k) ? "bg-accent-soft font-medium text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink")}>
       {d.nav[k]}
     </Link>
   );
 
   return (
-    <header className={cn("sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-300",
-      scrolled ? "border-line bg-surface/85 shadow-panel backdrop-blur-xl" : "border-transparent bg-page/70 backdrop-blur-md")}>
+    <>
+    <header className={cn("sticky top-0 z-40 border-b transition-[border-color] duration-300",
+      "glass", scrolled ? "border-line" : "border-transparent")}>
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
         <Link href={`/${locale}/`} className="flex min-w-0 items-center gap-3 rounded-lg xl:shrink-0">
           <BrandMark />
@@ -86,35 +67,23 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
             <kbd className="whitespace-nowrap rounded border border-line bg-surface-2 px-1.5 font-sans text-[11px]">Ctrl K</kbd>
           </button>
           <button type="button" onClick={() => setPaletteOpen(true)} aria-label={d.ui.search} title={d.ui.search}
-            className="grid h-9 w-9 place-items-center rounded-full hover:bg-surface-2 md:hidden cursor-pointer">
-            <Search size={17} aria-hidden />
+            className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface-2 md:hidden cursor-pointer">
+            <Search size={20} aria-hidden />
           </button>
           <Link href={`/${other}/${rest}`} hrefLang={other} lang={other} title={d.languageLabel}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 text-sm hover:bg-surface-2 sm:px-3" data-testid="lang-switch">
+            className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm xl:h-9 hover:bg-surface-2 sm:px-3" data-testid="lang-switch">
             <Languages size={16} aria-hidden /><span aria-hidden className="sm:hidden">{d.languageShort}</span><span className="sr-only sm:not-sr-only">{d.language}</span>
           </Link>
           <InstallButton label={d.ui.installApp} />
-          <button type="button" onClick={toggleTheme} aria-label={d.theme.toggle} title={d.theme.toggle}
-            className="grid h-9 w-9 place-items-center rounded-full hover:bg-surface-2 cursor-pointer">
-            <Moon size={16} className="dark:hidden" aria-hidden /><Sun size={16} className="hidden dark:block" aria-hidden />
-          </button>
-          <button type="button" onClick={() => setOpenFor(open ? null : pathname)} aria-expanded={open}
-            aria-controls="menu-mobile" aria-label={d.menu}
-            className="grid h-9 w-9 place-items-center rounded-full hover:bg-surface-2 xl:hidden cursor-pointer">
-            {open ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
-          </button>
         </div>
       </div>
-      {open && (
-        <nav id="menu-mobile" aria-label={d.menu} className="pop-in border-t border-line bg-surface px-4 py-3 xl:hidden">
-          <div className="mx-auto grid max-w-7xl gap-1 sm:grid-cols-2">{NAV.map((k) => link(k, true))}</div>
-        </nav>
-      )}
       {paletteOpen && (
         <CommandPalette locale={locale} onClose={() => setPaletteOpen(false)} companies={companies}
           d={{ nav: d.nav, ui: d.ui }} />
       )}
     </header>
+    <TabBar locale={locale} d={{ nav: d.nav, tabBar: d.tabBar }} isActive={isActive} />
+    </>
   );
 }
 
