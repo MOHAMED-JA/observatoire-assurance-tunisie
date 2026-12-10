@@ -426,6 +426,8 @@ listées sous « Doublons écartés », avec leur lien et la raison.
 - Tesseract 5 (`fra`, `ara`) et `pdftoppm` à 300 dpi, logiciels libres installés par la CI (`apt`).
 - **Textes réglementaires** : une page sans couche texte est lue par OCR. Le texte est publié avec le badge
   « lu par OCR » et la mention que des erreurs de lecture sont possibles. Le PDF officiel reste la référence.
+  Au 10/12/2026, 54 textes ont été lus ainsi ; les autres scans sont relus le lundi, 10 au plus par source et par
+  passage, pour tenir dans la durée de la collecte.
 - **États financiers** : l'OCR n'est qu'un dernier recours, en mode strict (les totaux du bilan et du résultat
   doivent se recouper). Aucun état du CMF n'en a eu besoin : tous ont une couche texte.
 

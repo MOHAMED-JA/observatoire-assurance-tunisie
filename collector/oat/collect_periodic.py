@@ -63,6 +63,10 @@ def interim_plausibility(s1: dict[str, Decimal], annuel: dict[str, Decimal]) -> 
 SWEEP_MAX_PAGES = 10
 
 
+# Textes réglementaires illisibles relus par OCR à chaque passage du lundi, par source (une à deux minutes chacun).
+REG_OCR_PAR_PASSAGE = 10
+
+
 @dataclass
 class PeriodicCollector(Collector):
     @cached_property
@@ -686,12 +690,17 @@ class PeriodicCollector(Collector):
             else:
                 store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url)
         todo.sort(key=lambda t: (t[0], t[1]))
+        ocr_left = REG_OCR_PAR_PASSAGE
         for n, (_, _, c) in enumerate(todo):
-            if max_docs is not None and n >= max_docs:
-                store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url) if c.url in known else None
-                continue
             row = known.get(c.url)
             stale = row is not None and self._reg_stale(row)
+            # Relire un scan par OCR prend une à deux minutes : nombre borné par passage (sauf reprise sans limite).
+            heavy = stale and row is not None and not row["lisible"] and max_docs is not None
+            if (max_docs is not None and n >= max_docs) or (heavy and ocr_left <= 0):
+                store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url) if c.url in known else None
+                continue
+            if heavy:
+                ocr_left -= 1
             content, sha = self._reg_download(sid, c, cache_dir, conditional=not stale)
             if content is None:
                 if c.url in known:
