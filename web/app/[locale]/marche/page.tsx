@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MarketExplorer } from "@/components/market-explorer";
+import { SectorLongRun } from "@/components/sector-long-run";
 import { PageTitle } from "@/components/page-title";
 import { getCompanies, getMarket } from "@/lib/data";
 import type { Locale } from "@/lib/format";
@@ -13,10 +14,14 @@ export default async function MarketPage({ params }: { params: Promise<{ locale:
   const { locale } = await params;
   const d = getDict(locale);
   const names = Object.fromEntries(getCompanies().map((c) => [c.id, c.nom]));
+  const market = getMarket();
   return (
     <>
       <PageTitle locale={locale} title={d.market.title} intro={d.market.intro} />
-      <MarketExplorer locale={locale} market={getMarket()} names={names} />
+      <MarketExplorer locale={locale} market={market} names={names} />
+      {market.secteur && market.secteur.parts.length + market.secteur.penetration.length > 0 && (
+        <div className="mt-10"><SectorLongRun locale={locale} sector={market.secteur} names={names} /></div>
+      )}
     </>
   );
 }

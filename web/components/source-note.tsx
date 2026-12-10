@@ -23,6 +23,7 @@ export const SOURCE_LABELS: Record<string, { fr: string; ar: string }> = {
   jibaya_codes: { fr: "jibaya.tn, ministère des Finances", ar: "jibaya.tn، وزارة المالية" },
   transport_reglementation: { fr: "Ministère du Transport", ar: "وزارة النقل" },
   ftusa_rapport: { fr: "FTUSA", ar: "الجامعة التونسية لشركات التأمين" },
+  ftusa_secteur: { fr: "FTUSA, rapport annuel", ar: "الجامعة التونسية لشركات التأمين، التقرير السنوي" },
   sites_rapports: { fr: "Site de la société", ar: "موقع الشركة" },
 };
 
