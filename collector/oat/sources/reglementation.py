@@ -22,6 +22,7 @@ SID_CGA = "cga_reglementation"
 SID_FTUSA = "ftusa_reglementation"
 SID_JIBAYA = "jibaya_codes"
 SID_TRANSPORT = "transport_reglementation"
+SID_BNA = "bna_documents"
 
 CGA_BASE = "https://www.cga.gov.tn/"
 FTUSA_BASE = "https://www.ftusanet.org/"
@@ -44,6 +45,7 @@ THEMES: dict[str, tuple[str, str]] = {
     "conventions": ("Conventions et accords", "الاتفاقيات"),
     "tarifs": ("Tarifs et bonus-malus", "التعريفات ونظام المكافأة"),
     "maritime": ("Commerce et assurance maritimes", "التجارة والتأمين البحري"),
+    "droit_civil": ("Obligations et contrats (droit civil)", "الالتزامات والعقود"),
 }
 
 
@@ -83,6 +85,15 @@ RUBRIQUES: list[Rubrique] = [
     # ministère du Transport, « Réglementation » du transport maritime : seuls les codes reconnus sont retenus
     Rubrique(SID_TRANSPORT, f"{TRANSPORT_BASE}fr/maritime/reglement", "fr", "maritime", "liens"),
     Rubrique(SID_TRANSPORT, f"{TRANSPORT_BASE}ar/maritime/reglement", "ar", "maritime", "liens"),
+]
+
+# Documents publiés à une adresse fixe, sans page de rubrique à lire. Le code des obligations et des contrats n'est
+# en accès libre sur aucun site public joignable (legislation.tn refuse les connexions de l'étranger) : la BNA met en
+# ligne l'édition du ministère de la Justice (réorganisation de la loi n° 2005-87). Son serveur coupe les
+# connexions HTTPS : le document est lu en HTTP, son empreinte SHA-256 permet de vérifier qu'il n'a pas changé.
+DOCUMENTS_FIXES: list[tuple[str, str, str, str, str]] = [
+    (SID_BNA, "http://www.bna.tn/documents/Code_des_obligations_et_des_contrats.pdf", "fr", "droit_civil",
+     "Code des obligations et des contrats"),
 ]
 
 # jibaya.tn (WordPress) : recherche des documents ; le code le plus récent est choisi d'après l'année du titre.

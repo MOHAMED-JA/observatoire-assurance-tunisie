@@ -619,7 +619,7 @@ class PeriodicCollector(Collector):
         `cache_dir` : dossier de PDF déjà téléchargés (nom de fichier = dernier segment de l'adresse)."""
         rg = reglementation
         outs: list[SourceOutcome] = []
-        for sid in (rg.SID_CGA, rg.SID_FTUSA, rg.SID_JIBAYA, rg.SID_TRANSPORT):
+        for sid in (rg.SID_CGA, rg.SID_FTUSA, rg.SID_JIBAYA, rg.SID_TRANSPORT, rg.SID_BNA):
             job = partial(self._reg_job, sid, max_docs=max_docs, cache_dir=cache_dir, recheck_days=recheck_days)
             outs.append(self._run(sid, job))
         return outs
@@ -633,6 +633,10 @@ class PeriodicCollector(Collector):
         found: list[Candidat] = []
         failures = 0
         pages = 0
+        fixed = [Candidat(s, url, theme, langue, titre, url) for s, url, langue, theme, titre in rg.DOCUMENTS_FIXES
+                 if s == sid]
+        if fixed:
+            return fixed, 0
         if sid == rg.SID_JIBAYA:
             for query, theme in rg.JIBAYA_SEARCHES:
                 for langue in ("fr", "ar"):
@@ -695,7 +699,7 @@ class PeriodicCollector(Collector):
             row = known.get(c.url)
             stale = row is not None and self._reg_stale(row)
             # Relire un scan par OCR prend une à deux minutes : nombre borné par passage (sauf reprise sans limite).
-            heavy = stale and row is not None and not row["lisible"] and max_docs is not None
+            heavy = stale and row is not None and (not row["lisible"] or row["motif"] == "ocr") and max_docs is not None
             if (max_docs is not None and n >= max_docs) or (heavy and ocr_left <= 0):
                 store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url) if c.url in known else None
                 continue

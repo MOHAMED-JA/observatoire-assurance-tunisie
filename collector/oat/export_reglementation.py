@@ -20,7 +20,7 @@ from oat import textes
 from oat.db import Store
 from oat.sources import reglementation as rg
 
-SOURCE_RANK = {rg.SID_CGA: 0, rg.SID_JIBAYA: 1, rg.SID_TRANSPORT: 1, rg.SID_FTUSA: 2}
+SOURCE_RANK = {rg.SID_CGA: 0, rg.SID_JIBAYA: 1, rg.SID_TRANSPORT: 1, rg.SID_FTUSA: 2, rg.SID_BNA: 3}
 TYPE_THEME = {"norme": "normes_comptables", "note_commune": "fiscalite"}
 _AVENANT = re.compile(r"^\s*(?:avenant|additif)\b|^\s*ملحق", re.I)
 _MAJ_FR = re.compile(r"mis[e]?\s+[àa]\s+jour\s+(?:le\s+|au\s+|du\s+)?(\d{1,2})\s+([a-zéû]+)\s+(\d{4})", re.I)

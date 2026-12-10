@@ -375,10 +375,7 @@ listées sous « Doublons écartés », avec leur lien et la raison.
 
 ### Codes non disponibles
 
-- **Code des obligations et des contrats** : aucune version consolidée officielle en accès libre n'est joignable
-  par le collecteur. `legislation.tn` refuse les connexions venant de l'étranger, `e-justice.tn` ne répond pas et
-  l'Imprimerie officielle (IORT) vend les codes. Il est signalé sur la page « Réglementation » et sera ajouté dès
-  qu'une version officielle pourra être lue.
+- Aucun code suivi ne manque depuis le 10/12/2026 (voir S26 pour le code des obligations et des contrats).
 - Le JORT reste la seule référence qui fait foi : les versions consolidées des sites sont présentées comme
   telles, avec la date de mise à jour déduite des textes modificatifs cités.
 
@@ -393,6 +390,20 @@ listées sous « Doublons écartés », avec leur lien et la raison.
   (**11 972 169** habitants), sinon la densité n'est pas publiée.
 - **Limite** : la même population (2024) sert pour tous les exercices des agents (2022 à 2024) ; l'écart est
   mentionné sur la page.
+
+## S26 — BNA : code des obligations et des contrats ✅ (vérifié le 10/12/2026)
+
+- **Document** : http://www.bna.tn/documents/Code_des_obligations_et_des_contrats.pdf (signalé par l'utilisateur).
+  Il s'agit de l'édition du ministère de la Justice et des Droits de l'Homme : réorganisation des dispositions du
+  code, approuvée par la loi n° 2005-87 du 15 août 2005, sans modification de fond. Le PDF date de décembre 2009.
+- **Statut** : copie non officielle, publiée par une banque. Le site l'affiche comme telle (« BNA, copie non
+  officielle ») ; seul le JORT fait foi. Le dernier texte modificatif cité est la loi n° 2005-80 du 9 août 2005 :
+  les modifications plus récentes du code n'y figurent pas.
+- **Lecture** : 204 pages, couche texte lisible, 1 405 articles reconnus. Les numéros absents (110 à 113, 405,
+  684 à 699, 888 à 953…) sont des articles abrogés : leur mention d'abrogation figure dans le texte.
+- **Accès** : le serveur de la BNA coupe les connexions HTTPS ; le document est lu en HTTP, et son empreinte
+  SHA-256 est enregistrée pour repérer tout changement. Revérifié avec les autres textes réglementaires (lundi).
+- Français seulement : aucune version arabe n'est publiée à cette adresse.
 
 ## S25 — FTUSA : séries longues du secteur (dérivé de S10) ✅ (vérifié le 10/12/2026)
 

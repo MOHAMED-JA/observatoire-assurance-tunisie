@@ -81,6 +81,10 @@ SOURCES: list[SourceDef] = [
               "https://www.transport.tn/fr/maritime/reglement", "pdf", "hebdomadaire",
               "Page « Réglementation » du transport maritime (français et arabe) ; seuls les codes suivis par "
               "l'observatoire sont retenus (le code de commerce maritime régit l'assurance maritime)."),
+    SourceDef("bna_documents", "BNA (Banque Nationale Agricole) : code des obligations et des contrats",
+              "http://www.bna.tn/documents/Code_des_obligations_et_des_contrats.pdf", "pdf", "hebdomadaire",
+              "Édition du ministère de la Justice (réorganisation, loi n° 2005-87) mise en ligne par la BNA ; "
+              "copie non officielle, seul le JORT fait foi."),
     SourceDef("ftusa_rapport", "FTUSA : rapport annuel du marché",
               "https://www.ftusanet.org/rapports-annuels/", "pdf", "annuelle"),
 ]

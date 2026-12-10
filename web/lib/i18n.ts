@@ -232,7 +232,7 @@ const fr = {
   },
   regulation: {
     title: "Cadre législatif et réglementaire",
-    intro: "Codes, lois, décrets, arrêtés, circulaires, règlements du CGA et notes communes qui encadrent l'assurance en Tunisie, en français et en arabe. Textes repris des sites du CGA, de la FTUSA, du ministère des Finances (jibaya.tn) et du ministère du Transport (code de commerce maritime) ; quand un même texte figure sur plusieurs sites, seule sa version la plus à jour est gardée.",
+    intro: "Codes, lois, décrets, arrêtés, circulaires, règlements du CGA et notes communes qui encadrent l'assurance en Tunisie, en français et en arabe. Textes repris des sites du CGA, de la FTUSA, du ministère des Finances (jibaya.tn) du ministère du Transport (code de commerce maritime) et de la BNA (code des obligations et des contrats, copie non officielle) ; quand un même texte figure sur plusieurs sites, seule sa version la plus à jour est gardée.",
     shareDescription: "Code des assurances, code de l'IRPP et de l'IS, lois, décrets, arrêtés, circulaires et règlements du CGA : textes intégraux consultables et cherchables, en français et en arabe.",
     codes: "Codes",
     codesSub: "Textes consolidés, cherchables article par article",
@@ -680,7 +680,7 @@ const ar: Dict = {
   },
   regulation: {
     title: "الإطار التشريعي والترتيبي",
-    intro: "المجلات والقوانين والأوامر والقرارات والمناشير وتراتيب الهيئة العامة للتأمين والمذكرات العامة التي تنظم قطاع التأمين في تونس، بالعربية والفرنسية. النصوص مأخوذة من مواقع الهيئة العامة للتأمين والجامعة التونسية لشركات التأمين ووزارة المالية (jibaya.tn) ووزارة النقل (مجلة التجارة البحرية)؛ وإذا نُشر النص نفسه في أكثر من موقع تُعتمد أحدث نسخة منه فقط.",
+    intro: "المجلات والقوانين والأوامر والقرارات والمناشير وتراتيب الهيئة العامة للتأمين والمذكرات العامة التي تنظم قطاع التأمين في تونس، بالعربية والفرنسية. النصوص مأخوذة من مواقع الهيئة العامة للتأمين والجامعة التونسية لشركات التأمين ووزارة المالية (jibaya.tn) ووزارة النقل (مجلة التجارة البحرية) والبنك الوطني الفلاحي (مجلة الالتزامات والعقود، نسخة غير رسمية)؛ وإذا نُشر النص نفسه في أكثر من موقع تُعتمد أحدث نسخة منه فقط.",
     shareDescription: "مجلة التأمين ومجلة الضريبة على الدخل والضريبة على الشركات والقوانين والأوامر والقرارات والمناشير وتراتيب الهيئة العامة للتأمين: نصوص كاملة قابلة للبحث بالعربية والفرنسية.",
     codes: "المجلات",
     codesSub: "نصوص محيّنة قابلة للبحث فصلًا بفصل",
