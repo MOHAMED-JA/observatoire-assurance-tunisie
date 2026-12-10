@@ -56,6 +56,10 @@ def build_sources(store: Store, now: datetime) -> list[dict[str, Any]]:
             "statut": r["statut"], "couleur": source_color(r, now),
             "derniere_verification": r["derniere_verification"], "dernier_succes": r["dernier_succes"],
             "derniere_publication": r["derniere_publication"], "message": r["dernier_message"],
+            # dernières exécutions (la plus récente d'abord) : date, statut, lignes ajoutées
+            "historique": [[h["debut"], h["statut"], h["lignes_ajoutees"]] for h in store.conn.execute(
+                """SELECT debut, statut, lignes_ajoutees FROM collection_runs WHERE source_id=? AND statut != 'en_cours'
+                   ORDER BY debut DESC LIMIT 20""", (r["id"],))],
         })
     return out
 

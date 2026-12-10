@@ -101,6 +101,59 @@ def build_market(store: Store) -> dict[str, Any]:
             "source_id": "cga_stats", **meta,
             "annees": concentration,
         },
+        "secteur": build_sector(store),
+    }
+
+
+def build_sector(store: Store) -> dict[str, Any]:
+    """Pénétration, prime par habitant et parts de marché de long terme (rapports annuels de la FTUSA)."""
+    rows = store.conn.execute(
+        "SELECT * FROM secteur_valeurs ORDER BY indicateur, annee, CAST(valeur AS REAL) DESC").fetchall()
+
+    def ref(r: Any) -> dict[str, Any]:
+        return {"url": r["url"], "page": r["page"], "rapport_annee": r["rapport_annee"]}
+
+    series: dict[str, list[dict[str, Any]]] = {"penetration": [], "primes_par_habitant": [], "primes_totales_md": []}
+    by_year: dict[int, list[Any]] = defaultdict(list)
+    for r in rows:
+        if r["indicateur"] in series:
+            series[r["indicateur"]].append({"annee": r["annee"], "valeur": r["valeur"], **ref(r)})
+        elif r["indicateur"] == "primes_societe":
+            by_year[r["annee"]].append(r)
+    parts = []
+    for year in sorted(by_year):
+        items = by_year[year]
+        values = {i: Decimal(r["valeur"]) for i, r in enumerate(items)}
+        shares, hhi = market_concentration(values)
+        total = sum(values.values(), Decimal(0))
+        ranked = sorted(shares.items(), key=lambda kv: -kv[1])
+        parts.append({
+            "annee": year, "nb_societes": len(items), "total_dt": str(total), "hhi": _q(hhi, "1"),
+            "cr3_pct": _q(sum((s for _, s in ranked[:3]), Decimal(0)), "0.01"), **ref(items[0]),
+            "societes": [{"cle": items[i]["cle"], "libelle": items[i]["libelle"], "company_id": items[i]["company_id"],
+                          "rang": items[i]["rang"], "primes_dt": items[i]["valeur"], "part_pct": _q(sh, "0.01"),
+                          "nom_lu_par_ocr": items[i]["methode"] == "ocr"} for i, sh in ranked],
+        })
+    years = [p["annee"] for p in parts]
+    missing = [y for y in range(years[0], years[-1] + 1) if y not in years] if years else []
+    reports = [{"url": r["url"], "rapport_annee": r["rapport_annee"], "annees_parts": json.loads(r["annees_parts"]),
+                "message": r["message"]}
+               for r in store.conn.execute("SELECT * FROM secteur_rapports ORDER BY rapport_annee")]
+    return {
+        "source_id": "ftusa_secteur",
+        "methode": ("Rapport annuel de la FTUSA « L'assurance tunisienne en AAAA ». Primes émises par société "
+                    "(affaires directes et acceptations, vie comprise) : un exercice n'est retenu que si la somme des "
+                    "sociétés est égale au total imprimé par la FTUSA ; un nom absent du texte du PDF est lu par OCR "
+                    "et gardé seulement s'il désigne une société connue. Pour chaque exercice, le rapport le plus "
+                    "récent l'emporte. Parts, HHI et part des trois premiers : calculés par l'observatoire. "
+                    "Pénétration (primes / PIB), prime par habitant et chiffre d'affaires global : valeurs citées par la "
+                    "FTUSA."),
+        "penetration": series["penetration"],
+        "primes_par_habitant": series["primes_par_habitant"],
+        "primes_totales_md": series["primes_totales_md"],
+        "parts": parts,
+        "annees_non_controlees": missing,
+        "rapports": reports,
     }
 
 

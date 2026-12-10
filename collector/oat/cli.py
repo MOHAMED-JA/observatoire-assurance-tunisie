@@ -32,6 +32,9 @@ def main(argv: list[str] | None = None) -> int:
                        help="cadre législatif et réglementaire (CGA, FTUSA, jibaya.tn, ministère du Transport)")
     r.add_argument("--max", type=int, default=40, help="téléchargements au plus par source (0 = sans limite)")
     r.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
+    se = sub.add_parser("secteur", help="primes par société, pénétration et densité (rapports annuels de la FTUSA)")
+    se.add_argument("--max", type=int, default=0, help="rapports lus au plus (0 = tous)")
+    se.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (<slug>.pdf, ex. ftusa-2024.pdf)")
     sub.add_parser("logos", help="sites officiels (liste de la CGA) et logos des sociétés")
     sub.add_parser("carte", help="régénérer le fond de carte des gouvernorats (web/lib/tunisia-map.json)")
     sub.add_parser("export", help="générer les fichiers JSON publics")
@@ -112,6 +115,18 @@ def main(argv: list[str] | None = None) -> int:
             print(alerts.render())
             export_public(store, config.PUBLIC_DIR)
             return 0 if all(o.statut != "echec" for o in outs) else 1
+        if args.cmd == "secteur":
+            client = PoliteClient()
+            alerts = Alerts()
+            try:
+                out = PeriodicCollector(store, client, alerts).secteur(
+                    max_docs=args.max or None, cache_dir=Path(args.cache_dir) if args.cache_dir else None)
+            finally:
+                client.close()
+            logging.info("Secteur : %s, %d valeur(s) %s", out.statut, out.added, "; ".join(out.errors))
+            print(alerts.render())
+            export_public(store, config.PUBLIC_DIR)
+            return 0 if out.statut != "echec" else 1
         if args.cmd == "logos":
             client = PoliteClient()
             alerts = Alerts()

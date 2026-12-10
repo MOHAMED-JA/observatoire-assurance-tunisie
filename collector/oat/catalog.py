@@ -49,6 +49,11 @@ SOURCES: list[SourceDef] = [
               "https://www.cga.gov.tn/index.php?id=96&L=0", "pdf", "annuelle",
               "PDF des rapports listés par la veille (CGA id=96, FTUSA) ; texte extrait page par page, sans "
               "réécriture ; synthèse = phrases du rapport citant un chiffre clé du secteur, avec leur page."),
+    SourceDef("ftusa_secteur", "FTUSA : primes par société, taux de pénétration et prime par habitant",
+              "https://www.ftusanet.org/", "pdf", "annuelle",
+              "Rapport annuel « L'assurance tunisienne en AAAA » : tableau de l'activité globale (affaires directes "
+              "et acceptations) retenu seulement si la somme des sociétés égale le total publié ; nom absent du texte "
+              "du PDF lu par OCR et gardé s'il désigne une société connue ; pénétration et densité citées par la FTUSA."),
     SourceDef("cga_agents", "CGA : rapport annuel, distribution géographique des agents d'assurance",
               "https://www.cga.gov.tn/index.php?id=96&L=0", "pdf", "annuelle",
               "Annexe du rapport annuel : agents de chaque société par gouvernorat, d'après le plus récent rapport "

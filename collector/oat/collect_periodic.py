@@ -9,11 +9,11 @@ import re
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
 from decimal import Decimal
-from functools import partial
+from functools import cached_property, partial
 from pathlib import Path
 from typing import Any
 
-from oat import config, etats_financiers, rapports_texte, textes
+from oat import config, etats_financiers, ocr, rapports_texte, secteur, textes
 from oat.collect import Collector, SourceOutcome
 from oat.http import FetchError, FetchResult
 from oat.referentiel import bourse_indicator_def, company_key, ef_indicator_def
@@ -41,7 +41,7 @@ log = logging.getLogger("oat")
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
-EF_PARSER_VERSION = 3
+EF_PARSER_VERSION = 4  # 4 : pages-images lues par OCR (contrôles renforcés)
 
 
 def interim_plausibility(s1: dict[str, Decimal], annuel: dict[str, Decimal]) -> list[str]:
@@ -65,6 +65,11 @@ SWEEP_MAX_PAGES = 10
 
 @dataclass
 class PeriodicCollector(Collector):
+    @cached_property
+    def ocr_enabled(self) -> bool:
+        """Tesseract (français et arabe) installé : les pages-images sont alors lues par OCR."""
+        return ocr.available()
+
     # ------------------------------------------------------------------ CMF
     def cmf(self, pages: range = range(1), since_year: int | None = None,
             max_docs: int | None = 12) -> SourceOutcome:
@@ -487,6 +492,97 @@ class PeriodicCollector(Collector):
         log.info("Rapport %s : %d pages, lisible=%s, %d phrases de synthèse", key, len(pages), ok, len(summary))
         return 1
 
+    def secteur(self, max_docs: int | None = 2, cache_dir: Path | None = None) -> SourceOutcome:
+        """Primes par société, taux de pénétration et prime par habitant tirés des rapports annuels de la FTUSA
+        (déjà repérés par la veille et lus par `rapports_texte`) ; chaque rapport est lu une fois par version."""
+        sid = "ftusa_secteur"
+        store = self.store
+
+        def job(_run_id: int) -> tuple[int, int, str | None]:
+            done = {r["url"] for r in store.conn.execute(
+                "SELECT url FROM secteur_rapports WHERE version >= ?", (secteur.VERSION,))}
+            todo = [(r["annee"], r["slug"], r["url"]) for r in store.conn.execute(
+                "SELECT annee, slug, url FROM rapports_texte WHERE source_id = 'ftusa_rapport' ORDER BY annee DESC")
+                if r["url"] not in done]
+            added = 0
+            for annee, slug, url in todo[:max_docs] if max_docs is not None else todo:
+                cached = cache_dir / f"{slug}.pdf" if cache_dir else None
+                try:
+                    if cached and cached.exists():
+                        content = cached.read_bytes()
+                    else:
+                        res = self._fetch(sid, url, conditional=False)
+                        cga_agents.check_pdf(res.content, url)
+                        content = res.content
+                    added += self._secteur_rapport(annee, url, content)
+                except (FetchError, StructureChanged) as exc:
+                    self.alerts.add("info", sid, f"Rapport FTUSA {annee} : non lu ({exc}), nouvel essai plus tard")
+            return added, 0, None
+
+        return self._run(sid, job)
+
+    def _secteur_rapport(self, annee: int, url: str, content: bytes) -> int:
+        store = self.store
+        keys, _ = store.company_index()
+        known = keys.keys()
+        pages = secteur.layout_pages(content)
+        rows: list[tuple] = []
+        message = None
+        table = secteur.find_table(pages, annee)
+        ocr_rows: set[int] = set()
+        if table is None:
+            message = "tableau des primes par société introuvable"
+        else:
+            missing = {i for i, r in enumerate(table.rows) if r.libelle is None}
+            if missing and self.ocr_enabled:
+                secteur.fill_names(table, secteur.ocr_lines(content, table.page),
+                                   lambda n: secteur.label_key(n, company_key) in known)
+                ocr_rows = {i for i in missing if table.rows[i].libelle is not None}
+            secteur.check(table)
+            message = "; ".join(table.problems) or None
+            for year, col in table.columns.items():
+                for i, (row, val) in enumerate(zip(table.rows, col, strict=True)):
+                    if val <= 0:
+                        continue
+                    key = secteur.label_key(row.libelle or "", company_key)
+                    rows.append(("primes_societe", year, key, row.libelle, keys.get(key), row.rang, str(val),
+                                 "ocr" if i in ocr_rows else "texte", table.page))
+        for code, found in (("penetration", secteur.penetration(pages)),
+                            ("primes_par_habitant", secteur.densite(pages)),
+                            ("primes_totales_md", secteur.chiffre_affaires(pages))):
+            for year, (val, page) in found.items():
+                rows.append((code, year, "", None, None, None, str(val), "texte", page))
+        n = 0
+        for year in (table.columns if table else {}):
+            # un exercice du tableau par société vient en entier d'un même rapport : le plus récent qui le valide
+            newer = store.conn.execute(
+                "SELECT MAX(rapport_annee) FROM secteur_valeurs WHERE indicateur='primes_societe' AND annee=?",
+                (year,)).fetchone()[0]
+            if newer is not None and newer > annee:
+                rows = [r for r in rows if not (r[0] == "primes_societe" and r[1] == year)]
+            else:
+                store.conn.execute("DELETE FROM secteur_valeurs WHERE indicateur='primes_societe' AND annee=?",
+                                   (year,))
+        for code, year, key, libelle, cid, rang, val, methode, page in rows:
+            cur = store.conn.execute(
+                """INSERT INTO secteur_valeurs(indicateur, annee, cle, libelle, company_id, rang, valeur, methode, url,
+                   page, rapport_annee) VALUES (?,?,?,?,?,?,?,?,?,?,?)
+                   ON CONFLICT(indicateur, annee, cle) DO UPDATE SET libelle=excluded.libelle,
+                   company_id=excluded.company_id, rang=excluded.rang, valeur=excluded.valeur, methode=excluded.methode,
+                   url=excluded.url, page=excluded.page, rapport_annee=excluded.rapport_annee
+                   WHERE excluded.rapport_annee >= secteur_valeurs.rapport_annee""",
+                (code, year, key, libelle, cid, rang, val, methode, url, page, annee))
+            n += cur.rowcount
+        store.conn.execute(
+            """INSERT INTO secteur_rapports(url, rapport_annee, version, annees_parts, message, traite_le)
+               VALUES (?,?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET version=excluded.version,
+               annees_parts=excluded.annees_parts, message=excluded.message, traite_le=excluded.traite_le""",
+            (url, annee, secteur.VERSION, json.dumps(sorted(table.columns) if table else []), message,
+             datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")))
+        store.conn.commit()
+        log.info("FTUSA %d : parts %s, %s", annee, sorted(table.columns) if table else [], message or "contrôles OK")
+        return n
+
     def _store_agents(self, sid: str, run_id: int, res: FetchResult, annee: int) -> tuple[int, int, str | None]:
         store = self.store
         raw_id = store.store_raw(sid, res)
@@ -583,8 +679,8 @@ class PeriodicCollector(Collector):
                 todo.append((0, "", c))
                 continue
             age = (today - datetime.fromisoformat(row["date_collecte"])).days
-            if (row["extracteur"] or 1) < textes.EXTRACTEUR:
-                todo.append((1, "", c))  # lu par une version antérieure de l'extraction : à relire
+            if self._reg_stale(row):
+                todo.append((1, "", c))  # lu par une version antérieure de l'extraction (ou sans OCR) : à relire
             elif age >= recheck_days:
                 todo.append((1, row["date_collecte"], c))
             else:
@@ -595,7 +691,7 @@ class PeriodicCollector(Collector):
                 store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url) if c.url in known else None
                 continue
             row = known.get(c.url)
-            stale = row is not None and (row["extracteur"] or 1) < textes.EXTRACTEUR
+            stale = row is not None and self._reg_stale(row)
             content, sha = self._reg_download(sid, c, cache_dir, conditional=not stale)
             if content is None:
                 if c.url in known:
@@ -607,12 +703,21 @@ class PeriodicCollector(Collector):
                 store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url, checked=True)
                 continue
             try:
-                ext = textes.extract_pdf(content)
+                ext = textes.extract_pdf(content, use_ocr=self.ocr_enabled)
             except Exception as exc:  # PDF corrompu ou non pris en charge : listé avec son lien
                 log.warning("lecture impossible de %s : %s", c.url, exc)
                 ext = textes.Extraction(langue=c.langue, lisible=False, motif="erreur")
             changed += store.reg_upsert(**self._reg_payload(c, ext, sha))
         return changed, 0, None
+
+    def _reg_stale(self, row: Any) -> bool:
+        """À relire : lu par une version antérieure de l'extraction, ou illisible alors que l'OCR est disponible
+        (PDF numérisé, police non standard, ou lecture interrompue d'un PDF bien téléchargé)."""
+        if (row["extracteur"] or 1) < textes.EXTRACTEUR:
+            return True
+        if not self.ocr_enabled or row["lisible"]:
+            return False
+        return row["motif"] in ("scan", "police") or (row["motif"] == "erreur" and bool(row["sha256"]))
 
     def _reg_download(self, sid: str, c: Candidat, cache_dir: Path | None, conditional: bool = True
                       ) -> tuple[bytes | None, str | None]:
@@ -880,16 +985,27 @@ class PeriodicCollector(Collector):
         pub = doc.date_depot.isoformat() if doc.date_depot else None
         raw_id = store.store_raw(sid, res, pub)
 
-        def record(statut: str, annee: int | None, message: str | None, nb: int) -> None:
+        def record(statut: str, annee: int | None, message: str | None, nb: int, methode: str = "texte") -> None:
             store.record_ef_document(url=doc.url, societe=doc.societe, company_id=cid, annee=annee,
                                      date_publication=pub, sha256=res.sha256, statut=statut, message=message,
-                                     nb_valeurs=nb, parser_version=EF_PARSER_VERSION)
+                                     nb_valeurs=nb, parser_version=EF_PARSER_VERSION, methode=methode)
 
         try:
-            ext = etats_financiers.extract(cmf.pdf_to_text(res.content))
+            text = cmf.pdf_to_text(res.content)
+            ext = etats_financiers.extract(text)
         except StructureChanged as exc:
             record("echec", doc.annee, exc.detail, 0)
             return 0, 0
+        ocr_note = None
+        if (ext.problems or len(ext.values) < len(etats_financiers.POSTES)) and self.ocr_enabled:
+            # pages presque vides (tableaux insérés en image) : lecture par OCR, retenue seulement si tous les
+            # contrôles comptables renforcés réussissent et si elle apporte plus de postes
+            low = ocr.low_text_pages(text)
+            if low:
+                alt = etats_financiers.extract(ocr.merge_pages(text, ocr.layout_pages(res.content, low)), strict=True)
+                if alt.values and not alt.problems and len(alt.values) > len(ext.values):
+                    ext = alt
+                    ocr_note = f"lu par OCR (pages {', '.join(map(str, low))}), contrôles comptables réussis"
         annee = ext.exercice or doc.annee
         problems = list(ext.problems)
         if ext.exercice and doc.annee and ext.exercice != doc.annee:
@@ -924,9 +1040,11 @@ class PeriodicCollector(Collector):
         store.retire_document_values(sid, doc.url, {ef_indicator_def(p).code for p in ext.values})
         store.commit()
         complete = len(ext.values) == len(etats_financiers.POSTES)
-        record("ok" if complete else "partiel", annee, "; ".join(ext.notes) or None, len(ext.values))
+        record("ok" if complete else "partiel", annee, "; ".join(([ocr_note] if ocr_note else []) + ext.notes) or None,
+               len(ext.values), "ocr" if ocr_note else "texte")
         if added:
-            self.alerts.add("info", sid, f"{label} : {len(ext.values)} postes des états financiers lus")
+            self.alerts.add("info", sid, f"{label} : {len(ext.values)} postes des états financiers lus"
+                            + (" par OCR" if ocr_note else ""))
         log.info("États financiers %s : %d postes, %d nouveaux", label, len(ext.values), added)
         return added, 0
 
@@ -1041,6 +1159,7 @@ class PeriodicCollector(Collector):
         self.cga_rapports()
         self.cga_agents()
         self.rapports_texte()
+        self.secteur()
         if date.today().weekday() == 0:  # textes réglementaires : une fois par semaine (le lundi)
             self.reglementation(max_docs=25)
         if date.today().day == 1:  # logos et rapports des sites changent rarement : une fois par mois

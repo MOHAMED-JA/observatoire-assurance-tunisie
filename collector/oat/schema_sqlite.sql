@@ -186,7 +186,8 @@ CREATE TABLE IF NOT EXISTS ef_documents (
   message TEXT,
   nb_valeurs INTEGER NOT NULL DEFAULT 0,
   parser_version INTEGER NOT NULL,
-  traite_le TEXT NOT NULL
+  traite_le TEXT NOT NULL,
+  methode TEXT NOT NULL DEFAULT 'texte'   -- « texte » ou « ocr » (pages-images reconnues par Tesseract)
 );
 
 -- États financiers intermédiaires déposés au CMF, recensés avec leur lien. Les états au 30/06 (premier
@@ -328,5 +329,32 @@ CREATE TABLE IF NOT EXISTS rapports_texte (
   synthese TEXT NOT NULL DEFAULT '[]',
   message TEXT,
   version INTEGER NOT NULL DEFAULT 1,
+  traite_le TEXT NOT NULL
+);
+
+-- Indicateurs du secteur lus dans le rapport annuel de la FTUSA (« L'assurance tunisienne en AAAA ») : primes émises
+-- par société (activité globale), taux de pénétration et prime moyenne par habitant. Pour chaque exercice, la valeur
+-- du rapport le plus récent qui la donne l'emporte (la FTUSA révise parfois l'exercice précédent).
+CREATE TABLE IF NOT EXISTS secteur_valeurs (
+  indicateur TEXT NOT NULL,              -- primes_societe | penetration | primes_par_habitant
+  annee INTEGER NOT NULL,
+  cle TEXT NOT NULL DEFAULT '',          -- clé de société (primes_societe), '' pour le secteur
+  libelle TEXT,                          -- nom imprimé dans le tableau
+  company_id INTEGER REFERENCES companies(id),
+  rang INTEGER,
+  valeur TEXT NOT NULL,                  -- dinars (primes), % (pénétration), dinars par habitant
+  methode TEXT NOT NULL DEFAULT 'texte', -- texte | ocr (nom lu par OCR, montants du texte du PDF)
+  url TEXT NOT NULL,
+  page INTEGER,
+  rapport_annee INTEGER NOT NULL,
+  PRIMARY KEY (indicateur, annee, cle)
+);
+
+CREATE TABLE IF NOT EXISTS secteur_rapports (
+  url TEXT PRIMARY KEY,
+  rapport_annee INTEGER NOT NULL,
+  version INTEGER NOT NULL,
+  annees_parts TEXT NOT NULL DEFAULT '[]',   -- exercices du tableau par société qui passent le contrôle
+  message TEXT,
   traite_le TEXT NOT NULL
 );
