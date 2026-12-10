@@ -1,5 +1,5 @@
 {
- "date_export": "2026-12-10T22:16:28+00:00",
+ "date_export": "2026-12-10T23:39:26+00:00",
  "themes": {
   "code_assurances": {
    "fr": "Code des assurances",
@@ -52,6 +52,10 @@
   "maritime": {
    "fr": "Commerce et assurance maritimes",
    "ar": "التجارة والتأمين البحري"
+  },
+  "droit_civil": {
+   "fr": "Obligations et contrats (droit civil)",
+   "ar": "الالتزامات والعقود"
   }
  },
  "documents": [
@@ -1426,6 +1430,112 @@
      ],
      "date_collecte": "2026-12-10T22:14:50Z",
      "fichier": "textes/code-irpp-is.fr.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "code-obligations-contrats",
+   "cle": "code:obligations_contrats",
+   "type": "code",
+   "numero": null,
+   "annee": null,
+   "date": null,
+   "code": "obligations_contrats",
+   "theme": "droit_civil",
+   "titres": {
+    "fr": "Code des obligations et des contrats"
+   },
+   "versions": {
+    "fr": {
+     "source_id": "bna_documents",
+     "url": "http://www.bna.tn/documents/Code_des_obligations_et_des_contrats.pdf",
+     "page": "http://www.bna.tn/documents/Code_des_obligations_et_des_contrats.pdf",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 204,
+     "nb_articles": 1405,
+     "nb_caracteres": 453583,
+     "version": {
+      "annee": 2005,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1957,
+       "numero": 23
+      },
+      {
+       "type": "loi",
+       "annee": 1958,
+       "numero": 1
+      },
+      {
+       "type": "loi",
+       "annee": 1959,
+       "numero": 129
+      },
+      {
+       "type": "loi",
+       "annee": 1959,
+       "numero": 148
+      },
+      {
+       "type": "loi",
+       "annee": 1965,
+       "numero": 5
+      },
+      {
+       "type": "loi",
+       "annee": 1966,
+       "numero": 66
+      },
+      {
+       "type": "loi",
+       "annee": 1983,
+       "numero": 14
+      },
+      {
+       "type": "loi",
+       "annee": 1987,
+       "numero": 30
+      },
+      {
+       "type": "loi",
+       "annee": 1992,
+       "numero": 47
+      },
+      {
+       "type": "loi",
+       "annee": 1995,
+       "numero": 95
+      },
+      {
+       "type": "loi",
+       "annee": 1998,
+       "numero": 30
+      },
+      {
+       "type": "loi",
+       "annee": 2000,
+       "numero": 17
+      },
+      {
+       "type": "loi",
+       "annee": 2000,
+       "numero": 57
+      },
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 80
+      }
+     ],
+     "date_collecte": "2026-12-10T23:39:26Z",
+     "fichier": "textes/code-obligations-contrats.fr.json"
     }
    },
    "doublons": []
@@ -9797,12 +9907,6 @@
    "doublons": []
   }
  ],
- "codes_manquants": [
-  {
-   "code": "obligations_contrats",
-   "fr": "Code des obligations et des contrats",
-   "ar": "مجلة الالتزامات والعقود"
-  }
- ],
+ "codes_manquants": [],
  "nb_doublons": 18
 }

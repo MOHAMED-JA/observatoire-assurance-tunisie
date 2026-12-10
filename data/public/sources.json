@@ -276,6 +276,45 @@
   ]
  },
  {
+  "id": "bna_documents",
+  "nom": "BNA (Banque Nationale Agricole) : code des obligations et des contrats",
+  "url": "http://www.bna.tn/documents/Code_des_obligations_et_des_contrats.pdf",
+  "frequence": "hebdomadaire",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-10T23:39:26Z",
+  "dernier_succes": "2026-12-10T23:39:26Z",
+  "derniere_publication": null,
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T23:39:17Z",
+    "succes",
+    1
+   ],
+   [
+    "2026-12-10T23:35:30Z",
+    "succes",
+    1
+   ],
+   [
+    "2026-12-10T23:33:54Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T23:33:14Z",
+    "succes",
+    1
+   ],
+   [
+    "2026-12-10T23:30:04Z",
+    "succes",
+    1
+   ]
+  ]
+ },
+ {
   "id": "bvmt",
   "nom": "Bourse de Tunis : fiches des sociétés cotées",
   "url": "https://tunis-stockexchange.com/emetteurs",
