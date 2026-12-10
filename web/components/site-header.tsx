@@ -11,10 +11,10 @@ import { TabBar } from "./tab-bar";
 import { ThemeMenu } from "./theme-menu";
 import type { Locale } from "@/lib/format";
 import type { Dict } from "@/lib/i18n";
-import { NAV, NAV_MORE, PATHS } from "@/lib/nav";
+import { NAV, NAV_BAR, NAV_MORE, PATHS } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
-type HeaderDict = Pick<Dict, "nav" | "site" | "siteShort" | "menu" | "language" | "languageShort" | "languageLabel" | "ui" | "tabBar" | "theme">;
+type HeaderDict = Pick<Dict, "nav" | "site" | "siteShort" | "siteCountry" | "menu" | "language" | "languageShort" | "languageLabel" | "ui" | "tabBar" | "theme">;
 
 export function SiteHeader({ locale, d, companies }: { locale: Locale; d: HeaderDict; companies: PaletteCompany[] }) {
   const pathname = usePathname() ?? `/${locale}/`;
@@ -38,10 +38,10 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
   const isActive = (k: (typeof NAV)[number]) => (k === "home" ? rest === "" : rest.startsWith(PATHS[k]));
   const link = (k: (typeof NAV)[number], inMenu = false) => (
     <Link key={k} href={`/${locale}/${PATHS[k]}`} aria-current={isActive(k) ? "page" : undefined}
-      className={cn("whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors",
+      className={cn("whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm transition-colors",
         inMenu && "rounded-lg px-3 py-2.5 text-base",
         isActive(k) ? "bg-accent-soft font-medium text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink")}>
-      {d.nav[k]}
+      {!inMenu && k === "analysis" ? d.tabBar.analysis : d.nav[k]}
     </Link>
   );
 
@@ -50,18 +50,22 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
     <header className={cn("sticky top-0 z-40 border-b transition-[border-color] duration-300",
       "glass", scrolled ? "border-line" : "border-transparent")}>
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
-        <Link href={`/${locale}/`} className="flex min-w-0 items-center gap-3 rounded-lg xl:shrink-0">
+        <Link href={`/${locale}/`} aria-current={rest === "" ? "page" : undefined} className="flex min-w-0 items-center gap-3 rounded-lg xl:shrink-0">
           <BrandMark />
-          <span className="sr-only font-display text-[15px] font-medium leading-tight tracking-tight sm:not-sr-only xl:sr-only">{d.site}</span>
-          <span aria-hidden className="min-w-0 font-display text-sm font-medium leading-tight tracking-tight sm:hidden">{d.siteShort}</span>
+          {/* Nom complet du site, visible à toutes les largeurs : « Observatoire Assurance » puis « Tunisie ». */}
+          <span className="flex min-w-0 flex-col" data-testid="site-name">
+            <span className="sr-only">{d.site}</span>
+            <span aria-hidden className="font-display text-[12px] font-medium leading-[14px] tracking-tight sm:truncate sm:text-[15px] sm:leading-[18px]">{d.siteShort}</span>
+            <span aria-hidden className="text-[10px] font-semibold uppercase leading-[13px] tracking-[0.2em] text-ink-2 rtl:tracking-normal sm:text-[11px]">{d.siteCountry}</span>
+          </span>
         </Link>
-        <nav aria-label={d.menu} className="ms-7 hidden items-center gap-0.5 xl:flex">
-          {NAV.filter((k) => !NAV_MORE.includes(k)).map((k) => link(k))}
+        <nav aria-label={d.menu} className="ms-5 hidden items-center gap-0.5 xl:flex">
+          {NAV_BAR.map((k) => link(k))}
           <MoreMenu label={d.nav.more} active={NAV_MORE.some(isActive)} key={pathname}>
             {NAV_MORE.map((k) => link(k, true))}
           </MoreMenu>
         </nav>
-        <div className="ms-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
+        <div className="ms-auto flex shrink-0 items-center gap-0.5 sm:gap-1 xl:gap-0.5">
           <button type="button" onClick={() => setPaletteOpen(true)} data-testid="search-open"
             className="hidden h-9 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-surface px-3 text-sm text-ink-2 transition-colors hover:border-accent hover:text-ink md:inline-flex cursor-pointer">
             <Search size={15} aria-hidden /><span className="xl:hidden">{d.ui.search}</span>
@@ -72,7 +76,7 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
             <Search size={20} aria-hidden />
           </button>
           <Link href={`/${other}/${rest}`} hrefLang={other} lang={other} title={d.languageLabel}
-            className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm xl:h-9 hover:bg-surface-2 sm:px-3" data-testid="lang-switch">
+            className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm xl:h-9 xl:px-2 hover:bg-surface-2 sm:px-3" data-testid="lang-switch">
             <Languages size={16} aria-hidden /><span aria-hidden className="sm:hidden">{d.languageShort}</span><span className="sr-only sm:not-sr-only">{d.language}</span>
           </Link>
           <InstallButton label={d.ui.installApp} />
@@ -104,7 +108,7 @@ function MoreMenu({ label, active, children }: { label: string; active: boolean;
   return (
     <div ref={ref} className="relative">
       <button type="button" aria-expanded={open} aria-controls="menu-plus" onClick={() => setOpen((v) => !v)} data-testid="nav-more"
-        className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors cursor-pointer",
+        className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm transition-colors cursor-pointer",
           active ? "bg-accent-soft font-medium text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink")}>
         {label}<ChevronDown size={14} aria-hidden className={cn("transition-transform", open && "rotate-180")} />
       </button>

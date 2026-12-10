@@ -1,6 +1,8 @@
 export const NAV = ["home", "market", "companies", "compare", "analysis", "dashboards", "agents", "regulation", "news", "updates", "assistant", "stock", "rates"] as const;
-/** Rubriques regroupées sous « Plus » dans la barre du grand écran (toutes restent dans le menu mobile). */
-export const NAV_MORE: readonly (typeof NAV)[number][] = ["updates", "assistant", "stock", "rates"];
+/** Rubriques regroupées sous « Plus » dans la barre du grand écran (toutes restent dans le menu mobile).
+ *  L'accueil n'y figure pas : le nom du site, à gauche, y mène (convention du web). */
+export const NAV_MORE: readonly (typeof NAV)[number][] = ["agents", "updates", "assistant", "stock", "rates"];
+export const NAV_BAR: readonly (typeof NAV)[number][] = NAV.filter((k) => k !== "home" && !NAV_MORE.includes(k));
 export type NavKey = (typeof NAV)[number] | "method" | "sources" | "legal";
 export const PATHS: Record<NavKey, string> = {
   home: "", market: "marche/", companies: "compagnies/", compare: "comparateur/", analysis: "analyse/", agents: "agents/", regulation: "reglementation/", stock: "bourse/", rates: "taux/",

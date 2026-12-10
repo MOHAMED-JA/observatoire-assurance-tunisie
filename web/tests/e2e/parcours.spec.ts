@@ -695,6 +695,18 @@ test("icône d'onglet et raccourci d'écran d'accueil servis", async ({ page, re
   for (const i of manifest.icons) expect((await request.get(`/${i.src}`)).status(), i.src).toBe(200);
 });
 
+test("en-tête : nom complet du site visible à toutes les largeurs, sans débordement", async ({ page }) => {
+  for (const [width, loc, name] of [[360, "fr", "Observatoire Assurance"], [1280, "fr", "Observatoire Assurance"], [1920, "fr", "Observatoire Assurance"], [412, "ar", "مرصد التأمين"]] as const) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`/${loc}/`);
+    const n = page.getByTestId("site-name");
+    await expect(n).toBeVisible();
+    await expect(n).toContainText(name);
+    await expect(n).toContainText(loc === "fr" ? "Tunisie" : "تونس");
+    expect(await page.evaluate(() => { const h = document.querySelector("header > div")!; return h.scrollWidth - h.clientWidth; }), `${width}px`).toBeLessThanOrEqual(0);
+  }
+});
+
 test("en-tête : le logo ne touche pas le menu, quelle que soit la largeur de l'écran", async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) < 768, "menu complet réservé aux écrans larges");
   for (const width of [1280, 1440, 1920, 2560]) {
