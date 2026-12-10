@@ -65,7 +65,7 @@ export default async function OpenDataPage({ params }: { params: Promise<{ local
             {examples.map(([lang, code]) => (
               <div key={lang}>
                 <p className="text-xs font-medium text-ink-2">{lang}</p>
-                <pre className="mt-1 overflow-x-auto rounded-lg bg-surface-2 p-3 text-xs" dir="ltr"><code>{code}</code></pre>
+                <pre tabIndex={0} className="mt-1 overflow-x-auto rounded-lg bg-surface-2 p-3 text-xs" dir="ltr"><code>{code}</code></pre>
               </div>
             ))}
           </div>

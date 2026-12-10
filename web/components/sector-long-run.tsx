@@ -16,7 +16,7 @@ import { fill, getPlusDict } from "@/lib/i18n-plus";
 import type { Sector, SectorValue } from "@/lib/types";
 
 const RACE_TOP = 12;
-const ROW = 32;
+const ROW = 40;
 
 function points(list: SectorValue[]): YearPoint[] {
   return list.map((v) => ({ annee: v.annee, valeur: toNumber(v.valeur) ?? NaN })).filter((p) => Number.isFinite(p.valeur));
@@ -167,14 +167,15 @@ export function SectorLongRun({ locale, sector, names }: { locale: Locale; secto
                 <li key={s.cle} className="absolute inset-x-0 flex items-center gap-2 transition-transform duration-700 ease-out motion-reduce:transition-none"
                   style={{ transform: `translateY(${i * ROW}px)`, height: ROW - 4 }}>
                   <span className="w-7 shrink-0 text-end text-xs tabular-nums text-ink-2">{s.rang}</span>
-                  <div className="relative h-full flex-1">
-                    <div className="absolute inset-y-0 start-0 rounded-e-[4px] transition-[width] duration-700 ease-out motion-reduce:transition-none"
-                      style={{ width: `${(share / scale) * 100}%`, background: "var(--series-1)", opacity: on ? 1 : focus ? 0.25 : 0.45 }} />
-                    <span className={`relative flex h-full items-center gap-2 ps-2 text-sm ${on ? "font-semibold" : ""}`}>
+                  <div className="flex h-full min-w-0 flex-1 flex-col justify-center gap-1">
+                    <span className={`flex items-baseline gap-2 text-sm leading-tight ${on ? "font-semibold" : ""}`}>
                       <span className="truncate">{name(s)}</span>
                       <span className="tabular-nums text-ink-2">{n(share, 2)} %</span>
                       {s.nom_lu_par_ocr && <span className="text-[11px] text-ink-2">({p.ocrName})</span>}
                     </span>
+                    <div className="h-2 rounded-e-[4px] transition-[width] duration-700 ease-out motion-reduce:transition-none"
+                      style={{ width: `${(share / scale) * 100}%`, background: "var(--series-1)", opacity: on ? 1 : focus ? 0.3 : 0.6 }}
+                      aria-hidden />
                   </div>
                 </li>
               );
