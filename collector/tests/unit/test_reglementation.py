@@ -70,6 +70,14 @@ def test_strip_repeated_headers_and_page_numbers() -> None:
     assert textes.strip_repeated(pages) == [f"Le {w} alinéa." for w in words]
 
 
+def test_strip_repeated_keeps_article_headings_at_page_top() -> None:
+    # DEMO-TEST : chaque page commence par un article, comme dans le code des obligations et des contrats
+    pages = [[f"Article {n}", f"Texte de l'article {n}.", "Journal officiel"] for n in (12, 20, 27, 110)]
+    out = textes.strip_repeated(pages)
+    assert [s for s in out if s.startswith("Article")] == ["Article 12", "Article 20", "Article 27", "Article 110"]
+    assert "Journal officiel" not in out
+
+
 def test_structure_french() -> None:
     lines = ["TITRE PREMIER", "Des contrats", "Article premier - Le contrat est conclu.", "Il est écrit.",
              "Article 2 : (Modifié par la loi n° 2008-8 du 13 février 2008) La prime est due.",
@@ -183,13 +191,28 @@ def test_parse_transport_keeps_followed_codes_only() -> None:
         rg.parse_transport("<html><body><p>maintenance</p></body></html>", fr)
 
 
+def test_fixed_document_is_a_candidate_without_rubric_page(store: Store, make_client) -> None:  # type: ignore[no-untyped-def]
+    calls: list[str] = []
+    pc = PeriodicCollector(store, make_client(_handler(calls)), Alerts())
+    found, failures = pc._reg_candidates(rg.SID_BNA)
+    assert failures == 0 and not calls  # aucune page de rubrique lue
+    assert [(c.titre, c.theme, c.langue, c.url.startswith("http://www.bna.tn/")) for c in found] == [
+        ("Code des obligations et des contrats", "droit_civil", "fr", True)]
+    assert textes.detect_code(found[0].titre) == "obligations_contrats"
+
+
 def test_article_header_with_amending_law() -> None:
     lines = ["Article 14 - Le navire est meuble.",  # DEMO-TEST
              "Article 15 (Modifié par la loi n° 2004-3 du 20 janvier 2004).- Celui qui construit un navire.",
-             "Article 16 (Ajouté par la loi n° 2004-3 du 20 janvier 2004) : Tout acte est écrit."]
+             "Article 16 (Ajouté par la loi n° 2004-3 du 20 janvier 2004) : Tout acte est écrit.",
+             "Article 17 (nouveau) (modifié par la loi n° 2005-80 du 9 août 2005).", "Le métayer est tenu."]
     blocs = textes.structure([("line", s) for s in lines], "fr")
     assert [(b.num, b.x) for b in blocs] == [("14", "Le navire est meuble."), ("15", "Celui qui construit un navire."),
-                                            ("16", "Tout acte est écrit.")]
+                                            ("16", "Tout acte est écrit."), ("17", "Le métayer est tenu.")]
+    assert [b.note for b in blocs] == [None, "Modifié par la loi n° 2004-3 du 20 janvier 2004",
+                                       "Ajouté par la loi n° 2004-3 du 20 janvier 2004",
+                                       "nouveau; modifié par la loi n° 2005-80 du 9 août 2005"]
+    assert {(m["annee"], m["numero"]) for m in textes.amendments(blocs, "fr")} == {(2004, 3), (2005, 80)}
 
 
 # --- collecte, base et export -------------------------------------------------------------------------------------
@@ -218,11 +241,12 @@ def _handler(calls: list[str]) -> httpx.MockTransport | object:
 def test_collect_dedup_and_export(store: Store, make_client, tmp_path: Path,  # type: ignore[no-untyped-def]
                                   monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(rg, "RUBRIQUES", [r for r in rg.RUBRIQUES if "id=29&" in r.url or "les-decrets" in r.url])
+    monkeypatch.setattr(rg, "DOCUMENTS_FIXES", [])
     calls: list[str] = []
     alerts = Alerts()
     pc = PeriodicCollector(store, make_client(_handler(calls)), alerts)
     outs = pc.reglementation(max_docs=None)
-    assert [o.statut for o in outs] == ["succes", "succes", "rien_de_neuf", "rien_de_neuf"]
+    assert [o.statut for o in outs] == ["succes", "succes", "rien_de_neuf", "rien_de_neuf", "rien_de_neuf"]
     rows = store.reg_rows()
     by_url = {r["url"]: r for r in rows}
     inc = by_url["https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.2_assurance_incendie.pdf"]

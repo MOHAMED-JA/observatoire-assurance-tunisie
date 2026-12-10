@@ -22,7 +22,7 @@ LTR_CHAR = re.compile(r"[0-9A-Za-zÀ-ɏ]")
 BIDI_MARKS = {"‪", "‫", "‬", "‭", "‮", "‎", "‏", "⁦", "⁧", "⁩"}
 # Version de l'extraction : à augmenter quand elle change, pour que les documents déjà lus soient relus.
 # 2 : filigranes inclinés ignorés (code des assurances du CGA)
-EXTRACTEUR = 3
+EXTRACTEUR = 6
 MIN_CHARS_PAGE = 80  # en dessous, la page est une image (scan) ou vide
 
 MOIS_FR = {"janvier": 1, "fevrier": 2, "février": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6, "juillet": 7,
@@ -41,6 +41,7 @@ class Bloc:
     x: str
     n: int | None = None
     num: str | None = None
+    note: str | None = None  # « Modifié par la loi n° 2005-80 du 9 août 2005 », lu après le numéro d'article
 
     def as_json(self) -> dict[str, Any]:
         d: dict[str, Any] = {"t": self.t, "x": self.x}
@@ -48,6 +49,8 @@ class Bloc:
             d["n"] = self.n
         if self.num is not None:
             d["num"] = self.num
+        if self.note:
+            d["note"] = self.note
         return d
 
 
@@ -334,7 +337,10 @@ def strip_repeated(pages: list[list[str]]) -> list[str]:
         for i, s in enumerate(lines):
             if _PAGE_NUM.match(s):
                 continue
-            if (i < 3 or i >= len(lines) - 3) and norm(s) in repeated:
+            # « Article 12 » en haut de page se normalise comme « Article 245 » : un intitulé d'article n'est
+            # jamais un en-tête répété
+            if (i < 3 or i >= len(lines) - 3) and norm(s) in repeated and article_header(s, "fr") is None \
+                    and article_header(s, "ar") is None:
                 continue
             out.append(s)
     return out
@@ -426,9 +432,9 @@ def html_items(container: Any) -> list[tuple[str, str]]:
 _ART_FR = re.compile(
     r"^(?:article|art\.)\s*(premier|1\s*er|unique|\d+(?:[-.]\d+)*(?:\s*(?:bis|ter|quater|quinquies|sexies|septies|"
     r"octies|nonies|decies))?)\s*"
-    # « (nouveau) », « (Modifié par la loi n° 2004-3 du 20 janvier 2004) », « (Ajouté par …) »
+    # « (nouveau) », « (Modifié par la loi n° 2004-3 du 20 janvier 2004) », « (Ajouté par …) », ou deux à la suite
     r"(?:\((?:nouveau|nouvelle|new|modifi[ée]|abrog[ée]|ajout[ée]|compl[ée]t[ée]|ins[ée]r[ée]|r[ée]dig[ée])"
-    r"[^()]{0,160}\)\s*)?(?:[-–—:.]+\s*|$)",
+    r"[^()]{0,160}\)\s*){0,2}(?:[-–—:.]+\s*|$)",
     re.I,
 )
 _ORD_UNITS = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"]
@@ -467,6 +473,21 @@ def article_header(s: str, langue: str) -> tuple[str, str, bool] | None:
     else:
         num = ORDINAUX_AR.get(num, "1" if num == "الوحيد" else num)
     return num, s[m.end():].strip(), strict
+
+
+_ART_NOTE = re.compile(r"\(([^()]{3,200})\)")
+
+
+def article_note(s: str, langue: str) -> str | None:
+    """Mentions entre parenthèses qui suivent le numéro d'article (« (nouveau) (modifié par la loi n° 2005-80 …) »),
+    jointes par « ; ». Le texte de l'article ne les contient pas : elles servent aussi à dater la version."""
+    if langue == "ar":
+        return None
+    m = _ART_FR.match(s)
+    if not m:
+        return None
+    notes = [n.strip() for n in _ART_NOTE.findall(s[m.start(1) + len(m.group(1)):m.end()])]
+    return "; ".join(n for n in notes if n) or None
 
 
 def heading_level(s: str, langue: str) -> int | None:
@@ -530,7 +551,7 @@ def structure(items: Iterable[tuple[str, str]], langue: str) -> list[Bloc]:
         if head is not None:
             flush_para()
             num, rest, _ = head
-            article = Bloc("a", "", num=num)
+            article = Bloc("a", "", num=num, note=article_note(s, langue))
             blocs.append(article)
             pending_head = None
             if rest:
@@ -780,7 +801,7 @@ def amendments(blocs: Iterable[Bloc], langue: str) -> list[dict[str, Any]]:
     Les visas (« Vu … ») citent les textes de référence et non les modifications : ils sont exclus."""
     found: dict[tuple[str, int, int], dict[str, Any]] = {}
     for b in blocs:
-        for para in b.x.split("\n"):
+        for para in ([f"({b.note})"] if b.note else []) + b.x.split("\n"):
             if _VISA.match(para):
                 continue
             verb = _AMEND_AR if langue == "ar" else _AMEND_FR

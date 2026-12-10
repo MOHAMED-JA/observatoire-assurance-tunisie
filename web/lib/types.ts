@@ -256,7 +256,7 @@ export interface Reglementation {
   nb_doublons: number;
 }
 /** Bloc de texte : h titre (niveau n), a article (numéro num, alinéas séparés par \n), p paragraphe */
-export interface RegBlock { t: "h" | "a" | "p"; x: string; n?: number; num?: string }
+export interface RegBlock { t: "h" | "a" | "p"; x: string; n?: number; num?: string; note?: string }
 
 /** publications.json : documents déposés au CMF (états financiers annuels, indicateurs d'activité trimestriels),
  *  lus ou non, avec les chiffres clés lus dans chaque document. */

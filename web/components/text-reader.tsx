@@ -255,6 +255,7 @@ export function TextReader({ locale, doc }: { locale: Locale; doc: RegDocument }
                       </button>
                       {copied === p.anchor && <span className="text-xs text-ink-2" role="status">{r.copied}</span>}
                     </header>
+                    {p.b.note && <p className="mb-1 text-xs italic text-ink-2">({p.b.note})</p>}
                     <p className="whitespace-pre-line text-pretty">{body}</p>
                   </article>
                 );
