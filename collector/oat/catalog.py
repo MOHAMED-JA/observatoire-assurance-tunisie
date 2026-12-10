@@ -53,7 +53,8 @@ SOURCES: list[SourceDef] = [
               "https://www.ftusanet.org/", "pdf", "annuelle",
               "Rapport annuel « L'assurance tunisienne en AAAA » : tableau de l'activité globale (affaires directes "
               "et acceptations) retenu seulement si la somme des sociétés égale le total publié ; nom absent du texte "
-              "du PDF lu par OCR et gardé s'il désigne une société connue ; pénétration et densité citées par la FTUSA."),
+              "du PDF lu par OCR et gardé s'il désigne une société connue ; pénétration et densité citées "
+              "par la FTUSA."),
     SourceDef("cga_agents", "CGA : rapport annuel, distribution géographique des agents d'assurance",
               "https://www.cga.gov.tn/index.php?id=96&L=0", "pdf", "annuelle",
               "Annexe du rapport annuel : agents de chaque société par gouvernorat, d'après le plus récent rapport "

@@ -146,8 +146,8 @@ def build_sector(store: Store) -> dict[str, Any]:
                     "sociétés est égale au total imprimé par la FTUSA ; un nom absent du texte du PDF est lu par OCR "
                     "et gardé seulement s'il désigne une société connue. Pour chaque exercice, le rapport le plus "
                     "récent l'emporte. Parts, HHI et part des trois premiers : calculés par l'observatoire. "
-                    "Pénétration (primes / PIB), prime par habitant et chiffre d'affaires global : valeurs citées par la "
-                    "FTUSA."),
+                    "Pénétration (primes / PIB), prime par habitant et chiffre d'affaires global : valeurs "
+                    "citées par la FTUSA."),
         "penetration": series["penetration"],
         "primes_par_habitant": series["primes_par_habitant"],
         "primes_totales_md": series["primes_totales_md"],

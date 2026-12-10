@@ -251,9 +251,9 @@ def densite(pages: list[str]) -> dict[int, tuple[Decimal, int]]:
                 continue
             ys = [int(y) for y in _YEARS.findall(head)]
             if len(ys) == len(vals):
-                for y, v in zip(ys, vals, strict=True):
-                    if v is not None and 10 <= v <= 5000:
-                        out.setdefault(y, (v, i + 1))
+                for y, cell in zip(ys, vals, strict=True):
+                    if cell is not None and 10 <= cell <= 5000:
+                        out.setdefault(y, (cell, i + 1))
     return out
 
 

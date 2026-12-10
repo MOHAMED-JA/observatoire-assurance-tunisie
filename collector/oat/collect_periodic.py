@@ -526,7 +526,7 @@ class PeriodicCollector(Collector):
         keys, _ = store.company_index()
         known = keys.keys()
         pages = secteur.layout_pages(content)
-        rows: list[tuple] = []
+        rows: list[tuple[Any, ...]] = []
         message = None
         table = secteur.find_table(pages, annee)
         ocr_rows: set[int] = set()
@@ -550,8 +550,8 @@ class PeriodicCollector(Collector):
         for code, found in (("penetration", secteur.penetration(pages)),
                             ("primes_par_habitant", secteur.densite(pages)),
                             ("primes_totales_md", secteur.chiffre_affaires(pages))):
-            for year, (val, page) in found.items():
-                rows.append((code, year, "", None, None, None, str(val), "texte", page))
+            for year, (amount, page) in found.items():
+                rows.append((code, year, "", None, None, None, str(amount), "texte", page))
         n = 0
         for year in (table.columns if table else {}):
             # un exercice du tableau par société vient en entier d'un même rapport : le plus récent qui le valide
