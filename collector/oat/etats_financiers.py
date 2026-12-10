@@ -404,9 +404,14 @@ def _ok(a: Decimal, b: Decimal) -> bool:
 MAX_PLAUSIBLE = Decimal(100_000_000_000)
 
 
-def extract(text: str, fin: str = "31/12") -> Extraction:
+def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
     """Lit les états financiers arrêtés au `fin` (31/12 : exercice ; 30/06 : premier semestre). Les états
-    semestriels suivent le même modèle, la première colonne de chiffres étant celle du semestre."""
+    semestriels suivent le même modèle, la première colonne de chiffres étant celle du semestre.
+
+    `strict` (texte issu de l'OCR) : chaque contrôle doit pouvoir être fait et réussir. Les totaux de l'actif
+    et du passif doivent être imprimés, égaux entre eux et à la somme de leurs rubriques ; le résultat net du
+    bilan doit égaler celui de l'état de résultat ; le résultat technique celui des états techniques. Sinon le
+    document est mis en quarantaine plutôt que publié avec un chiffre peut-être mal reconnu."""
     lines = split_lines(text)
     bl = blocks(lines)
     unit = detect_unit(text)
@@ -459,6 +464,14 @@ def extract(text: str, fin: str = "31/12") -> Extraction:
     else:
         sum_actif = None
         notes.append("bilan (actif) non lisible : placements et actifs incorporels non disponibles")
+    if strict:
+        if ta_actif is None or ta_passif is None:
+            problems.append("OCR : total de l'actif ou du passif non lu")
+        else:
+            if sum_actif is None or not _ok(sum_actif, ta_actif):
+                problems.append(f"OCR : somme des rubriques de l'actif {sum_actif} ≠ total {ta_actif}")
+            if sum_passif is None or not _ok(sum_passif, ta_passif):
+                problems.append(f"OCR : somme des rubriques du passif {sum_passif} ≠ total {ta_passif}")
     if ta_actif is not None and ta_passif is not None and not _ok(ta_actif, ta_passif):
         problems.append(f"total de l'actif {ta_actif} ≠ total des capitaux propres et du passif {ta_passif}")
     ta = ta_actif if ta_actif is not None else ta_passif
@@ -528,6 +541,8 @@ def extract(text: str, fin: str = "31/12") -> Extraction:
             if rt is not None and not _ok(rt, rt_nv + rt_v):
                 problems.append(f"résultat technique : état de résultat {rt} ≠ états techniques {rt_nv + rt_v}")
             rt = rt if rt is not None else rt_nv + rt_v
+        elif strict:
+            problems.append("OCR : résultat technique non contrôlable")
         put("RT", rt, page)
 
     # ---- contrôle du résultat net avec l'état de résultat
@@ -535,6 +550,10 @@ def extract(text: str, fin: str = "31/12") -> Extraction:
         rn = res.labelled(r"^\s*resultat net de l.?exercice\s*$|resultat net de l.?exercice(?! apres)", c)
         if rn is not None and not _ok(vals["RN"], rn):
             problems.append(f"résultat net : bilan (CP6) {vals['RN']} ≠ état de résultat {rn}")
+        elif rn is None and strict:
+            problems.append("OCR : résultat net de l'état de résultat non lu")
+    elif strict:
+        problems.append("OCR : résultat net non contrôlable")
 
     if (nv is not None or vie is not None) and vals.get("PA") == 0:
         problems.append("primes acquises nulles alors qu'un état technique est présent")

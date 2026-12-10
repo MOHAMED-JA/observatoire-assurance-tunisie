@@ -105,7 +105,7 @@ def _version(row: dict[str, Any], ref: textes.Reference, modifs: list[dict[str, 
 def _rank(v: dict[str, Any]) -> tuple[int, int, int, int, int]:
     # un document injoignable (lien mort) ne l'emporte jamais sur une copie lue
     return (1 if v["row"].get("motif") == "erreur" else 0, -(v["version"]["annee"] or 0),
-            0 if v["lisible"] else 1, SOURCE_RANK.get(v["source_id"], 9),
+            (1 if v["row"].get("motif") == "ocr" else 0) if v["lisible"] else 2, SOURCE_RANK.get(v["source_id"], 9),
             -v["nb_blocs"])
 
 
@@ -167,6 +167,8 @@ def build_reglementation(store: Store, textes_dir: Path, now: datetime | None = 
             versions[langue] = {
                 "source_id": best["source_id"], "url": best["url"], "page": row["page_url"],
                 "lisible": best["lisible"], "motif": None if best["lisible"] else (row["motif"] or "vide"),
+                # texte reconnu par OCR (document numérisé) : erreurs de reconnaissance possibles, le PDF fait foi
+                "ocr": bool(best["lisible"] and row["motif"] == "ocr"),
                 "pages": row["pages"], "nb_articles": sum(1 for b in best["blocs"] if b.get("t") == "a"),
                 "nb_caracteres": sum(len(str(b.get("x", ""))) for b in best["blocs"]),
                 "version": best["version"], "modificatifs": best["modificatifs"],

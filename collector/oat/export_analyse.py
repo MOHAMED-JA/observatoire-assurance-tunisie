@@ -64,6 +64,11 @@ def build_analysis(store: Store) -> dict[str, Any]:
         pages[(cid, year)][poste] = r["page_document"]
         docs.setdefault((cid, year), {"url_document": r["url_document"], "date_publication": r["date_publication"],
                                       "date_collecte": r["date_collecte"]})
+    # états dont des pages-images ont été lues par OCR (contrôles comptables renforcés réussis)
+    ocr_urls = {str(r["url"]) for r in store.conn.execute("SELECT url FROM ef_documents WHERE methode = 'ocr'")}
+    for d in docs.values():
+        if d["url_document"] in ocr_urls:
+            d["ocr"] = True
 
     # primes émises de l'exercice précédent (taux de croissance), quand les deux exercices ont été lus
     for by_year in values.values():

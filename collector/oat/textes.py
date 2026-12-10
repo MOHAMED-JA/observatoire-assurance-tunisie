@@ -340,7 +340,24 @@ def strip_repeated(pages: list[list[str]]) -> list[str]:
     return out
 
 
-def extract_pdf(content: bytes, langue_hint: str | None = None) -> Extraction:
+def extract_pdf(content: bytes, langue_hint: str | None = None, use_ocr: bool = False) -> Extraction:
+    """Texte structuré d'un PDF. Avec `use_ocr`, un document numérisé (images) ou à la police mal encodée est lu
+    par OCR (Tesseract) : motif « ocr », le texte pouvant contenir des erreurs de reconnaissance."""
+    ext = _extract_pdf(content, langue_hint)
+    if use_ocr and not ext.lisible and ext.motif in ("scan", "police"):
+        from oat import ocr
+
+        lang = {"fr": "fra", "ar": "ara"}.get(langue_hint or "") if ext.motif == "police" else None
+        pages, tlang = ocr.text_pages(content, lang)
+        lines = strip_repeated(pages)
+        langue = "ar" if tlang == "ara" else "fr"
+        if sum(len(s) for s in lines) >= MIN_CHARS_PAGE and _readable("\n".join(lines)):
+            return Extraction(langue=langue, blocs=structure((("line", s) for s in lines), langue),
+                              pages=ext.pages or len(pages), motif="ocr")
+    return ext
+
+
+def _extract_pdf(content: bytes, langue_hint: str | None = None) -> Extraction:
     pages, n = pdf_pages(content)
     lines = strip_repeated(pages)
     text = "\n".join(lines)

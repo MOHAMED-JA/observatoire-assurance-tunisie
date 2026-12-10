@@ -226,6 +226,9 @@ def _migrate(conn: sqlite3.Connection) -> None:
                       ("parser_version", "INTEGER"), ("traite_le", "TEXT")):
         if interim_cols and col not in interim_cols:
             conn.execute(f"ALTER TABLE ef_interim_documents ADD COLUMN {col} {decl}")
+    ef_cols = {r[1] for r in conn.execute("PRAGMA table_info(ef_documents)")}
+    if ef_cols and "methode" not in ef_cols:  # « texte » (PDF) ou « ocr » (pages-images reconnues)
+        conn.execute("ALTER TABLE ef_documents ADD COLUMN methode TEXT NOT NULL DEFAULT 'texte'")
     news_cols = {r[1] for r in conn.execute("PRAGMA table_info(news)")}
     if news_cols and "company_id" not in news_cols:
         conn.execute("ALTER TABLE news ADD COLUMN company_id INTEGER REFERENCES companies(id)")
@@ -384,15 +387,15 @@ class Store(_BaseStore):
 
     def record_ef_document(self, *, url: str, societe: str, company_id: int | None, annee: int | None,
                            date_publication: str | None, sha256: str | None, statut: str, message: str | None,
-                           nb_valeurs: int, parser_version: int) -> None:
+                           nb_valeurs: int, parser_version: int, methode: str = "texte") -> None:
         self.conn.execute(
             """INSERT INTO ef_documents(url, societe, company_id, annee, date_publication, sha256, statut, message,
-               nb_valeurs, parser_version, traite_le) VALUES (?,?,?,?,?,?,?,?,?,?,?)
+               nb_valeurs, parser_version, traite_le, methode) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
                ON CONFLICT(url) DO UPDATE SET sha256=excluded.sha256, statut=excluded.statut, annee=excluded.annee,
                message=excluded.message, nb_valeurs=excluded.nb_valeurs, parser_version=excluded.parser_version,
-               traite_le=excluded.traite_le, company_id=excluded.company_id""",
+               traite_le=excluded.traite_le, company_id=excluded.company_id, methode=excluded.methode""",
             (url, societe, company_id, annee, date_publication, sha256, statut, message, nb_valeurs,
-             parser_version, now_iso()),
+             parser_version, now_iso(), methode),
         )
         self.conn.commit()
 
@@ -523,7 +526,7 @@ class Store(_BaseStore):
     # -------------------------------------------------------------- cadre législatif et réglementaire
     def reg_known(self) -> dict[str, sqlite3.Row]:
         return {r["url"]: r for r in self.conn.execute(
-            "SELECT url, sha256, date_collecte, lisible, titre, langue, extracteur FROM reg_textes")}
+            "SELECT url, sha256, date_collecte, lisible, motif, titre, langue, extracteur FROM reg_textes")}
 
     def reg_upsert(self, *, url: str, source_id: str, page_url: str, theme: str, langue: str, titre: str,
                    date_source: str | None, sha256: str | None, pages: int | None, lisible: bool,
