@@ -1910,5 +1910,4428 @@
     ]
    }
   ]
+ },
+ "secteur": {
+  "source_id": "ftusa_secteur",
+  "methode": "Rapport annuel de la FTUSA « L'assurance tunisienne en AAAA ». Primes émises par société (affaires directes et acceptations, vie comprise) : un exercice n'est retenu que si la somme des sociétés est égale au total imprimé par la FTUSA ; un nom absent du texte du PDF est lu par OCR et gardé seulement s'il désigne une société connue. Pour chaque exercice, le rapport le plus récent l'emporte. Parts, HHI et part des trois premiers : calculés par l'observatoire. Pénétration (primes / PIB), prime par habitant et chiffre d'affaires global : valeurs citées par la FTUSA.",
+  "penetration": [
+   {
+    "annee": 2003,
+    "valeur": "1.82",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-2005.pdf",
+    "page": 31,
+    "rapport_annee": 2005
+   },
+   {
+    "annee": 2004,
+    "valeur": "1.83",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/Rapport-2006.pdf",
+    "page": 36,
+    "rapport_annee": 2006
+   },
+   {
+    "annee": 2005,
+    "valeur": "1.91",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport2007.pdf",
+    "page": 37,
+    "rapport_annee": 2007
+   },
+   {
+    "annee": 2006,
+    "valeur": "1.95",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/rapport2008.pdf",
+    "page": 40,
+    "rapport_annee": 2008
+   },
+   {
+    "annee": 2007,
+    "valeur": "1.96",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2009.pdf",
+    "page": 40,
+    "rapport_annee": 2009
+   },
+   {
+    "annee": 2008,
+    "valeur": "1.91",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2010-version-final.pdf",
+    "page": 40,
+    "rapport_annee": 2010
+   },
+   {
+    "annee": 2009,
+    "valeur": "1.75",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2010-version-final.pdf",
+    "page": 40,
+    "rapport_annee": 2010
+   },
+   {
+    "annee": 2010,
+    "valeur": "1.77",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2012.pdf",
+    "page": 39,
+    "rapport_annee": 2012
+   },
+   {
+    "annee": 2011,
+    "valeur": "1.82",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUZA-RAPPORT-2013-FINI-1.pdf",
+    "page": 38,
+    "rapport_annee": 2013
+   },
+   {
+    "annee": 2012,
+    "valeur": "1.80",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/12/FTUSA-RAPPORT-2014-1.pdf",
+    "page": 40,
+    "rapport_annee": 2014
+   },
+   {
+    "annee": 2013,
+    "valeur": "1.85",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2016/11/FTUSA-RAPPORT-2015-fini.pdf",
+    "page": 38,
+    "rapport_annee": 2015
+   },
+   {
+    "annee": 2014,
+    "valeur": "1.88",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2017/11/FTUSA-RAPPORT-2016.pdf",
+    "page": 42,
+    "rapport_annee": 2016
+   },
+   {
+    "annee": 2015,
+    "valeur": "1.96",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2017/11/FTUSA-RAPPORT-2016.pdf",
+    "page": 42,
+    "rapport_annee": 2016
+   },
+   {
+    "annee": 2016,
+    "valeur": "2.04",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2018.pdf",
+    "page": 52,
+    "rapport_annee": 2018
+   },
+   {
+    "annee": 2017,
+    "valeur": "2.20",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2019.pdf",
+    "page": 37,
+    "rapport_annee": 2019
+   },
+   {
+    "annee": 2018,
+    "valeur": "2.10",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2022/04/Rapport-FTUSA-2020.pdf",
+    "page": 35,
+    "rapport_annee": 2020
+   },
+   {
+    "annee": 2019,
+    "valeur": "2.12",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2021-DEF.pdf",
+    "page": 35,
+    "rapport_annee": 2021
+   },
+   {
+    "annee": 2020,
+    "valeur": "2.30",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/09/Rapport-FTUSA-2022-1.pdf",
+    "page": 36,
+    "rapport_annee": 2022
+   },
+   {
+    "annee": 2021,
+    "valeur": "2.50",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/03/Rapport-annuel-2023.pdf",
+    "page": 34,
+    "rapport_annee": 2023
+   },
+   {
+    "annee": 2022,
+    "valeur": "2.40",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/03/Rapport-annuel-2023.pdf",
+    "page": 34,
+    "rapport_annee": 2023
+   },
+   {
+    "annee": 2023,
+    "valeur": "2.40",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "page": 35,
+    "rapport_annee": 2025
+   },
+   {
+    "annee": 2024,
+    "valeur": "2.45",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "page": 35,
+    "rapport_annee": 2025
+   },
+   {
+    "annee": 2025,
+    "valeur": "2.47",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "page": 35,
+    "rapport_annee": 2025
+   }
+  ],
+  "primes_par_habitant": [
+   {
+    "annee": 2003,
+    "valeur": "59.551",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-2005.pdf",
+    "page": 32,
+    "rapport_annee": 2005
+   },
+   {
+    "annee": 2004,
+    "valeur": "65.095",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/Rapport-2006.pdf",
+    "page": 36,
+    "rapport_annee": 2006
+   },
+   {
+    "annee": 2005,
+    "valeur": "71.202",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport2007.pdf",
+    "page": 38,
+    "rapport_annee": 2007
+   },
+   {
+    "annee": 2006,
+    "valeur": "79.101",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/rapport2008.pdf",
+    "page": 41,
+    "rapport_annee": 2008
+   },
+   {
+    "annee": 2007,
+    "valeur": "85.781",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2009.pdf",
+    "page": 41,
+    "rapport_annee": 2009
+   },
+   {
+    "annee": 2008,
+    "valeur": "93.146",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2010-version-final.pdf",
+    "page": 41,
+    "rapport_annee": 2010
+   },
+   {
+    "annee": 2009,
+    "valeur": "98.355",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2010-version-final.pdf",
+    "page": 41,
+    "rapport_annee": 2010
+   },
+   {
+    "annee": 2010,
+    "valeur": "106.195",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2012.pdf",
+    "page": 40,
+    "rapport_annee": 2012
+   },
+   {
+    "annee": 2011,
+    "valeur": "110.353",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUZA-RAPPORT-2013-FINI-1.pdf",
+    "page": 39,
+    "rapport_annee": 2013
+   },
+   {
+    "annee": 2012,
+    "valeur": "119.768",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/12/FTUSA-RAPPORT-2014-1.pdf",
+    "page": 41,
+    "rapport_annee": 2014
+   },
+   {
+    "annee": 2013,
+    "valeur": "129.757",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/12/FTUSA-RAPPORT-2014-1.pdf",
+    "page": 41,
+    "rapport_annee": 2014
+   },
+   {
+    "annee": 2014,
+    "valeur": "141.680",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/12/FTUSA-RAPPORT-2014-1.pdf",
+    "page": 41,
+    "rapport_annee": 2014
+   },
+   {
+    "annee": 2018,
+    "valeur": "196",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2022/04/Rapport-FTUSA-2020.pdf",
+    "page": 35,
+    "rapport_annee": 2020
+   },
+   {
+    "annee": 2019,
+    "valeur": "206",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2021-DEF.pdf",
+    "page": 35,
+    "rapport_annee": 2021
+   },
+   {
+    "annee": 2020,
+    "valeur": "218",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/09/Rapport-FTUSA-2022-1.pdf",
+    "page": 36,
+    "rapport_annee": 2022
+   },
+   {
+    "annee": 2021,
+    "valeur": "241",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/03/Rapport-annuel-2023.pdf",
+    "page": 34,
+    "rapport_annee": 2023
+   },
+   {
+    "annee": 2022,
+    "valeur": "270",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/01/Rapport-FTUSA2024-version-finale.pdf",
+    "page": 35,
+    "rapport_annee": 2024
+   },
+   {
+    "annee": 2023,
+    "valeur": "287",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "page": 35,
+    "rapport_annee": 2025
+   },
+   {
+    "annee": 2024,
+    "valeur": "320",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "page": 35,
+    "rapport_annee": 2025
+   },
+   {
+    "annee": 2025,
+    "valeur": "354",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "page": 35,
+    "rapport_annee": 2025
+   }
+  ],
+  "primes_totales_md": [
+   {
+    "annee": 2003,
+    "valeur": "585.686",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-2005.pdf",
+    "page": 30,
+    "rapport_annee": 2005
+   },
+   {
+    "annee": 2004,
+    "valeur": "643.726",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/Rapport-2006.pdf",
+    "page": 35,
+    "rapport_annee": 2006
+   },
+   {
+    "annee": 2005,
+    "valeur": "712.019",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/Rapport-2006.pdf",
+    "page": 35,
+    "rapport_annee": 2006
+   },
+   {
+    "annee": 2006,
+    "valeur": "801.139",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/rapport2008.pdf",
+    "page": 39,
+    "rapport_annee": 2008
+   },
+   {
+    "annee": 2007,
+    "valeur": "877.114",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2009.pdf",
+    "page": 39,
+    "rapport_annee": 2009
+   },
+   {
+    "annee": 2008,
+    "valeur": "961.921",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2010-version-final.pdf",
+    "page": 39,
+    "rapport_annee": 2010
+   },
+   {
+    "annee": 2009,
+    "valeur": "1026.223",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2010-version-final.pdf",
+    "page": 39,
+    "rapport_annee": 2010
+   },
+   {
+    "annee": 2010,
+    "valeur": "1120.357",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2012.pdf",
+    "page": 38,
+    "rapport_annee": 2012
+   },
+   {
+    "annee": 2011,
+    "valeur": "1177.905",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUZA-RAPPORT-2013-FINI-1.pdf",
+    "page": 37,
+    "rapport_annee": 2013
+   },
+   {
+    "annee": 2012,
+    "valeur": "1285.469",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/12/FTUSA-RAPPORT-2014-1.pdf",
+    "page": 39,
+    "rapport_annee": 2014
+   },
+   {
+    "annee": 2013,
+    "valeur": "1412.670",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2016/11/FTUSA-RAPPORT-2015-fini.pdf",
+    "page": 37,
+    "rapport_annee": 2015
+   },
+   {
+    "annee": 2014,
+    "valeur": "1556.069",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2017/11/FTUSA-RAPPORT-2016.pdf",
+    "page": 41,
+    "rapport_annee": 2016
+   },
+   {
+    "annee": 2015,
+    "valeur": "1678.235",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2017/11/FTUSA-RAPPORT-2016.pdf",
+    "page": 41,
+    "rapport_annee": 2016
+   },
+   {
+    "annee": 2016,
+    "valeur": "1855.801",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2018.pdf",
+    "page": 51,
+    "rapport_annee": 2018
+   },
+   {
+    "annee": 2017,
+    "valeur": "2087.846",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2019.pdf",
+    "page": 36,
+    "rapport_annee": 2019
+   },
+   {
+    "annee": 2018,
+    "valeur": "2251.749",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2022/04/Rapport-FTUSA-2020.pdf",
+    "page": 34,
+    "rapport_annee": 2020
+   },
+   {
+    "annee": 2019,
+    "valeur": "2414.358",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2021-DEF.pdf",
+    "page": 34,
+    "rapport_annee": 2021
+   },
+   {
+    "annee": 2020,
+    "valeur": "2572.083",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/09/Rapport-FTUSA-2022-1.pdf",
+    "page": 35,
+    "rapport_annee": 2022
+   },
+   {
+    "annee": 2021,
+    "valeur": "2833.204",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/03/Rapport-annuel-2023.pdf",
+    "page": 33,
+    "rapport_annee": 2023
+   },
+   {
+    "annee": 2022,
+    "valeur": "3184.955",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/01/Rapport-FTUSA2024-version-finale.pdf",
+    "page": 34,
+    "rapport_annee": 2024
+   },
+   {
+    "annee": 2023,
+    "valeur": "3445.888",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "page": 34,
+    "rapport_annee": 2025
+   },
+   {
+    "annee": 2024,
+    "valeur": "3819.632",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "page": 34,
+    "rapport_annee": 2025
+   },
+   {
+    "annee": 2025,
+    "valeur": "4242.598",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "page": 34,
+    "rapport_annee": 2025
+   }
+  ],
+  "parts": [
+   {
+    "annee": 2003,
+    "nb_societes": 17,
+    "total_dt": "585686293",
+    "hhi": "1454",
+    "cr3_pct": "51.12",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-2005.pdf",
+    "page": 30,
+    "rapport_annee": 2005,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "181047767",
+      "part_pct": "30.91",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "61549257",
+      "part_pct": "10.51",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 5,
+      "primes_dt": "56799348",
+      "part_pct": "9.70",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 3,
+      "primes_dt": "46689206",
+      "part_pct": "7.97",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 6,
+      "primes_dt": "43856783",
+      "part_pct": "7.49",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 4,
+      "primes_dt": "43542713",
+      "part_pct": "7.43",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 7,
+      "primes_dt": "43365837",
+      "part_pct": "7.40",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 9,
+      "primes_dt": "32818777",
+      "part_pct": "5.60",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 8,
+      "primes_dt": "24998150",
+      "part_pct": "4.27",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "SALIM",
+      "company_id": 4,
+      "rang": 10,
+      "primes_dt": "15593559",
+      "part_pct": "2.66",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "CTAMA",
+      "company_id": 13,
+      "rang": 12,
+      "primes_dt": "11455463",
+      "part_pct": "1.96",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 13,
+      "primes_dt": "9156691",
+      "part_pct": "1.56",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MGA",
+      "libelle": "MGA",
+      "company_id": null,
+      "rang": 15,
+      "primes_dt": "5264969",
+      "part_pct": "0.90",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 14,
+      "primes_dt": "4499588",
+      "part_pct": "0.77",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "ASS. BIAT",
+      "company_id": 9,
+      "rang": 11,
+      "primes_dt": "2562934",
+      "part_pct": "0.44",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AMINA",
+      "libelle": "AMINA",
+      "company_id": null,
+      "rang": 16,
+      "primes_dt": "2145483",
+      "part_pct": "0.37",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASSURCREDIT",
+      "libelle": "ASSURCREDIT",
+      "company_id": null,
+      "rang": 17,
+      "primes_dt": "339768",
+      "part_pct": "0.06",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2004,
+    "nb_societes": 17,
+    "total_dt": "643725735",
+    "hhi": "1344",
+    "cr3_pct": "48.46",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/Rapport-2006.pdf",
+    "page": 35,
+    "rapport_annee": 2006,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "185617517",
+      "part_pct": "28.83",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "70815126",
+      "part_pct": "11.00",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 3,
+      "primes_dt": "55505921",
+      "part_pct": "8.62",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 6,
+      "primes_dt": "54369472",
+      "part_pct": "8.45",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 10,
+      "primes_dt": "52071780",
+      "part_pct": "8.09",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 4,
+      "primes_dt": "45514436",
+      "part_pct": "7.07",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 5,
+      "primes_dt": "44894580",
+      "part_pct": "6.97",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 7,
+      "primes_dt": "42177622",
+      "part_pct": "6.55",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 8,
+      "primes_dt": "29351061",
+      "part_pct": "4.56",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "SALIM",
+      "company_id": 4,
+      "rang": 11,
+      "primes_dt": "18389229",
+      "part_pct": "2.86",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "CTAMA",
+      "company_id": 13,
+      "rang": 12,
+      "primes_dt": "10725714",
+      "part_pct": "1.67",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "ASS. BIAT",
+      "company_id": 9,
+      "rang": 9,
+      "primes_dt": "10490999",
+      "part_pct": "1.63",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 13,
+      "primes_dt": "10405356",
+      "part_pct": "1.62",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 15,
+      "primes_dt": "5437896",
+      "part_pct": "0.84",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MGA",
+      "libelle": "MGA",
+      "company_id": null,
+      "rang": 14,
+      "primes_dt": "4492321",
+      "part_pct": "0.70",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AMINA",
+      "libelle": "AMINA",
+      "company_id": null,
+      "rang": 16,
+      "primes_dt": "2968966",
+      "part_pct": "0.46",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASSURCREDIT",
+      "libelle": "ASSURCREDIT",
+      "company_id": null,
+      "rang": 17,
+      "primes_dt": "497739",
+      "part_pct": "0.08",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2005,
+    "nb_societes": 17,
+    "total_dt": "712018671",
+    "hhi": "1313",
+    "cr3_pct": "47.74",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/Rapport-2006.pdf",
+    "page": 35,
+    "rapport_annee": 2006,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "202273211",
+      "part_pct": "28.41",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "75663242",
+      "part_pct": "10.63",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 3,
+      "primes_dt": "61971948",
+      "part_pct": "8.70",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 4,
+      "primes_dt": "57200491",
+      "part_pct": "8.03",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 6,
+      "primes_dt": "57153227",
+      "part_pct": "8.03",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 5,
+      "primes_dt": "56044850",
+      "part_pct": "7.87",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 7,
+      "primes_dt": "43923424",
+      "part_pct": "6.17",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 8,
+      "primes_dt": "40636611",
+      "part_pct": "5.71",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 10,
+      "primes_dt": "40191246",
+      "part_pct": "5.64",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "SALIM",
+      "company_id": 4,
+      "rang": 11,
+      "primes_dt": "23721150",
+      "part_pct": "3.33",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "ASS. BIAT",
+      "company_id": 9,
+      "rang": 9,
+      "primes_dt": "17880576",
+      "part_pct": "2.51",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "CTAMA",
+      "company_id": 13,
+      "rang": 12,
+      "primes_dt": "12745673",
+      "part_pct": "1.79",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 13,
+      "primes_dt": "9804763",
+      "part_pct": "1.38",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 15,
+      "primes_dt": "5066915",
+      "part_pct": "0.71",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MGA",
+      "libelle": "MGA",
+      "company_id": null,
+      "rang": 14,
+      "primes_dt": "4274701",
+      "part_pct": "0.60",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AMINA",
+      "libelle": "AMINA",
+      "company_id": null,
+      "rang": 16,
+      "primes_dt": "2699351",
+      "part_pct": "0.38",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASSURCREDIT",
+      "libelle": "ASSURCREDIT",
+      "company_id": null,
+      "rang": 17,
+      "primes_dt": "767292",
+      "part_pct": "0.11",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2006,
+    "nb_societes": 17,
+    "total_dt": "801139469",
+    "hhi": "1226",
+    "cr3_pct": "47.09",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/rapport2008.pdf",
+    "page": 39,
+    "rapport_annee": 2008,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "209359486",
+      "part_pct": "26.13",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "96128144",
+      "part_pct": "12.00",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 3,
+      "primes_dt": "71738695",
+      "part_pct": "8.95",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 5,
+      "primes_dt": "66460371",
+      "part_pct": "8.30",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 4,
+      "primes_dt": "60968579",
+      "part_pct": "7.61",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 7,
+      "primes_dt": "60621449",
+      "part_pct": "7.57",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 6,
+      "primes_dt": "58870722",
+      "part_pct": "7.35",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 8,
+      "primes_dt": "50352340",
+      "part_pct": "6.29",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "ASS. BIAT",
+      "company_id": 9,
+      "rang": 9,
+      "primes_dt": "29065876",
+      "part_pct": "3.63",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 10,
+      "primes_dt": "25633717",
+      "part_pct": "3.20",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "SALIM",
+      "company_id": 4,
+      "rang": 11,
+      "primes_dt": "25049974",
+      "part_pct": "3.13",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "CTAMA",
+      "company_id": 13,
+      "rang": 12,
+      "primes_dt": "17111567",
+      "part_pct": "2.14",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 14,
+      "primes_dt": "11765179",
+      "part_pct": "1.47",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MGA",
+      "libelle": "MGA",
+      "company_id": null,
+      "rang": 13,
+      "primes_dt": "7014703",
+      "part_pct": "0.88",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 15,
+      "primes_dt": "5566614",
+      "part_pct": "0.69",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AMINA",
+      "libelle": "AMINA",
+      "company_id": null,
+      "rang": 16,
+      "primes_dt": "4276802",
+      "part_pct": "0.53",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASSURCREDIT",
+      "libelle": "ASSURCREDIT",
+      "company_id": null,
+      "rang": 17,
+      "primes_dt": "1155251",
+      "part_pct": "0.14",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2007,
+    "nb_societes": 17,
+    "total_dt": "877114071",
+    "hhi": "1148",
+    "cr3_pct": "45.44",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2009.pdf",
+    "page": 39,
+    "rapport_annee": 2009,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "212268166",
+      "part_pct": "24.20",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "106457095",
+      "part_pct": "12.14",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 5,
+      "primes_dt": "79810173",
+      "part_pct": "9.10",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 3,
+      "primes_dt": "73433135",
+      "part_pct": "8.37",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 4,
+      "primes_dt": "70463431",
+      "part_pct": "8.03",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 6,
+      "primes_dt": "67984618",
+      "part_pct": "7.75",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 7,
+      "primes_dt": "64522142",
+      "part_pct": "7.36",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 8,
+      "primes_dt": "53269116",
+      "part_pct": "6.07",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "ASS. BIAT",
+      "company_id": 9,
+      "rang": 9,
+      "primes_dt": "33158293",
+      "part_pct": "3.78",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 10,
+      "primes_dt": "30694643",
+      "part_pct": "3.50",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "SALIM",
+      "company_id": 4,
+      "rang": 11,
+      "primes_dt": "23788763",
+      "part_pct": "2.71",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "CTAMA",
+      "company_id": 13,
+      "rang": 13,
+      "primes_dt": "22563270",
+      "part_pct": "2.57",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MGA",
+      "libelle": "MGA",
+      "company_id": null,
+      "rang": 12,
+      "primes_dt": "14185675",
+      "part_pct": "1.62",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 15,
+      "primes_dt": "13653607",
+      "part_pct": "1.56",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 16,
+      "primes_dt": "4980076",
+      "part_pct": "0.57",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AMINA",
+      "libelle": "AMINA",
+      "company_id": null,
+      "rang": 17,
+      "primes_dt": "4528313",
+      "part_pct": "0.52",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASSURCREDIT",
+      "libelle": "ASSURCREDIT",
+      "company_id": null,
+      "rang": 18,
+      "primes_dt": "1353555",
+      "part_pct": "0.15",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2008,
+    "nb_societes": 17,
+    "total_dt": "961920558",
+    "hhi": "1035",
+    "cr3_pct": "42.72",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2009.pdf",
+    "page": 39,
+    "rapport_annee": 2009,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "201175934",
+      "part_pct": "20.91",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "115293762",
+      "part_pct": "11.99",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 5,
+      "primes_dt": "94463827",
+      "part_pct": "9.82",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 3,
+      "primes_dt": "82384828",
+      "part_pct": "8.56",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 4,
+      "primes_dt": "78597551",
+      "part_pct": "8.17",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 6,
+      "primes_dt": "78103175",
+      "part_pct": "8.12",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 7,
+      "primes_dt": "71027794",
+      "part_pct": "7.38",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 8,
+      "primes_dt": "54599460",
+      "part_pct": "5.68",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "ASS. BIAT",
+      "company_id": 9,
+      "rang": 9,
+      "primes_dt": "49073448",
+      "part_pct": "5.10",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 10,
+      "primes_dt": "40748459",
+      "part_pct": "4.24",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "SALIM",
+      "company_id": 4,
+      "rang": 11,
+      "primes_dt": "27576236",
+      "part_pct": "2.87",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "CTAMA",
+      "company_id": 13,
+      "rang": 13,
+      "primes_dt": "23835424",
+      "part_pct": "2.48",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MGA",
+      "libelle": "MGA",
+      "company_id": null,
+      "rang": 12,
+      "primes_dt": "18108302",
+      "part_pct": "1.88",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 15,
+      "primes_dt": "13803004",
+      "part_pct": "1.43",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 16,
+      "primes_dt": "6345801",
+      "part_pct": "0.66",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AMINA",
+      "libelle": "AMINA",
+      "company_id": null,
+      "rang": 17,
+      "primes_dt": "5125193",
+      "part_pct": "0.53",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASSURCREDIT",
+      "libelle": "ASSURCREDIT",
+      "company_id": null,
+      "rang": 18,
+      "primes_dt": "1658360",
+      "part_pct": "0.17",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2009,
+    "nb_societes": 18,
+    "total_dt": "1026223383",
+    "hhi": "983",
+    "cr3_pct": "41.03",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2009.pdf",
+    "page": 39,
+    "rapport_annee": 2009,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "209613168",
+      "part_pct": "20.43",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "119637503",
+      "part_pct": "11.66",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 3,
+      "primes_dt": "91769034",
+      "part_pct": "8.94",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 4,
+      "primes_dt": "83714473",
+      "part_pct": "8.16",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 5,
+      "primes_dt": "80416958",
+      "part_pct": "7.84",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 6,
+      "primes_dt": "78610545",
+      "part_pct": "7.66",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 7,
+      "primes_dt": "78071587",
+      "part_pct": "7.61",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 8,
+      "primes_dt": "60038778",
+      "part_pct": "5.85",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "ASS. BIAT",
+      "company_id": 9,
+      "rang": 9,
+      "primes_dt": "50642154",
+      "part_pct": "4.93",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 10,
+      "primes_dt": "42622442",
+      "part_pct": "4.15",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "SALIM",
+      "company_id": 4,
+      "rang": 11,
+      "primes_dt": "33219797",
+      "part_pct": "3.24",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MGA",
+      "libelle": "MGA",
+      "company_id": null,
+      "rang": 12,
+      "primes_dt": "24157333",
+      "part_pct": "2.35",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "CTAMA",
+      "company_id": 13,
+      "rang": 13,
+      "primes_dt": "23994197",
+      "part_pct": "2.34",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA VIE",
+      "company_id": 7,
+      "rang": 14,
+      "primes_dt": "21789195",
+      "part_pct": "2.12",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 15,
+      "primes_dt": "17001481",
+      "part_pct": "1.66",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 16,
+      "primes_dt": "6177056",
+      "part_pct": "0.60",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AMINA",
+      "libelle": "AMINA",
+      "company_id": null,
+      "rang": 17,
+      "primes_dt": "2754064",
+      "part_pct": "0.27",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASSURCREDIT",
+      "libelle": "ASSURCREDIT",
+      "company_id": null,
+      "rang": 18,
+      "primes_dt": "1993618",
+      "part_pct": "0.19",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2010,
+    "nb_societes": 17,
+    "total_dt": "1120357324",
+    "hhi": "949",
+    "cr3_pct": "39.07",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2012.pdf",
+    "page": 38,
+    "rapport_annee": 2012,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "212768849",
+      "part_pct": "18.99",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "129644403",
+      "part_pct": "11.57",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 3,
+      "primes_dt": "95354049",
+      "part_pct": "8.51",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 4,
+      "primes_dt": "92591714",
+      "part_pct": "8.26",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 5,
+      "primes_dt": "90804619",
+      "part_pct": "8.10",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 7,
+      "primes_dt": "88939422",
+      "part_pct": "7.94",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 6,
+      "primes_dt": "86113625",
+      "part_pct": "7.69",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 8,
+      "primes_dt": "67273099",
+      "part_pct": "6.00",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "ASS. BIAT",
+      "company_id": 9,
+      "rang": 9,
+      "primes_dt": "60241124",
+      "part_pct": "5.38",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "GROUPE CTAMA",
+      "company_id": 13,
+      "rang": 11,
+      "primes_dt": "52239340",
+      "part_pct": "4.66",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 10,
+      "primes_dt": "48737871",
+      "part_pct": "4.35",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "SALIM",
+      "company_id": 4,
+      "rang": 12,
+      "primes_dt": "36774369",
+      "part_pct": "3.28",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA VIE",
+      "company_id": 7,
+      "rang": 13,
+      "primes_dt": "26658500",
+      "part_pct": "2.38",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 14,
+      "primes_dt": "20618523",
+      "part_pct": "1.84",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 16,
+      "primes_dt": "6363912",
+      "part_pct": "0.57",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AMINA",
+      "libelle": "AMINA",
+      "company_id": null,
+      "rang": 17,
+      "primes_dt": "2790025",
+      "part_pct": "0.25",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASSURCREDIT",
+      "libelle": "ASSURCREDIT",
+      "company_id": null,
+      "rang": 18,
+      "primes_dt": "2443880",
+      "part_pct": "0.22",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2011,
+    "nb_societes": 17,
+    "total_dt": "1177905088",
+    "hhi": "893",
+    "cr3_pct": "38.30",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUZA-RAPPORT-2013-FINI-1.pdf",
+    "page": 37,
+    "rapport_annee": 2013,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "205734995",
+      "part_pct": "17.47",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "138458278",
+      "part_pct": "11.75",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 3,
+      "primes_dt": "106997652",
+      "part_pct": "9.08",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 6,
+      "primes_dt": "101226388",
+      "part_pct": "8.59",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 5,
+      "primes_dt": "94358647",
+      "part_pct": "8.01",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 4,
+      "primes_dt": "91263256",
+      "part_pct": "7.75",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 7,
+      "primes_dt": "74835040",
+      "part_pct": "6.35",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 8,
+      "primes_dt": "69013441",
+      "part_pct": "5.86",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "ASS. BIAT",
+      "company_id": 9,
+      "rang": 9,
+      "primes_dt": "63494122",
+      "part_pct": "5.39",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 10,
+      "primes_dt": "52403752",
+      "part_pct": "4.45",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "G/CTAMA",
+      "company_id": 13,
+      "rang": 11,
+      "primes_dt": "52132005",
+      "part_pct": "4.43",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "SALIM",
+      "company_id": 4,
+      "rang": 12,
+      "primes_dt": "40532573",
+      "part_pct": "3.44",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA.VIE",
+      "company_id": 7,
+      "rang": 13,
+      "primes_dt": "29685758",
+      "part_pct": "2.52",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 14,
+      "primes_dt": "23249011",
+      "part_pct": "1.97",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE VIE",
+      "libelle": "CARTE VIE",
+      "company_id": 18,
+      "rang": 15,
+      "primes_dt": "23095922",
+      "part_pct": "1.96",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 17,
+      "primes_dt": "8203257",
+      "part_pct": "0.70",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT VIE",
+      "libelle": "GAT VIE",
+      "company_id": 19,
+      "rang": 19,
+      "primes_dt": "3220991",
+      "part_pct": "0.27",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2013,
+    "nb_societes": 20,
+    "total_dt": "1412670155",
+    "hhi": "889",
+    "cr3_pct": "38.62",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/12/FTUSA-RAPPORT-2014-1.pdf",
+    "page": 39,
+    "rapport_annee": 2014,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "259187120",
+      "part_pct": "18.35",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "154458206",
+      "part_pct": "10.93",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 3,
+      "primes_dt": "131983328",
+      "part_pct": "9.34",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 4,
+      "primes_dt": "118992401",
+      "part_pct": "8.42",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 5,
+      "primes_dt": "111356494",
+      "part_pct": "7.88",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 6,
+      "primes_dt": "109525184",
+      "part_pct": "7.75",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 8,
+      "primes_dt": "85008698",
+      "part_pct": "6.02",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 7,
+      "primes_dt": "77318010",
+      "part_pct": "5.47",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "ASS. BIAT",
+      "company_id": 9,
+      "rang": 11,
+      "primes_dt": "65598579",
+      "part_pct": "4.64",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 10,
+      "primes_dt": "63740675",
+      "part_pct": "4.51",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "G/CTAMA",
+      "company_id": 13,
+      "rang": 9,
+      "primes_dt": "59852077",
+      "part_pct": "4.24",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "SALIM",
+      "company_id": 4,
+      "rang": 12,
+      "primes_dt": "43108098",
+      "part_pct": "3.05",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA.VIE",
+      "company_id": 7,
+      "rang": 14,
+      "primes_dt": "36431454",
+      "part_pct": "2.58",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 15,
+      "primes_dt": "27552745",
+      "part_pct": "1.95",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE VIE",
+      "libelle": "CARTE VIE",
+      "company_id": 18,
+      "rang": 16,
+      "primes_dt": "27127802",
+      "part_pct": "1.92",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ATTIJARI",
+      "libelle": "ATTIJARI.ASS.",
+      "company_id": 16,
+      "rang": 13,
+      "primes_dt": "16294032",
+      "part_pct": "1.15",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 18,
+      "primes_dt": "9842640",
+      "part_pct": "0.70",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ZITOUNA TAKAFUL",
+      "libelle": "ZITOUNA .TAKAFUL",
+      "company_id": 22,
+      "rang": 17,
+      "primes_dt": "8845771",
+      "part_pct": "0.63",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT VIE",
+      "libelle": "GAT VIE",
+      "company_id": 19,
+      "rang": 19,
+      "primes_dt": "6356724",
+      "part_pct": "0.45",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AL BARAKA",
+      "libelle": "El AMANA TAKAFUL",
+      "company_id": 23,
+      "rang": 20,
+      "primes_dt": "90117",
+      "part_pct": "0.01",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2014,
+    "nb_societes": 21,
+    "total_dt": "1556068953",
+    "hhi": "852",
+    "cr3_pct": "37.18",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2017/11/FTUSA-RAPPORT-2016.pdf",
+    "page": 41,
+    "rapport_annee": 2016,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "288208060",
+      "part_pct": "18.52",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "157472765",
+      "part_pct": "10.12",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 4,
+      "primes_dt": "132926044",
+      "part_pct": "8.54",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 3,
+      "primes_dt": "123885336",
+      "part_pct": "7.96",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 5,
+      "primes_dt": "120413488",
+      "part_pct": "7.74",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 6,
+      "primes_dt": "117918061",
+      "part_pct": "7.58",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 9,
+      "primes_dt": "85597088",
+      "part_pct": "5.50",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 7,
+      "primes_dt": "81739259",
+      "part_pct": "5.25",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "G/CTAMA",
+      "company_id": 13,
+      "rang": 10,
+      "primes_dt": "73557099",
+      "part_pct": "4.73",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 11,
+      "primes_dt": "69844432",
+      "part_pct": "4.49",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "ASS. BIAT",
+      "company_id": 9,
+      "rang": 8,
+      "primes_dt": "69408657",
+      "part_pct": "4.46",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "SALIM",
+      "company_id": 4,
+      "rang": 12,
+      "primes_dt": "50125869",
+      "part_pct": "3.22",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ATTIJARI",
+      "libelle": "ATTIJARI.ASS.",
+      "company_id": 16,
+      "rang": 13,
+      "primes_dt": "40419234",
+      "part_pct": "2.60",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA.VIE",
+      "company_id": 7,
+      "rang": 15,
+      "primes_dt": "39390071",
+      "part_pct": "2.53",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 14,
+      "primes_dt": "30556834",
+      "part_pct": "1.96",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE VIE",
+      "libelle": "CARTE VIE",
+      "company_id": 18,
+      "rang": 17,
+      "primes_dt": "28075685",
+      "part_pct": "1.80",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ZITOUNA TAKAFUL",
+      "libelle": "ZITOUNA .TAKAFUL",
+      "company_id": 22,
+      "rang": 16,
+      "primes_dt": "19304035",
+      "part_pct": "1.24",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 21,
+      "primes_dt": "9635418",
+      "part_pct": "0.62",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT VIE",
+      "libelle": "GAT VIE",
+      "company_id": 19,
+      "rang": 19,
+      "primes_dt": "7798944",
+      "part_pct": "0.50",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AL BARAKA",
+      "libelle": "El AMANA TAKAFUL",
+      "company_id": 23,
+      "rang": 18,
+      "primes_dt": "5290800",
+      "part_pct": "0.34",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AT TAKAFULIA",
+      "libelle": "At-TAKAFULIA",
+      "company_id": 24,
+      "rang": 20,
+      "primes_dt": "4501774",
+      "part_pct": "0.29",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2015,
+    "nb_societes": 21,
+    "total_dt": "1678234925",
+    "hhi": "819",
+    "cr3_pct": "36.07",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2017/11/FTUSA-RAPPORT-2016.pdf",
+    "page": 41,
+    "rapport_annee": 2016,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "305541625",
+      "part_pct": "18.21",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "161646012",
+      "part_pct": "9.63",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 3,
+      "primes_dt": "138161309",
+      "part_pct": "8.23",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 4,
+      "primes_dt": "133488294",
+      "part_pct": "7.95",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 6,
+      "primes_dt": "124525778",
+      "part_pct": "7.42",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 5,
+      "primes_dt": "120811416",
+      "part_pct": "7.20",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 9,
+      "primes_dt": "91137048",
+      "part_pct": "5.43",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 7,
+      "primes_dt": "87051217",
+      "part_pct": "5.19",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "ASS. BIAT",
+      "company_id": 9,
+      "rang": 8,
+      "primes_dt": "78119923",
+      "part_pct": "4.65",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 11,
+      "primes_dt": "75251403",
+      "part_pct": "4.48",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "G/CTAMA",
+      "company_id": 13,
+      "rang": 10,
+      "primes_dt": "71673634",
+      "part_pct": "4.27",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "SALIM",
+      "company_id": 4,
+      "rang": 12,
+      "primes_dt": "61507963",
+      "part_pct": "3.67",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ATTIJARI",
+      "libelle": "ATTIJARI.ASS.",
+      "company_id": 16,
+      "rang": 13,
+      "primes_dt": "47591244",
+      "part_pct": "2.84",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA.VIE",
+      "company_id": 7,
+      "rang": 15,
+      "primes_dt": "41585333",
+      "part_pct": "2.48",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 14,
+      "primes_dt": "38563259",
+      "part_pct": "2.30",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE VIE",
+      "libelle": "CARTE VIE",
+      "company_id": 18,
+      "rang": 17,
+      "primes_dt": "29001227",
+      "part_pct": "1.73",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ZITOUNA TAKAFUL",
+      "libelle": "ZITOUNA .TAKAFUL",
+      "company_id": 22,
+      "rang": 16,
+      "primes_dt": "27256012",
+      "part_pct": "1.62",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT VIE",
+      "libelle": "GAT VIE",
+      "company_id": 19,
+      "rang": 19,
+      "primes_dt": "13429891",
+      "part_pct": "0.80",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AL BARAKA",
+      "libelle": "El AMANA TAKAFUL",
+      "company_id": 23,
+      "rang": 18,
+      "primes_dt": "12521900",
+      "part_pct": "0.75",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 21,
+      "primes_dt": "9855190",
+      "part_pct": "0.59",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AT TAKAFULIA",
+      "libelle": "At-TAKAFULIA",
+      "company_id": 24,
+      "rang": 20,
+      "primes_dt": "9515247",
+      "part_pct": "0.57",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2017,
+    "nb_societes": 21,
+    "total_dt": "2087845597",
+    "hhi": "777",
+    "cr3_pct": "34.59",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2018.pdf",
+    "page": 51,
+    "rapport_annee": 2018,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "367099800",
+      "part_pct": "17.58",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "192323692",
+      "part_pct": "9.21",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 4,
+      "primes_dt": "162675763",
+      "part_pct": "7.79",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 3,
+      "primes_dt": "161317595",
+      "part_pct": "7.73",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 6,
+      "primes_dt": "145502644",
+      "part_pct": "6.97",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 5,
+      "primes_dt": "144002948",
+      "part_pct": "6.90",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "ASS. BIAT",
+      "company_id": 9,
+      "rang": 7,
+      "primes_dt": "120528617",
+      "part_pct": "5.77",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 8,
+      "primes_dt": "102617593",
+      "part_pct": "4.91",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 9,
+      "primes_dt": "102353628",
+      "part_pct": "4.90",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 11,
+      "primes_dt": "91186621",
+      "part_pct": "4.37",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "BH Assurances",
+      "company_id": 4,
+      "rang": 10,
+      "primes_dt": "90202286",
+      "part_pct": "4.32",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "G/CTAMA",
+      "company_id": 13,
+      "rang": 12,
+      "primes_dt": "79126822",
+      "part_pct": "3.79",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ATTIJARI",
+      "libelle": "ATTIJARI.ASS.",
+      "company_id": 16,
+      "rang": 13,
+      "primes_dt": "67246105",
+      "part_pct": "3.22",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA.VIE",
+      "company_id": 7,
+      "rang": 14,
+      "primes_dt": "50275054",
+      "part_pct": "2.41",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 17,
+      "primes_dt": "45724182",
+      "part_pct": "2.19",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ZITOUNA TAKAFUL",
+      "libelle": "ZITOUNA .TAKAFUL",
+      "company_id": 22,
+      "rang": 16,
+      "primes_dt": "44540167",
+      "part_pct": "2.13",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE VIE",
+      "libelle": "CARTE VIE",
+      "company_id": 18,
+      "rang": 15,
+      "primes_dt": "40463997",
+      "part_pct": "1.94",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT VIE",
+      "libelle": "GAT VIE",
+      "company_id": 19,
+      "rang": 18,
+      "primes_dt": "26500432",
+      "part_pct": "1.27",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AL BARAKA",
+      "libelle": "El AMANA TAKAFUL",
+      "company_id": 23,
+      "rang": 19,
+      "primes_dt": "24975799",
+      "part_pct": "1.20",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AT TAKAFULIA",
+      "libelle": "At-TAKAFULIA",
+      "company_id": 24,
+      "rang": 20,
+      "primes_dt": "16422886",
+      "part_pct": "0.79",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 21,
+      "primes_dt": "12758966",
+      "part_pct": "0.61",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2019,
+    "nb_societes": 21,
+    "total_dt": "2414358113",
+    "hhi": "698",
+    "cr3_pct": "31.40",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2021-DEF.pdf",
+    "page": 34,
+    "rapport_annee": 2021,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "374867469",
+      "part_pct": "15.53",
+      "nom_lu_par_ocr": true
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "212157036",
+      "part_pct": "8.79",
+      "nom_lu_par_ocr": true
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 3,
+      "primes_dt": "170999149",
+      "part_pct": "7.08",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 4,
+      "primes_dt": "169757640",
+      "part_pct": "7.03",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 5,
+      "primes_dt": "168279338",
+      "part_pct": "6.97",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "Assurances BIAT",
+      "company_id": 9,
+      "rang": 6,
+      "primes_dt": "161182936",
+      "part_pct": "6.68",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 11,
+      "primes_dt": "127273232",
+      "part_pct": "5.27",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "G/CTAMA",
+      "company_id": 13,
+      "rang": 9,
+      "primes_dt": "121799095",
+      "part_pct": "5.04",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 7,
+      "primes_dt": "120641937",
+      "part_pct": "5.00",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 10,
+      "primes_dt": "116707458",
+      "part_pct": "4.83",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "BH Assurances",
+      "company_id": 4,
+      "rang": 8,
+      "primes_dt": "108488311",
+      "part_pct": "4.49",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ATTIJARI",
+      "libelle": "ATTIJARI Assurances",
+      "company_id": 16,
+      "rang": 12,
+      "primes_dt": "103845737",
+      "part_pct": "4.30",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 13,
+      "primes_dt": "87005567",
+      "part_pct": "3.60",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA VIE",
+      "company_id": 7,
+      "rang": 14,
+      "primes_dt": "66144458",
+      "part_pct": "2.74",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE VIE",
+      "libelle": "CARTE VIE",
+      "company_id": 18,
+      "rang": 17,
+      "primes_dt": "61834100",
+      "part_pct": "2.56",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 16,
+      "primes_dt": "60562678",
+      "part_pct": "2.51",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ZITOUNA TAKAFUL",
+      "libelle": "ZITOUNA TAKAFUL",
+      "company_id": 22,
+      "rang": 15,
+      "primes_dt": "58599978",
+      "part_pct": "2.43",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AL BARAKA",
+      "libelle": "EL AMANA TAKAFUL",
+      "company_id": 23,
+      "rang": 18,
+      "primes_dt": "50690592",
+      "part_pct": "2.10",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT VIE",
+      "libelle": "GAT VIE",
+      "company_id": 19,
+      "rang": 19,
+      "primes_dt": "31247511",
+      "part_pct": "1.29",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AT TAKAFULIA",
+      "libelle": "AT-TAKAFULIA",
+      "company_id": 24,
+      "rang": 20,
+      "primes_dt": "26491598",
+      "part_pct": "1.10",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 21,
+      "primes_dt": "15782293",
+      "part_pct": "0.65",
+      "nom_lu_par_ocr": true
+     }
+    ]
+   },
+   {
+    "annee": 2020,
+    "nb_societes": 22,
+    "total_dt": "2572083236",
+    "hhi": "660",
+    "cr3_pct": "30.05",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/09/Rapport-FTUSA-2022-1.pdf",
+    "page": 35,
+    "rapport_annee": 2022,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "361394103",
+      "part_pct": "14.05",
+      "nom_lu_par_ocr": true
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "222970298",
+      "part_pct": "8.67",
+      "nom_lu_par_ocr": true
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 4,
+      "primes_dt": "188602922",
+      "part_pct": "7.33",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 5,
+      "primes_dt": "185762427",
+      "part_pct": "7.22",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 3,
+      "primes_dt": "174279439",
+      "part_pct": "6.78",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 7,
+      "primes_dt": "144105659",
+      "part_pct": "5.60",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 8,
+      "primes_dt": "135398124",
+      "part_pct": "5.26",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 11,
+      "primes_dt": "130240050",
+      "part_pct": "5.06",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "Assurances BIAT",
+      "company_id": 9,
+      "rang": 6,
+      "primes_dt": "127746738",
+      "part_pct": "4.97",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "BH Assurances",
+      "company_id": 4,
+      "rang": 10,
+      "primes_dt": "127589461",
+      "part_pct": "4.96",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 12,
+      "primes_dt": "126761621",
+      "part_pct": "4.93",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "G/CTAMA",
+      "company_id": 13,
+      "rang": 9,
+      "primes_dt": "122844056",
+      "part_pct": "4.78",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ATTIJARI",
+      "libelle": "ATTIJARI Assurances",
+      "company_id": 16,
+      "rang": 13,
+      "primes_dt": "101028184",
+      "part_pct": "3.93",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA VIE",
+      "company_id": 7,
+      "rang": 14,
+      "primes_dt": "77268613",
+      "part_pct": "3.00",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT VIE",
+      "libelle": "GAT VIE",
+      "company_id": 19,
+      "rang": 18,
+      "primes_dt": "75798104",
+      "part_pct": "2.95",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ZITOUNA TAKAFUL",
+      "libelle": "ZITOUNA TAKAFUL",
+      "company_id": 22,
+      "rang": 16,
+      "primes_dt": "67567865",
+      "part_pct": "2.63",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE VIE",
+      "libelle": "CARTE VIE",
+      "company_id": 18,
+      "rang": 15,
+      "primes_dt": "63894460",
+      "part_pct": "2.48",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 17,
+      "primes_dt": "58426547",
+      "part_pct": "2.27",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AL BARAKA",
+      "libelle": "EL AMANA TAKAFUL",
+      "company_id": 23,
+      "rang": 19,
+      "primes_dt": "33466790",
+      "part_pct": "1.30",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AT TAKAFULIA",
+      "libelle": "AT-TAKAFULIA",
+      "company_id": 24,
+      "rang": 20,
+      "primes_dt": "29753725",
+      "part_pct": "1.16",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 21,
+      "primes_dt": "12165255",
+      "part_pct": "0.47",
+      "nom_lu_par_ocr": true
+     },
+     {
+      "cle": "LLOYD VIE",
+      "libelle": "LLOYD VIE",
+      "company_id": 20,
+      "rang": 22,
+      "primes_dt": "5018795",
+      "part_pct": "0.20",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2021,
+    "nb_societes": 22,
+    "total_dt": "2833204045",
+    "hhi": "643",
+    "cr3_pct": "28.94",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/09/Rapport-FTUSA-2022-1.pdf",
+    "page": 35,
+    "rapport_annee": 2022,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "368161657",
+      "part_pct": "12.99",
+      "nom_lu_par_ocr": true
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 2,
+      "primes_dt": "233346338",
+      "part_pct": "8.24",
+      "nom_lu_par_ocr": true
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 3,
+      "primes_dt": "218434683",
+      "part_pct": "7.71",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 4,
+      "primes_dt": "202499147",
+      "part_pct": "7.15",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 5,
+      "primes_dt": "187233277",
+      "part_pct": "6.61",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "Assurances BIAT",
+      "company_id": 9,
+      "rang": 6,
+      "primes_dt": "171427247",
+      "part_pct": "6.05",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "AMI",
+      "company_id": 8,
+      "rang": 7,
+      "primes_dt": "151860148",
+      "part_pct": "5.36",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 8,
+      "primes_dt": "147529521",
+      "part_pct": "5.21",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "G/CTAMA",
+      "company_id": 13,
+      "rang": 9,
+      "primes_dt": "144937948",
+      "part_pct": "5.12",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "BH Assurances",
+      "company_id": 4,
+      "rang": 10,
+      "primes_dt": "144388508",
+      "part_pct": "5.10",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 11,
+      "primes_dt": "142896959",
+      "part_pct": "5.04",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 12,
+      "primes_dt": "133089821",
+      "part_pct": "4.70",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ATTIJARI",
+      "libelle": "ATTIJARI Assurances",
+      "company_id": 16,
+      "rang": 13,
+      "primes_dt": "132022197",
+      "part_pct": "4.66",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA VIE",
+      "company_id": 7,
+      "rang": 14,
+      "primes_dt": "91754145",
+      "part_pct": "3.24",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE VIE",
+      "libelle": "CARTE VIE",
+      "company_id": 18,
+      "rang": 15,
+      "primes_dt": "81249898",
+      "part_pct": "2.87",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ZITOUNA TAKAFUL",
+      "libelle": "ZITOUNA TAKAFUL",
+      "company_id": 22,
+      "rang": 16,
+      "primes_dt": "80589246",
+      "part_pct": "2.84",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 17,
+      "primes_dt": "66071548",
+      "part_pct": "2.33",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT VIE",
+      "libelle": "GAT VIE",
+      "company_id": 19,
+      "rang": 18,
+      "primes_dt": "43627512",
+      "part_pct": "1.54",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AL BARAKA",
+      "libelle": "EL AMANA TAKAFUL",
+      "company_id": 23,
+      "rang": 19,
+      "primes_dt": "36924723",
+      "part_pct": "1.30",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AT TAKAFULIA",
+      "libelle": "AT-TAKAFULIA",
+      "company_id": 24,
+      "rang": 20,
+      "primes_dt": "34786387",
+      "part_pct": "1.23",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 21,
+      "primes_dt": "13966819",
+      "part_pct": "0.49",
+      "nom_lu_par_ocr": true
+     },
+     {
+      "cle": "LLOYD VIE",
+      "libelle": "LLOYD VIE",
+      "company_id": 20,
+      "rang": 22,
+      "primes_dt": "6406316",
+      "part_pct": "0.23",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2022,
+    "nb_societes": 22,
+    "total_dt": "3184954680",
+    "hhi": "628",
+    "cr3_pct": "27.47",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/01/Rapport-FTUSA2024-version-finale.pdf",
+    "page": 34,
+    "rapport_annee": 2024,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "386270718",
+      "part_pct": "12.13",
+      "nom_lu_par_ocr": true
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 3,
+      "primes_dt": "252757720",
+      "part_pct": "7.94",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 6,
+      "primes_dt": "236035315",
+      "part_pct": "7.41",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 5,
+      "primes_dt": "235044306",
+      "part_pct": "7.38",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 4,
+      "primes_dt": "226050573",
+      "part_pct": "7.10",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "Assurances BIAT",
+      "company_id": 9,
+      "rang": 2,
+      "primes_dt": "206306270",
+      "part_pct": "6.48",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "BNA Assurances",
+      "company_id": 8,
+      "rang": 11,
+      "primes_dt": "189754243",
+      "part_pct": "5.96",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 8,
+      "primes_dt": "164672771",
+      "part_pct": "5.17",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "G/CTAMA",
+      "company_id": 13,
+      "rang": 9,
+      "primes_dt": "164008817",
+      "part_pct": "5.15",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "BH Assurances",
+      "company_id": 4,
+      "rang": 10,
+      "primes_dt": "161649621",
+      "part_pct": "5.08",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 7,
+      "primes_dt": "159271851",
+      "part_pct": "5.00",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 12,
+      "primes_dt": "146242276",
+      "part_pct": "4.59",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ATTIJARI",
+      "libelle": "ATTIJARI Assurances",
+      "company_id": 16,
+      "rang": 13,
+      "primes_dt": "112230707",
+      "part_pct": "3.52",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA VIE",
+      "company_id": 7,
+      "rang": 14,
+      "primes_dt": "103333424",
+      "part_pct": "3.24",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE VIE",
+      "libelle": "CARTE VIE",
+      "company_id": 18,
+      "rang": 17,
+      "primes_dt": "100617881",
+      "part_pct": "3.16",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ZITOUNA TAKAFUL",
+      "libelle": "ZITOUNA TAKAFUL",
+      "company_id": 22,
+      "rang": 15,
+      "primes_dt": "95777798",
+      "part_pct": "3.01",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 16,
+      "primes_dt": "83062854",
+      "part_pct": "2.61",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT VIE",
+      "libelle": "GAT VIE",
+      "company_id": 19,
+      "rang": 18,
+      "primes_dt": "53897856",
+      "part_pct": "1.69",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AL BARAKA",
+      "libelle": "EL AMANA TAKAFUL",
+      "company_id": 23,
+      "rang": 20,
+      "primes_dt": "47158841",
+      "part_pct": "1.48",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AT TAKAFULIA",
+      "libelle": "AT- TAKAFULIA",
+      "company_id": 24,
+      "rang": 19,
+      "primes_dt": "38583561",
+      "part_pct": "1.21",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 23,
+      "primes_dt": "13805711",
+      "part_pct": "0.43",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD VIE",
+      "libelle": "LLOYD VIE",
+      "company_id": 20,
+      "rang": 22,
+      "primes_dt": "8421566",
+      "part_pct": "0.26",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2023,
+    "nb_societes": 23,
+    "total_dt": "3445888426",
+    "hhi": "616",
+    "cr3_pct": "26.59",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "page": 34,
+    "rapport_annee": 2025,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "388870732",
+      "part_pct": "11.29",
+      "nom_lu_par_ocr": true
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 4,
+      "primes_dt": "263760931",
+      "part_pct": "7.65",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 5,
+      "primes_dt": "263638651",
+      "part_pct": "7.65",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 3,
+      "primes_dt": "249971964",
+      "part_pct": "7.25",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "Assurances BIAT",
+      "company_id": 9,
+      "rang": 2,
+      "primes_dt": "243643350",
+      "part_pct": "7.07",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 6,
+      "primes_dt": "238917382",
+      "part_pct": "6.93",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 7,
+      "primes_dt": "196724659",
+      "part_pct": "5.71",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 9,
+      "primes_dt": "190952546",
+      "part_pct": "5.54",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "G/CTAMA",
+      "company_id": 13,
+      "rang": 8,
+      "primes_dt": "187709626",
+      "part_pct": "5.45",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "BH Assurances",
+      "company_id": 4,
+      "rang": 10,
+      "primes_dt": "176569645",
+      "part_pct": "5.12",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "BNA Assurances",
+      "company_id": 8,
+      "rang": 12,
+      "primes_dt": "167680984",
+      "part_pct": "4.87",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 11,
+      "primes_dt": "159654080",
+      "part_pct": "4.63",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ATTIJARI",
+      "libelle": "ATTIJARI Assurances",
+      "company_id": 16,
+      "rang": 13,
+      "primes_dt": "133936267",
+      "part_pct": "3.89",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA VIE",
+      "company_id": 7,
+      "rang": 15,
+      "primes_dt": "111592669",
+      "part_pct": "3.24",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ZITOUNA TAKAFUL",
+      "libelle": "ZITOUNA TAKAFUL",
+      "company_id": 22,
+      "rang": 14,
+      "primes_dt": "103475993",
+      "part_pct": "3.00",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 16,
+      "primes_dt": "94739323",
+      "part_pct": "2.75",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE VIE",
+      "libelle": "CARTE VIE",
+      "company_id": 18,
+      "rang": 17,
+      "primes_dt": "90815718",
+      "part_pct": "2.64",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT VIE",
+      "libelle": "GAT VIE",
+      "company_id": 19,
+      "rang": 18,
+      "primes_dt": "58703594",
+      "part_pct": "1.70",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AT TAKAFULIA",
+      "libelle": "AT-TAKAFULIA",
+      "company_id": 24,
+      "rang": 20,
+      "primes_dt": "51130773",
+      "part_pct": "1.48",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AL BARAKA",
+      "libelle": "AL BARAKA ASS.",
+      "company_id": 23,
+      "rang": 19,
+      "primes_dt": "50207415",
+      "part_pct": "1.46",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 22,
+      "primes_dt": "12823217",
+      "part_pct": "0.37",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD VIE",
+      "libelle": "LLOYD VIE",
+      "company_id": 20,
+      "rang": 21,
+      "primes_dt": "10368381",
+      "part_pct": "0.30",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "UIB",
+      "libelle": "UIB Assurances",
+      "company_id": 21,
+      "rang": 23,
+      "primes_dt": "526",
+      "part_pct": "0.00",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2024,
+    "nb_societes": 23,
+    "total_dt": "3819632343",
+    "hhi": "593",
+    "cr3_pct": "25.69",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "page": 34,
+    "rapport_annee": 2025,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "431209545",
+      "part_pct": "11.29",
+      "nom_lu_par_ocr": true
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "Assurances BIAT",
+      "company_id": 9,
+      "rang": 2,
+      "primes_dt": "279570917",
+      "part_pct": "7.32",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 5,
+      "primes_dt": "270631794",
+      "part_pct": "7.09",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 3,
+      "primes_dt": "268629716",
+      "part_pct": "7.03",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 4,
+      "primes_dt": "259771391",
+      "part_pct": "6.80",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 6,
+      "primes_dt": "253411100",
+      "part_pct": "6.63",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 7,
+      "primes_dt": "216433741",
+      "part_pct": "5.67",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 9,
+      "primes_dt": "209496752",
+      "part_pct": "5.48",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "G/CTAMA",
+      "company_id": 13,
+      "rang": 8,
+      "primes_dt": "207098344",
+      "part_pct": "5.42",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "BH Assurances",
+      "company_id": 4,
+      "rang": 10,
+      "primes_dt": "199622813",
+      "part_pct": "5.23",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "BNA Assurances",
+      "company_id": 8,
+      "rang": 12,
+      "primes_dt": "174131449",
+      "part_pct": "4.56",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 11,
+      "primes_dt": "173703726",
+      "part_pct": "4.55",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ATTIJARI",
+      "libelle": "ATTIJARI Assurances",
+      "company_id": 16,
+      "rang": 13,
+      "primes_dt": "142364241",
+      "part_pct": "3.73",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA VIE",
+      "company_id": 7,
+      "rang": 15,
+      "primes_dt": "128371243",
+      "part_pct": "3.36",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ZITOUNA TAKAFUL",
+      "libelle": "ZITOUNA TAKAFUL",
+      "company_id": 22,
+      "rang": 14,
+      "primes_dt": "126086002",
+      "part_pct": "3.30",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 16,
+      "primes_dt": "112349958",
+      "part_pct": "2.94",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE VIE",
+      "libelle": "CARTE VIE",
+      "company_id": 18,
+      "rang": 17,
+      "primes_dt": "92326571",
+      "part_pct": "2.42",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT VIE",
+      "libelle": "GAT VIE",
+      "company_id": 19,
+      "rang": 18,
+      "primes_dt": "72354649",
+      "part_pct": "1.89",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AT TAKAFULIA",
+      "libelle": "AT-TAKAFULIA",
+      "company_id": 24,
+      "rang": 20,
+      "primes_dt": "69107409",
+      "part_pct": "1.81",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AL BARAKA",
+      "libelle": "AL BARAKA ASS.",
+      "company_id": 23,
+      "rang": 19,
+      "primes_dt": "57733324",
+      "part_pct": "1.51",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "UIB",
+      "libelle": "UIB Assurances",
+      "company_id": 21,
+      "rang": 23,
+      "primes_dt": "39016229",
+      "part_pct": "1.02",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD VIE",
+      "libelle": "LLOYD VIE",
+      "company_id": 20,
+      "rang": 21,
+      "primes_dt": "22783185",
+      "part_pct": "0.60",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 22,
+      "primes_dt": "13428244",
+      "part_pct": "0.35",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   },
+   {
+    "annee": 2025,
+    "nb_societes": 23,
+    "total_dt": "4242597614",
+    "hhi": "591",
+    "cr3_pct": "25.81",
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "page": 34,
+    "rapport_annee": 2025,
+    "societes": [
+     {
+      "cle": "STAR",
+      "libelle": "STAR",
+      "company_id": 5,
+      "rang": 1,
+      "primes_dt": "482755066",
+      "part_pct": "11.38",
+      "nom_lu_par_ocr": true
+     },
+     {
+      "cle": "BIAT",
+      "libelle": "Assurances BIAT",
+      "company_id": 9,
+      "rang": 2,
+      "primes_dt": "318181523",
+      "part_pct": "7.50",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA",
+      "libelle": "MAGHREBIA",
+      "company_id": 2,
+      "rang": 3,
+      "primes_dt": "294047649",
+      "part_pct": "6.93",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT",
+      "libelle": "GAT",
+      "company_id": 10,
+      "rang": 4,
+      "primes_dt": "289904137",
+      "part_pct": "6.83",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COMAR",
+      "libelle": "COMAR",
+      "company_id": 11,
+      "rang": 5,
+      "primes_dt": "282257692",
+      "part_pct": "6.65",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ASTREE",
+      "libelle": "ASTREE",
+      "company_id": 1,
+      "rang": 6,
+      "primes_dt": "277714869",
+      "part_pct": "6.55",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD TUNISIEN",
+      "libelle": "LLOYD",
+      "company_id": 12,
+      "rang": 7,
+      "primes_dt": "246778822",
+      "part_pct": "5.82",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CTAMA",
+      "libelle": "G/CTAMA",
+      "company_id": 13,
+      "rang": 8,
+      "primes_dt": "234039851",
+      "part_pct": "5.52",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAE",
+      "libelle": "MAE",
+      "company_id": 14,
+      "rang": 9,
+      "primes_dt": "215884805",
+      "part_pct": "5.09",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BH",
+      "libelle": "BH Assurances",
+      "company_id": 4,
+      "rang": 10,
+      "primes_dt": "208711288",
+      "part_pct": "4.92",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE",
+      "libelle": "CARTE",
+      "company_id": 15,
+      "rang": 11,
+      "primes_dt": "190616101",
+      "part_pct": "4.49",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "BNA",
+      "libelle": "BNA Assurances",
+      "company_id": 8,
+      "rang": 12,
+      "primes_dt": "190026686",
+      "part_pct": "4.48",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ATTIJARI",
+      "libelle": "ATTIJARI Assurances",
+      "company_id": 16,
+      "rang": 13,
+      "primes_dt": "168582816",
+      "part_pct": "3.97",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "ZITOUNA TAKAFUL",
+      "libelle": "ZITOUNA TAKAFUL",
+      "company_id": 22,
+      "rang": 14,
+      "primes_dt": "157157631",
+      "part_pct": "3.70",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "MAGHREBIA VIE",
+      "libelle": "MAGHREBIA VIE",
+      "company_id": 7,
+      "rang": 15,
+      "primes_dt": "143039441",
+      "part_pct": "3.37",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "HAYETT",
+      "libelle": "HAYETT",
+      "company_id": 17,
+      "rang": 16,
+      "primes_dt": "134206304",
+      "part_pct": "3.16",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "CARTE VIE",
+      "libelle": "CARTE VIE",
+      "company_id": 18,
+      "rang": 17,
+      "primes_dt": "101619682",
+      "part_pct": "2.40",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "GAT VIE",
+      "libelle": "GAT VIE",
+      "company_id": 19,
+      "rang": 18,
+      "primes_dt": "89649225",
+      "part_pct": "2.11",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AL BARAKA",
+      "libelle": "AL BARAKA ASS.",
+      "company_id": 23,
+      "rang": 19,
+      "primes_dt": "76250493",
+      "part_pct": "1.80",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "AT TAKAFULIA",
+      "libelle": "AT-TAKAFULIA",
+      "company_id": 24,
+      "rang": 20,
+      "primes_dt": "75005931",
+      "part_pct": "1.77",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "LLOYD VIE",
+      "libelle": "LLOYD VIE",
+      "company_id": 20,
+      "rang": 21,
+      "primes_dt": "41165714",
+      "part_pct": "0.97",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "COTUNACE",
+      "libelle": "COTUNACE",
+      "company_id": 25,
+      "rang": 22,
+      "primes_dt": "14579683",
+      "part_pct": "0.34",
+      "nom_lu_par_ocr": false
+     },
+     {
+      "cle": "UIB",
+      "libelle": "UIB Assurances",
+      "company_id": 21,
+      "rang": 23,
+      "primes_dt": "10422205",
+      "part_pct": "0.25",
+      "nom_lu_par_ocr": false
+     }
+    ]
+   }
+  ],
+  "annees_non_controlees": [
+   2012,
+   2016,
+   2018
+  ],
+  "rapports": [
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-2005.pdf",
+    "rapport_annee": 2005,
+    "annees_parts": [
+     2003,
+     2004,
+     2005
+    ],
+    "message": null
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/Rapport-2006.pdf",
+    "rapport_annee": 2006,
+    "annees_parts": [
+     2004,
+     2005,
+     2006
+    ],
+    "message": null
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport2007.pdf",
+    "rapport_annee": 2007,
+    "annees_parts": [],
+    "message": "tableau des primes par société introuvable"
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/rapport2008.pdf",
+    "rapport_annee": 2008,
+    "annees_parts": [
+     2006,
+     2008
+    ],
+    "message": "2007 : somme des sociétés 877 114 071 ≠ total publié"
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2009.pdf",
+    "rapport_annee": 2009,
+    "annees_parts": [
+     2007,
+     2008,
+     2009
+    ],
+    "message": null
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2010-version-final.pdf",
+    "rapport_annee": 2010,
+    "annees_parts": [],
+    "message": "tableau des primes par société introuvable"
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2012.pdf",
+    "rapport_annee": 2012,
+    "annees_parts": [
+     2010,
+     2011
+    ],
+    "message": "2012 : somme des sociétés 1 285 768 774 ≠ total publié"
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUZA-RAPPORT-2013-FINI-1.pdf",
+    "rapport_annee": 2013,
+    "annees_parts": [
+     2011,
+     2013
+    ],
+    "message": "2012 : somme des sociétés 1 285 768 774 ≠ total publié"
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2015/12/FTUSA-RAPPORT-2014-1.pdf",
+    "rapport_annee": 2014,
+    "annees_parts": [
+     2013,
+     2014
+    ],
+    "message": "2012 : somme des sociétés 1 285 768 774 ≠ total publié"
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2016/11/FTUSA-RAPPORT-2015-fini.pdf",
+    "rapport_annee": 2015,
+    "annees_parts": [
+     2014,
+     2015
+    ],
+    "message": "2013 : somme des sociétés 1 153 670 155 ≠ total publié"
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2017/11/FTUSA-RAPPORT-2016.pdf",
+    "rapport_annee": 2016,
+    "annees_parts": [
+     2014,
+     2015
+    ],
+    "message": "2016 : somme des sociétés 1 857 026 616 ≠ total publié"
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2018.pdf",
+    "rapport_annee": 2018,
+    "annees_parts": [
+     2017
+    ],
+    "message": "2016 : somme des sociétés 1 855 800 761 ≠ total publié; 2018 : somme des sociétés 2 251 448 650 ≠ total publié"
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2019.pdf",
+    "rapport_annee": 2019,
+    "annees_parts": [],
+    "message": "rangs incomplets (1 société(s) sans nom lisible)"
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2022/04/Rapport-FTUSA-2020.pdf",
+    "rapport_annee": 2020,
+    "annees_parts": [],
+    "message": "rangs non consécutifs"
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2021-DEF.pdf",
+    "rapport_annee": 2021,
+    "annees_parts": [
+     2019,
+     2020,
+     2021
+    ],
+    "message": null
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2023/09/Rapport-FTUSA-2022-1.pdf",
+    "rapport_annee": 2022,
+    "annees_parts": [
+     2020,
+     2021,
+     2022
+    ],
+    "message": null
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/03/Rapport-annuel-2023.pdf",
+    "rapport_annee": 2023,
+    "annees_parts": [
+     2022,
+     2023
+    ],
+    "message": "2021 : somme des sociétés 2 833 205 645 ≠ total publié"
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/01/Rapport-FTUSA2024-version-finale.pdf",
+    "rapport_annee": 2024,
+    "annees_parts": [
+     2022,
+     2023,
+     2024
+    ],
+    "message": null
+   },
+   {
+    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "rapport_annee": 2025,
+    "annees_parts": [
+     2023,
+     2024,
+     2025
+    ],
+    "message": null
+   }
+  ]
  }
 }

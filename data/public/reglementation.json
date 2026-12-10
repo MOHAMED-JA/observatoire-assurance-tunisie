@@ -1,5 +1,5 @@
 {
- "date_export": "2026-12-10T20:50:26+00:00",
+ "date_export": "2026-12-10T22:16:28+00:00",
  "themes": {
   "code_assurances": {
    "fr": "Code des assurances",
@@ -75,6 +75,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=28&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 381,
      "nb_articles": 617,
      "nb_caracteres": 308605,
@@ -239,6 +240,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=28&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 391,
      "nb_articles": 553,
      "nb_caracteres": 418728,
@@ -600,6 +602,7 @@
      "page": "https://www.transport.tn/ar/maritime/reglement",
      "lisible": false,
      "motif": "police",
+     "ocr": false,
      "pages": 131,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -618,6 +621,7 @@
      "page": "https://www.transport.tn/fr/maritime/reglement",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 145,
      "nb_articles": 424,
      "nb_caracteres": 228158,
@@ -694,6 +698,7 @@
      "page": "https://jibaya.tn/ar/docs/code-de-lirpp-et-is-2026/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 126,
      "nb_articles": 95,
      "nb_caracteres": 230438,
@@ -1054,7 +1059,7 @@
        "numero": 1
       }
      ],
-     "date_collecte": "2026-12-08T00:29:18Z",
+     "date_collecte": "2026-12-10T22:15:05Z",
      "fichier": "textes/code-irpp-is.ar.json"
     },
     "fr": {
@@ -1063,6 +1068,7 @@
      "page": "https://jibaya.tn/docs/code-de-lirpp-et-is-2026/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 125,
      "nb_articles": 96,
      "nb_caracteres": 296873,
@@ -1418,7 +1424,7 @@
        "numero": 17
       }
      ],
-     "date_collecte": "2026-12-08T00:29:01Z",
+     "date_collecte": "2026-12-10T22:14:50Z",
      "fichier": "textes/code-irpp-is.fr.json"
     }
    },
@@ -1443,8 +1449,9 @@
      "url": "https://drive.google.com/file/d/1tHvA-aGxCv4M_aiSmxGtOp4-zn6p-5Do/view?usp=sharing",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
      "lisible": false,
-     "motif": "scan",
-     "pages": 26,
+     "motif": "erreur",
+     "ocr": false,
+     "pages": 0,
      "nb_articles": 0,
      "nb_caracteres": 0,
      "version": {
@@ -1453,7 +1460,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:38Z",
+     "date_collecte": "2026-12-10T21:30:16Z",
      "fichier": null
     },
     "fr": {
@@ -1461,8 +1468,9 @@
      "url": "https://drive.google.com/file/d/1tHvA-aGxCv4M_aiSmxGtOp4-zn6p-5Do/view?usp=drive_link",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": false,
-     "motif": "scan",
-     "pages": 26,
+     "motif": "erreur",
+     "ocr": false,
+     "pages": 0,
      "nb_articles": 0,
      "nb_caracteres": 0,
      "version": {
@@ -1471,7 +1479,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:26Z",
+     "date_collecte": "2026-12-10T21:17:13Z",
      "fichier": null
     }
    },
@@ -1495,71 +1503,86 @@
      "source_id": "cga_reglementation",
      "url": "https://drive.google.com/file/d/1D9fjaSk89qGUlvx32_d7cqeF9Tym6PAX/view?usp=drive_link",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 3,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 10,
+     "nb_caracteres": 4249,
      "version": {
       "annee": 2025,
       "date": "2025-06-05",
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:38Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:27:00Z",
+     "fichier": "textes/reglement-2025-2.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
      "url": "https://drive.google.com/file/d/1gJky4wC1A11hbri28dN4sGA6825NSSFz/view?usp=sharing",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 3,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 10,
+     "nb_caracteres": 5503,
      "version": {
-      "annee": 2025,
-      "date": "2025-06-05",
-      "base": "texte"
+      "annee": 2008,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:25Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      }
+     ],
+     "date_collecte": "2026-12-10T21:14:49Z",
+     "fichier": "textes/reglement-2025-2.fr.json"
     }
    },
    "doublons": []
   },
   {
-   "slug": "reglement-2025-3",
-   "cle": "reglement:2025:3",
+   "slug": "reglement-2025-3-art1",
+   "cle": "reglement:2025:3:art1",
    "type": "reglement",
    "numero": 3,
    "annee": 2025,
-   "date": "2025-06-13",
+   "date": null,
    "code": null,
    "theme": "cga",
    "titres": {
-    "fr": "Règlement N°03/2025 du 13 Juin 2025"
+    "ar": "Règlement N°03/2025 du 13 Juin 2025"
    },
    "versions": {
-    "fr": {
+    "ar": {
      "source_id": "cga_reglementation",
      "url": "https://drive.google.com/file/d/1LWPvXZZV2xTVNi-ffUBqOFTDKwCmWZN9/view?usp=drive_link",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 5,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 7,
+     "nb_caracteres": 5627,
      "version": {
-      "annee": 2025,
-      "date": "2025-06-13",
-      "base": "texte"
+      "annee": 2005,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:25Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 87
+      }
+     ],
+     "date_collecte": "2026-12-10T21:14:36Z",
+     "fichier": "textes/reglement-2025-3-art1.ar.json"
     }
    },
    "doublons": []
@@ -1583,6 +1606,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 2,
      "nb_articles": 6,
      "nb_caracteres": 2699,
@@ -1617,8 +1641,9 @@
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/reglement_CGA_n___2023-01_2023-version-arabe.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
      "lisible": false,
-     "motif": "police",
-     "pages": 9,
+     "motif": "erreur",
+     "ocr": false,
+     "pages": 0,
      "nb_articles": 0,
      "nb_caracteres": 0,
      "version": {
@@ -1627,7 +1652,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:39Z",
+     "date_collecte": "2026-12-10T21:32:19Z",
      "fichier": null
     },
     "fr": {
@@ -1636,6 +1661,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 8,
      "nb_articles": 8,
      "nb_caracteres": 8788,
@@ -1670,6 +1696,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 6,
      "nb_articles": 5,
      "nb_caracteres": 7991,
@@ -1705,6 +1732,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 1,
      "nb_articles": 3,
      "nb_caracteres": 2549,
@@ -1723,6 +1751,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 1,
      "nb_articles": 3,
      "nb_caracteres": 3483,
@@ -1769,6 +1798,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 2,
      "nb_articles": 6,
      "nb_caracteres": 1647,
@@ -1787,6 +1817,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 3,
      "nb_articles": 4,
      "nb_caracteres": 2325,
@@ -1821,6 +1852,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 4,
      "nb_articles": 7,
      "nb_caracteres": 7254,
@@ -1853,19 +1885,26 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Reglement_n1-2022-_certains_aspects_du_comportement_financier_et_comptable_des_institutions_d_assurance_Takaful.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 4,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 7,
+     "nb_caracteres": 5337,
      "version": {
-      "annee": 2022,
-      "date": "2022-06-24",
-      "base": "texte"
+      "annee": 2014,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:39Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2014,
+       "numero": 47
+      }
+     ],
+     "date_collecte": "2026-12-10T21:36:36Z",
+     "fichier": "textes/reglement-2022-1.ar.json"
     }
    },
    "doublons": []
@@ -1889,8 +1928,9 @@
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Reglement_02-2022-Arabe.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
      "lisible": false,
-     "motif": "police",
-     "pages": 3,
+     "motif": "erreur",
+     "ocr": false,
+     "pages": 0,
      "nb_articles": 0,
      "nb_caracteres": 0,
      "version": {
@@ -1899,26 +1939,38 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:39Z",
+     "date_collecte": "2026-12-10T21:34:29Z",
      "fichier": null
     },
     "fr": {
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Reglement_n1-2021_obligations_de_reporting-FR.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 13,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 12,
+     "nb_caracteres": 22585,
      "version": {
-      "annee": 2022,
-      "date": "2022-06-24",
-      "base": "texte"
+      "annee": 2008,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:26Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1996,
+       "numero": 112
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      }
+     ],
+     "date_collecte": "2026-12-10T21:17:46Z",
+     "fichier": "textes/reglement-2022-2.fr.json"
     }
    },
    "doublons": []
@@ -1942,6 +1994,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 3,
      "nb_articles": 7,
      "nb_caracteres": 5256,
@@ -1988,6 +2041,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 6,
      "nb_articles": 12,
      "nb_caracteres": 9058,
@@ -2006,6 +2060,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 8,
      "nb_articles": 7,
      "nb_caracteres": 12682,
@@ -2039,37 +2094,39 @@
      "source_id": "cga_reglementation",
      "url": "https://drive.google.com/file/d/1VRlH4aVyf28mx5TP0AR7W4r4s-fLB4hK/view?usp=sharing",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 4,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 7,
+     "nb_caracteres": 5867,
      "version": {
       "annee": 2021,
       "date": "2025-06-05",
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:38Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:27:15Z",
+     "fichier": "textes/avenant-2021-1.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
      "url": "https://drive.google.com/file/d/16jwXow3NI-jzFUcwxqWhOgClXMk5FjHm/view?usp=drive_link",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 3,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 7,
+     "nb_caracteres": 7887,
      "version": {
       "annee": 2021,
       "date": "2025-06-05",
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:25Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:15:05Z",
+     "fichier": "textes/avenant-2021-1.fr.json"
     }
    },
    "doublons": []
@@ -2092,37 +2149,61 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Decision_n_01-2021_du_1er_decembre_2021_AR.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 4,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 8,
+     "nb_caracteres": 5343,
      "version": {
-      "annee": 2021,
+      "annee": 2008,
       "date": null,
-      "base": "texte"
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:39Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1996,
+       "numero": 112
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      }
+     ],
+     "date_collecte": "2026-12-10T21:36:48Z",
+     "fichier": "textes/decision-2021-1.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Decision_n_01-2021_du_1er_decembre_2021_FR.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 5,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 9,
+     "nb_caracteres": 7347,
      "version": {
-      "annee": 2021,
-      "date": "2021-12-01",
-      "base": "texte"
+      "annee": 2008,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:27Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1996,
+       "numero": 112
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      }
+     ],
+     "date_collecte": "2026-12-10T21:18:34Z",
+     "fichier": "textes/decision-2021-1.fr.json"
     }
    },
    "doublons": []
@@ -2145,37 +2226,56 @@
      "source_id": "cga_reglementation",
      "url": "https://drive.google.com/file/d/1TawWDbm-BsCiWH5YNGKXmsh7qEUY0dTb/view?usp=drive_link",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 12,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 7,
+     "nb_caracteres": 17845,
      "version": {
-      "annee": 2021,
-      "date": "2022-02-11",
-      "base": "texte"
+      "annee": 2008,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:39Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      }
+     ],
+     "date_collecte": "2026-12-10T21:37:32Z",
+     "fichier": "textes/reglement-2021-1.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
      "url": "https://drive.google.com/file/d/1SlcIr12rd9mh8od3H6ABi-YMpxoV5CyD/view?usp=drive_link",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 14,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 11,
+     "nb_caracteres": 24422,
      "version": {
-      "annee": 2021,
-      "date": "2022-02-11",
-      "base": "texte"
+      "annee": 2008,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:27Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1996,
+       "numero": 112
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      }
+     ],
+     "date_collecte": "2026-12-10T21:26:47Z",
+     "fichier": "textes/reglement-2021-1.fr.json"
     }
    },
    "doublons": []
@@ -2200,6 +2300,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 1,
      "nb_articles": 0,
      "nb_caracteres": 1104,
@@ -2218,6 +2319,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 1,
      "nb_articles": 0,
      "nb_caracteres": 1737,
@@ -2251,19 +2353,20 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Reglement_IFRS_2020.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 6,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 10,
+     "nb_caracteres": 6525,
      "version": {
       "annee": 2020,
       "date": "2020-06-19",
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:40Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:37:45Z",
+     "fichier": "textes/decision-2020-1.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
@@ -2271,6 +2374,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 4,
      "nb_articles": 10,
      "nb_caracteres": 9205,
@@ -2303,19 +2407,46 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Decret_N419__2019_Arabe.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=222&L=1",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 9,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 14,
+     "nb_caracteres": 31845,
      "version": {
       "annee": 2019,
-      "date": "2019-05-17",
-      "base": "texte"
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:54:22Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "decret",
+       "annee": 1992,
+       "numero": 1551
+      },
+      {
+       "type": "decret",
+       "annee": 2015,
+       "numero": 1777
+      },
+      {
+       "type": "loi",
+       "annee": 2019,
+       "numero": 9
+      },
+      {
+       "type": "decret",
+       "annee": 2019,
+       "numero": 419
+      },
+      {
+       "type": "decret",
+       "annee": 2019,
+       "numero": 420
+      }
+     ],
+     "date_collecte": "2026-12-10T21:52:22Z",
+     "fichier": "textes/decret-2019-419.ar.json"
     }
    },
    "doublons": []
@@ -2337,53 +2468,71 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Decret2019_54Arabe.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=222&L=1",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 1,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 4,
+     "nb_caracteres": 2494,
      "version": {
       "annee": 2019,
       "date": "2019-01-21",
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:54:22Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:52:28Z",
+     "fichier": "textes/decret-2019-54.ar.json"
     }
    },
    "doublons": []
   },
   {
-   "slug": "reglement-2019-08-28",
-   "cle": "reglement:2019-08-28",
-   "type": "reglement",
-   "numero": null,
+   "slug": "note-de-precision-sur-la-mise-en-oeuvre-des-mesure-1496b4",
+   "cle": null,
+   "type": "loi",
+   "numero": 9,
    "annee": 2019,
-   "date": "2019-08-28",
+   "date": "2019-01-23",
    "code": null,
    "theme": "lbaft",
    "titres": {
-    "fr": "REGLEMENT N° 2 du 28 août 2019 relatif aux mesures de vigilance requises en matière de Lutte contre le Blanchiment d'Argent (BA) le Financement du Terrorisme (FT) et de la prolifération des armes dans le secteur des assurances et son avenant du 27 juin 2025."
+    "fr": "Note de précision sur la mise en oeuvre des mesures de gel des avoirs dans le secteur des assurances"
    },
    "versions": {
     "fr": {
      "source_id": "cga_reglementation",
-     "url": "https://drive.google.com/file/d/1dguLPPR-2ikXFTqtTa_Jys8O6FzmmbT4/view?usp=drive_link",
+     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Note_de_precision_sur_la_mise_en_oeuvre_des_mesures_de_gel_des_avoirs_dans_le_secteur_des_assurances-CNLCT.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
-     "lisible": false,
-     "motif": "police",
-     "pages": 24,
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
+     "pages": 1,
      "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_caracteres": 1336,
      "version": {
-      "annee": 2019,
-      "date": "2019-08-28",
-      "base": "texte"
+      "annee": 2015,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:54:01Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1992,
+       "numero": 24
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      },
+      {
+       "type": "loi",
+       "annee": 2015,
+       "numero": 26
+      }
+     ],
+     "date_collecte": "2026-12-10T21:45:51Z",
+     "fichier": "textes/note-de-precision-sur-la-mise-en-oeuvre-des-mesure-1496b4.fr.json"
     }
    },
    "doublons": []
@@ -2406,19 +2555,26 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/reglement_N__1_du_29_avril_2019_relatif_aux_procedures_de_retrait_d_agrement_des_intermediaires_en_assurance.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 4,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 6,
+     "nb_caracteres": 5637,
      "version": {
-      "annee": 2019,
-      "date": "2019-04-29",
-      "base": "texte"
+      "annee": 2009,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:40Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "decret",
+       "annee": 2009,
+       "numero": 39
+      }
+     ],
+     "date_collecte": "2026-12-10T21:39:50Z",
+     "fichier": "textes/reglement-2019-1.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
@@ -2426,6 +2582,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 4,
      "nb_articles": 1,
      "nb_caracteres": 8744,
@@ -2453,6 +2610,62 @@
    "doublons": []
   },
   {
+   "slug": "reglement-2019-2-art1",
+   "cle": "reglement:2019:2:art1",
+   "type": "reglement",
+   "numero": 2,
+   "annee": 2019,
+   "date": "2019-08-28",
+   "code": null,
+   "theme": "lbaft",
+   "titres": {
+    "ar": "REGLEMENT N° 2 du 28 août 2019 relatif aux mesures de vigilance requises en matière de Lutte contre le Blanchiment d'Argent (BA) le Financement du Terrorisme (FT) et de la prolifération des armes dans le secteur des assurances et son avenant du 27 juin 2025."
+   },
+   "versions": {
+    "ar": {
+     "source_id": "cga_reglementation",
+     "url": "https://drive.google.com/file/d/1dguLPPR-2ikXFTqtTa_Jys8O6FzmmbT4/view?usp=drive_link",
+     "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
+     "pages": 24,
+     "nb_articles": 37,
+     "nb_caracteres": 38494,
+     "version": {
+      "annee": 2019,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1992,
+       "numero": 24
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      },
+      {
+       "type": "loi",
+       "annee": 2019,
+       "numero": 9
+      },
+      {
+       "type": "decret",
+       "annee": 2019,
+       "numero": 457
+      }
+     ],
+     "date_collecte": "2026-12-10T21:47:53Z",
+     "fichier": "textes/reglement-2019-2-art1.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
    "slug": "reglement-2019-3",
    "cle": "reglement:2019:3",
    "type": "reglement",
@@ -2470,19 +2683,20 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/regelement_num_03_annee_2019.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 3,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 7,
+     "nb_caracteres": 3080,
      "version": {
       "annee": 2019,
       "date": "2019-04-29",
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:40Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:37:55Z",
+     "fichier": "textes/reglement-2019-3.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
@@ -2490,6 +2704,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 2,
      "nb_articles": 1,
      "nb_caracteres": 3670,
@@ -2531,6 +2746,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 2,
      "nb_articles": 3,
      "nb_caracteres": 1899,
@@ -2549,6 +2765,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 2,
      "nb_articles": 3,
      "nb_caracteres": 2571,
@@ -2566,74 +2783,6 @@
      ],
      "date_collecte": "2026-12-08T07:53:24Z",
      "fichier": "textes/avenant-2018-3.fr.json"
-    }
-   },
-   "doublons": []
-  },
-  {
-   "slug": "circulaire-2018-1",
-   "cle": "circulaire:2018:1",
-   "type": "circulaire",
-   "numero": 1,
-   "annee": 2018,
-   "date": "2018-01-31",
-   "code": null,
-   "theme": "circulaires",
-   "titres": {
-    "fr": "Circulaire du ministre des finances N°1/2018 du 31 janvier 2018 relatif au tarif d'assurance frontière."
-   },
-   "versions": {
-    "fr": {
-     "source_id": "cga_reglementation",
-     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/circulaire_du_ministre_des_finances_N__12018_du_31_janvier_2018.pdf",
-     "page": "https://www.cga.gov.tn/index.php?id=30&L=0",
-     "lisible": false,
-     "motif": "scan",
-     "pages": 3,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
-     "version": {
-      "annee": 2018,
-      "date": "2018-01-31",
-      "base": "texte"
-     },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:18Z",
-     "fichier": null
-    }
-   },
-   "doublons": []
-  },
-  {
-   "slug": "circulaire-2018-19",
-   "cle": "circulaire:2018:19",
-   "type": "circulaire",
-   "numero": 19,
-   "annee": 2018,
-   "date": "2018-05-18",
-   "code": null,
-   "theme": "acces_information",
-   "titres": {
-    "fr": "Circulaire N° 19 pour l’année 2018 du 18/05/2018"
-   },
-   "versions": {
-    "fr": {
-     "source_id": "cga_reglementation",
-     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Circulaire19_du_18_Mai_2018-AR.pdf",
-     "page": "https://www.cga.gov.tn/index.php?id=234&L=0",
-     "lisible": false,
-     "motif": "scan",
-     "pages": 16,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
-     "version": {
-      "annee": 2018,
-      "date": "2018-05-18",
-      "base": "texte"
-     },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:54:25Z",
-     "fichier": null
     }
    },
    "doublons": []
@@ -2657,6 +2806,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": false,
      "motif": "chiffres",
+     "ocr": false,
      "pages": 2,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -2691,6 +2841,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 7,
      "nb_articles": 21,
      "nb_caracteres": 30837,
@@ -2725,6 +2876,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 10,
      "nb_articles": 2,
      "nb_caracteres": 32514,
@@ -2758,19 +2910,20 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/reglement_02-2018.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 15,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 12,
+     "nb_caracteres": 8417,
      "version": {
       "annee": 2018,
       "date": "2018-04-02",
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:40Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:40:43Z",
+     "fichier": "textes/reglement-2018-2.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
@@ -2778,6 +2931,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 11,
      "nb_articles": 1,
      "nb_caracteres": 20215,
@@ -2812,6 +2966,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 10,
      "nb_articles": 7,
      "nb_caracteres": 17847,
@@ -2855,6 +3010,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 7,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -2864,7 +3020,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:40Z",
+     "date_collecte": "2026-12-10T21:40:08Z",
      "fichier": null
     },
     "fr": {
@@ -2873,6 +3029,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 1,
      "nb_articles": 1,
      "nb_caracteres": 2555,
@@ -2911,19 +3068,36 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/D2_Mars_Arabe.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=222&L=1",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 6,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 14,
+     "nb_caracteres": 13460,
      "version": {
-      "annee": 2017,
-      "date": "2017-03-02",
-      "base": "texte"
+      "annee": 2014,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:54:23Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 96
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      },
+      {
+       "type": "loi",
+       "annee": 2014,
+       "numero": 46
+      }
+     ],
+     "date_collecte": "2026-12-10T21:53:04Z",
+     "fichier": "textes/arrete-2017-2.ar.json"
     }
    },
    "doublons": []
@@ -2946,19 +3120,20 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/circulaire_2017.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=30&L=1",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 5,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 6,
+     "nb_caracteres": 3161,
      "version": {
       "annee": 2017,
       "date": null,
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:19Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:13:52Z",
+     "fichier": "textes/circulaire-2017-1.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
@@ -2966,6 +3141,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=30&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 4,
      "nb_articles": 6,
      "nb_caracteres": 4089,
@@ -3000,6 +3176,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 6,
      "nb_articles": 19,
      "nb_caracteres": 19365,
@@ -3064,19 +3241,31 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/reglement_num_24-2017.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 3,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 9,
+     "nb_caracteres": 3698,
      "version": {
-      "annee": 2017,
-      "date": "2017-03-29",
-      "base": "texte"
+      "annee": 2008,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:40Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1996,
+       "numero": 112
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      }
+     ],
+     "date_collecte": "2026-12-10T21:41:32Z",
+     "fichier": "textes/decision-2017-24.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
@@ -3084,6 +3273,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 2,
      "nb_articles": 1,
      "nb_caracteres": 4602,
@@ -3111,6 +3301,41 @@
    "doublons": []
   },
   {
+   "slug": "circulaire-n-19-pour-lannee-2018-du-18-05-2018-968c2c",
+   "cle": null,
+   "type": "loi",
+   "numero": 22,
+   "annee": 2016,
+   "date": "2016-03-24",
+   "code": null,
+   "theme": "acces_information",
+   "titres": {
+    "ar": "Circulaire N° 19 pour l’année 2018 du 18/05/2018"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "cga_reglementation",
+     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Circulaire19_du_18_Mai_2018-AR.pdf",
+     "page": "https://www.cga.gov.tn/index.php?id=234&L=0",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
+     "pages": 16,
+     "nb_articles": 0,
+     "nb_caracteres": 23440,
+     "version": {
+      "annee": 2016,
+      "date": "2016-03-24",
+      "base": "texte"
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-10T21:53:59Z",
+     "fichier": "textes/circulaire-n-19-pour-lannee-2018-du-18-05-2018-968c2c.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
    "slug": "decision-2016-1",
    "cle": "decision:2016:1",
    "type": "decision",
@@ -3128,19 +3353,31 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/gouvernance.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 7,
      "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_caracteres": 9527,
      "version": {
-      "annee": 2016,
-      "date": "2016-07-13",
-      "base": "texte"
+      "annee": 2008,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:41Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2000,
+       "numero": 93
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      }
+     ],
+     "date_collecte": "2026-12-10T21:41:52Z",
+     "fichier": "textes/decision-2016-1.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
@@ -3148,6 +3385,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 8,
      "nb_articles": 13,
      "nb_caracteres": 16430,
@@ -3183,6 +3421,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=234&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 7,
      "nb_articles": 59,
      "nb_caracteres": 23832,
@@ -3212,6 +3451,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=234&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 8,
      "nb_articles": 61,
      "nb_caracteres": 35425,
@@ -3252,6 +3492,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": false,
      "motif": "chiffres",
+     "ocr": false,
      "pages": 20,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -3286,6 +3527,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 5,
      "nb_articles": 0,
      "nb_caracteres": 6371,
@@ -3325,19 +3567,26 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/loi_Num_09_annee_2019_arabe.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=222&L=1",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 30,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 65,
+     "nb_caracteres": 109804,
      "version": {
-      "annee": 2015,
-      "date": "2015-08-07",
-      "base": "texte"
+      "annee": 2009,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:54:19Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2009,
+       "numero": 65
+      }
+     ],
+     "date_collecte": "2026-12-10T21:51:47Z",
+     "fichier": "textes/loi-2015-26.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
@@ -3345,6 +3594,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 27,
      "nb_articles": 143,
      "nb_caracteres": 123424,
@@ -3391,6 +3641,7 @@
      "page": "https://www.ftusanet.org/ar/notes-communes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -3400,7 +3651,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:24:00Z",
+     "date_collecte": "2026-12-10T22:08:29Z",
      "fichier": null
     },
     "fr": {
@@ -3409,6 +3660,7 @@
      "page": "https://www.ftusanet.org/notes-communes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -3418,7 +3670,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T08:02:23Z",
+     "date_collecte": "2026-12-10T22:02:29Z",
      "fichier": null
     }
    },
@@ -3443,6 +3695,7 @@
      "page": "https://www.ftusanet.org/notes-communes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -3452,7 +3705,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T08:03:03Z",
+     "date_collecte": "2026-12-10T22:03:09Z",
      "fichier": null
     }
    },
@@ -3475,19 +3728,36 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/reglement_2015-1.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 4,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 4,
+     "nb_caracteres": 4315,
      "version": {
       "annee": 2015,
-      "date": "2015-06-02",
-      "base": "texte"
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:42Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      },
+      {
+       "type": "decret",
+       "annee": 2008,
+       "numero": 2553
+      },
+      {
+       "type": "decret",
+       "annee": 2015,
+       "numero": 221
+      }
+     ],
+     "date_collecte": "2026-12-10T21:42:07Z",
+     "fichier": "textes/reglement-2015-1.ar.json"
     }
    },
    "doublons": []
@@ -3512,6 +3782,7 @@
      "page": "https://www.ftusanet.org/ar/notes-communes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -3521,7 +3792,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T08:07:43Z",
+     "date_collecte": "2026-12-10T22:07:49Z",
      "fichier": null
     },
     "fr": {
@@ -3530,6 +3801,7 @@
      "page": "https://www.ftusanet.org/notes-communes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -3539,7 +3811,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:58:23Z",
+     "date_collecte": "2026-12-10T21:58:29Z",
      "fichier": null
     }
    },
@@ -3563,19 +3835,31 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.6.1.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 6,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 5,
+     "nb_caracteres": 8221,
      "version": {
-      "annee": 2014,
-      "date": "2014-03-28",
-      "base": "texte"
+      "annee": 2008,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:42Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1996,
+       "numero": 112
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      }
+     ],
+     "date_collecte": "2026-12-10T21:42:58Z",
+     "fichier": "textes/reglement-2014-1.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
@@ -3583,6 +3867,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=33&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 4,
      "nb_articles": 5,
      "nb_caracteres": 9982,
@@ -3628,6 +3913,7 @@
      "page": "https://www.ftusanet.org/notes-communes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -3637,7 +3923,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T08:03:43Z",
+     "date_collecte": "2026-12-10T22:03:49Z",
      "fichier": null
     }
    },
@@ -3661,19 +3947,26 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.3.6.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=30&L=1",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 12,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 8,
+     "nb_caracteres": 16155,
      "version": {
-      "annee": 2010,
+      "annee": 2000,
       "date": null,
-      "base": "texte"
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:19Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2000,
+       "numero": 93
+      }
+     ],
+     "date_collecte": "2026-12-10T21:14:14Z",
+     "fichier": "textes/circulaire-2010-258.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
@@ -3681,6 +3974,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=30&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 5,
      "nb_articles": 1,
      "nb_caracteres": 13812,
@@ -3713,19 +4007,26 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Reglement_n__1-2009_Version_arabe.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 27,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 2,
+     "nb_caracteres": 27804,
      "version": {
-      "annee": 2009,
-      "date": "2009-06-30",
-      "base": "texte"
+      "annee": 2008,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:44Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      }
+     ],
+     "date_collecte": "2026-12-10T21:44:54Z",
+     "fichier": "textes/reglement-2009-1.ar.json"
     }
    },
    "doublons": []
@@ -3750,6 +4051,7 @@
      "page": "https://www.ftusanet.org/ar/notes-communes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -3759,7 +4061,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T08:07:03Z",
+     "date_collecte": "2026-12-10T22:07:09Z",
      "fichier": null
     },
     "fr": {
@@ -3768,6 +4070,7 @@
      "page": "https://jibaya.tn/docs/note-commune-numero-10-commentaire-des-dispositions-de-larticle-23-de-la-loi-n-2007-70-du-27-decembre-2007-portant-loi-de-finances-pour-lannee-2008-relatives-a/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 5,
      "nb_articles": 0,
      "nb_caracteres": 8786,
@@ -3777,7 +4080,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:29:50Z",
+     "date_collecte": "2026-12-10T22:15:37Z",
      "fichier": "textes/note-commune-10-loi-2007-70.fr.json"
     }
    },
@@ -3811,6 +4114,7 @@
      "page": "https://www.ftusanet.org/ar/notes-communes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -3820,7 +4124,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T08:06:23Z",
+     "date_collecte": "2026-12-10T22:06:29Z",
      "fichier": null
     },
     "fr": {
@@ -3829,6 +4133,7 @@
      "page": "https://jibaya.tn/docs/note-commune-numero-2-commentaire-des-dispositions-de-larticle-27-de-la-loi-n2007-70-du-27-decembre-2007-portant-loi-de-finances-pour-lannee-2008-relatives-a-l/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 2,
      "nb_articles": 0,
      "nb_caracteres": 2911,
@@ -3838,7 +4143,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:30:00Z",
+     "date_collecte": "2026-12-10T22:15:46Z",
      "fichier": "textes/note-commune-2-loi-2007-70.fr.json"
     }
    },
@@ -3869,19 +4174,20 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.3.1.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=30&L=1",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 6,
      "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_caracteres": 2920,
      "version": {
       "annee": 2007,
       "date": null,
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:20Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:14:23Z",
+     "fichier": "textes/circulaire-2007-1.ar.json"
     }
    },
    "doublons": []
@@ -3905,6 +4211,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 2,
      "nb_caracteres": 2567,
@@ -3914,7 +4221,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-2007-1487-art1.fr.json"
     }
    },
@@ -3939,6 +4246,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 3,
      "nb_caracteres": 8525,
@@ -3948,7 +4256,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-2007-1871-art1.fr.json"
     }
    },
@@ -3974,6 +4282,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 10,
      "nb_caracteres": 3695,
@@ -3989,7 +4298,7 @@
        "numero": 86
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2006-01-17-art1.ar.json"
     },
     "fr": {
@@ -3998,6 +4307,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 10,
      "nb_caracteres": 7038,
@@ -4007,7 +4317,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2006-01-17-art1.fr.json"
     }
    },
@@ -4032,6 +4342,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 1,
      "nb_caracteres": 652,
@@ -4041,7 +4352,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2006-01-17-artunique.fr.json"
     }
    },
@@ -4067,6 +4378,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 6,
      "nb_caracteres": 2252,
@@ -4082,7 +4394,7 @@
        "numero": 86
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2006-04-12-art1.ar.json"
     },
     "fr": {
@@ -4091,6 +4403,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 6,
      "nb_caracteres": 3538,
@@ -4100,7 +4413,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2006-04-12-art1.fr.json"
     }
    },
@@ -4125,6 +4438,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 0,
      "nb_caracteres": 867,
@@ -4134,7 +4448,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/certificat-daptitude-a-levaluation-du-dommage-corp-a2f8e2.fr.json"
     }
    },
@@ -4159,6 +4473,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 2,
      "nb_caracteres": 1347,
@@ -4168,7 +4483,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-2006-1224-art1.fr.json"
     }
    },
@@ -4193,6 +4508,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 1,
      "nb_caracteres": 914,
@@ -4223,7 +4539,7 @@
        "numero": 106
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-2006-1224-art2.ar.json"
     }
    },
@@ -4248,6 +4564,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 3,
      "nb_caracteres": 2774,
@@ -4263,7 +4580,7 @@
        "numero": 25
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-2006-2069-art1.fr.json"
     }
    },
@@ -4288,6 +4605,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 2,
      "nb_caracteres": 2229,
@@ -4313,7 +4631,7 @@
        "numero": 106
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-2006-2069-art2.ar.json"
     }
    },
@@ -4338,6 +4656,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 14,
      "nb_caracteres": 9470,
@@ -4353,7 +4672,7 @@
        "numero": 2336
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-2006-2336-art1.fr.json"
     }
    },
@@ -4378,6 +4697,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 8,
      "nb_caracteres": 4996,
@@ -4433,7 +4753,7 @@
        "numero": 106
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-2006-2336-art2.ar.json"
     }
    },
@@ -4458,6 +4778,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 9,
      "nb_caracteres": 5182,
@@ -4483,7 +4804,7 @@
        "numero": 367
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-2006-873-art1.fr.json"
     }
    },
@@ -4508,6 +4829,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 7,
      "nb_caracteres": 3683,
@@ -4543,7 +4865,7 @@
        "numero": 106
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-2006-873-art2.ar.json"
     }
    },
@@ -4568,6 +4890,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 0,
      "nb_caracteres": 2177,
@@ -4577,7 +4900,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/medecins-ayant-le-certificat-daptitude-de-levaluat-2edd5d.fr.json"
     }
    },
@@ -4602,6 +4925,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 0,
      "nb_caracteres": 1599,
@@ -4611,7 +4935,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/texte-462f06.ar.json"
     }
    },
@@ -4636,6 +4960,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 0,
      "nb_caracteres": 555,
@@ -4651,7 +4976,7 @@
        "numero": 86
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/texte-f17f23.ar.json"
     }
    },
@@ -4677,6 +5002,7 @@
      "page": "https://www.ftusanet.org/ar/notes-communes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -4686,7 +5012,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T08:05:43Z",
+     "date_collecte": "2026-12-10T22:05:49Z",
      "fichier": null
     },
     "fr": {
@@ -4695,6 +5021,7 @@
      "page": "https://jibaya.tn/docs/note-commune-numero-36-commentaire-des-dispositions-de-larticle-61-de-la-loi-n2004-90-du-31-decembre-2004-portant-loi-de-finances-pour-lannee-2005-relative-a/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 10,
      "nb_articles": 0,
      "nb_caracteres": 15723,
@@ -4704,7 +5031,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:29:41Z",
+     "date_collecte": "2026-12-10T22:15:27Z",
      "fichier": "textes/note-commune-36-loi-2004-90.fr.json"
     }
    },
@@ -4717,6 +5044,41 @@
      "raison": "lien_mort"
     }
    ]
+  },
+  {
+   "slug": "assurance-maladie-66d5f4",
+   "cle": null,
+   "type": "loi",
+   "numero": 71,
+   "annee": 2004,
+   "date": "2004-08-02",
+   "code": null,
+   "theme": "textes_application",
+   "titres": {
+    "fr": "Assurance maladie"
+   },
+   "versions": {
+    "fr": {
+     "source_id": "cga_reglementation",
+     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.6_assurances_maladie.pdf",
+     "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
+     "pages": 4,
+     "nb_articles": 0,
+     "nb_caracteres": 6577,
+     "version": {
+      "annee": 2004,
+      "date": "2004-08-02",
+      "base": "texte"
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-10T21:10:36Z",
+     "fichier": "textes/assurance-maladie-66d5f4.fr.json"
+    }
+   },
+   "doublons": []
   },
   {
    "slug": "note-commune-23-loi-2003-80",
@@ -4738,6 +5100,7 @@
      "page": "https://www.ftusanet.org/ar/notes-communes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -4747,7 +5110,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T08:05:03Z",
+     "date_collecte": "2026-12-10T22:05:09Z",
      "fichier": null
     },
     "fr": {
@@ -4756,6 +5119,7 @@
      "page": "https://jibaya.tn/docs/note-commune-numero-23-commentaire-des-dispositions-de-larticle-43-de-la-loi-n2003-80-du-29-decembre-2003-portant-loi-de-finances-pour-lannee-2004-relatives-a-lexoneration/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 2,
      "nb_articles": 0,
      "nb_caracteres": 2235,
@@ -4765,7 +5129,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:29:20Z",
+     "date_collecte": "2026-12-10T22:15:06Z",
      "fichier": "textes/note-commune-23-loi-2003-80.fr.json"
     }
    },
@@ -4799,6 +5163,7 @@
      "page": "https://www.ftusanet.org/ar/notes-communes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -4808,7 +5173,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T08:04:23Z",
+     "date_collecte": "2026-12-10T22:04:29Z",
      "fichier": null
     },
     "fr": {
@@ -4817,6 +5182,7 @@
      "page": "https://jibaya.tn/docs/note-commune-numero-7-commentaire-des-dispositions-de-larticle-44-de-la-loi-n-2003-80-du-29-decembre-2003-portant-loi-de-finances-pour-lannee-2004-relatives-a-lexoneration/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 2,
      "nb_articles": 0,
      "nb_caracteres": 3396,
@@ -4826,7 +5192,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:29:30Z",
+     "date_collecte": "2026-12-10T22:15:17Z",
      "fichier": "textes/note-commune-7-loi-2003-80.fr.json"
     }
    },
@@ -4839,6 +5205,41 @@
      "raison": "lien_mort"
     }
    ]
+  },
+  {
+   "slug": "texte-73038c",
+   "cle": null,
+   "type": "loi",
+   "numero": 71,
+   "annee": 2004,
+   "date": "2004-08-02",
+   "code": null,
+   "theme": "textes_application",
+   "titres": {
+    "ar": "التأمين على المرض"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "cga_reglementation",
+     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.6.pdf",
+     "page": "https://www.cga.gov.tn/index.php?id=29&L=1",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
+     "pages": 2,
+     "nb_articles": 0,
+     "nb_caracteres": 4115,
+     "version": {
+      "annee": 2004,
+      "date": "2004-08-02",
+      "base": "texte"
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-10T21:11:25Z",
+     "fichier": "textes/texte-73038c.ar.json"
+    }
+   },
+   "doublons": []
   },
   {
    "slug": "arrete-2003-03-07-art1",
@@ -4859,6 +5260,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 3,
      "nb_caracteres": 2296,
@@ -4868,7 +5270,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2003-03-07-art1.fr.json"
     }
    },
@@ -4893,6 +5295,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 2,
      "nb_caracteres": 2483,
@@ -4908,7 +5311,7 @@
        "numero": 91
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2002-06-05-artunique.fr.json"
     }
    },
@@ -4934,6 +5337,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 2,
      "nb_caracteres": 1222,
@@ -4959,7 +5363,7 @@
        "numero": 37
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2002-08-08-art1.ar.json"
     },
     "fr": {
@@ -4968,6 +5372,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 2,
      "nb_caracteres": 1583,
@@ -4977,7 +5382,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2002-08-08-art1.fr.json"
     }
    },
@@ -5002,6 +5407,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 2,
      "nb_caracteres": 1449,
@@ -5032,7 +5438,7 @@
        "numero": 37
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2002-09-02-art1.ar.json"
     }
    },
@@ -5057,6 +5463,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 4,
      "nb_caracteres": 5339,
@@ -5066,7 +5473,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2002-11-02-art1.fr.json"
     }
    },
@@ -5092,6 +5499,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 13,
      "nb_caracteres": 4819,
@@ -5112,7 +5520,7 @@
        "numero": 91
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-2002-543-art1.ar.json"
     },
     "fr": {
@@ -5121,6 +5529,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 14,
      "nb_caracteres": 6233,
@@ -5136,7 +5545,7 @@
        "numero": 2260
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-2002-543-art1.fr.json"
     }
    },
@@ -5161,6 +5570,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -5170,7 +5580,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:41Z",
+     "date_collecte": "2026-12-10T21:57:17Z",
      "fichier": null
     }
    },
@@ -5196,6 +5606,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 39,
      "nb_caracteres": 18226,
@@ -5205,7 +5616,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2001-02-27-art1.ar.json"
     },
     "fr": {
@@ -5214,6 +5625,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 38,
      "nb_caracteres": 25993,
@@ -5223,7 +5635,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2001-02-27-art1.fr.json"
     }
    },
@@ -5248,6 +5660,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 1,
      "nb_caracteres": 5667,
@@ -5257,7 +5670,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2001-07-31-art1.fr.json"
     }
    },
@@ -5282,6 +5695,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 4,
      "nb_caracteres": 1565,
@@ -5297,7 +5711,7 @@
        "numero": 91
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-2001-11-22-art1.ar.json"
     }
    },
@@ -5322,6 +5736,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 1,
      "nb_articles": 2,
      "nb_caracteres": 1418,
@@ -5357,6 +5772,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-textes-legislatifs-et-reglementaires/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 19,
      "nb_caracteres": 4472,
@@ -5377,7 +5793,7 @@
        "numero": 2123
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/loi-2000-98-art35.ar.json"
     },
     "fr": {
@@ -5386,6 +5802,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-textes-legislatifs-et-reglementaires/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 19,
      "nb_caracteres": 6430,
@@ -5401,7 +5818,7 @@
        "numero": 2123
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/loi-2000-98-art35.fr.json"
     }
    },
@@ -5427,6 +5844,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-textes-legislatifs-et-reglementaires/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 13,
      "nb_caracteres": 5045,
@@ -5436,7 +5854,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/loi-1999-95-art1.ar.json"
     },
     "fr": {
@@ -5445,6 +5863,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 3,
      "nb_articles": 14,
      "nb_caracteres": 7266,
@@ -5487,6 +5906,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 11,
      "nb_caracteres": 5470,
@@ -5502,7 +5922,7 @@
        "numero": 2074
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-1998-1690-art1.fr.json"
     }
    },
@@ -5527,6 +5947,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 10,
      "nb_caracteres": 3732,
@@ -5547,7 +5968,7 @@
        "numero": 2074
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-1998-1690-art2.ar.json"
     }
    },
@@ -5572,6 +5993,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 3,
      "nb_caracteres": 1855,
@@ -5581,11 +6003,19 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/loi-1996-112-art1.ar.json"
     }
    },
-   "doublons": []
+   "doublons": [
+    {
+     "langue": "ar",
+     "source_id": "cga_reglementation",
+     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.7.pdf",
+     "version_annee": 1996,
+     "raison": "meme_version"
+    }
+   ]
   },
   {
    "slug": "decret-1995-415-art1",
@@ -5607,6 +6037,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 1,
      "nb_caracteres": 2022,
@@ -5622,7 +6053,7 @@
        "numero": 1360
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-1995-415-art1.ar.json"
     },
     "fr": {
@@ -5631,6 +6062,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 1,
      "nb_caracteres": 2682,
@@ -5646,7 +6078,7 @@
        "numero": 1360
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-1995-415-art1.fr.json"
     }
    },
@@ -5672,6 +6104,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-textes-legislatifs-et-reglementaires/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 39,
      "nb_caracteres": 14169,
@@ -5692,7 +6125,7 @@
        "numero": 100
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/loi-1994-9-art1.ar.json"
     },
     "fr": {
@@ -5701,6 +6134,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 8,
      "nb_articles": 39,
      "nb_caracteres": 21153,
@@ -5755,6 +6189,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 2,
      "nb_caracteres": 2836,
@@ -5764,7 +6199,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-1993-01-02-art1.ar.json"
     },
     "fr": {
@@ -5773,6 +6208,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 12,
      "nb_caracteres": 6709,
@@ -5788,7 +6224,7 @@
        "numero": 52
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/arrete-1993-01-02-art1.fr.json"
     }
    },
@@ -5821,6 +6257,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 1,
      "nb_articles": 1,
      "nb_caracteres": 500,
@@ -5861,6 +6298,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 34,
      "nb_caracteres": 20265,
@@ -5870,7 +6308,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-1992-2257-art1.fr.json"
     }
    },
@@ -5895,6 +6333,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 33,
      "nb_caracteres": 14242,
@@ -5904,7 +6343,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-1992-2257-art2.ar.json"
     }
    },
@@ -5929,6 +6368,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 11,
      "nb_caracteres": 3052,
@@ -5944,7 +6384,7 @@
        "numero": 512
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-1992-2258-art1.ar.json"
     }
    },
@@ -5969,6 +6409,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 10,
      "nb_caracteres": 4581,
@@ -5984,7 +6425,7 @@
        "numero": 512
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-1992-2258-art2.fr.json"
     }
    },
@@ -6010,6 +6451,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 3,
      "nb_articles": 6,
      "nb_caracteres": 3716,
@@ -6034,6 +6476,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-decrets/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 6,
      "nb_caracteres": 1851,
@@ -6043,7 +6486,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-1992-2259-art1.fr.json"
     }
    },
@@ -6052,6 +6495,60 @@
      "langue": "ar",
      "source_id": "ftusa_reglementation",
      "url": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-decrets/#لجنة-منح-البطاقة-المهنية",
+     "version_annee": 1992,
+     "raison": "version_plus_ancienne"
+    }
+   ]
+  },
+  {
+   "slug": "loi-1992-24-art1",
+   "cle": "loi:1992:24:art1",
+   "type": "loi",
+   "numero": 24,
+   "annee": 1992,
+   "date": "1992-03-09",
+   "code": null,
+   "theme": "circulaires",
+   "titres": {
+    "ar": "Circulaire du ministre des finances N°1/2018 du 31 janvier 2018 relatif au tarif d'assurance frontière."
+   },
+   "versions": {
+    "ar": {
+     "source_id": "cga_reglementation",
+     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/circulaire_du_ministre_des_finances_N__12018_du_31_janvier_2018.pdf",
+     "page": "https://www.cga.gov.tn/index.php?id=30&L=0",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
+     "pages": 3,
+     "nb_articles": 3,
+     "nb_caracteres": 1311,
+     "version": {
+      "annee": 2015,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 86
+      },
+      {
+       "type": "decret",
+       "annee": 2015,
+       "numero": 880
+      }
+     ],
+     "date_collecte": "2026-12-10T21:11:45Z",
+     "fichier": "textes/loi-1992-24-art1.ar.json"
+    }
+   },
+   "doublons": [
+    {
+     "langue": "ar",
+     "source_id": "ftusa_reglementation",
+     "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Bonus-Malus-8-5-2019.pdf",
      "version_annee": 1992,
      "raison": "version_plus_ancienne"
     }
@@ -6077,6 +6574,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-textes-legislatifs-et-reglementaires/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 14,
      "nb_caracteres": 5006,
@@ -6086,7 +6584,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/loi-1986-106-art52.ar.json"
     },
     "fr": {
@@ -6095,6 +6593,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-textes-legislatifs-et-reglementaires/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 15,
      "nb_caracteres": 7588,
@@ -6104,7 +6603,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/loi-1986-106-art52.fr.json"
     }
    },
@@ -6129,6 +6628,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=31&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 12,
      "nb_articles": 1,
      "nb_caracteres": 24955,
@@ -6164,6 +6664,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-textes-legislatifs-et-reglementaires/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 9,
      "nb_caracteres": 1893,
@@ -6173,7 +6674,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/loi-1980-88-art29.ar.json"
     },
     "fr": {
@@ -6182,6 +6683,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 2,
      "nb_articles": 9,
      "nb_caracteres": 2824,
@@ -6195,7 +6697,15 @@
      "fichier": "textes/loi-1980-88-art29.fr.json"
     }
    },
-   "doublons": []
+   "doublons": [
+    {
+     "langue": "ar",
+     "source_id": "cga_reglementation",
+     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.2.pdf",
+     "version_annee": 1980,
+     "raison": "meme_version"
+    }
+   ]
   },
   {
    "slug": "loi-1980-88-art30",
@@ -6217,6 +6727,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-textes-legislatifs-et-reglementaires/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 12,
      "nb_caracteres": 4111,
@@ -6232,7 +6743,7 @@
        "numero": 2364
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/loi-1980-88-art30.ar.json"
     },
     "fr": {
@@ -6241,6 +6752,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-textes-legislatifs-et-reglementaires/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 21,
      "nb_caracteres": 8526,
@@ -6261,11 +6773,18 @@
        "numero": 2364
       }
      ],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/loi-1980-88-art30.fr.json"
     }
    },
    "doublons": [
+    {
+     "langue": "ar",
+     "source_id": "cga_reglementation",
+     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.5.pdf",
+     "version_annee": 1999,
+     "raison": "meme_version"
+    },
     {
      "langue": "fr",
      "source_id": "cga_reglementation",
@@ -6294,6 +6813,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-textes-legislatifs-et-reglementaires/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 25,
      "nb_caracteres": 16402,
@@ -6303,7 +6823,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-1931-03-26.fr.json"
     }
    },
@@ -6329,6 +6849,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-textes-legislatifs-et-reglementaires/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 26,
      "nb_caracteres": 12188,
@@ -6338,7 +6859,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/decret-1931-03-26-art1.ar.json"
     },
     "fr": {
@@ -6347,6 +6868,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 8,
      "nb_articles": 37,
      "nb_caracteres": 24271,
@@ -6360,7 +6882,15 @@
      "fichier": "textes/decret-1931-03-26-art1.fr.json"
     }
    },
-   "doublons": []
+   "doublons": [
+    {
+     "langue": "ar",
+     "source_id": "cga_reglementation",
+     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.3.pdf",
+     "version_annee": 1931,
+     "raison": "meme_version"
+    }
+   ]
   },
   {
    "slug": "01-5fadc3",
@@ -6381,6 +6911,7 @@
      "page": "https://www.ftusanet.org/conventions-et-accords/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 11,
      "nb_articles": 0,
      "nb_caracteres": 13169,
@@ -6390,7 +6921,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:24:14Z",
+     "date_collecte": "2026-12-10T22:09:15Z",
      "fichier": "textes/01-5fadc3.fr.json"
     }
    },
@@ -6413,19 +6944,20 @@
      "source_id": "ftusa_reglementation",
      "url": "http://ftusanet.org/userfiles/tableaux1.pdf",
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 1,
      "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_caracteres": 674,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:53Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:57:49Z",
+     "fichier": "textes/1-1-bdbe62.ar.json"
     }
    },
    "doublons": []
@@ -6447,19 +6979,20 @@
      "source_id": "ftusa_reglementation",
      "url": "http://ftusanet.org/userfiles/tableaux2.pdf",
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 1,
      "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_caracteres": 637,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:53Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:57:59Z",
+     "fichier": "textes/1-2-4c2f47.ar.json"
     }
    },
    "doublons": []
@@ -6481,19 +7014,20 @@
      "source_id": "ftusa_reglementation",
      "url": "https://www.ftusanet.org/wp-content/uploads/2022/03/ملحق-إتفاقية-التعويض-المباشر.pdf",
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA/",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 4,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 4,
+     "nb_caracteres": 2574,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:25:25Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T22:11:04Z",
+     "fichier": "textes/1-5929e8.ar.json"
     }
    },
    "doublons": []
@@ -6515,19 +7049,20 @@
      "source_id": "ftusa_reglementation",
      "url": "https://www.ftusanet.org/wp-content/uploads/2022/03/ملحق-إتفاقية-التعويض-غير-المباشر.pdf",
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA/",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 4,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 8,
+     "nb_caracteres": 2837,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:25:35Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T22:11:14Z",
+     "fichier": "textes/1-c6f0ad.ar.json"
     }
    },
    "doublons": []
@@ -6549,19 +7084,20 @@
      "source_id": "ftusa_reglementation",
      "url": "https://www.ftusanet.org/wp-content/uploads/2022/03/ملحق-إتفاقية-إختبار-السيارات.pdf",
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA/",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 14,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 12,
+     "nb_caracteres": 12048,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:25:16Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T22:10:56Z",
+     "fichier": "textes/1-d5ce32.ar.json"
     }
    },
    "doublons": []
@@ -6585,6 +7121,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=31&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 26,
      "nb_articles": 0,
      "nb_caracteres": 3500,
@@ -6610,26 +7147,27 @@
    "code": null,
    "theme": "conventions",
    "titres": {
-    "fr": "اتفاقية-التعويض-عن-الاضرار-المادية-للعربات-نتيجة-حوادث-المرور-2023"
+    "ar": "اتفاقية-التعويض-عن-الاضرار-المادية-للعربات-نتيجة-حوادث-المرور-2023"
    },
    "versions": {
-    "fr": {
+    "ar": {
      "source_id": "ftusa_reglementation",
      "url": "https://www.ftusanet.org/wp-content/uploads/2024/08/اتفاقية-التعويض-عن-الاضرار-المادية-للعربات-نتيجة-حوادث-المرور-2023.pdf",
      "page": "https://www.ftusanet.org/conventions-et-accords/",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 22,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 2,
+     "nb_caracteres": 28300,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:24:02Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T22:09:13Z",
+     "fichier": "textes/2023-dae6dd.ar.json"
     }
    },
    "doublons": []
@@ -6653,6 +7191,7 @@
      "page": "https://www.ftusanet.org/conventions-et-accords/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 3,
      "nb_articles": 11,
      "nb_caracteres": 2181,
@@ -6662,7 +7201,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:24:23Z",
+     "date_collecte": "2026-12-10T22:09:24Z",
      "fichier": "textes/3-578f75.ar.json"
     }
    },
@@ -6685,19 +7224,20 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Article_32_AR_de_la_Constitution_de_la_Republique_Tunisienne.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=234&L=1",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 1,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 7,
+     "nb_caracteres": 986,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:54:25Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:54:05Z",
+     "fichier": "textes/32-9d0f7d.ar.json"
     }
    },
    "doublons": []
@@ -6721,6 +7261,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 4,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -6730,7 +7271,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:27:27Z",
+     "date_collecte": "2026-12-10T22:13:15Z",
      "fichier": null
     }
    },
@@ -6755,6 +7296,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 2,
      "nb_articles": 10,
      "nb_caracteres": 5000,
@@ -6795,6 +7337,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=234&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 1,
      "nb_articles": 12,
      "nb_caracteres": 2338,
@@ -6806,74 +7349,6 @@
      "modificatifs": [],
      "date_collecte": "2026-12-08T07:54:23Z",
      "fichier": "textes/article-32-de-la-constitution-de-la-republique-tun-6fe5e0.fr.json"
-    }
-   },
-   "doublons": []
-  },
-  {
-   "slug": "assurance-maladie-66d5f4",
-   "cle": null,
-   "type": "autre",
-   "numero": null,
-   "annee": null,
-   "date": null,
-   "code": null,
-   "theme": "textes_application",
-   "titres": {
-    "fr": "Assurance maladie"
-   },
-   "versions": {
-    "fr": {
-     "source_id": "cga_reglementation",
-     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.6_assurances_maladie.pdf",
-     "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
-     "lisible": false,
-     "motif": "police",
-     "pages": 4,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
-     "version": {
-      "annee": null,
-      "date": null,
-      "base": null
-     },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:05Z",
-     "fichier": null
-    }
-   },
-   "doublons": []
-  },
-  {
-   "slug": "bonus-malus-8-5-2019-ed4dbe",
-   "cle": null,
-   "type": "autre",
-   "numero": null,
-   "annee": null,
-   "date": null,
-   "code": null,
-   "theme": "tarifs",
-   "titres": {
-    "fr": "Bonus-Malus-8-5-2019"
-   },
-   "versions": {
-    "fr": {
-     "source_id": "ftusa_reglementation",
-     "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Bonus-Malus-8-5-2019.pdf",
-     "page": "https://www.ftusanet.org/bonus-malus/",
-     "lisible": false,
-     "motif": "scan",
-     "pages": 5,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
-     "version": {
-      "annee": null,
-      "date": null,
-      "base": null
-     },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T00:27:57Z",
-     "fichier": null
     }
    },
    "doublons": []
@@ -6897,6 +7372,7 @@
      "page": "https://www.ftusanet.org/conventions-et-accords/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 4,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -6906,7 +7382,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:24:02Z",
+     "date_collecte": "2026-12-10T22:08:29Z",
      "fichier": null
     }
    },
@@ -6931,6 +7407,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=274&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 12,
      "nb_articles": 0,
      "nb_caracteres": 21262,
@@ -6965,6 +7442,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=273&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 15,
      "nb_articles": 0,
      "nb_caracteres": 26770,
@@ -6999,6 +7477,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 1,
      "nb_articles": 0,
      "nb_caracteres": 618,
@@ -7033,6 +7512,7 @@
      "page": "https://www.ftusanet.org/conventions-et-accords/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 5,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -7042,7 +7522,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:24:24Z",
+     "date_collecte": "2026-12-10T22:09:25Z",
      "fichier": null
     }
    },
@@ -7067,6 +7547,7 @@
      "page": "https://www.ftusanet.org/conventions-et-accords/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 5,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -7076,7 +7557,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:24:34Z",
+     "date_collecte": "2026-12-10T22:09:35Z",
      "fichier": null
     }
    },
@@ -7101,6 +7582,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -7110,7 +7592,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:01Z",
+     "date_collecte": "2026-12-10T21:56:37Z",
      "fichier": null
     }
    },
@@ -7135,6 +7617,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=31&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 14,
      "nb_articles": 47,
      "nb_caracteres": 28783,
@@ -7169,6 +7652,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 8,
      "nb_articles": 0,
      "nb_caracteres": 11982,
@@ -7203,6 +7687,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 6,
      "nb_articles": 0,
      "nb_caracteres": 11804,
@@ -7237,6 +7722,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 29,
      "nb_articles": 8,
      "nb_caracteres": 38487,
@@ -7282,6 +7768,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 33,
      "nb_articles": 2,
      "nb_caracteres": 39321,
@@ -7327,6 +7814,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -7336,7 +7824,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:22Z",
+     "date_collecte": "2026-12-10T21:56:57Z",
      "fichier": null
     }
    },
@@ -7361,6 +7849,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -7370,7 +7859,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:32Z",
+     "date_collecte": "2026-12-10T21:57:06Z",
      "fichier": null
     }
    },
@@ -7395,6 +7884,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -7404,7 +7894,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:12Z",
+     "date_collecte": "2026-12-10T21:56:46Z",
      "fichier": null
     }
    },
@@ -7429,6 +7919,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 4,
      "nb_caracteres": 3149,
@@ -7438,7 +7929,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/les-tarifs-cadres-des-frais-de-soin-des-victimes-d-57256d.fr.json"
     }
    },
@@ -7461,19 +7952,41 @@
      "source_id": "cga_reglementation",
      "url": "https://drive.google.com/file/d/1cVpfCKWPgZZmPTTy5dbK0hzAHKFkm3fB/view?usp=drive_link",
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 28,
      "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_caracteres": 44066,
      "version": {
-      "annee": null,
+      "annee": 2019,
       "date": null,
-      "base": null
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:59Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2015,
+       "numero": 26
+      },
+      {
+       "type": "decret",
+       "annee": 2015,
+       "numero": 1777
+      },
+      {
+       "type": "decret",
+       "annee": 2019,
+       "numero": 457
+      },
+      {
+       "type": "decret",
+       "annee": 2019,
+       "numero": 524
+      }
+     ],
+     "date_collecte": "2026-12-10T21:46:59Z",
+     "fichier": "textes/lignes-directrices-conjointes-du-comite-general-de-fe5b11.fr.json"
     }
    },
    "doublons": []
@@ -7497,6 +8010,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 33,
      "nb_articles": 0,
      "nb_caracteres": 50542,
@@ -7529,19 +8043,20 @@
      "source_id": "cga_reglementation",
      "url": "https://drive.google.com/file/d/1u991-6fOzUAsI7eldZsHGJOBlWrikhoN/view?usp=drive_link",
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 17,
      "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_caracteres": 25542,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:54:01Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:48:35Z",
+     "fichier": "textes/lignes-directrices-relatives-a-la-methodologie-de--460327.fr.json"
     }
    },
    "doublons": []
@@ -7565,6 +8080,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 17,
      "nb_articles": 0,
      "nb_caracteres": 31870,
@@ -7599,6 +8115,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 1,
      "nb_articles": 0,
      "nb_caracteres": 1175,
@@ -7633,6 +8150,7 @@
      "page": "https://www.ftusanet.org/cadre-institutionnel/les-arretes/",
      "lisible": false,
      "motif": "erreur",
+     "ocr": false,
      "pages": null,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -7642,7 +8160,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:52Z",
+     "date_collecte": "2026-12-10T21:57:27Z",
      "fichier": null
     }
    },
@@ -7667,6 +8185,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 20,
      "nb_articles": 0,
      "nb_caracteres": 38740,
@@ -7701,6 +8220,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 15,
      "nb_articles": 0,
      "nb_caracteres": 34730,
@@ -7735,6 +8255,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 11,
      "nb_articles": 0,
      "nb_caracteres": 22339,
@@ -7769,6 +8290,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 11,
      "nb_articles": 0,
      "nb_caracteres": 27382,
@@ -7803,6 +8325,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 11,
      "nb_articles": 0,
      "nb_caracteres": 23149,
@@ -7837,6 +8360,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 10,
      "nb_articles": 0,
      "nb_caracteres": 23360,
@@ -7871,6 +8395,7 @@
      "page": "https://jibaya.tn/docs/note-commune-n1-commentaire-des-dispositions-de-larticle-16-de-la-loi-n2020-46-du-23-decembre-2020-portant-loi-de-finances-pour-lannee-2021-relatives-a-lencouragement/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 7,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -7905,6 +8430,7 @@
      "page": "https://jibaya.tn/docs/note-commune-numero-16-commentaire-des-dispositions-de-larticle-37-de-la-loi-n2016-78-du-17-decembre-2016-portant-loi-de-finances-pour-lannee-2017-relatives-au-renforcement/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 7,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -7939,6 +8465,7 @@
      "page": "https://jibaya.tn/docs/note-commune-numero-16-commentaire-des-dispositions-de-larticle-48-de-la-loi-n-2017-66-du-18-decembre-2017-portant-loi-de-finances-pour-lannee-2018-relatives-a-lact/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 5,
      "nb_articles": 0,
      "nb_caracteres": 6697,
@@ -7973,6 +8500,7 @@
      "page": "https://jibaya.tn/docs/note-commune-numero-20-commentaire-des-dispositions-de-larticle-27-de-la-loi-n2017-66-du-18-decembre-2017-portant-loi-de-finances-pour-lannee-2018-relatives-a/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 8,
      "nb_articles": 0,
      "nb_caracteres": 14424,
@@ -8007,6 +8535,7 @@
      "page": "https://jibaya.tn/docs/note-commune-n8-commentaire-des-dispositions-des-articles-11-a-22-de-la-loi-n2019-78-du-23-decembre-2019-portant-loi-de-finances-pour-lannee-2020-relatives-a-linstitution-dun-regime/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 15,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8041,6 +8570,7 @@
      "page": "https://jibaya.tn/docs/note-commune-numero-22-avantages-fiscaux-relatifs-aux-contrats-dassurance-vie-et-aux-contrats-de-capitalisation/",
      "lisible": false,
      "motif": "police",
+     "ocr": false,
      "pages": 12,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8051,40 +8581,6 @@
      },
      "modificatifs": [],
      "date_collecte": "2026-12-08T00:30:10Z",
-     "fichier": null
-    }
-   },
-   "doublons": []
-  },
-  {
-   "slug": "note-de-precision-sur-la-mise-en-oeuvre-des-mesure-1496b4",
-   "cle": null,
-   "type": "autre",
-   "numero": null,
-   "annee": null,
-   "date": null,
-   "code": null,
-   "theme": "lbaft",
-   "titres": {
-    "fr": "Note de précision sur la mise en oeuvre des mesures de gel des avoirs dans le secteur des assurances"
-   },
-   "versions": {
-    "fr": {
-     "source_id": "cga_reglementation",
-     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Note_de_precision_sur_la_mise_en_oeuvre_des_mesures_de_gel_des_avoirs_dans_le_secteur_des_assurances-CNLCT.pdf",
-     "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
-     "lisible": false,
-     "motif": "scan",
-     "pages": 1,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
-     "version": {
-      "annee": null,
-      "date": null,
-      "base": null
-     },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:56Z",
      "fichier": null
     }
    },
@@ -8109,6 +8605,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 6,
      "nb_articles": 0,
      "nb_caracteres": 9629,
@@ -8149,6 +8646,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=32&L=0",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 7,
      "nb_articles": 0,
      "nb_caracteres": 14467,
@@ -8183,6 +8681,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
      "lisible": false,
      "motif": "chiffres",
+     "ocr": false,
      "pages": 9,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8208,26 +8707,33 @@
    "code": null,
    "theme": "lbaft",
    "titres": {
-    "fr": "Résumé exécutif de la mise à jour de l’évaluation nationale des risques de BA/FT relative à la période 2022-2024"
+    "ar": "Résumé exécutif de la mise à jour de l’évaluation nationale des risques de BA/FT relative à la période 2022-2024"
    },
    "versions": {
-    "fr": {
+    "ar": {
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Resume_executif_de_la_mise_a_jour_de_l_evaluation_nationale_des_risques_de_BAFT_relative_a_la_periode_2022-2024.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=222&L=0",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 14,
      "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_caracteres": 14247,
      "version": {
-      "annee": null,
+      "annee": 2019,
       "date": null,
-      "base": null
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:56Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2019,
+       "numero": 9
+      }
+     ],
+     "date_collecte": "2026-12-10T21:45:17Z",
+     "fichier": "textes/resume-executif-de-la-mise-a-jour-de-levaluation-n-db966e.ar.json"
     }
    },
    "doublons": []
@@ -8251,6 +8757,7 @@
      "page": "https://www.ftusanet.org/ar/%D9%86%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%81%D8%A7%D8%A9/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 6,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8260,7 +8767,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:28:07Z",
+     "date_collecte": "2026-12-10T22:13:57Z",
      "fichier": null
     }
    },
@@ -8276,26 +8783,27 @@
    "code": null,
    "theme": "tarifs",
    "titres": {
-    "fr": "Tarifs de l’assurance des 2 roues à usage de location et les tarifs des « Quad » à usage affaires et location."
+    "ar": "Tarifs de l’assurance des 2 roues à usage de location et les tarifs des « Quad » à usage affaires et location."
    },
    "versions": {
-    "fr": {
+    "ar": {
      "source_id": "ftusa_reglementation",
      "url": "http://ftusanet.org/wp-content/uploads/2015/10/T5.pdf",
      "page": "https://www.ftusanet.org/tarifs/",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 5,
      "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_caracteres": 4449,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:27:07Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T22:12:55Z",
+     "fichier": "textes/tarifs-de-lassurance-des-2-roues-a-usage-de-locati-98af98.ar.json"
     }
    },
    "doublons": []
@@ -8319,6 +8827,7 @@
      "page": "https://www.ftusanet.org/tarifs/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 5,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8328,7 +8837,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:26:57Z",
+     "date_collecte": "2026-12-10T22:12:35Z",
      "fichier": null
     }
    },
@@ -8353,6 +8862,7 @@
      "page": "https://www.ftusanet.org/tarifs/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 5,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8362,7 +8872,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:27:17Z",
+     "date_collecte": "2026-12-10T22:12:55Z",
      "fichier": null
     }
    },
@@ -8387,6 +8897,7 @@
      "page": "https://www.ftusanet.org/conventions-et-accords/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 2,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8396,7 +8907,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:24:44Z",
+     "date_collecte": "2026-12-10T22:09:45Z",
      "fichier": null
     }
    },
@@ -8421,6 +8932,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 6,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8430,7 +8942,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:27:37Z",
+     "date_collecte": "2026-12-10T22:13:25Z",
      "fichier": null
     }
    },
@@ -8455,6 +8967,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 7,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8464,7 +8977,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:25:57Z",
+     "date_collecte": "2026-12-10T22:11:35Z",
      "fichier": null
     }
    },
@@ -8489,6 +9002,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 1,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8498,7 +9012,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:27:47Z",
+     "date_collecte": "2026-12-10T22:13:35Z",
      "fichier": null
     }
    },
@@ -8521,53 +9035,20 @@
      "source_id": "ftusa_reglementation",
      "url": "http://ftusanet.org/wp-content/uploads/2015/10/hors_ida.pdf",
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA/",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 6,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 5,
+     "nb_caracteres": 6311,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:25:04Z",
-     "fichier": null
-    }
-   },
-   "doublons": []
-  },
-  {
-   "slug": "texte-2be03e",
-   "cle": null,
-   "type": "autre",
-   "numero": null,
-   "annee": null,
-   "date": null,
-   "code": null,
-   "theme": "textes_application",
-   "titres": {
-    "ar": "التأمين التعاوني الفلاحي"
-   },
-   "versions": {
-    "ar": {
-     "source_id": "cga_reglementation",
-     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.3.pdf",
-     "page": "https://www.cga.gov.tn/index.php?id=29&L=1",
-     "lisible": false,
-     "motif": "police",
-     "pages": 8,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
-     "version": {
-      "annee": null,
-      "date": null,
-      "base": null
-     },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:14Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T22:10:20Z",
+     "fichier": "textes/texte-2510e5.ar.json"
     }
    },
    "doublons": []
@@ -8591,6 +9072,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 1,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8600,7 +9082,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:27:57Z",
+     "date_collecte": "2026-12-10T22:13:45Z",
      "fichier": null
     }
    },
@@ -8625,6 +9107,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 6,
      "nb_articles": 16,
      "nb_caracteres": 13102,
@@ -8652,40 +9135,6 @@
    "doublons": []
   },
   {
-   "slug": "texte-3473cc",
-   "cle": null,
-   "type": "autre",
-   "numero": null,
-   "annee": null,
-   "date": null,
-   "code": null,
-   "theme": "textes_application",
-   "titres": {
-    "ar": "التأمين الوجوبي من الحريق"
-   },
-   "versions": {
-    "ar": {
-     "source_id": "cga_reglementation",
-     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.2.pdf",
-     "page": "https://www.cga.gov.tn/index.php?id=29&L=1",
-     "lisible": false,
-     "motif": "scan",
-     "pages": 2,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
-     "version": {
-      "annee": null,
-      "date": null,
-      "base": null
-     },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:14Z",
-     "fichier": null
-    }
-   },
-   "doublons": []
-  },
-  {
    "slug": "texte-436179",
    "cle": null,
    "type": "autre",
@@ -8704,6 +9153,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 7,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8713,7 +9163,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:26:37Z",
+     "date_collecte": "2026-12-10T22:12:15Z",
      "fichier": null
     }
    },
@@ -8736,53 +9186,20 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/indices_AR.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=222&L=1",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 2,
      "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_caracteres": 2036,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:54:23Z",
-     "fichier": null
-    }
-   },
-   "doublons": []
-  },
-  {
-   "slug": "texte-66942b",
-   "cle": null,
-   "type": "autre",
-   "numero": null,
-   "annee": null,
-   "date": null,
-   "code": null,
-   "theme": "textes_application",
-   "titres": {
-    "ar": "تأمين نقل البضائع عند التوريد"
-   },
-   "versions": {
-    "ar": {
-     "source_id": "cga_reglementation",
-     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.5.pdf",
-     "page": "https://www.cga.gov.tn/index.php?id=29&L=1",
-     "lisible": false,
-     "motif": "scan",
-     "pages": 4,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
-     "version": {
-      "annee": null,
-      "date": null,
-      "base": null
-     },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:15Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:53:24Z",
+     "fichier": "textes/texte-473e60.ar.json"
     }
    },
    "doublons": []
@@ -8806,6 +9223,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=222&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 33,
      "nb_articles": 2,
      "nb_caracteres": 39321,
@@ -8851,6 +9269,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=1",
      "lisible": false,
      "motif": "chiffres",
+     "ocr": false,
      "pages": 9,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8883,19 +9302,20 @@
      "source_id": "ftusa_reglementation",
      "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/conciliation.pdf",
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA/",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 4,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 4,
+     "nb_caracteres": 3412,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:25:04Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T22:10:31Z",
+     "fichier": "textes/texte-6a476d.ar.json"
     }
    },
    "doublons": []
@@ -8919,6 +9339,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 7,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -8928,41 +9349,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:25:47Z",
-     "fichier": null
-    }
-   },
-   "doublons": []
-  },
-  {
-   "slug": "texte-73038c",
-   "cle": null,
-   "type": "autre",
-   "numero": null,
-   "annee": null,
-   "date": null,
-   "code": null,
-   "theme": "textes_application",
-   "titres": {
-    "ar": "التأمين على المرض"
-   },
-   "versions": {
-    "ar": {
-     "source_id": "cga_reglementation",
-     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.6.pdf",
-     "page": "https://www.cga.gov.tn/index.php?id=29&L=1",
-     "lisible": false,
-     "motif": "police",
-     "pages": 2,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
-     "version": {
-      "annee": null,
-      "date": null,
-      "base": null
-     },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:15Z",
+     "date_collecte": "2026-12-10T22:11:25Z",
      "fichier": null
     }
    },
@@ -8987,6 +9374,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 0,
      "nb_articles": 0,
      "nb_caracteres": 595,
@@ -8996,7 +9384,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:00Z",
+     "date_collecte": "2026-12-10T21:56:36Z",
      "fichier": "textes/texte-7b0031.ar.json"
     }
    },
@@ -9021,6 +9409,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 13,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -9030,7 +9419,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:25:36Z",
+     "date_collecte": "2026-12-10T22:11:15Z",
      "fichier": null
     }
    },
@@ -9055,6 +9444,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%A3%D9%85%D9%8A%D9%86/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 5,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -9064,7 +9454,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:27:17Z",
+     "date_collecte": "2026-12-10T22:13:05Z",
      "fichier": null
     }
    },
@@ -9089,6 +9479,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 7,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -9098,7 +9489,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:26:17Z",
+     "date_collecte": "2026-12-10T22:11:55Z",
      "fichier": null
     }
    },
@@ -9123,6 +9514,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 7,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -9132,7 +9524,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:26:07Z",
+     "date_collecte": "2026-12-10T22:11:45Z",
      "fichier": null
     }
    },
@@ -9157,6 +9549,7 @@
      "page": "https://www.cga.gov.tn/index.php?id=29&L=1",
      "lisible": true,
      "motif": null,
+     "ocr": false,
      "pages": 1,
      "nb_articles": 1,
      "nb_caracteres": 408,
@@ -9189,19 +9582,20 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Risques_assurances_AR.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=222&L=1",
-     "lisible": false,
-     "motif": "police",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 4,
      "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_caracteres": 4761,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:54:23Z",
-     "fichier": null
+     "date_collecte": "2026-12-10T21:53:18Z",
+     "fichier": "textes/texte-cb8045.ar.json"
     }
    },
    "doublons": []
@@ -9225,6 +9619,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 3,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -9234,7 +9629,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:26:51Z",
+     "date_collecte": "2026-12-10T22:12:25Z",
      "fichier": null
     }
    },
@@ -9259,6 +9654,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
      "lisible": false,
      "motif": "police",
+     "ocr": false,
      "pages": 1,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -9268,7 +9664,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:57:52Z",
+     "date_collecte": "2026-12-10T21:57:36Z",
      "fichier": null
     }
    },
@@ -9293,6 +9689,7 @@
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 2,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -9302,41 +9699,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:26:31Z",
-     "fichier": null
-    }
-   },
-   "doublons": []
-  },
-  {
-   "slug": "texte-f4906a",
-   "cle": null,
-   "type": "autre",
-   "numero": null,
-   "annee": null,
-   "date": null,
-   "code": null,
-   "theme": "textes_application",
-   "titres": {
-    "ar": "المصادقة على معايير المحاسبة"
-   },
-   "versions": {
-    "ar": {
-     "source_id": "cga_reglementation",
-     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.7.pdf",
-     "page": "https://www.cga.gov.tn/index.php?id=29&L=1",
-     "lisible": false,
-     "motif": "scan",
-     "pages": 1,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
-     "version": {
-      "annee": null,
-      "date": null,
-      "base": null
-     },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:17Z",
+     "date_collecte": "2026-12-10T22:12:05Z",
      "fichier": null
     }
    },
@@ -9352,26 +9715,48 @@
    "code": null,
    "theme": "lbaft",
    "titres": {
-    "ar": "مبادئ توجيهية للهيئة العامة للتأمين واللجنة الوطنية لمكافحة الإرهاب متعلقة بتنفيذ إجراءات تجميد الأصول في قطاع التأمين"
+    "fr": "مبادئ توجيهية للهيئة العامة للتأمين واللجنة الوطنية لمكافحة الإرهاب متعلقة بتنفيذ إجراءات تجميد الأصول في قطاع التأمين"
    },
    "versions": {
-    "ar": {
+    "fr": {
      "source_id": "cga_reglementation",
      "url": "https://drive.google.com/file/d/1mf4tuvaIq20xVmOVeVhHlmo826HyiJG_/view?usp=sharing",
      "page": "https://www.cga.gov.tn/index.php?id=222&L=1",
-     "lisible": false,
-     "motif": "scan",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 28,
      "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_caracteres": 44066,
      "version": {
-      "annee": null,
+      "annee": 2019,
       "date": null,
-      "base": null
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T07:54:13Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2015,
+       "numero": 26
+      },
+      {
+       "type": "decret",
+       "annee": 2015,
+       "numero": 1777
+      },
+      {
+       "type": "decret",
+       "annee": 2019,
+       "numero": 457
+      },
+      {
+       "type": "decret",
+       "annee": 2019,
+       "numero": 524
+      }
+     ],
+     "date_collecte": "2026-12-10T21:49:41Z",
+     "fichier": "textes/texte-fbfd0b.fr.json"
     }
    },
    "doublons": []
@@ -9395,6 +9780,7 @@
      "page": "https://www.ftusanet.org/conventions-et-accords/",
      "lisible": false,
      "motif": "scan",
+     "ocr": false,
      "pages": 15,
      "nb_articles": 0,
      "nb_caracteres": 0,
@@ -9404,7 +9790,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T00:24:54Z",
+     "date_collecte": "2026-12-10T22:09:55Z",
      "fichier": null
     }
    },
@@ -9418,5 +9804,5 @@
    "ar": "مجلة الالتزامات والعقود"
   }
  ],
- "nb_doublons": 13
+ "nb_doublons": 18
 }

@@ -9,7 +9,64 @@
   "derniere_verification": "2026-12-10T20:45:11Z",
   "dernier_succes": "2026-12-10T20:45:11Z",
   "derniere_publication": "2026-12-09",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:45:08Z",
+    "succes",
+    2
+   ],
+   [
+    "2026-12-10T07:06:08Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:33:20Z",
+    "succes",
+    2
+   ],
+   [
+    "2026-12-09T02:54:41Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:32:58Z",
+    "succes",
+    2
+   ],
+   [
+    "2026-12-08T05:47:53Z",
+    "succes",
+    2
+   ],
+   [
+    "2026-12-07T07:39:50Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:45:48Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:42:54Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:03:03Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T18:52:33Z",
+    "succes",
+    2
+   ]
+  ]
  },
  {
   "id": "bct_indicateurs",
@@ -21,7 +78,64 @@
   "derniere_verification": "2026-12-10T20:45:08Z",
   "dernier_succes": "2026-12-10T20:45:08Z",
   "derniere_publication": "2026-12-10",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:45:00Z",
+    "succes",
+    2
+   ],
+   [
+    "2026-12-10T07:06:05Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:33:18Z",
+    "succes",
+    2
+   ],
+   [
+    "2026-12-09T02:54:38Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:32:53Z",
+    "succes",
+    2
+   ],
+   [
+    "2026-12-08T05:47:49Z",
+    "succes",
+    2
+   ],
+   [
+    "2026-12-07T07:39:47Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:45:43Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:42:52Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:03:00Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T18:52:31Z",
+    "succes",
+    2
+   ]
+  ]
  },
  {
   "id": "bct_taux_directeur",
@@ -33,7 +147,64 @@
   "derniere_verification": "2026-12-10T20:45:31Z",
   "dernier_succes": "2026-12-10T20:45:31Z",
   "derniere_publication": "2026-11-30",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:45:29Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T07:06:29Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:33:45Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T02:55:00Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:33:19Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T05:48:12Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T07:40:09Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:46:07Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:43:14Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:03:23Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T18:52:53Z",
+    "succes",
+    71
+   ]
+  ]
  },
  {
   "id": "bct_tmm",
@@ -45,7 +216,64 @@
   "derniere_verification": "2026-12-10T20:45:29Z",
   "dernier_succes": "2026-12-10T20:45:29Z",
   "derniere_publication": "2026-11-30",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:45:11Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T07:06:18Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:33:29Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T02:54:51Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:33:07Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T05:48:02Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T07:40:02Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:45:55Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:43:04Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:03:12Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T18:52:43Z",
+    "succes",
+    71
+   ]
+  ]
  },
  {
   "id": "bvmt",
@@ -57,7 +285,79 @@
   "derniere_verification": "2026-12-10T20:49:03Z",
   "dernier_succes": "2026-12-10T20:49:03Z",
   "derniere_publication": null,
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:45:52Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T07:06:57Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T20:59:31Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:34:26Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:25:43Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T02:55:32Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:36:12Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T05:48:43Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T16:32:37Z",
+    "succes",
+    182
+   ],
+   [
+    "2026-12-07T07:40:39Z",
+    "echec",
+    0
+   ],
+   [
+    "2026-12-06T19:46:40Z",
+    "echec",
+    0
+   ],
+   [
+    "2026-12-06T19:43:45Z",
+    "echec",
+    0
+   ],
+   [
+    "2026-12-06T19:03:53Z",
+    "echec",
+    0
+   ],
+   [
+    "2026-12-06T18:55:13Z",
+    "echec",
+    0
+   ]
+  ]
  },
  {
   "id": "cga_agents",
@@ -69,7 +369,59 @@
   "derniere_verification": "2026-12-10T20:50:26Z",
   "dernier_succes": "2026-12-10T20:50:26Z",
   "derniere_publication": "2023-12-31",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:50:26Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T07:10:40Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T21:04:13Z",
+    "succes",
+    360
+   ],
+   [
+    "2026-12-09T21:02:20Z",
+    "partiel",
+    0
+   ],
+   [
+    "2026-12-09T19:38:06Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T02:59:17Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:39:55Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T05:52:26Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T22:15:06Z",
+    "succes",
+    360
+   ],
+   [
+    "2026-12-07T22:08:55Z",
+    "succes",
+    360
+   ]
+  ]
  },
  {
   "id": "cga_rapports",
@@ -81,7 +433,49 @@
   "derniere_verification": "2026-12-10T20:50:26Z",
   "dernier_succes": "2026-12-10T20:50:26Z",
   "derniere_publication": "2026-02-10",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:50:11Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T07:10:28Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:37:55Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T02:59:05Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:39:43Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T05:52:16Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T12:54:16Z",
+    "succes",
+    15
+   ],
+   [
+    "2026-12-07T08:28:13Z",
+    "succes",
+    2
+   ]
+  ]
  },
  {
   "id": "cga_reglementation",
@@ -90,10 +484,32 @@
   "frequence": "hebdomadaire",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-08T07:54:29Z",
-  "dernier_succes": "2026-12-08T07:54:29Z",
+  "derniere_verification": "2026-12-10T21:54:05Z",
+  "dernier_succes": "2026-12-10T21:54:05Z",
   "derniere_publication": null,
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T21:22:53Z",
+    "succes",
+    29
+   ],
+   [
+    "2026-12-08T07:49:08Z",
+    "succes",
+    2
+   ],
+   [
+    "2026-12-08T00:02:45Z",
+    "succes",
+    5
+   ],
+   [
+    "2026-12-07T23:27:29Z",
+    "succes",
+    123
+   ]
+  ]
  },
  {
   "id": "cga_societes",
@@ -105,7 +521,29 @@
   "derniere_verification": "2026-12-07T18:16:12Z",
   "dernier_succes": "2026-12-07T18:16:12Z",
   "derniere_publication": null,
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-07T18:05:24Z",
+    "succes",
+    23
+   ],
+   [
+    "2026-12-07T13:52:39Z",
+    "succes",
+    23
+   ],
+   [
+    "2026-12-07T10:34:24Z",
+    "succes",
+    11
+   ],
+   [
+    "2026-12-07T10:24:53Z",
+    "succes",
+    11
+   ]
+  ]
  },
  {
   "id": "cga_stats",
@@ -117,7 +555,54 @@
   "derniere_verification": "2026-12-10T20:49:38Z",
   "dernier_succes": "2026-12-10T20:49:38Z",
   "derniere_publication": "2025-12-31",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:49:05Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T07:09:25Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:36:49Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T02:57:55Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:38:37Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T05:51:09Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T07:41:25Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:47:26Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:43:57Z",
+    "succes",
+    228
+   ]
+  ]
  },
  {
   "id": "cmf_ape",
@@ -129,7 +614,44 @@
   "derniere_verification": "2026-12-10T20:50:10Z",
   "dernier_succes": "2026-12-10T20:50:10Z",
   "derniere_publication": "2026-11-18",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:50:01Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T07:10:17Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:37:42Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T02:58:52Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:39:30Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T05:52:05Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T08:29:38Z",
+    "succes",
+    21
+   ]
+  ]
  },
  {
   "id": "cmf_etats",
@@ -141,7 +663,54 @@
   "derniere_verification": "2026-12-10T20:49:05Z",
   "dernier_succes": "2026-12-10T20:49:05Z",
   "derniere_publication": "2026-09-16",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:49:03Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T07:09:20Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T20:36:50Z",
+    "succes",
+    638
+   ],
+   [
+    "2026-12-09T19:36:48Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:15:01Z",
+    "succes",
+    133
+   ],
+   [
+    "2026-12-09T02:57:54Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:38:36Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T05:51:05Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T15:42:55Z",
+    "succes",
+    1438
+   ]
+  ]
  },
  {
   "id": "cmf_indic_trim",
@@ -153,7 +722,69 @@
   "derniere_verification": "2026-12-10T20:49:40Z",
   "dernier_succes": "2026-12-10T20:49:40Z",
   "derniere_publication": "2026-10-21",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:49:38Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T07:09:56Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:37:21Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T18:39:48Z",
+    "succes",
+    11454
+   ],
+   [
+    "2026-12-09T02:58:30Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:39:09Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T05:51:42Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T07:41:56Z",
+    "partiel",
+    0
+   ],
+   [
+    "2026-12-06T19:47:58Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:44:31Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:39:39Z",
+    "succes",
+    10
+   ],
+   [
+    "2026-12-06T19:11:40Z",
+    "succes",
+    8589
+   ]
+  ]
  },
  {
   "id": "cmf_rapports",
@@ -165,7 +796,54 @@
   "derniere_verification": "2026-12-10T20:50:01Z",
   "dernier_succes": "2026-12-10T20:50:01Z",
   "derniere_publication": "2025-12-31",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:49:40Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T07:10:00Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:37:22Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T02:58:34Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:39:11Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T05:51:43Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T14:21:51Z",
+    "succes",
+    10
+   ],
+   [
+    "2026-12-07T08:29:36Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T08:24:31Z",
+    "succes",
+    121
+   ]
+  ]
  },
  {
   "id": "ftusa_rapport",
@@ -177,7 +855,54 @@
   "derniere_verification": "2026-12-10T20:50:11Z",
   "dernier_succes": "2026-12-10T20:50:11Z",
   "derniere_publication": "2025-12-31",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:50:10Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T07:10:27Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:37:52Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T02:59:04Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:39:41Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T05:52:13Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T07:42:07Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:48:00Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:44:32Z",
+    "succes",
+    19
+   ]
+  ]
  },
  {
   "id": "ftusa_reglementation",
@@ -186,10 +911,46 @@
   "frequence": "hebdomadaire",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-08T00:28:07Z",
-  "dernier_succes": "2026-12-08T00:28:07Z",
+  "derniere_verification": "2026-12-10T22:13:57Z",
+  "dernier_succes": "2026-12-10T22:13:57Z",
   "derniere_publication": null,
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T21:54:05Z",
+    "succes",
+    10
+   ],
+   [
+    "2026-12-08T00:09:38Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T23:34:47Z",
+    "succes",
+    118
+   ]
+  ]
+ },
+ {
+  "id": "ftusa_secteur",
+  "nom": "FTUSA : primes par société, taux de pénétration et prime par habitant",
+  "url": "https://www.ftusanet.org/",
+  "frequence": "annuelle",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-10T22:16:28Z",
+  "dernier_succes": "2026-12-10T22:16:28Z",
+  "derniere_publication": null,
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T22:16:06Z",
+    "succes",
+    459
+   ]
+  ]
  },
  {
   "id": "ins_ipc",
@@ -201,7 +962,64 @@
   "derniere_verification": "2026-12-10T20:45:52Z",
   "dernier_succes": "2026-12-10T20:45:52Z",
   "derniere_publication": "2026-12-05",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:45:31Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T07:06:37Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T19:33:54Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T02:55:11Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-08T16:33:25Z",
+    "echec",
+    0
+   ],
+   [
+    "2026-12-08T05:48:23Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-07T07:40:18Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:46:19Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:43:24Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T19:03:33Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-06T18:53:03Z",
+    "succes",
+    2
+   ]
+  ]
  },
  {
   "id": "jibaya_codes",
@@ -213,7 +1031,19 @@
   "derniere_verification": "2026-12-08T00:32:30Z",
   "dernier_succes": "2026-12-08T00:32:30Z",
   "derniere_publication": null,
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-08T00:28:07Z",
+    "succes",
+    1
+   ],
+   [
+    "2026-12-07T23:53:27Z",
+    "succes",
+    13
+   ]
+  ]
  },
  {
   "id": "rapports_texte",
@@ -225,7 +1055,24 @@
   "derniere_verification": "2026-12-10T20:50:26Z",
   "dernier_succes": "2026-12-10T20:50:26Z",
   "derniere_publication": null,
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-10T20:50:26Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-10T07:10:40Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-09T21:48:24Z",
+    "succes",
+    21
+   ]
+  ]
  },
  {
   "id": "sites_rapports",
@@ -237,7 +1084,14 @@
   "derniere_verification": "2026-12-07T14:37:19Z",
   "dernier_succes": "2026-12-07T14:37:19Z",
   "derniere_publication": "2025-12-31",
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-07T14:26:23Z",
+    "succes",
+    17
+   ]
+  ]
  },
  {
   "id": "transport_reglementation",
@@ -249,6 +1103,13 @@
   "derniere_verification": "2026-12-08T08:08:36Z",
   "dernier_succes": "2026-12-08T08:08:36Z",
   "derniere_publication": null,
-  "message": null
+  "message": null,
+  "historique": [
+   [
+    "2026-12-08T08:08:12Z",
+    "succes",
+    2
+   ]
+  ]
  }
 ]
