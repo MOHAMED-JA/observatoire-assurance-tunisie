@@ -3,6 +3,9 @@ export const NAV = ["home", "market", "companies", "compare", "analysis", "dashb
  *  L'accueil n'y figure pas : le nom du site, à gauche, y mène (convention du web). */
 export const NAV_MORE: readonly (typeof NAV)[number][] = ["agents", "updates", "assistant", "stock", "rates"];
 export const NAV_BAR: readonly (typeof NAV)[number][] = NAV.filter((k) => k !== "home" && !NAV_MORE.includes(k));
+/** Rubriques de la barre qui ne s'y affichent qu'à partir de 1536 px ; en dessous, elles passent dans « Plus »
+ *  (la largeur des polices du système varie : Windows, macOS, Linux). */
+export const NAV_WIDE_ONLY: readonly (typeof NAV)[number][] = ["dashboards", "regulation"];
 export type NavKey = (typeof NAV)[number] | "method" | "sources" | "legal";
 export const PATHS: Record<NavKey, string> = {
   home: "", market: "marche/", companies: "compagnies/", compare: "comparateur/", analysis: "analyse/", agents: "agents/", regulation: "reglementation/", stock: "bourse/", rates: "taux/",

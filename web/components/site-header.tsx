@@ -11,7 +11,7 @@ import { TabBar } from "./tab-bar";
 import { ThemeMenu } from "./theme-menu";
 import type { Locale } from "@/lib/format";
 import type { Dict } from "@/lib/i18n";
-import { NAV, NAV_BAR, NAV_MORE, PATHS } from "@/lib/nav";
+import { NAV, NAV_BAR, NAV_MORE, NAV_WIDE_ONLY, PATHS } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 type HeaderDict = Pick<Dict, "nav" | "site" | "siteShort" | "siteCountry" | "menu" | "language" | "languageShort" | "languageLabel" | "ui" | "tabBar" | "theme">;
@@ -36,11 +36,11 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
   }, []);
 
   const isActive = (k: (typeof NAV)[number]) => (k === "home" ? rest === "" : rest.startsWith(PATHS[k]));
-  const link = (k: (typeof NAV)[number], inMenu = false) => (
+  const link = (k: (typeof NAV)[number], inMenu = false, extra?: string) => (
     <Link key={k} href={`/${locale}/${PATHS[k]}`} aria-current={isActive(k) ? "page" : undefined}
       className={cn("whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm transition-colors",
         inMenu && "rounded-lg px-3 py-2.5 text-base",
-        isActive(k) ? "bg-accent-soft font-medium text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink")}>
+        isActive(k) ? "bg-accent-soft font-medium text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink", extra)}>
       {!inMenu && k === "analysis" ? d.tabBar.analysis : d.nav[k]}
     </Link>
   );
@@ -49,7 +49,7 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
     <>
     <header className={cn("sticky top-0 z-40 border-b transition-[border-color] duration-300",
       "glass", scrolled ? "border-line" : "border-transparent")}>
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 2xl:max-w-[96rem]">
         <Link href={`/${locale}/`} aria-current={rest === "" ? "page" : undefined} className="flex min-w-0 items-center gap-3 rounded-lg xl:shrink-0">
           <BrandMark />
           {/* Nom complet du site, visible à toutes les largeurs : « Observatoire Assurance » puis « Tunisie ». */}
@@ -60,8 +60,9 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
           </span>
         </Link>
         <nav aria-label={d.menu} className="ms-5 hidden items-center gap-0.5 xl:flex">
-          {NAV_BAR.map((k) => link(k))}
-          <MoreMenu label={d.nav.more} active={NAV_MORE.some(isActive)} key={pathname}>
+          {NAV_BAR.map((k) => link(k, false, NAV_WIDE_ONLY.includes(k) ? "hidden 2xl:inline-block" : undefined))}
+          <MoreMenu label={d.nav.more} active={[...NAV_MORE, ...NAV_WIDE_ONLY].some(isActive)} key={pathname}>
+            {NAV_WIDE_ONLY.map((k) => link(k, true, "2xl:hidden"))}
             {NAV_MORE.map((k) => link(k, true))}
           </MoreMenu>
         </nav>
