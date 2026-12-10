@@ -103,6 +103,19 @@ Chaque valeur exportée porte : source, URL du document, date de publication, da
 - Code des obligations et des contrats et code de commerce maritime : non disponibles en accès libre auprès d'une
   source officielle joignable (voir [docs/SOURCES.md](docs/SOURCES.md), S20–S22).
 
+## Interface (Human Interface Guidelines d'Apple)
+
+- **Téléphone et tablette** : barre d'onglets en bas (Accueil, Marché, Compagnies, Analyse, Plus) ; « Plus » ouvre une
+  feuille qui liste toutes les autres rubriques (Échap ou le bouton Fermer la referme).
+- **Grand écran** : barre de navigation en haut, sous-menu « Plus ».
+- **Apparence** : claire ou sombre selon le réglage du système, sans bouton propre au site.
+- **Matériau translucide** (flou) réservé à l'en-tête et à la barre d'onglets. Il devient opaque si l'utilisateur
+  demande moins de transparence ou plus de contraste.
+- **Polices** : police du système pour le texte et les commandes ; Unbounded pour les grands titres.
+- **Onglets des vues** : contrôles segmentés.
+- **Accessibilité** : cibles tactiles de 44 px au minimum, animations de 0,3 à 0,4 s coupées si l'utilisateur demande
+  moins de mouvement, contraste du texte d'au moins 4,5:1 dans les deux apparences (vérifié par axe dans les tests).
+
 ## Icône du site
 
 Bouclier (assurance) et barres qui montent (observatoire), point rouge du drapeau : `web/public/favicon.svg` (version

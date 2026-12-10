@@ -407,31 +407,40 @@ test("taux, veille, sources, méthodologie et mentions légales accessibles", as
   await expect(page.getByText(/GitHub Pages/)).toBeVisible();
 });
 
-test("thème sombre mémorisé", async ({ page }) => {
-  await page.goto("/fr/");
-  await page.getByRole("button", { name: "Changer de thème" }).click();
-  const theme = await page.locator("html").getAttribute("data-theme");
-  await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", theme!);
-  await axe(page);
-});
-
 for (const scheme of ["dark", "light"] as const) {
-  test(`thème choisi conservé en changeant de langue (système ${scheme === "dark" ? "sombre" : "clair"})`, async ({ page }) => {
+  test(`apparence ${scheme === "dark" ? "sombre" : "claire"} du système suivie, sans réglage propre au site`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
+    await page.addInitScript(() => localStorage.setItem("theme", "dark")); // ancien choix mémorisé : ignoré et effacé
     await page.goto("/fr/");
-    // choix contraire au système
-    await page.getByRole("button", { name: "Changer de thème" }).click();
-    const choix = scheme === "dark" ? "light" : "dark";
-    await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
-    await page.locator('header a[hreflang="ar"]').first().click();
-    await expect(page).toHaveURL(/\/ar\//);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
-    await page.locator('header a[hreflang="fr"]').first().click();
-    await expect(page).toHaveURL(/\/fr\//);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
+    await expect(page.getByRole("button", { name: "Changer de thème" })).toHaveCount(0);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe(scheme);
+    await axe(page);
   });
 }
+
+test("barre d'onglets du bas (téléphone) : rubriques, feuille « Plus », Échap", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) >= 1280, "barre d'onglets réservée aux écrans étroits");
+  await page.goto("/fr/");
+  const bar = page.getByTestId("tab-bar");
+  await expect(bar).toBeVisible();
+  await expect(bar.getByRole("link", { name: "Accueil" })).toHaveAttribute("aria-current", "page");
+  // cibles tactiles d'au moins 44 × 44 px
+  for (const box of await bar.locator("a, button").evaluateAll((els) => els.map((e) => e.getBoundingClientRect())))
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+  await bar.getByRole("link", { name: "Marché" }).click();
+  await expect(page).toHaveURL(/\/fr\/marche\/$/);
+  await page.getByTestId("tab-more").click();
+  const sheet = page.getByTestId("more-sheet");
+  await expect(sheet).toBeVisible();
+  await axe(page);
+  await page.keyboard.press("Escape");
+  await expect(sheet).toHaveCount(0);
+  await expect(page.getByTestId("tab-more")).toBeFocused();
+  await page.getByTestId("tab-more").click();
+  await sheet.getByRole("link", { name: "Assistant" }).click();
+  await expect(page).toHaveURL(/\/fr\/assistant\/$/);
+  await expect(page.getByTestId("tab-more")).toHaveClass(/text-accent/);
+});
 
 test("veille : onglets états financiers et indicateurs trimestriels du CMF (filtres, documents non lus, lien direct)", async ({ page }) => {
   const ef = publications.etats_financiers;
