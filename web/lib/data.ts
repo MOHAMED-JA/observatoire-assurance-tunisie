@@ -12,6 +12,11 @@ function load<T>(name: string): T {
   return cache.get(name) as T;
 }
 
+/** Contenu brut d'un JSON public (données ouvertes, publié tel quel). */
+export function rawData(name: string): string {
+  return readFileSync(join(DATA_DIR, name), "utf-8");
+}
+
 export const getMeta = () => load<Meta>("meta.json");
 export const getSources = () => load<SourceStatus[]>("sources.json");
 export const getRates = () => load<Record<string, Rate>>("rates.json");

@@ -837,3 +837,37 @@ test("application installable : manifeste autonome et service worker actif", asy
   await expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.state ?? null), { timeout: 15_000 })
     .toBe("activated");
 });
+
+test("données ouvertes : catalogue des fichiers et description OpenAPI servie", async ({ page, request }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/donnees-ouvertes/");
+  await expect(page.getByTestId("open-data-table").locator("tbody tr")).toHaveCount(13);
+  await expect(page.getByTestId("openapi-link")).toHaveAttribute("href", /openapi\.json$/);
+  const api = await (await request.get("/donnees/openapi.json")).json();
+  expect(api.openapi).toBe("3.1.0");
+  expect(Object.keys(api.paths).length).toBeGreaterThanOrEqual(13);
+  expect((await request.get("/donnees/market.json")).status()).toBe(200);
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("sources : historique des collectes affiché par collecteur", async ({ page }) => {
+  await page.goto("/fr/sources/");
+  await expect(page.getByTestId("run-strip").first()).toContainText(/réussies sur \d+/);
+});
+
+test("marché : séries longues et course des parts de marché", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/marche/");
+  const race = page.getByTestId("race");
+  await race.scrollIntoViewIfNeeded();
+  await expect(race).toBeVisible();
+  const year = page.getByTestId("race-year");
+  const last = await year.inputValue();
+  await page.getByTestId("race-play").click();
+  await expect(year).not.toHaveValue(last, { timeout: 5_000 });
+  await page.getByTestId("race-play").click();
+  expect(Number(last)).toBeGreaterThan(5);
+  await axe(page);
+  expect(errors).toEqual([]);
+});

@@ -20,6 +20,8 @@ export interface SourceStatus {
   dernier_succes: string | null;
   derniere_publication: string | null;
   message: string | null;
+  /** Dernières exécutions, la plus récente d'abord : [début, statut, lignes ajoutées]. */
+  historique?: [string, "succes" | "rien_de_neuf" | "partiel" | "echec", number][];
 }
 
 export interface RatePoint {
@@ -77,8 +79,36 @@ export interface ConcentrationYear {
   parts: MarketShare[];
 }
 
+/** Valeur citée ou contrôlée dans un rapport annuel de la FTUSA, avec sa page. */
+export interface SectorValue { annee: number; valeur: string; url: string; page: number | null; rapport_annee: number }
+
+export interface SectorShareYear {
+  annee: number;
+  nb_societes: number;
+  total_dt: string;
+  hhi: string;
+  cr3_pct: string;
+  url: string;
+  page: number | null;
+  rapport_annee: number;
+  societes: { cle: string; libelle: string; company_id: number | null; rang: number; primes_dt: string; part_pct: string; nom_lu_par_ocr: boolean }[];
+}
+
+export interface Sector {
+  source_id: string;
+  methode: string;
+  penetration: SectorValue[];
+  primes_par_habitant: SectorValue[];
+  primes_totales_md: SectorValue[];
+  parts: SectorShareYear[];
+  annees_non_controlees: number[];
+  rapports: { url: string; rapport_annee: number; annees_parts: number[]; message: string | null }[];
+}
+
 export interface Market {
   series: Record<string, IndicatorMeta & { serie: MarketPoint[] }>;
+  /** Séries longues tirées des rapports annuels de la FTUSA (absentes tant que la collecte n'a pas tourné). */
+  secteur?: Sector;
   concentration: {
     methode: string;
     source_id: string;
@@ -204,6 +234,8 @@ export interface RegVersion {
   source_id: string; url: string; page: string; lisible: boolean;
   /** pourquoi le texte n'est pas lisible : scan, police, chiffres, partiel, erreur, vide */
   motif: string | null; pages: number | null; nb_articles: number; nb_caracteres: number;
+  /** texte reconnu par OCR (document numérisé) : erreurs de reconnaissance possibles */
+  ocr?: boolean;
   /** base : « source » (mise à jour annoncée), « modificatifs » (dernier texte modificatif cité), « texte » (année du texte) */
   version: { annee: number | null; date: string | null; base: string | null };
   modificatifs: RegAmendment[]; date_collecte: string;
