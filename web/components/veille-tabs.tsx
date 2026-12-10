@@ -27,7 +27,8 @@ export function VeilleTabs({ locale, panels }: { locale: Locale; panels: Record<
   }, []);
   const change = (next: Tab) => {
     setTab(next);
-    const url = `${window.location.pathname}${window.location.search}${HASH[next]}`;
+    // les filtres d'un onglet (?source=…) ne s'appliquent pas à l'autre
+    const url = `${window.location.pathname}${HASH[next]}`;
     window.history.replaceState(null, "", url);
   };
   return (

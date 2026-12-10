@@ -512,26 +512,39 @@ test("veille : onglets états financiers et indicateurs trimestriels du CMF (fil
   await axe(page);
 });
 
-test("veille : rapports CGA, FTUSA et CMF filtrables par source", async ({ page }) => {
+test("veille : rapports annuels du secteur (CGA, FTUSA) ; documents des sociétés sous « États financiers »", async ({ page }) => {
+  const sector = news.filter((n) => n.source_id === "cga_rapports" || n.source_id === "ftusa_rapport");
+  const ofCompanies = news.filter((n) => !sector.includes(n));
+  expect(sector.length).toBeGreaterThan(0);
+  expect(ofCompanies.length).toBeGreaterThan(0);
   await page.goto("/fr/veille/");
   const count = page.getByTestId("news-count");
-  await expect(page.getByTestId("news-list").getByRole("listitem")).toHaveCount(news.length);
+  const list = page.getByTestId("news-list").getByRole("listitem");
+  await expect(list).toHaveCount(sector.length);
+  // seulement la CGA et la FTUSA comme sources
+  await expect(page.getByRole("radio", { name: /CMF|Site de la société/ })).toHaveCount(0);
   const cga = news.filter((n) => n.source_id === "cga_rapports").length;
-  expect(cga).toBeGreaterThan(0);
   await page.getByRole("radio", { name: /CGA/ }).click();
-  await expect(page.getByTestId("news-list").getByRole("listitem")).toHaveCount(cga);
+  await expect(list).toHaveCount(cga);
   await expect(count).toContainText(String(cga));
-  // exercice + société, conservés dans l'adresse
-  await page.getByRole("radio", { name: /Toutes/ }).click();
-  const starReports = news.filter((n) => n.company_id === star.id && /\b2024\b/.test(n.titre));
-  await page.getByRole("combobox", { name: "Exercice" }).selectOption("2024");
-  await page.getByRole("combobox", { name: "Société" }).selectOption(String(star.id));
-  await expect(page.getByTestId("news-list").getByRole("listitem")).toHaveCount(starReports.length);
-  await expect(page).toHaveURL(new RegExp(`annee=2024.*societe=${star.id}`));
+  await expect(page).toHaveURL(/source=CGA/);
   await page.getByTestId("news-search").fill("zzzz introuvable");
   await expect(page.getByTestId("news-empty")).toBeVisible();
   await page.getByTestId("news-reset").click();
-  await expect(page.getByTestId("news-list").getByRole("listitem")).toHaveCount(news.length);
+  await expect(list).toHaveCount(sector.length);
+  await axe(page);
+
+  // onglet « États financiers » > « Rapports annuels des sociétés » : CMF et sites des sociétés, filtrables
+  await page.getByRole("tab", { name: "États financiers" }).click();
+  await expect(page).toHaveURL(/\/veille\/#etats-financiers$/); // les filtres du premier onglet ne suivent pas
+  await page.getByRole("tab", { name: "Rapports annuels des sociétés" }).click();
+  await expect(list).toHaveCount(ofCompanies.length);
+  await expect(page.getByRole("radio", { name: /CGA|FTUSA/ })).toHaveCount(0);
+  const starReports = ofCompanies.filter((n) => n.company_id === star.id && /\b2024\b/.test(n.titre));
+  await page.getByRole("combobox", { name: "Exercice" }).selectOption("2024");
+  await page.getByRole("combobox", { name: "Société" }).selectOption(String(star.id));
+  await expect(list).toHaveCount(starReports.length);
+  await expect(page).toHaveURL(new RegExp(`annee=2024.*societe=${star.id}`));
   await axe(page);
 });
 

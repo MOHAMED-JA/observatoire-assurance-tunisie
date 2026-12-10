@@ -19,9 +19,10 @@ Tableau de bord public, interactif et bilingue (français / arabe) des indicateu
 - Accueil « salle de contrôle » : carte du marché (parts CGA par société), indicateurs clés, dernières publications.
 - Recherche globale `Ctrl+K` (pages et sociétés), en-tête avec le drapeau tunisien.
 - Veille filtrable par texte, source, exercice et société ; filtres conservés dans l'URL (lien partageable).
-- Veille en trois onglets : rapports annuels (secteur et sociétés), états financiers déposés au CMF (annuels et
-  semestriels au 30/06, avec chiffres clés ; un semestre est comparé au semestre de l'année précédente, jamais
-  mêlé aux séries annuelles) et indicateurs trimestriels du CMF (2005–2026, chiffres clés) ; chaque
+- Veille en trois onglets : rapports annuels du secteur (CGA et FTUSA uniquement), états financiers (deux vues :
+  dépôts au CMF, annuels et semestriels au 30/06, avec chiffres clés, un semestre étant comparé au semestre de
+  l'année précédente et jamais mêlé aux séries annuelles ; rapports annuels des sociétés, publiés au CMF ou sur
+  leur site) et indicateurs trimestriels du CMF (2005–2026, chiffres clés) ; chaque
   document est listé, lu ou non, avec son lien officiel ; lien direct vers un onglet (`#etats-financiers`,
   `#indicateurs-trimestriels`).
 - Comparateur ouvert à toutes les sociétés (jusqu'à 8 à la fois), bases CGA (toutes) et CMF (sociétés cotées), classement.
