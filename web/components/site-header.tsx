@@ -8,12 +8,13 @@ import { BrandMark } from "./brand";
 import { CommandPalette, type PaletteCompany } from "./command-palette";
 import { InstallButton } from "./pwa";
 import { TabBar } from "./tab-bar";
+import { ThemeMenu } from "./theme-menu";
 import type { Locale } from "@/lib/format";
 import type { Dict } from "@/lib/i18n";
 import { NAV, NAV_MORE, PATHS } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
-type HeaderDict = Pick<Dict, "nav" | "site" | "siteShort" | "menu" | "language" | "languageShort" | "languageLabel" | "ui" | "tabBar">;
+type HeaderDict = Pick<Dict, "nav" | "site" | "siteShort" | "menu" | "language" | "languageShort" | "languageLabel" | "ui" | "tabBar" | "theme">;
 
 export function SiteHeader({ locale, d, companies }: { locale: Locale; d: HeaderDict; companies: PaletteCompany[] }) {
   const pathname = usePathname() ?? `/${locale}/`;
@@ -75,6 +76,7 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
             <Languages size={16} aria-hidden /><span aria-hidden className="sm:hidden">{d.languageShort}</span><span className="sr-only sm:not-sr-only">{d.language}</span>
           </Link>
           <InstallButton label={d.ui.installApp} />
+          <ThemeMenu d={d.theme} locale={locale} />
         </div>
       </div>
       {paletteOpen && (

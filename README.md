@@ -108,7 +108,8 @@ Chaque valeur exportée porte : source, URL du document, date de publication, da
 - **Téléphone et tablette** : barre d'onglets en bas (Accueil, Marché, Compagnies, Analyse, Plus) ; « Plus » ouvre une
   feuille qui liste toutes les autres rubriques (Échap ou le bouton Fermer la referme).
 - **Grand écran** : barre de navigation en haut, sous-menu « Plus ».
-- **Apparence** : claire ou sombre selon le réglage du système, sans bouton propre au site.
+- **Apparence** : par défaut claire ou sombre selon le réglage du système ; le bouton « Apparence » de l'en-tête
+  permet de choisir Automatique, Clair ou Sombre (choix mémorisé sur l'appareil).
 - **Matériau translucide** (flou) réservé à l'en-tête et à la barre d'onglets. Il devient opaque si l'utilisateur
   demande moins de transparence ou plus de contraste.
 - **Polices** : police du système pour le texte et les commandes ; Unbounded pour les grands titres.

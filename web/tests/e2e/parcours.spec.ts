@@ -408,13 +408,31 @@ test("taux, veille, sources, méthodologie et mentions légales accessibles", as
 });
 
 for (const scheme of ["dark", "light"] as const) {
-  test(`apparence ${scheme === "dark" ? "sombre" : "claire"} du système suivie, sans réglage propre au site`, async ({ page }) => {
+  test(`apparence : système ${scheme === "dark" ? "sombre" : "clair"} par défaut, choix contraire mémorisé (rechargement, langue)`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
-    await page.addInitScript(() => localStorage.setItem("theme", "dark")); // ancien choix mémorisé : ignoré et effacé
     await page.goto("/fr/");
-    await expect(page.getByRole("button", { name: "Changer de thème" })).toHaveCount(0);
-    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe(scheme);
+    const cs = () => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+    expect(await cs()).toBe(scheme);
+    await expect(page.getByTestId("theme-menu")).toHaveAccessibleName(/Apparence : Automatique/);
+    const choix = scheme === "dark" ? "light" : "dark";
+    await page.getByTestId("theme-menu").click();
     await axe(page);
+    await page.getByTestId(`theme-${choix}`).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
+    expect(await cs()).toBe(choix);
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
+    await page.locator('header a[hreflang="ar"]').first().click();
+    await expect(page).toHaveURL(/\/ar\//);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
+    await page.locator('header a[hreflang="fr"]').first().click();
+    await expect(page).toHaveURL(/\/fr\//);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
+    // retour à « Automatique » : le système reprend la main
+    await page.getByTestId("theme-menu").click();
+    await page.getByTestId("theme-auto").click();
+    await expect(page.locator("html")).not.toHaveAttribute("data-theme", /.+/);
+    expect(await cs()).toBe(scheme);
   });
 }
 
