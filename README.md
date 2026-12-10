@@ -60,6 +60,28 @@ navigateur du visiteur.
   export **PNG** de chaque graphique (titre, légende et source inclus), CSV et Excel des tableaux.
 - **Application installable** (PWA) : ajout à l'écran d'accueil, pages déjà consultées lisibles hors connexion.
 
+## Fonctions ajoutées le 10/12/2026, toutes gratuites
+
+- **Lecture des PDF scannés (OCR)** : Tesseract (français et arabe, logiciel libre) lit les pages sans couche
+  texte. Les textes réglementaires scannés du CGA deviennent lisibles et cherchables (badge « lu par OCR »).
+  Pour les états financiers, l'OCR n'est qu'un dernier recours, avec un contrôle strict des totaux ; il n'a rien
+  ajouté, car les états du CMF ont déjà une couche texte.
+- **Recherche par le sens** (`/fr/recherche/`) : on pose une question en français ou en arabe, et les passages
+  les plus proches des rapports CGA / FTUSA et des textes réglementaires sont proposés, même sans mot commun.
+  Le modèle libre multilingual-e5-small (licence MIT) tourne dans le navigateur du visiteur ; il est téléchargé
+  seulement au clic sur « Activer ». L'index des passages est calculé chaque jour par la collecte
+  (`tools/semantique/`).
+- **Histoire longue du secteur** (page « Marché ») : primes totales, taux de pénétration (primes / PIB) et
+  primes par habitant depuis 2003. Ces chiffres sont lus dans les rapports annuels de la FTUSA. On y trouve
+  aussi l'indice HHI et la part des 3 premiers (CR3) chaque année, et une **course des parts de marché**
+  animée (lecture, pause, curseur, société mise en évidence). Une année n'est publiée que si la somme des
+  sociétés égale le total imprimé.
+- **Estimations et signaux** : prolongement sur 3 ans par lissage de Holt, avec un intervalle à 80 %, toujours
+  étiqueté « estimation, pas un chiffre publié ». Une croissance inhabituelle (score z > 2) est signalée.
+- **Données ouvertes** (`/fr/donnees-ouvertes/`) : 13 fichiers JSON documentés (clés, sources, taille) et une
+  description **OpenAPI 3.1** (`/donnees/openapi.json`), avec des exemples curl, JavaScript et Python.
+- **État des collecteurs** (`/fr/sources/`) : les 20 dernières collectes de chaque source, réussies ou non.
+
 ## Données collectées aujourd'hui
 
 | Indicateur | Source | Fréquence | Dernière valeur |
@@ -83,6 +105,7 @@ navigateur du visiteur.
 | Cadre législatif et réglementaire : code des assurances, code de l'IRPP et de l'IS, code de commerce maritime, lois, décrets, arrêtés, circulaires, règlements et décisions du CGA, notes communes, conventions (français et arabe, textes intégraux cherchables) | CGA, FTUSA, ministère des Finances (jibaya.tn), ministère du Transport (code de commerce maritime) | hebdomadaire (lundi) | `data/public/reglementation.json`, `web/public/textes/` (page « Réglementation ») |
 | Population par gouvernorat (dénominateur de la densité d'agents) | INS, RGPH 2024 (vérifié, total national contrôlé) | décennale | `data/reference/population_2024.json` |
 | Texte intégral et synthèse extractive des rapports annuels du secteur (36 rapports) | CGA, FTUSA | annuelle, vérifiée chaque jour | `data/public/rapports.json`, `web/public/rapports/` |
+| Primes totales (2003–2025), taux de pénétration, primes par habitant, primes par société et parts de marché (années contrôlées), HHI et CR3 | FTUSA, rapport annuel « L'assurance tunisienne en … » (noms absents de la couche texte lus par OCR) | annuelle | `data/public/market.json` (`secteur`) |
 | Journal des nouveautés et des chiffres corrigés, flux Atom | calculé à partir des documents collectés | à chaque collecte | `data/public/changes.json`, `/flux/*.xml` |
 | Fiches des assureurs cotés : ISIN, marché, chiffres clés, BPA, PER, PBR, rendement du dividende | Bourse de Tunis (tunis-stockexchange.com) | quotidienne | `data/public/analyse.json` (page « Bourse ») ; cours en séance non repris |
 
@@ -138,7 +161,7 @@ aucune visite. La page « Mentions légales » décrit ce qui est mesuré.
 ```
 collector/        collecteur Python 3.12 (httpx, BeautifulSoup, openpyxl, pydantic)
   oat/            code : http poli, base, parseurs, qualité, alertes, export
-  tests/          121 tests sur de vrais fichiers enregistrés (couverture 96 %)
+  tests/          247 tests sur de vrais fichiers enregistrés (couverture 91 %)
 data/
   oat.sqlite      base versionnée (historique conservé, suppression interdite)
   raw/            documents bruts compressés (pour rejouer une extraction)
@@ -169,6 +192,7 @@ oat backfill etats                          # états financiers annuels (CMF, to
 oat agents                                  # agents par gouvernorat, rapport du CGA plus récent, ou exercice manquant (site ou Google Drive)
 oat agents --pdf rapport.pdf --annee 2024 --url <lien publié par le CGA>   # rapport déjà téléchargé
 oat reglementation                          # textes du CGA, de la FTUSA, de jibaya.tn et du ministère du Transport (--max 0 : sans limite)
+oat secteur                                 # séries longues FTUSA (pénétration, densité, parts) ; --max 0 : tous les rapports
 oat carte                                   # régénère le fond de carte des gouvernorats (web/lib/tunisia-map.json)
 oat status
 ```

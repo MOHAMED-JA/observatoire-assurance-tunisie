@@ -394,6 +394,55 @@ listées sous « Doublons écartés », avec leur lien et la raison.
 - **Limite** : la même population (2024) sert pour tous les exercices des agents (2022 à 2024) ; l'écart est
   mentionné sur la page.
 
+## S25 — FTUSA : séries longues du secteur (dérivé de S10) ✅ (vérifié le 10/12/2026)
+
+- **Documents** : les rapports annuels de la FTUSA « L'assurance tunisienne en AAAA » déjà suivis par la veille
+  (S10), de 2005 à 2025. Lecture : `pdftotext -layout`, puis normalisation NFC des accents (`oat/secteur.py`, version 1).
+- **Séries tirées du texte** :
+  - primes totales du secteur : phrase « chiffre d'affaires global … s'élève à X MD », de 2003 à 2025 ;
+  - taux de pénétration (primes / PIB, en %) ;
+  - primes par habitant : tableau « Primes par habitant (en DT) » et phrases des rapports récents.
+  Une valeur hors de la plage plausible est écartée : le « 240 % » imprimé dans le rapport 2024 n'est pas repris.
+  Quand la FTUSA révise un chiffre, le rapport le plus récent l'emporte (exemple : la pénétration 2023 est de 2,45 %
+  dans le rapport 2024 et de 2,40 % dans le rapport 2025).
+- **Primes par société** : tableau du chiffre d'affaires global par société (rang, nom, deux exercices).
+  - Une année n'est publiée que si les rangs se suivent (1 à n) et si la somme des sociétés égale le total imprimé,
+    à 1 DT près par ligne. Sinon l'année est listée « non contrôlée » et n'est pas affichée.
+  - Une année vient entièrement d'un seul rapport, le plus récent qui la contient.
+- **OCR** : certains noms de sociétés sont dessinés en image (par exemple STAR au rang 1). Ils sont lus par
+  Tesseract (fra, psm 6) sur la page rendue. Un nom lu ainsi n'est accepté que s'il correspond à une société connue
+  du référentiel. Il est marqué `nom_lu_par_ocr` dans `market.json`.
+- **Calculs de l'observatoire** : parts de marché, HHI (somme des carrés des parts en %) et CR3 (part des
+  3 premiers). Le HHI FTUSA porte sur le chiffre d'affaires global ; il diffère donc légèrement du HHI CGA (primes
+  nettes 2024–2025) de la carte du marché.
+- **Estimations** (page « Marché ») : lissage exponentiel de Holt (tendance linéaire, en logarithme pour les
+  montants), paramètres choisis par moindres carrés et intervalle à 80 %, sur 3 ans au plus. Elles sont toujours
+  affichées comme « estimation, pas un chiffre publié ». Une croissance annuelle est signalée inhabituelle si son
+  score z dépasse 2.
+- **Mise à jour** : chaque jour, au plus 2 rapports non encore lus ; reprise : `oat secteur --max 0`.
+
+## OCR des PDF scannés (Tesseract) ✅ (10/12/2026)
+
+- Tesseract 5 (`fra`, `ara`) et `pdftoppm` à 300 dpi, logiciels libres installés par la CI (`apt`).
+- **Textes réglementaires** : une page sans couche texte est lue par OCR. Le texte est publié avec le badge
+  « lu par OCR » et la mention que des erreurs de lecture sont possibles. Le PDF officiel reste la référence.
+- **États financiers** : l'OCR n'est qu'un dernier recours, en mode strict (les totaux du bilan et du résultat
+  doivent se recouper). Aucun état du CMF n'en a eu besoin : tous ont une couche texte.
+
+## Recherche par le sens (modèle libre, dans le navigateur) ✅ (10/12/2026)
+
+- Modèle : `Xenova/multilingual-e5-small`, quantifié q8, licence MIT, servi par huggingface.co. Il n'est
+  téléchargé par le navigateur du visiteur que s'il clique sur « Activer ».
+- Index : passages des rapports CGA / FTUSA et des textes réglementaires, vecteurs calculés par la collecte
+  (`tools/semantique/build-index.mjs`). Ils sont publiés dans `web/public/semantique/` (`index.json`, `vectors.bin`).
+  Le modèle (118 Mo) est mis en cache par la CI et n'est pas versionné.
+
+## Données ouvertes ✅ (10/12/2026)
+
+- Les fichiers de `data/public/` sont servis tels quels sous `/donnees/<fichier>.json`. Ils sont décrits par
+  `/donnees/openapi.json` (OpenAPI 3.1) et par la page « Données ouvertes ».
+- Il n'y a ni clé ni compte. Chaque valeur garde sa source d'origine.
+
 ## Texte intégral et synthèse des rapports annuels CGA / FTUSA (dérivé de S10 et S15)
 
 - **Documents** : les rapports annuels déjà suivis par la veille (S10 FTUSA, S15 CGA), 36 rapports 2006–2025.
