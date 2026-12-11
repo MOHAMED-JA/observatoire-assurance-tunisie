@@ -186,86 +186,86 @@
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR-ANG_-_CGA_2019_-_VF.pdf",
    "sha256": "c9df66513e8e76d1401a82d626c65ee5f34b04ea524f438d94def382235464f2",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240328100230/https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR-ANG_-_CGA_2019_-_VF.pdf",
+   "archive_le": "2024-03-28T10:02:30Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_CGA_FR-ANG_-_2018_final.pdf",
    "sha256": "8ea26d0b148684adf73556ac0aefab3dc2ef71e44104ab5cb058d2e895d4e02f",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250201013520/https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_CGA_FR-ANG_-_2018_final.pdf",
+   "archive_le": "2025-02-01T01:35:20Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/rapport_FR___ANG_2017.pdf",
    "sha256": "a306026d348de5afcbdc4041fa92f608f138816d207f91e11bdda39657cdd988",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250414154540/https://www.cga.gov.tn/fileadmin/contenus/pdf/rapport_FR___ANG_2017.pdf",
+   "archive_le": "2025-04-14T15:45:40Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAPPORT_FR_-ANG_2016.pdf",
    "sha256": "9674b2331b391ef8988062e15fe7b0d9464c3cafc2108a0b5d5078592c109b4f",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250416081738/https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAPPORT_FR_-ANG_2016.pdf",
+   "archive_le": "2025-04-16T08:17:38Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAPPORT_FR-ANG2015.pdf",
    "sha256": "4176416a91e60a941cd54785cbf122ee2fafce15786cec095b08da1d9886dc0c",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250414163404/https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAPPORT_FR-ANG2015.pdf",
+   "archive_le": "2025-04-14T16:34:04Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAP_FR_ANG_2014.pdf",
    "sha256": "96fa9f7d6d85fad76f4bc3e24dd95f6bd6303989625074c50b82c22a2a548368",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250414170944/https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAP_FR_ANG_2014.pdf",
+   "archive_le": "2025-04-14T17:09:44Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/rapport_annuel__FR_2013.pdf",
    "sha256": "8a85ca12defb671b5a28e609b72c84f9ed27607f748de2f7d99fb4102555816f",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250414153515/https://www.cga.gov.tn/fileadmin/contenus/pdf/rapport_annuel__FR_2013.pdf",
+   "archive_le": "2025-04-14T15:35:15Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2012.pdf",
    "sha256": "158857871568e13229f6ff93bd6652b6a113632cf448d54378488961ab58746c",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250414152823/https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2012.pdf",
+   "archive_le": "2025-04-14T15:28:23Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2011.pdf",
    "sha256": "8f787077f7f236d7557a6ea48e6968c5fc4150c9f9e67b82195b11c725f2a506",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250414164133/https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2011.pdf",
+   "archive_le": "2025-04-14T16:41:33Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2010.pdf",
    "sha256": "85eb60c7958aade02f61379d134d1021f635a12690eaafbd02ff61636789b888",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250416000101/https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2010.pdf",
+   "archive_le": "2025-04-16T00:01:01Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2008.pdf",
    "sha256": "f3e91ce93affa824ebcc7c6dc72a4d38aa4ad8b975f9e326b9ba53f4530adbb3",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250414171548/https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2008.pdf",
+   "archive_le": "2025-04-14T17:15:48Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2006.pdf",
    "sha256": "fcc3c19c99940848a5d3951e5905cb23bbaf26c2b9776e01656cb6d5b93329aa",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250415102835/https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2006.pdf",
+   "archive_le": "2025-04-15T10:28:35Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Hayett_EFD3112_2002.pdf",
@@ -7364,12 +7364,19 @@
    "archive": null,
    "archive_le": null,
    "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2011-12-2026.pdf",
+   "sha256": "f5d82106b4c82fdc0a8be59ca3631108ece011b938ef95bee527fd84ec722b3f",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
   }
  ],
  "resume": {
   "archive": 3,
-  "existant": 21,
+  "existant": 33,
   "echec": 0,
-  "en_attente": 1028
+  "en_attente": 1017
  }
 }

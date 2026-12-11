@@ -55,6 +55,14 @@
   "segments_non_traduits": 0,
   "segments": 12
  },
+ "textes/2023-dae6dd.ar.json": {
+  "fichier": "traductions/2023-dae6dd.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T22:17:10Z",
+  "segments_non_traduits": 12,
+  "segments": 413
+ },
  "textes/3-578f75.ar.json": {
   "fichier": "traductions/3-578f75.ar-fr.json",
   "langue": "fr",
@@ -222,6 +230,14 @@
   "genere_le": "2026-12-11T15:02:00Z",
   "segments_non_traduits": 2,
   "segments": 34
+ },
+ "textes/circulaire-n-19-pour-lannee-2018-du-18-05-2018-968c2c.ar.json": {
+  "fichier": "traductions/circulaire-n-19-pour-lannee-2018-du-18-05-2018-968c2c.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T22:10:32Z",
+  "segments_non_traduits": 7,
+  "segments": 256
  },
  "textes/code-des-regles-deontologiques-de-lagent-dassuranc-d5a8ec.fr.json": {
   "fichier": "traductions/code-des-regles-deontologiques-de-lagent-dassuranc-d5a8ec.fr-ar.json",
@@ -391,6 +407,22 @@
   "segments_non_traduits": 7,
   "segments": 26
  },
+ "textes/decret-2018-1.fr.json": {
+  "fichier": "traductions/decret-2018-1.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T22:04:50Z",
+  "segments_non_traduits": 3,
+  "segments": 210
+ },
+ "textes/decret-2019-419.ar.json": {
+  "fichier": "traductions/decret-2019-419.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T22:25:05Z",
+  "segments_non_traduits": 11,
+  "segments": 299
+ },
  "textes/decret-2019-54.ar.json": {
   "fichier": "traductions/decret-2019-54.ar-fr.json",
   "langue": "fr",
@@ -431,6 +463,22 @@
   "segments_non_traduits": 0,
   "segments": 20
  },
+ "textes/lignes-directrices-conjointes-du-comite-general-de-fe5b11.fr.json": {
+  "fichier": "traductions/lignes-directrices-conjointes-du-comite-general-de-fe5b11.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T22:12:24Z",
+  "segments_non_traduits": 14,
+  "segments": 355
+ },
+ "textes/lignes-directrices-relatives-a-l-identification-a--da145d.fr.json": {
+  "fichier": "traductions/lignes-directrices-relatives-a-l-identification-a--da145d.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T22:22:17Z",
+  "segments_non_traduits": 30,
+  "segments": 464
+ },
  "textes/lignes-directrices-relatives-a-la-methodologie-de--460327.fr.json": {
   "fichier": "traductions/lignes-directrices-relatives-a-la-methodologie-de--460327.fr-ar.json",
   "langue": "ar",
@@ -438,6 +486,14 @@
   "genere_le": "2026-12-11T15:18:42Z",
   "segments_non_traduits": 5,
   "segments": 245
+ },
+ "textes/lignes-directrices-relatives-a-lelaboration-dune-c-b830c4.fr.json": {
+  "fichier": "traductions/lignes-directrices-relatives-a-lelaboration-dune-c-b830c4.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T22:06:03Z",
+  "segments_non_traduits": 6,
+  "segments": 298
  },
  "textes/liste-des-pays-et-territoires-a-haut-risques-et-no-9c7949.fr.json": {
   "fichier": "traductions/liste-des-pays-et-territoires-a-haut-risques-et-no-9c7949.fr-ar.json",
@@ -470,6 +526,22 @@
   "genere_le": "2026-12-11T15:00:35Z",
   "segments_non_traduits": 21,
   "segments": 90
+ },
+ "textes/norme-26.fr.json": {
+  "fichier": "traductions/norme-26.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T22:08:39Z",
+  "segments_non_traduits": 5,
+  "segments": 291
+ },
+ "textes/norme-27.fr.json": {
+  "fichier": "traductions/norme-27.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T22:07:19Z",
+  "segments_non_traduits": 8,
+  "segments": 258
  },
  "textes/norme-28.fr.json": {
   "fichier": "traductions/norme-28.fr-ar.json",
@@ -582,6 +654,14 @@
   "genere_le": "2026-12-11T15:17:26Z",
   "segments_non_traduits": 0,
   "segments": 138
+ },
+ "textes/reglement-2009-1.ar.json": {
+  "fichier": "traductions/reglement-2009-1.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T22:20:01Z",
+  "segments_non_traduits": 12,
+  "segments": 333
  },
  "textes/reglement-2015-1.ar.json": {
   "fichier": "traductions/reglement-2015-1.ar-fr.json",
@@ -750,5 +830,13 @@
   "genere_le": "2026-12-11T14:42:43Z",
   "segments_non_traduits": 0,
   "segments": 8
+ },
+ "textes/texte-fbfd0b.fr.json": {
+  "fichier": "traductions/texte-fbfd0b.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T22:14:16Z",
+  "segments_non_traduits": 14,
+  "segments": 355
  }
 }

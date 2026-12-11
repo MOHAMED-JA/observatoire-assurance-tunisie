@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-11T22:20:26Z",
+ "genere_le": "2026-12-11T22:34:40Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -26,7 +26,7 @@
   {
    "nom": "companies.json",
    "octets": 13649,
-   "sha256": "b90a99486a620656e2d8affca0f15d0244105a535608d1877c3ab0eadebdf50a"
+   "sha256": "0dab9f8e41a89faf614312f9fff6f5b8fa3fd06e22d28062258ed5a319f89ee2"
   },
   {
    "nom": "market.json",
@@ -36,12 +36,12 @@
   {
    "nom": "maroc.json",
    "octets": 10296,
-   "sha256": "48fb5df39e7ca462c679e522f57353648afff72992e0ba9427b881d22f70005c"
+   "sha256": "544c1e35e0a781b30d5f321fa4ebf3385971eb898b80c93330f29de65f7334f9"
   },
   {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "d83990ca8994849bb17ab14a7c7efc5d0a8dc9e93b80576b45a606e63ad5ad23"
+   "sha256": "c6d79c00aa8617e85d06172549d0a492199342327d5e8a1d2d26b1eeccd84e11"
   },
   {
    "nom": "news.json",
@@ -50,8 +50,8 @@
   },
   {
    "nom": "preuves.json",
-   "octets": 294440,
-   "sha256": "402443969c55e0ff58af95f0e117b72046d95cd7ad0bb786cfea99d25f32c521"
+   "octets": 296226,
+   "sha256": "384dd211169cec5b226acd9f05a2a7bf718ba2f1d083f6cf674fc1d06057f7c5"
   },
   {
    "nom": "publications.json",
@@ -71,12 +71,12 @@
   {
    "nom": "reglementation.json",
    "octets": 262176,
-   "sha256": "7a3dc920180169663f78e0374f319a20933e69096ea95dad28fb88f56eaf8857"
+   "sha256": "90c06ac9e4cb055393dfa011e0d41712b03b41796802e90aea5832a45bb5201d"
   },
   {
    "nom": "sources.json",
-   "octets": 22672,
-   "sha256": "5669ab1379ce605e2973ed954752bc208f06528374ad522d7c074775b67dca1a"
+   "octets": 23736,
+   "sha256": "6468c6ed738778065165162aeba4a92ea607a2a1d768b62ddcee8dc28c3d5307"
   }
  ]
 }
