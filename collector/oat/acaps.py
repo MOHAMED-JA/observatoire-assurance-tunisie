@@ -23,6 +23,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
+from typing import Any
 
 from oat.secteur import layout_pages
 
@@ -102,7 +103,7 @@ def parse_branches(pages: list[str]) -> Branches:
     if head is None:
         raise StructureChanged("ligne des années du tableau par branche introuvable")
     annees = [int(y) for y in re.findall(r"20\d\d", lines[head])]
-    rows: list[list] = []
+    rows: list[list[Any]] = []
     pending: list[str] = []
     for line in lines[head + 1:]:
         s = line.strip()
@@ -147,8 +148,8 @@ def parse_branches(pages: list[str]) -> Branches:
         out.valeurs[code] = aligned(nums)
         out.libelles[code] = " ".join(label.split())
     for y in annees:
-        s = sum(v.get(y, 0) for v in out.valeurs.values())
-        out.controle[y] = abs(s - out.total[y]) <= TOLERANCE_MDH
+        somme = sum(v.get(y, 0) for v in out.valeurs.values())
+        out.controle[y] = abs(somme - out.total[y]) <= TOLERANCE_MDH
     return out
 
 
@@ -255,8 +256,8 @@ def chart_by_year(words: list[Word], first: int, last: int) -> dict[int, list[tu
         k = min(range(len(centers)), key=lambda j: abs(centers[j] - x))
         if abs(centers[k] - x) <= step * 0.45:
             out[years[k]].append((y, v))
-    for v in out.values():
-        v.sort()
+    for labels in out.values():
+        labels.sort()
     return out
 
 
@@ -329,7 +330,7 @@ def parse_societes(pages: list[str], annee: int) -> Societes:
         raise StructureChanged("tableau 2 (indicateurs par entreprise) introuvable")
     lines = pages[idx].splitlines()
     start = next(k for k, line in enumerate(lines) if re.search(r"Tableau 2\s*:", line))
-    rows: list[list] = []
+    rows: list[list[Any]] = []
     pending: list[str] = []
     total: Decimal | None = None
     started = False
