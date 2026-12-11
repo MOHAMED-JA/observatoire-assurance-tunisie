@@ -41,7 +41,20 @@ log = logging.getLogger("oat")
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
-EF_PARSER_VERSION = 4  # 4 : pages-images lues par OCR (contrôles renforcés)
+EF_PARSER_VERSION = 5  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
+
+
+def _with_respaced(text: str, ext: etats_financiers.Extraction, fin: str = "31/12") -> etats_financiers.Extraction:
+    """Lecture de secours d'une couche texte aux espaces mal placés dans les nombres : retenue seulement si elle
+    passe tous les contrôles, donne le total du bilan et apporte plus de postes que la lecture normale."""
+    if ext.values and not ext.problems and len(ext.values) == len(etats_financiers.POSTES):
+        return ext
+    alt = etats_financiers.extract(etats_financiers.respaced(text), fin=fin)
+    if alt.values and not alt.problems and "TA" in alt.values and len(alt.values) > len(ext.values):
+        alt.notes.append("nombres aux espaces mal placés dans la couche texte du PDF : chiffres recollés, "
+                         "contrôles comptables réussis")
+        return alt
+    return ext
 
 
 def interim_plausibility(s1: dict[str, Decimal], annuel: dict[str, Decimal]) -> list[str]:
@@ -1050,6 +1063,8 @@ class PeriodicCollector(Collector):
                 if alt.values and not alt.problems and len(alt.values) > len(ext.values):
                     ext = alt
                     ocr_note = f"lu par OCR (pages {', '.join(map(str, low))}), contrôles comptables réussis"
+        if ocr_note is None:
+            ext = _with_respaced(text, ext)
         annee = ext.exercice or doc.annee
         problems = list(ext.problems)
         if ext.exercice and doc.annee and ext.exercice != doc.annee:
@@ -1110,7 +1125,8 @@ class PeriodicCollector(Collector):
                                             values=values, parser_version=EF_PARSER_VERSION)
 
         try:
-            ext = etats_financiers.extract(cmf.pdf_to_text(res.content), fin="30/06")
+            text = cmf.pdf_to_text(res.content)
+            ext = _with_respaced(text, etats_financiers.extract(text, fin="30/06"), fin="30/06")
         except StructureChanged as exc:
             record("echec", exc.detail, {})
             return 0, 0

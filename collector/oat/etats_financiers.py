@@ -84,6 +84,10 @@ def split_lines(text: str) -> list[Line]:
     lines: list[Line] = []
     for pno, page in enumerate(text.split("\f"), start=1):
         for raw in page.splitlines():
+            # signe moins typographique (trait d'union conditionnel U+00AD ou U+2010, tirets, moins U+2212)
+            raw = re.sub(r"[\u00ad\u2010\u2011\u2012\u2013\u2212](?=\d)", "-", raw)
+            if re.fullmatch(r"\s*[.]?[+/][-+/. ]*", raw):
+                continue                    # marque de signe seule (« .+ », « /- ») d'un libellé sur trois lignes
             m = _CODE.match(raw)
             if m is None:
                 # espacement de police : « C HV11 », « P RV1 » → CHV11, PRV1
@@ -93,10 +97,47 @@ def split_lines(text: str) -> list[Line]:
             code = (m.group(1) + m.group(2).replace(" ", "")) if m else None
             if code and re.fullmatch(r"(RTNV|RTV)\d+", code):
                 code = re.sub(r"\d+$", "", code)          # « RTNV6 » : coquille fréquente du sous-total
+            # code coupé en deux lignes (« CHNV1 » puis « 1 » seul en dessous) : le chiffre complète le code de
+            # la ligne codée juste au-dessus, si ce code est déjà apparu plus haut sur la page comme en-tête
+            if code is None and re.fullmatch(r"\s*\d", raw) and (prev := _split_code_owner(lines, pno)):
+                prev.code = f"{prev.code}{raw.strip()}"
+                continue
             # les montants suivent le libellé : on ne lit qu'après le code (évite « PA3 », numéros de note…)
             start = m.end() if m else 0
             lines.append(Line(pno, code, raw, _tokens(raw, start)))
     return lines
+
+
+def _split_code_owner(lines: list[Line], pno: int) -> Line | None:
+    for k in (1, 2):
+        if len(lines) < k or lines[-k].page != pno:
+            return None
+        ln = lines[-k]
+        if ln.code:
+            same = [x for x in lines[:-k] if x.page == pno and x.code == ln.code]
+            return ln if same and not same[-1].tokens else None
+    return None
+
+
+def _group3(digits: str) -> str:
+    s = digits.lstrip("0") or "0"
+    parts: list[str] = []
+    while len(s) > 3:
+        parts.insert(0, s[-3:])
+        s = s[:-3]
+    return " ".join([s, *parts])
+
+
+def respaced(text: str) -> str:
+    """Couche texte aux espaces mal placés dans les nombres (« 47 50 528 », « 3304 47 5 » pour 4 750 528 et
+    3 304 475) : les chiffres séparés d'un seul espace sont recollés puis regroupés par trois ; deux espaces
+    séparent des colonnes. Le signe moins détaché d'un espace (« - 15 808 633 ») est rattaché. Lecture de
+    secours, retenue seulement si les contrôles comptables réussissent."""
+    out = []
+    for ln in text.split("\n"):
+        ln = re.sub(r"(?<![\w.,])\d+(?: \d+)+(?![\w,])", lambda m: _group3(m.group(0).replace(" ", "")), ln)
+        out.append(re.sub(r"(?<=\s)- (?=\d)", " -", ln))
+    return "\n".join(out)
 
 
 def _family(code: str) -> str:
@@ -213,6 +254,14 @@ class Block:
                 # dernier sous-poste est le sous-total du groupe ; un poste de premier rang (CHV2, RTV) prend
                 # aussi une ligne de chiffres seuls ou un « sous total ».
                 label = bool(re.search(r"[a-z]{3}", txt)) and "total" not in txt
+                # poste imprimé à zéro (« Acomptes versés   -   - ») : les lignes voisines ne sont pas à lui
+                if not re.search(r"\s-(\s|$)", ln.text):
+                    # numéro de note seul avant les montants (« 3.3.7  911 350 ») : suite du libellé
+                    label = label or bool(re.match(r"\s*\d+(\.\d+)+\s{2,}\d", self.lines[j].text))
+                    # dernier sous-poste dont les montants sont sur la ligne suivante, elle-même suivie du
+                    # sous-total du groupe : la première ligne de chiffres est celle du sous-poste
+                    label = label or (j == i + 1 and self._is_sub(code) and self._numbers_only(j)
+                                      and self._numbers_only(j + 1))
                 if self.lines[j].tokens and (label or (j > i and not self._is_sub(code))
                                              or (j < i and not self._after_subitems(j))):
                     hit = [t.value for t in self.lines[j].tokens if t.col == col]
@@ -220,6 +269,12 @@ class Block:
             return Decimal(0)          # poste présent sans montant ni sous-poste
         vals = [self.value(k, col) for k in kids]
         return _total(vals)
+
+    def _numbers_only(self, j: int) -> bool:
+        if not 0 <= j < len(self.lines):
+            return False
+        ln = self.lines[j]
+        return not ln.code and bool(ln.tokens) and not re.search(r"[a-z]", _plain(ln.text))
 
     def labelled(self, pattern: str, col: int) -> Decimal | None:
         """Montant d'une ligne de total sans code (« Total de l'actif »…), lu sur la ligne ou ses voisines
@@ -239,6 +294,50 @@ class Block:
                 hit = [t.value for t in other.tokens if t.col == col and len(re.findall(r"\d+", t.raw)) <= 4]
                 if len(hit) == 1:
                     return hit[0]
+        return None
+
+    def cp_region_total(self, total_rx: str, col: int, total: Decimal) -> str | None:
+        """Capitaux propres hors modèle : rubriques sans code standard (« CPR-Réserve de réévaluation »,
+        « CPTP-Titres participatifs »), code répété (deux « CP5 ») ou signe moins détaché du montant. Somme de
+        toutes les lignes libellées entre CP1 et la ligne de total, avec au plus un signe corrigé ; retenue
+        seulement si elle égale le total imprimé. Renvoie la correction faite, ou None."""
+        start = self.first.get("CP1")
+        if start is None:
+            return None
+        rx = re.compile(total_rx)
+        amounts: list[Decimal] = []
+        codes: list[str | None] = []
+        for ln in self.lines[start:]:
+            label = _plain(re.split(r"\s\(?-?\d", ln.text, maxsplit=1)[0]).strip(" :")
+            if not ln.code and rx.search(label):
+                break
+            if (ln.code and not ln.code.startswith("CP")) or ln.code in {"CP6", "CP7"}:
+                return None
+            if not re.search(r"[a-z]{3}", _plain(ln.text)):
+                continue                    # sous-total sans libellé
+            hit = [t.value for t in ln.tokens if t.col == col]
+            if len(hit) > 1:
+                return None
+            amounts.append(hit[0] if hit else Decimal(0))
+            codes.append(ln.code)
+        else:
+            return None
+        # détail répété sous un poste (« CP5 Résultats reportés » puis deux « CP5 » dont la somme lui est égale)
+        k = 0
+        while k < len(amounts):
+            n = 0
+            while k + n + 1 < len(amounts) and codes[k + n + 1] is not None and codes[k + n + 1] == codes[k]:
+                n += 1
+            if n >= 2 and _ok(sum(amounts[k + 1:k + n + 1], Decimal(0)), amounts[k]):
+                del amounts[k + 1:k + n + 1], codes[k + 1:k + n + 1]
+            k += 1
+        if len(amounts) > 12:
+            return None
+        if _ok(sum(amounts, Decimal(0)), total):
+            return "rubriques hors modèle ou répétées incluses"
+        for v in amounts:
+            if v and _ok(sum(amounts, Decimal(0)) - 2 * v, total):
+                return "signe moins détaché d'un montant rétabli, rubriques hors modèle incluses"
         return None
 
     def _after_subitems(self, j: int) -> bool:
@@ -306,7 +405,19 @@ def blocks(lines: list[Line]) -> dict[str, Block]:
 
 # Colonne de l'exercice N dans chaque état. Actif : brut, amortissements, net N, net N-1 ; passif et état de
 # résultat : N, N-1 ; états techniques : brut, cessions, net N, (net N-1 | brut N-1, cessions N-1, net N-1).
+_TOTAL_ACTIF = r"^total (de l.?\s?|des |du |general de l.?\s?)?actifs?$|^total (du )?bilan$"
+
+
 def _col_actif(b: Block) -> int | None:
+    # la ligne « Total de l'actif » donne la colonne nette : brut − amortissements = net (utile quand une
+    # colonne brute mal alignée en crée deux)
+    for ln in b.lines:
+        label = _plain(re.split(r"\s\(?-?\d", ln.text, maxsplit=1)[0]).strip(" :")
+        if ln.code or not re.search(_TOTAL_ACTIF, label) or len(ln.tokens) < 3:
+            continue
+        brut, amort, net = ln.tokens[:3]
+        if net.col is not None and brut.value > 0 and _ok(brut.value - amort.value, net.value):
+            return net.col
     n = len(b.columns)
     return 2 if n >= 3 else (0 if n == 2 else None)
 
@@ -428,6 +539,12 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
                 pages[key] = page
 
     passif, actif = bl.get("passif"), bl.get("actif")
+    # un bilan a ses grandes rubriques : une page de notes (détail des créances AC61 à AC63 et sa ligne
+    # « TOTAL ») n'est pas l'actif, même quand les états eux-mêmes sont des images
+    if actif is not None and sum(actif.has(f"AC{k}") for k in range(1, 8)) < 3:
+        actif = None
+    if passif is not None and not passif.has("CP1") and not passif.has("PA3"):
+        passif = None
     nv, vie, res = bl.get("non_vie"), bl.get("vie"), bl.get("resultat")
 
     # ---- passif et capitaux propres
@@ -438,9 +555,15 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
             cp = None             # capital nul : mauvaise colonne, pas une valeur
         if cp is not None and "CP1" in passif.first:
             put("CP", cp, passif.page_of("CP1"))
-            total = passif.labelled(r"total.{0,30}capitaux propres avant (le )?resultat", c)
+            total_rx = r"total.{0,30}(capitaux propres|cp) av(ant|\.)? (le )?resultat"
+            total = passif.labelled(total_rx, c)
             if total is not None and not _ok(vals["CP"], total):
-                problems.append(f"capitaux propres avant résultat : CP1 à CP5 = {vals['CP']}, total = {total}")
+                fixed = passif.cp_region_total(total_rx, c, total)
+                if fixed:
+                    put("CP", total, passif.page_of("CP1"))
+                    notes.append(f"capitaux propres avant résultat : {fixed}, somme égale au total imprimé")
+                else:
+                    problems.append(f"capitaux propres avant résultat : CP1 à CP5 = {vals['CP']}, total = {total}")
         put("RN", passif.value("CP6", c) if "CP6" in passif.first else None, passif.page_of("CP6"))
         put("PT", passif.value("PA3", c) if "PA3" in passif.first else None, passif.page_of("PA3"))
         ta_passif = passif.labelled(r"^total.{0,30}c ?apitaux propres et (du |de |des )?passifs?$", c)
@@ -457,7 +580,7 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
     if actif and (c := _col_actif(actif)) is not None:
         put("AI", actif.value("AC1", c) if "AC1" in actif.first else None, actif.page_of("AC1"))
         put("PLAC", actif.value("AC3", c) if "AC3" in actif.first else None, actif.page_of("AC3"))
-        ta_actif = actif.labelled(r"^total (de l.?\s?|des |du |general de l.?\s?)?actifs?$|^total (du )?bilan$", c)
+        ta_actif = actif.labelled(_TOTAL_ACTIF, c)
         if ta_actif is None:
             ta_actif = actif.labelled(r"^total( general)?$", c)
         sum_actif = _sum_codes(actif, c, [f"AC{k}" for k in range(1, 8)])
@@ -555,11 +678,18 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
     elif strict:
         problems.append("OCR : résultat net non contrôlable")
 
+    # une couche texte aux montants tronqués (« 453,798) » pour « (77 617 453,798) ») donne une charge de
+    # sinistres sans rapport avec les primes
+    pa, cs = vals.get("PA"), vals.get("CS")
+    if pa and pa > 0 and cs is not None and not (Decimal("0.1") <= cs / pa <= Decimal("2")):
+        problems.append(f"charge de sinistres {cs} hors de proportion avec les primes acquises {pa}")
     if (nv is not None or vie is not None) and vals.get("PA") == 0:
         problems.append("primes acquises nulles alors qu'un état technique est présent")
     if "TA" in vals:
+        # capitaux propres comparés après résultat : une perte peut les ramener sous le total du bilan
+        after = {"CP": vals["CP"] + vals.get("RN", Decimal(0))} if "CP" in vals else {}
         for k in ("PT", "PLAC", "AI", "CP"):
-            if k in vals and abs(vals[k]) > vals["TA"] * Decimal("1.01"):
+            if k in vals and abs(after.get(k, vals[k])) > vals["TA"] * Decimal("1.01"):
                 problems.append(f"{POSTES[k][0]} ({vals[k]}) supérieur au total du bilan ({vals['TA']})")
 
     if unit is None and "TA" in vals:

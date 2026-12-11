@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from oat.etats_financiers import RATIOS, extract, ratio_parts, split_lines
+from oat.etats_financiers import RATIOS, Block, extract, ratio_parts, respaced, split_lines
 
 EF = Path(__file__).resolve().parents[1] / "fixtures" / "cmf" / "ef"
 
@@ -109,8 +109,83 @@ def test_semestre_bna_2026_read_with_the_semester_column() -> None:
     assert extract(read("bna_assurances_efi30062026")).exercice == 2025
 
 
-def test_semestre_star_2026_controls_fail() -> None:
-    # deux lignes CP5 (résultat en instance d'affectation et résultat reporté) : le contrôle des capitaux
-    # propres échoue, le document ira en quarantaine
+def test_semestre_star_2026_repeated_code_and_split_codes() -> None:
+    # deux lignes CP5 (résultat en instance d'affectation et résultat reporté) : toutes les lignes entre CP1 et
+    # le total sont sommées, retenues car égales au total imprimé ; codes coupés (« CHNV1 » puis « 1 ») et
+    # marques de signe sur leur propre ligne (« .+ », « /- ») : la charge de sinistres est complète
     e = extract(read("star_efi_30062026"), fin="30/06")
-    assert e.exercice == 2026 and e.problems
+    assert e.exercice == 2026 and e.problems == []
+    assert e.values["CP"] == Decimal("449837057")
+    # CHNV1 162 006 763 + CHNV2 −371 535 + CHV1 11 166 102 + CHV2 14 042 107
+    assert e.values["CS"] == Decimal("186843437")
+    assert any("total imprimé" in n for n in e.notes)
+
+
+# --- règles de lecture ajoutées pour les états semestriels (montants DEMO-TEST, mise en page des PDF réels)
+
+def test_cp_region_total_includes_off_model_lines_and_detached_sign() -> None:
+    # DEMO-TEST : rubriques « CPR- » et « CPTP- » hors modèle, signe moins détaché devant CP3
+    rows = [
+        " CP1-Capital social                                                         1 000 000         1 000 000",
+        " CP2-Réserves et primes liées au capital                                       500 000           500 000",
+        " CP3-Résultats reportés                                                -       300 000 -         200 000",
+        " CPR-Réserve spéciale de réévaluation                                          200 000           200 000",
+        " CPTP-Titres participatifs                                                     100 000           100 000",
+        "",
+        "Total capitaux propres avant résultat de l'exercice                          1 500 000         1 600 000",
+        " CP6-Résultat de l'exercice                                                     90 000            80 000",
+    ]
+    b = Block("passif", split_lines("\n".join(rows)), [85, 103])
+    rx = r"total.{0,30}capitaux propres avant (le )?resultat"
+    assert "signe" in (b.cp_region_total(rx, 0, Decimal(1500000)) or "")   # signe de CP3 rétabli
+    assert b.cp_region_total(rx, 0, Decimal(2100000)) == "rubriques hors modèle ou répétées incluses"
+    assert b.cp_region_total(rx, 0, Decimal(1234567)) is None            # aucune combinaison : refus
+
+
+def test_split_code_completed_by_digit_line() -> None:
+    # DEMO-TEST : « CHNV1 » en en-tête, puis « CHNV1 » suivi d'un « 1 » seul sous la ligne de montants
+    rows = ["CHNV1", "        sinistres", "CHNV1", "        Montants payés       -    155 240 490", "1"]
+    codes = [ln.code for ln in split_lines("\n".join(rows)) if ln.code]
+    assert codes == ["CHNV1", "CHNV11"]
+
+
+def test_respaced_rejoins_misplaced_spaces() -> None:
+    # DEMO-TEST : couche texte aux espaces mal placés ; deux espaces séparent les colonnes
+    line = "AC12   Concessions        8666 184           47 50 528         3915 656     - 15 808 633"
+    assert respaced(line) == ("AC12   Concessions        8 666 184           4 750 528         3 915 656      "
+                              "-15 808 633")
+
+
+def test_typographic_minus_signs_are_read_as_negative() -> None:
+    # DEMO-TEST : trait d'union U+2010 et trait d'union conditionnel U+00AD utilisés comme signe moins
+    lines = split_lines("CP5 Résultats reportés      ‐13 380 630     ­16 562 831")
+    assert [str(t.value) for t in lines[0].tokens] == ["-13380630", "-16562831"]
+
+
+def test_repeated_cp_detail_lines_are_not_double_counted() -> None:
+    # DEMO-TEST : « CP5 » suivi de deux « CP5 » de détail dont la somme lui est égale
+    rows = [
+        "     CP1 Capital social                                 45 000 000      45 000 000",
+        "     CP2 Réserves                                       13 250 000       5 750 000",
+        "     CP5 Résultats reportés                            -13 380 630     -16 562 831",
+        "    CP5 Résultats reportés                             -13 076 316     -16 258 517",
+        "    CP5 Effets des modifications comptables               -304 314        -304 314",
+        "Total CP Av Résultat Exercice                           44 869 370      34 187 169",
+    ]
+    b = Block("passif", split_lines("\n".join(rows)), [66, 82])
+    rx = r"total.{0,30}(capitaux propres|cp) av(ant|\.)? (le )?resultat"
+    assert b.cp_region_total(rx, 0, Decimal(44869370)) is not None
+
+
+def test_notes_page_is_not_taken_for_the_balance_sheet() -> None:
+    # DEMO-TEST : page de notes (détail des créances AC61 à AC63 et sa ligne « TOTAL ») sans les états
+    rows = ["AC61 Créances nées d'opérations d'assurance directe",
+      "AC611 Primes acquises et non émises                19 406 645                       19 406 645     22 011 767",
+      "AC612 Créances nées d’opérations                  162 588 348       60 329 480      102 258 869    98 384 204",
+            "AC62 Créances nées d’opérations de réassurance",
+      "Cédants                                             3 014 704         884 227        2 130 478      2 772 565",
+            "AC63 Autres Créances",
+      "Personnel                                           1 062 357          52 995        1 009 362      1 194 489",
+      "                                       TOTAL       21 152 367        7 786 533      13 365 834     12 911 703"]
+    e = extract("Bilan exprimé en dinars au 31/12/2023\f" + "\n".join(rows))
+    assert "TA" not in e.values
