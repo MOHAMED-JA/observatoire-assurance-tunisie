@@ -1256,3 +1256,30 @@ test("agents : carte en relief 3D, mêmes valeurs, sélection et rotation", asyn
   await expect(page.getByTestId("agents-map")).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("accessibilité : contraste élevé et texte simplifié, mémorisés", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/marche/");
+  await expect(page.getByTestId("plain-note")).toBeHidden();
+  await page.getByTestId("theme-menu").click();
+  await page.getByTestId("a11y-contrast").click();
+  await expect(page.getByTestId("a11y-contrast")).toHaveAttribute("aria-checked", "true");
+  await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
+  await page.getByTestId("a11y-simple").click();
+  await expect(page.locator("html")).toHaveAttribute("data-simple", "1");
+  await expect(page.getByTestId("plain-note")).toBeVisible();
+  await expect(page.getByTestId("plain-note")).toContainText("primes");
+  // réglages gardés d'une page à l'autre et après rechargement
+  await page.goto("/ar/agents/");
+  await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
+  await expect(page.getByTestId("plain-note")).toContainText("وكيل التأمين");
+  await axe(page);
+  await page.goto("/fr/");
+  await expect(page.getByTestId("plain-note")).toBeVisible();
+  await page.getByTestId("theme-menu").click();
+  await page.getByTestId("a11y-simple").click();
+  await page.getByTestId("a11y-contrast").click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-contrast", "high");
+  await expect(page.getByTestId("plain-note")).toBeHidden();
+  expect(errors).toEqual([]);
+});

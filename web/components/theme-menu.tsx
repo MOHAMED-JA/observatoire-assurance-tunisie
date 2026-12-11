@@ -1,8 +1,10 @@
 "use client";
 
-import { Check, Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
+import { BookOpenText, Check, Contrast, Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { Locale } from "@/lib/format";
 import type { Dict } from "@/lib/i18n";
+import { getLot4Dict } from "@/lib/i18n-lot4";
 import { cn } from "@/lib/utils";
 
 type Mode = "auto" | "light" | "dark";
@@ -21,13 +23,35 @@ function applyMode(m: Mode) {
   if (m === "auto") delete root.dataset.theme; else root.dataset.theme = m;
 }
 
+type Pref = "contrast" | "simple";
+const PREF_ON: Record<Pref, string> = { contrast: "high", simple: "1" };
+
+function readPref(p: Pref): boolean {
+  try { return localStorage.getItem(p) === PREF_ON[p]; } catch { return false; }
+}
+function applyPref(p: Pref, on: boolean) {
+  const root = document.documentElement;
+  if (on) root.dataset[p] = PREF_ON[p]; else delete root.dataset[p];
+}
+
 /** Menu « Apparence » : Automatique (système), Clair, Sombre. Le choix est mémorisé sur l'appareil. */
 export function ThemeMenu({ d, locale }: { d: Dict["theme"]; locale: string }) {
   const [mode, setMode] = useState<Mode>("auto");
   const [open, setOpen] = useState(false);
+  const [prefs, setPrefs] = useState<Record<Pref, boolean>>({ contrast: false, simple: false });
+  const a = getLot4Dict(locale as Locale).a11y;
   const ref = useRef<HTMLDivElement>(null);
   // Au chargement et à chaque changement de langue (Next reconstruit <html> sans data-theme).
-  useLayoutEffect(() => { const m = readMode(); setMode(m); applyMode(m); }, [locale]);
+  useLayoutEffect(() => {
+    const m = readMode(); setMode(m); applyMode(m);
+    const p = { contrast: readPref("contrast"), simple: readPref("simple") };
+    setPrefs(p); applyPref("contrast", p.contrast); applyPref("simple", p.simple);
+  }, [locale]);
+  const toggle = (p: Pref) => {
+    const on = !prefs[p];
+    try { if (on) localStorage.setItem(p, PREF_ON[p]); else localStorage.removeItem(p); } catch { /* non mémorisé */ }
+    applyPref(p, on); setPrefs((x) => ({ ...x, [p]: on }));
+  };
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
@@ -52,7 +76,7 @@ export function ThemeMenu({ d, locale }: { d: Dict["theme"]; locale: string }) {
       </button>
       {open && (
         <div id="menu-theme" role="group" aria-label={d.toggle}
-          className="pop-in absolute end-0 top-full z-50 mt-2 min-w-60 rounded-[14px] border border-line bg-surface p-1.5 shadow-panel">
+          className="pop-in absolute end-0 top-full z-50 mt-2 w-72 rounded-[14px] border border-line bg-surface p-1.5 shadow-panel">
           <p className="px-3 pb-1 pt-1.5 text-xs font-medium text-ink-2">{d.toggle}</p>
           {(["auto", "light", "dark"] as const).map((m) => {
             const I = ICONS[m];
@@ -66,6 +90,22 @@ export function ThemeMenu({ d, locale }: { d: Dict["theme"]; locale: string }) {
               </button>
             );
           })}
+          <div className="my-1.5 h-px bg-line" aria-hidden />
+          <p className="px-3 pb-1 pt-1.5 text-xs font-medium text-ink-2">{a.section}</p>
+          {([["contrast", Contrast, a.contrast, a.contrastHint], ["simple", BookOpenText, a.simple, a.simpleHint]] as const).map(([p, I, label, hint]) => (
+            <button key={p} type="button" role="switch" aria-checked={prefs[p]} onClick={() => toggle(p)} data-testid={`a11y-${p}`}
+              className="flex min-h-11 w-full items-center gap-3 rounded-[10px] px-3 py-2 text-start hover:bg-surface-2 cursor-pointer">
+              <I size={17} aria-hidden className="shrink-0" />
+              <span className="flex-1">
+                <span className="block text-[15px]">{label}</span>
+                <span className="block text-xs text-ink-2">{hint}</span>
+              </span>
+              <span aria-hidden className={cn("relative h-6 w-10 shrink-0 rounded-full transition-colors", prefs[p] ? "bg-accent" : "bg-surface-2 ring-1 ring-line")}>
+                <span className={cn("absolute top-0.5 size-5 rounded-full bg-white shadow transition-[inset-inline-start] duration-200 motion-reduce:transition-none",
+                  prefs[p] ? "start-[1.125rem]" : "start-0.5")} />
+              </span>
+            </button>
+          ))}
         </div>
       )}
     </div>

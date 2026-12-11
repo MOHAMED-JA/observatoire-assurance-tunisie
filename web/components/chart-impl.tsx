@@ -109,7 +109,7 @@ export default function ChartImpl({ kind, categories, xType = "category", series
     });
     ro.observe(el);
     const mo = new MutationObserver(render);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-contrast"] });
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     mq.addEventListener("change", render);
     return () => { ro.disconnect(); mo.disconnect(); mq.removeEventListener("change", render); chart.dispose(); inst.current = null; };

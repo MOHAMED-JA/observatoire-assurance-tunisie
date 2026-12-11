@@ -103,6 +103,32 @@ html { background: var(--page); color: var(--ink); scroll-padding-top: 5rem; -we
 .glass { background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(30px); backdrop-filter: saturate(180%) blur(30px); }
 @media (prefers-reduced-transparency: reduce) { .glass { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-contrast: more) { .glass { background: var(--surface); } :root { --line: rgba(127, 127, 127, 0.55); } }
+
+/* Contraste élevé (menu Apparence) : encres plus foncées, bordures nettes, liens du contenu soulignés, focus épais.
+   Les mêmes jetons servent aux graphiques, qui suivent donc le réglage. */
+:root[data-contrast="high"] {
+  --ink: #000; --ink-2: #1c2433; --line: rgba(0, 0, 0, 0.6); --grid: #8a94a6; --axis: #000; --accent: #0036c2; --accent-ink: #fff;
+}
+:root[data-contrast="high"][data-theme="dark"] {
+  --page: #000; --surface: #000; --surface-2: #121212; --ink: #fff; --ink-2: #e6e9ef; --line: rgba(255, 255, 255, 0.65);
+  --grid: #6b7280; --axis: #fff; --accent: #a9c4ff; --accent-ink: #000;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast="high"]:not([data-theme="light"]) {
+    --page: #000; --surface: #000; --surface-2: #121212; --ink: #fff; --ink-2: #e6e9ef; --line: rgba(255, 255, 255, 0.65);
+    --grid: #6b7280; --axis: #fff; --accent: #a9c4ff; --accent-ink: #000;
+  }
+}
+:root[data-contrast="high"] .glass { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-contrast="high"] main p a, :root[data-contrast="high"] main li a, :root[data-contrast="high"] main td a { text-decoration: underline; text-underline-offset: 2px; }
+:root[data-contrast="high"] :focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 2px; }
+
+/* Texte simplifié : lettres plus grandes, interlignes et espaces plus larges, explication « En clair » visible. */
+.simple-only { display: none; }
+:root[data-simple="1"] .simple-only { display: flex; }
+:root[data-simple="1"] { font-size: 112.5%; }
+:root[data-simple="1"] body { line-height: 1.75; word-spacing: 0.08em; letter-spacing: 0.01em; }
+:root[data-simple="1"] main p { max-width: 65ch; }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 /* En arabe, les titres gardent la police arabe : Unbounded n'a pas de glyphes arabes. */
 :lang(ar) .font-display { font-family: "IBM Plex Sans Arabic", system-ui, sans-serif; letter-spacing: 0; }
