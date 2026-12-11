@@ -356,5 +356,22 @@ CREATE TABLE IF NOT EXISTS secteur_rapports (
   version INTEGER NOT NULL,
   annees_parts TEXT NOT NULL DEFAULT '[]',   -- exercices du tableau par société qui passent le contrôle
   message TEXT,
+  branches TEXT,                             -- lecture de l'annexe par branche (JSON : exercice, page, contrôles)
   traite_le TEXT NOT NULL
+);
+
+-- Chiffre d'affaires par branche et par société (annexe du rapport annuel de la FTUSA), en dinars. Un exercice n'est
+-- enregistré que si tous les contrôles de somme passent (voir oat/secteur_branches.py).
+CREATE TABLE IF NOT EXISTS secteur_branches (
+  annee INTEGER NOT NULL,
+  cle TEXT NOT NULL,                     -- clé de société ; '_total' pour la ligne TOTAL du tableau
+  branche TEXT NOT NULL,                 -- auto | sante | risques_divers | … | vie | total_directes
+  libelle TEXT,                          -- nom imprimé dans le tableau
+  company_id INTEGER REFERENCES companies(id),
+  valeur TEXT NOT NULL,
+  methode TEXT NOT NULL DEFAULT 'texte', -- texte | deduit (ligne reconstituée par différence avec le TOTAL)
+  url TEXT NOT NULL,
+  page INTEGER,
+  rapport_annee INTEGER NOT NULL,
+  PRIMARY KEY (annee, cle, branche)
 );

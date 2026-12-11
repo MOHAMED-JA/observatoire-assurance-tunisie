@@ -154,6 +154,51 @@ def build_sector(store: Store) -> dict[str, Any]:
         "parts": parts,
         "annees_non_controlees": missing,
         "rapports": reports,
+        "branches": build_branches(store),
+    }
+
+
+def build_branches(store: Store) -> dict[str, Any]:
+    """Chiffre d'affaires par branche et par société (annexe du rapport annuel de la FTUSA), exercices contrôlés."""
+    by_year: dict[int, dict[str, Any]] = {}
+    for r in store.conn.execute("SELECT * FROM secteur_branches ORDER BY annee, cle, branche"):
+        y = by_year.setdefault(r["annee"], {"annee": r["annee"], "url": r["url"], "page": r["page"],
+                                            "rapport_annee": r["rapport_annee"], "total": {}, "societes": {}})
+        if r["cle"] == "_total":
+            y["total"][r["branche"]] = r["valeur"]
+            continue
+        soc = y["societes"].setdefault(r["cle"], {"cle": r["cle"], "libelle": r["libelle"],
+                                                  "company_id": r["company_id"], "deduite": False, "valeurs": {}})
+        soc["valeurs"][r["branche"]] = r["valeur"]
+        soc["deduite"] = soc["deduite"] or r["methode"] == "deduit"
+    notes: dict[int, list[str]] = {}
+    motifs: dict[int, str] = {}
+    for r in store.conn.execute("SELECT rapport_annee, branches FROM secteur_rapports WHERE branches IS NOT NULL"):
+        info = json.loads(r["branches"])
+        if info.get("valide"):
+            notes[info["annee"]] = info.get("notes", [])
+        else:
+            motifs[info["annee"]] = "; ".join(info.get("problemes", []))
+    annees = []
+    for year in sorted(by_year):
+        y = by_year[year]
+        socs = sorted(y["societes"].values(), key=lambda s: -int(s["valeurs"].get("total_directes", "0")))
+        annees.append({**y, "notes": notes.get(year, []), "societes": socs})
+    years = [a["annee"] for a in annees]
+    first = min([*years, *motifs]) if years or motifs else None
+    non_lus = ([{"annee": y, "motif": motifs.get(y, "rapport annuel de la FTUSA sans cette annexe ou introuvable")}
+                for y in range(first, years[-1] + 1) if y not in years] if first is not None and years else [])
+    return {
+        "source_id": "ftusa_secteur",
+        "methode": ("Annexe « chiffres d'affaires par branche et par entreprise » du rapport annuel de la FTUSA, "
+                    "affaires directes, en dinars (les acceptations ne sont pas ventilées par branche). Un exercice "
+                    "n'est publié que si, pour chaque société, la somme des branches égale le total imprimé et si, "
+                    "pour chaque branche, la somme des sociétés égale la ligne TOTAL (arrondi de 5 DT admis). Une "
+                    "ligne mal imprimée peut être reconstituée par différence avec la ligne TOTAL lorsque le total "
+                    "de la société imprimé le confirme : elle est signalée. Parts et évolutions : calculées par "
+                    "l'observatoire."),
+        "annees": annees,
+        "non_lus": non_lus,
     }
 
 

@@ -13,7 +13,7 @@ from functools import cached_property, partial
 from pathlib import Path
 from typing import Any
 
-from oat import config, etats_financiers, ocr, rapports_texte, secteur, textes
+from oat import config, etats_financiers, ocr, rapports_texte, secteur, secteur_branches, textes
 from oat.collect import Collector, SourceOutcome
 from oat.http import FetchError, FetchResult
 from oat.referentiel import bourse_indicator_def, company_key, ef_indicator_def
@@ -577,15 +577,46 @@ class PeriodicCollector(Collector):
                    WHERE excluded.rapport_annee >= secteur_valeurs.rapport_annee""",
                 (code, year, key, libelle, cid, rang, val, methode, url, page, annee))
             n += cur.rowcount
+        branches = self._secteur_branches(annee, url, pages, keys)
+        n += int(branches.pop("n"))
         store.conn.execute(
-            """INSERT INTO secteur_rapports(url, rapport_annee, version, annees_parts, message, traite_le)
-               VALUES (?,?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET version=excluded.version,
-               annees_parts=excluded.annees_parts, message=excluded.message, traite_le=excluded.traite_le""",
+            """INSERT INTO secteur_rapports(url, rapport_annee, version, annees_parts, message, branches, traite_le)
+               VALUES (?,?,?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET version=excluded.version,
+               annees_parts=excluded.annees_parts, message=excluded.message, branches=excluded.branches,
+               traite_le=excluded.traite_le""",
             (url, annee, secteur.VERSION, json.dumps(sorted(table.columns) if table else []), message,
-             datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")))
+             json.dumps(branches, ensure_ascii=False), datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")))
         store.conn.commit()
         log.info("FTUSA %d : parts %s, %s", annee, sorted(table.columns) if table else [], message or "contrôles OK")
         return n
+
+    def _secteur_branches(self, annee: int, url: str, pages: list[str], keys: dict[str, int]) -> dict[str, Any]:
+        """Annexe « chiffre d'affaires par branche et par entreprise » : l'exercice du rapport, enregistré en entier
+        seulement s'il passe les contrôles et si aucun rapport plus récent ne l'a déjà donné."""
+        store = self.store
+        t = secteur_branches.find_table(pages)
+        info: dict[str, Any] = {"annee": annee, "page": t.page if t else None, "valide": bool(t and t.valide),
+                                "problemes": t.problems if t else ["annexe par branche introuvable"],
+                                "notes": t.notes if t else [], "n": 0}
+        if t is None or not t.valide:
+            return info
+        newer = store.conn.execute("SELECT MAX(rapport_annee) FROM secteur_branches WHERE annee=?",
+                                   (annee,)).fetchone()[0]
+        if newer is not None and newer > annee:
+            return info
+        store.conn.execute("DELETE FROM secteur_branches WHERE annee=?", (annee,))
+        lignes = [(secteur.label_key(r.libelle, company_key), r) for r in t.lignes]
+        lignes.append(("_total", secteur_branches.Ligne("TOTAL", t.total)))
+        for key, row in lignes:
+            for branche, val in row.cells.items():
+                if branche not in secteur_branches.BRANCH_KEYS and branche != "total_directes":
+                    continue
+                store.conn.execute(
+                    """INSERT INTO secteur_branches(annee, cle, branche, libelle, company_id, valeur, methode, url,
+                       page, rapport_annee) VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                    (annee, key, branche, row.libelle, keys.get(key), str(val), row.methode, url, t.page, annee))
+                info["n"] += 1
+        return info
 
     def _store_agents(self, sid: str, run_id: int, res: FetchResult, annee: int) -> tuple[int, int, str | None]:
         store = self.store

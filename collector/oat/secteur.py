@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-VERSION = 1
+VERSION = 2  # 2 : lecture de l'annexe « chiffre d'affaires par branche et par entreprise »
 
 # Montant en dinars : groupes de trois chiffres séparés par une espace (« 3 819 632 341 »), au moins un million.
 _AMOUNT = re.compile(r"(?<![\d,])\d{1,3}(?: \d{3}){2,}(?![\d,])")
@@ -31,7 +31,9 @@ _ROW_AMOUNT = re.compile(r"(?<![\d,.])\d{1,3}(?: \d{3})*(?![\d,])")
 _RANK = re.compile(r"^\s*(\d{1,2})\s*[.\-)]?\s+(?=\S)")
 _YEARS = re.compile(r"\b((?:19|20)\d{2})\b")
 # Abréviations propres aux tableaux de la FTUSA (« ASS. BIAT », « ATTIJARI.ASSUR. », « G/CTAMA » = Groupe CTAMA).
-_FTUSA_DROP = {"ASS", "ASSUR", "G", "GROUPE"}
+_FTUSA_DROP = {"ASS", "ASSI", "ASSUR", "G", "GROUPE"}
+_FTUSA_WORDS = {"TAK": "TAKAFUL"}
+_FTUSA_NAMES = {"Z TAKAFUL": "ZITOUNA TAKAFUL", "CREDIT": "ASSURCREDIT"}   # annexe par branche : « Z.TAKAFUL »…
 
 
 def amounts(text: str) -> list[int]:
@@ -44,8 +46,9 @@ def row_amounts(text: str) -> list[int]:
 
 def label_key(label: str, company_key: Callable[[str], str]) -> str:
     """Nom du tableau FTUSA → clé de société (mêmes règles que le reste de la collecte, abréviations en plus)."""
-    words = [w for w in re.split(r"[^A-Za-z0-9]+", label.upper()) if w and w not in _FTUSA_DROP]
-    return company_key(" ".join(words))
+    words = [_FTUSA_WORDS.get(w, w) for w in re.split(r"[^A-Za-z0-9]+", label.upper()) if w and w not in _FTUSA_DROP]
+    name = " ".join(words)
+    return company_key(_FTUSA_NAMES.get(name, name))
 
 
 @dataclass

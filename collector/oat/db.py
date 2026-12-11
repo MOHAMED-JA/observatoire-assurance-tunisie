@@ -229,6 +229,9 @@ def _migrate(conn: sqlite3.Connection) -> None:
     ef_cols = {r[1] for r in conn.execute("PRAGMA table_info(ef_documents)")}
     if ef_cols and "methode" not in ef_cols:  # « texte » (PDF) ou « ocr » (pages-images reconnues)
         conn.execute("ALTER TABLE ef_documents ADD COLUMN methode TEXT NOT NULL DEFAULT 'texte'")
+    sr_cols = {r[1] for r in conn.execute("PRAGMA table_info(secteur_rapports)")}
+    if sr_cols and "branches" not in sr_cols:
+        conn.execute("ALTER TABLE secteur_rapports ADD COLUMN branches TEXT")
     news_cols = {r[1] for r in conn.execute("PRAGMA table_info(news)")}
     if news_cols and "company_id" not in news_cols:
         conn.execute("ALTER TABLE news ADD COLUMN company_id INTEGER REFERENCES companies(id)")
