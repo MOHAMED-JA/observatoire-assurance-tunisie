@@ -30,14 +30,17 @@ export function buildLongData(market: Market, analysis: Analysis, activity: Acti
   const entites = new Map<string, Entity>();
   const lignes: LongData["lignes"] = [];
   const byId = new Map(companies.map((c) => [c.id, c]));
-  const ent = (company_id: number | null, label: string): string => {
+  // société sans fiche (disparue avant les listes actuelles) : repérée par sa clé, pas par le nom imprimé, qui
+  // change d'un rapport à l'autre (« ASS.CREDIT » / « ASSURCREDIT »)
+  const ent = (company_id: number | null, cle: string | undefined, label: string): string => {
     if (company_id !== null && byId.has(company_id)) {
       const id = `c${company_id}`;
       if (!entites.has(id)) entites.set(id, { id, nom: byId.get(company_id)!.nom, company_id });
       return id;
     }
-    const id = `f:${label}`;
-    if (!entites.has(id)) entites.set(id, { id, nom: label, company_id: null });
+    const key = cle || label;
+    const id = `f:${key}`;
+    if (!entites.has(id)) entites.set(id, { id, nom: key, company_id: null });
     return id;
   };
   entites.set(SECTOR_ID, { id: SECTOR_ID, nom: "Secteur", company_id: null });
@@ -56,7 +59,7 @@ export function buildLongData(market: Market, analysis: Analysis, activity: Acti
     for (const y of sec.parts) {
       push(primes, SECTOR_ID, y.annee, (toNumber(y.total_dt) ?? NaN) / 1e6);
       for (const s of y.societes) {
-        const e = ent(s.company_id, s.libelle);
+        const e = ent(s.company_id, s.cle, s.libelle);
         push(primes, e, y.annee, (toNumber(s.primes_dt) ?? NaN) / 1e6);
         push(part, e, y.annee, toNumber(s.part_pct));
       }
@@ -71,7 +74,7 @@ export function buildLongData(market: Market, analysis: Analysis, activity: Acti
         const [fr, ar] = BRANCH_FR[b]!;
         const m: Measure = { code: `branche.${b}`, famille: "branche", fr: `CA ${fr}`, ar: `رقم المعاملات – ${ar}`, unite: "MDT", source: "ftusa_secteur" };
         push(m, SECTOR_ID, y.annee, (toNumber(y.total[b] ?? null) ?? NaN) / 1e6);
-        for (const s of y.societes) push(m, ent(s.company_id, s.libelle), y.annee, (toNumber(s.valeurs[b] ?? null) ?? NaN) / 1e6);
+        for (const s of y.societes) push(m, ent(s.company_id, s.cle, s.libelle), y.annee, (toNumber(s.valeurs[b] ?? null) ?? NaN) / 1e6);
       }
     }
   }
@@ -87,7 +90,7 @@ export function buildLongData(market: Market, analysis: Analysis, activity: Acti
     return n === null ? null : pct.has(code) ? n * 100 : n;
   };
   for (const s of analysis.societes) {
-    const e = ent(s.company_id, String(s.company_id));
+    const e = ent(s.company_id, undefined, String(s.company_id));
     for (const x of s.exercices) {
       for (const [code, v] of Object.entries(x.ratios)) if (analysis.ratios.some((r) => r.code === code)) push(ratioMeasure(code), e, x.annee, ratioValue(code, v));
       for (const [code, p] of Object.entries(x.postes)) {
@@ -112,7 +115,7 @@ export function buildLongData(market: Market, analysis: Analysis, activity: Acti
 
   // Indicateurs d'activité publiés au CMF : valeurs annuelles (milliers de dinars → MDT)
   for (const [cid, soc] of Object.entries(activity.societes)) {
-    const e = ent(Number(cid), cid);
+    const e = ent(Number(cid), undefined, cid);
     for (const [code, pts] of Object.entries(soc.indicateurs)) {
       const meta = activity.indicateurs[code];
       if (!meta) continue;

@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Check, Code2, Copy, ExternalLink, X } from "lucide-react";
+import { Check, Code2, Copy, ExternalLink, Search, X } from "lucide-react";
+import { companyName } from "@/lib/company-name";
+import { cn } from "@/lib/utils";
 import { getLot4Dict } from "@/lib/i18n-lot4";
 import { Chart } from "./chart";
 import { ChartTable, type Cell, type Column } from "./data-table";
@@ -16,6 +18,8 @@ import { oneOf, useUrlState } from "@/lib/url-state";
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const MAX_SERIES = 8;
 const TYPES = ["line", "bar", "rank"] as const;
+/** repères (secteur, marché) en tête de liste, puis les sociétés par ordre alphabétique */
+const rankOf = (id: string) => (id === SECTOR_ID ? 0 : id === MARKET_ID ? 1 : 2);
 type ChartType = (typeof TYPES)[number];
 
 /** Choix par défaut des entités : le secteur ou le marché s'il a la mesure, sinon les 5 plus grandes valeurs récentes. */
@@ -51,8 +55,8 @@ export function ChartBuilder({ locale, embed = false }: { locale: Locale; embed?
 
   const measure = measures.find((m) => m.code === mCode) ?? measures[0];
   const rows = useMemo(() => (data && measure ? data.lignes.filter((r) => r[0] === measure.code) : []), [data, measure]);
-  const names = useMemo(() => new Map((data?.entites ?? []).map((e) => [e.id, e.id === SECTOR_ID ? t.sector : e.id === MARKET_ID ? t.market : e.nom])), [data, t]);
-  const available = useMemo(() => [...new Set(rows.map((r) => r[1]))].sort((a, b) => (names.get(a) ?? a).localeCompare(names.get(b) ?? b, locale)), [rows, names, locale]);
+  const names = useMemo(() => new Map((data?.entites ?? []).map((e) => [e.id, e.id === SECTOR_ID ? t.sector : e.id === MARKET_ID ? t.market : companyName(e.nom)])), [data, t]);
+  const available = useMemo(() => [...new Set(rows.map((r) => r[1]))].sort((a, b) => rankOf(a) - rankOf(b) || (names.get(a) ?? a).localeCompare(names.get(b) ?? b, locale)), [rows, names, locale]);
   const chosen = (sel ?? (data && measure ? defaultEntities(data.lignes, measure.code) : [])).filter((id) => available.includes(id)).slice(0, MAX_SERIES);
   const years = [...new Set(rows.map((r) => r[2]))].sort((a, b) => a - b);
   const y0 = from !== null && years.includes(from) ? from : years[0];
@@ -158,34 +162,66 @@ export function ChartBuilder({ locale, embed = false }: { locale: Locale; embed?
           </div>
         )}
         {type !== "rank" && (
-          <fieldset className="rounded-2xl border border-line bg-surface p-3">
-            <legend className="px-1 text-sm font-medium">{fill(t.entities, { n: chosen.length, max: MAX_SERIES })}</legend>
-            <ul className="mb-2 flex flex-wrap gap-1.5" data-testid="cb-chosen">
-              {chosen.map((e, i) => (
-                <li key={e}>
-                  <button type="button" onClick={() => toggle(e)} className="inline-flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-xs hover:border-accent cursor-pointer">
-                    <span className="size-2.5 rounded-[3px]" style={{ background: `var(--series-${i + 1})` }} aria-hidden />
-                    {names.get(e) ?? e}<X size={12} aria-label="×" />
-                  </button>
-                </li>
-              ))}
+          <section className="overflow-hidden rounded-2xl border border-line bg-surface" aria-labelledby="cb-entities-title">
+            <header className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+              <h3 id="cb-entities-title" className="text-sm font-semibold">{t.entitiesTitle}</h3>
+              <div className="flex items-center gap-3">
+                {chosen.length > 0 && (
+                  <button type="button" onClick={() => setSel([])} className="text-xs font-medium text-accent hover:underline cursor-pointer">{t.clear}</button>
+                )}
+                <span className="tabular rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium text-ink-2" aria-label={fill(t.entities, { n: chosen.length, max: MAX_SERIES })}>
+                  {chosen.length}/{MAX_SERIES}
+                </span>
+              </div>
+            </header>
+            <div className="space-y-3 p-4">
+              {chosen.length > 0 && (
+                <ul className="flex flex-wrap gap-2" data-testid="cb-chosen">
+                  {chosen.map((e, i) => (
+                    <li key={e} className="max-w-full">
+                      <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-surface-2 py-1 ps-3 pe-1 text-[13px] leading-5">
+                        <span className="size-2.5 shrink-0 rounded-full" style={{ background: `var(--series-${i + 1})` }} aria-hidden />
+                        <span className="truncate">{names.get(e) ?? e}</span>
+                        <button type="button" onClick={() => toggle(e)} aria-label={`${t.remove} ${names.get(e) ?? e}`}
+                          className="grid size-6 shrink-0 place-items-center rounded-full text-ink-2 transition-colors hover:bg-surface hover:text-ink cursor-pointer">
+                          <X size={13} aria-hidden />
+                        </button>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {chosen.length >= MAX_SERIES && <p className="text-xs text-ink-2">{fill(t.max, { max: MAX_SERIES })}</p>}
+              <div className="relative">
+                <Search size={16} aria-hidden className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-ink-2" />
+                <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.filter} aria-label={t.filter}
+                  className="h-10 w-full rounded-xl border border-line bg-surface-2/50 ps-9 pe-3 text-sm outline-none transition-colors focus:border-accent focus:bg-surface" />
+              </div>
+            </div>
+            <ul className="max-h-80 overflow-y-auto border-t border-line px-2 py-2 text-sm" data-testid="cb-entities">
+              {shown.length === 0 && <li className="px-3 py-3 text-ink-2">{t.empty}</li>}
+              {shown.map((id) => {
+                const on = chosen.includes(id);
+                const slot = chosen.indexOf(id);
+                const off = !on && chosen.length >= MAX_SERIES;
+                const anchor = id === SECTOR_ID || id === MARKET_ID;
+                return (
+                  <li key={id}>
+                    <label className={cn("flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 transition-colors",
+                      off ? "cursor-not-allowed opacity-45" : "cursor-pointer hover:bg-surface-2", on && "bg-surface-2/60")}>
+                      <span className="relative grid size-[18px] shrink-0 place-items-center">
+                        <input type="checkbox" checked={on} onChange={() => toggle(id)} disabled={off}
+                          className="peer size-[18px] cursor-[inherit] appearance-none rounded-[5px] border-[1.5px] border-ink-2/45 bg-surface transition-colors checked:border-accent checked:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" />
+                        <Check size={13} strokeWidth={3} aria-hidden className="pointer-events-none absolute text-accent-ink opacity-0 peer-checked:opacity-100" />
+                      </span>
+                      <span className={cn("min-w-0 flex-1 truncate", on && "font-medium", anchor && "font-medium")}>{names.get(id) ?? id}</span>
+                      {on && <span className="size-2.5 shrink-0 rounded-full" style={{ background: `var(--series-${slot + 1})` }} aria-hidden />}
+                    </label>
+                  </li>
+                );
+              })}
             </ul>
-            {chosen.length >= MAX_SERIES && <p className="mb-2 text-xs text-ink-2">{fill(t.max, { max: MAX_SERIES })}</p>}
-            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.filter} aria-label={t.filter}
-              className="mb-2 h-9 w-full rounded-xl border border-line bg-surface px-3 text-sm" />
-            <ul className="max-h-64 space-y-1 overflow-y-auto text-sm" data-testid="cb-entities">
-              {shown.map((id) => (
-                <li key={id}>
-                  <label className="flex cursor-pointer items-center gap-2">
-                    <input type="checkbox" checked={chosen.includes(id)} onChange={() => toggle(id)}
-                      disabled={!chosen.includes(id) && chosen.length >= MAX_SERIES} className="accent-[var(--accent)]" />
-                    {names.get(id) ?? id}
-                  </label>
-                </li>
-              ))}
-            </ul>
-            {chosen.length > 0 && <button type="button" onClick={() => setSel([])} className="mt-2 text-xs text-accent hover:underline cursor-pointer">{t.clear}</button>}
-          </fieldset>
+          </section>
         )}
       </aside>
       <div className="min-w-0">

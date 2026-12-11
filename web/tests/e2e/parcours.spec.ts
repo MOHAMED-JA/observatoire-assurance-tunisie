@@ -944,10 +944,10 @@ test("constructeur de graphiques : mesure, sociétés, classement, lien partagea
   await expect(page.getByTestId("cb-gaps")).toContainText("2012");
   // AMINA (ancien nom de GAT VIE, rapport CGA 2014) n'apparaît pas comme une société distincte
   await expect(page.getByTestId("cb-entities")).not.toContainText("AMINA");
-  await expect(page.getByTestId("cb-entities")).toContainText("GAT VIE");
+  await expect(page.getByTestId("cb-entities")).toContainText("GAT Vie");
   await page.getByTestId("cb-measure").selectOption("ratio.roe");
   await expect(page.getByTestId("cb-calculated")).toBeVisible();
-  await page.getByTestId("cb-entities").locator("input[type=checkbox]").first().check();
+  await page.getByTestId("cb-entities").locator("input[type=checkbox]:not(:checked)").first().check();
   await expect(page).toHaveURL(/mesure=ratio\.roe/);
   await expect(page).toHaveURL(/entites=/);
   const url = page.url();
