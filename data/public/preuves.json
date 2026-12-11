@@ -4,86 +4,86 @@
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2009.pdf",
    "sha256": "29698dec37a39a6970054b0f0457e8a15edbf343fb248a63d28b8e5784190bd8",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251111230512/https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2009.pdf",
+   "archive_le": "2025-11-11T23:05:12Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2010-version-final.pdf",
    "sha256": "b8d2f2e36193e0cc6acee16a7b3a968ac4155eb03ac718ed42c8e2a0849433f6",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260308023536/https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2010-version-final.pdf",
+   "archive_le": "2026-03-08T02:35:36Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUZA-RAPPORT-2013-FINI-1.pdf",
    "sha256": "b0cb3fbcab5bcebc942be5af6ece1292ee797d3b66c648bddeb08a7fbfa53157",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251210105755/https://www.ftusanet.org/wp-content/uploads/2015/10/FTUZA-RAPPORT-2013-FINI-1.pdf",
+   "archive_le": "2025-12-10T10:57:55Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/Rapport-2006.pdf",
    "sha256": "05fb30004879c0e30a8119b9301e9e1287c5d33e453328346a874cf34929b64c",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260413170157/https://www.ftusanet.org/wp-content/uploads/2015/10/Rapport-2006.pdf",
+   "archive_le": "2026-04-13T17:01:57Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2015/12/FTUSA-RAPPORT-2014-1.pdf",
    "sha256": "647efaf5bc51bf942bb511c8bbf33b001f07632cc5f0a0f9483533c6b4fc4869",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260120131216/https://www.ftusanet.org/wp-content/uploads/2015/12/FTUSA-RAPPORT-2014-1.pdf",
+   "archive_le": "2026-01-20T13:12:16Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2016/11/FTUSA-RAPPORT-2015-fini.pdf",
    "sha256": "00f8932dbcf1d6936c51d4114653de2f387e1fca2ed62144ccb2d41f9857e147",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251111225625/https://www.ftusanet.org/wp-content/uploads/2016/11/FTUSA-RAPPORT-2015-fini.pdf",
+   "archive_le": "2025-11-11T22:56:25Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2017/11/FTUSA-RAPPORT-2016.pdf",
    "sha256": "4cbfdca8b5ef007113464e932ed0d89c512af6be9a7ef50949111dbcbb5476be",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260308034019/https://www.ftusanet.org/wp-content/uploads/2017/11/FTUSA-RAPPORT-2016.pdf",
+   "archive_le": "2026-03-08T03:40:19Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2018.pdf",
    "sha256": "b32666abad0c722aeb8864533427ea87f1e6311b3d6142ecde28a0fbb67105e4",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260513220330/https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2018.pdf",
+   "archive_le": "2026-05-13T22:03:30Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2019.pdf",
    "sha256": "943e100574a4ab1f266d366dd3c49983dd10f7bca495eb176c2c8fa845391b0c",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251111231555/https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2019.pdf",
+   "archive_le": "2025-11-11T23:15:55Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2022/04/Rapport-FTUSA-2020.pdf",
    "sha256": "87ec1531754ca9435c4418e55e24fb69f06c469f18c611cddc890e1732f54e00",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20241213181826/https://www.ftusanet.org/wp-content/uploads/2022/04/Rapport-FTUSA-2020.pdf",
+   "archive_le": "2024-12-13T18:18:26Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2023/09/Rapport-FTUSA-2022-1.pdf",
    "sha256": "68cab516ca01db76c92875021c0cd4dae0e1cd586f55c71092fcba6b3bfc11ca",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240423150135/https://www.ftusanet.org/wp-content/uploads/2023/09/Rapport-FTUSA-2022-1.pdf",
+   "archive_le": "2024-04-23T15:01:35Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-2005.pdf",
    "sha256": "485a3ffc16001ce68b864595aac552bb4471b0cb75c1c65f0c4e65164ad59dca",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20241213192207/https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-2005.pdf",
+   "archive_le": "2024-12-13T19:22:07Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2012.pdf",
@@ -7354,8 +7354,8 @@
  ],
  "resume": {
   "archive": 0,
-  "existant": 0,
+  "existant": 12,
   "echec": 0,
-  "en_attente": 1050
+  "en_attente": 1038
  }
 }
