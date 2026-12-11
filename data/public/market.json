@@ -6332,6 +6332,4190 @@
     ],
     "message": null
    }
-  ]
+  ],
+  "branches": {
+   "source_id": "ftusa_secteur",
+   "methode": "Annexe « chiffres d'affaires par branche et par entreprise » du rapport annuel de la FTUSA, affaires directes, en dinars (les acceptations ne sont pas ventilées par branche). Un exercice n'est publié que si, pour chaque société, la somme des branches égale le total imprimé et si, pour chaque branche, la somme des sociétés égale la ligne TOTAL (arrondi de 5 DT admis). Une ligne mal imprimée peut être reconstituée par différence avec la ligne TOTAL lorsque le total de la société imprimé le confirme : elle est signalée. Parts et évolutions : calculées par l'observatoire.",
+   "annees": [
+    {
+     "annee": 2008,
+     "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/rapport2008.pdf",
+     "page": 91,
+     "rapport_annee": 2008,
+     "total": {
+      "accidents_travail": "-46638",
+      "agricole": "7931107",
+      "auto": "435820056",
+      "credit": "9325548",
+      "incendie": "59464123",
+      "risques_divers": "127896710",
+      "sante": "133526110",
+      "total_directes": "955630786",
+      "transport": "71389487",
+      "vie": "110324283"
+     },
+     "societes": [
+      {
+       "cle": "STAR",
+       "libelle": "STAR",
+       "company_id": 5,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "-6978",
+        "agricole": "97016",
+        "auto": "93906097",
+        "incendie": "9748220",
+        "risques_divers": "16785963",
+        "sante": "53536548",
+        "total_directes": "200172292",
+        "transport": "21139830",
+        "vie": "4965596"
+       }
+      },
+      {
+       "cle": "COMAR",
+       "libelle": "COMAR",
+       "company_id": 11,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "2060",
+        "agricole": "700714",
+        "auto": "60801898",
+        "credit": "264808",
+        "incendie": "10786963",
+        "risques_divers": "12682647",
+        "sante": "12364338",
+        "total_directes": "112342964",
+        "transport": "10878898",
+        "vie": "3860638"
+       }
+      },
+      {
+       "cle": "MAGHREBIA",
+       "libelle": "MAGHREBIA",
+       "company_id": 2,
+       "deduite": false,
+       "valeurs": {
+        "auto": "22697880",
+        "incendie": "13482125",
+        "risques_divers": "26673702",
+        "sante": "10311255",
+        "total_directes": "94463827",
+        "transport": "3696809",
+        "vie": "17602056"
+       }
+      },
+      {
+       "cle": "BNA",
+       "libelle": "AMI",
+       "company_id": 8,
+       "deduite": false,
+       "valeurs": {
+        "auto": "70943565",
+        "incendie": "707984",
+        "risques_divers": "3076079",
+        "sante": "3179779",
+        "total_directes": "82384828",
+        "transport": "2085228",
+        "vie": "2392193"
+       }
+      },
+      {
+       "cle": "ASTREE",
+       "libelle": "ASTREE",
+       "company_id": 1,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1831245",
+        "auto": "25381559",
+        "credit": "766704",
+        "incendie": "5988977",
+        "risques_divers": "6474729",
+        "sante": "13487236",
+        "total_directes": "78390328",
+        "transport": "11757172",
+        "vie": "12702706"
+       }
+      },
+      {
+       "cle": "CARTE",
+       "libelle": "CARTE",
+       "company_id": 15,
+       "deduite": false,
+       "valeurs": {
+        "auto": "20817589",
+        "credit": "76835",
+        "incendie": "4292259",
+        "risques_divers": "29772283",
+        "sante": "5193610",
+        "total_directes": "78090889",
+        "transport": "7486745",
+        "vie": "10451568"
+       }
+      },
+      {
+       "cle": "GAT",
+       "libelle": "GAT",
+       "company_id": 10,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "2174895",
+        "auto": "34708745",
+        "credit": "213040",
+        "incendie": "3859491",
+        "risques_divers": "4955242",
+        "sante": "11425852",
+        "total_directes": "69341970",
+        "transport": "5261702",
+        "vie": "6743003"
+       }
+      },
+      {
+       "cle": "MAE",
+       "libelle": "MAE",
+       "company_id": 14,
+       "deduite": false,
+       "valeurs": {
+        "auto": "46770746",
+        "incendie": "129137",
+        "risques_divers": "2943515",
+        "sante": "642229",
+        "total_directes": "54599460",
+        "transport": "88072",
+        "vie": "4025761"
+       }
+      },
+      {
+       "cle": "BIAT",
+       "libelle": "ASS.BIAT",
+       "company_id": 9,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "353614",
+        "auto": "12735340",
+        "incendie": "5029954",
+        "risques_divers": "10120058",
+        "sante": "8651462",
+        "total_directes": "49073448",
+        "transport": "1709943",
+        "vie": "10473077"
+       }
+      },
+      {
+       "cle": "LLOYD TUNISIEN",
+       "libelle": "LLOYD",
+       "company_id": 12,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "-41720",
+        "agricole": "141618",
+        "auto": "27350903",
+        "incendie": "2174014",
+        "risques_divers": "4544845",
+        "sante": "2914882",
+        "total_directes": "40622770",
+        "transport": "1972930",
+        "vie": "1565298"
+       }
+      },
+      {
+       "cle": "BH",
+       "libelle": "SALIM",
+       "company_id": 4,
+       "deduite": false,
+       "valeurs": {
+        "auto": "6584359",
+        "incendie": "1437857",
+        "risques_divers": "2244327",
+        "sante": "3943793",
+        "total_directes": "27576236",
+        "transport": "341530",
+        "vie": "13024370"
+       }
+      },
+      {
+       "cle": "CTAMA",
+       "libelle": "CTAMA",
+       "company_id": 13,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "2632005",
+        "auto": "7226752",
+        "incendie": "1380705",
+        "risques_divers": "4728639",
+        "sante": "3329302",
+        "total_directes": "23835424",
+        "transport": "4538021"
+       }
+      },
+      {
+       "cle": "MGA",
+       "libelle": "MGA",
+       "company_id": null,
+       "deduite": false,
+       "valeurs": {
+        "auto": "5894623",
+        "incendie": "446437",
+        "risques_divers": "2894681",
+        "sante": "4545824",
+        "total_directes": "17803992",
+        "transport": "432607",
+        "vie": "3589820"
+       }
+      },
+      {
+       "cle": "HAYETT",
+       "libelle": "HAYETT",
+       "company_id": 17,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "13803004",
+        "vie": "13803004"
+       }
+      },
+      {
+       "cle": "COTUNACE",
+       "libelle": "COTUNACE",
+       "company_id": 25,
+       "deduite": false,
+       "valeurs": {
+        "credit": "6345801",
+        "total_directes": "6345801"
+       }
+      },
+      {
+       "cle": "AMINA",
+       "libelle": "AMINA",
+       "company_id": null,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "5125193",
+        "vie": "5125193"
+       }
+      },
+      {
+       "cle": "ASSURCREDIT",
+       "libelle": "ASS.CREDIT",
+       "company_id": null,
+       "deduite": false,
+       "valeurs": {
+        "credit": "1658360",
+        "total_directes": "1658360"
+       }
+      }
+     ],
+     "notes": []
+    },
+    {
+     "annee": 2010,
+     "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2010-version-final.pdf",
+     "page": 92,
+     "rapport_annee": 2010,
+     "total": {
+      "accidents_travail": "-384330",
+      "agricole": "9305357",
+      "auto": "517345106",
+      "credit": "10108911",
+      "incendie": "63260779",
+      "risques_divers": "125656183",
+      "sante": "146257214",
+      "total_directes": "1109222103",
+      "transport": "75755889",
+      "vie": "161916994"
+     },
+     "societes": [
+      {
+       "cle": "STAR",
+       "libelle": "STAR",
+       "company_id": 5,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "121700",
+        "auto": "107088717",
+        "incendie": "8711218",
+        "risques_divers": "16444201",
+        "sante": "48845076",
+        "total_directes": "211567946",
+        "transport": "23056747",
+        "vie": "7300287"
+       }
+      },
+      {
+       "cle": "COMAR",
+       "libelle": "COMAR",
+       "company_id": 11,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "505",
+        "agricole": "606598",
+        "auto": "71015290",
+        "credit": "396729",
+        "incendie": "11570697",
+        "risques_divers": "13596729",
+        "sante": "12010520",
+        "total_directes": "123310855",
+        "transport": "9486045",
+        "vie": "4627742"
+       }
+      },
+      {
+       "cle": "BNA",
+       "libelle": "AMI",
+       "company_id": 8,
+       "deduite": false,
+       "valeurs": {
+        "auto": "76310595",
+        "incendie": "717211",
+        "risques_divers": "2874892",
+        "sante": "4315091",
+        "total_directes": "92591714",
+        "transport": "1355912",
+        "vie": "7018013"
+       }
+      },
+      {
+       "cle": "GAT",
+       "libelle": "GAT",
+       "company_id": 10,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "2804470",
+        "auto": "41627595",
+        "incendie": "5230978",
+        "risques_divers": "11946565",
+        "sante": "14610200",
+        "total_directes": "92357943",
+        "transport": "7602026",
+        "vie": "8536109"
+       }
+      },
+      {
+       "cle": "ASTREE",
+       "libelle": "ASTREE",
+       "company_id": 1,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1739238",
+        "auto": "29803997",
+        "credit": "793821",
+        "incendie": "6808911",
+        "risques_divers": "6768187",
+        "sante": "14915595",
+        "total_directes": "90639676",
+        "transport": "11847525",
+        "vie": "17962402"
+       }
+      },
+      {
+       "cle": "CARTE",
+       "libelle": "CARTE",
+       "company_id": 15,
+       "deduite": false,
+       "valeurs": {
+        "auto": "26380427",
+        "credit": "110569",
+        "incendie": "4795825",
+        "risques_divers": "25404269",
+        "sante": "5807760",
+        "total_directes": "88886214",
+        "transport": "8006619",
+        "vie": "18380745"
+       }
+      },
+      {
+       "cle": "MAGHREBIA",
+       "libelle": "MAGHREBIA",
+       "company_id": 2,
+       "deduite": true,
+       "valeurs": {
+        "auto": "27350129",
+        "incendie": "14998438",
+        "risques_divers": "21236620",
+        "sante": "17797442",
+        "total_directes": "86113625",
+        "transport": "4730996"
+       }
+      },
+      {
+       "cle": "MAE",
+       "libelle": "MAE",
+       "company_id": 14,
+       "deduite": false,
+       "valeurs": {
+        "auto": "56273318",
+        "incendie": "267173",
+        "risques_divers": "2823725",
+        "sante": "550314",
+        "total_directes": "67273099",
+        "transport": "115415",
+        "vie": "7243154"
+       }
+      },
+      {
+       "cle": "BIAT",
+       "libelle": "ASS.BIAT",
+       "company_id": 9,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "-9022",
+        "auto": "21806203",
+        "incendie": "3931774",
+        "risques_divers": "6117491",
+        "sante": "9922616",
+        "total_directes": "60241124",
+        "transport": "4393012",
+        "vie": "14079050"
+       }
+      },
+      {
+       "cle": "LLOYD TUNISIEN",
+       "libelle": "LLOYD",
+       "company_id": 12,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "-384835",
+        "agricole": "82334",
+        "auto": "30572479",
+        "incendie": "2431933",
+        "risques_divers": "5138850",
+        "sante": "4880483",
+        "total_directes": "48737871",
+        "transport": "2616274",
+        "vie": "3400353"
+       }
+      },
+      {
+       "cle": "BH",
+       "libelle": "SALIM",
+       "company_id": 4,
+       "deduite": false,
+       "valeurs": {
+        "auto": "9643630",
+        "incendie": "1214484",
+        "risques_divers": "2602069",
+        "sante": "4940400",
+        "total_directes": "36774369",
+        "transport": "517892",
+        "vie": "17855894"
+       }
+      },
+      {
+       "cle": "MGA",
+       "libelle": "MGA",
+       "company_id": null,
+       "deduite": false,
+       "valeurs": {
+        "auto": "12089769",
+        "incendie": "600224",
+        "risques_divers": "4752986",
+        "sante": "5802987",
+        "total_directes": "29606629",
+        "transport": "914466",
+        "vie": "5446197"
+       }
+      },
+      {
+       "cle": "MAGHREBIA VIE",
+       "libelle": "MAGHREBIA VIE",
+       "company_id": 7,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "26658500",
+        "vie": "26658500"
+       }
+      },
+      {
+       "cle": "CTAMA",
+       "libelle": "CTAMA",
+       "company_id": 13,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "3960039",
+        "auto": "7382957",
+        "incendie": "1981913",
+        "risques_divers": "5949599",
+        "sante": "1858730",
+        "total_directes": "22246198",
+        "transport": "1112960"
+       }
+      },
+      {
+       "cle": "HAYETT",
+       "libelle": "HAYETT",
+       "company_id": 17,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "20618523",
+        "vie": "20618523"
+       }
+      },
+      {
+       "cle": "COTUNACE",
+       "libelle": "COTUNACE",
+       "company_id": 25,
+       "deduite": false,
+       "valeurs": {
+        "credit": "6363912",
+        "total_directes": "6363912"
+       }
+      },
+      {
+       "cle": "AMINA",
+       "libelle": "AMINA",
+       "company_id": null,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "2790025",
+        "vie": "2790025"
+       }
+      },
+      {
+       "cle": "ASSURCREDIT",
+       "libelle": "ASS.CREDIT",
+       "company_id": null,
+       "deduite": false,
+       "valeurs": {
+        "credit": "2443880",
+        "total_directes": "2443880"
+       }
+      }
+     ],
+     "notes": [
+      "MAGHREBIA : ligne mal imprimée, reconstituée par différence avec la ligne TOTAL (total des affaires directes vérifié : 86 113 625)"
+     ]
+    },
+    {
+     "annee": 2012,
+     "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2012.pdf",
+     "page": 92,
+     "rapport_annee": 2012,
+     "total": {
+      "accidents_travail": "-164533",
+      "agricole": "6821990",
+      "auto": "587730536",
+      "credit": "10877197",
+      "incendie": "80674120",
+      "risques_divers": "126929364",
+      "sante": "185130308",
+      "total_directes": "1272048982",
+      "transport": "73653315",
+      "vie": "200396685"
+     },
+     "societes": [
+      {
+       "cle": "STAR",
+       "libelle": "STAR",
+       "company_id": 5,
+       "deduite": false,
+       "valeurs": {
+        "auto": "115566870",
+        "incendie": "9888694",
+        "risques_divers": "16469972",
+        "sante": "65040176",
+        "total_directes": "232109575",
+        "transport": "15465938",
+        "vie": "9677925"
+       }
+      },
+      {
+       "cle": "COMAR",
+       "libelle": "COMAR",
+       "company_id": 11,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "-95",
+        "agricole": "876510",
+        "auto": "80070498",
+        "credit": "411747",
+        "incendie": "14004230",
+        "risques_divers": "13602755",
+        "sante": "11937929",
+        "total_directes": "135407204",
+        "transport": "8786981",
+        "vie": "5716649"
+       }
+      },
+      {
+       "cle": "GAT",
+       "libelle": "GAT",
+       "company_id": 10,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "506623",
+        "auto": "58574355",
+        "incendie": "10051329",
+        "risques_divers": "15715770",
+        "sante": "18031310",
+        "total_directes": "118323107",
+        "transport": "9510123",
+        "vie": "5933597"
+       }
+      },
+      {
+       "cle": "BNA",
+       "libelle": "AMI",
+       "company_id": 8,
+       "deduite": false,
+       "valeurs": {
+        "auto": "89952831",
+        "incendie": "940252",
+        "risques_divers": "1947436",
+        "sante": "5741484",
+        "total_directes": "108015770",
+        "transport": "1507494",
+        "vie": "7926273"
+       }
+      },
+      {
+       "cle": "ASTREE",
+       "libelle": "ASTREE",
+       "company_id": 1,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1657756",
+        "auto": "32738790",
+        "credit": "845246",
+        "incendie": "9174088",
+        "risques_divers": "8437672",
+        "sante": "20382680",
+        "total_directes": "104768277",
+        "transport": "10999092",
+        "vie": "20532953"
+       }
+      },
+      {
+       "cle": "MAGHREBIA",
+       "libelle": "MAGHREBIA",
+       "company_id": 2,
+       "deduite": false,
+       "valeurs": {
+        "auto": "32201394",
+        "incendie": "18223764",
+        "risques_divers": "22290907",
+        "sante": "22440167",
+        "total_directes": "100085609",
+        "transport": "4929377"
+       }
+      },
+      {
+       "cle": "CARTE",
+       "libelle": "CARTE",
+       "company_id": 15,
+       "deduite": false,
+       "valeurs": {
+        "auto": "29272001",
+        "credit": "81663",
+        "incendie": "5580934",
+        "risques_divers": "24635885",
+        "sante": "7513827",
+        "total_directes": "76475170",
+        "transport": "9390860"
+       }
+      },
+      {
+       "cle": "MAE",
+       "libelle": "MAE",
+       "company_id": 14,
+       "deduite": false,
+       "valeurs": {
+        "auto": "62959879",
+        "incendie": "273742",
+        "risques_divers": "2638005",
+        "sante": "799864",
+        "total_directes": "72781414",
+        "transport": "728579",
+        "vie": "5381345"
+       }
+      },
+      {
+       "cle": "BIAT",
+       "libelle": "ASS.BIAT",
+       "company_id": 9,
+       "deduite": false,
+       "valeurs": {
+        "auto": "18270618",
+        "credit": "10994",
+        "incendie": "4704344",
+        "risques_divers": "4970831",
+        "sante": "11433515",
+        "total_directes": "65485350",
+        "transport": "6394331",
+        "vie": "19700717"
+       }
+      },
+      {
+       "cle": "LLOYD TUNISIEN",
+       "libelle": "LLOYD",
+       "company_id": 12,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "-164438",
+        "agricole": "155889",
+        "auto": "33923898",
+        "incendie": "3847864",
+        "risques_divers": "5927434",
+        "sante": "5606655",
+        "total_directes": "56760700",
+        "transport": "2482381",
+        "vie": "4981017"
+       }
+      },
+      {
+       "cle": "CTAMA",
+       "libelle": "GROUPE. CTAMA",
+       "company_id": 13,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "3625212",
+        "auto": "25470268",
+        "incendie": "2215177",
+        "risques_divers": "8307082",
+        "sante": "8861338",
+        "total_directes": "55099073",
+        "transport": "1686502",
+        "vie": "4933494"
+       }
+      },
+      {
+       "cle": "BH",
+       "libelle": "SALIM",
+       "company_id": 4,
+       "deduite": false,
+       "valeurs": {
+        "auto": "8616345",
+        "incendie": "1743294",
+        "risques_divers": "1979611",
+        "sante": "7341363",
+        "total_directes": "41731698",
+        "transport": "1759698",
+        "vie": "20291387"
+       }
+      },
+      {
+       "cle": "MAGHREBIA VIE",
+       "libelle": "MAGHREBIA -VIE",
+       "company_id": 7,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "34010387",
+        "vie": "34010387"
+       }
+      },
+      {
+       "cle": "CARTE VIE",
+       "libelle": "CARTE- VIE",
+       "company_id": 18,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "28006883",
+        "vie": "28006883"
+       }
+      },
+      {
+       "cle": "HAYETT",
+       "libelle": "HAYETT",
+       "company_id": 17,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "27177655",
+        "vie": "27177655"
+       }
+      },
+      {
+       "cle": "COTUNACE",
+       "libelle": "COTUNACE",
+       "company_id": 25,
+       "deduite": false,
+       "valeurs": {
+        "credit": "6059543",
+        "total_directes": "6059543"
+       }
+      },
+      {
+       "cle": "AMINA",
+       "libelle": "AMINA",
+       "company_id": null,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "4623080",
+        "vie": "4623080"
+       }
+      },
+      {
+       "cle": "ASSURCREDIT",
+       "libelle": "ASS.CREDIT",
+       "company_id": null,
+       "deduite": false,
+       "valeurs": {
+        "credit": "3468004",
+        "total_directes": "3468004"
+       }
+      },
+      {
+       "cle": "ZITOUNA TAKAFUL",
+       "libelle": "Z.TAKAFUL",
+       "company_id": 22,
+       "deduite": false,
+       "valeurs": {
+        "auto": "112789",
+        "incendie": "26408",
+        "risques_divers": "6004",
+        "total_directes": "1660483",
+        "transport": "11959",
+        "vie": "1503323"
+       }
+      }
+     ],
+     "notes": []
+    },
+    {
+     "annee": 2013,
+     "url": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUZA-RAPPORT-2013-FINI-1.pdf",
+     "page": 87,
+     "rapport_annee": 2013,
+     "total": {
+      "accidents_travail": "0",
+      "agricole": "5790292",
+      "auto": "641485558",
+      "credit": "11340560",
+      "incendie": "95150460",
+      "risques_divers": "147722982",
+      "sante": "202376069",
+      "total_directes": "1397596887",
+      "transport": "72421044",
+      "vie": "221309922"
+     },
+     "societes": [
+      {
+       "cle": "STAR",
+       "libelle": "STAR",
+       "company_id": 5,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "131224708",
+        "credit": "0",
+        "incendie": "11305604",
+        "risques_divers": "18633295",
+        "sante": "72488472",
+        "total_directes": "257528526",
+        "transport": "13701693",
+        "vie": "10174754"
+       }
+      },
+      {
+       "cle": "COMAR",
+       "libelle": "COMAR",
+       "company_id": 11,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "887073",
+        "auto": "81968633",
+        "credit": "573378",
+        "incendie": "14865967",
+        "risques_divers": "15659808",
+        "sante": "14681580",
+        "total_directes": "144266886",
+        "transport": "10311042",
+        "vie": "5319405"
+       }
+      },
+      {
+       "cle": "GAT",
+       "libelle": "GAT",
+       "company_id": 10,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "504817",
+        "auto": "62914449",
+        "credit": "0",
+        "incendie": "13026163",
+        "risques_divers": "18497040",
+        "sante": "20050568",
+        "total_directes": "130676365",
+        "transport": "9773488",
+        "vie": "5909840"
+       }
+      },
+      {
+       "cle": "BNA",
+       "libelle": "AMI",
+       "company_id": 8,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "102086879",
+        "credit": "0",
+        "incendie": "1307522",
+        "risques_divers": "2200094",
+        "sante": "5593142",
+        "total_directes": "118992401",
+        "transport": "1412643",
+        "vie": "6392121"
+       }
+      },
+      {
+       "cle": "MAGHREBIA",
+       "libelle": "MAGHREBIA",
+       "company_id": 2,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "34701141",
+        "credit": "0",
+        "incendie": "19055735",
+        "risques_divers": "25652686",
+        "sante": "27399732",
+        "total_directes": "111356494",
+        "transport": "4547200",
+        "vie": "0"
+       }
+      },
+      {
+       "cle": "ASTREE",
+       "libelle": "ASTREE",
+       "company_id": 1,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "901693",
+        "auto": "34491941",
+        "credit": "844445",
+        "incendie": "10815832",
+        "risques_divers": "7641314",
+        "sante": "18410099",
+        "total_directes": "108732330",
+        "transport": "12415337",
+        "vie": "23211669"
+       }
+      },
+      {
+       "cle": "CARTE",
+       "libelle": "CARTE",
+       "company_id": 15,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "28722145",
+        "credit": "80097",
+        "incendie": "6764785",
+        "risques_divers": "30015515",
+        "sante": "9585743",
+        "total_directes": "84675087",
+        "transport": "9506802",
+        "vie": "0"
+       }
+      },
+      {
+       "cle": "MAE",
+       "libelle": "MAE",
+       "company_id": 14,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "68550487",
+        "credit": "0",
+        "incendie": "198646",
+        "risques_divers": "2823992",
+        "sante": "1033278",
+        "total_directes": "77318010",
+        "transport": "696327",
+        "vie": "4015280"
+       }
+      },
+      {
+       "cle": "BIAT",
+       "libelle": "ASS.BIAT",
+       "company_id": 9,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "16845503",
+        "credit": "0",
+        "incendie": "6834233",
+        "risques_divers": "7080472",
+        "sante": "12080118",
+        "total_directes": "65598579",
+        "transport": "3328579",
+        "vie": "19429674"
+       }
+      },
+      {
+       "cle": "LLOYD TUNISIEN",
+       "libelle": "LLOYD",
+       "company_id": 12,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "186482",
+        "auto": "35695102",
+        "credit": "0",
+        "incendie": "5666831",
+        "risques_divers": "7361723",
+        "sante": "6229274",
+        "total_directes": "63632148",
+        "transport": "2613155",
+        "vie": "5879581"
+       }
+      },
+      {
+       "cle": "CTAMA",
+       "libelle": "G. CTAMA",
+       "company_id": 13,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "3310227",
+        "auto": "30967211",
+        "credit": "0",
+        "incendie": "2202323",
+        "risques_divers": "9327119",
+        "sante": "7230909",
+        "total_directes": "59589532",
+        "transport": "1456924",
+        "vie": "5094819"
+       }
+      },
+      {
+       "cle": "BH",
+       "libelle": "SALIM",
+       "company_id": 4,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "9810665",
+        "credit": "0",
+        "incendie": "2262168",
+        "risques_divers": "2387639",
+        "sante": "7494526",
+        "total_directes": "42689244",
+        "transport": "2197469",
+        "vie": "18536777"
+       }
+      },
+      {
+       "cle": "MAGHREBIA VIE",
+       "libelle": "MAGHREBIA -VIE",
+       "company_id": 7,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "36431454",
+        "vie": "36431454"
+       }
+      },
+      {
+       "cle": "HAYETT",
+       "libelle": "HAYETT",
+       "company_id": 17,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "27552745",
+        "vie": "27552745"
+       }
+      },
+      {
+       "cle": "CARTE VIE",
+       "libelle": "CARTE- VIE",
+       "company_id": 18,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "27127802",
+        "vie": "27127802"
+       }
+      },
+      {
+       "cle": "ATTIJARI",
+       "libelle": "ATTIJARI.ASS",
+       "company_id": 16,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "16294032",
+        "vie": "16294032"
+       }
+      },
+      {
+       "cle": "COTUNACE",
+       "libelle": "COTUNACE",
+       "company_id": 25,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "0",
+        "credit": "9842640",
+        "incendie": "0",
+        "risques_divers": "0",
+        "sante": "0",
+        "total_directes": "9842640",
+        "transport": "0",
+        "vie": "0"
+       }
+      },
+      {
+       "cle": "ZITOUNA TAKAFUL",
+       "libelle": "ZITOUNA.TAK",
+       "company_id": 22,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "3431798",
+        "credit": "0",
+        "incendie": "842772",
+        "risques_divers": "435531",
+        "sante": "98628",
+        "total_directes": "8845771",
+        "transport": "460385",
+        "vie": "3576657"
+       }
+      },
+      {
+       "cle": "GAT VIE",
+       "libelle": "GAT VIE",
+       "company_id": 19,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "6356724",
+        "vie": "6356724"
+       }
+      },
+      {
+       "cle": "AL BARAKA",
+       "libelle": "EL AMANA.TAK",
+       "company_id": 23,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "74896",
+        "credit": "0",
+        "incendie": "1879",
+        "risques_divers": "6754",
+        "sante": "0",
+        "total_directes": "90117",
+        "transport": "0",
+        "vie": "6588"
+       }
+      }
+     ],
+     "notes": []
+    },
+    {
+     "annee": 2015,
+     "url": "https://www.ftusanet.org/wp-content/uploads/2016/11/FTUSA-RAPPORT-2015-fini.pdf",
+     "page": 85,
+     "rapport_annee": 2015,
+     "total": {
+      "accidents_travail": "0",
+      "agricole": "5666018",
+      "auto": "766845873",
+      "credit": "12388597",
+      "incendie": "112559881",
+      "risques_divers": "154266105",
+      "sante": "238077149",
+      "total_directes": "1662571519",
+      "transport": "70901145",
+      "vie": "301866751"
+     },
+     "societes": [
+      {
+       "cle": "STAR",
+       "libelle": "STAR",
+       "company_id": 5,
+       "deduite": false,
+       "valeurs": {
+        "auto": "168733484",
+        "incendie": "16327089",
+        "risques_divers": "23161499",
+        "sante": "75520995",
+        "total_directes": "303545345",
+        "transport": "13080854",
+        "vie": "6721424"
+       }
+      },
+      {
+       "cle": "COMAR",
+       "libelle": "COMAR",
+       "company_id": 11,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "927585",
+        "auto": "90117445",
+        "credit": "448498",
+        "incendie": "16176749",
+        "risques_divers": "15612611",
+        "sante": "16811568",
+        "total_directes": "151307291",
+        "transport": "7555051",
+        "vie": "3657784"
+       }
+      },
+      {
+       "cle": "BNA",
+       "libelle": "AMI",
+       "company_id": 8,
+       "deduite": false,
+       "valeurs": {
+        "auto": "120471569",
+        "incendie": "1650842",
+        "risques_divers": "2256833",
+        "sante": "6870583",
+        "total_directes": "138161309",
+        "transport": "1587849",
+        "vie": "5323633"
+       }
+      },
+      {
+       "cle": "GAT",
+       "libelle": "GAT",
+       "company_id": 10,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "559954",
+        "auto": "65178206",
+        "incendie": "14293976",
+        "risques_divers": "12660050",
+        "sante": "26405134",
+        "total_directes": "129930411",
+        "transport": "10833091"
+       }
+      },
+      {
+       "cle": "ASTREE",
+       "libelle": "ASTREE",
+       "company_id": 1,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "964269",
+        "auto": "43296615",
+        "credit": "873860",
+        "incendie": "12109565",
+        "risques_divers": "8122012",
+        "sante": "25385025",
+        "total_directes": "123439758",
+        "transport": "8106123",
+        "vie": "24582289"
+       }
+      },
+      {
+       "cle": "MAGHREBIA",
+       "libelle": "MAGHREBIA",
+       "company_id": 2,
+       "deduite": false,
+       "valeurs": {
+        "auto": "43466623",
+        "incendie": "20458504",
+        "risques_divers": "21733415",
+        "sante": "31306693",
+        "total_directes": "120811416",
+        "transport": "3846181"
+       }
+      },
+      {
+       "cle": "MAE",
+       "libelle": "MAE",
+       "company_id": 14,
+       "deduite": false,
+       "valeurs": {
+        "auto": "79499071",
+        "incendie": "179617",
+        "risques_divers": "4655642",
+        "sante": "1335482",
+        "total_directes": "91137048",
+        "transport": "1435497",
+        "vie": "4031739"
+       }
+      },
+      {
+       "cle": "CARTE",
+       "libelle": "CARTE",
+       "company_id": 15,
+       "deduite": false,
+       "valeurs": {
+        "auto": "25152963",
+        "credit": "1208525",
+        "incendie": "7810736",
+        "risques_divers": "33563831",
+        "sante": "10737945",
+        "total_directes": "86761280",
+        "transport": "8287280"
+       }
+      },
+      {
+       "cle": "BIAT",
+       "libelle": "ASS.BIAT",
+       "company_id": 9,
+       "deduite": false,
+       "valeurs": {
+        "auto": "18575844",
+        "credit": "2524",
+        "incendie": "8105687",
+        "risques_divers": "7253057",
+        "sante": "11722406",
+        "total_directes": "78119923",
+        "transport": "4936231",
+        "vie": "27524174"
+       }
+      },
+      {
+       "cle": "CTAMA",
+       "libelle": "G. CTAMA",
+       "company_id": 13,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "3027578",
+        "auto": "29199789",
+        "incendie": "2314734",
+        "risques_divers": "7010346",
+        "sante": "8847045",
+        "total_directes": "74766724",
+        "transport": "1387020",
+        "vie": "22980212"
+       }
+      },
+      {
+       "cle": "LLOYD TUNISIEN",
+       "libelle": "LLOYD",
+       "company_id": 12,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "186632",
+        "auto": "41043257",
+        "incendie": "6418472",
+        "risques_divers": "10401453",
+        "sante": "6842362",
+        "total_directes": "74650039",
+        "transport": "3250295",
+        "vie": "6507568"
+       }
+      },
+      {
+       "cle": "BH",
+       "libelle": "SALIM",
+       "company_id": 4,
+       "deduite": false,
+       "valeurs": {
+        "auto": "15180309",
+        "incendie": "3808212",
+        "risques_divers": "3680809",
+        "sante": "12924180",
+        "total_directes": "60827274",
+        "transport": "3620725",
+        "vie": "21613039"
+       }
+      },
+      {
+       "cle": "ATTIJARI",
+       "libelle": "ATTIJARI.ASS",
+       "company_id": 16,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "47591244",
+        "vie": "47591244"
+       }
+      },
+      {
+       "cle": "MAGHREBIA VIE",
+       "libelle": "MAGHREBIA-VIE",
+       "company_id": 7,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "41585333",
+        "vie": "41585333"
+       }
+      },
+      {
+       "cle": "HAYETT",
+       "libelle": "HAYETT",
+       "company_id": 17,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "38563259",
+        "vie": "38563259"
+       }
+      },
+      {
+       "cle": "CARTE VIE",
+       "libelle": "CARTE- VIE",
+       "company_id": 18,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "29001227",
+        "vie": "29001227"
+       }
+      },
+      {
+       "cle": "ZITOUNA TAKAFUL",
+       "libelle": "ZITOUNA.TAK",
+       "company_id": 22,
+       "deduite": false,
+       "valeurs": {
+        "auto": "13963791",
+        "incendie": "1926331",
+        "risques_divers": "2552591",
+        "sante": "1407929",
+        "total_directes": "27256012",
+        "transport": "1626795",
+        "vie": "5778575"
+       }
+      },
+      {
+       "cle": "GAT VIE",
+       "libelle": "GAT VIE",
+       "company_id": 19,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "13429891",
+        "vie": "13429891"
+       }
+      },
+      {
+       "cle": "AL BARAKA",
+       "libelle": "EL AMANA.TAK",
+       "company_id": 23,
+       "deduite": false,
+       "valeurs": {
+        "auto": "7027050",
+        "incendie": "488908",
+        "risques_divers": "1068491",
+        "sante": "1314076",
+        "total_directes": "12521900",
+        "transport": "650873",
+        "vie": "1972502"
+       }
+      },
+      {
+       "cle": "COTUNACE",
+       "libelle": "COTUNACE",
+       "company_id": 25,
+       "deduite": false,
+       "valeurs": {
+        "credit": "9855190",
+        "total_directes": "9855190"
+       }
+      },
+      {
+       "cle": "AT TAKAFULIA",
+       "libelle": "AT-TAKAFULIA",
+       "company_id": 24,
+       "deduite": false,
+       "valeurs": {
+        "auto": "5939857",
+        "incendie": "490459",
+        "risques_divers": "533465",
+        "sante": "645726",
+        "total_directes": "9309645",
+        "transport": "697280",
+        "vie": "1002858"
+       }
+      }
+     ],
+     "notes": []
+    },
+    {
+     "annee": 2016,
+     "url": "https://www.ftusanet.org/wp-content/uploads/2017/11/FTUSA-RAPPORT-2016.pdf",
+     "page": 90,
+     "rapport_annee": 2016,
+     "total": {
+      "accidents_travail": "-90",
+      "agricole": "5590141",
+      "auto": "833949362",
+      "credit": "14356832",
+      "incendie": "120184389",
+      "risques_divers": "166901998",
+      "sante": "265352901",
+      "total_directes": "1841338641",
+      "transport": "58794276",
+      "vie": "376208832"
+     },
+     "societes": [
+      {
+       "cle": "STAR",
+       "libelle": "STAR",
+       "company_id": 5,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "588983",
+        "auto": "182990230",
+        "credit": "0",
+        "incendie": "14780472",
+        "risques_divers": "17337727",
+        "sante": "81698913",
+        "total_directes": "320015744",
+        "transport": "10053499",
+        "vie": "12565920"
+       }
+      },
+      {
+       "cle": "COMAR",
+       "libelle": "COMAR",
+       "company_id": 11,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "-90",
+        "agricole": "713250",
+        "auto": "97043706",
+        "credit": "236034",
+        "incendie": "16475588",
+        "risques_divers": "17365522",
+        "sante": "18584098",
+        "total_directes": "161242906",
+        "transport": "7054937",
+        "vie": "3769861"
+       }
+      },
+      {
+       "cle": "BNA",
+       "libelle": "AMI",
+       "company_id": 8,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "134695405",
+        "credit": "0",
+        "incendie": "2077359",
+        "risques_divers": "2749646",
+        "sante": "8685919",
+        "total_directes": "156030016",
+        "transport": "1355348",
+        "vie": "6466339"
+       }
+      },
+      {
+       "cle": "MAGHREBIA",
+       "libelle": "MAGHREBIA",
+       "company_id": 2,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "49737838",
+        "credit": "0",
+        "incendie": "22515824",
+        "risques_divers": "24170584",
+        "sante": "36535047",
+        "total_directes": "136751082",
+        "transport": "3791789",
+        "vie": "0"
+       }
+      },
+      {
+       "cle": "GAT",
+       "libelle": "GAT",
+       "company_id": 10,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "355385",
+        "auto": "66189938",
+        "credit": "0",
+        "incendie": "17456968",
+        "risques_divers": "10253968",
+        "sante": "27621563",
+        "total_directes": "135733415",
+        "transport": "11582341",
+        "vie": "2273252"
+       }
+      },
+      {
+       "cle": "ASTREE",
+       "libelle": "ASTREE",
+       "company_id": 1,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "650053",
+        "auto": "47045559",
+        "credit": "732176",
+        "incendie": "11788169",
+        "risques_divers": "9091130",
+        "sante": "27750525",
+        "total_directes": "129919635",
+        "transport": "4970182",
+        "vie": "27891841"
+       }
+      },
+      {
+       "cle": "CARTE",
+       "libelle": "CARTE",
+       "company_id": 15,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "25962027",
+        "credit": "2261191",
+        "incendie": "10838848",
+        "risques_divers": "41310783",
+        "sante": "11766254",
+        "total_directes": "98574947",
+        "transport": "6435844",
+        "vie": "0"
+       }
+      },
+      {
+       "cle": "BIAT",
+       "libelle": "ASS.BIAT",
+       "company_id": 9,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "19931178",
+        "credit": "0",
+        "incendie": "7354996",
+        "risques_divers": "9894558",
+        "sante": "12729526",
+        "total_directes": "96005222",
+        "transport": "2016567",
+        "vie": "44078397"
+       }
+      },
+      {
+       "cle": "MAE",
+       "libelle": "MAE",
+       "company_id": 14,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "82639444",
+        "credit": "0",
+        "incendie": "206465",
+        "risques_divers": "5053801",
+        "sante": "1791688",
+        "total_directes": "95850715",
+        "transport": "1499939",
+        "vie": "4659378"
+       }
+      },
+      {
+       "cle": "CTAMA",
+       "libelle": "G. CTAMA",
+       "company_id": 13,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "2938655",
+        "auto": "34339443",
+        "credit": "0",
+        "incendie": "2138842",
+        "risques_divers": "8192781",
+        "sante": "8884046",
+        "total_directes": "78804617",
+        "transport": "1322452",
+        "vie": "20988398"
+       }
+      },
+      {
+       "cle": "LLOYD TUNISIEN",
+       "libelle": "LLOYD",
+       "company_id": 12,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "343815",
+        "auto": "41613508",
+        "credit": "0",
+        "incendie": "6118996",
+        "risques_divers": "9787157",
+        "sante": "7123192",
+        "total_directes": "75204074",
+        "transport": "2784266",
+        "vie": "7433140"
+       }
+      },
+      {
+       "cle": "BH",
+       "libelle": "SALIM",
+       "company_id": 4,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "17501277",
+        "credit": "0",
+        "incendie": "4455590",
+        "risques_divers": "4518444",
+        "sante": "16034360",
+        "total_directes": "73276947",
+        "transport": "2290247",
+        "vie": "28477029"
+       }
+      },
+      {
+       "cle": "ATTIJARI",
+       "libelle": "ATTIJARI.ASS",
+       "company_id": 16,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "53118460",
+        "vie": "53118460"
+       }
+      },
+      {
+       "cle": "HAYETT",
+       "libelle": "HAYETT",
+       "company_id": 17,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "50978426",
+        "vie": "50978426"
+       }
+      },
+      {
+       "cle": "MAGHREBIA VIE",
+       "libelle": "MAGHREBIA-VIE",
+       "company_id": 7,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "45817277",
+        "vie": "45817277"
+       }
+      },
+      {
+       "cle": "ZITOUNA TAKAFUL",
+       "libelle": "ZITOUNA.TAK",
+       "company_id": 22,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "18455614",
+        "credit": "0",
+        "incendie": "2242833",
+        "risques_divers": "4070078",
+        "sante": "2029412",
+        "total_directes": "35718126",
+        "transport": "1648816",
+        "vie": "7271373"
+       }
+      },
+      {
+       "cle": "CARTE VIE",
+       "libelle": "CARTE- VIE",
+       "company_id": 18,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "33844506",
+        "vie": "33844506"
+       }
+      },
+      {
+       "cle": "AL BARAKA",
+       "libelle": "EL AMANA.TAK",
+       "company_id": 23,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "8206459",
+        "credit": "0",
+        "incendie": "989348",
+        "risques_divers": "2419264",
+        "sante": "3123003",
+        "total_directes": "22171863",
+        "transport": "1182550",
+        "vie": "6251239"
+       }
+      },
+      {
+       "cle": "GAT VIE",
+       "libelle": "GAT VIE",
+       "company_id": 19,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "18572560",
+        "vie": "18572560"
+       }
+      },
+      {
+       "cle": "AT TAKAFULIA",
+       "libelle": "AT-TAKAFULIA",
+       "company_id": 24,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "7597736",
+        "credit": "0",
+        "incendie": "744091",
+        "risques_divers": "686555",
+        "sante": "995355",
+        "total_directes": "12580672",
+        "transport": "805499",
+        "vie": "1751436"
+       }
+      },
+      {
+       "cle": "COTUNACE",
+       "libelle": "COTUNACE",
+       "company_id": 25,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "0",
+        "agricole": "0",
+        "auto": "0",
+        "credit": "11127431",
+        "incendie": "0",
+        "risques_divers": "0",
+        "sante": "0",
+        "total_directes": "11127431",
+        "transport": "0",
+        "vie": "0"
+       }
+      }
+     ],
+     "notes": []
+    },
+    {
+     "annee": 2019,
+     "url": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2019.pdf",
+     "page": 82,
+     "rapport_annee": 2019,
+     "total": {
+      "accidents_travail": "30",
+      "agricole": "10925969",
+      "auto": "1067214011",
+      "credit": "21404263",
+      "incendie": "135403918",
+      "risques_divers": "176938177",
+      "sante": "342443822",
+      "total_directes": "2398326569",
+      "transport": "84657724",
+      "vie": "559338655"
+     },
+     "societes": [
+      {
+       "cle": "STAR",
+       "libelle": "STAR",
+       "company_id": 5,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1475469",
+        "auto": "216519533",
+        "incendie": "13917437",
+        "risques_divers": "13109545",
+        "sante": "82253059",
+        "total_directes": "372699385",
+        "transport": "15435816",
+        "vie": "29988526"
+       }
+      },
+      {
+       "cle": "COMAR",
+       "libelle": "COMAR",
+       "company_id": 11,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "30",
+        "agricole": "1031201",
+        "auto": "118804048",
+        "credit": "327852",
+        "incendie": "21015506",
+        "risques_divers": "19752189",
+        "sante": "28214764",
+        "total_directes": "202347282",
+        "transport": "8389965",
+        "vie": "4811727"
+       }
+      },
+      {
+       "cle": "MAGHREBIA",
+       "libelle": "MAGHREBIA",
+       "company_id": 2,
+       "deduite": false,
+       "valeurs": {
+        "auto": "59091623",
+        "incendie": "21078522",
+        "risques_divers": "23883390",
+        "sante": "60087382",
+        "total_directes": "169757640",
+        "transport": "5616723"
+       }
+      },
+      {
+       "cle": "GAT",
+       "libelle": "GAT",
+       "company_id": 10,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "180849",
+        "auto": "82858752",
+        "incendie": "12685108",
+        "risques_divers": "8786713",
+        "sante": "47543430",
+        "total_directes": "169139944",
+        "transport": "14025462",
+        "vie": "3059630"
+       }
+      },
+      {
+       "cle": "ASTREE",
+       "libelle": "ASTREE",
+       "company_id": 1,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1349165",
+        "auto": "60339750",
+        "credit": "2076574",
+        "incendie": "15505544",
+        "risques_divers": "14956275",
+        "sante": "25426063",
+        "total_directes": "167779300",
+        "transport": "11569535",
+        "vie": "36556394"
+       }
+      },
+      {
+       "cle": "BNA",
+       "libelle": "AMI",
+       "company_id": 8,
+       "deduite": false,
+       "valeurs": {
+        "auto": "147432233",
+        "incendie": "1931705",
+        "risques_divers": "2557187",
+        "sante": "5007444",
+        "total_directes": "161182936",
+        "transport": "1815347",
+        "vie": "2439020"
+       }
+      },
+      {
+       "cle": "CARTE",
+       "libelle": "CARTE",
+       "company_id": 15,
+       "deduite": false,
+       "valeurs": {
+        "auto": "33325169",
+        "credit": "3217544",
+        "incendie": "15204128",
+        "risques_divers": "48797016",
+        "sante": "18785314",
+        "total_directes": "127189951",
+        "transport": "7860780"
+       }
+      },
+      {
+       "cle": "BIAT",
+       "libelle": "ASS.BIAT",
+       "company_id": 9,
+       "deduite": false,
+       "valeurs": {
+        "auto": "23905970",
+        "incendie": "9944054",
+        "risques_divers": "9313175",
+        "sante": "13963757",
+        "total_directes": "121799095",
+        "transport": "2613424",
+        "vie": "62058715"
+       }
+      },
+      {
+       "cle": "MAE",
+       "libelle": "MAE",
+       "company_id": 14,
+       "deduite": false,
+       "valeurs": {
+        "auto": "102701485",
+        "incendie": "307901",
+        "risques_divers": "6993797",
+        "sante": "2347989",
+        "total_directes": "120641937",
+        "transport": "2213758",
+        "vie": "6077007"
+       }
+      },
+      {
+       "cle": "BH",
+       "libelle": "BH ASSURANCES",
+       "company_id": 4,
+       "deduite": false,
+       "valeurs": {
+        "auto": "24279078",
+        "incendie": "8563456",
+        "risques_divers": "4594544",
+        "sante": "32510654",
+        "total_directes": "115720949",
+        "transport": "3352784",
+        "vie": "42420433"
+       }
+      },
+      {
+       "cle": "LLOYD TUNISIEN",
+       "libelle": "LLOYD",
+       "company_id": 12,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "3252411",
+        "auto": "58734521",
+        "incendie": "8017298",
+        "risques_divers": "10406144",
+        "sante": "11348328",
+        "total_directes": "108121238",
+        "transport": "5172303",
+        "vie": "11190233"
+       }
+      },
+      {
+       "cle": "CTAMA",
+       "libelle": "G. CTAMA",
+       "company_id": 13,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "3613907",
+        "auto": "69887431",
+        "incendie": "2204792",
+        "risques_divers": "2493261",
+        "sante": "7321026",
+        "total_directes": "103640568",
+        "transport": "2140322",
+        "vie": "15979829"
+       }
+      },
+      {
+       "cle": "ATTIJARI",
+       "libelle": "ATTIJARI.ASS",
+       "company_id": 16,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "87005567",
+        "vie": "87005567"
+       }
+      },
+      {
+       "cle": "MAGHREBIA VIE",
+       "libelle": "MAGHREBIA -VIE",
+       "company_id": 7,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "66144458",
+        "vie": "66144458"
+       }
+      },
+      {
+       "cle": "GAT VIE",
+       "libelle": "GAT VIE",
+       "company_id": 19,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "61834100",
+        "vie": "61834100"
+       }
+      },
+      {
+       "cle": "ZITOUNA TAKAFUL",
+       "libelle": "ZITOUNA.TAK",
+       "company_id": 22,
+       "deduite": false,
+       "valeurs": {
+        "auto": "32239179",
+        "incendie": "2678480",
+        "risques_divers": "7422625",
+        "sante": "3405092",
+        "total_directes": "60562678",
+        "transport": "1838507",
+        "vie": "12978795"
+       }
+      },
+      {
+       "cle": "CARTE VIE",
+       "libelle": "CARTE- VIE",
+       "company_id": 18,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "58599978",
+        "vie": "58599978"
+       }
+      },
+      {
+       "cle": "HAYETT",
+       "libelle": "HAYETT",
+       "company_id": 17,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "50690592",
+        "vie": "50690592"
+       }
+      },
+      {
+       "cle": "AL BARAKA",
+       "libelle": "EL AMANA TAK.",
+       "company_id": 23,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "22967",
+        "auto": "19005222",
+        "incendie": "1112129",
+        "risques_divers": "2365972",
+        "sante": "2640131",
+        "total_directes": "31247511",
+        "transport": "1400280",
+        "vie": "4700810"
+       }
+      },
+      {
+       "cle": "AT TAKAFULIA",
+       "libelle": "AT-TAKAFULIA",
+       "company_id": 24,
+       "deduite": false,
+       "valeurs": {
+        "auto": "18090017",
+        "incendie": "1237858",
+        "risques_divers": "1506344",
+        "sante": "1589389",
+        "total_directes": "26439167",
+        "transport": "1212718",
+        "vie": "2802841"
+       }
+      },
+      {
+       "cle": "COTUNACE",
+       "libelle": "COTUNACE",
+       "company_id": 25,
+       "deduite": false,
+       "valeurs": {
+        "credit": "15782293",
+        "total_directes": "15782293"
+       }
+      }
+     ],
+     "notes": []
+    },
+    {
+     "annee": 2020,
+     "url": "https://www.ftusanet.org/wp-content/uploads/2022/04/Rapport-FTUSA-2020.pdf",
+     "page": 82,
+     "rapport_annee": 2020,
+     "total": {
+      "accidents_travail": "0",
+      "agricole": "11983630",
+      "auto": "1107797616",
+      "credit": "18181577",
+      "incendie": "145822775",
+      "risques_divers": "193979935",
+      "sante": "382440666",
+      "total_directes": "2559935528",
+      "transport": "75752196",
+      "vie": "623977132"
+     },
+     "societes": [
+      {
+       "cle": "STAR",
+       "libelle": "STAR",
+       "company_id": 5,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "889192",
+        "auto": "198363820",
+        "incendie": "13474265",
+        "risques_divers": "15018697",
+        "sante": "85300229",
+        "total_directes": "359672288",
+        "transport": "14359405",
+        "vie": "32266680"
+       }
+      },
+      {
+       "cle": "COMAR",
+       "libelle": "COMAR",
+       "company_id": 11,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1131998",
+        "auto": "125072152",
+        "credit": "334674",
+        "incendie": "22547372",
+        "risques_divers": "21416862",
+        "sante": "33160892",
+        "total_directes": "217187927",
+        "transport": "8446434",
+        "vie": "5077543"
+       }
+      },
+      {
+       "cle": "GAT",
+       "libelle": "GAT",
+       "company_id": 10,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "156216",
+        "auto": "104994522",
+        "incendie": "13074089",
+        "risques_divers": "9584793",
+        "sante": "42715855",
+        "total_directes": "186779945",
+        "transport": "13550597",
+        "vie": "2703872"
+       }
+      },
+      {
+       "cle": "MAGHREBIA",
+       "libelle": "MAGHREBIA",
+       "company_id": 2,
+       "deduite": false,
+       "valeurs": {
+        "auto": "64281818",
+        "incendie": "26224514",
+        "risques_divers": "21925593",
+        "sante": "67999362",
+        "total_directes": "185035039",
+        "transport": "4603752"
+       }
+      },
+      {
+       "cle": "ASTREE",
+       "libelle": "ASTREE",
+       "company_id": 1,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1118150",
+        "auto": "64355247",
+        "credit": "2227849",
+        "incendie": "15504324",
+        "risques_divers": "15666672",
+        "sante": "26747430",
+        "total_directes": "173878252",
+        "transport": "8429682",
+        "vie": "39828898"
+       }
+      },
+      {
+       "cle": "BNA",
+       "libelle": "AMI",
+       "company_id": 8,
+       "deduite": false,
+       "valeurs": {
+        "auto": "130553938",
+        "incendie": "2355701",
+        "risques_divers": "1929820",
+        "sante": "4963392",
+        "total_directes": "144105659",
+        "transport": "1330116",
+        "vie": "2972692"
+       }
+      },
+      {
+       "cle": "MAE",
+       "libelle": "MAE",
+       "company_id": 14,
+       "deduite": false,
+       "valeurs": {
+        "auto": "116557354",
+        "incendie": "292949",
+        "risques_divers": "7262546",
+        "sante": "2971845",
+        "total_directes": "135398124",
+        "transport": "2349504",
+        "vie": "5963927"
+       }
+      },
+      {
+       "cle": "LLOYD TUNISIEN",
+       "libelle": "LLOYD",
+       "company_id": 12,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "5412679",
+        "auto": "66352313",
+        "incendie": "12240149",
+        "risques_divers": "18675424",
+        "sante": "13834736",
+        "total_directes": "129766452",
+        "transport": "4390648",
+        "vie": "8860503"
+       }
+      },
+      {
+       "cle": "BIAT",
+       "libelle": "ASS. BIAT",
+       "company_id": 9,
+       "deduite": false,
+       "valeurs": {
+        "auto": "25830992",
+        "incendie": "12048680",
+        "risques_divers": "10168948",
+        "sante": "15531234",
+        "total_directes": "127746738",
+        "transport": "2281061",
+        "vie": "61885823"
+       }
+      },
+      {
+       "cle": "BH",
+       "libelle": "BH ASSURANCES",
+       "company_id": 4,
+       "deduite": false,
+       "valeurs": {
+        "auto": "26621541",
+        "incendie": "8390118",
+        "risques_divers": "4973801",
+        "sante": "38898716",
+        "total_directes": "126751107",
+        "transport": "3514101",
+        "vie": "44352830"
+       }
+      },
+      {
+       "cle": "CARTE",
+       "libelle": "CARTE",
+       "company_id": 15,
+       "deduite": false,
+       "valeurs": {
+        "auto": "35836341",
+        "credit": "3453799",
+        "incendie": "12839270",
+        "risques_divers": "38899304",
+        "sante": "28472691",
+        "total_directes": "126697971",
+        "transport": "7196565"
+       }
+      },
+      {
+       "cle": "CTAMA",
+       "libelle": "G. CTAMA",
+       "company_id": 13,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "3275395",
+        "auto": "72067692",
+        "credit": "0",
+        "incendie": "1524238",
+        "risques_divers": "16869485",
+        "sante": "12403826",
+        "total_directes": "122673768",
+        "transport": "1064558",
+        "vie": "15468574"
+       }
+      },
+      {
+       "cle": "ATTIJARI",
+       "libelle": "ATTIJARI.ASS",
+       "company_id": 16,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "101028184",
+        "vie": "101028184"
+       }
+      },
+      {
+       "cle": "MAGHREBIA VIE",
+       "libelle": "MAGHREBIA -VIE",
+       "company_id": 7,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "77268613",
+        "vie": "77268613"
+       }
+      },
+      {
+       "cle": "GAT VIE",
+       "libelle": "GAT VIE",
+       "company_id": 19,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "75798104",
+        "vie": "75798104"
+       }
+      },
+      {
+       "cle": "ZITOUNA TAKAFUL",
+       "libelle": "ZITOUNA.TAK",
+       "company_id": 22,
+       "deduite": false,
+       "valeurs": {
+        "auto": "38391178",
+        "incendie": "2794042",
+        "risques_divers": "5823350",
+        "sante": "3909697",
+        "total_directes": "67567865",
+        "transport": "1623394",
+        "vie": "15026204"
+       }
+      },
+      {
+       "cle": "CARTE VIE",
+       "libelle": "CARTE- VIE",
+       "company_id": 18,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "63894460",
+        "vie": "63894460"
+       }
+      },
+      {
+       "cle": "HAYETT",
+       "libelle": "HAYETT",
+       "company_id": 17,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "58426547",
+        "vie": "58426547"
+       }
+      },
+      {
+       "cle": "AL BARAKA",
+       "libelle": "EL AMANA TAK.",
+       "company_id": 23,
+       "deduite": false,
+       "valeurs": {
+        "auto": "18478599",
+        "incendie": "1297266",
+        "risques_divers": "3783981",
+        "sante": "3794737",
+        "total_directes": "33466790",
+        "transport": "1345849",
+        "vie": "4766358"
+       }
+      },
+      {
+       "cle": "AT TAKAFULIA",
+       "libelle": "AT-TAKAFULIA",
+       "company_id": 24,
+       "deduite": false,
+       "valeurs": {
+        "auto": "20040109",
+        "incendie": "1215797",
+        "risques_divers": "1980659",
+        "sante": "1736024",
+        "total_directes": "29607645",
+        "transport": "1266531",
+        "vie": "3368525"
+       }
+      },
+      {
+       "cle": "COTUNACE",
+       "libelle": "COTUNACE",
+       "company_id": 25,
+       "deduite": false,
+       "valeurs": {
+        "credit": "12165255",
+        "total_directes": "12165255"
+       }
+      },
+      {
+       "cle": "LLOYD VIE",
+       "libelle": "LLOYD VIE",
+       "company_id": 20,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "5018795",
+        "vie": "5018795"
+       }
+      }
+     ],
+     "notes": [
+      "LLOYD VIE : valeur imprimée 30 en « accidents_travail » écartée (contredit la ligne et la colonne)"
+     ]
+    },
+    {
+     "annee": 2021,
+     "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2021-DEF.pdf",
+     "page": 82,
+     "rapport_annee": 2021,
+     "total": {
+      "accidents_travail": "4065",
+      "agricole": "11804067",
+      "auto": "1199737563",
+      "credit": "19605638",
+      "incendie": "161827079",
+      "risques_divers": "199548343",
+      "sante": "418723484",
+      "total_directes": "2821926359",
+      "transport": "88692861",
+      "vie": "721983258"
+     },
+     "societes": [
+      {
+       "cle": "STAR",
+       "libelle": "STAR",
+       "company_id": 5,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1045003",
+        "auto": "197239897",
+        "incendie": "13910666",
+        "risques_divers": "14946850",
+        "sante": "85840573",
+        "total_directes": "366133289",
+        "transport": "16902136",
+        "vie": "36248163"
+       }
+      },
+      {
+       "cle": "COMAR",
+       "libelle": "COMAR",
+       "company_id": 11,
+       "deduite": false,
+       "valeurs": {
+        "accidents_travail": "4065",
+        "agricole": "1364359",
+        "auto": "131345857",
+        "credit": "130420",
+        "incendie": "25137870",
+        "risques_divers": "22051470",
+        "sante": "35676107",
+        "total_directes": "229738325",
+        "transport": "8042982",
+        "vie": "5985195"
+       }
+      },
+      {
+       "cle": "GAT",
+       "libelle": "GAT",
+       "company_id": 10,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "377693",
+        "auto": "121128085",
+        "incendie": "14978711",
+        "risques_divers": "10979112",
+        "sante": "52377196",
+        "total_directes": "215947510",
+        "transport": "12901994",
+        "vie": "3204719"
+       }
+      },
+      {
+       "cle": "MAGHREBIA",
+       "libelle": "MAGHREBIA",
+       "company_id": 2,
+       "deduite": false,
+       "valeurs": {
+        "auto": "69792708",
+        "incendie": "27717039",
+        "risques_divers": "24364403",
+        "sante": "77063882",
+        "total_directes": "202499147",
+        "transport": "3561115"
+       }
+      },
+      {
+       "cle": "ASTREE",
+       "libelle": "ASTREE",
+       "company_id": 1,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "658088",
+        "auto": "68091518",
+        "credit": "2453927",
+        "incendie": "17757890",
+        "risques_divers": "14598425",
+        "sante": "29576233",
+        "total_directes": "186003161",
+        "transport": "11169519",
+        "vie": "41697560"
+       }
+      },
+      {
+       "cle": "BIAT",
+       "libelle": "ASS. BIAT",
+       "company_id": 9,
+       "deduite": false,
+       "valeurs": {
+        "auto": "29380715",
+        "incendie": "13945967",
+        "risques_divers": "11372763",
+        "sante": "18478881",
+        "total_directes": "171427247",
+        "transport": "3527222",
+        "vie": "94721699"
+       }
+      },
+      {
+       "cle": "MAE",
+       "libelle": "MAE",
+       "company_id": 14,
+       "deduite": false,
+       "valeurs": {
+        "auto": "128008533",
+        "incendie": "319806",
+        "risques_divers": "11393540",
+        "sante": "3409019",
+        "total_directes": "151860148",
+        "transport": "2855018",
+        "vie": "5874232"
+       }
+      },
+      {
+       "cle": "BH",
+       "libelle": "BH ASSURANCES",
+       "company_id": 4,
+       "deduite": false,
+       "valeurs": {
+        "auto": "29657859",
+        "incendie": "10758219",
+        "risques_divers": "4435209",
+        "sante": "43609956",
+        "total_directes": "146799131",
+        "transport": "4085222",
+        "vie": "54252666"
+       }
+      },
+      {
+       "cle": "CTAMA",
+       "libelle": "G. CTAMA",
+       "company_id": 13,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "3020666",
+        "auto": "91468424",
+        "incendie": "1990285",
+        "risques_divers": "19271189",
+        "sante": "11428258",
+        "total_directes": "144741783",
+        "transport": "2378353",
+        "vie": "15184608"
+       }
+      },
+      {
+       "cle": "LLOYD TUNISIEN",
+       "libelle": "LLOYD",
+       "company_id": 12,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "5296016",
+        "auto": "77853568",
+        "incendie": "12682816",
+        "risques_divers": "18673661",
+        "sante": "14417879",
+        "total_directes": "143766908",
+        "transport": "9199499",
+        "vie": "5643469"
+       }
+      },
+      {
+       "cle": "BNA",
+       "libelle": "AMI",
+       "company_id": 8,
+       "deduite": false,
+       "valeurs": {
+        "auto": "124754657",
+        "incendie": "2186364",
+        "risques_divers": "1902693",
+        "sante": "4592129",
+        "total_directes": "142896959",
+        "transport": "1252036",
+        "vie": "8209080"
+       }
+      },
+      {
+       "cle": "ATTIJARI",
+       "libelle": "ATTIJARI ASS.",
+       "company_id": 16,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "133089821",
+        "vie": "133089821"
+       }
+      },
+      {
+       "cle": "CARTE",
+       "libelle": "CARTE",
+       "company_id": 15,
+       "deduite": false,
+       "valeurs": {
+        "auto": "40232522",
+        "credit": "3054472",
+        "incendie": "14007545",
+        "risques_divers": "35850008",
+        "sante": "30497157",
+        "total_directes": "131868911",
+        "transport": "8227207"
+       }
+      },
+      {
+       "cle": "MAGHREBIA VIE",
+       "libelle": "MAGHREBIA VIE",
+       "company_id": 7,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "91754145",
+        "vie": "91754145"
+       }
+      },
+      {
+       "cle": "ZITOUNA TAKAFUL",
+       "libelle": "ZITOUNA TAK.",
+       "company_id": 22,
+       "deduite": false,
+       "valeurs": {
+        "auto": "43913420",
+        "incendie": "3037671",
+        "risques_divers": "5901013",
+        "sante": "4426686",
+        "total_directes": "81249898",
+        "transport": "2039562",
+        "vie": "21931547"
+       }
+      },
+      {
+       "cle": "HAYETT",
+       "libelle": "HAYETT",
+       "company_id": 17,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "80589246",
+        "vie": "80589246"
+       }
+      },
+      {
+       "cle": "CARTE VIE",
+       "libelle": "CARTE VIE",
+       "company_id": 18,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "66071548",
+        "vie": "66071548"
+       }
+      },
+      {
+       "cle": "AL BARAKA",
+       "libelle": "EL AMANA TAK.",
+       "company_id": 23,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "42241",
+        "auto": "23173666",
+        "incendie": "2007426",
+        "risques_divers": "2549926",
+        "sante": "5100435",
+        "total_directes": "43627512",
+        "transport": "1571070",
+        "vie": "9182748"
+       }
+      },
+      {
+       "cle": "GAT VIE",
+       "libelle": "GAT VIE",
+       "company_id": 19,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "36924723",
+        "vie": "36924723"
+       }
+      },
+      {
+       "cle": "AT TAKAFULIA",
+       "libelle": "AT- TAKAFULIA",
+       "company_id": 24,
+       "deduite": false,
+       "valeurs": {
+        "auto": "23696134",
+        "incendie": "1388804",
+        "risques_divers": "1258082",
+        "sante": "2229092",
+        "total_directes": "34563813",
+        "transport": "979927",
+        "vie": "5011773"
+       }
+      },
+      {
+       "cle": "COTUNACE",
+       "libelle": "COTUNACE",
+       "company_id": 25,
+       "deduite": false,
+       "valeurs": {
+        "credit": "13966819",
+        "total_directes": "13966819"
+       }
+      },
+      {
+       "cle": "LLOYD VIE",
+       "libelle": "LLOYD VIE",
+       "company_id": 20,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "6406316",
+        "vie": "6406316"
+       }
+      }
+     ],
+     "notes": []
+    },
+    {
+     "annee": 2022,
+     "url": "https://www.ftusanet.org/wp-content/uploads/2023/09/Rapport-FTUSA-2022-1.pdf",
+     "page": 83,
+     "rapport_annee": 2022,
+     "total": {
+      "agricole": "10252055",
+      "auto": "1286798434",
+      "credit": "20498663",
+      "incendie": "173401769",
+      "risques_divers": "209612735",
+      "sante": "465186327",
+      "total_directes": "3170597284",
+      "transport": "101661868",
+      "vie": "903185433"
+     },
+     "societes": [
+      {
+       "cle": "STAR",
+       "libelle": "STAR",
+       "company_id": 5,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1129701",
+        "auto": "197135158",
+        "incendie": "14743041",
+        "risques_divers": "18864361",
+        "sante": "97497037",
+        "total_directes": "384278465",
+        "transport": "16164461",
+        "vie": "38744706"
+       }
+      },
+      {
+       "cle": "COMAR",
+       "libelle": "COMAR",
+       "company_id": 11,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1249615",
+        "auto": "135675120",
+        "credit": "116334",
+        "incendie": "27835162",
+        "risques_divers": "21946737",
+        "sante": "45956784",
+        "total_directes": "249775173",
+        "transport": "10633844",
+        "vie": "6361577"
+       }
+      },
+      {
+       "cle": "ASTREE",
+       "libelle": "ASTREE",
+       "company_id": 1,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "663855",
+        "auto": "72210931",
+        "credit": "2203292",
+        "incendie": "18667588",
+        "risques_divers": "14437341",
+        "sante": "29583549",
+        "total_directes": "234121436",
+        "transport": "10920441",
+        "vie": "85434439"
+       }
+      },
+      {
+       "cle": "GAT",
+       "libelle": "GAT",
+       "company_id": 10,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "361907",
+        "auto": "132498113",
+        "incendie": "16444379",
+        "risques_divers": "12261656",
+        "sante": "52772922",
+        "total_directes": "232756384",
+        "transport": "14904751",
+        "vie": "3512656"
+       }
+      },
+      {
+       "cle": "MAGHREBIA",
+       "libelle": "MAGHREBIA",
+       "company_id": 2,
+       "deduite": false,
+       "valeurs": {
+        "auto": "75405521",
+        "incendie": "29062597",
+        "risques_divers": "27669987",
+        "sante": "88632759",
+        "total_directes": "225100606",
+        "transport": "4329742"
+       }
+      },
+      {
+       "cle": "BIAT",
+       "libelle": "ASS. BIAT",
+       "company_id": 9,
+       "deduite": false,
+       "valeurs": {
+        "auto": "34138565",
+        "incendie": "15624036",
+        "risques_divers": "11911421",
+        "sante": "20455469",
+        "total_directes": "206306270",
+        "transport": "6757659",
+        "vie": "117419120"
+       }
+      },
+      {
+       "cle": "BNA",
+       "libelle": "AMI",
+       "company_id": 8,
+       "deduite": false,
+       "valeurs": {
+        "auto": "128165372",
+        "incendie": "2197312",
+        "risques_divers": "1504608",
+        "sante": "5637340",
+        "total_directes": "189754243",
+        "transport": "2219888",
+        "vie": "50029723"
+       }
+      },
+      {
+       "cle": "MAE",
+       "libelle": "MAE",
+       "company_id": 14,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "4248",
+        "auto": "139157519",
+        "incendie": "418448",
+        "risques_divers": "7468235",
+        "sante": "3482549",
+        "total_directes": "164672771",
+        "transport": "3352239",
+        "vie": "10789533"
+       }
+      },
+      {
+       "cle": "CTAMA",
+       "libelle": "G. CTAMA",
+       "company_id": 13,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "3986403",
+        "auto": "106725215",
+        "incendie": "2058018",
+        "risques_divers": "21585541",
+        "sante": "12068244",
+        "total_directes": "163792760",
+        "transport": "1704273",
+        "vie": "15665066"
+       }
+      },
+      {
+       "cle": "BH",
+       "libelle": "BH ASSURANCES",
+       "company_id": 4,
+       "deduite": false,
+       "valeurs": {
+        "auto": "31609924",
+        "incendie": "8689439",
+        "risques_divers": "6090936",
+        "sante": "42426827",
+        "total_directes": "160804796",
+        "transport": "4044847",
+        "vie": "67942823"
+       }
+      },
+      {
+       "cle": "LLOYD TUNISIEN",
+       "libelle": "LLOYD",
+       "company_id": 12,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "2835576",
+        "auto": "88335986",
+        "incendie": "15759247",
+        "risques_divers": "22152933",
+        "sante": "18854031",
+        "total_directes": "158802499",
+        "transport": "9101056",
+        "vie": "1763670"
+       }
+      },
+      {
+       "cle": "CARTE",
+       "libelle": "CARTE",
+       "company_id": 15,
+       "deduite": false,
+       "valeurs": {
+        "auto": "43411914",
+        "credit": "4373326",
+        "incendie": "15873374",
+        "risques_divers": "32926647",
+        "sante": "35752201",
+        "total_directes": "143818011",
+        "transport": "11480549"
+       }
+      },
+      {
+       "cle": "ATTIJARI",
+       "libelle": "ATTIJARI ASSI.",
+       "company_id": 16,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "112230707",
+        "vie": "112230707"
+       }
+      },
+      {
+       "cle": "MAGHREBIA VIE",
+       "libelle": "MAGHREBIA VIE",
+       "company_id": 7,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "103333424",
+        "vie": "103333424"
+       }
+      },
+      {
+       "cle": "CARTE VIE",
+       "libelle": "CARTE VIE",
+       "company_id": 18,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "100617881",
+        "vie": "100617881"
+       }
+      },
+      {
+       "cle": "ZITOUNA TAKAFUL",
+       "libelle": "ZITOUNA TAK.",
+       "company_id": 22,
+       "deduite": false,
+       "valeurs": {
+        "auto": "49408993",
+        "incendie": "3066840",
+        "risques_divers": "6548169",
+        "sante": "4999571",
+        "total_directes": "95777798",
+        "transport": "2638009",
+        "vie": "29116216"
+       }
+      },
+      {
+       "cle": "HAYETT",
+       "libelle": "HAYETT",
+       "company_id": 17,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "83062854",
+        "vie": "83062854"
+       }
+      },
+      {
+       "cle": "GAT VIE",
+       "libelle": "GAT VIE",
+       "company_id": 19,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "53897856",
+        "vie": "53897856"
+       }
+      },
+      {
+       "cle": "AL BARAKA",
+       "libelle": "EL AMANA TAK.",
+       "company_id": 23,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "20750",
+        "auto": "27081381",
+        "incendie": "1550294",
+        "risques_divers": "2675495",
+        "sante": "5189431",
+        "total_directes": "47158841",
+        "transport": "1902779",
+        "vie": "8738711"
+       }
+      },
+      {
+       "cle": "AT TAKAFULIA",
+       "libelle": "AT- TAKAFULIA",
+       "company_id": 24,
+       "deduite": false,
+       "valeurs": {
+        "auto": "25838722",
+        "incendie": "1411994",
+        "risques_divers": "1568668",
+        "sante": "1877613",
+        "total_directes": "38307232",
+        "transport": "1507330",
+        "vie": "6102905"
+       }
+      },
+      {
+       "cle": "COTUNACE",
+       "libelle": "COTUNACE",
+       "company_id": 25,
+       "deduite": false,
+       "valeurs": {
+        "credit": "13805711",
+        "total_directes": "13805711"
+       }
+      },
+      {
+       "cle": "LLOYD VIE",
+       "libelle": "LLOYD VIE",
+       "company_id": 20,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "8421566",
+        "vie": "8421566"
+       }
+      }
+     ],
+     "notes": [
+      "LLOYD VIE : valeur imprimée 4 065 en « accidents_travail » écartée (contredit la ligne et la colonne)"
+     ]
+    },
+    {
+     "annee": 2023,
+     "url": "https://www.ftusanet.org/wp-content/uploads/2026/03/Rapport-annuel-2023.pdf",
+     "page": 79,
+     "rapport_annee": 2023,
+     "total": {
+      "agricole": "11172252",
+      "auto": "1405827218",
+      "credit": "19478760",
+      "incendie": "191210749",
+      "risques_divers": "210695895",
+      "sante": "529646679",
+      "total_directes": "3428948423",
+      "transport": "105898481",
+      "vie": "955018389"
+     },
+     "societes": [
+      {
+       "cle": "STAR",
+       "libelle": "STAR",
+       "company_id": 5,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1562346",
+        "auto": "193659320",
+        "incendie": "13083363",
+        "risques_divers": "15959827",
+        "sante": "106516130",
+        "total_directes": "387091666",
+        "transport": "13716935",
+        "vie": "42593745"
+       }
+      },
+      {
+       "cle": "GAT",
+       "libelle": "GAT",
+       "company_id": 10,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "261425",
+        "auto": "140632557",
+        "incendie": "18659548",
+        "risques_divers": "14758463",
+        "sante": "64411310",
+        "total_directes": "260973578",
+        "transport": "17597701",
+        "vie": "4652574"
+       }
+      },
+      {
+       "cle": "COMAR",
+       "libelle": "COMAR",
+       "company_id": 11,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1123413",
+        "auto": "141539341",
+        "credit": "107782",
+        "incendie": "28751642",
+        "risques_divers": "21880101",
+        "sante": "48602290",
+        "total_directes": "259563554",
+        "transport": "10258516",
+        "vie": "7300469"
+       }
+      },
+      {
+       "cle": "MAGHREBIA",
+       "libelle": "MAGHREBIA",
+       "company_id": 2,
+       "deduite": false,
+       "valeurs": {
+        "auto": "88044587",
+        "incendie": "31033611",
+        "risques_divers": "20159492",
+        "sante": "104323993",
+        "total_directes": "248622862",
+        "transport": "5061179",
+        "vie": "0"
+       }
+      },
+      {
+       "cle": "BIAT",
+       "libelle": "ASS. BIAT",
+       "company_id": 9,
+       "deduite": false,
+       "valeurs": {
+        "auto": "36794698",
+        "incendie": "17623793",
+        "risques_divers": "12196574",
+        "sante": "22548284",
+        "total_directes": "243643350",
+        "transport": "8222400",
+        "vie": "146257601"
+       }
+      },
+      {
+       "cle": "ASTREE",
+       "libelle": "ASTREE",
+       "company_id": 1,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "640298",
+        "auto": "80528677",
+        "credit": "2458327",
+        "incendie": "21524097",
+        "risques_divers": "15684735",
+        "sante": "32043248",
+        "total_directes": "237561215",
+        "transport": "13634640",
+        "vie": "71047193"
+       }
+      },
+      {
+       "cle": "LLOYD TUNISIEN",
+       "libelle": "LLOYD",
+       "company_id": 12,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "3724520",
+        "auto": "101741945",
+        "incendie": "21303843",
+        "risques_divers": "31278567",
+        "sante": "26565475",
+        "total_directes": "195959039",
+        "transport": "8987373",
+        "vie": "2357316"
+       }
+      },
+      {
+       "cle": "MAE",
+       "libelle": "MAE",
+       "company_id": 14,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "2202",
+        "auto": "158545631",
+        "incendie": "348768",
+        "risques_divers": "7578793",
+        "sante": "3781153",
+        "total_directes": "190116248",
+        "transport": "3264905",
+        "vie": "16594796"
+       }
+      },
+      {
+       "cle": "CTAMA",
+       "libelle": "G. CTAMA",
+       "company_id": 13,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "3808683",
+        "auto": "141674512",
+        "incendie": "1767130",
+        "risques_divers": "9709703",
+        "sante": "12945043",
+        "total_directes": "187479067",
+        "transport": "1078244",
+        "vie": "16495752"
+       }
+      },
+      {
+       "cle": "BH",
+       "libelle": "BH ASSURANCES",
+       "company_id": 4,
+       "deduite": false,
+       "valeurs": {
+        "auto": "36711282",
+        "incendie": "9468967",
+        "risques_divers": "6247887",
+        "sante": "44798287",
+        "total_directes": "175737001",
+        "transport": "5111402",
+        "vie": "73399176"
+       }
+      },
+      {
+       "cle": "BNA",
+       "libelle": "AMI",
+       "company_id": 8,
+       "deduite": false,
+       "valeurs": {
+        "auto": "132724897",
+        "incendie": "1759921",
+        "risques_divers": "2076538",
+        "sante": "6781912",
+        "total_directes": "167680984",
+        "transport": "2479999",
+        "vie": "21857717"
+       }
+      },
+      {
+       "cle": "CARTE",
+       "libelle": "CARTE",
+       "company_id": 15,
+       "deduite": false,
+       "valeurs": {
+        "auto": "40464909",
+        "credit": "4089434",
+        "incendie": "17905620",
+        "risques_divers": "41897698",
+        "sante": "42037040",
+        "total_directes": "157194840",
+        "transport": "10800139",
+        "vie": "0"
+       }
+      },
+      {
+       "cle": "ATTIJARI",
+       "libelle": "ATTIJARI ASSI.",
+       "company_id": 16,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "133936267",
+        "vie": "133936267"
+       }
+      },
+      {
+       "cle": "MAGHREBIA VIE",
+       "libelle": "MAGHREBIA VIE",
+       "company_id": 7,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "111592669",
+        "vie": "111592669"
+       }
+      },
+      {
+       "cle": "ZITOUNA TAKAFUL",
+       "libelle": "ZITOUNA TAK.",
+       "company_id": 22,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "12435",
+        "auto": "54353439",
+        "incendie": "3524712",
+        "risques_divers": "6692347",
+        "sante": "5704037",
+        "total_directes": "103291139",
+        "transport": "2323584",
+        "vie": "30680585"
+       }
+      },
+      {
+       "cle": "HAYETT",
+       "libelle": "HAYETT",
+       "company_id": 17,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "94739323",
+        "vie": "94739323"
+       }
+      },
+      {
+       "cle": "CARTE VIE",
+       "libelle": "CARTE VIE",
+       "company_id": 18,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "90815718",
+        "vie": "90815718"
+       }
+      },
+      {
+       "cle": "GAT VIE",
+       "libelle": "GAT VIE",
+       "company_id": 19,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "58703594",
+        "vie": "58703594"
+       }
+      },
+      {
+       "cle": "AT TAKAFULIA",
+       "libelle": "AT- TAKAFULIA",
+       "company_id": 24,
+       "deduite": false,
+       "valeurs": {
+        "auto": "29020769",
+        "incendie": "2250868",
+        "risques_divers": "1634748",
+        "sante": "3923637",
+        "total_directes": "50846770",
+        "transport": "1651821",
+        "vie": "12364927"
+       }
+      },
+      {
+       "cle": "AL BARAKA",
+       "libelle": "EL AMANA TAK.",
+       "company_id": 23,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "36930",
+        "auto": "29390654",
+        "incendie": "2204866",
+        "risques_divers": "2940422",
+        "sante": "4664840",
+        "total_directes": "50207415",
+        "transport": "1709643",
+        "vie": "9260060"
+       }
+      },
+      {
+       "cle": "COTUNACE",
+       "libelle": "COTUNACE",
+       "company_id": 25,
+       "deduite": false,
+       "valeurs": {
+        "credit": "12823217",
+        "total_directes": "12823217"
+       }
+      },
+      {
+       "cle": "LLOYD VIE",
+       "libelle": "LLOYD VIE",
+       "company_id": 20,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "10368381",
+        "vie": "10368381"
+       }
+      },
+      {
+       "cle": "UIB",
+       "libelle": "UIB ASSURANCES",
+       "company_id": 21,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "526",
+        "vie": "526"
+       }
+      }
+     ],
+     "notes": []
+    },
+    {
+     "annee": 2024,
+     "url": "https://www.ftusanet.org/wp-content/uploads/2026/01/Rapport-FTUSA2024-version-finale.pdf",
+     "page": 82,
+     "rapport_annee": 2024,
+     "total": {
+      "agricole": "10560162",
+      "auto": "1514266611",
+      "credit": "20176250",
+      "incendie": "204113779",
+      "risques_divers": "213917983",
+      "sante": "580746583",
+      "total_directes": "3804563609",
+      "transport": "112595750",
+      "vie": "1148186491"
+     },
+     "societes": [
+      {
+       "cle": "STAR",
+       "libelle": "STAR",
+       "company_id": 5,
+       "deduite": true,
+       "valeurs": {
+        "agricole": "2567964",
+        "auto": "197006533",
+        "incendie": "14675703",
+        "risques_divers": "20146244",
+        "sante": "126611436",
+        "total_directes": "429927672",
+        "transport": "14485340",
+        "vie": "54434452"
+       }
+      },
+      {
+       "cle": "BIAT",
+       "libelle": "ASS. BIAT",
+       "company_id": 9,
+       "deduite": false,
+       "valeurs": {
+        "auto": "39404020",
+        "incendie": "17575423",
+        "risques_divers": "16597060",
+        "sante": "27297814",
+        "total_directes": "279570917",
+        "transport": "9865764",
+        "vie": "168830836"
+       }
+      },
+      {
+       "cle": "COMAR",
+       "libelle": "COMAR",
+       "company_id": 11,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1324538",
+        "auto": "141353554",
+        "credit": "112028",
+        "incendie": "30705339",
+        "risques_divers": "22242298",
+        "sante": "55516211",
+        "total_directes": "268896419",
+        "transport": "9696934",
+        "vie": "7945517"
+       }
+      },
+      {
+       "cle": "MAGHREBIA",
+       "libelle": "MAGHREBIA",
+       "company_id": 2,
+       "deduite": false,
+       "valeurs": {
+        "auto": "96424553",
+        "incendie": "30696020",
+        "risques_divers": "21964558",
+        "sante": "113430581",
+        "total_directes": "267543468",
+        "transport": "5027756"
+       }
+      },
+      {
+       "cle": "GAT",
+       "libelle": "GAT",
+       "company_id": 10,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "345996",
+        "auto": "153615125",
+        "incendie": "17794831",
+        "risques_divers": "15666555",
+        "sante": "50574988",
+        "total_directes": "256960889",
+        "transport": "16000764",
+        "vie": "2962630"
+       }
+      },
+      {
+       "cle": "ASTREE",
+       "libelle": "ASTREE",
+       "company_id": 1,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "797045",
+        "auto": "84922674",
+        "credit": "2298389",
+        "incendie": "25070215",
+        "risques_divers": "14968963",
+        "sante": "34503323",
+        "total_directes": "251790427",
+        "transport": "12034945",
+        "vie": "77194873"
+       }
+      },
+      {
+       "cle": "LLOYD TUNISIEN",
+       "libelle": "LLOYD",
+       "company_id": 12,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "2046541",
+        "auto": "120014226",
+        "incendie": "18609760",
+        "risques_divers": "31574311",
+        "sante": "28146459",
+        "total_directes": "215863166",
+        "transport": "13008091",
+        "vie": "2463778"
+       }
+      },
+      {
+       "cle": "MAE",
+       "libelle": "MAE",
+       "company_id": 14,
+       "deduite": false,
+       "valeurs": {
+        "auto": "174326957",
+        "incendie": "1336794",
+        "risques_divers": "8062863",
+        "sante": "4146405",
+        "total_directes": "208730781",
+        "transport": "3823105",
+        "vie": "17034657"
+       }
+      },
+      {
+       "cle": "CTAMA",
+       "libelle": "G. CTAMA",
+       "company_id": 13,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "3450354",
+        "auto": "150627691",
+        "incendie": "1867033",
+        "risques_divers": "11643344",
+        "sante": "22740600",
+        "total_directes": "206920065",
+        "transport": "456339",
+        "vie": "16134704"
+       }
+      },
+      {
+       "cle": "BH",
+       "libelle": "BH ASSURANCES",
+       "company_id": 4,
+       "deduite": false,
+       "valeurs": {
+        "auto": "41793000",
+        "incendie": "9333998",
+        "risques_divers": "7577079",
+        "sante": "45326470",
+        "total_directes": "198702946",
+        "transport": "6020490",
+        "vie": "88651909"
+       }
+      },
+      {
+       "cle": "BNA",
+       "libelle": "BNA ASS.",
+       "company_id": 8,
+       "deduite": false,
+       "valeurs": {
+        "auto": "132054742",
+        "incendie": "2928203",
+        "risques_divers": "1654038",
+        "sante": "7698460",
+        "total_directes": "174131449",
+        "transport": "2328214",
+        "vie": "27467792"
+       }
+      },
+      {
+       "cle": "CARTE",
+       "libelle": "CARTE",
+       "company_id": 15,
+       "deduite": false,
+       "valeurs": {
+        "auto": "49826274",
+        "credit": "4337589",
+        "incendie": "24376080",
+        "risques_divers": "30437419",
+        "sante": "46942040",
+        "total_directes": "169830283",
+        "transport": "13910881"
+       }
+      },
+      {
+       "cle": "ATTIJARI",
+       "libelle": "ATTIJARI ASSI.",
+       "company_id": 16,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "142364241",
+        "vie": "142364241"
+       }
+      },
+      {
+       "cle": "MAGHREBIA VIE",
+       "libelle": "MAGHREBIA VIE",
+       "company_id": 7,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "128371243",
+        "vie": "128371243"
+       }
+      },
+      {
+       "cle": "ZITOUNA TAKAFUL",
+       "libelle": "ZITOUNA TAK.",
+       "company_id": 22,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "24905",
+        "auto": "67352465",
+        "incendie": "4506771",
+        "risques_divers": "7463758",
+        "sante": "9365190",
+        "total_directes": "125945498",
+        "transport": "2335689",
+        "vie": "34896720"
+       }
+      },
+      {
+       "cle": "HAYETT",
+       "libelle": "HAYETT",
+       "company_id": 17,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "112349958",
+        "vie": "112349958"
+       }
+      },
+      {
+       "cle": "CARTE VIE",
+       "libelle": "CARTE VIE",
+       "company_id": 18,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "92326571",
+        "vie": "92326571"
+       }
+      },
+      {
+       "cle": "GAT VIE",
+       "libelle": "GAT VIE",
+       "company_id": 19,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "72354649",
+        "vie": "72354649"
+       }
+      },
+      {
+       "cle": "AT TAKAFULIA",
+       "libelle": "AT-TAKAFULIA",
+       "company_id": 24,
+       "deduite": false,
+       "valeurs": {
+        "auto": "30664060",
+        "incendie": "1932244",
+        "risques_divers": "1891440",
+        "sante": "4167130",
+        "total_directes": "69021985",
+        "transport": "1655611",
+        "vie": "28711500"
+       }
+      },
+      {
+       "cle": "AL BARAKA",
+       "libelle": "EL AMANA TAK.",
+       "company_id": 23,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "2819",
+        "auto": "34880737",
+        "incendie": "2705365",
+        "risques_divers": "2028053",
+        "sante": "4279476",
+        "total_directes": "57733324",
+        "transport": "1945827",
+        "vie": "11891047"
+       }
+      },
+      {
+       "cle": "UIB",
+       "libelle": "UIB ASS.",
+       "company_id": 21,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "39016229",
+        "vie": "39016229"
+       }
+      },
+      {
+       "cle": "LLOYD VIE",
+       "libelle": "LLOYD VIE",
+       "company_id": 20,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "22783185",
+        "vie": "22783185"
+       }
+      },
+      {
+       "cle": "COTUNACE",
+       "libelle": "COTUNACE",
+       "company_id": 25,
+       "deduite": false,
+       "valeurs": {
+        "credit": "13428244",
+        "total_directes": "13428244"
+       }
+      }
+     ],
+     "notes": [
+      "LLOYD VIE : valeur imprimée 4 065 en « accidents_travail » écartée (contredit la ligne et la colonne)",
+      "STAR : ligne mal imprimée, reconstituée par différence avec la ligne TOTAL (total des affaires directes vérifié : 429 927 672)"
+     ]
+    },
+    {
+     "annee": 2025,
+     "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+     "page": 82,
+     "rapport_annee": 2025,
+     "total": {
+      "agricole": "15590133",
+      "auto": "1658817913",
+      "credit": "22524699",
+      "incendie": "222271240",
+      "risques_divers": "218351415",
+      "sante": "640961998",
+      "total_directes": "4223766653",
+      "transport": "108789958",
+      "vie": "1336459297"
+     },
+     "societes": [
+      {
+       "cle": "STAR",
+       "libelle": "STAR",
+       "company_id": 5,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "2727112",
+        "auto": "221060965",
+        "incendie": "14465236",
+        "risques_divers": "24947554",
+        "sante": "136846427",
+        "total_directes": "480546460",
+        "transport": "14690371",
+        "vie": "65808795"
+       }
+      },
+      {
+       "cle": "BIAT",
+       "libelle": "ASS. BIAT",
+       "company_id": 9,
+       "deduite": false,
+       "valeurs": {
+        "auto": "45443989",
+        "incendie": "13743491",
+        "risques_divers": "11790552",
+        "sante": "31756306",
+        "total_directes": "315689326",
+        "transport": "4538827",
+        "vie": "208416161"
+       }
+      },
+      {
+       "cle": "MAGHREBIA",
+       "libelle": "MAGHREBIA",
+       "company_id": 2,
+       "deduite": false,
+       "valeurs": {
+        "auto": "105933246",
+        "incendie": "34178481",
+        "risques_divers": "23316100",
+        "sante": "125487991",
+        "total_directes": "292725875",
+        "transport": "3810057"
+       }
+      },
+      {
+       "cle": "GAT",
+       "libelle": "GAT",
+       "company_id": 10,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "381028",
+        "auto": "169453611",
+        "incendie": "18602149",
+        "risques_divers": "16719104",
+        "sante": "61521284",
+        "total_directes": "285808373",
+        "transport": "15333581",
+        "vie": "3797616"
+       }
+      },
+      {
+       "cle": "COMAR",
+       "libelle": "COMAR",
+       "company_id": 11,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "1039872",
+        "auto": "147424213",
+        "credit": "116367",
+        "incendie": "29520282",
+        "risques_divers": "23829168",
+        "sante": "61201635",
+        "total_directes": "281841747",
+        "transport": "9798500",
+        "vie": "8911710"
+       }
+      },
+      {
+       "cle": "ASTREE",
+       "libelle": "ASTREE",
+       "company_id": 1,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "638882",
+        "auto": "89234570",
+        "credit": "2292720",
+        "incendie": "26285625",
+        "risques_divers": "16163914",
+        "sante": "39904060",
+        "total_directes": "275035229",
+        "transport": "13738309",
+        "vie": "86777149"
+       }
+      },
+      {
+       "cle": "LLOYD TUNISIEN",
+       "libelle": "LLOYD",
+       "company_id": 12,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "3363803",
+        "auto": "138386638",
+        "incendie": "25680423",
+        "risques_divers": "32556194",
+        "sante": "32697601",
+        "total_directes": "246564945",
+        "transport": "10890526",
+        "vie": "2989760"
+       }
+      },
+      {
+       "cle": "CTAMA",
+       "libelle": "G/CTAMA",
+       "company_id": 13,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "7357941",
+        "auto": "178258372",
+        "incendie": "1612671",
+        "risques_divers": "4314773",
+        "sante": "24717217",
+        "total_directes": "233843649",
+        "transport": "1531865",
+        "vie": "16050810"
+       }
+      },
+      {
+       "cle": "MAE",
+       "libelle": "MAE",
+       "company_id": 14,
+       "deduite": false,
+       "valeurs": {
+        "auto": "178711077",
+        "incendie": "1605119",
+        "risques_divers": "9495548",
+        "sante": "4561191",
+        "total_directes": "215198555",
+        "transport": "3664168",
+        "vie": "17161452"
+       }
+      },
+      {
+       "cle": "BH",
+       "libelle": "BH ASSURANCES",
+       "company_id": 4,
+       "deduite": false,
+       "valeurs": {
+        "auto": "49985123",
+        "incendie": "13818565",
+        "risques_divers": "7901700",
+        "sante": "41625814",
+        "total_directes": "207584080",
+        "transport": "6019346",
+        "vie": "88233532"
+       }
+      },
+      {
+       "cle": "BNA",
+       "libelle": "BNA ASS.",
+       "company_id": 8,
+       "deduite": false,
+       "valeurs": {
+        "auto": "131084195",
+        "incendie": "2941292",
+        "risques_divers": "2858042",
+        "sante": "6694891",
+        "total_directes": "189779811",
+        "transport": "2438803",
+        "vie": "43762588"
+       }
+      },
+      {
+       "cle": "CARTE",
+       "libelle": "CARTE",
+       "company_id": 15,
+       "deduite": false,
+       "valeurs": {
+        "auto": "54677500",
+        "credit": "5535929",
+        "incendie": "28334543",
+        "risques_divers": "30425540",
+        "sante": "52329005",
+        "total_directes": "187867546",
+        "transport": "16565029",
+        "vie": "0"
+       }
+      },
+      {
+       "cle": "ATTIJARI",
+       "libelle": "ATTIJARI ASSI.",
+       "company_id": 16,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "168582816",
+        "vie": "168582816"
+       }
+      },
+      {
+       "cle": "ZITOUNA TAKAFUL",
+       "libelle": "ZITOUNA TAK.",
+       "company_id": 22,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "24915",
+        "auto": "68646707",
+        "incendie": "4684739",
+        "risques_divers": "8406181",
+        "sante": "10948345",
+        "total_directes": "157019511",
+        "transport": "2613862",
+        "vie": "61694762"
+       }
+      },
+      {
+       "cle": "MAGHREBIA VIE",
+       "libelle": "MAGHREBIA VIE",
+       "company_id": 7,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "143039441",
+        "vie": "143039441"
+       }
+      },
+      {
+       "cle": "HAYETT",
+       "libelle": "HAYETT",
+       "company_id": 17,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "134206304",
+        "vie": "134206304"
+       }
+      },
+      {
+       "cle": "CARTE VIE",
+       "libelle": "CARTE VIE",
+       "company_id": 18,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "101619682",
+        "vie": "101619682"
+       }
+      },
+      {
+       "cle": "GAT VIE",
+       "libelle": "GAT VIE",
+       "company_id": 19,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "89649225",
+        "vie": "89649225"
+       }
+      },
+      {
+       "cle": "AL BARAKA",
+       "libelle": "AL BARAKA ASS.",
+       "company_id": 23,
+       "deduite": false,
+       "valeurs": {
+        "agricole": "56580",
+        "auto": "45230269",
+        "incendie": "4673745",
+        "risques_divers": "3548044",
+        "sante": "5911282",
+        "total_directes": "76159207",
+        "transport": "1884970",
+        "vie": "14854317"
+       }
+      },
+      {
+       "cle": "AT TAKAFULIA",
+       "libelle": "AT-TAKAFULIA",
+       "company_id": 24,
+       "deduite": false,
+       "valeurs": {
+        "auto": "35287438",
+        "incendie": "2124879",
+        "risques_divers": "2079001",
+        "sante": "4758949",
+        "total_directes": "74837269",
+        "transport": "1271744",
+        "vie": "29315258"
+       }
+      },
+      {
+       "cle": "LLOYD VIE",
+       "libelle": "LLOYD VIE",
+       "company_id": 20,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "41165714",
+        "vie": "41165714"
+       }
+      },
+      {
+       "cle": "COTUNACE",
+       "libelle": "COTUNACE",
+       "company_id": 25,
+       "deduite": false,
+       "valeurs": {
+        "credit": "14579683",
+        "total_directes": "14579683"
+       }
+      },
+      {
+       "cle": "UIB",
+       "libelle": "UIB ASS.",
+       "company_id": 21,
+       "deduite": false,
+       "valeurs": {
+        "total_directes": "10422205",
+        "vie": "10422205"
+       }
+      }
+     ],
+     "notes": []
+    }
+   ],
+   "non_lus": [
+    {
+     "annee": 2005,
+     "motif": "annexe par branche introuvable"
+    },
+    {
+     "annee": 2006,
+     "motif": "colonnes non alignées sur l'en-tête"
+    },
+    {
+     "annee": 2007,
+     "motif": "colonnes non alignées sur l'en-tête"
+    },
+    {
+     "annee": 2009,
+     "motif": "ligne TOTAL illisible"
+    },
+    {
+     "annee": 2011,
+     "motif": "rapport annuel de la FTUSA sans cette annexe ou introuvable"
+    },
+    {
+     "annee": 2014,
+     "motif": "lignes non contrôlées : ZITOUNA.TAK, EL AMANA.TAK"
+    },
+    {
+     "annee": 2017,
+     "motif": "rapport annuel de la FTUSA sans cette annexe ou introuvable"
+    },
+    {
+     "annee": 2018,
+     "motif": "annexe par branche introuvable"
+    }
+   ]
+  }
  }
 }

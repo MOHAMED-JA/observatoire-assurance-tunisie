@@ -979,11 +979,21 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-10T22:16:28Z",
-  "dernier_succes": "2026-12-10T22:16:28Z",
+  "derniere_verification": "2026-12-11T06:36:04Z",
+  "dernier_succes": "2026-12-11T06:36:04Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-11T06:35:36Z",
+    "succes",
+    2275
+   ],
+   [
+    "2026-12-11T06:34:36Z",
+    "succes",
+    2275
+   ],
    [
     "2026-12-10T22:16:06Z",
     "succes",
