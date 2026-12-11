@@ -722,3 +722,81 @@ table `FORMER_NAMES` (`collector/oat/referentiel.py`) et journalisé dans `audit
   extraits automatiquement : ils servent au recoupement manuel.
 - **Reportés** : les autres pages CGA (`id=58`, `61`, `116–120`, `199–202`) et les états financiers chiffrés.
   Les rapports annuels CMF (S8) et CGA (S15) sont suivis depuis le 07/12/2026.
+
+## Lot 5 — Sources à vérifier avant tout développement (vérification du 11/12/2026)
+
+Vérification seulement : rien n'est collecté ni affiché, aucun compte n'est créé. Les sites ci-dessous sont **inaccessibles
+depuis l'environnement de développement** : le pare-feu refuse acaps.ma, onsr.nat.tn, meteo.tn, emdat.be,
+faolex.fao.org et catalog.data.gov.tn. Pour chaque thème, on a donc vérifié deux choses : le texte intégral des
+34 rapports CGA et FTUSA déjà collectés (recherche plein texte du site) et les adresses officielles trouvées par
+recherche web. Statuts : ✅ vérifié dans un document déjà collecté · 🔎 adresse officielle trouvée, contenu à ouvrir ·
+⛔ obstacle (compte, licence) · ❌ aucune source trouvée.
+
+### Takaful ✅ (déjà présent dans les données)
+- **Cadre légal** : loi n° 2014-47 du 24 juillet 2014, qui insère dans le Code des assurances le titre 7
+  « assurance Takaful » (articles 201 à 217). Référence citée dans la partie réglementaire des rapports FTUSA
+  (exemple : FTUSA 2024, page 16).
+- **Compagnies** : la CGA indique que trois compagnies sont spécialisées en assurance Takaful : Zitouna Takaful,
+  El Amana Takaful (devenue Al Baraka) et Assurances Attakafulia (CGA 2020 p. 25 et suivants ; CGA 2024 p. 25).
+  Le mot « takaful » apparaît dans les rapports CGA de 2012 à 2024 et FTUSA de 2012 à 2025.
+- **Chiffres** : ces compagnies figurent ligne par ligne dans le classement FTUSA du chiffre d'affaires. On y lit
+  par exemple Zitouna Takaful, At-Takafulia et El Amana Takaful (FTUSA 2024, page 34). Tunis Re publie en plus son
+  activité **Retakaful** : 26,500 MD en 2024, 21,539 MD en 2023 et 17,837 MD en 2022 (FTUSA 2024, page 32).
+- **Conclusion** : un sous-total « Takaful » peut être calculé à partir des lignes déjà collectées, avec la mention
+  « calculé ». Aucune nouvelle source n'est nécessaire. Reste à vérifier avant tout développement : un tableau
+  Takaful officiel publié par la CGA, pour contrôler cette somme.
+
+### Micro-assurance ❌ (pas de données publiques trouvées)
+- Les rapports CGA 2014 et 2015 citent seulement « le développement de la micro-assurance » parmi les axes
+  stratégiques. Ils ne donnent ni chiffre, ni produit, ni texte.
+- Aucun texte propre à la micro-assurance n'a été trouvé (recherche JORT / ministère des Finances). Les textes trouvés
+  concernent la **micro-finance**, contrôlée par l'ACMF, par exemple l'arrêté de décembre 2025 sur le plafond des taux.
+- **Conclusion** : rien à afficher. À revoir seulement si la CGA ou la FTUSA publie un tableau dédié.
+
+### Sinistralité routière (ONSR) 🔎 + ✅ (reprise dans la FTUSA)
+- Les rapports **FTUSA 2023 et 2025** reproduisent des statistiques ONSR, avec la mention « Source : ONSR » :
+  tués par mois, tués par gouvernorat (FTUSA 2025, page 47). Le rapport CGA 2021 en cite aussi une.
+- Site officiel : www.onsr.nat.tn (Observatoire national de la sécurité routière, ministère de l'Intérieur).
+  Le contenu n'a pas pu être ouvert d'ici. La presse (La Presse, Business News) reprend ses bilans annuels : 5 687
+  accidents en 2024, par exemple. Une page de presse n'est cependant pas une source primaire.
+- **À vérifier sur place** : existence d'un tableau téléchargeable par année et par gouvernorat, et conditions de
+  réutilisation. En attendant, la seule source primaire lisible est le graphique ONSR reproduit dans le PDF FTUSA.
+  C'est un graphique avec des étiquettes, pas un tableau : sa lecture devra être contrôlée à la main.
+
+### Risques climatiques 🔎 ⛔
+- **Fonds d'indemnisation des dommages agricoles dus aux calamités naturelles** :
+  - créé par la loi n° 2017-66 du 18 décembre 2017 (loi de finances 2018, article 17) ;
+  - textes d'application : décrets gouvernementaux n° 2018-821 et 2018-822 du 9 octobre 2018 (références FAOLEX
+    tun208175 et tun208176), à relire sur le JORT ;
+  - les rapports FTUSA (2018 à 2025) le citent dans leur partie réglementaire ; la FTUSA 2009 citait déjà l'ancien
+    Fonds de mutualité (loi n° 86-106) ;
+  - aucun bilan chiffré public des indemnisations n'a été trouvé.
+- Les pages « catastrophes naturelles » des rapports CGA (2014 à 2024) portent sur le **monde** : pertes
+  économiques et assurées, d'après Swiss Re. Elles ne contiennent aucune donnée tunisienne.
+- Presse 2026 : une feuille de route 2026-2030 annonce un régime national de couverture des catastrophes
+  naturelles. Il s'agit d'un projet, sans texte publié trouvé.
+- Données d'aléas :
+  - INM (www.meteo.tn) : pas de série ouverte confirmée ;
+  - EM-DAT ⛔ : la base demande l'**inscription d'un compte** pour télécharger. Elle est donc exclue sans l'accord
+    du propriétaire du projet, selon la règle « aucun compte ».
+- **Conclusion** : pas de série tunisienne publique et réutilisable confirmée. Rien n'est développé.
+
+### Comparaison avec le Maroc 🔎 + ✅ (comparaisons déjà présentes dans la CGA)
+- Les rapports CGA (2008, puis 2012 à 2024) contiennent des **comparaisons internationales** où figure le Maroc :
+  - part du marché mondial (0,08 % pour le Maroc contre 0,02 % pour la Tunisie, CGA 2023 p. 23) ;
+  - part de la vie et de la non-vie par pays (CGA 2023 p. 16).
+  Ces chiffres sont repris de Swiss Re (sigma) par la CGA. Ils sont donc citables avec la mention « CGA, d'après Swiss Re ».
+- Source primaire marocaine : **ACAPS**, l'Autorité de contrôle des assurances et de la prévoyance sociale. Elle publie
+  en PDF un rapport sur le secteur (2024) et des statistiques annuelles (2025) sur acaps.ma. La presse marocaine
+  donne 63,2 milliards de dirhams de primes émises en 2025, mais ce chiffre reste à contrôler dans le PDF ACAPS.
+- **Points à trancher avant tout développement** :
+  1. la devise (dirham contre dinar) : il faudrait un taux de change officiel, par exemple celui de la BCT, ou ne
+     comparer que des ratios (pénétration, densité, part vie) ;
+  2. le périmètre : primes émises, ou chiffre d'affaires avec acceptations et Takaful ; les chiffres marocains
+     varient selon la mesure retenue (63,1, 63,2 ou 67,6 milliards de dirhams) ;
+  3. les conditions de réutilisation des publications ACAPS : non vérifiées.
+
+### Pour aller plus loin
+Pour ouvrir ces sources depuis l'environnement automatisé, il faudrait autoriser les hôtes acaps.ma et www.acaps.ma,
+www.onsr.nat.tn et www.meteo.tn. C'est gratuit et ne demande aucun compte. Seule EM-DAT demanderait une inscription :
+elle reste exclue.
