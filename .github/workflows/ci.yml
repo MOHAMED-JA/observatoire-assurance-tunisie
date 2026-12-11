@@ -29,6 +29,9 @@ jobs:
         run: mypy oat
       - name: Tests (couverture minimale 80 %)
         run: pytest -q
+      - name: Tests de la traduction automatique (sans modèle)
+        working-directory: tools/traduction
+        run: ruff check --line-length 120 . && python -m pytest -q -p no:cacheprovider --no-cov test_traduire.py
 
   site:
     runs-on: ubuntu-latest

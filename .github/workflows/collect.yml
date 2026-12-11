@@ -18,7 +18,7 @@ concurrency:
 jobs:
   collecte:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -69,11 +69,39 @@ jobs:
           npm ci --no-audit --no-fund
           node build-index.mjs
 
+      - name: Modèles de traduction FR↔AR (OPUS-MT, Helsinki-NLP, Apache 2.0), gardés en cache
+        uses: actions/cache@v4
+        with:
+          path: tools/traduction/models
+          key: opus-mt-fr-ar-ct2-int8-v1
+      - name: Traduction automatique des textes publiés dans une seule langue
+        continue-on-error: true   # un échec ici ne doit pas empêcher d'enregistrer les données collectées
+        timeout-minutes: 30
+        working-directory: tools/traduction
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+          for d in fr-ar ar-fr; do
+            if [ ! -f "models/opus-mt-$d/model.bin" ]; then
+              # conversion unique des poids officiels vers CTranslate2 (int8), puis mise en cache
+              .venv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+              .venv/bin/pip install -q "transformers==5.27.0"
+              mkdir -p "hf/$d"
+              for f in config.json generation_config.json source.spm target.spm tokenizer_config.json vocab.json pytorch_model.bin; do
+                curl -sSfL --retry 3 -o "hf/$d/$f" "https://huggingface.co/Helsinki-NLP/opus-mt-$d/resolve/main/$f"
+              done
+              .venv/bin/ct2-transformers-converter --model "hf/$d" --output_dir "models/opus-mt-$d" \
+                --quantization int8 --copy_files source.spm target.spm --force
+              rm -rf "hf/$d"
+            fi
+          done
+          .venv/bin/python traduire.py --site ../../web/public --data ../../data/public --models models --minutes 20
+
       - name: Enregistrer les données
         run: |
           git config user.name "observatoire-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ web/public/textes/ web/public/rapports/ web/public/semantique/
+          git add data/ web/public/textes/ web/public/rapports/ web/public/semantique/ web/public/traductions/
           if git diff --cached --quiet; then
             echo "Aucune donnée nouvelle."
           else

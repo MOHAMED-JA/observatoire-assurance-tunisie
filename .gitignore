@@ -11,3 +11,8 @@ node_modules/
 .env*
 # modèle de plongements (≈ 118 Mo) : téléchargé à la demande, jamais versionné
 tools/semantique/models/
+
+# modèles de traduction (≈ 160 Mo) : convertis par la CI, jamais versionnés
+tools/traduction/models/
+tools/traduction/hf/
+tools/traduction/.venv/

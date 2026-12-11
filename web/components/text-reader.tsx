@@ -1,11 +1,12 @@
 "use client";
 
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronDown, ChevronUp, Hash, Link2, ListTree, Search, X } from "lucide-react";
+import { Bot, ChevronDown, ChevronUp, Hash, Link2, ListTree, Search, X } from "lucide-react";
 import type { Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { blockAnchor, blockMatches, findRanges, foldWithMap, queryTerms, splitRanges, type Folded } from "@/lib/reglementation";
-import type { RegBlock, RegDocument } from "@/lib/types";
+import type { MachineTranslation, RegBlock, RegDocument } from "@/lib/types";
+import { getLot3Dict } from "@/lib/i18n-lot3";
 import { cn } from "@/lib/utils";
 import { segmentClass, useSlidingPill } from "./ui/sliding";
 
@@ -37,11 +38,17 @@ const Highlighted = memo(function Highlighted({ text, ranges, first, current }: 
   );
 });
 
-export function TextReader({ locale, doc }: { locale: Locale; doc: RegDocument }) {
+const NO_MT: Partial<Record<Lang, MachineTranslation>> = {};
+
+export function TextReader({ locale, doc, machine = NO_MT }: { locale: Locale; doc: RegDocument; machine?: Partial<Record<Lang, MachineTranslation>> }) {
   const d = getDict(locale);
   const r = d.regulation;
-  const available = (["fr", "ar"] as const).filter((l) => doc.versions[l]?.fichier);
-  const [lang, setLang] = useState<Lang>(available.includes(locale) ? locale : (available[0] ?? locale));
+  const mt = getLot3Dict(locale).mt;
+  const available = (["fr", "ar"] as const).filter((l) => doc.versions[l]?.fichier || machine[l]);
+  const official = (["fr", "ar"] as const).filter((l) => doc.versions[l]?.fichier);
+  // langue d'affichage : le texte officiel d'abord, la traduction automatique seulement si on la choisit
+  const [lang, setLang] = useState<Lang>(official.includes(locale) ? locale : (official[0] ?? available[0] ?? locale));
+  const auto = !doc.versions[lang]?.fichier ? machine[lang] : undefined;
   const langPill = useSlidingPill(lang);
   const [cache, setCache] = useState<Partial<Record<Lang, RegBlock[] | "error">>>({});
   const [query, setQuery] = useState("");
@@ -56,20 +63,20 @@ export function TextReader({ locale, doc }: { locale: Locale; doc: RegDocument }
   // Langue demandée dans l'adresse (?langue=ar) : lien partagé vers une version précise.
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("langue");
-    if ((p === "fr" || p === "ar") && doc.versions[p]?.fichier) setLang(p);
+    if ((p === "fr" || p === "ar") && (doc.versions[p]?.fichier || machine[p])) setLang(p);
     const q = new URLSearchParams(window.location.search).get("q");
     if (q) setQuery(q);
-  }, [doc]);
+  }, [doc, machine]);
 
   useEffect(() => {
-    const file = doc.versions[lang]?.fichier;
+    const file = doc.versions[lang]?.fichier ?? machine[lang]?.fichier;
     if (!file || cache[lang]) return;
     let alive = true;
     fetch(`${BASE}/${file}`).then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then((j: { blocs: RegBlock[] }) => { if (alive) setCache((c) => ({ ...c, [lang]: j.blocs })); })
       .catch(() => { if (alive) setCache((c) => ({ ...c, [lang]: "error" })); });
     return () => { alive = false; };
-  }, [lang, doc, cache]);
+  }, [lang, doc, cache, machine]);
 
   const raw = cache[lang];
   const blocks = useMemo(() => (Array.isArray(raw) ? prepare(raw) : []), [raw]);
@@ -216,6 +223,7 @@ export function TextReader({ locale, doc }: { locale: Locale; doc: RegDocument }
                   <button key={l} type="button" role="radio" aria-checked={lang === l} onClick={() => setLang(l)} data-testid={`reader-lang-${l}`} data-active={lang === l}
                     className={cn("h-8 rounded-[9px] px-3 text-sm", segmentClass(lang === l, langPill.ready))}>
                     {l === "fr" ? "Français" : "العربية"}
+                    {!doc.versions[l]?.fichier && <Bot size={13} className="ms-1 inline -mt-0.5" aria-label={mt.badge} />}
                   </button>
                 ))}
               </div>
@@ -230,6 +238,16 @@ export function TextReader({ locale, doc }: { locale: Locale; doc: RegDocument }
           </div>
         </div>
 
+        {auto && (
+          <div role="note" data-testid="reader-machine" className="mb-4 space-y-1.5 rounded-2xl border border-[color-mix(in_oklab,var(--accent)_40%,var(--line))] bg-[color-mix(in_oklab,var(--accent)_7%,var(--surface))] p-4 text-sm">
+            <p className="flex items-center gap-2 font-semibold"><Bot size={16} aria-hidden />{mt.badge}</p>
+            <p>{t(mt.banner, { src: mt.langs[lang === "fr" ? "ar" : "fr"], model: auto.modele })}</p>
+            {auto.segments_non_traduits > 0 && <p className="text-ink-2">{t(mt.kept, { n: auto.segments_non_traduits, t: auto.segments })}</p>}
+            {official.length > 0 && (
+              <button type="button" onClick={() => setLang(official[0]!)} className="font-medium text-accent hover:underline cursor-pointer">{mt.official}</button>
+            )}
+          </div>
+        )}
         {raw === "error" ? <p className="text-ink-2">{r.loadError}</p> : !Array.isArray(raw) ? (
           <p className="text-ink-2" aria-busy="true">{r.loading}</p>
         ) : (

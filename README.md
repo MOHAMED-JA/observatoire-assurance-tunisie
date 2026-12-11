@@ -102,6 +102,10 @@ navigateur du visiteur.
 - **Rapport mensuel** (`/rapport-mensuel/`) : page imprimable (marché, sociétés, santé, taux, veille) ;
   le 1er de chaque mois, le flux `rapport-mensuel.yml` l'imprime en PDF (FR et AR) et l'archive sur le site.
 
+- **Traduction automatique FR ↔ AR** (textes réglementaires disponibles dans une seule langue) : modèles libres
+  OPUS-MT exécutés pendant la collecte, nombres recopiés à l'identique, encadré « traduction automatique » ;
+  seul le texte officiel fait foi.
+
 - **Chiffre d'affaires par branche** (page « Marché » et fiche de chaque société) : primes émises en affaires
   directes par branche (automobile, santé, vie, risques divers, incendie, transport, crédit, grêle et bétail,
   accidents du travail), pour tout le secteur ou pour chaque société, de 2006 à 2025 (17 exercices contrôlés).

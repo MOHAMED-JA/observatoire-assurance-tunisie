@@ -541,6 +541,14 @@ Calcul de l'observatoire, **non officiel**, affiché dans Tableaux de bord › S
 - **Simulateur** (calcul non officiel, à titre pédagogique) : base = dernier exercice où les postes PA (primes acquises), CS (charge de sinistres), FG (frais de gestion), RPLAC (revenus des placements) et le rendement des placements du secteur sont publiés (états financiers CMF, somme des sociétés). Placements implicites = RPLAC / rendement. Hypothèses : primes × (1 + croissance) ; sinistres × (1 + croissance) × (1 + inflation) × (1 + choc) ; frais × (1 + frais) ; rendement + TMM × répercussion ; produits des placements = placements × (1 + croissance) × nouveau rendement. Résultat estimé = PA − CS − FG + RPLAC. Valeurs par défaut : croissance moyenne des primes FTUSA sur 3 ans, glissement annuel de l'IPC (INS), TMM inchangé.
 - **Rapport mensuel PDF** : flux `.github/workflows/rapport-mensuel.yml` (1er du mois, 07:41 UTC, ou lancement manuel) ; construit le site, imprime `/fr/rapport-mensuel/` et `/ar/rapport-mensuel/` en A4 avec Chromium (Playwright, gratuit) et publie `rapport-AAAA-MM-fr.pdf` / `-ar.pdf` sous `/rapports-mensuels/`. Contenu repris des données du site, sources citées sur la page.
 
+## Traduction automatique FR ↔ AR des textes réglementaires ✅ (11/12/2026)
+
+- **Modèles** : `Helsinki-NLP/opus-mt-fr-ar` et `Helsinki-NLP/opus-mt-ar-fr` (OPUS-MT, université d'Helsinki, licence Apache 2.0), poids officiels téléchargés sur huggingface.co puis convertis une fois pour CTranslate2 (MIT) en int8 ; gardés en cache par la CI, jamais versionnés. Gratuit, sans compte ni clé.
+- **Quand** : à chaque collecte (`tools/traduction/traduire.py`, 20 min au plus par passage, reprise au passage suivant). Seuls les textes dont le site n'a le texte intégral que dans une langue sont traduits. Une traduction est refaite si l'empreinte SHA-256 du texte source change, et supprimée si le texte officiel devient disponible dans l'autre langue.
+- **Nombres protégés** : le modèle déforme les chiffres (essai : « 1992 » rendu « ٢٩٩١ »). Chaque nombre est remplacé par un repère avant traduction puis remis tel quel ; si un repère manque ou si un chiffre apparaît, le passage est retraduit (6 hypothèses), puis coupé en morceaux ; en dernier recours il reste dans la langue d'origine, entre ⟦ ⟧ (environ 5 % des passages au premier essai sur 25 textes).
+- **Affichage** : bouton de langue marqué d'une icône, encadré « traduction automatique » qui nomme le modèle et le nombre de passages non traduits, lien vers le texte officiel. Seul le texte officiel fait foi.
+- Fichiers : `/traductions/<slug>.<source>-<cible>.json` (mêmes blocs que `/textes/`), index `/traductions/index.json`. Tests : `tools/traduction/test_traduire.py` (traducteur simulé).
+
 ## OCR des PDF scannés (Tesseract) ✅ (10/12/2026)
 
 - Tesseract 5 (`fra`, `ara`) et `pdftoppm` à 300 dpi, logiciels libres installés par la CI (`apt`).

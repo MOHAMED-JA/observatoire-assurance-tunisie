@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,7 +14,23 @@ import { fmtDate, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { PATHS } from "@/lib/nav";
 import { docTitle, refLine } from "@/lib/reglementation";
-import type { RegDocument, RegVersion } from "@/lib/types";
+import type { MachineTranslation, RegDocument, RegVersion } from "@/lib/types";
+
+let mtIndex: Record<string, MachineTranslation> | null = null;
+/** Traductions automatiques publiées (public/traductions/index.json, produit par la collecte). */
+function machineTranslations(doc: RegDocument): Partial<Record<"fr" | "ar", MachineTranslation>> {
+  if (!mtIndex) {
+    const f = join(process.cwd(), "public", "traductions", "index.json");
+    mtIndex = existsSync(f) ? (JSON.parse(readFileSync(f, "utf-8")) as Record<string, MachineTranslation>) : {};
+  }
+  const out: Partial<Record<"fr" | "ar", MachineTranslation>> = {};
+  for (const l of ["fr", "ar"] as const) {
+    const src = doc.versions[l === "fr" ? "ar" : "fr"]?.fichier;
+    const m = src ? mtIndex[src] : undefined;
+    if (!doc.versions[l]?.fichier && m && m.langue === l) out[l] = m;
+  }
+  return out;
+}
 
 export function generateStaticParams() {
   const docs = getReglementation().documents ?? [];
@@ -89,7 +107,7 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
         })}
       </div>
 
-      {readable && <TextReader locale={locale} doc={doc} />}
+      {readable && <TextReader locale={locale} doc={doc} machine={machineTranslations(doc)} />}
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         <Card className="text-sm">

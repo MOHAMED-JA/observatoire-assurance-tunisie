@@ -284,6 +284,8 @@ export interface Reglementation {
   codes_manquants: { code: string; fr: string; ar: string }[];
   nb_doublons: number;
 }
+/** Traduction automatique d'un texte publié dans une seule langue (traductions/index.json) */
+export interface MachineTranslation { fichier: string; langue: "fr" | "ar"; modele: string; genere_le: string; segments: number; segments_non_traduits: number }
 /** Bloc de texte : h titre (niveau n), a article (numéro num, alinéas séparés par \n), p paragraphe */
 export interface RegBlock { t: "h" | "a" | "p"; x: string; n?: number; num?: string; note?: string }
 

@@ -863,6 +863,22 @@ test("liens de partage : société, exercice et branche gardés dans l'adresse e
   expect(errors).toEqual([]);
 });
 
+test("réglementation : traduction automatique étiquetée pour un texte publié dans une seule langue", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/reglementation/reglement-2018-4/");
+  await expect(page.getByTestId("reader-text")).toHaveAttribute("lang", "fr");
+  await expect(page.getByTestId("reader-machine")).toHaveCount(0);
+  await page.getByTestId("reader-lang-ar").click();
+  await expect(page.getByTestId("reader-machine")).toContainText("Traduction automatique");
+  await expect(page.getByTestId("reader-machine")).toContainText("Helsinki-NLP/opus-mt-fr-ar");
+  await expect(page.getByTestId("reader-text")).toHaveAttribute("lang", "ar");
+  await expect(page.getByTestId("reader-text")).not.toBeEmpty();
+  await axe(page);
+  await page.getByRole("button", { name: "Lire le texte officiel" }).click();
+  await expect(page.getByTestId("reader-text")).toHaveAttribute("lang", "fr");
+  expect(errors).toEqual([]);
+});
+
 test("constructeur de graphiques : mesure, sociétés, classement, lien partageable", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/graphiques/");
