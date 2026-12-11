@@ -70,6 +70,12 @@ navigateur du visiteur.
   relecture a aussi corrigé des comptes annuels publiés à tort (STAR 2023, COMAR 2020 à 2022, LLOYD 2017 à 2021).
   Détails : `docs/SOURCES.md`, S18.
 
+- **Profils des compagnies** (page « Marché », et une phrase sur la fiche de chaque société) : chaque compagnie
+  est classée selon le poids de ses branches dans son chiffre d'affaires, par six règles publiées et appliquées
+  dans l'ordre (spécialiste vie ≥ 80 % ; crédit et export ≥ 80 % ; à dominante vie 50–80 % ; automobile
+  dominante ≥ 50 % ; santé forte ≥ 30 % ; sinon multibranche), pour chaque exercice de 2006 à 2025. Un changement
+  de profil depuis l'exercice précédent est signalé. Classement de l'observatoire, pas une appréciation de qualité.
+
 - **Chiffre d'affaires par branche** (page « Marché » et fiche de chaque société) : primes émises en affaires
   directes par branche (automobile, santé, vie, risques divers, incendie, transport, crédit, grêle et bétail,
   accidents du travail), pour tout le secteur ou pour chaque société, de 2006 à 2025 (17 exercices contrôlés).

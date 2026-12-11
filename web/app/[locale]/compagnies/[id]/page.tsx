@@ -6,6 +6,7 @@ import { CompanyLogo } from "@/components/company-logo";
 import { CompanyExplorer, type CompanyData } from "@/components/company-explorer";
 import { DataTable } from "@/components/data-table";
 import { PageTitle } from "@/components/page-title";
+import { OwnProfile } from "@/components/company-profiles";
 import { SectorBranchesView } from "@/components/sector-branches";
 import { SourceNote } from "@/components/source-note";
 import { Badge } from "@/components/ui/badge";
@@ -109,7 +110,10 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
       </Card>
 
       {ownBranches && branchKey && (
-        <div className="mt-8"><SectorBranchesView locale={locale} data={ownBranches} names={{ [company.id]: company.nom }} fixed={branchKey} /></div>
+        <div className="mt-8 space-y-3">
+          <OwnProfile locale={locale} data={ownBranches} cle={branchKey} />
+          <SectorBranchesView locale={locale} data={ownBranches} names={{ [company.id]: company.nom }} fixed={branchKey} />
+        </div>
       )}
 
       {cga.length > 0 && (

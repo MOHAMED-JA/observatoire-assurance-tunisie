@@ -927,6 +927,27 @@ test("marché : chiffre d'affaires par branche, secteur puis société, avec par
   expect(errors).toEqual([]);
 });
 
+test("marché : profils des compagnies, règles publiées, lien partageable de l'exercice", async ({ page }) => {
+  const errors = collectErrors(page);
+  const br = load<Market>("market.json").secteur!.branches!;
+  const last = br.annees.at(-1)!;
+  // une société dont la vie fait tout le chiffre d'affaires est « Spécialiste vie »
+  const vieOnly = last.societes.find((s) => Number(s.valeurs.total_directes) > 0 && s.valeurs.vie === s.valeurs.total_directes);
+  await page.goto("/fr/marche/");
+  const section = page.getByTestId("company-profiles");
+  await section.scrollIntoViewIfNeeded();
+  await expect(section.getByTestId("profiles-rules").locator("li")).toHaveCount(6);
+  if (vieOnly) await expect(section.getByTestId("profiles-table")).toContainText("Spécialiste vie");
+  const first = br.annees[0]!.annee;
+  await section.getByLabel("Exercice").selectOption(String(first));
+  await expect(section.getByRole("heading", { name: new RegExp(`exercice ${first}`) })).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`profil-annee=${first}`));
+  await page.reload();
+  await expect(page.getByTestId("company-profiles").getByRole("heading", { name: new RegExp(`exercice ${first}`) })).toBeVisible();
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
 test("fiche société : chiffre d'affaires par branche (FTUSA)", async ({ page }) => {
   const br = load<Market>("market.json").secteur!.branches!;
   const last = br.annees.at(-1)!;
@@ -936,5 +957,6 @@ test("fiche société : chiffre d'affaires par branche (FTUSA)", async ({ page }
   await section.scrollIntoViewIfNeeded();
   await expect(section.getByTestId("branches-scope")).toHaveCount(0);
   await expect(section.getByTestId("branches-table")).toContainText(nf(Number(soc.valeurs.total_directes), 0));
+  await expect(page.getByTestId("own-profile")).toContainText(`Profil ${last.annee}`);
   await axe(page);
 });

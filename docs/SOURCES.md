@@ -505,6 +505,17 @@ listées sous « Doublons écartés », avec leur lien et la raison.
 - **Export** : `market.json` → `secteur.branches` (exercices, montants par société et ligne TOTAL, remarques,
   exercices non lus avec leur motif). Table SQLite `secteur_branches`.
 
+## Calcul : profils des compagnies (dérivé de S27) ✅ (11/12/2026)
+
+- **Données** : parts de chaque branche dans le total des affaires directes de la société (S27), pour l'exercice
+  choisi. Aucune donnée nouvelle.
+- **Règles** (`web/lib/profiles.ts`), appliquées dans l'ordre, la première vérifiée l'emporte : 1. spécialiste vie
+  (vie ≥ 80 %) ; 2. crédit et export (crédit ≥ 80 %) ; 3. à dominante vie (50 % ≤ vie < 80 %) ; 4. automobile
+  dominante (auto ≥ 50 %) ; 5. santé forte (groupe maladie ≥ 30 %) ; 6. multibranche.
+- Exemple 2025 : STAR (auto 46,0 %, santé 28,5 %, vie 13,7 %) → multibranche ; MAE (auto 83,0 %) → automobile
+  dominante ; COTUNACE (crédit 100 %) → crédit et export.
+- Les seuils sont des choix de l'observatoire, affichés sur la page ; ils ne viennent d'aucun texte officiel.
+
 ## OCR des PDF scannés (Tesseract) ✅ (10/12/2026)
 
 - Tesseract 5 (`fra`, `ara`) et `pdftoppm` à 300 dpi, logiciels libres installés par la CI (`apt`).
