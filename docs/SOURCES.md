@@ -482,9 +482,23 @@ listées sous « Doublons écartés », avec leur lien et la raison.
     3 819 632 343. Les acceptations ne sont pas ventilées par branche : elles ne sont pas publiées ici.
 - **Contrôle croisé** : total des affaires directes + acceptations = somme des primes par société de S25, pour
   chaque exercice où les deux existent (exemple 2025 : 4 223 766 653 + 18 830 961 = 4 242 597 614 DT).
-- **Exercices publiés** : 2008, 2010, 2012, 2013, 2015, 2016, 2019 à 2025. **Non publiés** : 2005 (annexe non
-  repérée), 2006 et 2007 (tableau transposé, sociétés en colonnes, non lu), 2009 (montants et noms collés, ligne
-  TOTAL illisible), 2014 (deux lignes mal imprimées : Zitouna Takaful et El Amana Takaful), 2011, 2017 et 2018.
+- **Lecture par position des caractères (version 2, 11/12/2026)** : quand la couche texte ne suffit pas, la page
+  est relue caractère par caractère avec `pdfplumber`, chaque caractère avec sa position exacte. Un écart de plus
+  de 1,2 point entre deux caractères sépare deux montants ; chaque montant est rangé sous la colonne dont le bord
+  droit est le plus proche (bords pris sur les lignes complètes).
+  - **2006 et 2007** : tableau transposé (sociétés en colonnes, branches en lignes, page tournée). Contrôles : pour
+    chaque branche, somme des 17 sociétés = colonne TOTAL ; pour chaque société, somme des branches = ligne
+    « TOTAL (Affaires Directes) » et somme des branches non-vie = ligne « TOTAL (NON VIE) ».
+    Exemple 2006 : STAR, automobile 90 590 021 DT, total des affaires directes 208 296 170 DT ; secteur
+    795 764 632 DT.
+  - **2009** : page tournée, sociétés en lignes ; la couche texte collait les noms et les montants. Exemple : STAR,
+    automobile 102 175 718 DT ; secteur 1 016 504 451 DT.
+  - **2014** : deux lignes aux espaces mal placés (ZITOUNA TAKAFUL « 1661 322 » et « 97 1347 », EL AMANA TAKAFUL
+    « 21 6227 »). Les chiffres sont justes : un bloc séparé des autres par deux espaces ou plus est lu comme un
+    montant, et seulement si la somme de la ligne retombe sur le total imprimé (19 304 035 DT et 5 290 800 DT).
+    Ces lignes portent la mention « espaces mal placés ».
+- **Exercices publiés** : 2006 à 2010, 2012 à 2016, 2019 à 2025. **Non publiés** : 2005 (annexe non repérée),
+  2011 et 2017 (pas de rapport), 2018 (annexe absente : seulement un résumé en anglais).
 - **Calculs de l'observatoire** (page « Marché » et fiche de chaque société) : part de chaque branche dans le
   total, évolution depuis l'exercice publié précédent, part de marché de la société dans chaque branche, croissance
   annuelle moyenne.

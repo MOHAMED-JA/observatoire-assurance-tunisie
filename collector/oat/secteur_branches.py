@@ -25,8 +25,9 @@ import functools
 import itertools
 import re
 from dataclasses import dataclass, field
+from typing import Any
 
-VERSION = 1
+VERSION = 2  # 2 : pages tournées et tableau transposé lus par position, espaces mal placés
 
 TOL = 5  # écart d'arrondi admis, en dinars
 
@@ -245,8 +246,31 @@ def parse_page(text: str, page: int) -> Tableau | None:
                 valid.append(dict(cells))
         good = {tuple(sorted(d.items())) for d in valid if _consistent(d)}
         readings = {tuple(sorted(d.items())) for d in valid}
+        respaced = False
+        if not good:
+            # espaces mal placés dans un montant (« 97 1347 » pour 971 347) : un bloc séparé des autres par deux
+            # espaces ou plus = un montant ; gardé seulement si la somme de la ligne le confirme
+            cells2: list[tuple[str, int]] = []
+            lm = _LABEL.match(ln)
+            base = lm.end() if lm else 0
+            for m in re.finditer(r"-?\s?\d+(?: \d+)*", ln[base:]):
+                end = base + m.end()
+                near = [x for x in colmap if abs(x - end) <= 4]
+                if not near:
+                    cells2 = []
+                    break
+                cells2.append((colmap[near[0]], int(m.group().replace(" ", ""))))
+            d2 = dict(cells2)
+            cols2 = [order.index(c) for c, _ in cells2]
+            if cells2 and cols2 == sorted(set(cols2)) and "total_directes" in d2 and _consistent(d2):
+                good = {tuple(sorted(d2.items()))}
+                respaced = True
         if len(good) == 1:
             row = Ligne(label, dict(next(iter(good))))
+            if respaced:
+                row.notes = ["espaces mal placés dans les montants imprimés : un montant par bloc, somme de la "
+                             "ligne vérifiée"]
+                t.notes.append(f"{label} : {row.notes[0]}")
         elif not good and len(readings) == 1:
             row = Ligne(label, dict(next(iter(readings))), notes=["somme de la ligne ≠ total imprimé"])
             bad.append(row)
@@ -307,18 +331,232 @@ def _reconcile(t: Tableau, bad: list[Ligne]) -> None:
             t.problems.append(f"colonne {c} : somme des sociétés ≠ total imprimé (écart {_dt(g)})")
 
 
-def find_table(pages: list[str]) -> Tableau | None:
+def find_table(pages: list[str], content: bytes | None = None) -> Tableau | None:
     """Annexe « par branche et par entreprise » (pas celle des sinistres) ; la première lecture valide gagne,
-    sinon la lecture la plus complète avec ses motifs d'échec."""
+    sinon la lecture la plus complète avec ses motifs d'échec. Si la couche texte ne suffit pas et que le PDF est
+    fourni, la page est relue caractère par caractère (pages tournées, tableau transposé)."""
     found: list[Tableau] = []
     for i, text in enumerate(pages):
         head = re.sub(r"\s+", " ", text[:3000])
         if not _TITLE.search(head) or re.search(r"SINISTRES", head[:400], re.I):
             continue
         t = parse_page(text, i + 1)
-        if t is None:
-            continue
-        if t.valide:
+        if t is not None and t.valide:
             return t
-        found.append(t)
+        if content is not None:
+            for reader in (parse_transposed_pdf, parse_rotated_rows):
+                alt = reader(content, i + 1)
+                if alt is not None and alt.valide:
+                    return alt
+                if alt is not None and alt.problems and t is None:
+                    t = alt
+        if t is not None:
+            found.append(t)
     return max(found, key=lambda t: len(t.lignes)) if found else None
+
+
+# ---------------------------------------------------------------- tableau transposé (rapports 2006 et 2007)
+# Les sociétés y sont en colonnes, les branches en lignes, et la page est tournée d'un quart de tour. La couche
+# texte colle des montants voisins (« 22 867 339 15 681 012 ») et décale leurs positions : on lit donc chaque
+# caractère avec sa position exacte (pdfplumber). Un écart de plus de 1,2 point entre deux caractères sépare deux
+# montants ; chaque montant est rangé sous la colonne dont le bord droit est le plus proche. Contrôles : pour chaque
+# branche, somme des sociétés = colonne TOTAL ; pour chaque société, somme des branches = ligne « TOTAL (Affaires
+# Directes) » et somme des branches non-vie = ligne « TOTAL (NON VIE) ».
+
+
+def _row_key(label: str) -> str | None:
+    lab = re.sub(r"\s+", " ", label).strip()
+    if re.match(r"TOTAL", lab, re.I):
+        if re.search(r"NON\s*VIE", lab, re.I):
+            return "total_non_vie"
+        if re.search(r"Directes", lab, re.I):
+            return "total_directes"
+        return "total"
+    if re.search(r"Acceptations", lab, re.I):
+        return "acceptations"
+    if re.search(r"\bVIE\b", lab):
+        return "vie"
+    for key, rx in [("auto", r"Automobile"), ("sante", r"Maladie"), ("risques_divers", r"Risques|Divers"),
+                    ("incendie", r"Incendie"), ("transport", r"Transport"), ("credit", r"Cr[eé]dit"),
+                    ("agricole", r"Gr[eéèê]le|Mortalit"), ("accidents_travail", r"Accidents")]:
+        if re.search(rx, lab, re.I):
+            return key
+    return None
+
+
+def _rotated_lines(chars: list[dict[str, Any]]) -> list[list[tuple[str, float, float]]]:
+    """Lignes visuelles d'une page tournée : pour chaque ligne, les mots (texte, début, fin) de gauche à droite.
+    Dans ces pages, la gauche visuelle correspond au « top » le plus grand."""
+    by_x: dict[int, list[dict[str, Any]]] = {}
+    for c in chars:
+        if not c.get("upright", True):
+            by_x.setdefault(round(c["x0"]), []).append(c)
+    clusters: list[list[int]] = []
+    for x in sorted(by_x):
+        if clusters and x - clusters[-1][-1] <= 4:
+            clusters[-1].append(x)
+        else:
+            clusters.append([x])
+    out = []
+    for cl in clusters:
+        words: list[tuple[str, float, float]] = []
+        for x in cl:
+            cs = sorted(by_x[x], key=lambda c: -c["top"])
+            text, start, last = "", 0.0, cs[0]["top"]
+            for c in cs:
+                if text and last - c["bottom"] > 1.2:
+                    words.append((text, start, last))
+                    text = ""
+                if not text:
+                    start = -float(c["bottom"])
+                text += c["text"]
+                last = float(c["top"])
+            if text:
+                words.append((text, start, last))
+        # position : distance visuelle depuis la gauche = -top ; fin = -top du dernier caractère
+        out.append([(t, s, -e) for t, s, e in words])
+    return out
+
+
+def parse_transposed_pdf(content: bytes, page: int) -> Tableau | None:
+    lines = _pdf_rotated_lines(content, page)
+    return None if lines is None else read_transposed_lines(lines, page)
+
+
+def read_transposed_lines(lines: list[list[tuple[str, float, float]]], page: int) -> Tableau | None:
+    num = re.compile(r"-?\s?\d{1,3}(?:\s+\d{3})*")
+    header = next((ln for ln in lines if len(ln) >= 3 and ln[-1][0].strip() == "TOTAL"
+                   and not any(num.fullmatch(w.strip()) for w, _, _ in ln)), None)
+    if header is None:
+        return None
+    cols = [w.strip() for w, _, _ in header]
+    rows: list[tuple[str, list[tuple[int, float]]]] = []
+    pending = ""
+    for ln in lines[lines.index(header) + 1:]:
+        label = " ".join(w.strip() for w, _, _ in ln if not num.fullmatch(w.strip())).strip()
+        nums = [(int(re.sub(r"\s", "", w)), e) for w, _, e in ln if num.fullmatch(w.strip())]
+        if not nums:
+            pending = f"{pending} {label}".strip() if label else pending
+            continue
+        rows.append((f"{pending} {label}".strip(), nums))
+        pending = ""
+    # « (Affaires Directes) » est imprimé sous la ligne TOTAL : la ligne TOTAL suivie d'un TOTAL final est celle-là
+    keyed: list[tuple[str, list[tuple[int, float]]]] = []
+    for i, (label, nums) in enumerate(rows):
+        key = _row_key(label)
+        if key == "total" and any(_row_key(lb) == "acceptations" for lb, _ in rows[i + 1:]):
+            key = "total_directes"
+        if key is None:
+            return Tableau(page, [], [], {}, [f"tableau transposé : ligne « {label} » non reconnue"])
+        keyed.append((key, nums))
+    # bords droits des colonnes : moyenne, colonne par colonne, des lignes où chaque société a un montant
+    full = [nums for _, nums in keyed if len(nums) == len(cols)]
+    if not full:
+        return Tableau(page, [], [], {}, ["tableau transposé : aucune ligne complète pour repérer les colonnes"])
+    edge = [sum(n[j][1] for n in full) / len(full) for j in range(len(cols))]
+    gap = min(b - a for a, b in itertools.pairwise(edge))
+    if gap <= 0:
+        return Tableau(page, [], [], {}, ["tableau transposé : colonnes dans le désordre"])
+    grid: dict[str, dict[str, int]] = {}
+    problems: list[str] = []
+    for key, nums in keyed:
+        d: dict[str, int] = {}
+        for v, e in nums:
+            j = min(range(len(edge)), key=lambda k: abs(edge[k] - e))
+            if abs(edge[j] - e) > gap / 2 or cols[j] in d:
+                problems.append(f"ligne « {key} » : montant {_dt(v)} hors colonne")
+                continue
+            d[cols[j]] = v
+        if "TOTAL" not in d or abs(sum(v for c, v in d.items() if c != "TOTAL") - d["TOTAL"]) > TOL:
+            problems.append(f"ligne « {key} » : somme des sociétés ≠ total imprimé")
+        if key in grid:
+            problems.append(f"ligne « {key} » en double")
+        grid[key] = d
+    if "total_directes" not in grid or "auto" not in grid:
+        problems.append("tableau transposé : lignes de total introuvables")
+    if problems:
+        return Tableau(page, [], [], {}, problems)
+    t = Tableau(page, [k for k in BRANCH_KEYS if k in grid] + [c for c in TOTALS if c in grid], [], {})
+    for name in cols:
+        cells = {k: grid[k][name] for k in grid if name in grid[k] and k != "total_non_vie"}
+        if name == "TOTAL":
+            t.total = cells
+            continue
+        branches = sum(cells.get(b, 0) for b in BRANCH_KEYS)
+        if abs(branches - cells.get("total_directes", 0)) > TOL:
+            t.problems.append(f"{name} : somme des branches ≠ total des affaires directes "
+                              f"({_dt(branches)} ≠ {_dt(cells.get('total_directes', 0))})")
+        nv = grid.get("total_non_vie", {}).get(name, 0)
+        if "total_non_vie" in grid and abs(sum(cells.get(b, 0) for b in BRANCH_KEYS if b != "vie") - nv) > TOL:
+            t.problems.append(f"{name} : somme des branches non-vie ≠ total non-vie imprimé")
+        t.lignes.append(Ligne(name, cells))
+    t.notes.append("tableau transposé (sociétés en colonnes, page tournée) : lu caractère par caractère avec sa "
+                   "position, sommes vérifiées par ligne et par colonne")
+    return t
+
+
+_ROTATED_HEAD = [("auto", r"Automobile"), ("sante", r"Maladie"), ("risques_divers", r"Divers"),
+                 ("incendie", r"incendie"), ("transport", r"Transport"), ("credit", r"Cr[eé]dit"),
+                 ("agricole", r"Agricole|Gr[eéèê]le"), ("accidents_travail", r"Travail|Accidents"),
+                 ("vie", r"\bVIE\b"), ("total_directes", r"directes"), ("acceptations", r"Acceptation\b(?!\))"),
+                 ("total", r"Dir\b|Acceptation\)")]
+
+
+def parse_rotated_rows(content: bytes, page: int) -> Tableau | None:
+    """Page tournée, sociétés en lignes (rapport 2009) : chaque montant est lu avec sa position exacte, colonnes
+    repérées sur la ligne TOTAL, mêmes contrôles que la lecture de la couche texte."""
+    lines = _pdf_rotated_lines(content, page)
+    return None if lines is None else read_rotated_rows_lines(lines, page)
+
+
+def read_rotated_rows_lines(lines: list[list[tuple[str, float, float]]], page: int) -> Tableau | None:
+    num = re.compile(r"-?\s?\d{1,3}(?:\s+\d{3})*")
+    head_txt = ""
+    rows: list[tuple[str, list[tuple[int, float]]]] = []
+    for ln in lines:
+        label = " ".join(w.strip() for w, _, _ in ln if not num.fullmatch(w.strip())).strip()
+        nums = [(int(re.sub(r"\s", "", w)), e) for w, _, e in ln if num.fullmatch(w.strip())]
+        if not nums:
+            if not rows:
+                head_txt += " " + label
+            continue
+        rows.append((label, nums))
+    pos = [(k, m.start()) for k, rx in _ROTATED_HEAD for m in [re.search(rx, head_txt, re.I)] if m]
+    total = next((nums for label, nums in rows if re.fullmatch(r"TOTAL", label, re.I)), None)
+    if total is None or len(pos) != len(_ROTATED_HEAD):
+        return None
+    cols = [k for k, _ in _ROTATED_HEAD]
+    if len(total) != len(cols):
+        return Tableau(page, [], [], {}, [f"page tournée : {len(total)} montants dans la ligne TOTAL pour "
+                                          f"{len(cols)} colonnes"])
+    edge = [e for _, e in total]
+    gap = min(b - a for a, b in itertools.pairwise(edge))
+    t = Tableau(page, cols, [], {})
+    for label, nums in rows:
+        d: dict[str, int] = {}
+        for v, e in nums:
+            j = min(range(len(edge)), key=lambda k: abs(edge[k] - e))
+            if abs(edge[j] - e) > gap / 2 or cols[j] in d:
+                t.problems.append(f"{label} : montant {_dt(v)} hors colonne")
+                return t
+            d[cols[j]] = v
+        if re.fullmatch(r"TOTAL", label, re.I):
+            t.total = d
+            continue
+        if not _consistent(d):
+            t.problems.append(f"{label} : somme des branches ≠ total des affaires directes")
+        t.lignes.append(Ligne(label, d))
+    _reconcile(t, [])
+    t.notes.append("page tournée : montants lus caractère par caractère avec leur position, sommes vérifiées par "
+                   "ligne et par colonne")
+    return t
+
+
+def _pdf_rotated_lines(content: bytes, page: int) -> list[list[tuple[str, float, float]]] | None:
+    import io
+
+    import pdfplumber
+    with pdfplumber.open(io.BytesIO(content)) as pdf:
+        if page < 1 or page > len(pdf.pages):
+            return None
+        return _rotated_lines(pdf.pages[page - 1].chars)

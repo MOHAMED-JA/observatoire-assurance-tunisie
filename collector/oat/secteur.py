@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-VERSION = 2  # 2 : lecture de l'annexe « chiffre d'affaires par branche et par entreprise »
+VERSION = 3  # 2 : annexe « chiffre d'affaires par branche et par entreprise » ; 3 : pages tournées, tableau transposé
 
 # Montant en dinars : groupes de trois chiffres séparés par une espace (« 3 819 632 341 »), au moins un million.
 _AMOUNT = re.compile(r"(?<![\d,])\d{1,3}(?: \d{3}){2,}(?![\d,])")
@@ -32,7 +32,7 @@ _RANK = re.compile(r"^\s*(\d{1,2})\s*[.\-)]?\s+(?=\S)")
 _YEARS = re.compile(r"\b((?:19|20)\d{2})\b")
 # Abréviations propres aux tableaux de la FTUSA (« ASS. BIAT », « ATTIJARI.ASSUR. », « G/CTAMA » = Groupe CTAMA).
 _FTUSA_DROP = {"ASS", "ASSI", "ASSUR", "G", "GROUPE"}
-_FTUSA_WORDS = {"TAK": "TAKAFUL"}
+_FTUSA_WORDS = {"TAK": "TAKAFUL", "MAGH": "MAGHREBIA"}   # « MAGH. » dans le rapport 2009
 _FTUSA_NAMES = {"Z TAKAFUL": "ZITOUNA TAKAFUL", "CREDIT": "ASSURCREDIT"}   # annexe par branche : « Z.TAKAFUL »…
 
 

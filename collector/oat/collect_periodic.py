@@ -590,7 +590,7 @@ class PeriodicCollector(Collector):
                    WHERE excluded.rapport_annee >= secteur_valeurs.rapport_annee""",
                 (code, year, key, libelle, cid, rang, val, methode, url, page, annee))
             n += cur.rowcount
-        branches = self._secteur_branches(annee, url, pages, keys)
+        branches = self._secteur_branches(annee, url, pages, keys, content)
         n += int(branches.pop("n"))
         store.conn.execute(
             """INSERT INTO secteur_rapports(url, rapport_annee, version, annees_parts, message, branches, traite_le)
@@ -603,11 +603,12 @@ class PeriodicCollector(Collector):
         log.info("FTUSA %d : parts %s, %s", annee, sorted(table.columns) if table else [], message or "contrôles OK")
         return n
 
-    def _secteur_branches(self, annee: int, url: str, pages: list[str], keys: dict[str, int]) -> dict[str, Any]:
+    def _secteur_branches(self, annee: int, url: str, pages: list[str], keys: dict[str, int],
+                          content: bytes | None = None) -> dict[str, Any]:
         """Annexe « chiffre d'affaires par branche et par entreprise » : l'exercice du rapport, enregistré en entier
         seulement s'il passe les contrôles et si aucun rapport plus récent ne l'a déjà donné."""
         store = self.store
-        t = secteur_branches.find_table(pages)
+        t = secteur_branches.find_table(pages, content)
         info: dict[str, Any] = {"annee": annee, "page": t.page if t else None, "valide": bool(t and t.valide),
                                 "problemes": t.problems if t else ["annexe par branche introuvable"],
                                 "notes": t.notes if t else [], "n": 0}

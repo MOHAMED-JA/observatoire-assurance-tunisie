@@ -125,3 +125,73 @@ def test_find_table_skips_claims_annex() -> None:
     t = sb.find_table(["intro", claims, table])
     assert t is not None and t.page == 3 and t.valide
     assert sb.find_table(["rien ici"]) is None
+
+
+def test_misplaced_spaces_read_one_amount_per_block_when_row_sum_agrees() -> None:
+    # « 45 4989 » pour 454 989 : chiffres justes, espaces mal placés (rapport 2014) ; deux lignes touchées
+    raw = {"SOC B": row("SOC B", B).replace("454 989", "45 4989"),
+           "SOC D": row("SOC D", D).replace("686 707", "68 6707")}
+    t = sb.parse_page(page([*ROWS, ("TOTAL", total(A, B, C, D, E))], raw=raw), 82)
+    assert t is not None and t.valide, t and t.problems
+    assert t.lignes[1].cells["auto"] == 454_989 and t.lignes[3].cells["auto"] == 686_707
+    assert sum("espaces mal placés" in n for n in t.notes) == 2
+    # un chiffre faux dans deux lignes, et non un simple espace : les sommes ne collent pas, rien n'est publié
+    wrong = {"SOC B": row("SOC B", B).replace("454 989", "45 5989"),
+             "SOC D": row("SOC D", D).replace("686 707", "68 7707")}
+    t2 = sb.parse_page(page([*ROWS, ("TOTAL", total(A, B, C, D, E))], raw=wrong), 82)
+    assert t2 is not None and not t2.valide
+
+
+def _words(label: str, cells: list[int | None], step: float = 40.0) -> list[tuple[str, float, float]]:
+    out: list[tuple[str, float, float]] = [(label, 0.0, 30.0)] if label else []
+    for i, v in enumerate(cells):
+        if v is not None:
+            end = 100 + step * i
+            out.append((fmt(v), end - 30, end + 0.4 * (i % 2)))   # légère dérive de position
+    return out
+
+
+def test_transposed_table_companies_in_columns() -> None:
+    # DEMO-TEST : sociétés en colonnes (rapports 2006 et 2007) ; une ligne par branche, colonne TOTAL à droite
+    lines = [
+        [("SOC A", 0, 100), ("SOC B", 0, 140), ("SOC C", 0, 180), ("TOTAL", 0, 220)],
+        _words("Assurance Automobile", [900, 1_500, None, 2_400]),
+        _words("Assurance Groupe Maladie", [None, 2_000_000, None, 2_000_000]),
+        _words("TOTAL (NON VIE)", [900, 2_001_500, None, 2_002_400]),
+        _words("Assurance VIE", [100, None, 4_000, 4_100]),
+        _words("TOTAL", [1_000, 2_001_500, 4_000, 2_006_500]),
+        [("(Affaires Directes)", 0, 30)],
+        _words("Acceptations", [5, None, None, 5]),
+        _words("TOTAL", [1_005, 2_001_500, 4_000, 2_006_505]),
+    ]
+    t = sb.read_transposed_lines(lines, 89)
+    assert t is not None and t.valide, t and t.problems
+    assert [r.libelle for r in t.lignes] == ["SOC A", "SOC B", "SOC C"]
+    assert t.lignes[1].cells == {"auto": 1_500, "sante": 2_000_000, "total_directes": 2_001_500,
+                                 "total": 2_001_500}
+    assert t.lignes[0].cells["acceptations"] == 5 and t.total["total_directes"] == 2_006_500
+    # un montant rangé sous la mauvaise société : la ligne tient, mais pas la somme par société → refusé
+    moved = list(lines)
+    moved[1] = _words("Assurance Automobile", [None, 2_400, None, 2_400])
+    t2 = sb.read_transposed_lines(moved, 89)
+    assert t2 is not None and not t2.valide
+
+
+def test_rotated_rows_and_character_lines() -> None:
+    # DEMO-TEST : page tournée, sociétés en lignes (rapport 2009)
+    head = [[("Assurance Automobile", 0, 1)], [("Ass. Groupe Maladie Tech. et Divers incendie Transport Credit "
+                                                "Agricole DU Travail ASS.VIE TOTAL (affaires directes) "
+                                                "Acceptation TOTAL (Aff, Dir & Acceptation)", 0, 1)]]
+    a = company([2_210_965, 1_368_427, 249_554, 144_236, 146_371, 5_000, 27_112, -40, 658_795], 22_086)
+    c = company([None, None, None, None, None, None, None, None, 1_430_441])
+    lines = [*head, _words("SOC A", a), _words("SOC C VIE", c), _words("TOTAL", total(a, c))]
+    t = sb.read_rotated_rows_lines(lines, 92)
+    assert t is not None and t.valide, t and t.problems
+    assert t.lignes[0].cells["auto"] == 2_210_965 and t.lignes[1].cells["vie"] == 1_430_441
+    # caractères d'une page tournée : la gauche visuelle a le « top » le plus grand ; un écart sépare les montants
+    chars = [{"text": ch, "x0": 228.0, "upright": False, "top": 600 - 5 * i, "bottom": 605 - 5 * i}
+             for i, ch in enumerate("12 3")]
+    chars += [{"text": ch, "x0": 229.0, "upright": False, "top": 500 - 5 * i, "bottom": 505 - 5 * i}
+              for i, ch in enumerate("45")]
+    (line,) = sb._rotated_lines(chars)
+    assert [w for w, _, _ in line] == ["12 3", "45"]

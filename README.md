@@ -72,7 +72,7 @@ navigateur du visiteur.
 
 - **Chiffre d'affaires par branche** (page « Marché » et fiche de chaque société) : primes émises en affaires
   directes par branche (automobile, santé, vie, risques divers, incendie, transport, crédit, grêle et bétail,
-  accidents du travail), pour tout le secteur ou pour chaque société, de 2008 à 2025 (13 exercices contrôlés).
+  accidents du travail), pour tout le secteur ou pour chaque société, de 2006 à 2025 (17 exercices contrôlés).
   Graphique en montants ou en répartition (%), tableau avec la part de chaque branche, l'évolution depuis
   l'exercice précédent et la part de marché de la société dans chaque branche. Source : annexe « chiffres
   d'affaires par branche et par entreprise » des rapports annuels de la FTUSA ; un exercice n'est publié que si
