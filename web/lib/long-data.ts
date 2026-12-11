@@ -18,7 +18,7 @@ export interface LongData {
 
 export const SECTOR_ID = "secteur";
 export const MARKET_ID = "marche";
-const BRANCH_FR: Record<string, [string, string]> = {
+export const BRANCH_FR: Record<string, [string, string]> = {
   auto: ["Automobile", "السيارات"], sante: ["Groupe maladie (santé)", "المرض الجماعي"], vie: ["Vie", "الحياة"],
   risques_divers: ["Risques divers", "مخاطر متنوعة"], incendie: ["Incendie", "الحريق"], transport: ["Transport", "النقل"],
   credit: ["Crédit et caution", "القرض والضمان"], agricole: ["Grêle et bétail", "البرد والماشية"],

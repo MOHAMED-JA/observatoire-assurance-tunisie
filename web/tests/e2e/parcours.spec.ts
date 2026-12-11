@@ -1193,3 +1193,47 @@ test("fiche société : chiffre d'affaires par branche (FTUSA)", async ({ page }
   await expect(page.getByTestId("own-profile")).toContainText(`Profil ${last.annee}`);
   await axe(page);
 });
+
+test("mode présentation : diapositives au clavier, compteur, lien partageable", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/presentation/");
+  const deck = page.getByTestId("deck");
+  await expect(deck).toBeVisible();
+  await expect(page.getByTestId("deck-counter")).toHaveText(/^1 \/ \d+$/);
+  await expect(page.getByTestId("deck-prev")).toBeDisabled();
+  await expect(page.getByTestId("deck-full")).toBeVisible();
+  await page.getByTestId("deck-next").click();
+  await expect(page.getByTestId("deck-counter")).toHaveText(/^2 \//);
+  await expect(page.getByTestId("slide-primes")).toBeVisible();
+  await expect(page.getByTestId("slide-big")).toContainText("MDT");
+  await expect(page).toHaveURL(/diapo=2/);
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByTestId("deck-counter")).toHaveText(/^3 \//);
+  await page.keyboard.press("End");
+  await expect(page.getByTestId("slide-sources")).toBeVisible();
+  await expect(page.getByTestId("deck-next")).toBeDisabled();
+  await page.keyboard.press("Home");
+  await expect(page.getByTestId("deck-counter")).toHaveText(/^1 \//);
+  await page.goto("/fr/presentation/?diapo=2");
+  await expect(page.getByTestId("slide-primes")).toBeVisible();
+  await axe(page);
+  // en arabe, la flèche gauche avance
+  await page.goto("/ar/presentation/");
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.getByTestId("deck-counter")).toHaveText(/^2 \//);
+  expect(errors).toEqual([]);
+});
+
+test("récit : étapes défilantes, graphique fixe sur grand écran", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/fr/recit/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Le secteur en 20\d\d/);
+  await expect(page.getByTestId("story-step-primes")).toBeVisible();
+  await expect(page.getByTestId("story-sticky")).toBeVisible();
+  await page.getByTestId("story-step-concentration").scrollIntoViewIfNeeded();
+  await expect(page.getByTestId("story-sticky-title")).toHaveText("Concentration du marché");
+  await expect(page.getByTestId("story-deck")).toHaveAttribute("href", /\/fr\/presentation\//);
+  await axe(page);
+  expect(errors).toEqual([]);
+});

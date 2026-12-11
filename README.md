@@ -93,6 +93,10 @@ navigateur du visiteur.
   type (courbes, barres, classement) ; lien partageable. Données au format long : `/donnees/valeurs.json`.
   Axe des exercices continu : une année sans valeur contrôlée reste un trou, nommée sous le graphique.
   **Graphique intégrable** : code `<iframe>` à copier, page nue `/integrer/` (sans menu, non indexée).
+- **Mode présentation** (`/presentation/`) : les chiffres clés du dernier exercice en diapositives 16:9, plein écran,
+  flèches du clavier (inversées en arabe), glissement du doigt ; le numéro de diapositive reste dans l'adresse (`?diapo=3`).
+- **Récit « Le secteur en 2025 »** (`/recit/`) : les mêmes étapes en page défilante ; sur grand écran le graphique reste
+  fixe et suit le texte. Tous les chiffres viennent des fichiers publiés (FTUSA, CMF) ; un exercice manquant reste « non disponible ».
 
 - **SQL dans le navigateur** (`/sql/`) : DuckDB-WASM (MIT) servi par le site lui-même, tables `valeurs`,
   `mesures`, `entites`, `taux` ; résultat téléchargeable en CSV ou en Parquet (écrit en JavaScript, sans serveur).
