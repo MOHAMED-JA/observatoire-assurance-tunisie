@@ -133,6 +133,10 @@ FORMER_NAMES: dict[str, str] = {
     "LLOYD": "LLOYD TUNISIEN",
     # Rapport annuel consolidé du groupe GAT Assurances (CMF, 2015).
     "GROUPE GAT": "GAT",
+    # Rapport annuel 2014 de la CGA : « la société d'assurance « Amina » a changé son nom commercial pour devenir
+    # « GAT VIE » ». Le rapport FTUSA 2013 donne d'ailleurs à GAT VIE, pour 2011, les primes que le rapport 2012
+    # attribue à AMINA (3 220 991 DT).
+    "AMINA": "GAT VIE",
 }
 
 

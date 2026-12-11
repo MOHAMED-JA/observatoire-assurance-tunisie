@@ -2529,9 +2529,9 @@
       "nom_lu_par_ocr": false
      },
      {
-      "cle": "AMINA",
+      "cle": "GAT VIE",
       "libelle": "AMINA",
-      "company_id": null,
+      "company_id": 19,
       "rang": 16,
       "primes_dt": "2145483",
       "part_pct": "0.37",
@@ -2694,9 +2694,9 @@
       "nom_lu_par_ocr": false
      },
      {
-      "cle": "AMINA",
+      "cle": "GAT VIE",
       "libelle": "AMINA",
-      "company_id": null,
+      "company_id": 19,
       "rang": 16,
       "primes_dt": "2968966",
       "part_pct": "0.46",
@@ -2859,9 +2859,9 @@
       "nom_lu_par_ocr": false
      },
      {
-      "cle": "AMINA",
+      "cle": "GAT VIE",
       "libelle": "AMINA",
-      "company_id": null,
+      "company_id": 19,
       "rang": 16,
       "primes_dt": "2699351",
       "part_pct": "0.38",
@@ -3024,9 +3024,9 @@
       "nom_lu_par_ocr": false
      },
      {
-      "cle": "AMINA",
+      "cle": "GAT VIE",
       "libelle": "AMINA",
-      "company_id": null,
+      "company_id": 19,
       "rang": 16,
       "primes_dt": "4276802",
       "part_pct": "0.53",
@@ -3189,9 +3189,9 @@
       "nom_lu_par_ocr": false
      },
      {
-      "cle": "AMINA",
+      "cle": "GAT VIE",
       "libelle": "AMINA",
-      "company_id": null,
+      "company_id": 19,
       "rang": 17,
       "primes_dt": "4528313",
       "part_pct": "0.52",
@@ -3354,9 +3354,9 @@
       "nom_lu_par_ocr": false
      },
      {
-      "cle": "AMINA",
+      "cle": "GAT VIE",
       "libelle": "AMINA",
-      "company_id": null,
+      "company_id": 19,
       "rang": 17,
       "primes_dt": "5125193",
       "part_pct": "0.53",
@@ -3528,9 +3528,9 @@
       "nom_lu_par_ocr": false
      },
      {
-      "cle": "AMINA",
+      "cle": "GAT VIE",
       "libelle": "AMINA",
-      "company_id": null,
+      "company_id": 19,
       "rang": 17,
       "primes_dt": "2754064",
       "part_pct": "0.27",
@@ -3693,9 +3693,9 @@
       "nom_lu_par_ocr": false
      },
      {
-      "cle": "AMINA",
+      "cle": "GAT VIE",
       "libelle": "AMINA",
-      "company_id": null,
+      "company_id": 19,
       "rang": 17,
       "primes_dt": "2790025",
       "part_pct": "0.25",
@@ -6579,9 +6579,9 @@
        }
       },
       {
-       "cle": "AMINA",
+       "cle": "GAT VIE",
        "libelle": "AMINA",
-       "company_id": null,
+       "company_id": 19,
        "deduite": false,
        "valeurs": {
         "total_directes": "4276802",
@@ -6847,9 +6847,9 @@
        }
       },
       {
-       "cle": "AMINA",
+       "cle": "GAT VIE",
        "libelle": "AMINA",
-       "company_id": null,
+       "company_id": 19,
        "deduite": false,
        "valeurs": {
         "total_directes": "4528313",
@@ -7118,9 +7118,9 @@
        }
       },
       {
-       "cle": "AMINA",
+       "cle": "GAT VIE",
        "libelle": "AMINA",
-       "company_id": null,
+       "company_id": 19,
        "deduite": false,
        "valeurs": {
         "total_directes": "5125193",
@@ -7394,9 +7394,9 @@
        }
       },
       {
-       "cle": "AMINA",
+       "cle": "GAT VIE",
        "libelle": "AMINA",
-       "company_id": null,
+       "company_id": 19,
        "deduite": false,
        "valeurs": {
         "total_directes": "2754064",
@@ -7672,9 +7672,9 @@
        }
       },
       {
-       "cle": "AMINA",
+       "cle": "GAT VIE",
        "libelle": "AMINA",
-       "company_id": null,
+       "company_id": 19,
        "deduite": false,
        "valeurs": {
         "total_directes": "2790025",
@@ -7944,9 +7944,9 @@
        }
       },
       {
-       "cle": "AMINA",
+       "cle": "GAT VIE",
        "libelle": "AMINA",
-       "company_id": null,
+       "company_id": 19,
        "deduite": false,
        "valeurs": {
         "total_directes": "4623080",

@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-11T14:59:02Z",
+ "genere_le": "2026-12-11T15:24:49Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -31,12 +31,12 @@
   {
    "nom": "market.json",
    "octets": 287748,
-   "sha256": "58d6a6893a27e8fbd5b00bdabf6aeefb7a1562f988ed31cb1b1705c6b6edf186"
+   "sha256": "bc9bf8e813de1a78409429bfa01bff8f2d5bb1398334bed9e2998a6efc879dbd"
   },
   {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "b17fc65b870b0a8f83fbe80f82b1114cdb5d2991cce4b5a8ae0601939abc49b4"
+   "sha256": "e31c3ea688597827d054bb8f0fe7f8f6af65078820c76d7d97d507b6d90d7ce4"
   },
   {
    "nom": "news.json",
@@ -66,7 +66,7 @@
   {
    "nom": "reglementation.json",
    "octets": 262176,
-   "sha256": "1e525f1d1604ac7481d50d15f817a7429999565b20fec30f3c65f5481c435b4c"
+   "sha256": "d5281c3b67bc318e3d85b55fd716730936767e156e37a1fd0a934c043bfed7f5"
   },
   {
    "nom": "sources.json",

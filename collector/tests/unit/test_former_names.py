@@ -52,3 +52,23 @@ def test_merge_ami_into_bna() -> None:
     assert "AMI Assurances" in alias
     assert c.execute("SELECT operation FROM audit_log WHERE table_name='companies'").fetchone()[0] == "RENAME"
     assert store.apply_former_names() == []                                    # idempotent
+
+
+def test_amina_devient_gat_vie() -> None:
+    """Rapport CGA 2014 : « Amina » a changé son nom commercial pour devenir « GAT VIE ». Données DEMO-TEST."""
+    assert company_key("AMINA") == company_key("ASSURANCES AMINA") == "GAT VIE"
+    assert company_key("GAT") == "GAT"
+    store = Store(":memory:")
+    c = store.conn
+    c.execute("INSERT INTO companies(id, nom, cle, alias) VALUES (19, 'GAT VIE', 'GAT VIE', '[\"GAT VIE\"]')")
+    url = "https://example.test/rapport.pdf"
+    for annee, cle in ((2010, "AMINA"), (2011, "GAT VIE"), (2011, "AMINA")):
+        c.execute("INSERT INTO secteur_valeurs(indicateur, annee, cle, libelle, valeur, url, rapport_annee) "
+                  "VALUES ('primes_societe', ?, ?, ?, '1', ?, 2012)", (annee, cle, cle, url))
+    c.execute("INSERT INTO secteur_branches(annee, cle, branche, libelle, valeur, url, rapport_annee) "
+              "VALUES (2012, 'AMINA', 'vie', 'AMINA', '1', ?, 2012)", (url,))
+    store.apply_former_names()
+    rows = c.execute("SELECT annee, cle, company_id FROM secteur_valeurs ORDER BY annee, cle").fetchall()
+    # 2010 passe sous GAT VIE ; 2011 existe déjà sous GAT VIE : la ligne AMINA reste, rien n'est écrasé
+    assert [tuple(r) for r in rows] == [(2010, "GAT VIE", 19), (2011, "AMINA", None), (2011, "GAT VIE", None)]
+    assert tuple(c.execute("SELECT cle, company_id FROM secteur_branches").fetchone()) == ("GAT VIE", 19)

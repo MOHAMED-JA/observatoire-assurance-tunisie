@@ -262,8 +262,23 @@ class Store(_BaseStore):
                 continue
             self._merge_company(int(old["id"]), int(new["id"]))
             merged.append((int(old["id"]), int(new["id"])))
+        self._rekey_secteur(FORMER_NAMES)
         self.conn.commit()
         return merged
+
+    def _rekey_secteur(self, former: dict[str, str]) -> None:
+        """Tableaux des rapports annuels (primes par société, chiffre d'affaires par branche) : une ligne lue sous
+        une ancienne dénomination passe sous la clé actuelle. Si l'exercice existe déjà sous la clé actuelle, la
+        ligne ancienne reste telle quelle (aucune valeur n'est écrasée)."""
+        c = self.conn
+        for old_key, new_key in former.items():
+            row = c.execute("SELECT id FROM companies WHERE cle=?", (new_key,)).fetchone()
+            cid = int(row["id"]) if row else None
+            for table in ("secteur_valeurs", "secteur_branches"):
+                n = c.execute(f"UPDATE OR IGNORE {table} SET cle=?, company_id=? WHERE cle=?",
+                              (new_key, cid, old_key)).rowcount
+                if n:
+                    self._log_merge({"table": table, "cle": old_key}, {"cle": new_key, "company_id": cid, "lignes": n})
 
     def _merge_company(self, old_id: int, new_id: int) -> None:
         c = self.conn

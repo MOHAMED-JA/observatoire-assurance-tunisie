@@ -623,6 +623,7 @@ table `FORMER_NAMES` (`collector/oat/referentiel.py`) et journalisé dans `audit
 | El Amana Takaful | Al Baraka Assurances | albaraka-assurances.com se présente comme « Assurances El Amana Takaful ». |
 | LLOYD (filtre du CMF) | Lloyd Tunisien | Rapports rangés sous ce nom : Lloyd Tunisien 2014, 2016, 2018, 2023. |
 | GROUPE GAT (CMF) | GAT | Rapport annuel consolidé 2015 du groupe GAT Assurances. |
+| AMINA / Assurances AMINA (rapports FTUSA et CGA jusqu'en 2013) | GAT Vie | Rapport annuel 2014 de la CGA : « la société d'assurance « Amina » a changé son nom commercial pour devenir « GAT VIE » ». Contrôle : le rapport FTUSA 2013 donne à GAT VIE, pour 2011, les primes que le rapport 2012 attribue à AMINA (3 220 991 DT). Les exercices 2003–2010 et le chiffre d'affaires par branche 2006–2012 passent sous GAT Vie ; le nom imprimé (« AMINA ») reste dans le champ `libelle`. |
 
 - La fusion AMI → BNA Assurances réunit les séries : quand les deux noms ont publié la même période (79 valeurs de
   2024, dont 15 révisées), la publication la plus récente reste la valeur courante, l'autre est gardée comme
@@ -630,6 +631,8 @@ table `FORMER_NAMES` (`collector/oat/referentiel.py`) et journalisé dans `audit
 - Documents mal classés par le CMF sous un nom d'assureur (sous « LLOYD » : rapports 2017 d'Attijari Bank et
   d'Unifactor) : écartés d'après le nom du fichier (banque, leasing, factoring, SICAV).
 - Écartés car ce sont des banques : « AL BARAKA » (Al Baraka Bank), « GROUPE UIB ».
+- Absorptions, gardées comme sociétés distinctes (elles ont cessé d'exister, aucune série n'est prolongée) :
+  Assurcrédit absorbée par Cotunace fin 2012 (rapport CGA 2013), MGA absorbée par la CTAMA (rapport CGA 2014).
 - Le secteur compte **24 sociétés** : 21 sociétés anonymes d'assurance directe, 2 mutuelles (MAE, CTAMA) et
   1 réassureur (Tunis Re).
 
