@@ -1,4 +1,12 @@
 {
+ "textes/01-5fadc3.fr.json": {
+  "fichier": "traductions/01-5fadc3.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:09:18Z",
+  "segments_non_traduits": 8,
+  "segments": 160
+ },
  "textes/1-1-bdbe62.ar.json": {
   "fichier": "traductions/1-1-bdbe62.ar-fr.json",
   "langue": "fr",
@@ -15,6 +23,46 @@
   "segments_non_traduits": 0,
   "segments": 13
  },
+ "textes/1-5929e8.ar.json": {
+  "fichier": "traductions/1-5929e8.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:01:32Z",
+  "segments_non_traduits": 3,
+  "segments": 20
+ },
+ "textes/1-c6f0ad.ar.json": {
+  "fichier": "traductions/1-c6f0ad.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:01:50Z",
+  "segments_non_traduits": 2,
+  "segments": 25
+ },
+ "textes/1-d5ce32.ar.json": {
+  "fichier": "traductions/1-d5ce32.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:12:35Z",
+  "segments_non_traduits": 10,
+  "segments": 167
+ },
+ "textes/14-1373-18-1954-188f3d.ar.json": {
+  "fichier": "traductions/14-1373-18-1954-188f3d.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:03:17Z",
+  "segments_non_traduits": 0,
+  "segments": 12
+ },
+ "textes/3-578f75.ar.json": {
+  "fichier": "traductions/3-578f75.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:01:06Z",
+  "segments_non_traduits": 4,
+  "segments": 25
+ },
  "textes/32-9d0f7d.ar.json": {
   "fichier": "traductions/32-9d0f7d.ar-fr.json",
   "langue": "fr",
@@ -22,6 +70,14 @@
   "genere_le": "2026-12-11T14:44:20Z",
   "segments_non_traduits": 0,
   "segments": 19
+ },
+ "textes/arrete-1984-09-17.fr.json": {
+  "fichier": "traductions/arrete-1984-09-17.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:18:18Z",
+  "segments_non_traduits": 24,
+  "segments": 194
  },
  "textes/arrete-1992-9-art1.fr.json": {
   "fichier": "traductions/arrete-1992-9-art1.fr-ar.json",
@@ -38,6 +94,14 @@
   "genere_le": "2026-12-11T14:43:54Z",
   "segments_non_traduits": 1,
   "segments": 16
+ },
+ "textes/arrete-2001-07-31-art1.fr.json": {
+  "fichier": "traductions/arrete-2001-07-31-art1.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:03:03Z",
+  "segments_non_traduits": 9,
+  "segments": 55
  },
  "textes/arrete-2001-11-22-art1.ar.json": {
   "fichier": "traductions/arrete-2001-11-22-art1.ar-fr.json",
@@ -63,6 +127,14 @@
   "segments_non_traduits": 1,
   "segments": 17
  },
+ "textes/arrete-2002-11-02-art1.fr.json": {
+  "fichier": "traductions/arrete-2002-11-02-art1.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:02:36Z",
+  "segments_non_traduits": 3,
+  "segments": 72
+ },
  "textes/arrete-2003-03-07-art1.fr.json": {
   "fichier": "traductions/arrete-2003-03-07-art1.fr-ar.json",
   "langue": "ar",
@@ -79,6 +151,38 @@
   "segments_non_traduits": 0,
   "segments": 7
  },
+ "textes/arrete-2017-2.ar.json": {
+  "fichier": "traductions/arrete-2017-2.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:15:32Z",
+  "segments_non_traduits": 3,
+  "segments": 121
+ },
+ "textes/arrete-2022-03-15-art1.ar.json": {
+  "fichier": "traductions/arrete-2022-03-15-art1.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:08:56Z",
+  "segments_non_traduits": 1,
+  "segments": 46
+ },
+ "textes/arrete-2024-1-art1.ar.json": {
+  "fichier": "traductions/arrete-2024-1-art1.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:01:38Z",
+  "segments_non_traduits": 0,
+  "segments": 19
+ },
+ "textes/arrete-du-ministre-des-finances-en-date-du-24-juil-272f60.ar.json": {
+  "fichier": "traductions/arrete-du-ministre-des-finances-en-date-du-24-juil-272f60.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:06:36Z",
+  "segments_non_traduits": 6,
+  "segments": 55
+ },
  "textes/article-32-de-la-constitution-de-la-republique-tun-6fe5e0.fr.json": {
   "fichier": "traductions/article-32-de-la-constitution-de-la-republique-tun-6fe5e0.fr-ar.json",
   "langue": "ar",
@@ -86,6 +190,22 @@
   "genere_le": "2026-12-11T14:45:38Z",
   "segments_non_traduits": 1,
   "segments": 24
+ },
+ "textes/assurance-maladie-66d5f4.fr.json": {
+  "fichier": "traductions/assurance-maladie-66d5f4.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:03:44Z",
+  "segments_non_traduits": 1,
+  "segments": 23
+ },
+ "textes/avis-par-la-ctaf-aux-banques-etablissements-financ-10d37e.ar.json": {
+  "fichier": "traductions/avis-par-la-ctaf-aux-banques-etablissements-financ-10d37e.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:08:23Z",
+  "segments_non_traduits": 0,
+  "segments": 45
  },
  "textes/certificat-daptitude-a-levaluation-du-dommage-corp-a2f8e2.fr.json": {
   "fichier": "traductions/certificat-daptitude-a-levaluation-du-dommage-corp-a2f8e2.fr-ar.json",
@@ -95,6 +215,30 @@
   "segments_non_traduits": 3,
   "segments": 24
  },
+ "textes/circulaire-2007-1.ar.json": {
+  "fichier": "traductions/circulaire-2007-1.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:02:00Z",
+  "segments_non_traduits": 2,
+  "segments": 34
+ },
+ "textes/code-des-regles-deontologiques-de-lagent-dassuranc-d5a8ec.fr.json": {
+  "fichier": "traductions/code-des-regles-deontologiques-de-lagent-dassuranc-d5a8ec.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:13:15Z",
+  "segments_non_traduits": 4,
+  "segments": 142
+ },
+ "textes/code-des-regles-deontologiques-du-courtier-dassura-60fc61.fr.json": {
+  "fichier": "traductions/code-des-regles-deontologiques-du-courtier-dassura-60fc61.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:19:11Z",
+  "segments_non_traduits": 7,
+  "segments": 181
+ },
  "textes/communique-de-presse-version-arabe-2f76d3.ar.json": {
   "fichier": "traductions/communique-de-presse-version-arabe-2f76d3.ar-fr.json",
   "langue": "fr",
@@ -102,6 +246,70 @@
   "genere_le": "2026-12-11T14:42:46Z",
   "segments_non_traduits": 0,
   "segments": 4
+ },
+ "textes/decision-2017-2.fr.json": {
+  "fichier": "traductions/decision-2017-2.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:11:45Z",
+  "segments_non_traduits": 4,
+  "segments": 116
+ },
+ "textes/decret-1931-03-26.fr.json": {
+  "fichier": "traductions/decret-1931-03-26.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:10:14Z",
+  "segments_non_traduits": 2,
+  "segments": 106
+ },
+ "textes/decret-1992-2257-art1.fr.json": {
+  "fichier": "traductions/decret-1992-2257-art1.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:12:51Z",
+  "segments_non_traduits": 7,
+  "segments": 184
+ },
+ "textes/decret-1992-2257-art2.ar.json": {
+  "fichier": "traductions/decret-1992-2257-art2.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:16:56Z",
+  "segments_non_traduits": 4,
+  "segments": 158
+ },
+ "textes/decret-1992-2258-art1.ar.json": {
+  "fichier": "traductions/decret-1992-2258-art1.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:02:26Z",
+  "segments_non_traduits": 2,
+  "segments": 51
+ },
+ "textes/decret-1992-2258-art2.fr.json": {
+  "fichier": "traductions/decret-1992-2258-art2.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:02:16Z",
+  "segments_non_traduits": 1,
+  "segments": 63
+ },
+ "textes/decret-1998-1690-art1.fr.json": {
+  "fichier": "traductions/decret-1998-1690-art1.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:03:22Z",
+  "segments_non_traduits": 1,
+  "segments": 48
+ },
+ "textes/decret-1998-1690-art2.ar.json": {
+  "fichier": "traductions/decret-1998-1690-art2.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:03:53Z",
+  "segments_non_traduits": 0,
+  "segments": 44
  },
  "textes/decret-2006-1224-art1.fr.json": {
   "fichier": "traductions/decret-2006-1224-art1.fr-ar.json",
@@ -127,6 +335,46 @@
   "segments_non_traduits": 1,
   "segments": 23
  },
+ "textes/decret-2006-2069-art2.ar.json": {
+  "fichier": "traductions/decret-2006-2069-art2.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:00:53Z",
+  "segments_non_traduits": 0,
+  "segments": 19
+ },
+ "textes/decret-2006-2336-art1.fr.json": {
+  "fichier": "traductions/decret-2006-2336-art1.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:07:47Z",
+  "segments_non_traduits": 1,
+  "segments": 87
+ },
+ "textes/decret-2006-2336-art2.ar.json": {
+  "fichier": "traductions/decret-2006-2336-art2.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:05:52Z",
+  "segments_non_traduits": 3,
+  "segments": 56
+ },
+ "textes/decret-2006-873-art1.fr.json": {
+  "fichier": "traductions/decret-2006-873-art1.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:02:43Z",
+  "segments_non_traduits": 3,
+  "segments": 31
+ },
+ "textes/decret-2006-873-art2.ar.json": {
+  "fichier": "traductions/decret-2006-873-art2.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:03:38Z",
+  "segments_non_traduits": 0,
+  "segments": 23
+ },
  "textes/decret-2007-1487-art1.fr.json": {
   "fichier": "traductions/decret-2007-1487-art1.fr-ar.json",
   "langue": "ar",
@@ -134,6 +382,62 @@
   "genere_le": "2026-12-11T14:46:03Z",
   "segments_non_traduits": 0,
   "segments": 15
+ },
+ "textes/decret-2007-1871-art1.fr.json": {
+  "fichier": "traductions/decret-2007-1871-art1.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:05:39Z",
+  "segments_non_traduits": 7,
+  "segments": 26
+ },
+ "textes/decret-2019-54.ar.json": {
+  "fichier": "traductions/decret-2019-54.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:01:18Z",
+  "segments_non_traduits": 0,
+  "segments": 28
+ },
+ "textes/decret-sur-les-societes-mutualistes-jort-18-fevrie-9abc33.fr.json": {
+  "fichier": "traductions/decret-sur-les-societes-mutualistes-jort-18-fevrie-9abc33.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:20:14Z",
+  "segments_non_traduits": 17,
+  "segments": 198
+ },
+ "textes/evaluation-nationale-des-risques-de-financement-de-ed6884.ar.json": {
+  "fichier": "traductions/evaluation-nationale-des-risques-de-financement-de-ed6884.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:11:59Z",
+  "segments_non_traduits": 0,
+  "segments": 81
+ },
+ "textes/exemples-de-typologies-de-blanchiment-257d31.fr.json": {
+  "fichier": "traductions/exemples-de-typologies-de-blanchiment-257d31.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:08:36Z",
+  "segments_non_traduits": 3,
+  "segments": 112
+ },
+ "textes/les-tarifs-cadres-des-frais-de-soin-des-victimes-d-57256d.fr.json": {
+  "fichier": "traductions/les-tarifs-cadres-des-frais-de-soin-des-victimes-d-57256d.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:00:29Z",
+  "segments_non_traduits": 0,
+  "segments": 20
+ },
+ "textes/lignes-directrices-relatives-a-la-methodologie-de--460327.fr.json": {
+  "fichier": "traductions/lignes-directrices-relatives-a-la-methodologie-de--460327.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:18:42Z",
+  "segments_non_traduits": 5,
+  "segments": 245
  },
  "textes/liste-des-pays-et-territoires-a-haut-risques-et-no-9c7949.fr.json": {
   "fichier": "traductions/liste-des-pays-et-territoires-a-haut-risques-et-no-9c7949.fr-ar.json",
@@ -151,6 +455,86 @@
   "segments_non_traduits": 1,
   "segments": 12
  },
+ "textes/loi-1996-112-art1.ar.json": {
+  "fichier": "traductions/loi-1996-112-art1.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:00:22Z",
+  "segments_non_traduits": 0,
+  "segments": 22
+ },
+ "textes/medecins-ayant-le-certificat-daptitude-de-levaluat-2edd5d.fr.json": {
+  "fichier": "traductions/medecins-ayant-le-certificat-daptitude-de-levaluat-2edd5d.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:00:35Z",
+  "segments_non_traduits": 21,
+  "segments": 90
+ },
+ "textes/norme-28.fr.json": {
+  "fichier": "traductions/norme-28.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:15:01Z",
+  "segments_non_traduits": 2,
+  "segments": 134
+ },
+ "textes/norme-29.fr.json": {
+  "fichier": "traductions/norme-29.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:19:35Z",
+  "segments_non_traduits": 1,
+  "segments": 159
+ },
+ "textes/norme-30.fr.json": {
+  "fichier": "traductions/norme-30.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:15:50Z",
+  "segments_non_traduits": 2,
+  "segments": 143
+ },
+ "textes/norme-31.fr.json": {
+  "fichier": "traductions/norme-31.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:16:13Z",
+  "segments_non_traduits": 4,
+  "segments": 155
+ },
+ "textes/note-commune-10-loi-2007-70.fr.json": {
+  "fichier": "traductions/note-commune-10-loi-2007-70.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:07:25Z",
+  "segments_non_traduits": 10,
+  "segments": 68
+ },
+ "textes/note-commune-16-loi-2017-66.fr.json": {
+  "fichier": "traductions/note-commune-16-loi-2017-66.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:05:08Z",
+  "segments_non_traduits": 8,
+  "segments": 58
+ },
+ "textes/note-commune-2-loi-2007-70.fr.json": {
+  "fichier": "traductions/note-commune-2-loi-2007-70.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:00:18Z",
+  "segments_non_traduits": 3,
+  "segments": 18
+ },
+ "textes/note-commune-20-loi-2017-66.fr.json": {
+  "fichier": "traductions/note-commune-20-loi-2017-66.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:09:45Z",
+  "segments_non_traduits": 5,
+  "segments": 81
+ },
  "textes/note-commune-23-loi-2003-80.fr.json": {
   "fichier": "traductions/note-commune-23-loi-2003-80.fr-ar.json",
   "langue": "ar",
@@ -158,6 +542,22 @@
   "genere_le": "2026-12-11T14:44:51Z",
   "segments_non_traduits": 3,
   "segments": 17
+ },
+ "textes/note-commune-36-loi-2004-90.fr.json": {
+  "fichier": "traductions/note-commune-36-loi-2004-90.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:10:59Z",
+  "segments_non_traduits": 15,
+  "segments": 109
+ },
+ "textes/note-commune-7-loi-2003-80.fr.json": {
+  "fichier": "traductions/note-commune-7-loi-2003-80.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:00:43Z",
+  "segments_non_traduits": 2,
+  "segments": 22
  },
  "textes/note-de-precision-sur-la-mise-en-oeuvre-des-mesure-1496b4.fr.json": {
   "fichier": "traductions/note-de-precision-sur-la-mise-en-oeuvre-des-mesure-1496b4.fr-ar.json",
@@ -167,6 +567,38 @@
   "segments_non_traduits": 0,
   "segments": 7
  },
+ "textes/note-explicative-de-la-ctaf-concernant-les-pays-a--1af9ff.ar.json": {
+  "fichier": "traductions/note-explicative-de-la-ctaf-concernant-les-pays-a--1af9ff.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:10:00Z",
+  "segments_non_traduits": 0,
+  "segments": 66
+ },
+ "textes/regime-fiscal-du-secteur-d-assurance-dc4362.ar.json": {
+  "fichier": "traductions/regime-fiscal-du-secteur-d-assurance-dc4362.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:17:26Z",
+  "segments_non_traduits": 0,
+  "segments": 138
+ },
+ "textes/reglement-2015-1.ar.json": {
+  "fichier": "traductions/reglement-2015-1.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:04:49Z",
+  "segments_non_traduits": 4,
+  "segments": 54
+ },
+ "textes/reglement-2018-3.fr.json": {
+  "fichier": "traductions/reglement-2018-3.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:11:24Z",
+  "segments_non_traduits": 11,
+  "segments": 148
+ },
  "textes/reglement-2018-4.fr.json": {
   "fichier": "traductions/reglement-2018-4.fr-ar.json",
   "langue": "ar",
@@ -174,6 +606,118 @@
   "genere_le": "2026-12-11T14:45:52Z",
   "segments_non_traduits": 0,
   "segments": 15
+ },
+ "textes/reglement-2022-06-24-art1.fr.json": {
+  "fichier": "traductions/reglement-2022-06-24-art1.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:04:26Z",
+  "segments_non_traduits": 2,
+  "segments": 44
+ },
+ "textes/reglement-2022-1.ar.json": {
+  "fichier": "traductions/reglement-2022-1.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:06:59Z",
+  "segments_non_traduits": 4,
+  "segments": 40
+ },
+ "textes/reglement-2022-2-art1.fr.json": {
+  "fichier": "traductions/reglement-2022-2-art1.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:02:11Z",
+  "segments_non_traduits": 1,
+  "segments": 34
+ },
+ "textes/reglement-2022-2.fr.json": {
+  "fichier": "traductions/reglement-2022-2.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:13:49Z",
+  "segments_non_traduits": 14,
+  "segments": 273
+ },
+ "textes/reglement-2023-1.fr.json": {
+  "fichier": "traductions/reglement-2023-1.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-11T15:06:01Z",
+  "segments_non_traduits": 4,
+  "segments": 91
+ },
+ "textes/reglement-2025-3-art1.ar.json": {
+  "fichier": "traductions/reglement-2025-3-art1.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:07:37Z",
+  "segments_non_traduits": 0,
+  "segments": 51
+ },
+ "textes/resume-executif-de-la-mise-a-jour-de-levaluation-n-db966e.ar.json": {
+  "fichier": "traductions/resume-executif-de-la-mise-a-jour-de-levaluation-n-db966e.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:16:35Z",
+  "segments_non_traduits": 1,
+  "segments": 93
+ },
+ "textes/tarifs-de-lassurance-des-2-roues-a-usage-de-locati-98af98.ar.json": {
+  "fichier": "traductions/tarifs-de-lassurance-des-2-roues-a-usage-de-locati-98af98.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:04:12Z",
+  "segments_non_traduits": 7,
+  "segments": 48
+ },
+ "textes/texte-2510e5.ar.json": {
+  "fichier": "traductions/texte-2510e5.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:08:07Z",
+  "segments_non_traduits": 5,
+  "segments": 52
+ },
+ "textes/texte-2d8659.ar.json": {
+  "fichier": "traductions/texte-2d8659.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:14:36Z",
+  "segments_non_traduits": 10,
+  "segments": 138
+ },
+ "textes/texte-462f06.ar.json": {
+  "fichier": "traductions/texte-462f06.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:01:10Z",
+  "segments_non_traduits": 0,
+  "segments": 88
+ },
+ "textes/texte-473e60.ar.json": {
+  "fichier": "traductions/texte-473e60.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:00:48Z",
+  "segments_non_traduits": 0,
+  "segments": 22
+ },
+ "textes/texte-6a476d.ar.json": {
+  "fichier": "traductions/texte-6a476d.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:03:29Z",
+  "segments_non_traduits": 2,
+  "segments": 38
+ },
+ "textes/texte-73038c.ar.json": {
+  "fichier": "traductions/texte-73038c.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:04:37Z",
+  "segments_non_traduits": 0,
+  "segments": 21
  },
  "textes/texte-7b0031.ar.json": {
   "fichier": "traductions/texte-7b0031.ar-fr.json",
@@ -190,6 +734,14 @@
   "genere_le": "2026-12-11T14:42:40Z",
   "segments_non_traduits": 0,
   "segments": 6
+ },
+ "textes/texte-cb8045.ar.json": {
+  "fichier": "traductions/texte-cb8045.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-11T15:06:44Z",
+  "segments_non_traduits": 0,
+  "segments": 53
  },
  "textes/texte-f17f23.ar.json": {
   "fichier": "traductions/texte-f17f23.ar-fr.json",

@@ -88,86 +88,86 @@
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2012.pdf",
    "sha256": "7711df0eeae58b361bfa828a97186476b8faee6a2de4cdd368a9b4427ff70960",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20241213194055/https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2012.pdf",
+   "archive_le": "2024-12-13T19:40:55Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2021-DEF.pdf",
    "sha256": "aff9fe9fb48bac9d341b425d2d4c169ebd5e13d2726b353351814dcf61d7840a",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20241213180817/https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2021-DEF.pdf",
+   "archive_le": "2024-12-13T18:08:17Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport2007.pdf",
    "sha256": "0b40b4ad8b7b3d3df1230c6ca3bbd9b1098ca5c629e37198ba9ab6407effedf8",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20241213192010/https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport2007.pdf",
+   "archive_le": "2024-12-13T19:20:10Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/rapport2008.pdf",
    "sha256": "9cce705e6f6212fc99ae91ce193b51e6c0cee988a0a508dfb8d4670776f01b9b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20241213182751/https://www.ftusanet.org/wp-content/uploads/2023/10/rapport2008.pdf",
+   "archive_le": "2024-12-13T18:27:51Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2026/01/Rapport-FTUSA2024-version-finale.pdf",
    "sha256": "d885b93e4bda0a542a303c8a004925b980f29d681f1145ef76a4adec3c1e2e58",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260218234017/https://www.ftusanet.org/wp-content/uploads/2026/01/Rapport-FTUSA2024-version-finale.pdf",
+   "archive_le": "2026-02-18T23:40:17Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2026/03/Rapport-annuel-2023.pdf",
    "sha256": "fa707c55fcf1aba0b3e158709ef675a6b3fdde70e1a7de46d0d33af82761dfe6",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261211145623/https://www.ftusanet.org/wp-content/uploads/2026/03/Rapport-annuel-2023.pdf",
+   "archive_le": "2026-12-11T14:56:23Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
    "sha256": "d5faadbce8076a1577ae5dc43db80f856830f97b4f89c1958c3af907835a5321",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261211145701/https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+   "archive_le": "2026-12-11T14:57:01Z",
+   "statut": "archive"
   },
   {
    "url": "https://drive.google.com/file/d/1p9lNuly9JRxA9sxxRVWWKWTK29LcbLMY/view?usp=sharing",
    "sha256": "51246a5f561dd6d6cc805bfea5b784c179e7ddc0d1b4bf90bd9a704f549ff5f9",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261211145742/https://drive.google.com/file/d/1p9lNuly9JRxA9sxxRVWWKWTK29LcbLMY/view?usp=sharing",
+   "archive_le": "2026-12-11T14:57:42Z",
+   "statut": "archive"
   },
   {
    "url": "https://drive.google.com/file/d/1jcF5JJ219VNz1iGbqfjBIgx2VP6-CY9S/view?usp=sharing",
    "sha256": "0fb25ad9c648abe9d735e5bc7df89d6f9b5286ba5550d3342cdcf417fc87678d",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250414153557/https://drive.google.com/file/d/1jcF5JJ219VNz1iGbqfjBIgx2VP6-CY9S/view?usp=sharing",
+   "archive_le": "2025-04-14T15:35:57Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAP_CGA_FR_ANG_2022.pdf",
    "sha256": "0d0eb304d97ce1f1933e7702d3b975001de2178b62931a4e0687ca9c042665f0",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240714120717/https://www.cga.gov.tn/fileadmin/contenus/pdf/RAP_CGA_FR_ANG_2022.pdf",
+   "archive_le": "2024-07-14T12:07:17Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAP_CGA_FR_ANG_2021_nouvelle_version.pdf",
    "sha256": "991e3fe2a937a8aa8d67a21c850a92f3b982c38c0845fb00a10d61d2af49c0e9",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20230713115021/https://www.cga.gov.tn/fileadmin/contenus/pdf/RAP_CGA_FR_ANG_2021_nouvelle_version.pdf",
+   "archive_le": "2023-07-13T11:50:21Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAPPORT_CGA_FR_ANG_2020.pdf",
    "sha256": "366e8aea4ed006f8f8731950a85d9d3f8e942a3fbef2868da145d49c22d4f466",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250414170633/https://www.cga.gov.tn/fileadmin/contenus/pdf/RAPPORT_CGA_FR_ANG_2020.pdf",
+   "archive_le": "2025-04-14T17:06:33Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR-ANG_-_CGA_2019_-_VF.pdf",
@@ -7353,9 +7353,9 @@
   }
  ],
  "resume": {
-  "archive": 0,
-  "existant": 12,
+  "archive": 3,
+  "existant": 21,
   "echec": 0,
-  "en_attente": 1038
+  "en_attente": 1026
  }
 }
