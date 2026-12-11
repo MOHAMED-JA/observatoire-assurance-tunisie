@@ -8,6 +8,7 @@ import type { Locale } from "@/lib/format";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { rankPassages, type Passage, type ReportText } from "@/lib/report-search";
 import { cn } from "@/lib/utils";
+import { ReadAloud, VoiceInput } from "./speech";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /** Rapports parcourus quand les données ne répondent pas (les plus récents). */
@@ -71,6 +72,7 @@ export function AssistantChat({ locale }: { locale: Locale }) {
         <label htmlFor="as-q" className="sr-only">{t.title}</label>
         <input id="as-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.placeholder} dir="auto" autoComplete="off" data-testid="as-input"
           className="h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 text-[15px] text-ink hover:border-accent focus-visible:border-accent" />
+        <VoiceInput locale={locale} onText={(text, final) => { if (final) ask(text); else setQ(text); }} />
         <button type="submit" className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-medium text-accent-ink cursor-pointer" data-testid="as-submit">
           <Send size={15} aria-hidden className="rtl:-scale-x-100" />{t.ask}
         </button>
@@ -111,6 +113,10 @@ function AnswerCard({ e, locale, onAsk }: { e: Entry; locale: Locale; onAsk: (q:
           : fallback && e.passages === undefined ? <p>{t.searching}</p>
           : fallback && e.passages?.length ? <p>{t.fromReports}</p>
           : <p>{a.page ? t.noValue : t.notUnderstood}</p>}
+        {a.text && (
+          <ReadAloud locale={locale} lang={/[\u0600-\u06FF]/.test(a.text) ? "ar" : "fr"} className="mt-2"
+            getParts={() => [a.text!, ...(a.list ?? [])]} />
+        )}
         {a.list && a.list.length > 0 && <ul className="mt-2 space-y-0.5 text-sm tabular" dir="auto">{a.list.map((x) => <li key={x}>{x}</li>)}</ul>}
         {a.table && (
           <div className="mt-3 overflow-x-auto">

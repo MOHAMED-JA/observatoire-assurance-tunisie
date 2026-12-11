@@ -549,6 +549,13 @@ Calcul de l'observatoire, **non officiel**, affiché dans Tableaux de bord › S
 - **Affichage** : bouton de langue marqué d'une icône, encadré « traduction automatique » qui nomme le modèle et le nombre de passages non traduits, lien vers le texte officiel. Seul le texte officiel fait foi.
 - Fichiers : `/traductions/<slug>.<source>-<cible>.json` (mêmes blocs que `/textes/`), index `/traductions/index.json`. Tests : `tools/traduction/test_traduire.py` (traducteur simulé).
 
+## Recherche vocale et lecture audio ✅ (11/12/2026)
+
+- Uniquement les API Web Speech du navigateur : aucune bibliothèque, aucun service payant, aucun compte.
+- **Dictée** (`SpeechRecognition`, langue `fr-FR` ou `ar-TN`) : bouton micro dans l'assistant, la recherche (Ctrl K), la recherche dans les rapports et la recherche par le sens. Affiché seulement si le navigateur sait dicter (Chrome, Edge, Safari). Chrome et Edge transmettent le son à leur propre service de reconnaissance : c'est dit dans l'info-bulle du bouton. Rien n'est envoyé à l'observatoire.
+- **Lecture à voix haute** (`speechSynthesis`, voix installées sur l'appareil, traitement local) : réponses de l'assistant et textes réglementaires (texte officiel ou traduction automatique), passage lu surligné. S'il n'y a pas de voix dans la langue du texte, un message le dit.
+- Code : `web/components/speech.tsx`. Tests : API simulées dans le navigateur des tests (pas de micro).
+
 ## OCR des PDF scannés (Tesseract) ✅ (10/12/2026)
 
 - Tesseract 5 (`fra`, `ara`) et `pdftoppm` à 300 dpi, logiciels libres installés par la CI (`apt`).

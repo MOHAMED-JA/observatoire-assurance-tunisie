@@ -106,6 +106,9 @@ navigateur du visiteur.
   OPUS-MT exécutés pendant la collecte, nombres recopiés à l'identique, encadré « traduction automatique » ;
   seul le texte officiel fait foi.
 
+- **Voix** : dictée des questions (assistant, recherches) et lecture à voix haute des réponses et des textes
+  réglementaires, avec les seules API du navigateur (gratuit, sans compte).
+
 - **Chiffre d'affaires par branche** (page « Marché » et fiche de chaque société) : primes émises en affaires
   directes par branche (automobile, santé, vie, risques divers, incendie, transport, crédit, grêle et bétail,
   accidents du travail), pour tout le secteur ou pour chaque société, de 2006 à 2025 (17 exercices contrôlés).

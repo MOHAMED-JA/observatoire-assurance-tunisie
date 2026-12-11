@@ -9,6 +9,7 @@ import type { MachineTranslation, RegBlock, RegDocument } from "@/lib/types";
 import { getLot3Dict } from "@/lib/i18n-lot3";
 import { cn } from "@/lib/utils";
 import { segmentClass, useSlidingPill } from "./ui/sliding";
+import { ReadAloud } from "./speech";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 type Lang = "fr" | "ar";
@@ -57,6 +58,7 @@ export function TextReader({ locale, doc, machine = NO_MT }: { locale: Locale; d
   const [onlyMatches, setOnlyMatches] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
   const [goTo, setGoTo] = useState("");
+  const [reading, setReading] = useState<number | null>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -229,6 +231,15 @@ export function TextReader({ locale, doc, machine = NO_MT }: { locale: Locale; d
               </div>
             )}
           </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <ReadAloud locale={locale} lang={lang}
+              getParts={() => visible.map((p) => (p.b.t === "a" ? `${t(textDict.articleLabel, { n: p.b.num ?? "" })}. ${p.b.x}` : p.b.x))}
+              onPart={(i) => {
+                const p = i === null ? null : visible[i];
+                setReading(p ? p.i : null);
+                if (p) document.getElementById(p.anchor)?.scrollIntoView({ block: "center", behavior: "smooth" });
+              }} />
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-2">
             <span id="reader-hint">{terms.length && total ? t(r.matchArticles, { n: matched }) : r.readerSearchHint}</span>
             <label className={cn("flex items-center gap-1.5", terms.length ? "cursor-pointer" : "opacity-50")}>
@@ -257,17 +268,18 @@ export function TextReader({ locale, doc, machine = NO_MT }: { locale: Locale; d
               const rs = ranges.get(p.i) ?? [];
               const first = firsts.get(p.i) ?? 0;
               const body = <Highlighted text={p.b.x} ranges={rs} first={first} current={current} />;
+              const readingCls = reading === p.i ? "rounded-lg bg-[color-mix(in_oklab,var(--accent)_10%,transparent)] ring-1 ring-accent/40" : "";
               if (p.b.t === "h") {
                 const lvl = p.b.n ?? 1;
                 const Tag = lvl <= 1 ? "h2" : lvl === 2 ? "h3" : "h4";
                 return (
-                  <Tag key={p.anchor} id={p.anchor} tabIndex={-1} className={cn("scroll-mt-48 text-balance font-semibold tracking-tight outline-none",
+                  <Tag key={p.anchor} id={p.anchor} tabIndex={-1} className={cn(readingCls, "scroll-mt-48 text-balance font-semibold tracking-tight outline-none",
                     lvl <= 1 ? "pt-4 text-xl" : lvl === 2 ? "pt-2 text-lg" : "text-base")}>{body}</Tag>
                 );
               }
               if (p.b.t === "a") {
                 return (
-                  <article key={p.anchor} id={p.anchor} tabIndex={-1} className="group scroll-mt-48 rounded-xl outline-none [content-visibility:auto] [contain-intrinsic-size:auto_6rem] focus-visible:ring-2 focus-visible:ring-accent" data-testid="reader-article">
+                  <article key={p.anchor} id={p.anchor} tabIndex={-1} data-reading={reading === p.i || undefined} className={cn(readingCls, "group scroll-mt-48 rounded-xl outline-none [content-visibility:auto] [contain-intrinsic-size:auto_6rem] focus-visible:ring-2 focus-visible:ring-accent")} data-testid="reader-article">
                     <header className="mb-1 flex items-center gap-2">
                       <h5 className="text-sm font-semibold text-accent">{t(textDict.articleLabel, { n: p.b.num ?? "" })}</h5>
                       <button type="button" onClick={() => copyLink(p.anchor)} aria-label={`${r.copyLink} ${p.b.num ?? ""}`}
@@ -281,7 +293,7 @@ export function TextReader({ locale, doc, machine = NO_MT }: { locale: Locale; d
                   </article>
                 );
               }
-              return <p key={p.anchor} id={p.anchor} className="whitespace-pre-line text-pretty [content-visibility:auto] [contain-intrinsic-size:auto_3rem]">{body}</p>;
+              return <p key={p.anchor} id={p.anchor} data-reading={reading === p.i || undefined} className={cn(readingCls, "whitespace-pre-line text-pretty [content-visibility:auto] [contain-intrinsic-size:auto_3rem]")}>{body}</p>;
             })}
           </div>
         )}

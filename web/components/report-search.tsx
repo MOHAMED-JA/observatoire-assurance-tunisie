@@ -9,6 +9,7 @@ import type { Locale } from "@/lib/format";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { findPassages, type Passage, type ReportText } from "@/lib/report-search";
 import type { RapportTexte } from "@/lib/types";
+import { VoiceInput } from "./speech";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const LIMIT = 60;
@@ -99,6 +100,7 @@ export function ReportSearch({ locale, rapports }: { locale: Locale; rapports: R
               className="h-10 w-full rounded-xl border border-line bg-surface ps-9 pe-3 text-sm text-ink hover:border-accent focus-visible:border-accent" />
           </span>
         </label>
+        <VoiceInput locale={locale} className="size-10" onText={(text, final) => { setQ(text); if (final) setQuery(text.trim()); }} />
         <Select id="rs-only" label={t.allReports} value={only} onChange={(e) => setOnly(e.target.value)} className="w-64">
           <option value="all">{t.allReports}</option>
           {readable.map((r) => <option key={r.slug} value={r.slug}>{r.titre}</option>)}

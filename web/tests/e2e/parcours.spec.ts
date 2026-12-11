@@ -879,6 +879,62 @@ test("réglementation : traduction automatique étiquetée pour un texte publié
   expect(errors).toEqual([]);
 });
 
+// API vocales du navigateur simulées : pas de micro ni de voix dans le navigateur des tests.
+const fakeSpeech = () => {
+  const w = window as unknown as Record<string, unknown>;
+  w.__spoken = [];
+  class FakeRecognition {
+    lang = ""; interimResults = false; continuous = false; maxAlternatives = 1;
+    onresult: ((e: unknown) => void) | null = null; onerror: ((e: unknown) => void) | null = null; onend: (() => void) | null = null;
+    start() {
+      (w as Record<string, unknown>).__recLang = this.lang;
+      setTimeout(() => {
+        this.onresult?.({ resultIndex: 0, results: [Object.assign([{ transcript: "résultat de star" }], { isFinal: true })] });
+        this.onend?.();
+      }, 50);
+    }
+    stop() { this.onend?.(); }
+    abort() {}
+  }
+  w.SpeechRecognition = FakeRecognition;
+  class FakeUtterance { text: string; lang = ""; voice = null; onstart: (() => void) | null = null; onend: (() => void) | null = null; onerror = null; constructor(t: string) { this.text = t; } }
+  w.SpeechSynthesisUtterance = FakeUtterance;
+  Object.defineProperty(window, "speechSynthesis", { configurable: true, value: {
+    speak(u: FakeUtterance) { (w.__spoken as string[]).push(`${u.lang}|${u.text}`); setTimeout(() => { u.onstart?.(); setTimeout(() => u.onend?.(), 30); }, 10); },
+    cancel() {}, pause() {}, resume() {}, getVoices() { return []; },
+  } });
+};
+
+test("voix : dictée d'une question à l'assistant et lecture à voix haute (API du navigateur)", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.addInitScript(fakeSpeech);
+  await page.goto("/fr/assistant/");
+  await page.getByTestId("voice-input").click();
+  await expect(page.getByTestId("as-answer").first()).toContainText(/STAR/i);
+  expect(await page.evaluate(() => (window as unknown as { __recLang: string }).__recLang)).toBe("fr-FR");
+  await page.getByTestId("read-aloud-play").first().click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken.length)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken[0])).toMatch(/^fr-FR\|/);
+
+  await page.goto("/ar/reglementation/reglement-2018-4/?langue=ar");
+  await expect(page.getByTestId("reader-text")).toHaveAttribute("lang", "ar");
+  await page.getByTestId("read-aloud-play").click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken.length)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken[0])).toMatch(/^ar-TN\|/);
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("voix : boutons absents si le navigateur ne propose pas ces API", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as Record<string, unknown>;
+    delete w.SpeechRecognition; delete w.webkitSpeechRecognition;
+  });
+  await page.goto("/fr/assistant/");
+  await expect(page.getByTestId("as-input")).toBeVisible();
+  await expect(page.getByTestId("voice-input")).toHaveCount(0);
+});
+
 test("constructeur de graphiques : mesure, sociétés, classement, lien partageable", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/graphiques/");

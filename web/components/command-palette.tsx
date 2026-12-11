@@ -7,6 +7,7 @@ import { CompanyLogo } from "./company-logo";
 import type { Locale } from "@/lib/format";
 import { t, type Dict } from "@/lib/i18n";
 import { PATHS, searchItems, type NavKey } from "@/lib/nav";
+import { VoiceInput } from "./speech";
 import { cn } from "@/lib/utils";
 
 export interface PaletteCompany { id: number; nom: string; cle: string; logo: string | null }
@@ -56,6 +57,7 @@ export function CommandPalette({ locale, onClose, companies, d }: {
             placeholder={d.ui.searchPlaceholder} aria-label={d.ui.searchPlaceholder} role="combobox" aria-expanded="true"
             aria-controls={listId} aria-activedescendant={shown[active] ? `${listId}-${shown[active].key}` : undefined}
             className="h-14 w-full bg-transparent text-base outline-none placeholder:text-ink-2" />
+          <VoiceInput locale={locale} className="size-9 border-transparent" onText={(text) => { setQ(text); setIndex(0); }} />
           <kbd className="rounded border border-line px-1.5 text-[11px] text-ink-2">Esc</kbd>
         </div>
         <ul id={listId} role="listbox" aria-label={d.ui.search} className="max-h-[50vh] overflow-y-auto p-2">

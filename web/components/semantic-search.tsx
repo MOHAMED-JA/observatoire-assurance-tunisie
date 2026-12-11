@@ -10,6 +10,7 @@ import type { Locale } from "@/lib/format";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { PATHS } from "@/lib/nav";
 import { blockAnchor } from "@/lib/reglementation";
+import { VoiceInput } from "./speech";
 import {
   SEMANTIC_MODEL, SEMANTIC_MODEL_MB, SemVectors, cleanText, closeness, topK,
   type SemHit, type SemIndex,
@@ -145,6 +146,7 @@ export function SemanticSearch({ locale, regTitles, reports }: {
             <input id="sem-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.placeholder} data-testid="semantic-q"
               className="h-10 w-full rounded-xl border border-line bg-surface px-3 text-sm text-ink hover:border-accent focus-visible:border-accent" />
           </label>
+          <VoiceInput locale={locale} className="size-10" onText={(text) => setQ(text)} />
           <Select id="sem-scope" label={t.scope} value={scope} onChange={(e) => setScope(e.target.value)} data-testid="semantic-scope" className="w-56">
             {Object.entries(t.scopes).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </Select>
