@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { Chart } from "./chart";
+import { oneOf, useUrlState } from "@/lib/url-state";
 import { ChartTable, DataTable, type Cell } from "./data-table";
 import { SourceLink } from "./source-link";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
@@ -18,7 +18,7 @@ export interface CompanyData {
 
 export function CompanyExplorer({ locale, data }: { locale: Locale; data: CompanyData }) {
   const d = getDict(locale);
-  const [base, setBase] = useState(data.bases[0] ?? "primes_emises");
+  const [base, setBase] = useUrlState("indicateur", data.bases[0] ?? "primes_emises", oneOf(data.bases));
   const isCount = base === "nb_sinistres_declares";
   const unit = isCount ? d.unitCount : d.unitMDT;
   const unitLong = isCount ? d.unitCount : d.unitMDTLong;

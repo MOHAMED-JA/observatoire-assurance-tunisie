@@ -7,6 +7,7 @@ import { SourceNote } from "./source-note";
 import type { Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import type { Agents } from "@/lib/types";
+import { intIn, oneOf, useUrlState } from "@/lib/url-state";
 
 /** Page « Agents » : choix de l'exercice (chaque rapport annuel du CGA lu), mesure (nombre ou densité pour
  *  100 000 habitants) et lecture de l'évolution, exercice après exercice. */
@@ -16,8 +17,8 @@ export function AgentsView({ locale, data, companies }: {
   const a = getDict(locale).agents;
   const exercices = data.exercices.length ? data.exercices : [data];
   const chrono = exercices.map((e) => e.annee).sort((x, y) => x - y);
-  const [year, setYear] = useState(exercices[0]!.annee);
-  const [measure, setMeasure] = useState<AgentsMeasure>("count");
+  const [year, setYear] = useUrlState("annee", exercices[0]!.annee, intIn(chrono));
+  const [measure, setMeasure] = useUrlState<AgentsMeasure>("mesure", "count", oneOf(["count", "density"] as const));
   const [playing, setPlaying] = useState(false);
   const ex = exercices.find((e) => e.annee === year) ?? exercices[0]!;
   const pop = data.population?.valeurs;

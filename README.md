@@ -84,6 +84,10 @@ navigateur du visiteur.
   capture horodatée de chaque document source sur la Wayback Machine d'Internet Archive (`preuves.json`,
   commande `oat archiver`, quelques documents à chaque collecte). Gratuit, sans compte.
 
+- **Liens de partage complets** : les filtres (société, exercice, branche, vue, gouvernorat, indicateur,
+  ratio) sont écrits dans l'adresse de la page (Marché, Agents, Analyse, Veille, fiche société, Tableaux de bord) ;
+  le bouton « Partager cette vue » ou un simple copier-coller de l'adresse rouvre exactement la même vue.
+
 - **Chiffre d'affaires par branche** (page « Marché » et fiche de chaque société) : primes émises en affaires
   directes par branche (automobile, santé, vie, risques divers, incendie, transport, crédit, grêle et bétail,
   accidents du travail), pour tout le secteur ou pour chaque société, de 2006 à 2025 (17 exercices contrôlés).

@@ -8,6 +8,7 @@ import { fmtDate, fmtNumber, pctChange, toNumber, type Locale } from "@/lib/form
 import { getDict, t } from "@/lib/i18n";
 import { getVeilleDict } from "@/lib/i18n-veille";
 import type { EfDocument, ReadStatus, TrimDocument } from "@/lib/types";
+import { useUrlState } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
 
 export interface VeilleCompany { id: number; nom: string; cle: string; logo: string | null }
@@ -38,11 +39,13 @@ export function CmfDocsExplorer(props: Props) {
   const docs: (EfDocument | TrimDocument)[] = props.docs;
   const d = getDict(locale);
   const v = getVeilleDict(locale);
-  const [company, setCompany] = useState("all");
-  const [year, setYear] = useState("all");
-  const [quarter, setQuarter] = useState("all");
-  const [reading, setReading] = useState<Reading>("all");
-  const [nature, setNature] = useState<Nature>("all");
+  // filtres gardés dans l'adresse (préfixe ef- ou trim- : les deux listes partagent la page Veille)
+  const any = (r: string) => (/^(all|[\w-]+)$/.test(r) ? r : undefined);
+  const [company, setCompany] = useUrlState(`${kind}-societe`, "all", any);
+  const [year, setYear] = useUrlState(`${kind}-annee`, "all", any);
+  const [quarter, setQuarter] = useUrlState(`${kind}-trimestre`, "all", any);
+  const [reading, setReading] = useUrlState<Reading>(`${kind}-lecture`, "all", (r) => (["all", "read", "unread"].includes(r) ? r as Reading : undefined));
+  const [nature, setNature] = useUrlState<Nature>(`${kind}-nature`, "all", (r) => (["all", "annuel", "intermediaire"].includes(r) ? r as Nature : undefined));
   const [limit, setLimit] = useState(PAGE);
 
   const byId = useMemo(() => new Map(companies.map((c) => [c.id, c])), [companies]);

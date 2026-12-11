@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, MapPin, X } from "lucide-react";
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useUrlState } from "@/lib/url-state";
 import { CompanyLogo } from "./company-logo";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Select } from "./ui/select";
@@ -39,8 +40,11 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear, me
   const byId = useMemo(() => new Map(companies.map((c) => [c.id, c])), [companies]);
   const govName = useMemo(() => new Map(data.gouvernorats.map((g) => [g.code, locale === "ar" ? g.nom_ar : g.nom_fr])),
     [data.gouvernorats, locale]);
-  const [societe, setSociete] = useState<string | null>(null);
-  const [gov, setGov] = useState<string | null>(null);
+  // société et gouvernorat gardés dans l'adresse (lien partagé)
+  const [societe, setSociete] = useUrlState<string | null>("agents-societe", null,
+    (r) => (data.societes.some((s) => s.nom_publie === r) ? r : undefined), (v) => v ?? "");
+  const [gov, setGov] = useUrlState<string | null>("gouvernorat", null,
+    (r) => (data.gouvernorats.some((g) => g.code === r) ? r : undefined), (v) => v ?? "");
   const [tip, setTip] = useState<Tip | null>(null);
   const box = useRef<HTMLDivElement>(null);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Chart } from "./chart";
 import { ChartTable, DataTable } from "./data-table";
 import { SourceLink } from "./source-link";
@@ -13,6 +13,7 @@ import { fmtNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import type { SectorBranches } from "@/lib/types";
+import { intIn, oneOf, useUrlState } from "@/lib/url-state";
 
 /** Chiffre d'affaires par branche, pour le secteur ou une société : évolution, répartition et parts de marché.
  * Avec `fixed`, la vue est limitée à une société (page de la société). */
@@ -26,10 +27,12 @@ export function SectorBranchesView({ locale, data, names, fixed }: {
     const list = branchCompanies(years).map((c) => ({ ...c, nom: (c.company_id !== null ? names[c.company_id] : null) ?? c.libelle }));
     return list.sort((a, b) => a.nom.localeCompare(b.nom, locale));
   }, [years, names, locale]);
-  const [scope, setScope] = useState(fixed ?? SECTOR);
+  // filtres gardés dans l'adresse : un lien partagé rouvre la même société, le même exercice et la même vue
+  const scopes = useMemo(() => [SECTOR, ...companies.map((c) => c.cle)], [companies]);
+  const [scope, setScope] = useUrlState("branches-societe", fixed ?? SECTOR, (r) => (fixed ? undefined : oneOf(scopes)(r)));
   const present = years.filter((y) => valuesFor(y, scope));
-  const [annee, setAnnee] = useState(years.at(-1)?.annee ?? 0);
-  const [view, setView] = useState<"amounts" | "shares">("amounts");
+  const [annee, setAnnee] = useUrlState("branches-annee", years.at(-1)?.annee ?? 0, intIn(years.map((y) => y.annee)));
+  const [view, setView] = useUrlState<"amounts" | "shares">("branches-vue", "amounts", oneOf(["amounts", "shares"] as const));
   if (!years.length) return null;
 
   const who = scope === SECTOR ? p.sector : companies.find((c) => c.cle === scope)?.nom ?? scope;

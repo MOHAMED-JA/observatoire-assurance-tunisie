@@ -2,6 +2,7 @@
 
 import { Pause, Play } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { useUrlState } from "@/lib/url-state";
 import { Chart } from "./chart";
 import { ChartTable } from "./data-table";
 import { SourceLink } from "./source-link";
@@ -79,7 +80,7 @@ export function SectorLongRun({ locale, sector, names }: { locale: Locale; secto
   const parts = sector.parts;
   const [idx, setIdx] = useState(Math.max(parts.length - 1, 0));
   const [playing, setPlaying] = useState(false);
-  const [focus, setFocus] = useState("");
+  const [focus, setFocus] = useUrlState("parts-societe", "", (r) => (parts.some((y) => y.societes.some((s) => s.cle === r)) ? r : undefined));
   const name = (s: { company_id: number | null; libelle: string }) => (s.company_id !== null ? names[s.company_id] : null) ?? s.libelle;
 
   useEffect(() => {

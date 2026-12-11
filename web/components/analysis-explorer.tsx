@@ -54,10 +54,10 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
   const marketYear = data.marche.find((m) => m.annee === ex?.annee);
 
   const marketYears = data.marche.map((m) => m.annee).sort((x, y) => y - x);
-  const [group, setGroup] = useState<(typeof GROUPS)[number]>("roe");
-  const [ratioCode, setRatioCode] = useState("roe");
-  const [rankYear, setRankYear] = useState<number | undefined>(() =>
-    defaultYear(data.marche.map((m) => ({ annee: m.annee, n: data.societes.filter((s) => s.exercices.some((e) => e.annee === m.annee)).length }))) ?? marketYears[0]);
+  const [group, setGroup] = useUrlState<(typeof GROUPS)[number]>("groupe", "roe", oneOf(GROUPS));
+  const [ratioCode, setRatioCode] = useUrlState("ratio", "roe", (r) => (data.ratios.some((x) => x.code === r) ? r : undefined));
+  const [rankYear, setRankYear] = useUrlState<number | undefined>("classement-annee",
+    defaultYear(data.marche.map((m) => ({ annee: m.annee, n: data.societes.filter((s) => s.exercices.some((e) => e.annee === m.annee)).length }))) ?? marketYears[0], intIn(marketYears), (v) => (v === undefined ? "" : String(v)));
   const marketCompanies = useMemo(() => new Map(companies.map((c) => [c.id, { id: c.id, nom: c.nom, cle: c.cle }])), [companies]);
   const openCompany = (id: number, y = rankYear) => {
     setCid(id);

@@ -840,6 +840,29 @@ test("preuves : empreintes SHA-256 identiques aux fichiers servis, liste des doc
   expect(errors).toEqual([]);
 });
 
+test("liens de partage : société, exercice et branche gardés dans l'adresse et rouverts", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/marche/");
+  const scope = page.getByTestId("branches-scope");
+  await scope.scrollIntoViewIfNeeded();
+  const cle = await scope.locator("option").nth(1).getAttribute("value");
+  await scope.selectOption(cle!);
+  await page.getByTestId("branches").getByRole("radio", { name: /%|Parts/ }).first().click().catch(() => {});
+  await expect(page).toHaveURL(/branches-societe=/);
+  const url = page.url();
+  await page.goto(url);
+  await expect(page.getByTestId("branches-scope")).toHaveValue(cle!);
+  // agents : exercice et société
+  await page.goto("/fr/agents/");
+  const company = page.getByTestId("agents-company");
+  const nom = await company.locator("option").nth(1).getAttribute("value");
+  await company.selectOption(nom!);
+  await expect(page).toHaveURL(/agents-societe=/);
+  await page.reload();
+  await expect(page.getByTestId("agents-company")).toHaveValue(nom!);
+  expect(errors).toEqual([]);
+});
+
 test("assistant : phrases libres, tableau de comparaison, suite de conversation, aucune invention", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/assistant/");
