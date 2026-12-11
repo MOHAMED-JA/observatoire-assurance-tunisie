@@ -13,7 +13,7 @@ from functools import cached_property, partial
 from pathlib import Path
 from typing import Any
 
-from oat import config, etats_financiers, ocr, rapports_texte, secteur, secteur_branches, textes
+from oat import acaps, config, etats_financiers, ocr, rapports_texte, secteur, secteur_branches, textes
 from oat.collect import Collector, SourceOutcome
 from oat.http import FetchError, FetchResult
 from oat.referentiel import bourse_indicator_def, company_key, ef_indicator_def
@@ -1209,6 +1209,126 @@ class PeriodicCollector(Collector):
 
         return self._run(sid, job)
 
+    # ------------------------------------------------------------------ ACAPS (Maroc)
+    def maroc(self, cache_dir: Path | None = None) -> SourceOutcome:
+        """Indicateurs du marché marocain publiés par l'ACAPS, pour la comparaison Tunisie-Maroc. Les pages de liste
+        sont relues une fois par jour ; chaque PDF n'est lu qu'une fois par version du lecteur (ou s'il change)."""
+        sid = "acaps_maroc"
+        store = self.store
+
+        def job(_run_id: int) -> tuple[int, int, str | None]:
+            docs: set[tuple[str, str, int]] = set()
+            for page in acaps.PUBLICATIONS_URLS:
+                try:
+                    docs.update(acaps.discover(self._fetch(sid, page, conditional=False).text()))
+                except FetchError as exc:
+                    self.alerts.add("info", sid, f"liste {page} illisible ({exc.reason}) : documents connus seuls")
+            for url in acaps.KNOWN_URLS:
+                docs.update(acaps.discover(f'href="{url}"'))
+            # un seul document de chaque type : le plus récent (il reprend et révise les exercices précédents)
+            latest: dict[str, tuple[str, str, int]] = {}
+            for d in sorted(docs, key=lambda d: d[2]):
+                latest[d[0]] = d
+            added = 0
+            for kind, url, annee in latest.values():
+                row = store.conn.execute("SELECT version FROM maroc_documents WHERE url=?", (url,)).fetchone()
+                if row and row["version"] >= acaps.VERSION:
+                    continue
+                cached = cache_dir / url.rsplit("/", 1)[-1].replace("%20", " ") if cache_dir else None
+                try:
+                    if cached and cached.exists():
+                        content = cached.read_bytes()
+                    else:
+                        content = self._fetch(sid, url, conditional=False).content
+                        if not content.startswith(b"%PDF"):
+                            raise FetchError(url, "réponse qui n'est pas un PDF")
+                except FetchError as exc:
+                    self.alerts.add("info", sid, f"ACAPS {kind} {annee} : non téléchargé ({exc}), nouvel essai demain")
+                    continue
+                added += self._maroc_document(kind, annee, url, content)
+            return added, 0, None
+
+        return self._run(sid, job)
+
+    def _maroc_document(self, kind: str, annee: int, url: str, content: bytes) -> int:
+        store = self.store
+        pages = acaps.layout_pages(content)
+        rows: list[tuple[str, int, str, str | None, str, str, int | None, bool]] = []
+        problems: list[str] = []
+
+        def attempt(label: str, fn: Any) -> None:
+            try:
+                fn()
+            except acaps.StructureChanged as exc:
+                problems.append(f"{label} : {exc}")
+
+        if kind == "decennal":
+            def branches() -> None:
+                b = acaps.parse_branches(pages)
+                for code, vals in b.valeurs.items():
+                    for y, v in vals.items():
+                        rows.append(("primes_branche", y, code, b.libelles[code], str(v), "MDH", b.page,
+                                     b.controle[y]))
+                for y, v in b.total.items():
+                    rows.append(("primes_total", y, "", "TOTAL", str(v), "MDH", b.page, True))
+                    vie = sum(b.valeurs.get(c, {}).get(y, 0) for c in acaps.VIE)
+                    rows.append(("primes_vie", y, "", "Vie (épargne, décès, acceptations vie)", str(vie), "MDH",
+                                 b.page, b.controle[y]))
+
+            def penetration() -> None:
+                page, vals = acaps.parse_penetration(pages)
+                rows.extend(("penetration", y, "", None, str(v), "%", page, True) for y, v in vals.items())
+
+            def densite() -> None:
+                page, vals = acaps.parse_densite(content, pages)
+                rows.extend(("densite", y, "", None, str(v), "DH", page, True) for y, v in vals.items())
+
+            def takaful() -> None:
+                page, vals = acaps.parse_takaful(content, pages)
+                for y, (tot, vie, nonvie) in vals.items():
+                    rows.append(("takaful", y, "", "Total", str(tot), "KDH", page, True))
+                    rows.append(("takaful", y, "vie", "Vie et investissement Takaful", str(vie), "KDH", page, True))
+                    rows.append(("takaful", y, "non_vie", "Non-vie Takaful", str(nonvie), "KDH", page, True))
+
+            def micro() -> None:
+                page, vals = acaps.parse_micro(pages)
+                rows.extend(("micro_contrats", y, "", None, str(v), "millions", page, True) for y, v in vals.items())
+
+            for label, fn in (("branches", branches), ("pénétration", penetration), ("densité", densite),
+                              ("Takaful", takaful), ("micro-assurance", micro)):
+                attempt(label, fn)
+        else:
+            def societes() -> None:
+                s = acaps.parse_societes(pages, annee)
+                if not s.controle:
+                    raise acaps.StructureChanged("somme des sociétés différente du total publié")
+                store.conn.execute("DELETE FROM maroc_valeurs WHERE indicateur='primes_societe' AND annee=?", (annee,))
+                for i, (nom, v) in enumerate(s.lignes):
+                    rows.append(("primes_societe", annee, f"{i:02d}", nom, str(v), "MDH", s.page, True))
+                rows.append(("primes_societe_total", annee, "", "TOTAL ASSUREURS", str(s.total), "MDH", s.page, True))
+
+            attempt("primes par société", societes)
+        n = 0
+        for ind, y, cle, lib, val, unite, page, ok in rows:
+            cur = store.conn.execute(
+                """INSERT INTO maroc_valeurs(indicateur, annee, cle, libelle, valeur, unite, url, page, controle)
+                   VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(indicateur, annee, cle) DO UPDATE SET
+                   libelle=excluded.libelle, valeur=excluded.valeur, unite=excluded.unite, url=excluded.url,
+                   page=excluded.page, controle=excluded.controle""",
+                (ind, y, cle, lib, val, unite, url, page, int(ok)))
+            n += cur.rowcount
+        store.conn.execute(
+            """INSERT INTO maroc_documents(url, type, annee, sha256, version, message, traite_le)
+               VALUES (?,?,?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET sha256=excluded.sha256, version=excluded.version,
+               message=excluded.message, traite_le=excluded.traite_le""",
+            (url, kind, annee, hashlib.sha256(content).hexdigest(), acaps.VERSION, "; ".join(problems) or None,
+             datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")))
+        store.conn.commit()
+        for p in problems:
+            self.alerts.add("structure", "acaps_maroc", f"ACAPS {kind} {annee} : {p}")
+        log.info("ACAPS %s %d : %d valeur(s), %d série(s) non lue(s)", kind, annee, len(rows), len(problems))
+        return n
+
     def run_daily(self) -> list[SourceOutcome]:
         super().run_daily()
         self.bourse()
@@ -1221,6 +1341,7 @@ class PeriodicCollector(Collector):
         self.cga_agents()
         self.rapports_texte()
         self.secteur()
+        self.maroc()
         if date.today().weekday() == 0:  # textes réglementaires : une fois par semaine (le lundi)
             self.reglementation(max_docs=25)
         if date.today().day == 1:  # logos et rapports des sites changent rarement : une fois par mois

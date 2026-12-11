@@ -40,6 +40,7 @@ _TS = re.compile(r"/web/(\d{14})")
 # les documents dont l'observatoire reprend des chiffres d'abord.
 _DOC_QUERIES = [
     "SELECT url, NULL AS sha256 FROM secteur_rapports",
+    "SELECT url, sha256 FROM maroc_documents",
     "SELECT url, sha256 FROM rapports_texte",
     "SELECT url, sha256 FROM ef_documents",
     "SELECT url, sha256 FROM ef_interim_documents",

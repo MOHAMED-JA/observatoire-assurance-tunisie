@@ -65,7 +65,9 @@ def test_export_empty_store_gives_non_disponible(store: Store, tmp_path: Path) -
     import json
     files = export_public(store, tmp_path / "public")
     rates = json.loads((tmp_path / "public" / "rates.json").read_text(encoding="utf-8"))
-    assert len(files) == 15  # 13 fichiers de données + preuves.json + manifest.json
+    assert len(files) == 16  # 13 fichiers de données + preuves.json + maroc.json + manifest.json
+    maroc = json.loads((tmp_path / "public" / "maroc.json").read_text(encoding="utf-8"))
+    assert maroc["series"] == {} and maroc["concentration"] == {} and maroc["documents"] == []
     pubs = json.loads((tmp_path / "public" / "publications.json").read_text(encoding="utf-8"))
     assert pubs["etats_financiers"] == [] and pubs["indicateurs_trimestriels"] == []
     market = json.loads((tmp_path / "public" / "market.json").read_text(encoding="utf-8"))

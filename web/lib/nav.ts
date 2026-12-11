@@ -1,7 +1,7 @@
-export const NAV = ["home", "market", "companies", "compare", "analysis", "dashboards", "agents", "regulation", "news", "updates", "assistant", "builder", "sql", "simulator", "report", "presentation", "story", "stock", "rates"] as const;
+export const NAV = ["home", "market", "companies", "compare", "analysis", "dashboards", "agents", "regulation", "news", "updates", "assistant", "builder", "sql", "simulator", "report", "presentation", "story", "morocco", "stock", "rates"] as const;
 /** Rubriques regroupées sous « Plus » dans la barre du grand écran (toutes restent dans le menu mobile).
  *  L'accueil ouvre la barre, en plus du nom du site à gauche qui y mène aussi. */
-export const NAV_MORE: readonly (typeof NAV)[number][] = ["agents", "updates", "assistant", "builder", "sql", "simulator", "report", "presentation", "story", "stock", "rates"];
+export const NAV_MORE: readonly (typeof NAV)[number][] = ["agents", "updates", "assistant", "builder", "sql", "simulator", "report", "presentation", "story", "morocco", "stock", "rates"];
 export const NAV_BAR: readonly (typeof NAV)[number][] = NAV.filter((k) => !NAV_MORE.includes(k));
 /** Rubriques de la barre qui ne s'y affichent qu'à partir de 1536 px ; en dessous, elles passent dans « Plus »
  *  (la largeur des polices du système varie : Windows, macOS, Linux). */
@@ -9,7 +9,7 @@ export const NAV_WIDE_ONLY: readonly (typeof NAV)[number][] = ["dashboards", "re
 export type NavKey = (typeof NAV)[number] | "method" | "sources" | "legal" | "search" | "api" | "proofs";
 export const PATHS: Record<NavKey, string> = {
   home: "", market: "marche/", companies: "compagnies/", compare: "comparateur/", analysis: "analyse/", agents: "agents/", regulation: "reglementation/", stock: "bourse/", rates: "taux/",
-  news: "veille/", updates: "nouveautes/", dashboards: "tableaux-de-bord/", assistant: "assistant/", builder: "graphiques/", sql: "sql/", simulator: "simulateur/", report: "rapport-mensuel/", presentation: "presentation/", story: "recit/", method: "methodologie/", sources: "sources/", legal: "mentions-legales/", search: "recherche/", api: "donnees-ouvertes/", proofs: "preuves/",
+  news: "veille/", updates: "nouveautes/", dashboards: "tableaux-de-bord/", assistant: "assistant/", builder: "graphiques/", sql: "sql/", simulator: "simulateur/", report: "rapport-mensuel/", presentation: "presentation/", story: "recit/", morocco: "maroc/", method: "methodologie/", sources: "sources/", legal: "mentions-legales/", search: "recherche/", api: "donnees-ouvertes/", proofs: "preuves/",
 };
 
 /** Texte sans accents ni casse, pour une recherche tolérante (« astree » trouve « ASTRÉE »). */

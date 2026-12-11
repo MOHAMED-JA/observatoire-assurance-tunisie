@@ -1104,12 +1104,13 @@ test("application installable : manifeste autonome et service worker actif", asy
 test("données ouvertes : catalogue des fichiers et description OpenAPI servie", async ({ page, request }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/donnees-ouvertes/");
-  await expect(page.getByTestId("open-data-table").locator("tbody tr")).toHaveCount(15);
+  await expect(page.getByTestId("open-data-table").locator("tbody tr")).toHaveCount(16);
   await expect(page.getByTestId("openapi-link")).toHaveAttribute("href", /openapi\.json$/);
   const api = await (await request.get("/donnees/openapi.json")).json();
   expect(api.openapi).toBe("3.1.0");
   expect(Object.keys(api.paths).length).toBeGreaterThanOrEqual(13);
   expect((await request.get("/donnees/market.json")).status()).toBe(200);
+  expect((await request.get("/donnees/maroc.json")).status()).toBe(200);
   await axe(page);
   expect(errors).toEqual([]);
 });
@@ -1281,5 +1282,30 @@ test("accessibilité : contraste élevé et texte simplifié, mémorisés", asyn
   await page.getByTestId("a11y-contrast").click();
   await expect(page.locator("html")).not.toHaveAttribute("data-contrast", "high");
   await expect(page.getByTestId("plain-note")).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test("Tunisie et Maroc : chiffres de l'ACAPS repris tels quels, sources et documents", async ({ page }) => {
+  const errors = collectErrors(page);
+  const maroc = load<{ series: Record<string, { valeurs: Record<string, number> }>; concentration: Record<string, { hhi: number }>; documents: unknown[] }>("maroc.json");
+  await page.goto("/fr/maroc/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tunisie et Maroc");
+  if (!maroc.series.penetration) {
+    await expect(page.getByTestId("maroc-empty")).toBeVisible();
+    return;
+  }
+  const last = Object.keys(maroc.series.penetration.valeurs).sort().at(-1)!;
+  await expect(page.getByTestId("maroc-kpi-pen").locator("dd").nth(1)).toHaveAttribute("data-value", String(maroc.series.penetration.valeurs[last]));
+  for (const id of ["penetration", "vie", "primes", "takaful", "structure", "concentration"]) await expect(page.getByTestId(`maroc-${id}`)).toBeVisible();
+  const [cy, conc] = Object.entries(maroc.concentration).at(-1)!;
+  await expect(page.getByTestId("maroc-concentration")).toContainText(cy);
+  await expect(page.getByTestId("maroc-hhi-ma")).toHaveText(new Intl.NumberFormat("fr-FR").format(conc.hhi));
+  await expect(page.getByTestId("maroc-micro-tn")).toContainText("non disponible");
+  await expect(page.getByTestId("maroc-docs").locator("li")).toHaveCount(maroc.documents.length);
+  await expect(page.getByTestId("maroc-penetration").getByRole("link", { name: /ACAPS/ })).toHaveAttribute("href", /acaps\.ma/);
+  await axe(page);
+  await page.goto("/ar/maroc/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("تونس والمغرب");
+  await axe(page);
   expect(errors).toEqual([]);
 });

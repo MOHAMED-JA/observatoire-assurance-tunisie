@@ -55,6 +55,12 @@ SOURCES: list[SourceDef] = [
               "et acceptations) retenu seulement si la somme des sociétés égale le total publié ; nom absent du texte "
               "du PDF lu par OCR et gardé s'il désigne une société connue ; pénétration et densité citées "
               "par la FTUSA."),
+    SourceDef("acaps_maroc", "ACAPS (Maroc) : marché marocain des assurances, pour la comparaison Tunisie-Maroc",
+              "https://www.acaps.ma/fr/publications", "pdf", "annuelle",
+              "« Le secteur des assurances et de la réassurance en chiffres » (primes par branche gardées avec un "
+              "contrôle somme = total, pénétration, densité lue sur le graphique et recoupée avec le texte, Takaful "
+              "gardé si vie + non-vie = total, micro-assurance) et rapport sectoriel annuel (tableau 2 : primes par "
+              "entreprise, gardé si la somme égale le total). Montants en dirhams, jamais convertis."),
     SourceDef("cga_agents", "CGA : rapport annuel, distribution géographique des agents d'assurance",
               "https://www.cga.gov.tn/index.php?id=96&L=0", "pdf", "annuelle",
               "Annexe du rapport annuel : agents de chaque société par gouvernorat, d'après le plus récent rapport "

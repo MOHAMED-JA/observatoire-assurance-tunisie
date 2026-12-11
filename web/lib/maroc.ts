@@ -1,0 +1,169 @@
+// Comparaison Tunisie-Maroc : grandeurs sans unité monétaire seulement (taux, parts, indices, concentration).
+// Les montants restent en dinars et en dirhams : aucune conversion à un taux de change choisi ici.
+import type { Sector } from "./types";
+
+export interface MarocSerie { unite: string; valeurs: Record<string, number>; non_controles: number[] }
+export interface MarocConcentration {
+  hhi: number; cr3: number; nb_societes: number; total_mdh: number;
+  societes: { nom: string; primes_mdh: number; part: number }[];
+}
+export interface Maroc {
+  source: string;
+  documents: { url: string; type: "decennal" | "secteur"; annee: number; sha256: string | null; message: string | null; traite_le: string }[];
+  series: Record<string, MarocSerie>;
+  branches: Record<string, { libelle: string; vie: boolean; valeurs: Record<string, number> }>;
+  branches_non_controlees: number[];
+  takaful_kdh: Record<string, { total: number; vie: number; non_vie: number }>;
+  concentration: Record<string, MarocConcentration>;
+  sources: Record<string, { url: string; page: number | null; unite: string }>;
+}
+
+/** Sociétés takaful du tableau de la FTUSA (Al Baraka : ex-El Amana Takaful). */
+export const TN_TAKAFUL = ["ZITOUNA TAKAFUL", "AL BARAKA", "AT TAKAFULIA"];
+
+/** Regroupement commun des branches : les nomenclatures des deux pays diffèrent, seuls ces cinq groupes se
+ *  correspondent. Acceptations (réassurance reçue) exclues des deux côtés : affaires directes seulement. */
+export const GROUPS = ["vie", "auto", "sante", "transport", "autres"] as const;
+export type Group = (typeof GROUPS)[number];
+const TN_GROUP: Record<string, Group> = { vie: "vie", auto: "auto", sante: "sante", transport: "transport", incendie: "autres", risques_divers: "autres", agricole: "autres", credit: "autres", accidents_travail: "autres" };
+const MA_GROUP: Record<string, Group> = {
+  epargne_dirhams: "vie", epargne_uc: "vie", deces: "vie", automobile: "auto", accidents_corporels: "sante", transport: "transport",
+  accidents_travail: "autres", incendie: "autres", assistance: "autres", autres_non_vie: "autres", rc_generale: "autres",
+  risques_techniques: "autres", evenements_catastrophiques: "autres", credit_caution: "autres",
+};
+
+type ByYear = Map<number, number>;
+
+function round(v: number, d = 2): number {
+  const k = 10 ** d;
+  return Math.round(v * k) / k;
+}
+
+function tnSerie(rows: { annee: number; valeur: string }[] | undefined): ByYear {
+  return new Map((rows ?? []).map((r) => [r.annee, Number(r.valeur)]));
+}
+
+function maSerie(m: Maroc, code: string, controlled = false): ByYear {
+  const s = m.series[code];
+  if (!s) return new Map();
+  return new Map(Object.entries(s.valeurs).filter(([y]) => !controlled || !s.non_controles.includes(Number(y))).map(([y, v]) => [Number(y), v]));
+}
+
+/** Parts des cinq groupes (en % des affaires directes) d'un exercice, ou null si la ventilation manque. */
+export function tnStructure(sector: Sector | undefined, year: number): Record<Group, number> | null {
+  const y = sector?.branches?.annees.find((a) => a.annee === year);
+  const total = Number(y?.total.total_directes);
+  if (!y || !total) return null;
+  const out = Object.fromEntries(GROUPS.map((g) => [g, 0])) as Record<Group, number>;
+  for (const [k, v] of Object.entries(y.total)) if (TN_GROUP[k]) out[TN_GROUP[k]] += Number(v);
+  for (const g of GROUPS) out[g] = round((out[g] / total) * 100, 1);
+  return out;
+}
+
+export function maStructure(m: Maroc, year: number): Record<Group, number> | null {
+  if (m.branches_non_controlees.includes(year)) return null;
+  const out = Object.fromEntries(GROUPS.map((g) => [g, 0])) as Record<Group, number>;
+  let total = 0;
+  for (const [code, b] of Object.entries(m.branches)) {
+    const g = MA_GROUP[code];
+    const v = b.valeurs[String(year)];
+    if (!g || v == null) continue;
+    out[g] += v;
+    total += v;
+  }
+  if (!total) return null;
+  for (const g of GROUPS) out[g] = round((out[g] / total) * 100, 1);
+  return out;
+}
+
+export interface Pair { years: number[]; tn: (number | null)[]; ma: (number | null)[] }
+
+function pair(tn: ByYear, ma: ByYear, from?: number): Pair {
+  const all = [...new Set([...tn.keys(), ...ma.keys()])].filter((y) => ma.has(y) || tn.has(y));
+  const lo = from ?? Math.min(...ma.keys());
+  const years = all.filter((y) => y >= lo).sort((a, b) => a - b);
+  return { years, tn: years.map((y) => tn.get(y) ?? null), ma: years.map((y) => ma.get(y) ?? null) };
+}
+
+/** Indice base 100 la première année où les deux séries existent (évolution comparée sans change). */
+export function indexPair(tn: ByYear, ma: ByYear): Pair & { base: number | null } {
+  const common = [...tn.keys()].filter((y) => ma.has(y)).sort((a, b) => a - b);
+  const base = common[0];
+  if (base === undefined) return { years: [], tn: [], ma: [], base: null };
+  const years = common;
+  const idx = (s: ByYear) => years.map((y) => round((s.get(y)! / s.get(base)!) * 100, 1));
+  return { years, tn: idx(tn), ma: idx(ma), base };
+}
+
+/** Croissance annuelle moyenne (%) entre deux exercices. */
+export function cagr(s: ByYear, from: number, to: number): number | null {
+  const a = s.get(from);
+  const b = s.get(to);
+  if (!a || !b || to <= from) return null;
+  return round(((b / a) ** (1 / (to - from)) - 1) * 100, 1);
+}
+
+export function compareMaroc(sector: Sector | undefined, m: Maroc) {
+  const penTn = tnSerie(sector?.penetration);
+  const penMa = maSerie(m, "penetration");
+  const primesTn = tnSerie(sector?.primes_totales_md);
+  const primesMa = maSerie(m, "primes_total");
+  const densTn = tnSerie(sector?.primes_par_habitant);
+  const densMa = maSerie(m, "densite");
+
+  // part de la vie dans les affaires directes
+  const vieTn: ByYear = new Map();
+  for (const y of sector?.branches?.annees ?? []) {
+    const s = tnStructure(sector, y.annee);
+    if (s) vieTn.set(y.annee, s.vie);
+  }
+  const vieMa: ByYear = new Map();
+  for (const y of Object.keys(m.series.primes_total?.valeurs ?? {}).map(Number)) {
+    const s = maStructure(m, y);
+    if (s) vieMa.set(y, s.vie);
+  }
+
+  // Takaful : part dans le total des primes. Au Maroc, le total publié de l'ACAPS exclut le Takaful : on l'y ajoute.
+  const takTn: ByYear = new Map();
+  for (const p of sector?.parts ?? []) {
+    const tk = p.societes.filter((s) => TN_TAKAFUL.includes(s.cle)).reduce((a, s) => a + Number(s.primes_dt), 0);
+    if (tk && Number(p.total_dt)) takTn.set(p.annee, round((tk / Number(p.total_dt)) * 100));
+  }
+  const takMa: ByYear = new Map();
+  for (const [y, t] of Object.entries(m.takaful_kdh)) {
+    const tot = primesMa.get(Number(y));
+    if (tot) takMa.set(Number(y), round((t.total / 1000 / (tot + t.total / 1000)) * 100));
+  }
+
+  const concYears = Object.keys(m.concentration).map(Number).sort((a, b) => a - b);
+  const concentration = concYears.map((y) => {
+    const tn = sector?.parts.find((p) => p.annee === y);
+    return { annee: y, ma: m.concentration[String(y)]!, tn: tn ? { hhi: Number(tn.hhi), cr3: Number(tn.cr3_pct), nb: tn.nb_societes } : null };
+  });
+
+  // dernier exercice dont la structure par branche est connue des deux côtés
+  const structYears = (sector?.branches?.annees ?? []).map((a) => a.annee).filter((y) => maStructure(m, y) && tnStructure(sector, y)).sort((a, b) => a - b);
+  const structYear = structYears.at(-1) ?? null;
+
+  const commonPen = [...penTn.keys()].filter((y) => penMa.has(y)).sort((a, b) => a - b);
+  const last = commonPen.at(-1) ?? null;
+  const first = commonPen[0] ?? null;
+  return {
+    last,
+    penetration: pair(penTn, penMa),
+    vie: pair(vieTn, vieMa),
+    vieNonControlees: m.branches_non_controlees,
+    primesIndex: indexPair(primesTn, primesMa),
+    densiteIndex: indexPair(densTn, densMa),
+    growth: first !== null && last !== null ? { from: first, to: last, tn: cagr(primesTn, first, last), ma: cagr(primesMa, first, last) } : null,
+    takaful: pair(takTn, takMa, Math.min(...takMa.keys())),
+    concentration,
+    structure: structYear === null ? null : { annee: structYear, tn: tnStructure(sector, structYear)!, ma: maStructure(m, structYear)! },
+    micro: [...maSerie(m, "micro_contrats").entries()].sort((a, b) => a[0] - b[0]),
+    kpi: last === null ? null : {
+      penTn: penTn.get(last) ?? null, penMa: penMa.get(last) ?? null,
+      vieTn: vieTn.get(last) ?? null, vieMa: vieMa.get(last) ?? null,
+      takTn: takTn.get(last) ?? null, takMa: takMa.get(last) ?? null,
+    },
+  };
+}

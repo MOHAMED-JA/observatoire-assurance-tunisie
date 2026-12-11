@@ -1,5 +1,24 @@
 [
  {
+  "id": "acaps_maroc",
+  "nom": "ACAPS (Maroc) : marché marocain des assurances, pour la comparaison Tunisie-Maroc",
+  "url": "https://www.acaps.ma/fr/publications",
+  "frequence": "annuelle",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-11T22:20:26Z",
+  "dernier_succes": "2026-12-11T22:20:26Z",
+  "derniere_publication": null,
+  "message": null,
+  "historique": [
+   [
+    "2026-12-11T22:20:13Z",
+    "succes",
+    236
+   ]
+  ]
+ },
+ {
   "id": "bct_cours",
   "nom": "BCT : cours moyens du marché interbancaire",
   "url": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
@@ -631,7 +650,7 @@
   "url": "https://www.cga.gov.tn/index.php?id=148&L=0",
   "frequence": "mensuelle",
   "statut": "ok",
-  "couleur": "vert",
+  "couleur": "orange",
   "derniere_verification": "2026-12-07T18:16:12Z",
   "dernier_succes": "2026-12-07T18:16:12Z",
   "derniere_publication": null,

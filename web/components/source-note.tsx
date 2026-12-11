@@ -25,6 +25,7 @@ export const SOURCE_LABELS: Record<string, { fr: string; ar: string }> = {
   bna_documents: { fr: "BNA (copie non officielle)", ar: "البنك الوطني الفلاحي (نسخة غير رسمية)" },
   ftusa_rapport: { fr: "FTUSA", ar: "الجامعة التونسية لشركات التأمين" },
   ftusa_secteur: { fr: "FTUSA, rapport annuel", ar: "الجامعة التونسية لشركات التأمين، التقرير السنوي" },
+  acaps_maroc: { fr: "ACAPS (Maroc)", ar: "هيئة مراقبة التأمينات والاحتياط الاجتماعي (المغرب)" },
   sites_rapports: { fr: "Site de la société", ar: "موقع الشركة" },
 };
 

@@ -1,0 +1,181 @@
+import type { Metadata } from "next";
+import { Chart } from "@/components/chart";
+import { ChartTable } from "@/components/data-table";
+import { KpiTile } from "@/components/kpi-tile";
+import { PageTitle } from "@/components/page-title";
+import { SourceNote } from "@/components/source-note";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { pageUrl } from "@/lib/analysis";
+import { getMarket, getMaroc } from "@/lib/data";
+import { fmtNumber, type Locale } from "@/lib/format";
+import { getDict } from "@/lib/i18n";
+import { getMarocDict } from "@/lib/i18n-maroc";
+import { fill } from "@/lib/i18n-plus";
+import { compareMaroc, GROUPS, type Maroc, type Pair } from "@/lib/maroc";
+import type { Sector } from "@/lib/types";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+  return { title: getMarocDict((await params).locale).title };
+}
+
+function Sources({ locale, sector, maroc, code }: { locale: Locale; sector?: Sector; maroc: Maroc; code: string }) {
+  const tn = sector?.rapports.at(-1);
+  const ma = maroc.sources[code];
+  return (
+    <div className="mt-1">
+      {tn && <SourceNote locale={locale} sourceId="ftusa_secteur" url={tn.url} />}
+      {ma && <SourceNote locale={locale} sourceId="acaps_maroc" url={pageUrl(ma.url, ma.page)} page={ma.page} />}
+    </div>
+  );
+}
+
+function PairChart({ locale, id, title, sub, data, unit, digits, children, sector, maroc, code }: {
+  locale: Locale; id: string; title: string; sub: string; data: Pair; unit: string; digits: number; children?: React.ReactNode;
+  sector?: Sector; maroc: Maroc; code: string;
+}) {
+  const d = getDict(locale);
+  const t = getMarocDict(locale);
+  const n = (v: number | null) => fmtNumber(v, locale, digits) ?? d.na;
+  return (
+    <Card data-testid={`maroc-${id}`}>
+      <CardHeader><div><CardTitle>{title}</CardTitle><CardDescription>{sub}</CardDescription></div></CardHeader>
+      <Chart kind="line" locale={locale} categories={data.years.map(String)} unit={unit} digits={digits} ariaLabel={title}
+        series={[{ name: t.tn, data: data.tn, slot: 0 }, { name: t.ma, data: data.ma, slot: 1 }]} />
+      {children}
+      <ChartTable summary={d.showTable} caption={title} exportLabel={d.exportLabel} filename={`tunisie-maroc-${id}`}
+        columns={[{ label: d.year }, { label: `${t.tn} (${unit})`, numeric: true }, { label: `${t.ma} (${unit})`, numeric: true }]}
+        rows={data.years.map((y, i) => [{ raw: y, text: String(y) }, { raw: data.tn[i] ?? null, text: n(data.tn[i] ?? null) },
+          { raw: data.ma[i] ?? null, text: n(data.ma[i] ?? null) }])} />
+      <Sources locale={locale} sector={sector} maroc={maroc} code={code} />
+    </Card>
+  );
+}
+
+export default async function MarocPage({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params;
+  const t = getMarocDict(locale);
+  const d = getDict(locale);
+  const maroc = getMaroc();
+  const sector = getMarket().secteur;
+  const c = maroc.series.penetration ? compareMaroc(sector, maroc) : null;
+  const pct = (v: number | null | undefined, dg = 1) => fmtNumber(v ?? null, locale, dg) ?? t.na;
+  if (!c || !c.kpi || c.last === null) {
+    return (<><PageTitle locale={locale} title={t.title} intro={t.intro} /><p className="text-sm text-ink-2" data-testid="maroc-empty">{t.empty}</p></>);
+  }
+  const y = c.last;
+  const both = (label: string, tn: number | null, ma: number | null, testId: string, dg = 1) => (
+    <div className="rounded-2xl border border-line bg-surface p-5 shadow-panel" data-testid={testId}>
+      <p className="text-sm text-ink-2">{label}</p>
+      <dl className="mt-3 grid grid-cols-2 gap-3">
+        <div><dt className="text-xs text-ink-2">{t.tn}</dt><dd className="tabular font-display text-[1.6rem] leading-none" data-value={tn ?? "na"}>{pct(tn, dg)}{tn !== null && <span className="ms-0.5 text-sm text-ink-2">%</span>}</dd></div>
+        <div><dt className="text-xs text-ink-2">{t.ma}</dt><dd className="tabular font-display text-[1.6rem] leading-none" data-value={ma ?? "na"}>{pct(ma, dg)}{ma !== null && <span className="ms-0.5 text-sm text-ink-2">%</span>}</dd></div>
+      </dl>
+    </div>
+  );
+  const conc = c.concentration.at(-1);
+  const groupLabel = (g: (typeof GROUPS)[number]) => t.groups[g];
+  return (
+    <>
+      <PageTitle locale={locale} title={t.title} intro={t.intro} />
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-testid="maroc-kpis">
+        {both(fill(t.kpiPen, { y }), c.kpi.penTn, c.kpi.penMa, "maroc-kpi-pen", 2)}
+        {both(fill(t.kpiVie, { y }), c.kpi.vieTn, c.kpi.vieMa, "maroc-kpi-vie")}
+        {both(fill(t.kpiTak, { y }), c.kpi.takTn, c.kpi.takMa, "maroc-kpi-tak", 2)}
+        {c.growth && <div title={t.kpiGrowthNote}>{both(fill(t.kpiGrowth, { from: c.growth.from, to: c.growth.to }), c.growth.tn, c.growth.ma, "maroc-kpi-growth")}</div>}
+      </div>
+      {c.growth && <p className="mt-2 text-xs text-ink-2">{t.kpiGrowthNote}</p>}
+
+      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <PairChart locale={locale} id="penetration" title={t.penTitle} sub={t.penSub} data={c.penetration} unit="%" digits={2} sector={sector} maroc={maroc} code="penetration" />
+        <PairChart locale={locale} id="vie" title={t.vieTitle} sub={t.vieSub} data={c.vie} unit="%" digits={1} sector={sector} maroc={maroc} code="primes_vie">
+          {c.vieNonControlees.length > 0 && <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{fill(t.vieGap, { years: c.vieNonControlees.join(", ") })}</p>}
+        </PairChart>
+        {c.primesIndex.base !== null && (
+          <PairChart locale={locale} id="primes" title={fill(t.primesTitle, { y: c.primesIndex.base })} sub={fill(t.primesSub, { y: c.primesIndex.base })} data={c.primesIndex} unit="" digits={1} sector={sector} maroc={maroc} code="primes_total">
+            <p className="mt-2 text-xs text-ink-2">{t.inflation}</p>
+          </PairChart>
+        )}
+        {c.densiteIndex.base !== null && (
+          <PairChart locale={locale} id="densite" title={fill(t.densTitle, { y: c.densiteIndex.base })} sub={fill(t.densSub, { y: c.densiteIndex.base })} data={c.densiteIndex} unit="" digits={1} sector={sector} maroc={maroc} code="densite">
+            <p className="mt-2 text-xs text-ink-2">{t.inflation}</p>
+          </PairChart>
+        )}
+      </div>
+
+      {c.structure && (
+        <Card className="mt-6" data-testid="maroc-structure">
+          <CardHeader><div><CardTitle>{fill(t.structTitle, { y: c.structure.annee })}</CardTitle><CardDescription>{t.structSub}</CardDescription></div></CardHeader>
+          <Chart kind="hbar" locale={locale} categories={GROUPS.map((g) => t.groupsShort[g])} unit="%" digits={1} height={320} ariaLabel={fill(t.structTitle, { y: c.structure.annee })}
+            series={[{ name: t.tn, data: GROUPS.map((g) => c.structure!.tn[g]), slot: 0 }, { name: t.ma, data: GROUPS.map((g) => c.structure!.ma[g]), slot: 1 }]} />
+          <p className="mt-2 max-w-[90ch] text-xs leading-relaxed text-ink-2">{t.structNote}</p>
+          <ChartTable summary={d.showTable} caption={fill(t.structTitle, { y: c.structure.annee })} exportLabel={d.exportLabel} filename="tunisie-maroc-branches"
+            columns={[{ label: "" }, { label: `${t.tn} (%)`, numeric: true }, { label: `${t.ma} (%)`, numeric: true }]}
+            rows={GROUPS.map((g) => [{ raw: groupLabel(g), text: groupLabel(g) }, { raw: c.structure!.tn[g], text: pct(c.structure!.tn[g]) }, { raw: c.structure!.ma[g], text: pct(c.structure!.ma[g]) }])} />
+          <Sources locale={locale} sector={sector} maroc={maroc} code="primes_branche" />
+        </Card>
+      )}
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <PairChart locale={locale} id="takaful" title={t.takTitle} sub={t.takSub} data={c.takaful} unit="%" digits={2} sector={sector} maroc={maroc} code="takaful">
+          <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.takNote}</p>
+        </PairChart>
+        {conc && (
+          <Card data-testid="maroc-concentration">
+            <CardHeader><div><CardTitle>{fill(t.concTitle, { y: conc.annee })}</CardTitle><CardDescription>{t.concSub}</CardDescription></div></CardHeader>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead><tr className="border-b border-line text-start text-ink-2"><th className="py-2 text-start font-normal" /><th className="py-2 text-end font-medium">{t.tn}</th><th className="py-2 text-end font-medium">{t.ma}</th></tr></thead>
+                <tbody className="tabular">
+                  <tr className="border-b border-line/60"><th className="py-2 text-start font-normal">{t.hhi}</th><td className="whitespace-nowrap ps-3 text-end" data-testid="maroc-hhi-tn">{fmtNumber(conc.tn?.hhi ?? null, locale, 0) ?? t.na}</td><td className="whitespace-nowrap ps-3 text-end" data-testid="maroc-hhi-ma">{fmtNumber(conc.ma.hhi, locale, 0)}</td></tr>
+                  <tr className="border-b border-line/60"><th className="py-2 text-start font-normal">{t.cr3}</th><td className="whitespace-nowrap ps-3 text-end">{conc.tn ? `${pct(conc.tn.cr3)} %` : t.na}</td><td className="whitespace-nowrap ps-3 text-end">{pct(conc.ma.cr3)} %</td></tr>
+                  <tr><th className="py-2 text-start font-normal">{t.nb}</th><td className="whitespace-nowrap ps-3 text-end">{conc.tn?.nb ?? t.na}</td><td className="whitespace-nowrap ps-3 text-end">{conc.ma.nb_societes}</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-sm font-medium">{t.topMa}</p>
+            <ol className="mt-1 list-decimal ps-5 text-sm">
+              {conc.ma.societes.slice(0, 3).map((s) => <li key={s.nom}>{s.nom} <span className="tabular text-ink-2">({pct(s.part)} %)</span></li>)}
+            </ol>
+            <p className="mt-3 text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.concNote}</p>
+            <Sources locale={locale} sector={sector} maroc={maroc} code="primes_societe" />
+          </Card>
+        )}
+      </div>
+
+      {c.micro.length > 0 && (
+        <Card className="mt-6" data-testid="maroc-micro">
+          <CardHeader><div><CardTitle>{t.microTitle}</CardTitle><CardDescription>{t.microSub}</CardDescription></div></CardHeader>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {c.micro.map(([yr, v]) => (
+              <KpiTile key={yr} locale={locale} label={`${t.ma} ${yr}`} value={v} digits={1} unit="M" sourceId="acaps_maroc"
+                url={maroc.sources.micro_contrats ? pageUrl(maroc.sources.micro_contrats.url, maroc.sources.micro_contrats.page) : null} />
+            ))}
+            <div className="flex flex-col rounded-2xl border border-line bg-surface p-5 shadow-panel" data-testid="maroc-micro-tn">
+              <p className="text-sm text-ink-2">{t.tn}</p>
+              <p className="mt-2 text-lg font-medium text-ink-2" data-value="na">{t.na}</p>
+              <p className="mt-1 text-xs text-ink-2">{t.microTn}</p>
+            </div>
+          </div>
+        </Card>
+      )}
+
+      <section className="mt-10 max-w-[90ch]" aria-labelledby="maroc-method">
+        <h2 id="maroc-method" className="font-display text-xl font-medium">{t.method}</h2>
+        <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed text-ink-2">
+          {t.methodItems.map((m) => <li key={m}>{m}</li>)}
+        </ul>
+        <h3 className="mt-6 font-medium">{t.docs}</h3>
+        <ul className="mt-2 space-y-2 text-sm" data-testid="maroc-docs">
+          {maroc.documents.map((doc) => (
+            <li key={doc.url}>
+              <a href={doc.url} target="_blank" rel="noopener" className="text-accent hover:underline">{t.docType[doc.type]} {doc.annee}</a>
+              {doc.sha256 && <span dir="ltr" className="ms-2 inline-block break-all font-mono text-xs text-ink-2" title={t.fingerprint}>{doc.sha256.slice(0, 16)}…</span>}
+              {doc.message && <p className="text-xs text-ink-2">{fill(t.unread, { m: doc.message })}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}

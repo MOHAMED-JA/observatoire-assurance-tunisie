@@ -825,6 +825,26 @@ Statuts :
      définition différente. Il faut aligner sur la définition tunisienne (primes émises, affaires directes).
   3. **Réutilisation** : aucune licence n'est indiquée dans les PDF ACAPS. On s'en tiendrait à des citations
      ponctuelles avec la source et le lien.
+- **Mise en œuvre (11/12/2026)** : source `acaps_maroc`, commande `oat maroc`, collecte quotidienne, fichier
+  `data/public/maroc.json`, page « Tunisie et Maroc » (`/maroc/`). Décisions prises sur les trois points :
+  1. **Devise** : aucune conversion. Seuls des taux, parts, indices base 100 et indices de concentration sont comparés.
+  2. **Périmètre** : affiché sur la page. Structure par branche et part de la vie sur les affaires directes des deux
+     côtés (acceptations exclues) ; Takaful marocain rapporté au total de l'ACAPS augmenté du Takaful.
+  3. **Réutilisation** : quelques séries agrégées, chacune avec le lien vers le PDF et la page.
+- Documents lus et contrôles :
+  - « Le secteur des assurances et de la réassurance en chiffres 2015-2025 » (ACAPS, novembre 2026, 32 pages,
+    empreinte `9a1452ba8eac363c`), repéré sur acaps.ma/fr/publications :
+    - primes par branche 2015-2025 (page 14) : la somme des branches retrouve le total publié à ±5 millions de
+      dirhams, sauf 2020, 2021 et 2022 (écart d'environ −480 à −560 millions). Ces trois exercices restent affichés
+      pour le total publié, mais la part de la vie et la structure ne sont pas calculées ;
+    - taux de pénétration 2015-2025 (page 29), repris tel quel ;
+    - densité 2015-2025 (page 17) : lue sur les étiquettes du graphique (positions des mots du PDF), gardée seulement
+      si 2015 et 2025 égalent les valeurs citées dans le texte (885 et 1 715 dirhams) ;
+    - Takaful 2022-2025 (page 27), en milliers de dirhams : gardé si vie + non-vie = total pour chaque exercice ;
+    - micro-assurance : 2,3 millions de contrats en 2024 et 2,8 millions en 2025 (page 28, texte).
+  - Rapport sectoriel 2024, tableau 2 (page 21) : primes des 20 entreprises d'assurance ; somme = « TOTAL ASSUREURS »
+    (59 622,9 millions de dirhams) à ±1. Concentration calculée : HHI 1 160, trois premières 47,6 %.
+  - Tunisie, même méthode sur le tableau de la FTUSA 2024 : HHI 593, trois premières 25,7 %.
 - En parallèle, les rapports CGA citent déjà le Maroc d'après Swiss Re : part du marché mondial de 0,08 % contre
   0,02 % pour la Tunisie (CGA 2023, page 23).
 

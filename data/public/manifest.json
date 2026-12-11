@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-11T15:24:49Z",
+ "genere_le": "2026-12-11T22:20:26Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -34,9 +34,14 @@
    "sha256": "bc9bf8e813de1a78409429bfa01bff8f2d5bb1398334bed9e2998a6efc879dbd"
   },
   {
+   "nom": "maroc.json",
+   "octets": 10296,
+   "sha256": "48fb5df39e7ca462c679e522f57353648afff72992e0ba9427b881d22f70005c"
+  },
+  {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "e31c3ea688597827d054bb8f0fe7f8f6af65078820c76d7d97d507b6d90d7ce4"
+   "sha256": "d83990ca8994849bb17ab14a7c7efc5d0a8dc9e93b80576b45a606e63ad5ad23"
   },
   {
    "nom": "news.json",
@@ -45,8 +50,8 @@
   },
   {
    "nom": "preuves.json",
-   "octets": 293902,
-   "sha256": "ad874da5b13a214246158aabbe78a907ee7ae38a0969e270e51d33ca700860d8"
+   "octets": 294440,
+   "sha256": "402443969c55e0ff58af95f0e117b72046d95cd7ad0bb786cfea99d25f32c521"
   },
   {
    "nom": "publications.json",
@@ -66,12 +71,12 @@
   {
    "nom": "reglementation.json",
    "octets": 262176,
-   "sha256": "d5281c3b67bc318e3d85b55fd716730936767e156e37a1fd0a934c043bfed7f5"
+   "sha256": "7a3dc920180169663f78e0374f319a20933e69096ea95dad28fb88f56eaf8857"
   },
   {
    "nom": "sources.json",
-   "octets": 22202,
-   "sha256": "56e14e6c0b99d677fe0c35b3bda13c14099061c98beb32a38d11e9ffa77bc6c4"
+   "octets": 22672,
+   "sha256": "5669ab1379ce605e2973ed954752bc208f06528374ad522d7c074775b67dca1a"
   }
  ]
 }

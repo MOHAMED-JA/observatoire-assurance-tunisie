@@ -386,3 +386,29 @@ CREATE TABLE IF NOT EXISTS archives (
   essais INTEGER NOT NULL DEFAULT 0,
   tente_le TEXT NOT NULL
 );
+
+-- Comparaison avec le Maroc : indicateurs du marché marocain publiés par l'ACAPS (voir oat/acaps.py). Seules les
+-- valeurs imprimées dans les PDF de l'ACAPS sont gardées ; `controle` dit si le contrôle de cohérence de la série
+-- passe (somme des branches = total publié, somme des sociétés = total, vie + non-vie = total Takaful…).
+CREATE TABLE IF NOT EXISTS maroc_valeurs (
+  indicateur TEXT NOT NULL,              -- primes_branche | primes_total | penetration | densite | takaful | micro_contrats | primes_societe
+  annee INTEGER NOT NULL,
+  cle TEXT NOT NULL DEFAULT '',          -- code de branche, de société ou de composante ; '' pour le secteur
+  libelle TEXT,                          -- libellé imprimé
+  valeur TEXT NOT NULL,
+  unite TEXT NOT NULL,                   -- MDH (millions de dirhams) | KDH (milliers) | DH | % | millions
+  url TEXT NOT NULL,
+  page INTEGER,
+  controle INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY (indicateur, annee, cle)
+);
+
+CREATE TABLE IF NOT EXISTS maroc_documents (
+  url TEXT PRIMARY KEY,
+  type TEXT NOT NULL,                    -- decennal | secteur
+  annee INTEGER NOT NULL,
+  sha256 TEXT,
+  version INTEGER NOT NULL,
+  message TEXT,                          -- séries non lues et raison
+  traite_le TEXT NOT NULL
+);

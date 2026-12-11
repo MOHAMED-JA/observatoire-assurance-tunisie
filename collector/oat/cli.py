@@ -35,6 +35,8 @@ def main(argv: list[str] | None = None) -> int:
     se = sub.add_parser("secteur", help="primes par société, pénétration et densité (rapports annuels de la FTUSA)")
     se.add_argument("--max", type=int, default=0, help="rapports lus au plus (0 = tous)")
     se.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (<slug>.pdf, ex. ftusa-2024.pdf)")
+    ma = sub.add_parser("maroc", help="marché marocain d'après l'ACAPS (comparaison Tunisie-Maroc)")
+    ma.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
     sub.add_parser("logos", help="sites officiels (liste de la CGA) et logos des sociétés")
     sub.add_parser("carte", help="régénérer le fond de carte des gouvernorats (web/lib/tunisia-map.json)")
     ar = sub.add_parser("archiver", help="archiver les documents sources sur la Wayback Machine (gratuit, sans compte)")
@@ -126,6 +128,18 @@ def main(argv: list[str] | None = None) -> int:
             finally:
                 client.close()
             logging.info("Secteur : %s, %d valeur(s) %s", out.statut, out.added, "; ".join(out.errors))
+            print(alerts.render())
+            export_public(store, config.PUBLIC_DIR)
+            return 0 if out.statut != "echec" else 1
+        if args.cmd == "maroc":
+            client = PoliteClient()
+            alerts = Alerts()
+            try:
+                out = PeriodicCollector(store, client, alerts).maroc(
+                    cache_dir=Path(args.cache_dir) if args.cache_dir else None)
+            finally:
+                client.close()
+            logging.info("Maroc (ACAPS) : %s, %d valeur(s) %s", out.statut, out.added, "; ".join(out.errors))
             print(alerts.render())
             export_public(store, config.PUBLIC_DIR)
             return 0 if out.statut != "echec" else 1
