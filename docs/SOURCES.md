@@ -277,7 +277,33 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   - **Contrôles** : ceux des états annuels, plus une vraisemblance face au dernier exercice publié de la société
     (primes du semestre entre 20 % et 120 % des primes de l'exercice N-1, total du bilan entre la moitié et le double)
     et charge de sinistres entre 10 % et 200 % des primes acquises. Exemple réel : STAR S1 2026, deux lignes CP5 et
-    charge de sinistres lue à 10,8 MDT pour 244,9 MDT de primes acquises : en quarantaine, aucun chiffre affiché.
+    charge de sinistres lue à 10,8 MDT pour 244,9 MDT de primes acquises : en quarantaine jusqu'au lecteur v5 (voir
+    ci-dessous), lu depuis (capitaux propres 449,8 MDT = total imprimé, charge de sinistres 186,8 MDT).
+  - **Affichage** (tableaux de bord, onglet « 1er semestre ») : seules les sociétés cotées (ou faisant appel public à
+    l'épargne) déposent ces états, ce que la page explique. Les états publiés dont la lecture n'a pas passé les
+    contrôles sont listés sous le classement avec leur PDF (« lecture non validée ») ; une société sans primes lues
+    (Tunis Re, réassureur à l'état technique propre) reste dans le tableau mais pas dans le graphique.
+- **Lecteur v5 (11/12/2026)**, chaque règle tirée d'un document réel et retenue seulement si les contrôles
+  comptables réussissent :
+  - capitaux propres hors modèle (BNA : « CPR-Réserve spéciale de réévaluation », « CPTP-Titres participatifs »),
+    code répété (STAR : deux « CP5 »), signe moins détaché du montant (BNA 2025 : « -   152 575 407 »), détail répété
+    sous un poste (LLOYD 2021 : « CP5 » puis deux « CP5 » dont la somme lui est égale) : somme de toutes les lignes
+    entre CP1 et le total, retenue seulement si elle égale le total imprimé ;
+  - codes coupés sur deux lignes (STAR : « CHNV1 » puis « 1 » sous les montants) et marques de signe seules sur leur
+    ligne (« .+ », « /- ») ;
+  - colonne nette de l'actif repérée par la ligne « Total de l'actif » (brut − amortissements = net) quand une
+    colonne brute mal alignée en crée deux (Maghrebia S1 2026) ;
+  - signe moins typographique (trait d'union U+2010, trait d'union conditionnel U+00AD, moins U+2212) lu comme un
+    moins : il était lu positif chez COMAR (2020 à 2022) et LLOYD (2017, 2020, 2021), qui ont été relus ;
+  - couche texte aux espaces mal placés dans les nombres (BH : « 47 50 528 » pour 4 750 528) : chiffres recollés,
+    lecture retenue si le bilan s'équilibre ;
+  - une page de notes n'est plus prise pour l'actif (STAR 2023 : la ligne « TOTAL » du détail des créances,
+    12,9 MDT, avait été prise pour le total du bilan ; les états y sont des images) : un actif doit porter au moins
+    trois des rubriques AC1 à AC7 ;
+  - charge de sinistres entre 10 % et 200 % des primes acquises aussi pour les comptes annuels (Maghrebia 2017 :
+    couche texte aux montants tronqués) ; capitaux propres comparés au total du bilan après résultat (UIB 2021).
+  - Restent non lus : tableaux en image d'OCR trop pauvre (Maghrebia S1 2025, Maghrebia Vie S1 2025, Tunis Re S1
+    2025), BH S1 2024 (actif et passif inégaux à la lecture, aucun total imprimé).
   - **Gardés à part** (`ef_interim_values`) : les chiffres d'un semestre ne rejoignent jamais les séries annuelles
     (analyse, ratios, comparateur). Dans la veille, ils sont présentés comme « 1er semestre » et comparés au même
     semestre de l'année précédente quand il est lu, jamais à un exercice complet.

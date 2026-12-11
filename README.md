@@ -62,6 +62,14 @@ navigateur du visiteur.
 
 ## Fonctions ajoutées le 11/12/2026
 
+- **Tableau de bord du 1er semestre plus complet** : le lecteur des états financiers (v5) lit désormais les
+  états semestriels de BNA, STAR, Maghrebia et BH qui étaient refusés (capitaux propres hors modèle, codes coupés,
+  colonne mal alignée, signes moins typographiques, espaces mal placés dans les nombres), toujours avec les mêmes
+  contrôles comptables. La page explique que seules les sociétés cotées publient ces états, liste les états
+  publiés mais non validés avec leur PDF, et sort du graphique une société sans primes lues (Tunis Re). La
+  relecture a aussi corrigé des comptes annuels publiés à tort (STAR 2023, COMAR 2020 à 2022, LLOYD 2017 à 2021).
+  Détails : `docs/SOURCES.md`, S18.
+
 - **Chiffre d'affaires par branche** (page « Marché » et fiche de chaque société) : primes émises en affaires
   directes par branche (automobile, santé, vie, risques divers, incendie, transport, crédit, grêle et bétail,
   accidents du travail), pour tout le secteur ou pour chaque société, de 2008 à 2025 (13 exercices contrôlés).
