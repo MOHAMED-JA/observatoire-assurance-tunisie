@@ -764,6 +764,19 @@ test("tableaux de bord : semestre, trimestres seuls et 12 mois, signaux, notatio
   const errors = collectErrors(page);
   await page.goto("/fr/tableaux-de-bord/");
   await expect(page.getByRole("heading", { name: /Classement au 1er semestre/ })).toBeVisible();
+  await expect(page.getByTestId("s1-scope")).toContainText("Seules les sociétés cotées");
+  // états du 30/06 publiés mais non lus de la dernière année : listés sous le classement, avec leur PDF
+  const s1Docs = publications.etats_financiers.filter((x) => x.nature === "intermediaire" && x.periode === "30/06");
+  const lastS1 = Math.max(...s1Docs.map((x) => x.annee ?? 0));
+  const shownS1 = new Set(s1Docs.filter((x) => x.annee === lastS1 && Object.keys(x.chiffres).length).map((x) => x.company_id));
+  const unreadS1 = s1Docs.filter((x) => x.annee === lastS1 && !Object.keys(x.chiffres).length && x.statut !== "non_repris"
+    && x.company_id != null && !shownS1.has(x.company_id));
+  if (unreadS1.length) {
+    await expect(page.getByTestId("s1-unread").locator("li")).toHaveCount(unreadS1.length);
+    await expect(page.getByTestId("s1-unread").locator(`a[href="${unreadS1[0]!.url}"]`)).toBeVisible();
+  } else {
+    await expect(page.getByTestId("s1-unread")).toHaveCount(0);
+  }
   await page.getByRole("tab", { name: "Trimestres et 12 mois" }).click();
   await expect(page.getByRole("heading", { name: "12 mois glissants" })).toBeVisible();
   await page.getByRole("tab", { name: "Signaux" }).click();

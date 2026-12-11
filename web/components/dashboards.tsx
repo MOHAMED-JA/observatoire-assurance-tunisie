@@ -17,6 +17,8 @@ import { cn } from "@/lib/utils";
 export interface DashCompany { id: number; nom: string }
 export interface DashData {
   semestres: Pick<EfDocument, "company_id" | "annee" | "url" | "chiffres" | "date_publication">[];
+  /** états au 30/06 publiés mais dont la lecture n'a pas passé les contrôles (aucun chiffre repris) */
+  semestresNonLus: Pick<EfDocument, "company_id" | "annee" | "url" | "date_publication">[];
   /** trimestres seuls par société et par indicateur (milliers de dinars) */
   trimestres: Record<string, Record<string, ActivityPoint[]>>;
   documents: string[];
@@ -45,7 +47,8 @@ export function Dashboards({ locale, data, companies }: { locale: Locale; data: 
   const indLabel = (code: string) => { const i = data.indicateurs.find((x) => x.code === code); return i ? (locale === "ar" ? i.ar : i.fr) : code; };
 
   // --- 1er semestre
-  const s1Years = [...new Set(data.semestres.map((s) => s.annee).filter((a): a is number => a != null))].sort((a, b) => b - a);
+  const s1Years = [...new Set([...data.semestres, ...data.semestresNonLus].map((s) => s.annee)
+    .filter((a): a is number => a != null))].sort((a, b) => b - a);
   const [s1Year, setS1Year] = useUrlState<number>("s1", s1Years[0] ?? 0, intIn(s1Years));
   const s1 = data.semestres.filter((s) => s.annee === s1Year && s.company_id != null)
     .map((s) => {
@@ -54,6 +57,12 @@ export function Dashboards({ locale, data, companies }: { locale: Locale; data: 
       return { s, pe: pe === null ? null : pe / 1e6, vs: pctChange(pe, pp), rt: toNumber(s.chiffres.resultat_technique), rn: toNumber(s.chiffres.resultat_net) };
     })
     .sort((a, b) => (b.pe ?? -1) - (a.pe ?? -1));
+  // primes non lues (réassureur au format propre, état technique illisible) : hors du graphique, dans le tableau
+  const s1Chart = s1.filter((r) => r.pe !== null);
+  const s1NoPrimes = s1.filter((r) => r.pe === null).map((r) => nm(r.s.company_id));
+  const shownIds = new Set(s1.map((r) => r.s.company_id));
+  const s1Unread = data.semestresNonLus.filter((s) => s.annee === s1Year && s.company_id != null && !shownIds.has(s.company_id))
+    .sort((a, b) => nm(a.company_id).localeCompare(nm(b.company_id), "fr"));
   const s1Cols: Column[] = [{ label: t.s1Cols.societe }, { label: `${t.s1Cols.primes} (${d.unitMDT})`, numeric: true },
     { label: fill(t.s1Cols.vs, { a: s1Year - 1 }), numeric: true }, { label: `${t.s1Cols.rt} (${d.unitMDT})`, numeric: true },
     { label: `${t.s1Cols.rn} (${d.unitMDT})`, numeric: true }, { label: t.s1Cols.doc }];
@@ -133,14 +142,36 @@ export function Dashboards({ locale, data, companies }: { locale: Locale; data: 
           <div className="mb-4"><Select id="tb-s1-year" label={t.year} value={s1Year} onChange={(e) => setS1Year(Number(e.target.value))} className="w-40">
             {s1Years.map((y) => <option key={y} value={y}>{y}</option>)}
           </Select></div>
+          <p className="mb-4 max-w-3xl text-sm text-ink-2" data-testid="s1-scope">{t.s1Scope}</p>
           {s1.length === 0 ? <p className="text-sm text-ink-2">{t.s1None}</p> : (
             <>
               <h2 className="mb-3 font-display text-lg font-semibold">{fill(t.s1Rank, { a: s1Year })}</h2>
-              <Chart kind="hbar" locale={locale} unit={d.unitMDT} height={Math.max(160, s1.length * 44)}
-                ariaLabel={`${fill(t.s1Rank, { a: s1Year })} – ${t.s1Cols.primes}`}
-                categories={s1.map((r) => nm(r.s.company_id))} series={[{ name: t.s1Cols.primes, data: s1.map((r) => r.pe) }]} />
+              {s1Chart.length > 0 && (
+                <Chart kind="hbar" locale={locale} unit={d.unitMDT} height={Math.max(160, s1Chart.length * 44)}
+                  ariaLabel={`${fill(t.s1Rank, { a: s1Year })} – ${t.s1Cols.primes}`}
+                  categories={s1Chart.map((r) => nm(r.s.company_id))} series={[{ name: t.s1Cols.primes, data: s1Chart.map((r) => r.pe) }]} />
+              )}
+              {s1NoPrimes.length > 0 && (
+                <p className="mt-2 text-sm text-ink-2" data-testid="s1-no-primes">{fill(t.s1NoPrimes, { s: s1NoPrimes.join(", ") })}</p>
+              )}
               <div className="mt-4"><DataTable columns={s1Cols} rows={s1Rows} filename={`semestre-${s1Year}`} caption={fill(t.s1Rank, { a: s1Year })} exportLabel={d.exportLabel} /></div>
             </>
+          )}
+          {s1Unread.length > 0 && (
+            <section className="mt-6" data-testid="s1-unread">
+              <h3 className="mb-2 font-display text-base font-semibold">{fill(t.s1UnreadTitle, { a: s1Year })}</h3>
+              <ul className="space-y-1 text-sm">
+                {s1Unread.map((u) => (
+                  <li key={u.url}>
+                    <span className="font-medium">{nm(u.company_id)}</span>
+                    {" — "}{t.s1UnreadReason}{" · "}
+                    <a href={u.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-accent">
+                      {fmtDate(u.date_publication, locale) ? fill(t.s1UnreadPdf, { d: fmtDate(u.date_publication, locale)! }) : "PDF"}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
         </ViewPanel>
       )}

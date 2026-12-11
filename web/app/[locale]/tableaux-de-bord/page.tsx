@@ -45,6 +45,9 @@ function dashData(): DashData {
   return {
     semestres: getPublications().etats_financiers.filter((x) => x.nature === "intermediaire" && x.periode === "30/06" && Object.keys(x.chiffres).length)
       .map((x) => ({ company_id: x.company_id, annee: x.annee, url: x.url, chiffres: x.chiffres, date_publication: x.date_publication })),
+    semestresNonLus: getPublications().etats_financiers
+      .filter((x) => x.nature === "intermediaire" && x.periode === "30/06" && !Object.keys(x.chiffres).length && x.statut !== "non_repris")
+      .map((x) => ({ company_id: x.company_id, annee: x.annee, url: x.url, date_publication: x.date_publication })),
     trimestres,
     documents: act.documents.map((x) => x.url),
     indicateurs: Q_CODES.filter((c) => act.indicateurs[c]).map((c) => ({
