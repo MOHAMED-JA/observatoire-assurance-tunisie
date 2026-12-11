@@ -110,7 +110,14 @@ export function SqlConsole({ locale }: { locale: Locale }) {
     try {
       const res = await duck.current.conn.query(query);
       const cols = res.schema.fields.map((f) => f.name);
-      const rows = res.toArray().map((r) => cols.map((c) => { const v = r[c]; return typeof v === "bigint" ? Number(v) : v instanceof Date ? v.toISOString().slice(0, 10) : v; }));
+      // DATE et TIMESTAMP arrivent d'Arrow en millisecondes depuis 1970 : affichés en AAAA-MM-JJ (heure si non nulle)
+      const kinds = res.schema.fields.map((f) => { const k = String(f.type); return k.startsWith("Date") ? "date" : k.startsWith("Timestamp") ? "ts" : ""; });
+      const rows = res.toArray().map((r) => cols.map((c, i) => {
+        const v = r[c];
+        if (v == null) return v;
+        if (kinds[i] || v instanceof Date) return isoDate(v instanceof Date ? v.getTime() : Number(v), kinds[i] === "ts");
+        return typeof v === "bigint" ? Number(v) : v;
+      }));
       setResult({ cols, rows });
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -203,4 +210,12 @@ export function SqlConsole({ locale }: { locale: Locale }) {
       )}
     </div>
   );
+}
+
+/** Date ISO lisible : « 2026-12-09 », ou « 2026-12-09 14:30 » pour un horodatage qui n'est pas à minuit (UTC). */
+export function isoDate(ms: number, withTime = false): string {
+  if (!Number.isFinite(ms)) return String(ms);
+  const iso = new Date(ms).toISOString();
+  const time = iso.slice(11, 16);
+  return withTime && time !== "00:00" ? `${iso.slice(0, 10)} ${time}` : iso.slice(0, 10);
 }

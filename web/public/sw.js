@@ -1,7 +1,9 @@
 // Service worker de l'Observatoire : le site reste consultable hors connexion (pages déjà visitées).
 // Pages : réseau d'abord (données du jour), mémoire de l'appareil en secours.
-// Fichiers statiques (_next/static, logos, textes) : mémoire d'abord, mise à jour en arrière-plan.
-const VERSION = "oat-v1";
+// Fichiers à nom unique (_next/static, images, polices) : mémoire d'abord, mise à jour en arrière-plan.
+// Tout le reste (données JSON, pages lues lors d'une navigation interne « .txt ») : réseau d'abord,
+// sinon une page déjà visitée garderait son ancienne mise en forme.
+const VERSION = "oat-v2";
 const SCOPE = new URL(self.registration.scope).pathname; // « / » ou « /observatoire-assurance-tunisie/ »
 const START = [`${SCOPE}fr/`, `${SCOPE}ar/`, `${SCOPE}manifest.webmanifest`, `${SCOPE}icon-192.png`];
 
@@ -29,6 +31,15 @@ self.addEventListener("fetch", (e) => {
     }).catch(async () => (await caches.match(req, { ignoreSearch: true }))
       ?? (await caches.match(`${SCOPE}${url.pathname.slice(SCOPE.length).startsWith("ar") ? "ar" : "fr"}/`))
       ?? Response.error()));
+    return;
+  }
+
+  const immutable = url.pathname.startsWith(`${SCOPE}_next/static/`) || /\.(png|svg|jpe?g|webp|ico|woff2)$/.test(url.pathname);
+  if (!immutable) {
+    e.respondWith(fetch(req).then((res) => {
+      if (res.ok && res.type === "basic") { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
+      return res;
+    }).catch(async () => (await caches.match(req)) ?? Response.error()));
     return;
   }
 

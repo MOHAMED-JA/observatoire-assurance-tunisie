@@ -966,6 +966,10 @@ test("SQL dans le navigateur : moteur DuckDB servi par le site, requête et expo
   await expect(page.getByTestId("sql-example-top")).toHaveAttribute("aria-pressed", "false");
   await expect(page.getByTestId("sql-input")).toHaveValue(/ratio\.roe/);
   await expect(page.getByTestId("sql-result")).toContainText("roe_moyen_pct");
+  // dates lisibles (AAAA-MM-JJ), jamais des millisecondes
+  await page.getByTestId("sql-example-rates").click();
+  await expect(page.getByTestId("sql-result").locator("tbody tr").first()).toContainText(/20\d\d-\d\d-\d\d/);
+  await expect(page.getByTestId("sql-result")).not.toContainText(/1[67]\d{11}/);
   await page.getByTestId("sql-example-top").click();
   await expect(page.getByTestId("sql-count")).toContainText("10 ligne");
   await expect(page.getByTestId("sql-result").locator("tbody tr").first()).not.toBeEmpty();
