@@ -263,7 +263,9 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
           })}
         </ol>
 
-        <Table className="mt-6">
+        <h3 className="mt-8 text-sm font-semibold" data-testid="analysis-history-title">{t(a.historyTitle, { r: label(ratio) })}</h3>
+        <p className="mt-1 mb-3 max-w-3xl text-sm text-ink-2">{a.historyNote}</p>
+        <Table>
           <THead>
             <TR>
               <TH scope="col">{d.year}</TH>

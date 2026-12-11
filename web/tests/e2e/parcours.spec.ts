@@ -263,6 +263,7 @@ test("analyse financière : ratios d'une société, document source et agrégats
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/.+\/og-v2\.png$/);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", /\/fr\/analyse\/$/);
   await expect(page.getByTestId("analysis-market")).toBeVisible();
+  await expect(page.getByTestId("analysis-history-title")).toContainText("Rentabilité des capitaux propres");
   await axe(page);
 });
 
