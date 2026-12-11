@@ -1,0 +1,52 @@
+name: Rapport mensuel
+
+# Le 1er de chaque mois : rapport PDF (français et arabe) imprimé à partir du site construit sur les données du jour,
+# enregistré dans web/public/rapports-mensuels/ puis publié avec le site à la publication suivante.
+on:
+  schedule:
+    - cron: "41 7 1 * *"   # 08:41 heure de Tunis, le 1er du mois
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collecte   # même file que la collecte : jamais deux enregistrements simultanés sur main
+  cancel-in-progress: false
+
+jobs:
+  rapport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: Construction du site (données du jour)
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Navigateur
+        run: npx playwright install --with-deps chromium
+      - name: Impression du rapport en PDF
+        run: node scripts/monthly-report.mjs
+      - name: Enregistrer le rapport
+        run: |
+          git config user.name "observatoire-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/rapports-mensuels/
+          if git diff --cached --quiet; then
+            echo "Rapport déjà enregistré."
+          else
+            git commit -m "Rapport mensuel $(date -u +%Y-%m)"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep $((i * 10)); done
+          fi

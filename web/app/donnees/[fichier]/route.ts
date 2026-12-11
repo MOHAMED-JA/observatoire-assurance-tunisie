@@ -1,16 +1,18 @@
 // Fichiers statiques publiés sous /donnees/ :
 // - assistant.json : base de connaissances de l'assistant (la page reste légère, le fichier est mis en cache) ;
 // - les JSON publics du collecteur, tels quels (données ouvertes, sans clé) ;
-// - openapi.json : description OpenAPI 3.1 de ces fichiers.
+// - openapi.json : description OpenAPI 3.1 de ces fichiers ;
+// - valeurs.json : toutes les valeurs annuelles au format long (constructeur de graphiques, SQL).
 import { buildKb } from "@/lib/assistant-kb";
 import { getActivity, getAgents, getAnalysis, getCompanies, getMarket, getMeta, getPublications, getRapports, getRates, rawData } from "@/lib/data";
+import { buildLongData } from "@/lib/long-data";
 import { OPEN_FILE_NAMES, openApi } from "@/lib/open-data";
 import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
-  return ["assistant.json", "openapi.json", ...OPEN_FILE_NAMES].map((fichier) => ({ fichier }));
+  return ["assistant.json", "openapi.json", "valeurs.json", ...OPEN_FILE_NAMES].map((fichier) => ({ fichier }));
 }
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
@@ -23,6 +25,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ fichier
       activity: getActivity(), etats: getPublications().etats_financiers, rapports: getRapports(),
     });
     return new Response(JSON.stringify(kb), { headers: JSON_HEADERS });
+  }
+  if (fichier === "valeurs.json") {
+    return new Response(JSON.stringify(buildLongData(getMarket(), getAnalysis(), getActivity(), getCompanies(), getMeta().genere_le)), { headers: JSON_HEADERS });
   }
   if (fichier === "openapi.json") {
     return new Response(JSON.stringify(openApi(SITE_URL, getMeta().genere_le), null, 2), { headers: JSON_HEADERS });

@@ -863,6 +863,70 @@ test("liens de partage : société, exercice et branche gardés dans l'adresse e
   expect(errors).toEqual([]);
 });
 
+test("constructeur de graphiques : mesure, sociétés, classement, lien partageable", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/graphiques/");
+  await expect(page.getByTestId("cb-title")).toContainText("Primes émises (FTUSA)");
+  await expect(page.getByTestId("cb-chosen").locator("li")).toHaveCount(5);
+  await page.getByTestId("cb-measure").selectOption("ratio.roe");
+  await expect(page.getByTestId("cb-calculated")).toBeVisible();
+  await page.getByTestId("cb-entities").locator("input[type=checkbox]").first().check();
+  await expect(page).toHaveURL(/mesure=ratio\.roe/);
+  await expect(page).toHaveURL(/entites=/);
+  const url = page.url();
+  await page.goto(url);
+  await expect(page.getByTestId("cb-title")).toContainText("ROE");
+  await page.getByRole("radio", { name: "Classement d'un exercice" }).click();
+  await expect(page).toHaveURL(/type=rank/);
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("SQL dans le navigateur : moteur DuckDB servi par le site, requête et export", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = collectErrors(page);
+  await page.goto("/fr/sql/");
+  await page.getByTestId("sql-start").click();
+  await expect(page.getByTestId("sql-ready")).toContainText("valeurs", { timeout: 90_000 });
+  await page.getByTestId("sql-run").click();
+  await expect(page.getByTestId("sql-count")).toContainText("10 ligne");
+  await expect(page.getByTestId("sql-result").locator("tbody tr").first()).not.toBeEmpty();
+  await page.getByTestId("sql-input").fill("SELECT count(*) AS n FROM valeurs WHERE mesure = 'ratio.roe'");
+  await page.getByTestId("sql-run").click();
+  await expect(page.getByTestId("sql-count")).toContainText("1 ligne");
+  const dl = page.waitForEvent("download");
+  await page.getByTestId("sql-parquet").click();
+  expect((await dl).suggestedFilename()).toBe("resultat.parquet");
+  await page.getByTestId("sql-input").fill("SELECT * FROM table_inexistante");
+  await page.getByTestId("sql-run").click();
+  await expect(page.getByTestId("sql-error")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("simulateur : hypothèses réglables, formules publiées, mention non officielle, lien partageable", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/simulateur/");
+  await expect(page.getByTestId("sim-warning")).toContainText("non officielle");
+  await expect(page.getByTestId("sim-formulas").locator("li")).toHaveCount(5);
+  const before = await page.getByTestId("sim-kpis").textContent();
+  await page.getByTestId("sim-choc").fill("20");
+  await expect(page.getByTestId("sim-kpis")).not.toHaveText(before!);
+  await expect(page).toHaveURL(/choc=20/);
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("rapport mensuel : page imprimable et liste des PDF archivés", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/rapport-mensuel/");
+  await expect(page.getByTestId("report")).toContainText("Marché");
+  await expect(page.getByTestId("print")).toBeVisible();
+  await expect(page.getByTestId("report-archive").or(page.getByTestId("report-none"))).toBeVisible();
+  await page.goto("/ar/rapport-mensuel/");
+  await expect(page.getByTestId("report")).toContainText("السوق");
+  expect(errors).toEqual([]);
+});
+
 test("assistant : phrases libres, tableau de comparaison, suite de conversation, aucune invention", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/assistant/");

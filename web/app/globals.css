@@ -141,7 +141,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 .rail-mask { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-@media print { header nav, .no-print { display: none !important; } }
+@media print { header, .no-print { display: none !important; } }
 
 /* Tableaux : en-tête teinté de la couleur d'accent, lignes alternées, survol, ligne de total marquée.
    Dans la couche « base » : une classe utilitaire posée sur une ligne garde la priorité. */

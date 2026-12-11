@@ -19,6 +19,8 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE)) return;
+  // moteur SQL (≈ 36 Mo) : laissé au cache HTTP du navigateur, jamais retéléchargé en arrière-plan
+  if (url.pathname.startsWith(`${SCOPE}duckdb/`)) return;
 
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then((res) => {

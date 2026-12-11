@@ -533,6 +533,14 @@ Calcul de l'observatoire, **non officiel**, affiché dans Tableaux de bord › S
 - Une capture « déjà présente » peut être antérieure à la lecture par l'observatoire : sa date est affichée telle quelle.
 - Code : `collector/oat/preuves.py`, tests `collector/tests/unit/test_preuves.py` (réponses simulées, aucune requête réelle).
 
+## Outils d'exploration : valeurs au format long, SQL, simulateur, rapport mensuel ✅ (11/12/2026)
+
+- **`valeurs.json`** (dérivé, aucune source nouvelle) : chaque chiffre déjà publié par le site, une ligne par mesure × entité × exercice (`[mesure, entite, annee, valeur]`), avec le catalogue des mesures (famille, libellés FR/AR, unité, source). Familles : `ftusa.*` (rapport annuel FTUSA : primes, parts, pénétration, densité), `branche.*` (primes par branche, FTUSA), `ratio.*` (calculés à partir des états financiers CMF, marqués « calculé »), `poste.*` (postes des états financiers, MDT), `cga.*` (indicateurs du rapport CGA), `activite.*` (indicateurs trimestriels CMF, convertis de kDT en MDT). Aucune valeur n'est complétée : une mesure absente n'a pas de ligne. Code : `web/lib/long-data.ts`.
+- **Constructeur de graphiques** : lit `valeurs.json` dans le navigateur ; 8 séries au plus.
+- **SQL** : DuckDB-WASM 1.33.1-dev57.0 (licence MIT), copié de npm dans `public/duckdb/` à la construction (`scripts/copy-duckdb.mjs`) et servi par GitHub Pages : aucun CDN, aucun compte. Tables chargées depuis `valeurs.json` et `rates.json` (taux BCT). Export Parquet par `hyparquet-writer` (MIT, JavaScript), export CSV « ; ».
+- **Simulateur** (calcul non officiel, à titre pédagogique) : base = dernier exercice où les postes PA (primes acquises), CS (charge de sinistres), FG (frais de gestion), RPLAC (revenus des placements) et le rendement des placements du secteur sont publiés (états financiers CMF, somme des sociétés). Placements implicites = RPLAC / rendement. Hypothèses : primes × (1 + croissance) ; sinistres × (1 + croissance) × (1 + inflation) × (1 + choc) ; frais × (1 + frais) ; rendement + TMM × répercussion ; produits des placements = placements × (1 + croissance) × nouveau rendement. Résultat estimé = PA − CS − FG + RPLAC. Valeurs par défaut : croissance moyenne des primes FTUSA sur 3 ans, glissement annuel de l'IPC (INS), TMM inchangé.
+- **Rapport mensuel PDF** : flux `.github/workflows/rapport-mensuel.yml` (1er du mois, 07:41 UTC, ou lancement manuel) ; construit le site, imprime `/fr/rapport-mensuel/` et `/ar/rapport-mensuel/` en A4 avec Chromium (Playwright, gratuit) et publie `rapport-AAAA-MM-fr.pdf` / `-ar.pdf` sous `/rapports-mensuels/`. Contenu repris des données du site, sources citées sur la page.
+
 ## OCR des PDF scannés (Tesseract) ✅ (10/12/2026)
 
 - Tesseract 5 (`fra`, `ara`) et `pdftoppm` à 300 dpi, logiciels libres installés par la CI (`apt`).

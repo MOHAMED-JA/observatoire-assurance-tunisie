@@ -88,6 +88,20 @@ navigateur du visiteur.
   ratio) sont écrits dans l'adresse de la page (Marché, Agents, Analyse, Veille, fiche société, Tableaux de bord) ;
   le bouton « Partager cette vue » ou un simple copier-coller de l'adresse rouvre exactement la même vue.
 
+- **Constructeur de graphiques** (`/graphiques/`) : choisir une mesure (primes FTUSA, branches, ratios,
+  postes des états financiers, indicateurs CGA, activité trimestrielle), des sociétés, une période et un
+  type (courbes, barres, classement) ; lien partageable. Données au format long : `/donnees/valeurs.json`.
+
+- **SQL dans le navigateur** (`/sql/`) : DuckDB-WASM (MIT) servi par le site lui-même, tables `valeurs`,
+  `mesures`, `entites`, `taux` ; résultat téléchargeable en CSV ou en Parquet (écrit en JavaScript, sans serveur).
+
+- **Simulateur de scénarios** (`/simulateur/`) : croissance des primes, inflation des sinistres, choc de
+  sinistralité, variation du TMM et de sa répercussion, frais ; ratio combiné, rendement des placements et
+  résultat recalculés à partir du dernier exercice publié. Formules affichées, calcul non officiel.
+
+- **Rapport mensuel** (`/rapport-mensuel/`) : page imprimable (marché, sociétés, santé, taux, veille) ;
+  le 1er de chaque mois, le flux `rapport-mensuel.yml` l'imprime en PDF (FR et AR) et l'archive sur le site.
+
 - **Chiffre d'affaires par branche** (page « Marché » et fiche de chaque société) : primes émises en affaires
   directes par branche (automobile, santé, vie, risques divers, incendie, transport, crédit, grêle et bétail,
   accidents du travail), pour tout le secteur ou pour chaque société, de 2006 à 2025 (17 exercices contrôlés).

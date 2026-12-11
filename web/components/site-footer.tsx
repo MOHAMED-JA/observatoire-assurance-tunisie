@@ -11,7 +11,7 @@ export function SiteFooter({ locale, meta }: { locale: Locale; meta: Meta }) {
   const d = getDict(locale);
   const about = ["search", "api", "proofs", "method", "sources", "legal"] as const;
   return (
-    <footer className="bg-night text-night-ink">
+    <footer className="no-print bg-night text-night-ink">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-3">
           <div className="flex items-center gap-3">
