@@ -75,7 +75,7 @@ export function SectorBranchesView({ locale, data, names, fixed }: {
           options={[{ value: "amounts", label: p.amounts }, { value: "shares", label: p.shares }]} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
         <Card>
           <CardHeader><div><CardTitle>{fill(p.chartTitle, { who })}</CardTitle><CardDescription>{p.chartSub}</CardDescription></div></CardHeader>
           <Chart kind="bar" locale={locale} categories={chartYears.map(String)} series={series}
