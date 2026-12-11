@@ -37,6 +37,10 @@ export const OPEN_FILES: OpenFile[] = [
     ar: "التقارير السنوية: قابلية القراءة والملخص (جمل من التقرير مع صفحاتها).", cles: ["rapports"], sources: ["rapports_texte"] },
   { fichier: "reglementation.json", fr: "Textes législatifs et réglementaires : référence, date, langues, lisibilité (texte natif ou OCR).",
     ar: "النصوص التشريعية والترتيبية: المرجع، التاريخ، اللغات، قابلية القراءة.", cles: ["documents"], sources: ["cga_reglementation", "ftusa_reglementation"] },
+  { fichier: "preuves.json", fr: "Preuves : chaque document source avec son empreinte SHA-256 au moment de la collecte et sa capture horodatée sur la Wayback Machine (Internet Archive).",
+    ar: "الإثباتات: كل وثيقة مصدر مع بصمتها SHA-256 عند الجمع ونسختها المؤرخة في أرشيف الإنترنت.", cles: ["documents", "resume"], sources: [] },
+  { fichier: "manifest.json", fr: "Empreinte SHA-256 et taille de chaque fichier publié, pour vérifier qu'un fichier téléchargé est intact.",
+    ar: "بصمة SHA-256 وحجم كل ملف منشور، للتحقق من سلامة ملف محمّل.", cles: ["fichiers", "algorithme"], sources: [] },
   { fichier: "changes.json", fr: "Journal des changements : nouveaux documents et chiffres corrigés.",
     ar: "سجل التغييرات: الوثائق الجديدة والأرقام المصححة.", cles: ["evenements", "revisions"], sources: [] },
 ];

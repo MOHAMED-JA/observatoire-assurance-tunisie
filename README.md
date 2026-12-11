@@ -80,6 +80,10 @@ navigateur du visiteur.
   placements, marge de solvabilité et couverture agrégés, notés par rapport à leur cible ; formule publiée,
   calcul non officiel (100 = toutes les cibles atteintes). Détails : `docs/SOURCES.md`.
 
+- **Preuves et archives** (pied de page) : empreinte SHA-256 de chaque fichier publié (`manifest.json`) et
+  capture horodatée de chaque document source sur la Wayback Machine d'Internet Archive (`preuves.json`,
+  commande `oat archiver`, quelques documents à chaque collecte). Gratuit, sans compte.
+
 - **Chiffre d'affaires par branche** (page « Marché » et fiche de chaque société) : primes émises en affaires
   directes par branche (automobile, santé, vie, risques divers, incendie, transport, crédit, grêle et bétail,
   accidents du travail), pour tout le secteur ou pour chaque société, de 2006 à 2025 (17 exercices contrôlés).

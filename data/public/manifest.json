@@ -1,0 +1,77 @@
+{
+ "genere_le": "2026-12-11T13:45:28Z",
+ "algorithme": "SHA-256",
+ "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
+ "fichiers": [
+  {
+   "nom": "activity.json",
+   "octets": 1228045,
+   "sha256": "2269e407801a71f34441d3a03fc08cbc40b04cda662dc4ab0226377fa775d334"
+  },
+  {
+   "nom": "agents.json",
+   "octets": 43948,
+   "sha256": "97e36efb239c72ca9fe7f46c77b81a8456be387c1e870c9ab63d1494089e18a9"
+  },
+  {
+   "nom": "analyse.json",
+   "octets": 506163,
+   "sha256": "4e5415d551351b5f6900a0e58dc11d2802075e33d04fbfc819430dfd502640fe"
+  },
+  {
+   "nom": "changes.json",
+   "octets": 313204,
+   "sha256": "ac31c31bd06d3c89793f7cf3a2382bad07fed7d1d68e7a9a57b566681790145c"
+  },
+  {
+   "nom": "companies.json",
+   "octets": 13649,
+   "sha256": "b90a99486a620656e2d8affca0f15d0244105a535608d1877c3ab0eadebdf50a"
+  },
+  {
+   "nom": "market.json",
+   "octets": 287748,
+   "sha256": "58d6a6893a27e8fbd5b00bdabf6aeefb7a1562f988ed31cb1b1705c6b6edf186"
+  },
+  {
+   "nom": "meta.json",
+   "octets": 230,
+   "sha256": "de7ee05f3637195db64c64e6b3f92328f5c3389c75395519ba7d077869223da5"
+  },
+  {
+   "nom": "news.json",
+   "octets": 62172,
+   "sha256": "73f2f2966e60615040749eef698c4970c810ece52c36e61253c4456f760bb86d"
+  },
+  {
+   "nom": "preuves.json",
+   "octets": 290693,
+   "sha256": "518c3455f91db1cccb1137d96c6d424a3367c753be06d92febd3acf73d8eee4e"
+  },
+  {
+   "nom": "publications.json",
+   "octets": 362250,
+   "sha256": "7d7865a42c291f14280a0dbd6575b57f557e54ef9381bce577d872fa7b2e490b"
+  },
+  {
+   "nom": "rapports.json",
+   "octets": 84213,
+   "sha256": "b95606f57e044eb62768b501bf425dd8d1afa9e92af8d0a92da50e9da87e3a27"
+  },
+  {
+   "nom": "rates.json",
+   "octets": 19713,
+   "sha256": "3f5d604544c7fc03f532facf9216297011d4be717863a4dc38767de831193e7a"
+  },
+  {
+   "nom": "reglementation.json",
+   "octets": 262176,
+   "sha256": "9cac887d30896841b48452042de998b1cfcd6873389ca4209d41a43e999cc019"
+  },
+  {
+   "nom": "sources.json",
+   "octets": 20120,
+   "sha256": "c231e216472ac92799710ddfa3ff7c44348886e6dc7a87f28e9b44800ecb0297"
+  }
+ ]
+}

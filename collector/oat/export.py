@@ -17,6 +17,7 @@ from oat.export_obs import build_activity, build_companies, build_market, build_
 from oat.export_publications import build_publications, build_rapports
 from oat.export_reglementation import build_reglementation
 from oat.models import RATE_SPECS
+from oat.preuves import build_preuves, write_manifest
 
 # Délai au-delà duquel une source sans succès passe à l'orange, selon sa fréquence.
 _STALE_AFTER = {
@@ -97,12 +98,13 @@ def export_public(store: Store, target: Path, now: datetime | None = None,
     target.mkdir(parents=True, exist_ok=True)
     if textes_dir is None:
         textes_dir = config.TEXTES_DIR if target.resolve() == config.PUBLIC_DIR.resolve() else target / "textes"
+    generated = now_iso()
     last_run = store.conn.execute(
         "SELECT MAX(fin) AS fin FROM collection_runs WHERE statut IN ('succes','rien_de_neuf','partiel')"
     ).fetchone()["fin"]
     files = {
         "meta.json": {
-            "genere_le": now_iso(), "version_collecteur": __version__,
+            "genere_le": generated, "version_collecteur": __version__,
             "derniere_collecte_reussie": last_run,
             "avertissement": "Données informatives, non officielles, sans valeur de conseil en investissement.",
         },
@@ -118,10 +120,13 @@ def export_public(store: Store, target: Path, now: datetime | None = None,
         "publications.json": build_publications(store),
         "rapports.json": build_rapports(store),
         "changes.json": build_changes(store),
+        "preuves.json": build_preuves(store),
     }
     written = []
     for name, payload in files.items():
         p = target / name
         p.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         written.append(p)
+    # en dernier : empreintes des fichiers tels qu'ils viennent d'être écrits
+    written.append(write_manifest(target, written, generated))
     return written

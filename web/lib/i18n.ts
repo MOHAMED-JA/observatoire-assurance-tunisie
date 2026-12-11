@@ -11,7 +11,7 @@ const fr = {
   nav: {
     home: "Accueil", market: "Marché", companies: "Compagnies", compare: "Comparateur", analysis: "Analyse financière", agents: "Agents", regulation: "Réglementation", stock: "Bourse",
     rates: "Taux et macro", news: "Veille", updates: "Nouveautés", dashboards: "Tableaux de bord", assistant: "Assistant", more: "Plus", method: "Méthodologie", sources: "Sources", legal: "Mentions légales",
-    search: "Recherche par le sens", api: "Données ouvertes (API)",
+    search: "Recherche par le sens", api: "Données ouvertes (API)", proofs: "Preuves et archives",
   },
   menu: "Menu",
   tabBar: { label: "Rubriques principales", analysis: "Analyse", moreTitle: "Toutes les rubriques", close: "Fermer" },
@@ -461,7 +461,7 @@ const ar: Dict = {
   nav: {
     home: "الرئيسية", market: "السوق", companies: "الشركات", compare: "المقارنة", analysis: "التحليل المالي", agents: "الوكلاء", regulation: "التشريع", stock: "البورصة",
     rates: "النسب والاقتصاد", news: "الرصد", updates: "المستجدات", dashboards: "لوحات القيادة", assistant: "المساعد", more: "المزيد", method: "المنهجية", sources: "المصادر", legal: "البيانات القانونية",
-    search: "البحث حسب المعنى", api: "البيانات المفتوحة (API)",
+    search: "البحث حسب المعنى", api: "البيانات المفتوحة (API)", proofs: "الإثباتات والأرشيف",
   },
   menu: "القائمة",
   tabBar: { label: "الأقسام الرئيسية", analysis: "التحليل", moreTitle: "كل الأقسام", close: "إغلاق" },

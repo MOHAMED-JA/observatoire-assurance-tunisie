@@ -526,6 +526,13 @@ Calcul de l'observatoire, **non officiel**, affiché dans Tableaux de bord › S
 - Exercices calculés : 2009 et 2011 à 2025 (2002 à 2008 et 2010 : trop peu de sociétés lues).
 - Code : `web/lib/health.ts`, tests `web/tests/unit/health.test.ts` (DEMO-TEST).
 
+## Preuves : empreintes SHA-256 et archivage horodaté (Wayback Machine)
+
+- **Empreintes** : à chaque exportation, `data/public/manifest.json` donne la taille et l'empreinte SHA-256 de chaque fichier publié (servis tels quels sous `/donnees/`). Page « Preuves et archives » : tableau des empreintes et commandes de vérification (`sha256sum`, `shasum -a 256`, `certutil`).
+- **Archivage** : `oat archiver --max 12`, lancé à chaque collecte (deux fois par jour, GitHub Actions). Service : Wayback Machine d'Internet Archive, gratuit, sans compte ni clé. Pour chaque document source (PDF lus pour les chiffres d'abord : rapports FTUSA et CGA, états financiers, indicateurs CMF, textes réglementaires) : recherche d'une capture existante (`archive.org/wayback/available`), sinon demande de capture (`web.archive.org/save/`). 15 s au moins entre deux requêtes, 12 documents au plus par passage ; un échec est retenté après 7 jours (5 essais au plus). Table `archives` de la base, fichier public `preuves.json` (adresse, empreinte au moment de la collecte, lien et date de la capture, statut).
+- Une capture « déjà présente » peut être antérieure à la lecture par l'observatoire : sa date est affichée telle quelle.
+- Code : `collector/oat/preuves.py`, tests `collector/tests/unit/test_preuves.py` (réponses simulées, aucune requête réelle).
+
 ## OCR des PDF scannés (Tesseract) ✅ (10/12/2026)
 
 - Tesseract 5 (`fra`, `ara`) et `pdftoppm` à 300 dpi, logiciels libres installés par la CI (`apt`).

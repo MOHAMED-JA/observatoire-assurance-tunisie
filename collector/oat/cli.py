@@ -37,6 +37,8 @@ def main(argv: list[str] | None = None) -> int:
     se.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (<slug>.pdf, ex. ftusa-2024.pdf)")
     sub.add_parser("logos", help="sites officiels (liste de la CGA) et logos des sociétés")
     sub.add_parser("carte", help="régénérer le fond de carte des gouvernorats (web/lib/tunisia-map.json)")
+    ar = sub.add_parser("archiver", help="archiver les documents sources sur la Wayback Machine (gratuit, sans compte)")
+    ar.add_argument("--max", type=int, default=10, help="documents archivés au plus par exécution")
     sub.add_parser("export", help="générer les fichiers JSON publics")
     sub.add_parser("status", help="afficher le statut des sources")
     args = parser.parse_args(argv)
@@ -135,6 +137,16 @@ def main(argv: list[str] | None = None) -> int:
             finally:
                 client.close()
             logging.info("Logos : %s, %d trouvés %s", out.statut, out.added, "; ".join(out.errors))
+            export_public(store, config.PUBLIC_DIR)
+            return 0
+        if args.cmd == "archiver":
+            from oat.preuves import Archiver, archive_documents
+            archiver = Archiver()
+            try:
+                counts = archive_documents(store, archiver, max_docs=args.max)
+            finally:
+                archiver.close()
+            logging.info("Archivage : %s", counts)
             export_public(store, config.PUBLIC_DIR)
             return 0
         if args.cmd == "export":

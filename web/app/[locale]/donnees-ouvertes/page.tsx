@@ -36,6 +36,7 @@ export default async function OpenDataPage({ params }: { params: Promise<{ local
           <ul className="mt-3 space-y-1.5 text-sm">
             <li><a href={`${base}openapi.json`} className="inline-flex items-center gap-1 text-accent hover:underline" data-testid="openapi-link">openapi.json<ExternalLink size={12} aria-hidden /></a> — {t.openapi}</li>
             <li><Link href={`/${locale}/${PATHS.sources}`} className="text-accent hover:underline">{t.status}</Link></li>
+            <li><Link href={`/${locale}/${PATHS.proofs}`} className="text-accent hover:underline">{t.proofs}</Link></li>
             <li><a href={REPO_DATA} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-accent hover:underline">{t.history}<ExternalLink size={12} aria-hidden /></a></li>
           </ul>
           <p className="mt-3 text-xs text-ink-2">{t.terms}</p>

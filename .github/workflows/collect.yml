@@ -37,6 +37,13 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: oat collect daily
 
+      # Preuves : capture horodatée des documents sources sur la Wayback Machine (gratuit, sans compte),
+      # quelques documents par passage, 15 s au moins entre deux requêtes. Un échec n'empêche pas la suite.
+      - name: Archivage des documents sources (Internet Archive)
+        continue-on-error: true
+        timeout-minutes: 20
+        run: oat archiver --max 12
+
       # Recherche par le sens : vecteurs des passages nouveaux ou modifiés (les autres sont repris de l'index).
       - uses: actions/setup-node@v4
         with:

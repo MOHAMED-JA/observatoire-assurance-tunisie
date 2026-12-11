@@ -375,3 +375,14 @@ CREATE TABLE IF NOT EXISTS secteur_branches (
   rapport_annee INTEGER NOT NULL,
   PRIMARY KEY (annee, cle, branche)
 );
+
+-- Archivage horodaté des documents sources sur la Wayback Machine (voir oat/preuves.py).
+CREATE TABLE IF NOT EXISTS archives (
+  url TEXT PRIMARY KEY,
+  statut TEXT NOT NULL,                  -- archive (capture demandée) | existant (capture déjà présente) | echec
+  horodatage TEXT,                       -- AAAAMMJJhhmmss (UTC) de la capture
+  archive_url TEXT,                      -- https://web.archive.org/web/<horodatage>/<url>
+  message TEXT,
+  essais INTEGER NOT NULL DEFAULT 0,
+  tente_le TEXT NOT NULL
+);

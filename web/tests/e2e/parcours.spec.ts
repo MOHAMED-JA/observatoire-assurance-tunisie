@@ -824,6 +824,22 @@ test("tableaux de bord : indice de santé du secteur, formule publiée, mention 
   expect(errors).toEqual([]);
 });
 
+test("preuves : empreintes SHA-256 identiques aux fichiers servis, liste des documents sources", async ({ page, request }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/preuves/");
+  const m = await (await request.get("/donnees/manifest.json")).json();
+  const f = m.fichiers.find((x: { nom: string }) => x.nom === "market.json");
+  const body = await (await request.get("/donnees/market.json")).body();
+  const { createHash } = await import("node:crypto");
+  expect(createHash("sha256").update(body).digest("hex")).toBe(f.sha256);
+  await expect(page.getByTestId("manifest-table")).toContainText(f.sha256);
+  await expect(page.getByTestId("proofs-summary")).toContainText(/sur \d+/);
+  await page.getByTestId("proofs-search").fill("ftusanet");
+  await expect(page.getByTestId("proofs-table").locator("tbody tr").first()).toContainText("ftusanet");
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
 test("assistant : phrases libres, tableau de comparaison, suite de conversation, aucune invention", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/assistant/");
@@ -885,7 +901,7 @@ test("application installable : manifeste autonome et service worker actif", asy
 test("données ouvertes : catalogue des fichiers et description OpenAPI servie", async ({ page, request }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/donnees-ouvertes/");
-  await expect(page.getByTestId("open-data-table").locator("tbody tr")).toHaveCount(13);
+  await expect(page.getByTestId("open-data-table").locator("tbody tr")).toHaveCount(15);
   await expect(page.getByTestId("openapi-link")).toHaveAttribute("href", /openapi\.json$/);
   const api = await (await request.get("/donnees/openapi.json")).json();
   expect(api.openapi).toBe("3.1.0");
