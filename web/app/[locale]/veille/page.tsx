@@ -4,6 +4,7 @@ import { EtatsPanel } from "@/components/etats-panel";
 import { NewsExplorer } from "@/components/news-explorer";
 import { PageTitle } from "@/components/page-title";
 import { ReportSearch } from "@/components/report-search";
+import { reportSummaries } from "@/lib/resumes";
 import { VeilleTabs } from "@/components/veille-tabs";
 import { getCompanies, getNews, getPublications, getRapports } from "@/lib/data";
 import type { Locale } from "@/lib/format";
@@ -32,7 +33,7 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: L
           cmf={<CmfDocsExplorer kind="ef" locale={locale} docs={pub.etats_financiers} companies={companies} />}
           societes={<NewsExplorer locale={locale} items={ofCompanies} companies={companies} />} />,
         indicateurs: <CmfDocsExplorer kind="trim" locale={locale} docs={pub.indicateurs_trimestriels} companies={companies} />,
-        recherche: <ReportSearch locale={locale} rapports={getRapports()} />,
+        recherche: <ReportSearch locale={locale} rapports={getRapports()} summaries={reportSummaries()} />,
       }} />
     </>
   );

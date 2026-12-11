@@ -10,6 +10,15 @@ import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { findPassages, type Passage, type ReportText } from "@/lib/report-search";
 import type { RapportTexte } from "@/lib/types";
 import { VoiceInput } from "./speech";
+import { Chart } from "./chart";
+import { ChartTable } from "./data-table";
+import { getLot3Dict } from "@/lib/i18n-lot3";
+import type { DocSummary } from "@/lib/resumes";
+
+const toneClass = (i: number) => (i >= 10 ? "pos" : i <= -10 ? "neg" : "neu");
+const signed = (i: number) => (i > 0 ? `+${i}` : String(i));
+
+export interface ReportSummaries { modeles: { resume: string; tonalite: string } | null; parRapport: Record<string, DocSummary> }
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const LIMIT = 60;
@@ -47,8 +56,15 @@ function Highlight({ text, words }: { text: string; words: string[] }) {
   return <>{parts}</>;
 }
 
-export function ReportSearch({ locale, rapports }: { locale: Locale; rapports: RapportTexte[] }) {
+export function ReportSearch({ locale, rapports, summaries }: { locale: Locale; rapports: RapportTexte[]; summaries?: ReportSummaries }) {
   const t = getPlusDict(locale).search;
+  const ts = getLot3Dict(locale).sum;
+  const sums = summaries?.parRapport ?? {};
+  const tones = useMemo(() => {
+    const years = [...new Set(rapports.filter((r) => sums[r.slug]?.ton).map((r) => r.annee))].sort((a, b) => a - b);
+    const val = (src: string, y: number) => { const r = rapports.find((x) => x.annee === y && x.source_id.startsWith(src)); return r ? (sums[r.slug]?.ton?.indice ?? null) : null; };
+    return { years, cga: years.map((y) => val("cga", y)), ftusa: years.map((y) => val("ftusa", y)) };
+  }, [rapports, sums]);
   const readable = useMemo(() => rapports.filter((r) => r.fichier).sort((a, b) => b.annee - a.annee || a.source_id.localeCompare(b.source_id)), [rapports]);
   const [q, setQ] = useState("");
   const [query, setQuery] = useState("");
@@ -133,6 +149,20 @@ export function ReportSearch({ locale, rapports }: { locale: Locale; rapports: R
         </div>
       )}
 
+      {tones.years.length > 1 && summaries?.modeles && (
+        <section className="mt-8" aria-labelledby="rs-tone" data-testid="rs-tone">
+          <h2 id="rs-tone" className="font-display text-lg font-semibold">{ts.toneTitle}</h2>
+          <p className="mt-1 max-w-3xl text-sm text-ink-2">{fill(ts.toneHint, { model: summaries.modeles.tonalite })}</p>
+          <div className="mt-3 rounded-2xl border border-line bg-surface p-3">
+            <Chart kind="line" locale={locale} categories={tones.years.map(String)} digits={0} height={240} ariaLabel={ts.toneTitle}
+              series={[{ name: ts.series.cga, data: tones.cga, slot: 0 }, { name: ts.series.ftusa, data: tones.ftusa, slot: 1 }]} />
+            <ChartTable summary={ts.index} filename="tonalite-rapports" caption={ts.toneTitle} exportLabel="CSV"
+              columns={[{ label: ts.year }, { label: ts.series.cga }, { label: ts.series.ftusa }]}
+              rows={tones.years.map((y, i) => [{ text: String(y), raw: y }, ...[tones.cga[i] ?? null, tones.ftusa[i] ?? null].map((v) => ({ text: v === null ? "–" : signed(v), raw: v }))])} />
+          </div>
+        </section>
+      )}
+
       <section className="mt-8" aria-labelledby="rs-summaries">
         <h2 id="rs-summaries" className="flex items-center gap-2 font-display text-lg font-semibold"><Sparkles size={18} aria-hidden />{t.summary}</h2>
         <p className="mt-1 max-w-3xl text-sm text-ink-2">{t.summaryHint}</p>
@@ -151,6 +181,36 @@ export function ReportSearch({ locale, rapports }: { locale: Locale; rapports: R
                     ))}
                   </ul>
                 ) : <p className="mt-2 text-sm text-ink-2">{t.unreadable}</p>}
+                {sums[r.slug]?.resume?.length ? (
+                  <div className="mt-4 rounded-xl border border-line bg-surface-2 p-3" data-testid="rs-semantic-summary">
+                    <h3 className="text-sm font-semibold">{ts.title}</h3>
+                    <p className="mt-0.5 text-xs text-ink-2">{fill(ts.hint, { model: summaries?.modeles?.resume ?? "" })}</p>
+                    <ul className="mt-2 list-disc space-y-1.5 ps-5 text-sm leading-relaxed">
+                      {sums[r.slug]!.resume!.map((s, i) => (
+                        <li key={i} dir="auto">{s.x} <a href={pageUrl(r.url, s.unite + 1)} target="_blank" rel="noopener" className="whitespace-nowrap text-xs text-accent hover:underline">({fill(ts.page, { p: s.unite + 1 })})</a></li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {sums[r.slug]?.ton && (() => {
+                  const tn = sums[r.slug]!.ton!;
+                  return (
+                    <details className="mt-3 text-sm" data-testid="rs-tone-item">
+                      <summary className="cursor-pointer select-none">
+                        <span className="font-medium">{fill(ts.tone, { i: signed(tn.indice) })}</span> · {ts.toneClass[toneClass(tn.indice)]}
+                        <span className="ms-2 text-xs text-ink-2">{fill(ts.toneCounts, { n: tn.phrases, p: tn.positives, g: tn.negatives })}</span>
+                      </summary>
+                      {([["examplesPos", tn.exemples.positives], ["examplesNeg", tn.exemples.negatives]] as const).map(([k, list]) => list.length > 0 && (
+                        <div key={k} className="mt-2">
+                          <p className="text-xs font-medium text-ink-2">{ts[k]}</p>
+                          <ul className="mt-1 list-disc space-y-1 ps-5">
+                            {list.map((s, i) => <li key={i} dir="auto">{s.x} <a href={pageUrl(r.url, s.unite + 1)} target="_blank" rel="noopener" className="whitespace-nowrap text-xs text-accent hover:underline">({fill(ts.page, { p: s.unite + 1 })})</a></li>)}
+                          </ul>
+                        </div>
+                      ))}
+                    </details>
+                  );
+                })()}
                 <a href={r.url} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1 text-xs text-accent hover:underline">PDF<ArrowUpRight size={12} aria-hidden /></a>
               </details>
             </li>

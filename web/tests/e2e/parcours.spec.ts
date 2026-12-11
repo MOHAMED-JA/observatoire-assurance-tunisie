@@ -1024,6 +1024,22 @@ test("assistant : phrases libres, tableau de comparaison, suite de conversation,
   expect(errors).toEqual([]);
 });
 
+test("résumés par le sens et tonalité des rapports, résumé automatique des textes réglementaires", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/veille/#recherche-rapports");
+  await expect(page.getByTestId("rs-tone")).toContainText("Tonalité des rapports annuels");
+  await expect(page.getByTestId("rs-tone")).toContainText("distilbert-base-multilingual-cased-sentiments-student");
+  const first = page.getByTestId("rs-summary-list").locator("details").first();
+  await first.locator("summary").first().click();
+  await expect(first.getByTestId("rs-semantic-summary").locator("li").first()).toBeVisible();
+  await expect(first.getByTestId("rs-tone-item")).toContainText("Tonalité");
+  await axe(page);
+  await page.goto("/fr/reglementation/code-assurances/");
+  await expect(page.getByTestId("reg-summary").locator("li")).toHaveCount(4);
+  await expect(page.getByTestId("reg-summary")).toContainText("multilingual-e5-small");
+  expect(errors).toEqual([]);
+});
+
 test("veille : recherche plein texte dans les rapports et synthèses", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/veille/#recherche-rapports");

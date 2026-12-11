@@ -50,11 +50,12 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: tools/semantique/package-lock.json
-      - name: Modèle de plongements (multilingual-e5-small, licence MIT), gardé en cache
+      - name: Modèles libres (plongements multilingual-e5-small MIT, tonalité distilbert multilingue Apache 2.0), gardés en cache
         uses: actions/cache@v4
         with:
           path: tools/semantique/models
-          key: e5-small-q8-v1
+          key: e5-small-q8-tonalite-v1
+          restore-keys: e5-small-q8-
       - name: Index de recherche par le sens
         continue-on-error: true   # un échec ici ne doit pas empêcher d'enregistrer les données collectées
         working-directory: tools/semantique
@@ -66,8 +67,17 @@ jobs:
               curl -sSfL --retry 3 -o "$M/$f" "https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/$f"
             done
           fi
+          T=models/Xenova/distilbert-base-multilingual-cased-sentiments-student
+          if [ ! -f "$T/onnx/model_quantized.onnx" ]; then
+            mkdir -p "$T/onnx"
+            for f in config.json tokenizer.json tokenizer_config.json special_tokens_map.json onnx/model_quantized.onnx; do
+              curl -sSfL --retry 3 -o "$T/$f" "https://huggingface.co/Xenova/distilbert-base-multilingual-cased-sentiments-student/resolve/main/$f"
+            done
+          fi
           npm ci --no-audit --no-fund
           node build-index.mjs
+          # résumés par le sens et tonalité des rapports (multilingual-e5-small, MIT ; distilbert multilingue, Apache 2.0)
+          node build-resumes.mjs
 
       - name: Modèles de traduction FR↔AR (OPUS-MT, Helsinki-NLP, Apache 2.0), gardés en cache
         uses: actions/cache@v4
@@ -101,7 +111,7 @@ jobs:
         run: |
           git config user.name "observatoire-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ web/public/textes/ web/public/rapports/ web/public/semantique/ web/public/traductions/
+          git add data/ web/public/textes/ web/public/rapports/ web/public/semantique/ web/public/resumes/ web/public/traductions/
           if git diff --cached --quiet; then
             echo "Aucune donnée nouvelle."
           else

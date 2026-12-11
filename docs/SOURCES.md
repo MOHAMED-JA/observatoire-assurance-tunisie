@@ -556,6 +556,13 @@ Calcul de l'observatoire, **non officiel**, affiché dans Tableaux de bord › S
 - **Lecture à voix haute** (`speechSynthesis`, voix installées sur l'appareil, traitement local) : réponses de l'assistant et textes réglementaires (texte officiel ou traduction automatique), passage lu surligné. S'il n'y a pas de voix dans la langue du texte, un message le dit.
 - Code : `web/components/speech.tsx`. Tests : API simulées dans le navigateur des tests (pas de micro).
 
+## Résumés par le sens et tonalité des rapports (petits modèles libres) ✅ (11/12/2026)
+
+- **Résumé par le sens** (rapports annuels CGA / FTUSA, textes réglementaires d'au moins 3 passages) : extractif, aucune phrase rédigée par une machine. Les vecteurs `multilingual-e5-small` (MIT) déjà calculés pour la recherche par le sens donnent le centre du document ; pour les rapports, ce centre est orienté vers l'activité du secteur (requête fixe publiée dans `tools/semantique/build-resumes.mjs` : primes, sinistres, résultat technique). Sélection MMR de 4 passages (pertinence et diversité à parts égales), puis la phrase la plus proche du centre dans chacun. Sont écartés : couverture et sommaire (4 premières pages des rapports), intitulés en capitales, lignes de tableaux, lettres espacées, passages anglais, références et citations de textes juridiques (annexes réglementaires des rapports).
+- **Tonalité des rapports annuels** : `Xenova/distilbert-base-multilingual-cased-sentiments-student` (conversion ONNX de `lxyuan/distilbert-base-multilingual-cased-sentiments-student`, Apache 2.0, français et arabe), chaque phrase lisible classée positive / neutre / négative. Indice = moyenne de P(positive) − P(négative) × 100, de −100 à +100 ; publié seulement à partir de 50 phrases lisibles. Les 3 phrases les plus positives et les plus négatives sont affichées avec leur page. Estimation automatique et indicative, non officielle ; un texte factuel reste proche de 0.
+- **« Ton des actualités »** : la veille ne recense que des publications officielles (titres de rapports, d'états financiers, d'indicateurs), sans articles de presse ; un titre n'a pas de tonalité. La tonalité est donc mesurée sur le texte intégral des rapports annuels.
+- **Quand** : à chaque collecte, après l'index de recherche par le sens ; un document dont les passages n'ont pas changé est repris tel quel. Sortie : `/resumes/index.json`. Tests : `tools/semantique/test-resumes.mjs` (`node --test`, sans modèle).
+
 ## OCR des PDF scannés (Tesseract) ✅ (10/12/2026)
 
 - Tesseract 5 (`fra`, `ara`) et `pdftoppm` à 300 dpi, logiciels libres installés par la CI (`apt`).

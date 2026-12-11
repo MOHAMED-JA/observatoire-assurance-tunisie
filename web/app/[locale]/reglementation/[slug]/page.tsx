@@ -13,7 +13,10 @@ import { getReglementation } from "@/lib/data";
 import { fmtDate, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { PATHS } from "@/lib/nav";
-import { docTitle, refLine } from "@/lib/reglementation";
+import { blockAnchor, docTitle, refLine } from "@/lib/reglementation";
+import { getLot3Dict } from "@/lib/i18n-lot3";
+import { getSummaries, regSummary } from "@/lib/resumes";
+import type { RegBlock } from "@/lib/types";
 import type { MachineTranslation, RegDocument, RegVersion } from "@/lib/types";
 
 let mtIndex: Record<string, MachineTranslation> | null = null;
@@ -55,6 +58,19 @@ function versionText(v: RegVersion, locale: Locale): string {
   if (base === "modificatifs" && annee) return t(r.versionModifs, { y: annee });
   if (annee) return t(r.versionText, { y: annee });
   return r.versionUnknown;
+}
+
+/** Résumé automatique dans la langue de la page si possible, avec l'ancre de chaque passage dans le lecteur. */
+function summaryOf(doc: RegDocument, locale: Locale) {
+  for (const l of [locale, locale === "fr" ? "ar" : "fr"] as const) {
+    const s = regSummary(doc.slug, l);
+    const file = doc.versions[l]?.fichier;
+    if (!s?.resume?.length || !file) continue;
+    const path = join(process.cwd(), "public", file);
+    const blocs = existsSync(path) ? ((JSON.parse(readFileSync(path, "utf-8")) as { blocs: RegBlock[] }).blocs) : [];
+    return { lang: l, lines: s.resume.map((r) => ({ x: r.x, anchor: blocs[r.unite] ? blockAnchor(blocs[r.unite]!, r.unite) : null })) };
+  }
+  return null;
 }
 
 export default async function RegulationDocPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
@@ -107,6 +123,22 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
         })}
       </div>
 
+      {(() => {
+        const sm = summaryOf(doc, locale);
+        if (!sm) return null;
+        const ts = getLot3Dict(locale).sum;
+        return (
+          <section className="mb-6 rounded-2xl border border-line bg-surface p-4" aria-labelledby="reg-summary" data-testid="reg-summary">
+            <h2 id="reg-summary" className="font-display text-base font-semibold">{ts.regTitle}</h2>
+            <p className="mt-0.5 text-xs text-ink-2">{t(ts.regHint, { model: getSummaries()?.modeles.resume ?? "" })}</p>
+            <ul className="mt-2 list-disc space-y-1.5 ps-5 text-sm leading-relaxed" dir={sm.lang === "ar" ? "rtl" : "ltr"} lang={sm.lang}>
+              {sm.lines.map((l, i) => (
+                <li key={i}>{l.x}{l.anchor && <> <a href={`?langue=${sm.lang}#${l.anchor}`} className="whitespace-nowrap text-xs text-accent hover:underline">({ts.goTo})</a></>}</li>
+              ))}
+            </ul>
+          </section>
+        );
+      })()}
       {readable && <TextReader locale={locale} doc={doc} machine={machineTranslations(doc)} />}
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">

@@ -46,6 +46,9 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
+      - name: Tests des résumés et de la tonalité (sans modèle)
+        working-directory: tools/semantique
+        run: node --test test-resumes.mjs
       - name: Typage
         run: npm run typecheck
       - name: Tests unitaires (couverture minimale 80 %)

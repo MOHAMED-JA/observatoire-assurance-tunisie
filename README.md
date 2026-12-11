@@ -109,6 +109,10 @@ navigateur du visiteur.
 - **Voix** : dictée des questions (assistant, recherches) et lecture à voix haute des réponses et des textes
   réglementaires, avec les seules API du navigateur (gratuit, sans compte).
 
+- **Résumés par le sens et tonalité** (Veille › recherche dans les rapports, pages des textes réglementaires) :
+  phrases recopiées choisies par un petit modèle libre, indice de tonalité des rapports CGA et FTUSA (2005–2025),
+  calculés pendant la collecte ; estimations automatiques, non officielles.
+
 - **Chiffre d'affaires par branche** (page « Marché » et fiche de chaque société) : primes émises en affaires
   directes par branche (automobile, santé, vie, risques divers, incendie, transport, crédit, grêle et bétail,
   accidents du travail), pour tout le secteur ou pour chaque société, de 2006 à 2025 (17 exercices contrôlés).

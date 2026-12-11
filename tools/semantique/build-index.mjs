@@ -70,7 +70,7 @@ export function collect(publicDir) {
       blocs.forEach((b, i) => {
         const text = clean(String(b.x ?? ""));
         for (const [o, n] of windows(text)) {
-          items.push(["r", doc.slug, lang, i, o, n, `${titre} — ${text.slice(o, o + n)}`]);
+          items.push(["r", doc.slug, lang, i, o, n, `${titre} — ${text.slice(o, o + n)}`, text.slice(o, o + n)]);
         }
       });
     }
@@ -80,7 +80,7 @@ export function collect(publicDir) {
     const rep = JSON.parse(readFileSync(join(rdir, f), "utf8"));
     (rep.pages ?? []).forEach((raw, i) => {
       const text = clean(String(raw ?? ""));
-      for (const [o, n] of windows(text)) items.push(["p", rep.slug, "", i, o, n, `${rep.titre} — ${text.slice(o, o + n)}`]);
+      for (const [o, n] of windows(text)) items.push(["p", rep.slug, "", i, o, n, `${rep.titre} — ${text.slice(o, o + n)}`, text.slice(o, o + n)]);
     });
   }
   return items;
