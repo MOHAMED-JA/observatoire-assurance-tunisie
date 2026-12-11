@@ -960,7 +960,13 @@ test("SQL dans le navigateur : moteur DuckDB servi par le site, requête et expo
   await page.goto("/fr/sql/");
   await page.getByTestId("sql-start").click();
   await expect(page.getByTestId("sql-ready")).toContainText("valeurs", { timeout: 90_000 });
-  await page.getByTestId("sql-run").click();
+  await expect(page.getByTestId("sql-example-top")).toHaveAttribute("aria-pressed", "true");
+  await page.getByTestId("sql-example-roe").click();
+  await expect(page.getByTestId("sql-example-roe")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("sql-example-top")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByTestId("sql-input")).toHaveValue(/ratio\.roe/);
+  await expect(page.getByTestId("sql-result")).toContainText("roe_moyen_pct");
+  await page.getByTestId("sql-example-top").click();
   await expect(page.getByTestId("sql-count")).toContainText("10 ligne");
   await expect(page.getByTestId("sql-result").locator("tbody tr").first()).not.toBeEmpty();
   await page.getByTestId("sql-input").fill("SELECT count(*) AS n FROM valeurs WHERE mesure = 'ratio.roe'");

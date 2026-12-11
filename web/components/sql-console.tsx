@@ -1,13 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Database, Download, Play } from "lucide-react";
+import { Check, Database, Download, Play } from "lucide-react";
 import { toCsv } from "./data-table";
 import { type Locale } from "@/lib/format";
 import { fill } from "@/lib/i18n-plus";
 import { getLot2Dict } from "@/lib/i18n-lot2";
 import type { LongData } from "@/lib/long-data";
 import type { Rate } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const SHOW = 200;
@@ -102,12 +103,12 @@ export function SqlConsole({ locale }: { locale: Locale }) {
     }
   };
 
-  const run = async () => {
+  const run = async (query: string = sql) => {
     if (!duck.current) return;
     setBusy(true);
     setError(null);
     try {
-      const res = await duck.current.conn.query(sql);
+      const res = await duck.current.conn.query(query);
       const cols = res.schema.fields.map((f) => f.name);
       const rows = res.toArray().map((r) => cols.map((c) => { const v = r[c]; return typeof v === "bigint" ? Number(v) : v instanceof Date ? v.toISOString().slice(0, 10) : v; }));
       setResult({ cols, rows });
@@ -153,8 +154,11 @@ export function SqlConsole({ locale }: { locale: Locale }) {
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="text-ink-2">{t.examples} :</span>
         {Object.keys(SQL_EXAMPLES).map((k) => (
-          <button key={k} type="button" onClick={() => setSql(SQL_EXAMPLES[k]!)} className="rounded-full border border-line px-3 py-1 text-xs hover:border-accent cursor-pointer">
-            {t.ex[k as keyof typeof t.ex]}
+          <button key={k} type="button" aria-pressed={sql === SQL_EXAMPLES[k]} data-testid={`sql-example-${k}`}
+            onClick={() => { setSql(SQL_EXAMPLES[k]!); void run(SQL_EXAMPLES[k]!); }}
+            className={cn("inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs transition-colors cursor-pointer",
+              sql === SQL_EXAMPLES[k] ? "border-accent bg-accent text-accent-ink" : "border-line hover:border-accent")}>
+            {sql === SQL_EXAMPLES[k] && <Check size={12} aria-hidden />}{t.ex[k as keyof typeof t.ex]}
           </button>
         ))}
       </div>
@@ -162,7 +166,7 @@ export function SqlConsole({ locale }: { locale: Locale }) {
         onKeyDown={(e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") void run(); }}
         className="w-full rounded-xl border border-line bg-surface p-3 font-mono text-xs" />
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={run} disabled={busy} data-testid="sql-run"
+        <button type="button" onClick={() => void run()} disabled={busy} data-testid="sql-run"
           className="inline-flex h-10 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-medium text-accent-ink disabled:opacity-60 cursor-pointer">
           <Play size={14} aria-hidden />{busy ? t.running : t.run}
         </button>
