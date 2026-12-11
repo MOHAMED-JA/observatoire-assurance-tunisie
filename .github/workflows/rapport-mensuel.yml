@@ -36,7 +36,13 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: "1"
       - name: Navigateur
-        run: npx playwright install --with-deps chromium
+        timeout-minutes: 25
+        run: |
+          for i in 1 2 3; do
+            timeout 480 npx playwright install --with-deps chromium && exit 0
+            echo "Installation du navigateur interrompue (essai $i), nouvel essai…"; sleep 15
+          done
+          exit 1
       - name: Impression du rapport en PDF
         run: node scripts/monthly-report.mjs
       - name: Enregistrer le rapport

@@ -42,7 +42,13 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: "1"
       - name: Navigateur des tests
-        run: npx playwright install --with-deps chromium
+        timeout-minutes: 25
+        run: |
+          for i in 1 2 3; do
+            timeout 480 npx playwright install --with-deps chromium && exit 0
+            echo "Installation du navigateur interrompue (essai $i), nouvel essai…"; sleep 15
+          done
+          exit 1
       - name: Tests de bout en bout sur les données du jour
         run: npm run e2e
       - name: Construction pour GitHub Pages
