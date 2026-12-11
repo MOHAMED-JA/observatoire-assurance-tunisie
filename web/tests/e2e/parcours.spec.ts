@@ -710,6 +710,19 @@ test("en-tête : nom complet du site visible à toutes les largeurs, sans débor
   }
 });
 
+test("en-tête : rubrique Accueil dans le menu du grand écran, active sur l'accueil", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 768, "menu complet réservé aux écrans larges");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/fr/marche/");
+  const home = page.locator("header nav").getByRole("link", { name: "Accueil" });
+  await expect(home).toBeVisible();
+  await home.click();
+  await expect(page).toHaveURL(/\/fr\/$/);
+  await expect(page.locator("header nav").getByRole("link", { name: "Accueil" })).toHaveAttribute("aria-current", "page");
+  await page.goto("/ar/");
+  await expect(page.locator("header nav").getByRole("link", { name: "الرئيسية" })).toBeVisible();
+});
+
 test("en-tête : le logo ne touche pas le menu, quelle que soit la largeur de l'écran", async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) < 768, "menu complet réservé aux écrans larges");
   for (const width of [1280, 1440, 1920, 2560]) {

@@ -1,8 +1,8 @@
 export const NAV = ["home", "market", "companies", "compare", "analysis", "dashboards", "agents", "regulation", "news", "updates", "assistant", "stock", "rates"] as const;
 /** Rubriques regroupées sous « Plus » dans la barre du grand écran (toutes restent dans le menu mobile).
- *  L'accueil n'y figure pas : le nom du site, à gauche, y mène (convention du web). */
+ *  L'accueil ouvre la barre, en plus du nom du site à gauche qui y mène aussi. */
 export const NAV_MORE: readonly (typeof NAV)[number][] = ["agents", "updates", "assistant", "stock", "rates"];
-export const NAV_BAR: readonly (typeof NAV)[number][] = NAV.filter((k) => k !== "home" && !NAV_MORE.includes(k));
+export const NAV_BAR: readonly (typeof NAV)[number][] = NAV.filter((k) => !NAV_MORE.includes(k));
 /** Rubriques de la barre qui ne s'y affichent qu'à partir de 1536 px ; en dessous, elles passent dans « Plus »
  *  (la largeur des polices du système varie : Windows, macOS, Linux). */
 export const NAV_WIDE_ONLY: readonly (typeof NAV)[number][] = ["dashboards", "regulation"];
