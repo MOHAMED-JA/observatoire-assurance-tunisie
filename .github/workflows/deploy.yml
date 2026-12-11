@@ -4,7 +4,7 @@ name: Publication du site
 # GitHub Pages, seulement si les tests de bout en bout passent sur les données du jour.
 on:
   workflow_run:
-    workflows: ["Collecte quotidienne"]
+    workflows: ["Collecte quotidienne", "Rapport mensuel"]
     types: [completed]
   push:
     branches: [main]
