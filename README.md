@@ -91,6 +91,8 @@ navigateur du visiteur.
 - **Constructeur de graphiques** (`/graphiques/`) : choisir une mesure (primes FTUSA, branches, ratios,
   postes des états financiers, indicateurs CGA, activité trimestrielle), des sociétés, une période et un
   type (courbes, barres, classement) ; lien partageable. Données au format long : `/donnees/valeurs.json`.
+  Axe des exercices continu : une année sans valeur contrôlée reste un trou, nommée sous le graphique.
+  **Graphique intégrable** : code `<iframe>` à copier, page nue `/integrer/` (sans menu, non indexée).
 
 - **SQL dans le navigateur** (`/sql/`) : DuckDB-WASM (MIT) servi par le site lui-même, tables `valeurs`,
   `mesures`, `entites`, `taux` ; résultat téléchargeable en CSV ou en Parquet (écrit en JavaScript, sans serveur).

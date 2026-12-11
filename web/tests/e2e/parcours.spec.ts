@@ -940,6 +940,11 @@ test("constructeur de graphiques : mesure, sociétés, classement, lien partagea
   await page.goto("/fr/graphiques/");
   await expect(page.getByTestId("cb-title")).toContainText("Primes émises (FTUSA)");
   await expect(page.getByTestId("cb-chosen").locator("li")).toHaveCount(5);
+  // axe continu : un exercice sans valeur contrôlée garde sa place et il est nommé sous le graphique
+  await expect(page.getByTestId("cb-gaps")).toContainText("2012");
+  // AMINA (ancien nom de GAT VIE, rapport CGA 2014) n'apparaît pas comme une société distincte
+  await expect(page.getByTestId("cb-entities")).not.toContainText("AMINA");
+  await expect(page.getByTestId("cb-entities")).toContainText("GAT VIE");
   await page.getByTestId("cb-measure").selectOption("ratio.roe");
   await expect(page.getByTestId("cb-calculated")).toBeVisible();
   await page.getByTestId("cb-entities").locator("input[type=checkbox]").first().check();
@@ -948,9 +953,22 @@ test("constructeur de graphiques : mesure, sociétés, classement, lien partagea
   const url = page.url();
   await page.goto(url);
   await expect(page.getByTestId("cb-title")).toContainText("ROE");
-  await page.getByRole("radio", { name: "Classement d'un exercice" }).click();
+  await page.getByRole("radio", { name: "Classement" }).click();
   await expect(page).toHaveURL(/type=rank/);
   await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("graphique intégrable : page nue pour iframe, code à copier", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/graphiques/");
+  await page.getByTestId("cb-embed").locator("summary").click();
+  await expect(page.getByTestId("cb-embed-code")).toHaveValue(/<iframe src="[^"]+\/fr\/integrer\/\?mesure=ftusa\.primes/);
+  await page.goto("/fr/integrer/?mesure=ftusa.primes&type=bar");
+  await expect(page.getByTestId("embed")).toBeVisible();
+  await expect(page.getByTestId("cb-title")).toContainText("Primes émises (FTUSA)");
+  await expect(page.locator("body > header")).toBeHidden();
+  await expect(page.getByTestId("embed-link")).toHaveAttribute("href", /\/fr\/graphiques\/\?mesure=ftusa\.primes&type=bar/);
   expect(errors).toEqual([]);
 });
 

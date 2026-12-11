@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { X } from "lucide-react";
+import { Check, Code2, Copy, ExternalLink, X } from "lucide-react";
+import { getLot4Dict } from "@/lib/i18n-lot4";
 import { Chart } from "./chart";
 import { ChartTable, type Cell, type Column } from "./data-table";
 import { Segmented, Select } from "./ui/select";
@@ -27,9 +28,11 @@ export function defaultEntities(rows: LongData["lignes"], measure: string, n = 5
   return aggregate ? [aggregate, ...top] : top;
 }
 
-export function ChartBuilder({ locale }: { locale: Locale }) {
+export function ChartBuilder({ locale, embed = false }: { locale: Locale; embed?: boolean }) {
   const d = getDict(locale);
   const t = getLot2Dict(locale).builder;
+  const e4 = getLot4Dict(locale).embed;
+  const [copied, setCopied] = useState(false);
   const [data, setData] = useState<LongData | null>(null);
   useEffect(() => {
     let alive = true;
@@ -54,7 +57,9 @@ export function ChartBuilder({ locale }: { locale: Locale }) {
   const years = [...new Set(rows.map((r) => r[2]))].sort((a, b) => a - b);
   const y0 = from !== null && years.includes(from) ? from : years[0];
   const y1 = to !== null && years.includes(to) ? to : years.at(-1);
-  const shownYears = years.filter((y) => y0 !== undefined && y1 !== undefined && y >= y0 && y <= y1);
+  // chaque exercice de la période a sa place sur l'axe, même sans valeur publiée : un trou reste un trou
+  // (sinon 2011 et 2013 se suivraient comme deux années consécutives)
+  const shownYears = y0 === undefined || y1 === undefined ? [] : Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i);
   const ry = rankYear !== null && years.includes(rankYear) ? rankYear : years.at(-1);
   const value = (e: string, y: number) => rows.find((r) => r[1] === e && r[2] === y)?.[3] ?? null;
 
@@ -80,7 +85,52 @@ export function ChartBuilder({ locale }: { locale: Locale }) {
     ...shownYears.map((y) => { const v = value(e, y); return { text: v === null ? d.na : fmtNumber(v, locale, digits)!, raw: v }; }),
   ]);
   const caption = `${label(measure)} (${unit})`;
+  const gapYears = type === "rank" ? [] : shownYears.filter((y) => chosen.length > 0 && chosen.every((e) => value(e, y) === null));
   const shown = available.filter((id) => (names.get(id) ?? id).toLowerCase().includes(q.trim().toLowerCase()));
+
+  const chart = type === "rank" ? (
+    ranking.length === 0 ? <p className="text-sm text-ink-2">{t.empty}</p> : (
+      <Chart kind="hbar" locale={locale} unit={unit} digits={digits} height={Math.max(200, ranking.length * 28)} ariaLabel={`${caption} – ${ry}`}
+        categories={ranking.map((r) => names.get(r.e) ?? r.e)} series={[{ name: `${label(measure)} ${ry}`, data: ranking.map((r) => r.v) }]} />
+    )
+  ) : series.length === 0 || shownYears.length === 0 ? <p className="text-sm text-ink-2">{t.empty}</p> : (
+    <Chart kind={type === "bar" ? "bar" : "line"} locale={locale} unit={unit} digits={digits} ariaLabel={caption}
+      categories={shownYears.map(String)} series={series} />
+  );
+  const sourceLine = (
+    <p className="mb-3 text-xs text-ink-2">
+      {fill(t.unit, { u: unit })} · {fill(t.source, { s: measure.source })}
+      {measure.calcule ? <> · <span data-testid="cb-calculated">{t.calculated}</span></> : null}
+    </p>
+  );
+  const gapNote = gapYears.length > 0 && gapYears.length < shownYears.length && (
+    <p className="mt-2 max-w-3xl text-xs text-ink-2" data-testid="cb-gaps">{fill(t.gaps, { y: gapYears.join(", ") })}</p>
+  );
+  // paramètres de la vue (mêmes clés d'adresse que le constructeur)
+  const params = new URLSearchParams({ mesure: measure.code, type });
+  if (type === "rank") { if (ry !== undefined) params.set("exercice", String(ry)); }
+  else { params.set("entites", chosen.join(",")); if (y0 !== undefined) params.set("de", String(y0)); if (y1 !== undefined) params.set("a", String(y1)); }
+
+  if (embed) {
+    return (
+      <figure className="flex min-h-dvh flex-col bg-surface p-3" data-testid="embed">
+        <figcaption>
+          <h1 className="font-display text-base font-semibold" data-testid="cb-title">{caption}</h1>
+          {sourceLine}
+        </figcaption>
+        <div className="min-h-0 flex-1">{chart}</div>
+        {gapNote}
+        <a href={`${BASE}/${locale}/graphiques/?${params}`} target="_blank" rel="noopener" className="mt-2 inline-flex items-center gap-1 self-start text-xs text-accent hover:underline" data-testid="embed-link">
+          {e4.credit}<ExternalLink size={12} aria-hidden />
+        </a>
+      </figure>
+    );
+  }
+  const iframe = typeof window === "undefined" ? "" :
+    `<iframe src="${window.location.origin}${BASE}/${locale}/integrer/?${params}" title="${caption.replace(/"/g, "&quot;")}" width="100%" height="${type === "rank" ? Math.max(320, ranking.length * 28 + 140) : 460}" style="border:0" loading="lazy"></iframe>`;
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(iframe); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* presse-papiers indisponible */ }
+  };
 
   return (
     <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
@@ -140,22 +190,26 @@ export function ChartBuilder({ locale }: { locale: Locale }) {
       </aside>
       <div className="min-w-0">
         <h2 className="mb-1 font-display text-lg font-semibold" data-testid="cb-title">{caption}</h2>
-        <p className="mb-3 text-xs text-ink-2">
-          {fill(t.unit, { u: unit })} · {fill(t.source, { s: measure.source })}
-          {measure.calcule ? <> · <span data-testid="cb-calculated">{t.calculated}</span></> : null}
-        </p>
-        {type === "rank" ? (
-          ranking.length === 0 ? <p className="text-sm text-ink-2">{t.empty}</p> : (
-            <Chart kind="hbar" locale={locale} unit={unit} digits={digits} height={Math.max(200, ranking.length * 28)} ariaLabel={`${caption} – ${ry}`}
-              categories={ranking.map((r) => names.get(r.e) ?? r.e)} series={[{ name: `${label(measure)} ${ry}`, data: ranking.map((r) => r.v) }]} />
-          )
-        ) : series.length === 0 || shownYears.length === 0 ? <p className="text-sm text-ink-2">{t.empty}</p> : (
-          <Chart kind={type === "bar" ? "bar" : "line"} locale={locale} unit={unit} digits={digits} ariaLabel={caption}
-            categories={shownYears.map(String)} series={series} />
-        )}
+        {sourceLine}
+        {chart}
+        {gapNote}
         {type !== "rank" && tableRows.length > 0 && (
           <ChartTable summary={t.table} columns={cols} rows={tableRows} filename={`graphique-${measure.code}`} caption={caption} exportLabel={d.exportLabel} />
         )}
+        <details className="mt-4 rounded-2xl border border-line bg-surface p-3" data-testid="cb-embed">
+          <summary className="flex cursor-pointer select-none items-center gap-2 text-sm font-medium"><Code2 size={16} aria-hidden />{e4.title}</summary>
+          <p className="mt-2 text-xs text-ink-2">{e4.hint}</p>
+          <textarea readOnly value={iframe} rows={3} aria-label={e4.title} onFocus={(ev) => ev.currentTarget.select()} data-testid="cb-embed-code"
+            className="mt-2 w-full rounded-xl border border-line bg-surface-2 p-2 font-mono text-xs" dir="ltr" />
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" onClick={copy} className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line px-3 text-sm hover:border-accent cursor-pointer">
+              {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}{copied ? e4.copied : e4.copy}
+            </button>
+            <a href={`${BASE}/${locale}/integrer/?${params}`} target="_blank" rel="noopener" className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line px-3 text-sm hover:border-accent">
+              <ExternalLink size={14} aria-hidden />{e4.preview}
+            </a>
+          </div>
+        </details>
       </div>
     </div>
   );
