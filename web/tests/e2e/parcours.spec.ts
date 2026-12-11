@@ -1237,3 +1237,22 @@ test("récit : étapes défilantes, graphique fixe sur grand écran", async ({ p
   await axe(page);
   expect(errors).toEqual([]);
 });
+
+test("agents : carte en relief 3D, mêmes valeurs, sélection et rotation", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/agents/");
+  await page.getByTestId("agents-view-3d").click();
+  await expect(page).toHaveURL(/vue=3d/);
+  const map = page.getByTestId("agents-map-3d");
+  await expect(map).toBeVisible();
+  await expect(map.locator("polygon[role=button]")).not.toHaveCount(0);
+  await expect(map.locator('[data-label3d="TN-11"]')).toHaveText("Tunis");
+  await map.locator('polygon[data-code="TN-11"]').first().click();
+  await expect(page.getByTestId("agents-gov")).toBeVisible();
+  await page.getByTestId("agents-rotate").fill("20");
+  await expect(map).toBeVisible();
+  await axe(page);
+  await page.getByTestId("agents-view-2d").click();
+  await expect(page.getByTestId("agents-map")).toBeVisible();
+  expect(errors).toEqual([]);
+});

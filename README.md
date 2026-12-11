@@ -56,6 +56,8 @@ navigateur du visiteur.
 - **Recherche plein texte** dans les 36 rapports annuels CGA / FTUSA (onglet « Recherche dans les rapports » de
   la Veille), avec la page du PDF, et **synthèse automatique extractive** de chaque rapport.
 - **Agents** : densité pour 100 000 habitants (population INS, RGPH 2024) et lecture animée des exercices.
+  Vue « Relief 3D » : chaque gouvernorat monte en proportion de sa valeur (SVG calculé dans le navigateur,
+  sans bibliothèque 3D), rotation au curseur, mêmes couleurs, sélection au clavier ; `?vue=3d` dans l'adresse.
 - **Partage et export** : bouton « Partager cette vue » (l'adresse garde la société, l'exercice et l'onglet),
   export **PNG** de chaque graphique (titre, légende et source inclus), CSV et Excel des tableaux.
 - **Application installable** (PWA) : ajout à l'écran d'accueil, pages déjà consultées lisibles hors connexion.

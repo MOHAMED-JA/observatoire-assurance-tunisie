@@ -27,6 +27,14 @@ const fr = {
     deck: "Ouvrir en mode présentation",
     step: "Étape {i} sur {n}",
   },
+  map3d: {
+    view: "Affichage de la carte",
+    flat: "À plat",
+    relief: "Relief 3D",
+    hint: "Hauteur de chaque gouvernorat proportionnelle à la valeur affichée ; couleurs identiques à la carte à plat. Cliquez un gouvernorat pour le détail.",
+    rotate: "Rotation",
+    top: "Les plus hauts",
+  },
   slides: {
     brand: "Observatoire Assurance Tunisie",
     coverTitle: "L'assurance en Tunisie : l'exercice {y}",
@@ -91,6 +99,14 @@ const ar: typeof fr = {
     intro: "سوق التأمين التونسية مرحلة بمرحلة، انطلاقا من التقارير السنوية للجامعة التونسية لشركات التأمين والقوائم المالية المنشورة لدى هيئة السوق المالية. مرّر الصفحة: الرسم البياني يتبع النص.",
     deck: "فتح في وضع العرض",
     step: "المرحلة {i} من {n}",
+  },
+  map3d: {
+    view: "عرض الخريطة",
+    flat: "مسطّحة",
+    relief: "مجسّمة 3D",
+    hint: "ارتفاع كل ولاية متناسب مع القيمة المعروضة، والألوان نفسها في الخريطة المسطّحة. انقر على ولاية لعرض التفاصيل.",
+    rotate: "التدوير",
+    top: "الأعلى",
   },
   slides: {
     brand: "مرصد التأمين في تونس",

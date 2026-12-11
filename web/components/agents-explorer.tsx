@@ -4,12 +4,14 @@ import Link from "next/link";
 import { ArrowLeft, ExternalLink, MapPin, X } from "lucide-react";
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useUrlState } from "@/lib/url-state";
+import { AgentsMap3D } from "./agents-map-3d";
 import { CompanyLogo } from "./company-logo";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Select } from "./ui/select";
 import { GRAND_TUNIS, classBreaks, classFill, classLabels, classOf, density, valuesFor } from "@/lib/agents";
 import { fmtNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
+import { getLot4Dict } from "@/lib/i18n-lot4";
 import geo from "@/lib/tunisia-map.json";
 import type { Agents, AgentsCompany } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -45,6 +47,8 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear, me
     (r) => (data.societes.some((s) => s.nom_publie === r) ? r : undefined), (v) => v ?? "");
   const [gov, setGov] = useUrlState<string | null>("gouvernorat", null,
     (r) => (data.gouvernorats.some((g) => g.code === r) ? r : undefined), (v) => v ?? "");
+  const [vue, setVue] = useUrlState<"2d" | "3d">("vue", "2d", (r) => (r === "3d" || r === "2d" ? r : undefined));
+  const t3 = getLot4Dict(locale).map3d;
   const [tip, setTip] = useState<Tip | null>(null);
   const box = useRef<HTMLDivElement>(null);
 
@@ -138,8 +142,16 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear, me
         <p className="text-sm text-ink-2 sm:pb-2.5">{t(a.reportYear, { year: String(data.annee) })}</p>
       </div>
 
-      {(population || toolbar) && (
+      {(
         <div className="flex flex-wrap items-center gap-3">
+          <div role="radiogroup" aria-label={t3.view} className="inline-flex rounded-xl border border-line bg-surface p-1" data-testid="agents-view">
+            {(["2d", "3d"] as const).map((m) => (
+              <button key={m} type="button" role="radio" aria-checked={vue === m} onClick={() => { setTip(null); setVue(m); }} data-testid={`agents-view-${m}`}
+                className={cn("h-8 rounded-lg px-3 text-sm transition-colors cursor-pointer", vue === m ? "bg-accent text-accent-ink font-medium" : "text-ink-2 hover:text-ink")}>
+                {m === "2d" ? t3.flat : t3.relief}
+              </button>
+            ))}
+          </div>
           {population && onMeasure && (
             <div role="radiogroup" aria-label={a.measure} className="inline-flex rounded-xl border border-line bg-surface p-1" data-testid="agents-measure">
               {(["count", "density"] as const).map((m) => (
@@ -196,6 +208,13 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear, me
             <CardDescription>{a.mapHint}</CardDescription>
           </CardHeader>
           <div ref={box} className="relative">
+            {vue === "3d" ? (
+              <AgentsMap3D locale={locale} shapes={main.shapes} width={main.width} height={main.height} metric={metric}
+                fill={(c) => classFill(classOf(metric(c), breaks), breaks.length)} name={(c) => govName.get(c) ?? c}
+                label={(c) => `${govName.get(c)} : ${agentsText(values[c] ?? 0)}${dens ? ` (${t(a.perPop, { v: fmtMetric(metric(c)) })})` : ""}`}
+                selected={gov} onSelect={select} ariaLabel={`${a.mapTitle} (${t3.relief})`}
+                onTip={(c, el) => (c && el ? showTip(c, el) : setTip(null))} />
+            ) : (
             <svg viewBox={`0 0 ${main.width} ${main.height}`} className="mx-auto block h-auto w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[400px]"
               role="group" aria-label={a.mapTitle} data-testid="agents-map">
               {renderMap(main, GRAND_TUNIS, 13)}
@@ -206,6 +225,7 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear, me
                 {renderMap(inset, [], 13)}
               </g>
             </svg>
+            )}
             {tip && (
               <div role="status" className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-xl border border-line bg-surface px-3 py-2 text-xs shadow-panel"
                 style={{ left: tip.left, top: tip.top - 6 }} data-testid="agents-tip">
