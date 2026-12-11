@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Activity as ActivityIcon, AlertTriangle, CalendarRange, RotateCcw, Trophy } from "lucide-react";
+import { Activity as ActivityIcon, AlertTriangle, CalendarRange, HeartPulse, RotateCcw, Trophy } from "lucide-react";
 import { Chart } from "./chart";
 import { ChartTable, DataTable, type Cell, type Column } from "./data-table";
 import { Select } from "./ui/select";
@@ -13,6 +13,7 @@ import { fill, getPlusDict } from "@/lib/i18n-plus";
 import type { ActivityPoint, EfDocument } from "@/lib/types";
 import { intIn, oneOf, useUrlState } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
+import { MIN_COMPONENTS, type HealthComponent, type HealthYear } from "@/lib/health";
 
 export interface DashCompany { id: number; nom: string }
 export interface DashData {
@@ -26,11 +27,14 @@ export interface DashData {
   /** ratios par exercice et par société */
   ratios: Record<string, Record<string, Record<string, number | null>>>;
   criteres: { code: string; fr: string; ar: string; higherIsBetter: boolean; poids: number }[];
+  /** indice de santé du secteur par exercice (calcul de l'observatoire) */
+  sante: HealthYear[];
+  santeRatios: (HealthComponent & { fr: string; ar: string; cibleTexte: string })[];
 }
 
-const TABS = ["semestre", "trimestres", "signaux", "notation"] as const;
+const TABS = ["semestre", "trimestres", "signaux", "notation", "sante"] as const;
 type Tab = (typeof TABS)[number];
-const ICONS = { semestre: CalendarRange, trimestres: ActivityIcon, signaux: AlertTriangle, notation: Trophy };
+const ICONS = { semestre: CalendarRange, trimestres: ActivityIcon, signaux: AlertTriangle, notation: Trophy, sante: HeartPulse };
 
 export function Dashboards({ locale, data, companies }: { locale: Locale; data: DashData; companies: DashCompany[] }) {
   const d = getDict(locale);
@@ -130,6 +134,23 @@ export function Dashboards({ locale, data, companies }: { locale: Locale; data: 
   const scoreRows: Cell[][] = scores.map((s, i) => [
     { text: String(i + 1), raw: i + 1 }, { text: nm(s.id), raw: nm(s.id) }, { text: fmtNumber(s.score, locale, 0)!, raw: Math.round(s.score) },
     ...data.criteres.map((c) => { const v = s.parts[c.code]; return { text: v == null ? d.na : fmtNumber(v, locale, 0)!, raw: v == null ? null : Math.round(v) }; }),
+  ]);
+
+  // --- indice de santé du secteur
+  const hYears = data.sante.filter((h) => h.indice !== null);
+  const hLast = hYears.at(-1) ?? null;
+  const hLabel = (code: string) => { const c = data.santeRatios.find((x) => x.code === code); return c ? (locale === "ar" ? c.ar : c.fr) : code; };
+  const pctV = (v: number | null) => (v === null ? d.na : `${fmtNumber(v * 100, locale, 1)} %`);
+  const hCols: Column[] = [{ label: t.health.year }, { label: t.health.index, numeric: true },
+    ...data.santeRatios.map((c) => ({ label: `${hLabel(c.code)} (${c.cibleTexte})`, numeric: true }))];
+  const hRows: Cell[][] = [...data.sante].reverse().filter((h) => h.disponibles > 0).map((h) => [
+    { text: String(h.annee), raw: h.annee },
+    { text: h.indice === null ? fill(t.health.notEnough, { n: h.disponibles, m: MIN_COMPONENTS }) : fmtNumber(h.indice, locale, 0)!, raw: h.indice === null ? null : Math.round(h.indice) },
+    ...data.santeRatios.map((c) => {
+      const p = h.parts.find((x) => x.code === c.code)!;
+      return p.note === null ? { text: d.na, raw: null }
+        : { text: `${pctV(p.valeur)} → ${fmtNumber(p.note, locale, 0)} (${fill(t.health.n, { n: p.societes })})`, raw: Math.round(p.note) };
+    }),
   ]);
 
   return (
@@ -259,6 +280,43 @@ export function Dashboards({ locale, data, companies }: { locale: Locale; data: 
               <DataTable columns={scoreCols} rows={scoreRows} filename={`notation-${rYear}`} caption={t.tabs.notation} exportLabel={d.exportLabel} />
             </div>
           </div>
+        </ViewPanel>
+      )}
+
+      {tab === "sante" && (
+        <ViewPanel id="tb" value="sante" hint={t.hints.sante}>
+          <p className="mb-4 rounded-xl border border-line bg-surface-2 px-3 py-2 text-xs text-ink-2" data-testid="health-warning">{t.health.warning}</p>
+          {hLast === null ? <p className="text-sm text-ink-2">{d.na}</p> : (
+            <>
+              <div className="mb-6 flex flex-wrap items-end gap-6" data-testid="health-last">
+                <div>
+                  <p className="text-sm text-ink-2">{fill(t.health.lastTitle, { y: hLast.annee })}</p>
+                  <p className="font-display text-5xl font-semibold tabular">{fmtNumber(hLast.indice, locale, 0)}<span className="text-xl text-ink-2"> /100</span></p>
+                </div>
+                <ul className="flex flex-wrap gap-2 text-xs">
+                  {hLast.parts.map((p) => (
+                    <li key={p.code} className="rounded-full border border-line px-3 py-1">
+                      {hLabel(p.code)} : <span className="tabular font-medium">{p.note === null ? d.na : fmtNumber(p.note, locale, 0)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <h2 className="mb-2 font-display text-base font-semibold">{t.health.chartTitle}</h2>
+              <Chart kind="line" locale={locale} unit="/100" ariaLabel={t.health.chartTitle}
+                categories={data.sante.map((h) => String(h.annee))} series={[{ name: t.health.index, data: data.sante.map((h) => h.indice === null ? null : Math.round(h.indice * 10) / 10) }]} />
+            </>
+          )}
+          <section className="mt-6 max-w-3xl text-sm" data-testid="health-formula">
+            <h3 className="mb-2 font-display text-base font-semibold">{t.health.formulaTitle}</h3>
+            <ul className="list-disc space-y-1 ps-5">
+              <li>{t.health.formulaUp}</li>
+              <li>{t.health.formulaDown}</li>
+              <li>{fill(t.health.formulaMean, { m: MIN_COMPONENTS, k: data.santeRatios.length })}</li>
+              <li>{t.health.formulaScope}</li>
+            </ul>
+            <p className="mt-2 text-ink-2">{data.santeRatios.map((c) => `${hLabel(c.code)} : ${c.cibleTexte}`).join(" · ")}</p>
+          </section>
+          <div className="mt-6"><DataTable columns={hCols} rows={hRows} filename="indice-sante-secteur" caption={t.health.chartTitle} exportLabel={d.exportLabel} /></div>
         </ViewPanel>
       )}
     </div>

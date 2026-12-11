@@ -76,6 +76,10 @@ navigateur du visiteur.
   dominante ≥ 50 % ; santé forte ≥ 30 % ; sinon multibranche), pour chaque exercice de 2006 à 2025. Un changement
   de profil depuis l'exercice précédent est signalé. Classement de l'observatoire, pas une appréciation de qualité.
 
+- **Indice de santé du secteur** (Tableaux de bord › Santé du secteur) : ROE, ratio combiné, rendement des
+  placements, marge de solvabilité et couverture agrégés, notés par rapport à leur cible ; formule publiée,
+  calcul non officiel (100 = toutes les cibles atteintes). Détails : `docs/SOURCES.md`.
+
 - **Chiffre d'affaires par branche** (page « Marché » et fiche de chaque société) : primes émises en affaires
   directes par branche (automobile, santé, vie, risques divers, incendie, transport, crédit, grêle et bétail,
   accidents du travail), pour tout le secteur ou pour chaque société, de 2006 à 2025 (17 exercices contrôlés).

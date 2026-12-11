@@ -4,6 +4,7 @@ import { PageTitle } from "@/components/page-title";
 import { getActivity, getAnalysis, getCompanies, getPublications } from "@/lib/data";
 import type { Locale } from "@/lib/format";
 import { getPlusDict } from "@/lib/i18n-plus";
+import { HEALTH_COMPONENTS, sectorHealth } from "@/lib/health";
 
 const Q_CODES = ["primes_emises.total", "sinistres_regles.total", "charges_sinistres.total", "produits_placements.total", "primes_cedees.total"];
 // critères de la notation : ratios calculés depuis les états financiers (analyse.json), poids par défaut
@@ -54,6 +55,8 @@ function dashData(): DashData {
       code: c, fr: act.indicateurs[c]!.libelle_fr.replace(/ – Total$/, ""), ar: act.indicateurs[c]!.libelle_ar.replace(/ – المجموع$/, ""),
     })),
     ratios,
+    sante: sectorHealth(an.marche),
+    santeRatios: HEALTH_COMPONENTS.filter((c) => meta.has(c.code)).map((c) => ({ ...c, fr: meta.get(c.code)!.fr, ar: meta.get(c.code)!.ar, cibleTexte: meta.get(c.code)!.cible ?? "" })),
     criteres: CRITERES.filter((c) => meta.has(c.code)).map((c) => ({ ...c, fr: meta.get(c.code)!.fr, ar: meta.get(c.code)!.ar })),
   };
 }

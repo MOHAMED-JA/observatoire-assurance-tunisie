@@ -810,6 +810,20 @@ test("tableaux de bord : semestre, trimestres seuls et 12 mois, signaux, notatio
   expect(errors).toEqual([]);
 });
 
+test("tableaux de bord : indice de santé du secteur, formule publiée, mention non officielle", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/tableaux-de-bord/?vue=sante");
+  await expect(page.getByRole("tab", { name: "Santé du secteur" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByTestId("health-warning")).toContainText("non officiel");
+  await expect(page.getByTestId("health-last")).toContainText(/Indice de santé \d{4}/);
+  await expect(page.getByTestId("health-formula").locator("li")).toHaveCount(4);
+  await expect(page.getByTestId("health-formula")).toContainText("min(1");
+  await axe(page);
+  await page.goto("/ar/tableaux-de-bord/?vue=sante");
+  await expect(page.getByTestId("health-warning")).toContainText("غير رسمي");
+  expect(errors).toEqual([]);
+});
+
 test("assistant : phrases libres, tableau de comparaison, suite de conversation, aucune invention", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/assistant/");

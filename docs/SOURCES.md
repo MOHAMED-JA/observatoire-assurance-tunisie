@@ -516,6 +516,16 @@ listées sous « Doublons écartés », avec leur lien et la raison.
   dominante ; COTUNACE (crédit 100 %) → crédit et export.
 - Les seuils sont des choix de l'observatoire, affichés sur la page ; ils ne viennent d'aucun texte officiel.
 
+## Calcul : indice de santé du secteur (dérivé des ratios d'analyse)
+
+Calcul de l'observatoire, **non officiel**, affiché dans Tableaux de bord › Santé du secteur.
+
+- Composantes : ROE (cible > 9 %), ratio combiné (< 100 %), rendement des placements (> 5 %), taux de marge de solvabilité simplifié (> 100 %), taux de couverture des provisions techniques simplifié (> 100 %). Ce sont les ratios agrégés `marche[].secteur` d'`analyse.json` : somme des postes des sociétés d'assurance dont les états financiers CMF ont été lus, au moins trois sociétés par ratio.
+- Note de chaque composante : plus haut = mieux, 100 × min(1 ; valeur ÷ cible) ; plus bas = mieux (ratio combiné), 100 × min(1 ; cible ÷ valeur).
+- Indice = moyenne simple des notes disponibles, publié seulement si au moins 4 des 5 composantes existent ; sinon « non disponible ». 100 = toutes les cibles atteintes ; le dépassement n'est pas mesuré.
+- Exercices calculés : 2009 et 2011 à 2025 (2002 à 2008 et 2010 : trop peu de sociétés lues).
+- Code : `web/lib/health.ts`, tests `web/tests/unit/health.test.ts` (DEMO-TEST).
+
 ## OCR des PDF scannés (Tesseract) ✅ (10/12/2026)
 
 - Tesseract 5 (`fra`, `ara`) et `pdftoppm` à 300 dpi, logiciels libres installés par la CI (`apt`).
