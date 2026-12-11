@@ -60,6 +60,16 @@ navigateur du visiteur.
   export **PNG** de chaque graphique (titre, légende et source inclus), CSV et Excel des tableaux.
 - **Application installable** (PWA) : ajout à l'écran d'accueil, pages déjà consultées lisibles hors connexion.
 
+## Fonctions ajoutées le 11/12/2026
+
+- **Chiffre d'affaires par branche** (page « Marché » et fiche de chaque société) : primes émises en affaires
+  directes par branche (automobile, santé, vie, risques divers, incendie, transport, crédit, grêle et bétail,
+  accidents du travail), pour tout le secteur ou pour chaque société, de 2008 à 2025 (13 exercices contrôlés).
+  Graphique en montants ou en répartition (%), tableau avec la part de chaque branche, l'évolution depuis
+  l'exercice précédent et la part de marché de la société dans chaque branche. Source : annexe « chiffres
+  d'affaires par branche et par entreprise » des rapports annuels de la FTUSA ; un exercice n'est publié que si
+  toutes les sommes (par société et par branche) tombent juste. Détails : `docs/SOURCES.md`, S27.
+
 ## Fonctions ajoutées le 10/12/2026, toutes gratuites
 
 - **Lecture des PDF scannés (OCR)** : Tesseract (français et arabe, logiciel libre) lit les pages sans couche
@@ -161,7 +171,7 @@ aucune visite. La page « Mentions légales » décrit ce qui est mesuré.
 ```
 collector/        collecteur Python 3.12 (httpx, BeautifulSoup, openpyxl, pydantic)
   oat/            code : http poli, base, parseurs, qualité, alertes, export
-  tests/          247 tests sur de vrais fichiers enregistrés (couverture 91 %)
+  tests/          261 tests sur de vrais fichiers enregistrés (couverture 90 %)
 data/
   oat.sqlite      base versionnée (historique conservé, suppression interdite)
   raw/            documents bruts compressés (pour rejouer une extraction)
@@ -192,7 +202,7 @@ oat backfill etats                          # états financiers annuels (CMF, to
 oat agents                                  # agents par gouvernorat, rapport du CGA plus récent, ou exercice manquant (site ou Google Drive)
 oat agents --pdf rapport.pdf --annee 2024 --url <lien publié par le CGA>   # rapport déjà téléchargé
 oat reglementation                          # textes du CGA, de la FTUSA, de jibaya.tn et du ministère du Transport (--max 0 : sans limite)
-oat secteur                                 # séries longues FTUSA (pénétration, densité, parts) ; --max 0 : tous les rapports
+oat secteur                                 # séries longues FTUSA (pénétration, densité, parts, CA par branche) ; --max 0 : tous les rapports
 oat carte                                   # régénère le fond de carte des gouvernorats (web/lib/tunisia-map.json)
 oat status
 ```

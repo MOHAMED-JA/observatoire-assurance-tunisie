@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MarketExplorer } from "@/components/market-explorer";
+import { SectorBranchesView } from "@/components/sector-branches";
 import { SectorLongRun } from "@/components/sector-long-run";
 import { PageTitle } from "@/components/page-title";
 import { getCompanies, getMarket } from "@/lib/data";
@@ -21,6 +22,9 @@ export default async function MarketPage({ params }: { params: Promise<{ locale:
       <MarketExplorer locale={locale} market={market} names={names} />
       {market.secteur && market.secteur.parts.length + market.secteur.penetration.length > 0 && (
         <div className="mt-10"><SectorLongRun locale={locale} sector={market.secteur} names={names} /></div>
+      )}
+      {market.secteur?.branches && market.secteur.branches.annees.length > 0 && (
+        <div className="mt-10"><SectorBranchesView locale={locale} data={market.secteur.branches} names={names} /></div>
       )}
     </>
   );

@@ -103,6 +103,35 @@ export interface Sector {
   parts: SectorShareYear[];
   annees_non_controlees: number[];
   rapports: { url: string; rapport_annee: number; annees_parts: number[]; message: string | null }[];
+  /** Chiffre d'affaires par branche et par société (annexe du rapport annuel de la FTUSA). */
+  branches?: SectorBranches;
+}
+
+export interface BranchCompany {
+  cle: string;
+  libelle: string;
+  company_id: number | null;
+  /** Ligne mal imprimée, reconstituée par différence avec la ligne TOTAL (total de la société vérifié). */
+  deduite: boolean;
+  /** Montants en dinars par branche (auto, sante, …, vie) et total des affaires directes ; branche absente = vide. */
+  valeurs: Record<string, string>;
+}
+
+export interface BranchYear {
+  annee: number;
+  url: string;
+  page: number | null;
+  rapport_annee: number;
+  total: Record<string, string>;
+  notes: string[];
+  societes: BranchCompany[];
+}
+
+export interface SectorBranches {
+  source_id: string;
+  methode: string;
+  annees: BranchYear[];
+  non_lus: { annee: number; motif: string }[];
 }
 
 export interface Market {

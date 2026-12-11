@@ -432,6 +432,39 @@ listées sous « Doublons écartés », avec leur lien et la raison.
   score z dépasse 2.
 - **Mise à jour** : chaque jour, au plus 2 rapports non encore lus ; reprise : `oat secteur --max 0`.
 
+## S27 — FTUSA : chiffre d'affaires par branche et par société (dérivé de S10) ✅ (vérifié le 11/12/2026)
+
+- **Document** : annexe « Chiffres d'affaires (ou primes émises) par branche et par entreprise » du rapport annuel
+  de la FTUSA, affaires directes et acceptations, en dinars, un exercice par rapport. Page repérée par son titre
+  (pas l'annexe des sinistres). Le rapport 2018 ne contient pas cette annexe (seulement un résumé en anglais) ; il
+  n'y a pas de rapport 2011 ni 2017.
+- **Lecture** (`oat/secteur_branches.py`) : couche texte `pdftotext -layout`. Les colonnes (automobile, groupe
+  maladie, risques divers, incendie, transport, crédit, grêle et mortalité du bétail, accidents du travail, vie,
+  total des affaires directes, acceptations, total) sont repérées par leur titre ; chaque montant est rangé dans sa
+  colonne d'après la position de son dernier chiffre. Des montants collés (« 221 060 965 136 846 427 ») sont
+  découpés de la seule façon qui respecte les positions et la somme de la ligne. « 0.000 » vaut zéro.
+- **Contrôles** (un exercice n'est publié que s'ils passent tous) :
+  - pour chaque société, somme des branches = total des affaires directes imprimé (arrondi de 5 DT admis) ;
+  - pour chaque branche et pour le total des affaires directes, somme des sociétés = ligne TOTAL ;
+  - une valeur qui contredit sa ligne et sa colonne du même montant est écartée et signalée (exemple : « 4 065 »
+    en accidents du travail pour LLOYD VIE dans les rapports 2022 et 2024, absent des totaux) ;
+  - une seule ligne mal imprimée peut être reconstituée par différence avec la ligne TOTAL, si le total de la
+    société imprimé le confirme ; elle est marquée « déduite » (STAR 2024, chiffre parasite devant l'automobile ;
+    MAGHREBIA 2010, ligne décalée). Les montants ainsi trouvés sont identiques aux chiffres lisibles de la ligne.
+  - Les acceptations et le total « affaires directes + acceptations » ne sont pas contrôlés ligne à ligne : le
+    rapport 2021 décale d'une ligne la colonne des acceptations, et le rapport 2024 imprime 3 819 632 434 au lieu de
+    3 819 632 343. Les acceptations ne sont pas ventilées par branche : elles ne sont pas publiées ici.
+- **Contrôle croisé** : total des affaires directes + acceptations = somme des primes par société de S25, pour
+  chaque exercice où les deux existent (exemple 2025 : 4 223 766 653 + 18 830 961 = 4 242 597 614 DT).
+- **Exercices publiés** : 2008, 2010, 2012, 2013, 2015, 2016, 2019 à 2025. **Non publiés** : 2005 (annexe non
+  repérée), 2006 et 2007 (tableau transposé, sociétés en colonnes, non lu), 2009 (montants et noms collés, ligne
+  TOTAL illisible), 2014 (deux lignes mal imprimées : Zitouna Takaful et El Amana Takaful), 2011, 2017 et 2018.
+- **Calculs de l'observatoire** (page « Marché » et fiche de chaque société) : part de chaque branche dans le
+  total, évolution depuis l'exercice publié précédent, part de marché de la société dans chaque branche, croissance
+  annuelle moyenne.
+- **Export** : `market.json` → `secteur.branches` (exercices, montants par société et ligne TOTAL, remarques,
+  exercices non lus avec leur motif). Table SQLite `secteur_branches`.
+
 ## OCR des PDF scannés (Tesseract) ✅ (10/12/2026)
 
 - Tesseract 5 (`fra`, `ara`) et `pdftoppm` à 300 dpi, logiciels libres installés par la CI (`apt`).

@@ -39,7 +39,10 @@ const agents = load<AgentsData>("agents.json");
 type RegData = { documents: { slug: string; type: string; code: string | null; titres: { fr?: string; ar?: string };
   versions: Record<string, { fichier: string | null; nb_articles: number; url: string }> }[]; codes_manquants: { fr: string }[] };
 const reg = load<RegData>("reglementation.json");
-type Market = { concentration: { annees: { annee: number; parts: { company_id: number; part_pct: string | null }[] }[] } };
+type Market = {
+  concentration: { annees: { annee: number; parts: { company_id: number; part_pct: string | null }[] }[] };
+  secteur?: { branches?: import("../../lib/types").SectorBranches };
+};
 const market = load<Market>("market.json");
 const star = companies.find((c) => c.cle === "STAR")!;
 const newsYear = (titre: string) => Math.max(0, ...[...titre.matchAll(/\b(19|20)\d{2}\b/g)].map((m) => Number(m[0])));
@@ -870,4 +873,41 @@ test("marché : séries longues et course des parts de marché", async ({ page }
   expect(Number(last)).toBeGreaterThan(5);
   await axe(page);
   expect(errors).toEqual([]);
+});
+
+test("marché : chiffre d'affaires par branche, secteur puis société, avec parts", async ({ page }) => {
+  const errors = collectErrors(page);
+  const br = load<Market>("market.json").secteur!.branches!;
+  const last = br.annees.at(-1)!;
+  await page.goto("/fr/marche/");
+  const section = page.getByTestId("branches");
+  await section.scrollIntoViewIfNeeded();
+  const table = section.getByTestId("branches-table");
+  const auto = Number(last.total.auto);
+  await expect(table.getByRole("row", { name: /^Automobile/ })).toContainText(nf(auto, 0));
+  await expect(table.getByRole("row", { name: /^Automobile/ }))
+    .toContainText(nf((auto / Number(last.total.total_directes)) * 100, 1));
+  // une société : sa part de marché dans la branche apparaît
+  const top = last.societes[0]!;
+  await section.getByTestId("branches-scope").selectOption(top.cle);
+  await expect(table.getByRole("columnheader", { name: /Part de marché dans la branche/ })).toBeVisible();
+  await expect(table.getByRole("row", { name: /^Automobile/ }))
+    .toContainText(nf((Number(top.valeurs.auto) / auto) * 100, 1));
+  // un exercice plus ancien
+  await section.getByTestId("branches-year").selectOption(String(br.annees[0]!.annee));
+  await expect(section.getByRole("heading", { name: new RegExp(`exercice ${br.annees[0]!.annee}`) })).toBeVisible();
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("fiche société : chiffre d'affaires par branche (FTUSA)", async ({ page }) => {
+  const br = load<Market>("market.json").secteur!.branches!;
+  const last = br.annees.at(-1)!;
+  const soc = last.societes.find((s) => s.company_id !== null)!;
+  await page.goto(`/fr/compagnies/${soc.company_id}/`);
+  const section = page.getByTestId("branches");
+  await section.scrollIntoViewIfNeeded();
+  await expect(section.getByTestId("branches-scope")).toHaveCount(0);
+  await expect(section.getByTestId("branches-table")).toContainText(nf(Number(soc.valeurs.total_directes), 0));
+  await axe(page);
 });

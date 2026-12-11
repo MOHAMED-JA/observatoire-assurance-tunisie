@@ -6,6 +6,7 @@ import { CompanyLogo } from "@/components/company-logo";
 import { CompanyExplorer, type CompanyData } from "@/components/company-explorer";
 import { DataTable } from "@/components/data-table";
 import { PageTitle } from "@/components/page-title";
+import { SectorBranchesView } from "@/components/sector-branches";
 import { SourceNote } from "@/components/source-note";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
@@ -45,6 +46,15 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
   const cga = market.concentration.annees
     .map((a) => ({ annee: a.annee, part: a.parts.find((p) => p.company_id === company.id) }))
     .filter((r) => r.part);
+  // chiffre d'affaires par branche (FTUSA) : seulement les exercices où la société figure, et sa seule ligne
+  const branches = market.secteur?.branches;
+  const branchKey = branches?.annees.flatMap((y) => y.societes).find((s) => s.company_id === company.id)?.cle;
+  const ownBranches = branches && branchKey ? {
+    ...branches,
+    annees: branches.annees
+      .map((y) => ({ ...y, societes: y.societes.filter((s) => s.cle === branchKey) }))
+      .filter((y) => y.societes.length > 0),
+  } : null;
   const others = company.alias.filter((a) => a !== company.nom);
   const reports = getNews().filter((n) => n.company_id === company.id && n.source_id === "cmf_rapports")
     .sort((a, b) => newsYear(b.titre) - newsYear(a.titre) || a.titre.localeCompare(b.titre, "fr"));
@@ -97,6 +107,10 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
         <SourceNote locale={locale} sourceId="cmf_rapports" url="https://www.cmf.tn/?q=rapports-annuels-des-soci-t-s"
           collected={reports[0]?.date_collecte} />
       </Card>
+
+      {ownBranches && branchKey && (
+        <div className="mt-8"><SectorBranchesView locale={locale} data={ownBranches} names={{ [company.id]: company.nom }} fixed={branchKey} /></div>
+      )}
 
       {cga.length > 0 && (
         <Card className="mt-6">
