@@ -114,7 +114,7 @@ function AnswerCard({ e, locale, onAsk }: { e: Entry; locale: Locale; onAsk: (q:
         {a.list && a.list.length > 0 && <ul className="mt-2 space-y-0.5 text-sm tabular" dir="auto">{a.list.map((x) => <li key={x}>{x}</li>)}</ul>}
         {a.table && (
           <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[18rem] text-sm tabular" data-testid="as-table">
+            <table className="tbl w-full min-w-[18rem] text-sm tabular" data-testid="as-table">
               <thead><tr className="border-b border-line text-xs text-ink-2">{a.table.head.map((h, i) => <th key={i} scope="col" className="px-2 py-1 text-start font-medium">{h}</th>)}</tr></thead>
               <tbody>{a.table.rows.map((r, i) => (
                 <tr key={i} className="border-b border-line last:border-0">{r.map((c, j) => (j === 0 ? <th key={j} scope="row" className="px-2 py-1 text-start font-medium text-ink">{c}</th> : <td key={j} className="px-2 py-1">{c}</td>))}</tr>

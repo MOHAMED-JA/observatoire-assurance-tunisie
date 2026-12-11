@@ -7,6 +7,7 @@ import { getDict, t } from "@/lib/i18n";
 import { blockAnchor, blockMatches, findRanges, foldWithMap, queryTerms, splitRanges, type Folded } from "@/lib/reglementation";
 import type { RegBlock, RegDocument } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { segmentClass, useSlidingPill } from "./ui/sliding";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 type Lang = "fr" | "ar";
@@ -41,6 +42,7 @@ export function TextReader({ locale, doc }: { locale: Locale; doc: RegDocument }
   const r = d.regulation;
   const available = (["fr", "ar"] as const).filter((l) => doc.versions[l]?.fichier);
   const [lang, setLang] = useState<Lang>(available.includes(locale) ? locale : (available[0] ?? locale));
+  const langPill = useSlidingPill(lang);
   const [cache, setCache] = useState<Partial<Record<Lang, RegBlock[] | "error">>>({});
   const [query, setQuery] = useState("");
   const deferred = useDeferredValue(query);
@@ -208,10 +210,11 @@ export function TextReader({ locale, doc }: { locale: Locale; doc: RegDocument }
             <button type="button" onClick={() => step(-1)} disabled={!total} aria-label={r.prev} className="grid size-9 place-items-center rounded-lg border border-line enabled:hover:border-accent disabled:opacity-40 cursor-pointer"><ChevronUp size={16} aria-hidden /></button>
             <button type="button" onClick={() => step(1)} disabled={!total} aria-label={r.next} data-testid="reader-next" className="grid size-9 place-items-center rounded-lg border border-line enabled:hover:border-accent disabled:opacity-40 cursor-pointer"><ChevronDown size={16} aria-hidden /></button>
             {available.length > 1 && (
-              <div role="radiogroup" aria-label={r.readIn} className="inline-flex rounded-xl border border-line bg-surface-2 p-1">
+              <div role="radiogroup" aria-label={r.readIn} ref={langPill.track} className="relative inline-flex rounded-xl border border-line bg-surface-2 p-1">
+                {langPill.pill}
                 {available.map((l) => (
-                  <button key={l} type="button" role="radio" aria-checked={lang === l} onClick={() => setLang(l)} data-testid={`reader-lang-${l}`}
-                    className={cn("h-8 rounded-lg px-3 text-sm cursor-pointer", lang === l ? "bg-surface font-medium text-accent shadow-panel" : "text-ink-2 hover:text-ink")}>
+                  <button key={l} type="button" role="radio" aria-checked={lang === l} onClick={() => setLang(l)} data-testid={`reader-lang-${l}`} data-active={lang === l}
+                    className={cn("h-8 rounded-[9px] px-3 text-sm", segmentClass(lang === l, langPill.ready))}>
                     {l === "fr" ? "Français" : "العربية"}
                   </button>
                 ))}

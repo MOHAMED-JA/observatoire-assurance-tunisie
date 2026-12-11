@@ -4,6 +4,7 @@ import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { segmentClass, useSlidingPill } from "./ui/sliding";
 
 /** Onglets (rôle tablist) : flèches gauche / droite (sens inversé en arabe), Début, Fin ; défilement horizontal
  * sur téléphone. Le panneau associé porte l'id `${id}-panel-${valeur}`. */
@@ -13,6 +14,7 @@ export function ViewTabs<T extends string>({ id, label, value, options, onChange
   bleed?: string;
   options: { value: T; label: string; icon?: LucideIcon }[]; onChange: (v: T) => void;
 }) {
+  const { track, pill, ready } = useSlidingPill(value);
   const go = (v: T) => {
     onChange(v);
     document.getElementById(`${id}-tab-${v}`)?.focus();
@@ -29,13 +31,14 @@ export function ViewTabs<T extends string>({ id, label, value, options, onChange
         const step = (e.key === "ArrowRight") === (locale !== "ar") ? 1 : -1;
         go(options[(i + step + options.length) % options.length]!.value);
       }}>
-      {/* Contrôle segmenté (« segmented control ») : un rail gris, le segment choisi en relief. */}
-      <div className="inline-flex snap-x gap-0.5 rounded-[12px] bg-surface-2 p-[3px] md:flex-wrap">
+      {/* Contrôle segmenté (« segmented control ») : un rail gris, une pastille de couleur glisse sous le choix. */}
+      <div ref={track} className="relative inline-flex snap-x gap-0.5 rounded-[12px] bg-surface-2 p-[3px] md:flex-wrap">
+      {pill}
       {options.map(({ value: v, label: l, icon: Icon }) => (
         <button key={v} id={`${id}-tab-${v}`} type="button" role="tab" aria-selected={value === v}
-          aria-controls={`${id}-panel-${v}`} tabIndex={value === v ? 0 : -1} onClick={() => onChange(v)}
-          className={cn("inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-[9px] px-3.5 py-1.5 text-[15px] leading-5 transition-[background-color,color,box-shadow] duration-300 cursor-pointer md:min-h-9 md:text-sm",
-            value === v ? "bg-segment text-ink font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.12),0_0_0_0.5px_rgba(0,0,0,0.04)]" : "text-ink-2 hover:text-ink")}>
+          aria-controls={`${id}-panel-${v}`} tabIndex={value === v ? 0 : -1} onClick={() => onChange(v)} data-active={value === v}
+          className={cn("inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-[9px] px-3.5 py-1.5 text-[15px] leading-5 md:min-h-9 md:text-sm",
+            segmentClass(value === v, ready))}>
           {Icon && <Icon size={16} aria-hidden className="shrink-0" />}
           {l}
         </button>

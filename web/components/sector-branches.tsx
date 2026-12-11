@@ -98,7 +98,7 @@ export function SectorBranchesView({ locale, data, names, fixed }: {
           <CardHeader><div><CardTitle>{fill(p.tableTitle, { who, y: year.annee })}</CardTitle><CardDescription>{p.acceptations}</CardDescription></div></CardHeader>
           {cur ? (
             <>
-              <div data-testid="branches-table"><DataTable caption={fill(p.tableTitle, { who, y: year.annee })} exportLabel={d.exportLabel} filename={`ca-branches-${slug}-${year.annee}`}
+              <div data-testid="branches-table"><DataTable totalLast caption={fill(p.tableTitle, { who, y: year.annee })} exportLabel={d.exportLabel} filename={`ca-branches-${slug}-${year.annee}`}
                 columns={[{ label: p.branch }, { label: p.amount, numeric: true }, { label: p.share, numeric: true },
                   { label: growthLabel, numeric: true }, ...(scope === SECTOR ? [] : [{ label: p.market, numeric: true }])]}
                 rows={[

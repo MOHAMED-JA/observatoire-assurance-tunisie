@@ -283,7 +283,7 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear, me
       <details className="group rounded-2xl border border-line bg-surface shadow-panel">
         <summary className="cursor-pointer list-none p-5 font-semibold">{a.tableTitle}</summary>
         <div className="overflow-x-auto px-2 pb-4" data-testid="agents-table" tabIndex={0} role="region" aria-label={a.tableTitle}>
-          <table className="tabular w-full min-w-[1100px] border-collapse text-sm">
+          <table className="tbl tabular w-full min-w-[1100px] border-collapse text-sm">
             <caption className="sr-only">{t(a.tableCaption, { year: String(data.annee) })}</caption>
             <thead>
               <tr className="border-b border-line text-xs text-ink-2">
@@ -300,7 +300,7 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear, me
                   {tableGovs.map((g) => <td key={g.code} className="px-2 py-1.5 text-end">{num(s.valeurs[g.code] ?? 0, locale)}</td>)}
                 </tr>
               ))}
-              <tr className="font-semibold">
+              <tr className="font-semibold" data-total="">
                 <th scope="row" className="sticky start-0 bg-surface px-3 py-2 text-start">{a.total}</th>
                 <td className="px-2 py-2 text-end">{num(data.total, locale)}</td>
                 {tableGovs.map((g) => <td key={g.code} className="px-2 py-2 text-end">{num(g.total, locale)}</td>)}

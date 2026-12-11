@@ -142,3 +142,17 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media print { header nav, .no-print { display: none !important; } }
+
+/* Tableaux : en-tête teinté de la couleur d'accent, lignes alternées, survol, ligne de total marquée.
+   Dans la couche « base » : une classe utilitaire posée sur une ligne garde la priorité. */
+@layer base {
+  .tbl thead th { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); color: var(--ink);
+    letter-spacing: 0.01em; border-bottom: 2px solid color-mix(in srgb, var(--accent) 35%, transparent); white-space: nowrap; }
+  .tbl tbody tr { transition: background-color 0.18s ease; }
+  .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+  .tbl tbody tr:hover { background: var(--accent-soft); }
+  .tbl tr[data-total] { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); font-weight: 600;
+    border-top: 2px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+  .tbl tbody th[scope="row"] { font-weight: 500; }
+  @media (prefers-reduced-motion: reduce) { .tbl tbody tr { transition: none; } }
+}

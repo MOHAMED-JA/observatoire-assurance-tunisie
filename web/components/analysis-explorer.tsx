@@ -150,8 +150,8 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
               {GROUPS.map((g) => (
                 <button key={g} id={`tab-${g}`} type="button" role="tab" aria-selected={group === g}
                   aria-controls={`panel-${g}`} tabIndex={group === g ? 0 : -1} onClick={() => setGroup(g)}
-                  className={cn("shrink-0 snap-start rounded-full border px-3.5 py-2 text-sm transition-colors cursor-pointer",
-                    group === g ? "border-accent bg-accent text-accent-ink font-medium" : "border-line bg-surface text-ink-2 hover:text-ink")}>
+                  className={cn("shrink-0 snap-start rounded-full border px-3.5 py-2 text-sm transition-[color,background-color,border-color,transform,box-shadow] duration-200 active:scale-[0.96] motion-reduce:transition-none cursor-pointer",
+                    group === g ? "border-accent bg-accent text-accent-ink font-semibold shadow-[0_2px_8px_-2px_color-mix(in_srgb,var(--accent)_60%,transparent)]" : "border-line bg-surface text-ink-2 hover:border-accent/50 hover:bg-accent-soft hover:text-ink")}>
                   {a.groups[g]}
                 </button>
               ))}

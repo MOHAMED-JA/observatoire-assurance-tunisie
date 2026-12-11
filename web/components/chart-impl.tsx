@@ -118,21 +118,24 @@ export default function ChartImpl({ kind, categories, xType = "category", series
   const png = () => { if (inst.current && ref.current) void exportPng(inst.current, ref.current, ariaLabel, series, locale); };
   return (
     <div className="group relative">
-      <button type="button" onClick={png} data-testid="export-png" title={getDict(locale).ui.downloadPng}
-        aria-label={`${getDict(locale).ui.downloadPng} : ${ariaLabel}`}
-        className="no-print absolute -top-1 end-0 z-10 inline-flex h-8 items-center gap-1 rounded-lg border border-line bg-surface px-2 text-xs text-ink-2 transition hover:border-accent hover:text-ink cursor-pointer">
-        <ImageDown size={14} aria-hidden />PNG
-      </button>
-      {series.length > 1 && (
-        <ul className="mb-2 flex flex-wrap gap-x-4 gap-y-1.5 pe-16 text-sm text-ink-2" aria-hidden>
-          {series.map((s, i) => (
-            <li key={s.name} className="flex min-w-0 items-center gap-2">
-              <span className="size-3 shrink-0 rounded-[3px]" style={{ background: `var(--series-${((s.slot ?? i) % 8) + 1})` }} />
-              <span className="min-w-0">{s.name}</span>
-            </li>
-          ))}
-        </ul>
-      )}
+      {/* Barre au-dessus du graphique : la légende à gauche, le bouton PNG à droite, jamais par-dessus les barres. */}
+      <div className="mb-2 flex items-start justify-between gap-3">
+        {series.length > 1 ? (
+          <ul className="flex min-w-0 flex-wrap gap-x-4 gap-y-1.5 text-sm text-ink-2" aria-hidden>
+            {series.map((s, i) => (
+              <li key={s.name} className="flex min-w-0 items-center gap-2">
+                <span className="size-3 shrink-0 rounded-[3px]" style={{ background: `var(--series-${((s.slot ?? i) % 8) + 1})` }} />
+                <span className="min-w-0">{s.name}</span>
+              </li>
+            ))}
+          </ul>
+        ) : <span />}
+        <button type="button" onClick={png} data-testid="export-png" title={getDict(locale).ui.downloadPng}
+          aria-label={`${getDict(locale).ui.downloadPng} : ${ariaLabel}`}
+          className="no-print inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-line bg-surface px-2 text-xs text-ink-2 transition hover:border-accent hover:bg-accent-soft hover:text-ink active:scale-[0.96] cursor-pointer">
+          <ImageDown size={14} aria-hidden />PNG
+        </button>
+      </div>
       <div ref={ref} dir="ltr" style={{ height }} className="w-full" role="img" aria-label={ariaLabel} />
     </div>
   );

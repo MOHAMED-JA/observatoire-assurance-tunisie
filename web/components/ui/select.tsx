@@ -1,5 +1,8 @@
+"use client";
+
 import type { SelectHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
+import { segmentClass, useSlidingPill } from "./sliding";
 
 /** Liste déroulante native (accessible clavier et lecteurs d'écran), au style des composants shadcn. */
 export function Select({ className, label, id, children, ...props }:
@@ -18,13 +21,15 @@ export function Select({ className, label, id, children, ...props }:
 export function Segmented<T extends string>({ label, value, options, onChange }: {
   label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void;
 }) {
+  const { track, pill, ready } = useSlidingPill(value);
   return (
     <div role="radiogroup" aria-label={label} className="flex flex-col gap-1">
       <span className="text-xs font-medium text-ink-2">{label}</span>
-      <div className="inline-flex flex-wrap rounded-xl border border-line bg-surface-2 p-1">
+      <div ref={track} className="relative inline-flex flex-wrap rounded-xl border border-line bg-surface-2 p-1">
+        {pill}
         {options.map((o) => (
-          <button key={o.value} type="button" role="radio" aria-checked={value === o.value} onClick={() => onChange(o.value)}
-            className={cn("h-8 rounded-lg px-3 text-sm transition-[background-color,color,box-shadow] duration-200 cursor-pointer", value === o.value ? "bg-surface font-medium text-accent shadow-panel" : "text-ink-2 hover:text-ink")}>
+          <button key={o.value} type="button" role="radio" aria-checked={value === o.value} onClick={() => onChange(o.value)} data-active={value === o.value}
+            className={cn("h-8 rounded-[9px] px-3 text-sm", segmentClass(value === o.value, ready))}>
             {o.label}
           </button>
         ))}
