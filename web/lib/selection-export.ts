@@ -28,6 +28,12 @@ export interface ExportContext {
   ftusa: { annee: number; url: string; page: number | null; rapport: number }[];
 }
 
+/** Types officiels : c'est sur eux, pas sur l'extension, que les téléphones choisissent l'application. */
+export const MIME = {
+  pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+} as const;
+
 export interface ExportOptions { summary: boolean; primes: boolean; ratios: boolean; perCompany: boolean }
 
 /** Palette catégorielle du site (thème clair), dans l'ordre fixe des séries. */
@@ -134,7 +140,7 @@ export async function conformXlsx(blob: Blob): Promise<Blob> {
     const xml = await zip.file(name)!.async("string");
     zip.file(name, conformSheetXml(xml));
   }
-  return zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", compression: "DEFLATE" });
+  return zip.generateAsync({ type: "blob", mimeType: MIME.xlsx, compression: "DEFLATE" });
 }
 
 export function conformSheetXml(xml: string): string {
@@ -311,7 +317,9 @@ export async function buildPptx(sel: CompanySummary[], ctx: ExportContext, local
   ]), { ...base, x: 0.5, y: 1.6, w: W - 1, colW: [W - 2.6, 1.6], fontSize: 10, rowH: 0.26, margin: 0.04,
     border: { type: "solid", pt: 0.5, color: LINE }, autoPage: true, autoPageRepeatHeader: false, newSlideStartY: 1.1 });
 
-  return (await pptx.write({ outputType: "blob" })) as Blob;
+  // pptxgenjs livre un Blob « application/zip » : Android l'ouvre alors comme une archive.
+  const blob = (await pptx.write({ outputType: "blob" })) as Blob;
+  return new Blob([blob], { type: MIME.pptx });
 }
 
 export type { SelectionDict };

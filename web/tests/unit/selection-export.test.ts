@@ -1,6 +1,6 @@
 import JSZip from "jszip";
 import { describe, expect, it } from "vitest";
-import { buildPptx, buildXlsx, conformSheetXml, fileName, type CompanySummary, type ExportContext } from "@/lib/selection-export";
+import { buildPptx, buildXlsx, conformSheetXml, fileName, MIME, type CompanySummary, type ExportContext } from "@/lib/selection-export";
 
 // Données DEMO-TEST : sociétés et chiffres fictifs, uniquement pour vérifier la fabrication des fichiers.
 const co = (id: number, cle: string, primes: (number | null)[], ex: boolean): CompanySummary => ({
@@ -31,7 +31,9 @@ describe("export d'une sélection (DEMO-TEST)", () => {
   });
 
   it("classeur : feuilles demandées, valeur absente laissée vide", async () => {
-    const z = await unzip(await buildXlsx(sel, ctx, "fr", all));
+    const book = await buildXlsx(sel, ctx, "fr", all);
+    expect(book.type).toBe(MIME.xlsx);
+    const z = await unzip(book);
     const wb = await z.file("xl/workbook.xml")!.async("string");
     for (const s of ["Synthèse", "Primes par année", "Parts par année", "Ratios", "Sources"]) expect(wb).toContain(s);
     const strings = await z.file("xl/sharedStrings.xml")!.async("string");
@@ -76,7 +78,9 @@ describe("export d'une sélection (DEMO-TEST)", () => {
   it("présentation : diapositives et graphiques natifs, en français et en arabe", async () => {
     for (const locale of ["fr", "ar"] as const) {
       for (const opts of [all, { ...all, perCompany: false }]) {
-        const z = await unzip(await buildPptx(sel, ctx, locale, opts));
+        const blob = await buildPptx(sel, ctx, locale, opts);
+        expect(blob.type).toBe(MIME.pptx); // pas « application/zip »
+        const z = await unzip(blob);
         const slides = Object.keys(z.files).filter((f) => /^ppt\/slides\/slide\d+\.xml$/.test(f));
         expect(slides.length).toBeGreaterThanOrEqual(4);
         expect(Object.keys(z.files).some((f) => f.startsWith("ppt/charts/"))).toBe(true);
