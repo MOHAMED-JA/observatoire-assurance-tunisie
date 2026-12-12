@@ -35,9 +35,9 @@ function Sparkline({ points, label }: { points: [number, number][]; label: strin
 }
 
 function Order({ k, d, pins, first, last }: { k: string; d: ReturnType<typeof getPinsDict>; pins: Pin[]; first: boolean; last: boolean }) {
-  const btn = "grid h-9 w-9 place-items-center rounded-full text-ink-2 hover:bg-surface-2 hover:text-ink disabled:opacity-30 cursor-pointer disabled:cursor-default";
+  const btn = "grid h-9 w-9 shrink-0 place-items-center rounded-full text-ink-2 hover:bg-surface-2 hover:text-ink disabled:opacity-30 cursor-pointer disabled:cursor-default";
   return (
-    <div className="flex items-center">
+    <div className="flex shrink-0 items-center">
       <button type="button" className={btn} disabled={first} onClick={() => writePins(movePin(pins, k, -1))} aria-label={d.up} title={d.up}>
         <ArrowUp size={15} aria-hidden /></button>
       <button type="button" className={btn} disabled={last} onClick={() => writePins(movePin(pins, k, 1))} aria-label={d.down} title={d.down}>
@@ -112,7 +112,8 @@ export function PinsBoard({ locale, companies }: { locale: Locale; companies: Co
           <Button variant="ghost" size="sm" disabled={pins.length === 0}
             onClick={() => { if (window.confirm(d.clearConfirm)) writePins([]); }}><Trash2 size={14} aria-hidden />{d.clear}</Button>
         </div>
-        {note && <p role="status" className="w-full text-sm text-accent">{note}</p>}
+        {/* place réservée : le message n'apparaît ni ne disparaît en décalant les cartes */}
+        <p role="status" aria-live="polite" className="min-h-5 w-full text-sm text-accent">{note}</p>
       </div>
 
       {pins.length === 0 && (

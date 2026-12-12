@@ -52,7 +52,7 @@ export function SlideContent({ slide, locale, compact = false }: { slide: Slide;
           {/* 48 px : la barre légende + bouton PNG que le composant Chart place au-dessus du tracé. */}
           {h > 0 && (
             <Chart kind={slide.chart.kind} locale={locale} categories={slide.chart.categories} series={slide.chart.series}
-              unit={slide.chart.unit} digits={slide.chart.digits} height={Math.max(160, h - 48)} ariaLabel={slide.title} />
+              unit={slide.chart.unit} digits={slide.chart.digits} height={Math.max(160, h - 48)} ariaLabel={slide.title} trend={false} />
           )}
         </div>
       )}

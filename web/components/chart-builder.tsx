@@ -131,7 +131,7 @@ export function ChartBuilder({ locale, embed = false }: { locale: Locale; embed?
     );
   }
   const iframe = typeof window === "undefined" ? "" :
-    `<iframe src="${window.location.origin}${BASE}/${locale}/integrer/?${params}" title="${caption.replace(/"/g, "&quot;")}" width="100%" height="${type === "rank" ? Math.max(320, ranking.length * 28 + 140) : 460}" style="border:0" loading="lazy"></iframe>`;
+    `<iframe src="${window.location.origin}${BASE}/${locale}/integrer/?${params}" title="${caption.replace(/"/g, "&quot;")}" width="100%" height="${type === "rank" ? Math.max(320, ranking.length * 28 + 140) : 520}" style="border:0" loading="lazy"></iframe>`;
   const copy = async () => {
     try { await navigator.clipboard.writeText(iframe); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* presse-papiers indisponible */ }
   };

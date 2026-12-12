@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/format";
 import { useFriseMarks } from "./frise";
+import { trendSentence } from "@/lib/trend";
 
 export interface ChartSeries {
   name: string;
@@ -12,6 +13,8 @@ export interface ChartSeries {
   slot?: number;
   step?: boolean;
   stack?: string;
+  /** Estimation de l'observatoire (prévision) : tracée, mais ignorée par la phrase de tendance. */
+  estimate?: boolean;
 }
 
 export interface ChartProps {
@@ -26,6 +29,8 @@ export interface ChartProps {
   ariaLabel: string;
   /** Repères verticaux (frise des textes réglementaires), posés par `Chart` sur une page qui en a une. */
   marks?: { x: string; n: number; label: string }[];
+  /** Phrase de tendance sous le graphique (séries dans le temps) ; `false` pour la masquer. */
+  trend?: boolean;
 }
 
 function Placeholder({ height }: { height: number }) {
@@ -82,5 +87,12 @@ export function Chart(props: ChartProps) {
     && props.categories.every((c) => /^\d{4}$/.test(c));
   const marks = useFriseMarks(years ? props.categories! : NO_CATEGORIES, props.locale);
   const withMarks = marks?.length ? { ...props, marks, ariaLabel: `${props.ariaLabel}. ${marks.map((m) => m.label).join(" ; ")}` } : props;
-  return <div ref={ref}>{ready ? <ChartImpl {...withMarks} /> : <Placeholder height={height} />}</div>;
+  // phrase calculée sur les seuls points tracés : présente dès le HTML statique, lue par les lecteurs d'écran
+  const sentence = props.trend === false ? null : trendSentence(props);
+  return (
+    <div ref={ref}>
+      {ready ? <ChartImpl {...withMarks} /> : <Placeholder height={height} />}
+      {sentence && <p className="mt-2 text-sm leading-relaxed text-ink-2" data-testid="chart-trend">{sentence}</p>}
+    </div>
+  );
 }

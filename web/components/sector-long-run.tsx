@@ -48,9 +48,9 @@ function SeriesCard({ locale, title, sub, list, unit, digits, log, id }: {
         series={[
           { name: p.published, data: years.map(at), slot: 0 },
           ...(fc ? [
-            { name: p.estimate, data: years.map((y) => (y === last ? at(y) : f(y)?.valeur ?? null)), slot: 1 },
-            { name: p.low, data: years.map((y) => (y === last ? at(y) : f(y)?.bas ?? null)), slot: 7 },
-            { name: p.high, data: years.map((y) => (y === last ? at(y) : f(y)?.haut ?? null)), slot: 7 },
+            { name: p.estimate, data: years.map((y) => (y === last ? at(y) : f(y)?.valeur ?? null)), slot: 1, estimate: true },
+            { name: p.low, data: years.map((y) => (y === last ? at(y) : f(y)?.bas ?? null)), slot: 7, estimate: true },
+            { name: p.high, data: years.map((y) => (y === last ? at(y) : f(y)?.haut ?? null)), slot: 7, estimate: true },
           ] : []),
         ]} />
       {fc && <p className="mt-2 text-xs text-ink-2">

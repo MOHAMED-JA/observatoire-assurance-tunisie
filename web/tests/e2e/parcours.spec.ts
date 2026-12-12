@@ -1551,3 +1551,17 @@ test("mon tableau de bord : épingler une société et une vue, réordonner, exp
   await expect(page.getByTestId("pin-card")).toHaveCount(1);
   await expect(page.getByTestId("pin-view-row").first().getByRole("link")).toHaveAttribute("href", /\/ar\//);
 });
+
+test("phrase de tendance sous les graphiques : calculée sur les points tracés, en français et en arabe", async ({ page }) => {
+  await page.goto("/fr/marche/");
+  const trends = page.getByTestId("chart-trend");
+  await expect(trends.first()).toBeVisible();
+  expect(await trends.count()).toBeGreaterThan(3);
+  // série longue des primes émises (FTUSA) : première et dernière année publiées, variation et moyenne annuelle
+  await expect(trends.filter({ hasText: /De 20\d\d à 20\d\d, en (hausse|baisse) : de [\d\s ,]+ MDT à [\d\s ,]+ MDT \([+-][\d,]+ %, soit [+-][\d,]+ % par an en moyenne\)/ }).first()).toBeVisible();
+  // aucune phrase sur un classement (barres horizontales)
+  await page.goto("/fr/taux/");
+  await expect(page.getByTestId("chart-trend").first()).toContainText(/\d{2}\/\d{2}\/\d{4}/);
+  await page.goto("/ar/marche/");
+  await expect(page.getByTestId("chart-trend").first()).toContainText("الاتجاه");
+});
