@@ -400,7 +400,7 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   (intitulé, lien « Télécharger »). Au 12/12/2026 : « Loi des finances pour l'année 2026 (Ar) »
   (`sites/default/files/2026-01/115725.pdf`, 101 pages, loi n° 2025-17 du 12 décembre 2025) et « … 2025 (Ar) »
   (`2024-12/LF2025.pdf`, loi n° 2024-48) ; le reste de la page (rapports annexes, budget économique) n'est pas
-  retenu. Textes en arabe, extraits sans OCR (58 articles chacun).
+  retenu. Textes en arabe, extraits sans OCR.
 - Règle : seules les lois de finances des deux années les plus récentes publiées sont gardées. Celle de 2027
   entrera donc d'elle-même dans la liste dès sa mise en ligne, et la plus ancienne en sortira. Les lois de
   finances complémentaires ne sont pas retenues par cette règle.
@@ -410,6 +410,33 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   même règle des deux années). La loi de finances 2027 n'y était pas encore le 12/12/2026.
 - Non utilisables depuis l'environnement de vérification : arp.tn (projet de loi de finances, connexion
   refusée par le réseau) et iort.gov.tn (JORT, nom de domaine non résolu, voir S13).
+
+### Découpage en articles, assurance et comparaison (12/12/2026)
+
+- Module `oat/lois_finances.py`, export `data/public/lois_finances.json`, page « Lois de finances et assurance »
+  (`/reglementation/lois-de-finances/`).
+- Découpage : un article commence par « الفصل N » (ou « الفصل الأول ») en début de ligne, le trait
+  d'allongement éventuel retiré (« الفصـل 48 ») ; les numéros doivent se suivre, ce qui écarte les renvois
+  « الفصل N من … » tombés en début de ligne. La loi s'arrête à la formule de signature « تونس في … ». Les
+  lignes sans ponctuation finale juste avant un article forment son intitulé (et l'axe ou le titre qui commence).
+  Vérifié sur les PDF officiels : loi de finances 2026, 110 articles (1 à 110, sans trou) ; 2025, 84 articles.
+  L'extraction générique de la rubrique réglementation n'en trouvait que 58 chacune : elle reste utilisée pour
+  le lecteur, le découpage dédié pour cette page. Les articles 90 à 109 de la loi 2026 portent leur intitulé sur
+  la ligne du numéro : il reste dans le texte de l'article.
+- Assurance : un article est retenu s'il contient une expression précise (« شركات التأمين », « مؤسسات
+  التأمين », « عقود التأمين », « إعادة التأمين », « التأمين التكافلي », « التأمين على الحياة », « ضمان ضحايا
+  حوادث المرور », « مجلة التأمين », « التأمين على المرض »…), voyelles brèves et chadda ignorées. Le mot
+  « تأمين » seul ne suffit pas (« تأمين التزويد » : garantir l'approvisionnement). Résultat au 12/12/2026 :
+  4 articles en 2026 (18, 20, 32, 94), 7 en 2025 (15, 17, 18, 37, 43, 44, 70).
+- Dispositions visées : « الفصل N من مجلة … » (codes fiscaux, douanes, assurances…) ou « … من القانون /
+  المرسوم عدد N لسنة A ».
+- Comparaison des deux lois les plus récentes : pour chaque article, l'article de la loi précédente qui a le plus
+  de mots en commun (chiffres neutralisés) ; « presque identique » à partir de 60 %, « voisin » à partir de 35 %,
+  sinon « modifie la même disposition » s'ils visent le même article d'un même texte, sinon « sans équivalent ».
+  « Chiffres différents » : les deux textes ne citent pas les mêmes nombres (montants, taux), une année étant
+  comparée en absolu ou par rapport à l'année de sa loi. C'est un rapprochement automatique, présenté comme tel.
+- Relecture : les lois de finances déjà enregistrées sont relues d'elles-mêmes quand la version du découpage
+  (`LF_VERSION`) change.
 
 ### Doublons entre sources
 

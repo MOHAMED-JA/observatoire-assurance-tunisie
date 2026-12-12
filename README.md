@@ -105,6 +105,11 @@ navigateur du visiteur.
   placements, nombre d'opérateurs, réseau de distribution et séries marocaines (solidité, placements, prestations),
   d'après l'ACAPS ;
   aucune conversion de devise, contrôles de somme affichés, documents lus avec leur empreinte SHA-256.
+- **Lois de finances et assurance** (`/reglementation/lois-de-finances/`) : chaque loi de finances découpée article
+  par article ; les articles qui touchent l'assurance (sociétés, contrats, réassurance, takaful, vie, automobile et
+  fonds de garantie, code et contrôle, régimes sociaux), les dispositions qu'ils modifient, et la comparaison des deux
+  lois les plus récentes (texte presque identique, voisin, même disposition, sans équivalent ; chiffres différents
+  signalés ; les deux textes côte à côte). Rapprochement automatique, texte officiel en arabe tel qu'extrait du PDF.
 - **Récit « Le secteur en 2025 »** (`/recit/`) : les mêmes étapes en page défilante ; sur grand écran le graphique reste
   fixe et suit le texte. Tous les chiffres viennent des fichiers publiés (FTUSA, CMF) ; un exercice manquant reste « non disponible ».
 
@@ -181,6 +186,7 @@ navigateur du visiteur.
 | Marché marocain : pénétration, densité, primes par branche, Takaful, micro-assurance, primes par entreprise, ROE, placements, provisions, fonds propres, résultat, prestations, opérateurs, réseau de distribution | ACAPS (Maroc) : « Le secteur des assurances en chiffres » et rapport sectoriel annuel | annuelle, vérifiée chaque jour | `data/public/maroc.json` (page « Tunisie et Maroc ») |
 | Agents d'assurance par gouvernorat et par compagnie (carte des 24 gouvernorats, chaque exercice lu : 2022 à 2024) | CGA, rapport annuel (annexe), fond de carte geoBoundaries / OpenStreetMap (ODbL) | annuelle, vérifiée chaque jour | `data/public/agents.json` (page « Agents ») |
 | Cadre législatif et réglementaire : code des assurances, code de l'IRPP et de l'IS, code de commerce maritime, code des obligations et des contrats, lois, décrets, arrêtés, circulaires, règlements et décisions du CGA, notes communes, lois de finances des deux dernières années (celle de 2027 dès sa publication), conventions (français et arabe, textes intégraux cherchables) | CGA, FTUSA, ministère des Finances (jibaya.tn ; lois de finances sur finances.gov.tn, lues chaque jour), ministère du Transport (code de commerce maritime), BNA (code des obligations et des contrats, copie non officielle) | hebdomadaire (lundi) | `data/public/reglementation.json`, `web/public/textes/` (page « Réglementation ») |
+| Lois de finances découpées en articles : articles qui touchent l'assurance (expressions précises, pas le mot « تأمين » seul), dispositions visées, comparaison article par article des deux lois les plus récentes (presque identique, voisin, même disposition, sans équivalent ; chiffres différents signalés) | Ministère des Finances (PDF officiels) | quotidienne | `data/public/lois_finances.json` (page « Lois de finances et assurance ») |
 | Population par gouvernorat (dénominateur de la densité d'agents) | INS, RGPH 2024 (vérifié, total national contrôlé) | décennale | `data/reference/population_2024.json` |
 | Texte intégral et synthèse extractive des rapports annuels du secteur (36 rapports) | CGA, FTUSA | annuelle, vérifiée chaque jour | `data/public/rapports.json`, `web/public/rapports/` |
 | Primes totales (2003–2025), taux de pénétration, primes par habitant, primes par société et parts de marché (années contrôlées), HHI et CR3 | FTUSA, rapport annuel « L'assurance tunisienne en … » (noms absents de la couche texte lus par OCR) | annuelle | `data/public/market.json` (`secteur`) |
