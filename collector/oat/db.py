@@ -544,7 +544,15 @@ class Store(_BaseStore):
     # -------------------------------------------------------------- cadre législatif et réglementaire
     def reg_known(self) -> dict[str, sqlite3.Row]:
         return {r["url"]: r for r in self.conn.execute(
-            "SELECT url, sha256, date_collecte, lisible, motif, titre, langue, extracteur FROM reg_textes")}
+            "SELECT url, sha256, date_collecte, lisible, motif, titre, langue, theme, extracteur FROM reg_textes")}
+
+    def reg_lf_version(self, url: str) -> int:
+        """Version du découpage en articles d'une loi de finances enregistrée (0 : jamais découpée)."""
+        row = self.conn.execute("SELECT contenu FROM reg_textes WHERE url=?", (url,)).fetchone()
+        if not row or not row["contenu"]:
+            return 0
+        lf = json.loads(zlib.decompress(row["contenu"]).decode("utf-8")).get("lf") or {}
+        return int(lf.get("version") or 0)
 
     def reg_upsert(self, *, url: str, source_id: str, page_url: str, theme: str, langue: str, titre: str,
                    date_source: str | None, sha256: str | None, pages: int | None, lisible: bool,

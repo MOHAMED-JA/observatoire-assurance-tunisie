@@ -13,7 +13,17 @@ from functools import cached_property, partial
 from pathlib import Path
 from typing import Any
 
-from oat import acaps, config, etats_financiers, ocr, rapports_texte, secteur, secteur_branches, textes
+from oat import (
+    acaps,
+    config,
+    etats_financiers,
+    lois_finances,
+    ocr,
+    rapports_texte,
+    secteur,
+    secteur_branches,
+    textes,
+)
 from oat.collect import Collector, SourceOutcome
 from oat.http import FetchError, FetchResult
 from oat.referentiel import bourse_indicator_def, company_key, ef_indicator_def
@@ -766,13 +776,30 @@ class PeriodicCollector(Collector):
             except Exception as exc:  # PDF corrompu ou non pris en charge : listé avec son lien
                 log.warning("lecture impossible de %s : %s", c.url, exc)
                 ext = textes.Extraction(langue=c.langue, lisible=False, motif="erreur")
-            changed += store.reg_upsert(**self._reg_payload(c, ext, sha))
+            payload = self._reg_payload(c, ext, sha)
+            if c.theme == "lois_finances" and payload["contenu"] is not None:
+                payload["contenu"]["lf"] = self._lf_articles(c.url, content)
+            changed += store.reg_upsert(**payload)
         return changed, 0, None
+
+    @staticmethod
+    def _lf_articles(url: str, content: bytes) -> dict[str, Any]:
+        """Articles d'une loi de finances (oat.lois_finances) ; liste vide si le découpage échoue."""
+        try:
+            arts = lois_finances.decouper(content)
+        except Exception as exc:  # le texte reste publié ; seul le découpage manque
+            log.warning("découpage impossible de %s : %s", url, exc)
+            arts = []
+        return {"version": lois_finances.LF_VERSION, "articles": [a.as_json() for a in arts]}
 
     def _reg_stale(self, row: Any) -> bool:
         """À relire : lu par une version antérieure de l'extraction, ou illisible alors que l'OCR est disponible
-        (PDF numérisé, police non standard, ou lecture interrompue d'un PDF bien téléchargé)."""
+        (PDF numérisé, police non standard, ou lecture interrompue d'un PDF bien téléchargé). Une loi de finances
+        lisible est aussi relue tant que ses articles n'ont pas été découpés par la version courante."""
         if (row["extracteur"] or 1) < textes.EXTRACTEUR:
+            return True
+        if row["theme"] == "lois_finances" and row["lisible"] and \
+                self.store.reg_lf_version(row["url"]) < lois_finances.LF_VERSION:
             return True
         if not self.ocr_enabled or row["lisible"]:
             return False

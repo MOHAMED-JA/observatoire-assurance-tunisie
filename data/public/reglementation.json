@@ -1,5 +1,5 @@
 {
- "date_export": "2026-12-12T09:09:45+00:00",
+ "date_export": "2026-12-12T17:24:05+00:00",
  "themes": {
   "code_assurances": {
    "fr": "Code des assurances",
@@ -1609,7 +1609,7 @@
        "numero": 48
       }
      ],
-     "date_collecte": "2026-12-12T00:35:07Z",
+     "date_collecte": "2026-12-12T17:15:54Z",
      "fichier": "textes/loi-2025-17-art3.ar.json"
     }
    },
@@ -1907,7 +1907,7 @@
        "numero": 13
       }
      ],
-     "date_collecte": "2026-12-12T00:35:18Z",
+     "date_collecte": "2026-12-12T17:16:06Z",
      "fichier": "textes/loi-2024-48-art3.ar.json"
     }
    },
