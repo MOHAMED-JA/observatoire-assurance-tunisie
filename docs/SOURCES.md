@@ -845,6 +845,26 @@ Statuts :
   - Rapport sectoriel 2024, tableau 2 (page 21) : primes des 20 entreprises d'assurance ; somme = « TOTAL ASSUREURS »
     (59 622,9 millions de dirhams) à ±1. Concentration calculée : HHI 1 160, trois premières 47,6 %.
   - Tunisie, même méthode sur le tableau de la FTUSA 2024 : HHI 593, trois premières 25,7 %.
+- **Extension (12/12/2026)**, même document 2015-2025, lu avec la position des mots du PDF ; chaque série est
+  recoupée avec le texte, sinon rien n'est enregistré pour elle :
+  - provisions techniques (page 19), fonds propres (page 20), résultat net (page 21), en millions de dirhams :
+    valeurs de 2015 et 2025 égales, au dixième de milliard près, à celles citées dans le commentaire ;
+  - rentabilité des fonds propres (ROE, page 22) : 11 étiquettes pour 11 exercices, 9,0 % en 2015 et 11,2 % en
+    2025 comme dans le texte ;
+  - placements (page 23) : valeur de réalisation et valeur d'inventaire ; début, fin et plus-values latentes de
+    2015 et 2025 égaux au texte ;
+  - performance des placements (page 24) : produits nets / placements affectés retrouvent au dixième chaque taux
+    cité (2015, 2020, 2025) ;
+  - prestations payées (page 25) : gardées quand vie + non-vie = total (±2) ; 2022 et 2023 manquent (étiquettes du
+    total trop décalées pour être attribuées sans doute) ;
+  - nombre d'entreprises d'assurances et de réassurance (page 10) : 21 en 2015, 25 en 2025, comme dans le texte ;
+  - réseau de distribution fin 2025 (page 12, texte) : 1 625 agents, 530 courtiers, 1 180 bureaux de gestion
+    directe, 15 banques.
+  - Côté tunisien, seuls deux ratios sont mis en regard : ROE et rendement des placements calculés sur les états
+    financiers des sociétés lues (CMF), avec le nombre de sociétés ; et le nombre d'agents du rapport CGA. Les
+    montants marocains (provisions, fonds propres, résultat, placements, prestations) incluent les réassureurs et
+    sont en dirhams : ils sont montrés seuls, sans équivalent tunisien. Courtiers et réseaux bancaires tunisiens :
+    non disponibles.
 - En parallèle, les rapports CGA citent déjà le Maroc d'après Swiss Re : part du marché mondial de 0,08 % contre
   0,02 % pour la Tunisie (CGA 2023, page 23).
 

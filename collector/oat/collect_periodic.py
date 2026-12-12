@@ -1294,8 +1294,50 @@ class PeriodicCollector(Collector):
                 page, vals = acaps.parse_micro(pages)
                 rows.extend(("micro_contrats", y, "", None, str(v), "millions", page, True) for y, v in vals.items())
 
+            def single(code: str) -> Any:
+                def run() -> None:
+                    page, vals = acaps.parse_single(code, content, pages)
+                    rows.extend((code, y, "", None, str(v), "MDH", page, True) for y, v in vals.items())
+                return run
+
+            def roe() -> None:
+                page, vals = acaps.parse_roe(content, pages)
+                rows.extend(("roe", y, "", None, str(v), "%", page, True) for y, v in vals.items())
+
+            def placements() -> None:
+                page, vals = acaps.parse_placements(content, pages)
+                for y, (vr, vi) in vals.items():
+                    rows.append(("placements", y, "realisation", "Valeur de réalisation", str(vr), "MDH", page, True))
+                    rows.append(("placements", y, "inventaire", "Valeur d'inventaire", str(vi), "MDH", page, True))
+
+            def rendement() -> None:
+                page, vals = acaps.parse_rendement(content, pages)
+                for y, (aff, prod) in vals.items():
+                    rows.append(("placements", y, "affectes", "Placements affectés", str(aff), "MDH", page, True))
+                    rows.append(("placements", y, "produits", "Produits nets des placements", str(prod), "MDH", page,
+                                 True))
+
+            def prestations() -> None:
+                page, vals = acaps.parse_prestations(content, pages)
+                for y, (tot, nonvie, vie) in vals.items():
+                    rows.append(("prestations", y, "", "Total", str(tot), "MDH", page, True))
+                    rows.append(("prestations", y, "non_vie", "Non-vie", str(nonvie), "MDH", page, True))
+                    rows.append(("prestations", y, "vie", "Vie", str(vie), "MDH", page, True))
+
+            def operateurs() -> None:
+                page, vals = acaps.parse_operateurs(pages)
+                rows.extend(("operateurs", y, "", None, str(v), "nombre", page, True) for y, v in vals.items())
+
+            def distribution() -> None:
+                page, y, vals = acaps.parse_distribution(content, pages)
+                rows.extend(("distribution", y, k, None, str(v), "nombre", page, True) for k, v in vals.items())
+
             for label, fn in (("branches", branches), ("pénétration", penetration), ("densité", densite),
-                              ("Takaful", takaful), ("micro-assurance", micro)):
+                              ("Takaful", takaful), ("micro-assurance", micro),
+                              *((code, single(code)) for code in acaps.SINGLE), ("ROE", roe),
+                              ("placements", placements), ("rendement des placements", rendement),
+                              ("prestations", prestations), ("opérateurs", operateurs),
+                              ("distribution", distribution)):
                 attempt(label, fn)
         else:
             def societes() -> None:

@@ -7,12 +7,12 @@ import { SourceNote } from "@/components/source-note";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { pageUrl } from "@/lib/analysis";
-import { getMarket, getMaroc } from "@/lib/data";
+import { getAgents, getAnalysis, getMarket, getMaroc } from "@/lib/data";
 import { fmtNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getMarocDict } from "@/lib/i18n-maroc";
 import { fill } from "@/lib/i18n-plus";
-import { compareMaroc, GROUPS, type Maroc, type Pair } from "@/lib/maroc";
+import { compareFinance, compareMaroc, GROUPS, type Maroc, type Pair } from "@/lib/maroc";
 import type { Sector } from "@/lib/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -52,6 +52,27 @@ function PairChart({ locale, id, title, sub, data, unit, digits, children, secto
   );
 }
 
+function MaChart({ locale, id, title, sub, years, names, series, maroc, code, children }: {
+  locale: Locale; id: string; title: string; sub: string; years: number[]; names: string[]; series: (number | null)[][];
+  maroc: Maroc; code: string; children?: React.ReactNode;
+}) {
+  const d = getDict(locale);
+  const src = maroc.sources[code];
+  const n = (v: number | null) => fmtNumber(v, locale, 0) ?? d.na;
+  return (
+    <Card data-testid={`maroc-${id}`}>
+      <CardHeader><div><CardTitle>{title}</CardTitle><CardDescription>{sub}</CardDescription></div></CardHeader>
+      <Chart kind="line" locale={locale} categories={years.map(String)} unit="MDH" digits={0} ariaLabel={title}
+        series={names.map((name, i) => ({ name, data: series[i]!, slot: i + 2 }))} />
+      {children}
+      <ChartTable summary={d.showTable} caption={title} exportLabel={d.exportLabel} filename={`maroc-${id}`}
+        columns={[{ label: d.year }, ...names.map((name) => ({ label: `${name} (MDH)`, numeric: true }))]}
+        rows={years.map((y, i) => [{ raw: y, text: String(y) }, ...series.map((s) => ({ raw: s[i] ?? null, text: n(s[i] ?? null) }))])} />
+      {src && <SourceNote locale={locale} sourceId="acaps_maroc" url={pageUrl(src.url, src.page)} page={src.page} />}
+    </Card>
+  );
+}
+
 export default async function MarocPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const t = getMarocDict(locale);
@@ -59,6 +80,9 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
   const maroc = getMaroc();
   const sector = getMarket().secteur;
   const c = maroc.series.penetration ? compareMaroc(sector, maroc) : null;
+  const f = compareFinance(sector, getAnalysis(), getAgents(), maroc);
+  const roeLast = [...f.roeN.keys()].sort((a, b) => a - b).at(-1);
+  const prestGap = f.prestations.years.length > 0 && f.prestations.series[2]!.some((v) => v === null);
   const pct = (v: number | null | undefined, dg = 1) => fmtNumber(v ?? null, locale, dg) ?? t.na;
   if (!c || !c.kpi || c.last === null) {
     return (<><PageTitle locale={locale} title={t.title} intro={t.intro} /><p className="text-sm text-ink-2" data-testid="maroc-empty">{t.empty}</p></>);
@@ -142,6 +166,59 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
           </Card>
         )}
       </div>
+
+      <section className="mt-10" aria-labelledby="maroc-fin" data-testid="maroc-finance">
+        <h2 id="maroc-fin" className="font-display text-xl font-medium">{t.finTitle}</h2>
+        <p className="mt-1 max-w-[80ch] text-sm text-ink-2">{t.finIntro}</p>
+        <div className="mt-4 grid gap-6 lg:grid-cols-2">
+          {f.roe.years.length > 0 && (
+            <PairChart locale={locale} id="roe" title={t.roeTitle} sub={t.roeSub} data={f.roe} unit="%" digits={1} sector={sector} maroc={maroc} code="roe">
+              {roeLast !== undefined && <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{fill(t.roeNote, { n: f.roeN.get(roeLast) ?? 0, y: roeLast })}</p>}
+            </PairChart>
+          )}
+          {f.rendement.years.length > 0 && (
+            <PairChart locale={locale} id="rendement" title={t.rendTitle} sub={t.rendSub} data={f.rendement} unit="%" digits={1} sector={sector} maroc={maroc} code="placements_produits" />
+          )}
+          {f.operateurs.years.length > 0 && (
+            <PairChart locale={locale} id="operateurs" title={t.opTitle} sub={t.opSub} data={f.operateurs} unit="" digits={0} sector={sector} maroc={maroc} code="operateurs" />
+          )}
+          {f.distribution.agents && (
+            <Card data-testid="maroc-distribution">
+              <CardHeader><div><CardTitle>{t.distTitle}</CardTitle><CardDescription>{t.distSub}</CardDescription></div></CardHeader>
+              <table className="w-full text-sm">
+                <thead><tr className="border-b border-line text-ink-2"><th className="py-2 text-start font-normal" /><th className="py-2 text-end font-medium">{t.tn}</th><th className="py-2 text-end font-medium">{t.ma}</th></tr></thead>
+                <tbody className="tabular">
+                  {(["agents", "courtiers", "bgd", "banques"] as const).map((k) => {
+                    const ma = f.distribution[k];
+                    const tn = k === "agents" ? f.agentsTn : null;
+                    return (
+                      <tr key={k} className="border-b border-line/60">
+                        <th className="py-2 text-start font-normal">{t[k]}</th>
+                        <td className="whitespace-nowrap ps-3 text-end" data-testid={`maroc-dist-tn-${k}`}>{tn ? `${fmtNumber(tn.valeur, locale, 0)} (${tn.annee})` : t.na}</td>
+                        <td className="whitespace-nowrap ps-3 text-end" data-testid={`maroc-dist-ma-${k}`}>{ma ? `${fmtNumber(ma.valeur, locale, 0)} (${ma.annee})` : t.na}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+              <p className="mt-2 text-xs text-ink-2">{t.distTn}</p>
+              {f.agentsTn && <SourceNote locale={locale} sourceId="cga_agents" />}
+              {maroc.sources.distribution_agents && <SourceNote locale={locale} sourceId="acaps_maroc" url={pageUrl(maroc.sources.distribution_agents.url, maroc.sources.distribution_agents.page)} page={maroc.sources.distribution_agents.page} />}
+            </Card>
+          )}
+          {f.solidite.years.length > 0 && (
+            <MaChart locale={locale} id="solidite" title={t.solTitle} sub={t.solSub} years={f.solidite.years} names={t.solNames} series={f.solidite.series} maroc={maroc} code="fonds_propres" />
+          )}
+          {f.placements.years.length > 0 && (
+            <MaChart locale={locale} id="placements" title={t.placTitle} sub={t.placSub} years={f.placements.years} names={t.placNames} series={[...f.placements.series, f.placements.plusValues]} maroc={maroc} code="placements_realisation" />
+          )}
+          {f.prestations.years.length > 0 && (
+            <MaChart locale={locale} id="prestations" title={t.prestTitle} sub={t.prestSub} years={f.prestations.years} names={t.prestNames} series={f.prestations.series} maroc={maroc} code="prestations">
+              {prestGap && <p className="mt-2 text-xs text-ink-2">{t.prestGap}</p>}
+            </MaChart>
+          )}
+        </div>
+      </section>
 
       {c.micro.length > 0 && (
         <Card className="mt-6" data-testid="maroc-micro">

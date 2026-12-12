@@ -107,3 +107,73 @@ def test_decouverte_des_documents():
          2025),
         ("secteur", "https://www.acaps.ma/sites/default/files/2026-02/ACAPS_Rapport%20Secteur%20assurance%202024.pdf",
          2024)]
+
+
+# --- Rapport sectoriel : séries financières (DEMO-TEST : géométrie et montants fictifs) ---
+
+def _chart(monkeypatch: pytest.MonkeyPatch, words: list[acaps.Word], texte: str) -> list[str]:
+    monkeypatch.setattr(acaps, "bbox_words", lambda content, page: words)
+    monkeypatch.setattr(acaps, "prose", lambda content, page: texte)
+    return ["SOMMAIRE ÉVOLUTION DES FONDS PROPRES ÉVOLUTION DU ROE", "texte", "ÉVOLUTION DES FONDS PROPRES",
+            "ÉVOLUTION DU ROE"]
+
+
+def _axe() -> list[acaps.Word]:
+    return [_w(50 + 40 * i, 500, str(2021 + i)) for i in range(3)]
+
+
+def test_serie_simple_recoupee_avec_le_texte(monkeypatch: pytest.MonkeyPatch) -> None:
+    words = [*_axe(), _w(52, 420, "35", 6), _w(58, 420, "021"), _w(92, 410, "40", 6), _w(98, 410, "000"),
+                      _w(132, 400, "51", 6), _w(138, 400, "251")]
+    pages = _chart(monkeypatch, words, "les fonds propres du secteur sont passés de 35,0 milliards de dirhams "
+                                       "en 2021 à 51,3 milliards")
+    page, serie = acaps.parse_single("fonds_propres", b"", pages)
+    assert page == 3                      # le sommaire, qui cite le titre, est ignoré
+    assert serie == {2021: 35021, 2022: 40000, 2023: 51251}
+
+
+def test_serie_simple_texte_different_refusee(monkeypatch: pytest.MonkeyPatch) -> None:
+    words = [*_axe(), _w(52, 420, "35", 6), _w(58, 420, "021"), _w(92, 410, "40", 6), _w(98, 410, "000"),
+                      _w(132, 400, "51", 6), _w(138, 400, "251")]
+    pages = _chart(monkeypatch, words, "les fonds propres sont passés de 30,0 milliards de dirhams en 2021 à 51,3 "
+                                       "milliards")
+    with pytest.raises(acaps.StructureChanged):
+        acaps.parse_single("fonds_propres", b"", pages)
+
+
+def test_roe_etiquettes_rangees_de_gauche_a_droite(monkeypatch: pytest.MonkeyPatch) -> None:
+    # étiquettes décalées autour des points : la deuxième est plus près de 2021 que de 2022
+    words = [*_axe(), _w(40, 430, "9,0%", 18), _w(66, 410, "8,7%", 18), _w(134, 420, "11,2%", 20)]
+    pages = _chart(monkeypatch, words, "La rentabilité des fonds propres (ROE) est passée de 9,0 % en 2021 à "
+                                       "11,2 % en 2023")
+    page, roe = acaps.parse_roe(b"", pages)
+    assert page == 4 and roe == {2021: Decimal("9.0"), 2022: Decimal("8.7"), 2023: Decimal("11.2")}
+
+
+def test_roe_etiquette_manquante_refusee(monkeypatch: pytest.MonkeyPatch) -> None:
+    words = [*_axe(), _w(40, 430, "9,0%", 18), _w(134, 420, "11,2%", 20)]
+    pages = _chart(monkeypatch, words, "(ROE) de 9,0 % en 2021 à 11,2 % en 2023")
+    with pytest.raises(acaps.StructureChanged):
+        acaps.parse_roe(b"", pages)
+
+
+OPERATEURS_PAGE = """ÉVOLUTION DU NOMBRE D'OPÉRATEURS
+   2019   2020   2021   2022   2023
+
+    21     22     22     24     25
+Le marché compte 25 entreprises en 2023, contre 21 en 2019.
+"""
+
+
+def test_operateurs_controles_par_le_texte():
+    assert acaps.parse_operateurs(["x", OPERATEURS_PAGE]) == (2, {2019: 21, 2020: 22, 2021: 22, 2022: 24, 2023: 25})
+    with pytest.raises(acaps.StructureChanged):
+        acaps.parse_operateurs([OPERATEURS_PAGE.replace("contre 21", "contre 20")])
+
+
+def test_distribution_lue_dans_le_texte(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(acaps, "prose", lambda content, page: (
+        "Le réseau traditionnel s'étend. À fin 2023, il comprend 1 625 agents d'assurances, 530 courtiers et "
+        "1 180 bureaux de gestion directe. La bancassurance repose sur 15 banques."))
+    assert acaps.parse_distribution(b"", ["x", "réseau traditionnel"]) == (
+        2, 2023, {"agents": 1625, "courtiers": 530, "bgd": 1180, "banques": 15})

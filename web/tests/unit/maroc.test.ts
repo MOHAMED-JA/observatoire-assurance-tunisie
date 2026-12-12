@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cagr, compareMaroc, indexPair, maStructure, type Maroc } from "@/lib/maroc";
+import { cagr, compareFinance, compareMaroc, indexPair, maStructure, type Maroc } from "@/lib/maroc";
 import type { Market } from "@/lib/types";
 import { load } from "./load";
 
@@ -38,5 +38,24 @@ describe("comparaison Tunisie-Maroc", () => {
       expect(Math.abs(sum(c.structure.tn) - 100)).toBeLessThan(0.5);
       expect(Math.abs(sum(c.structure.ma) - 100)).toBeLessThan(0.5);
     }
+  });
+
+  it("finances : rendement marocain recalculé, années manquantes gardées en trou", () => {
+    // DEMO-TEST
+    const v = (o: Record<string, number>) => ({ valeurs: o });
+    const m = { series: {
+      placements_affectes: v({ "2024": 200, "2025": 250 }), placements_produits: v({ "2024": 10, "2025": 15 }),
+      prestations: v({ "2021": 30, "2024": 40 }), prestations_vie: v({ "2021": 10, "2024": 15 }), prestations_non_vie: v({ "2021": 20, "2024": 25 }),
+      distribution_agents: v({ "2025": 1625 }),
+    } } as unknown as Maroc;
+    const analysis = { marche: [{ annee: 2025, secteur: { roe: { valeur: 0.1759, societes: ["a", "b"] }, rendement_plac: { valeur: 0.0712, societes: ["a"] } } }] };
+    const f = compareFinance(undefined, analysis as never, { annee: 2024, total: 1163 } as never, m);
+    expect(f.rendement).toEqual({ years: [2024, 2025], tn: [null, 7.1], ma: [5, 6] });
+    expect(f.roeN.get(2025)).toBe(2);
+    expect(f.prestations.years).toEqual([2021, 2022, 2023, 2024]);
+    expect(f.prestations.series[2]).toEqual([30, null, null, 40]);
+    expect(f.distribution.agents).toEqual({ annee: 2025, valeur: 1625 });
+    expect(f.distribution.banques).toBeNull();
+    expect(f.agentsTn).toEqual({ annee: 2024, valeur: 1163 });
   });
 });

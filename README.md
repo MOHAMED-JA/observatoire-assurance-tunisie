@@ -101,7 +101,9 @@ navigateur du visiteur.
 - **Mode présentation** (`/presentation/`) : les chiffres clés du dernier exercice en diapositives 16:9, plein écran,
   flèches du clavier (inversées en arabe), glissement du doigt ; le numéro de diapositive reste dans l'adresse (`?diapo=3`).
 - **Tunisie et Maroc** (`/maroc/`) : pénétration, part de la vie, primes et prime par habitant en indice base 100,
-  structure par grande branche, Takaful, concentration (HHI, trois premières) et micro-assurance, d'après l'ACAPS ;
+  structure par grande branche, Takaful, concentration (HHI, trois premières), micro-assurance, ROE, rendement des
+  placements, nombre d'opérateurs, réseau de distribution et séries marocaines (solidité, placements, prestations),
+  d'après l'ACAPS ;
   aucune conversion de devise, contrôles de somme affichés, documents lus avec leur empreinte SHA-256.
 - **Récit « Le secteur en 2025 »** (`/recit/`) : les mêmes étapes en page défilante ; sur grand écran le graphique reste
   fixe et suit le texte. Tous les chiffres viennent des fichiers publiés (FTUSA, CMF) ; un exercice manquant reste « non disponible ».
@@ -176,7 +178,7 @@ navigateur du visiteur.
 | Veille des dépôts au CMF : états financiers (annuels et intermédiaires) et indicateurs trimestriels, avec statut de lecture et chiffres clés lus dans chaque document | CMF | quotidienne / mensuelle | `data/public/publications.json` (veille) |
 | Statut coté des assureurs (7 sociétés admises à la cote) | CMF (liste APE) | à chaque mise à jour | `data/public/companies.json` |
 | États financiers annuels des assureurs (bilan, états de résultat NCT 26) et 22 ratios d'analyse financière par société, pour le secteur et pour les sociétés cotées ; outils d'analyse tirés des cours d'analyse financière et de contrôle de gestion : tableau de pilotage par axes, arbre DuPont, fiche « face au secteur », analyse des écarts (effet volume / effet taux), tableau de bord sectoriel, nuages de points avec droite de tendance et R², comparaison technique / financier | CMF (calculs de l'observatoire) | annuelle, page d'accueil lue chaque jour | `data/public/analyse.json` (page « Analyse financière ») |
-| Marché marocain : pénétration, densité, primes par branche, Takaful, micro-assurance, primes par entreprise | ACAPS (Maroc) : « Le secteur des assurances en chiffres » et rapport sectoriel annuel | annuelle, vérifiée chaque jour | `data/public/maroc.json` (page « Tunisie et Maroc ») |
+| Marché marocain : pénétration, densité, primes par branche, Takaful, micro-assurance, primes par entreprise, ROE, placements, provisions, fonds propres, résultat, prestations, opérateurs, réseau de distribution | ACAPS (Maroc) : « Le secteur des assurances en chiffres » et rapport sectoriel annuel | annuelle, vérifiée chaque jour | `data/public/maroc.json` (page « Tunisie et Maroc ») |
 | Agents d'assurance par gouvernorat et par compagnie (carte des 24 gouvernorats, chaque exercice lu : 2022 à 2024) | CGA, rapport annuel (annexe), fond de carte geoBoundaries / OpenStreetMap (ODbL) | annuelle, vérifiée chaque jour | `data/public/agents.json` (page « Agents ») |
 | Cadre législatif et réglementaire : code des assurances, code de l'IRPP et de l'IS, code de commerce maritime, code des obligations et des contrats, lois, décrets, arrêtés, circulaires, règlements et décisions du CGA, notes communes, conventions (français et arabe, textes intégraux cherchables) | CGA, FTUSA, ministère des Finances (jibaya.tn), ministère du Transport (code de commerce maritime), BNA (code des obligations et des contrats, copie non officielle) | hebdomadaire (lundi) | `data/public/reglementation.json`, `web/public/textes/` (page « Réglementation ») |
 | Population par gouvernorat (dénominateur de la densité d'agents) | INS, RGPH 2024 (vérifié, total national contrôlé) | décennale | `data/reference/population_2024.json` |

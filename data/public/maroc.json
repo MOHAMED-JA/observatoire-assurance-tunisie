@@ -7,7 +7,7 @@
    "annee": 2025,
    "sha256": "9a1452ba8eac363c8d816080908f24c5899e503f678c5b322835c964a86b6f66",
    "message": null,
-   "traite_le": "2026-12-11T22:34:40Z"
+   "traite_le": "2026-12-12T00:12:45Z"
   },
   {
    "url": "https://www.acaps.ma/sites/default/files/2026-02/ACAPS_Rapport%20Secteur%20assurance%202024.pdf",
@@ -15,7 +15,7 @@
    "annee": 2024,
    "sha256": "5931372a5fb7a121426f39f4de452daad310150005ecd338c3c0172f7643a60a",
    "message": null,
-   "traite_le": "2026-12-11T22:34:38Z"
+   "traite_le": "2026-12-12T00:12:41Z"
   }
  ],
  "series": {
@@ -36,11 +36,73 @@
    },
    "non_controles": []
   },
+  "distribution_agents": {
+   "unite": "nombre",
+   "valeurs": {
+    "2025": 1625
+   },
+   "non_controles": []
+  },
+  "distribution_banques": {
+   "unite": "nombre",
+   "valeurs": {
+    "2025": 15
+   },
+   "non_controles": []
+  },
+  "distribution_bgd": {
+   "unite": "nombre",
+   "valeurs": {
+    "2025": 1180
+   },
+   "non_controles": []
+  },
+  "distribution_courtiers": {
+   "unite": "nombre",
+   "valeurs": {
+    "2025": 530
+   },
+   "non_controles": []
+  },
+  "fonds_propres": {
+   "unite": "MDH",
+   "valeurs": {
+    "2015": 35021,
+    "2016": 36836,
+    "2017": 39240,
+    "2018": 40072,
+    "2019": 41290,
+    "2020": 43317,
+    "2021": 44541,
+    "2022": 45454,
+    "2023": 47184,
+    "2024": 48741,
+    "2025": 51251
+   },
+   "non_controles": []
+  },
   "micro_contrats": {
    "unite": "millions",
    "valeurs": {
     "2024": 2.3,
     "2025": 2.8
+   },
+   "non_controles": []
+  },
+  "operateurs": {
+   "unite": "nombre",
+   "valeurs": {
+    "2015": 21,
+    "2016": 21,
+    "2017": 23,
+    "2018": 24,
+    "2019": 23,
+    "2020": 22,
+    "2021": 22,
+    "2022": 25,
+    "2023": 25,
+    "2024": 25,
+    "2025": 25
    },
    "non_controles": []
   },
@@ -58,6 +120,119 @@
     "2023": 3.8,
     "2024": 3.7,
     "2025": 3.7
+   },
+   "non_controles": []
+  },
+  "placements_affectes": {
+   "unite": "MDH",
+   "valeurs": {
+    "2015": 137512,
+    "2016": 146194,
+    "2017": 155652,
+    "2018": 163653,
+    "2019": 174583,
+    "2020": 183317,
+    "2021": 195956,
+    "2022": 205826,
+    "2023": 217068,
+    "2024": 229966,
+    "2025": 244130
+   },
+   "non_controles": []
+  },
+  "placements_inventaire": {
+   "unite": "MDH",
+   "valeurs": {
+    "2015": 154167,
+    "2016": 151908,
+    "2017": 161474,
+    "2018": 183635,
+    "2019": 195059,
+    "2020": 205886,
+    "2021": 221270,
+    "2022": 232649,
+    "2023": 244794,
+    "2024": 256309,
+    "2025": 273658
+   },
+   "non_controles": []
+  },
+  "placements_produits": {
+   "unite": "MDH",
+   "valeurs": {
+    "2015": 5804,
+    "2016": 7019,
+    "2017": 7313,
+    "2018": 7458,
+    "2019": 8336,
+    "2020": 6526,
+    "2021": 8769,
+    "2022": 6871,
+    "2023": 8811,
+    "2024": 10092,
+    "2025": 12929
+   },
+   "non_controles": []
+  },
+  "placements_realisation": {
+   "unite": "MDH",
+   "valeurs": {
+    "2015": 174898,
+    "2016": 181345,
+    "2017": 196253,
+    "2018": 213094,
+    "2019": 231410,
+    "2020": 233022,
+    "2021": 255848,
+    "2022": 248603,
+    "2023": 267293,
+    "2024": 294682,
+    "2025": 337797
+   },
+   "non_controles": []
+  },
+  "prestations": {
+   "unite": "MDH",
+   "valeurs": {
+    "2015": 19300,
+    "2016": 23505,
+    "2017": 24889,
+    "2018": 26959,
+    "2019": 28875,
+    "2020": 27948,
+    "2021": 31673,
+    "2024": 41852,
+    "2025": 45792
+   },
+   "non_controles": []
+  },
+  "prestations_non_vie": {
+   "unite": "MDH",
+   "valeurs": {
+    "2015": 11836,
+    "2016": 13678,
+    "2017": 13807,
+    "2018": 15658,
+    "2019": 16027,
+    "2020": 15156,
+    "2021": 16149,
+    "2024": 22308,
+    "2025": 24590
+   },
+   "non_controles": []
+  },
+  "prestations_vie": {
+   "unite": "MDH",
+   "valeurs": {
+    "2015": 7463,
+    "2016": 9828,
+    "2017": 11082,
+    "2018": 11301,
+    "2019": 12848,
+    "2020": 12793,
+    "2021": 15525,
+    "2024": 19545,
+    "2025": 21202
    },
    "non_controles": []
   },
@@ -98,6 +273,57 @@
     2021,
     2022
    ]
+  },
+  "provisions_techniques": {
+   "unite": "MDH",
+   "valeurs": {
+    "2015": 135161,
+    "2016": 142691,
+    "2017": 149868,
+    "2018": 160704,
+    "2019": 171296,
+    "2020": 182491,
+    "2021": 194060,
+    "2022": 204260,
+    "2023": 216298,
+    "2024": 227147,
+    "2025": 240163
+   },
+   "non_controles": []
+  },
+  "resultat_net": {
+   "unite": "MDH",
+   "valeurs": {
+    "2015": 3158,
+    "2016": 3191,
+    "2017": 4330,
+    "2018": 3776,
+    "2019": 3969,
+    "2020": 3228,
+    "2021": 4241,
+    "2022": 4283,
+    "2023": 4531,
+    "2024": 4811,
+    "2025": 5729
+   },
+   "non_controles": []
+  },
+  "roe": {
+   "unite": "%",
+   "valeurs": {
+    "2015": 9.0,
+    "2016": 8.7,
+    "2017": 11,
+    "2018": 9.4,
+    "2019": 9.6,
+    "2020": 7.5,
+    "2021": 9.5,
+    "2022": 9.4,
+    "2023": 9.6,
+    "2024": 9.9,
+    "2025": 11.2
+   },
+   "non_controles": []
   }
  },
  "branches": {
@@ -492,15 +718,90 @@
    "page": 17,
    "unite": "DH"
   },
+  "distribution": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 12,
+   "unite": "nombre"
+  },
+  "distribution_agents": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 12,
+   "unite": "nombre"
+  },
+  "distribution_banques": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 12,
+   "unite": "nombre"
+  },
+  "distribution_bgd": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 12,
+   "unite": "nombre"
+  },
+  "distribution_courtiers": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 12,
+   "unite": "nombre"
+  },
+  "fonds_propres": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 20,
+   "unite": "MDH"
+  },
   "micro_contrats": {
    "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
    "page": 28,
    "unite": "millions"
   },
+  "operateurs": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 10,
+   "unite": "nombre"
+  },
   "penetration": {
    "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
    "page": 29,
    "unite": "%"
+  },
+  "placements": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 24,
+   "unite": "MDH"
+  },
+  "placements_affectes": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 24,
+   "unite": "MDH"
+  },
+  "placements_inventaire": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 23,
+   "unite": "MDH"
+  },
+  "placements_produits": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 24,
+   "unite": "MDH"
+  },
+  "placements_realisation": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 23,
+   "unite": "MDH"
+  },
+  "prestations": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 25,
+   "unite": "MDH"
+  },
+  "prestations_non_vie": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 25,
+   "unite": "MDH"
+  },
+  "prestations_vie": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 25,
+   "unite": "MDH"
   },
   "primes_branche": {
    "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
@@ -526,6 +827,21 @@
    "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
    "page": 14,
    "unite": "MDH"
+  },
+  "provisions_techniques": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 19,
+   "unite": "MDH"
+  },
+  "resultat_net": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 21,
+   "unite": "MDH"
+  },
+  "roe": {
+   "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "page": 22,
+   "unite": "%"
   },
   "takaful": {
    "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",

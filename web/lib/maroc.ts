@@ -1,6 +1,6 @@
 // Comparaison Tunisie-Maroc : grandeurs sans unité monétaire seulement (taux, parts, indices, concentration).
 // Les montants restent en dinars et en dirhams : aucune conversion à un taux de change choisi ici.
-import type { Sector } from "./types";
+import type { Agents, Analysis, Sector } from "./types";
 
 export interface MarocSerie { unite: string; valeurs: Record<string, number>; non_controles: number[] }
 export interface MarocConcentration {
@@ -101,6 +101,56 @@ export function cagr(s: ByYear, from: number, to: number): number | null {
   const b = s.get(to);
   if (!a || !b || to <= from) return null;
   return round(((b / a) ** (1 / (to - from)) - 1) * 100, 1);
+}
+
+/** Ratio du secteur tunisien (états financiers des sociétés lues, CMF) en %, avec le nombre de sociétés. */
+function tnRatio(analysis: Analysis | undefined, code: string): { s: ByYear; n: Map<number, number> } {
+  const s: ByYear = new Map();
+  const n = new Map<number, number>();
+  for (const y of analysis?.marche ?? []) {
+    const r = y.secteur[code];
+    if (r?.valeur == null) continue;
+    s.set(y.annee, round(Number(r.valeur) * 100, 1));
+    n.set(y.annee, r.societes.length);
+  }
+  return { s, n };
+}
+
+/** Comparaisons financières : ratios des deux pays (ROE, rendement des placements), nombre d'opérateurs, réseau de
+ *  distribution, et séries marocaines seules (montants en dirhams, sans équivalent tunisien comparable). */
+export function compareFinance(sector: Sector | undefined, analysis: Analysis | undefined, agents: Agents | undefined, m: Maroc) {
+  const roeTn = tnRatio(analysis, "roe");
+  const rendTn = tnRatio(analysis, "rendement_plac");
+  const rendMa: ByYear = new Map();
+  const aff = maSerie(m, "placements_affectes");
+  for (const [y, p] of maSerie(m, "placements_produits")) {
+    const a = aff.get(y);
+    if (a) rendMa.set(y, round((p / a) * 100, 1));
+  }
+  const opTn: ByYear = new Map((sector?.parts ?? []).map((p) => [p.annee, p.nb_societes]));
+  const opMa = maSerie(m, "operateurs");
+  const dist = Object.fromEntries(["agents", "courtiers", "bgd", "banques"].map((k) => {
+    const e = [...maSerie(m, `distribution_${k}`).entries()].at(-1);
+    return [k, e ? { annee: e[0], valeur: e[1] } : null];
+  })) as Record<"agents" | "courtiers" | "bgd" | "banques", { annee: number; valeur: number } | null>;
+  const maOnly = (codes: string[]) => {
+    const series = codes.map((c) => maSerie(m, c));
+    const known = series.flatMap((s) => [...s.keys()]);
+    const years: number[] = [];
+    if (known.length > 0) for (let y = Math.min(...known); y <= Math.max(...known); y++) years.push(y);
+    return { years, series: series.map((s) => years.map((y) => s.get(y) ?? null)) };
+  };
+  const pv = maOnly(["placements_realisation", "placements_inventaire"]);
+  return {
+    roe: pair(roeTn.s, maSerie(m, "roe")), roeN: roeTn.n,
+    rendement: pair(rendTn.s, rendMa), rendementN: rendTn.n,
+    operateurs: pair(opTn, opMa),
+    distribution: dist,
+    agentsTn: agents?.annee != null && agents.total != null ? { annee: agents.annee, valeur: agents.total } : null,
+    solidite: maOnly(["provisions_techniques", "fonds_propres", "resultat_net"]),
+    placements: { ...pv, plusValues: pv.years.map((_, i) => (pv.series[0]![i] != null && pv.series[1]![i] != null ? pv.series[0]![i]! - pv.series[1]![i]! : null)) },
+    prestations: maOnly(["prestations_vie", "prestations_non_vie", "prestations"]),
+  };
 }
 
 export function compareMaroc(sector: Sector | undefined, m: Maroc) {

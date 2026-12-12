@@ -27,7 +27,7 @@ from typing import Any
 
 from oat.secteur import layout_pages
 
-VERSION = 1
+VERSION = 2
 
 PUBLICATIONS_URLS = ("https://www.acaps.ma/fr/publications", "https://www.acaps.ma/fr/statistiques")
 # Rapport sectoriel publié en février 2026, lié depuis la presse et le moteur de recherche du site mais pas depuis
@@ -232,7 +232,7 @@ def numbers(words: list[Word]) -> list[tuple[float, float, int]]:
     return out
 
 
-def chart_by_year(words: list[Word], first: int, last: int) -> dict[int, list[tuple[float, int]]]:
+def chart_by_year(words: list[Word], first: int, last: int, tol: float = 0.45) -> dict[int, list[tuple[float, int]]]:
     """Valeurs étiquetées au-dessus de chaque exercice de l'axe horizontal (ligne de base commune des années) :
     année -> [(y, valeur)] du haut vers le bas. Les étiquettes hors de l'axe sont écartées."""
     axis = [w for w in words if re.fullmatch(r"20\d\d", w[4]) and first <= int(w[4]) <= last]
@@ -254,7 +254,7 @@ def chart_by_year(words: list[Word], first: int, last: int) -> dict[int, list[tu
         if y >= base - 2 or any(abs(t[1] - y) < 2 and min(abs(t[0] - x), abs(t[2] - x)) < 40 for t in texte):
             continue
         k = min(range(len(centers)), key=lambda j: abs(centers[j] - x))
-        if abs(centers[k] - x) <= step * 0.45:
+        if abs(centers[k] - x) <= step * tol:
             out[years[k]].append((y, v))
     for labels in out.values():
         labels.sort()
@@ -372,5 +372,233 @@ def concentration(lignes: list[tuple[str, Decimal]], total: Decimal) -> tuple[De
     return hhi.quantize(Decimal(1)), sum(parts[:3], Decimal(0)).quantize(Decimal("0.01")), len(parts)
 
 
-__all__ = ["Branches", "Societes", "StructureChanged", "concentration", "discover", "layout_pages",
-           "parse_branches", "parse_densite", "parse_micro", "parse_penetration", "parse_societes", "parse_takaful"]
+# --- Solidité financière, placements, prestations, opérateurs, distribution (document décennal) -----------------
+
+FIRST, LAST = 2015, 2025
+_MDS = r"(\d+(?:,\d+)?) milliards?"
+# tolérance d'un chiffre arrondi au dixième de milliard dans le texte, comparé au graphique en millions
+_TOL = Decimal("0.051")
+
+
+def _page(pages: list[str], pattern: str) -> int:
+    # le sommaire reprend les intertitres : jamais la page cherchée
+    idx = next((i for i, p in enumerate(pages) if re.search(pattern, p) and "SOMMAIRE" not in p), None)
+    if idx is None:
+        raise StructureChanged(f"graphique introuvable : {pattern}")
+    return idx
+
+
+def _dec(s: str) -> Decimal:
+    return Decimal(s.replace(" ", "").replace(" ", "").replace(",", "."))
+
+
+def _near(mdh: int, mds: str) -> bool:
+    return abs(Decimal(mdh) / 1000 - _dec(mds)) <= _TOL
+
+
+def _years(words: list[Word]) -> tuple[int, int]:
+    ys = sorted({int(w[4]) for w in words if re.fullmatch(r"20\d\d", w[4])})
+    if not ys:
+        raise StructureChanged("axe des exercices absent")
+    return ys[0], ys[-1]
+
+
+def _text(content: bytes, pages: list[str], idx: int) -> str:
+    """Texte de la page du graphique et de la précédente (le commentaire est parfois en vis-à-vis)."""
+    return " ".join(prose(content, i + 1) for i in (idx - 1, idx) if 0 <= i < len(pages))
+
+
+# code -> (titre du graphique, phrase du texte qui donne la première et la dernière valeur, en milliards)
+SINGLE: dict[str, tuple[str, str]] = {
+    "provisions_techniques": (r"VOLUTION DES PROVISIONS TECHNIQUES",
+                              rf"provisions techniques.{{0,120}}?de {_MDS} de dirhams à {_MDS}"),
+    "fonds_propres": (r"VOLUTION DES FONDS PROPRES",
+                      rf"fonds propres.{{0,120}}?de {_MDS} de dirhams en 20\d\d à {_MDS}"),
+    "resultat_net": (r"VOLUTION DU R[ÉE]SULTAT NET", rf"passant de {_MDS} de dirhams à {_MDS}"),
+}
+
+
+def parse_single(code: str, content: bytes, pages: list[str]) -> tuple[int, dict[int, int]]:
+    """Série à une étiquette par exercice (millions de dirhams), recoupée avec les valeurs de début et de fin citées
+    dans le texte en milliards."""
+    title, sentence = SINGLE[code]
+    idx = _page(pages, title)
+    words = bbox_words(content, idx + 1)
+    first, last = _years(words)
+    out: dict[int, int] = {}
+    for y, vals in chart_by_year(words, first, last).items():
+        if len(vals) != 1:
+            raise StructureChanged(f"{code} {y} : {len(vals)} étiquette(s) au lieu d'une")
+        out[y] = vals[0][1]
+    m = re.search(sentence, _text(content, pages, idx))
+    if not m:
+        raise StructureChanged(f"{code} : valeurs de début et de fin absentes du texte")
+    if not (_near(out[first], m.group(1)) and _near(out[last], m.group(2))):
+        raise StructureChanged(f"{code} : le graphique ne correspond pas aux valeurs citées dans le texte")
+    return idx + 1, out
+
+
+def parse_roe(content: bytes, pages: list[str]) -> tuple[int, dict[int, Decimal]]:
+    """Rendement des fonds propres (%) : une étiquette « 9,6% » par exercice. Les étiquettes d'une courbe sont
+    décalées autour des points : elles sont rangées de gauche à droite, une par exercice, et leur nombre doit être
+    celui des exercices de l'axe."""
+    idx = _page(pages, r"VOLUTION DU ROE")
+    words = bbox_words(content, idx + 1)
+    axis = [w for w in words if re.fullmatch(r"20\d\d", w[4])]
+    rows = Counter(round(w[1]) for w in axis)
+    base = max(rows, key=lambda y: (rows[y], y))
+    axis = sorted((w for w in axis if abs(w[1] - base) < 3), key=lambda w: w[0])
+    years = [int(w[4]) for w in axis]
+    if years != list(range(years[0], years[-1] + 1)):
+        raise StructureChanged(f"ROE : axe des exercices incomplet : {years}")
+    left = axis[0][0] - (axis[1][0] - axis[0][0]) / 2
+    right = axis[-1][2] + (axis[-1][0] - axis[-2][0]) / 2
+    labels = sorted((((w[0] + w[2]) / 2, _dec(m.group(1))) for w in words
+                     if (m := re.fullmatch(r"(\d+(?:,\d)?)%", w[4]))
+                     and w[1] < base and left < (w[0] + w[2]) / 2 < right), key=lambda t: t[0])
+    if len(labels) != len(years):
+        raise StructureChanged(f"ROE : {len(labels)} étiquettes pour {len(years)} exercices")
+    res = {y: v for y, (_, v) in zip(years, labels, strict=True)}
+    m = re.search(r"\(ROE\).{0,120}?de (\d+,\d) % en (20\d\d) à (\d+,\d) % en (20\d\d)", _text(content, pages, idx))
+    if not m or res.get(int(m.group(2))) != _dec(m.group(1)) or res.get(int(m.group(4))) != _dec(m.group(3)):
+        raise StructureChanged("ROE : le graphique ne correspond pas aux valeurs citées dans le texte")
+    return idx + 1, res
+
+
+def parse_placements(content: bytes, pages: list[str]) -> tuple[int, dict[int, tuple[int, int]]]:
+    """Valeur de réalisation et valeur d'inventaire des placements (millions de dirhams). Deux étiquettes par
+    exercice (la plus grande : réalisation) ; contrôle : début et fin égaux au texte, et réalisation − inventaire
+    égale aux plus-values latentes citées."""
+    idx = _page(pages, r"Placements des assureurs")
+    words = bbox_words(content, idx + 1)
+    first, last = _years(words)
+    out: dict[int, tuple[int, int]] = {}
+    for y, vals in chart_by_year(words, first, last).items():
+        v = sorted((x for _, x in vals), reverse=True)
+        if len(v) < 2:
+            raise StructureChanged(f"placements {y} : {len(v)} étiquette(s)")
+        out[y] = (v[0], v[1])
+    t = _text(content, pages, idx)
+    pv = re.search(rf"plus-values latentes, qui atteignent {_MDS} de dirhams en (20\d\d), "
+                   rf"contre {_MDS} de dirhams en (20\d\d)", t)
+    vr = re.search(rf"valeur de réalisation des placements est passée de {_MDS} de dirhams en 20\d\d à {_MDS}", t)
+    vi = re.search(rf"valeur d.inventaire a évolué de {_MDS} à {_MDS}", t)
+    if not (pv and vr and vi):
+        raise StructureChanged("placements : valeurs citées absentes du texte")
+    ok = (_near(out[first][0], vr.group(1)) and _near(out[last][0], vr.group(2)) and _near(out[first][1], vi.group(1))
+          and _near(out[last][1], vi.group(2)))
+    for mds, y in ((pv.group(1), int(pv.group(2))), (pv.group(3), int(pv.group(4)))):
+        ok = ok and y in out and _near(out[y][0] - out[y][1], mds)
+    if not ok:
+        raise StructureChanged("placements : le graphique ne correspond pas aux valeurs citées dans le texte")
+    return idx + 1, out
+
+
+def parse_rendement(content: bytes, pages: list[str]) -> tuple[int, dict[int, tuple[int, int]]]:
+    """Placements affectés et produits nets des placements (millions de dirhams) ; contrôle : le rendement qu'on en
+    tire (produits / placements) retrouve, au dixième, chaque taux cité dans le texte."""
+    idx = _page(pages, r"PERFORMANCE DES PLACEMENTS")
+    words = bbox_words(content, idx + 1)
+    first, last = _years(words)
+    out: dict[int, tuple[int, int]] = {}
+    for y, vals in chart_by_year(words, first, last).items():
+        v = sorted((x for _, x in vals), reverse=True)
+        if len(v) != 2:
+            raise StructureChanged(f"rendement des placements {y} : {len(v)} étiquette(s) au lieu de deux")
+        out[y] = (v[0], v[1])
+    t = _text(content, pages, idx)
+    cited = {int(y): _dec(r) for r, y in re.findall(r"(\d+,\d) % en (20\d\d)", t)}
+    cited.update({int(y): _dec(r) for y, r in re.findall(r"en (20\d\d) \((\d+,\d) %\)", t)})
+    if len(cited) < 2:
+        raise StructureChanged("rendement des placements : taux absents du texte")
+    for y, r in cited.items():
+        if y not in out or (Decimal(out[y][1]) / out[y][0] * 100).quantize(Decimal("0.1")) != r:
+            raise StructureChanged(f"rendement des placements {y} : {r} % cité, autre valeur sur le graphique")
+    return idx + 1, out
+
+
+def parse_prestations(content: bytes, pages: list[str]) -> tuple[int, dict[int, tuple[int, int, int]]]:
+    """Prestations payées (millions de dirhams) : total, non-vie, vie. Gardé si vie + non-vie = total (±2) ; la plus
+    grande des deux parts est la non-vie, « majoritaire sur l'ensemble de la période » selon le texte."""
+    idx = _page(pages, r"VOLUTION DES PRESTATIONS PAY")
+    t = _text(content, pages, idx)
+    if not re.search(r"prestations Non-vie demeurent majoritaires sur l.ensemble de la période", t):
+        raise StructureChanged("prestations : la phrase qui distingue vie et non-vie a changé")
+    words = bbox_words(content, idx + 1)
+    first, last = _years(words)
+    out: dict[int, tuple[int, int, int]] = {}
+    # barres côte à côte : étiquettes décalées par rapport à l'exercice, le contrôle de somme écarte les erreurs
+    for y, vals in chart_by_year(words, first, last, tol=0.75).items():
+        v = sorted(x for _, x in vals)
+        found = next(((tot, a, b) for tot in v for a in v for b in v if a != tot and b != tot and a > b
+                      and abs(a + b - tot) <= 2), None)
+        if found:
+            out[y] = found
+    if len(out) < 3:
+        raise StructureChanged("prestations : moins de trois exercices où vie + non-vie = total")
+    m = re.search(rf"passées de {_MDS} de dirhams en (20\d\d)", t)
+    if not m or int(m.group(2)) not in out or not _near(out[int(m.group(2))][0], m.group(1)):
+        raise StructureChanged("prestations : le premier exercice ne correspond pas au texte")
+    return idx + 1, out
+
+
+def parse_operateurs(pages: list[str]) -> tuple[int, dict[int, int]]:
+    """Nombre d'entreprises d'assurances et de réassurance : ligne des exercices puis ligne des effectifs."""
+    idx = _page(pages, r"VOLUTION DU NOMBRE D.OP[ÉE]RATEURS")
+    lines = pages[idx].splitlines()
+    for k, line in enumerate(lines):
+        years = [int(y) for y in re.findall(r"\b20\d\d\b", line)]
+        if len(years) < 5 or not re.fullmatch(r"[\s\d]+", line):
+            continue
+        for nxt in lines[k + 1:k + 15]:
+            nums = re.findall(r"\b\d{1,3}\b", nxt)
+            if len(nums) == len(years) and re.fullmatch(r"[\s\d]+", nxt):
+                out = dict(zip(years, (int(n) for n in nums), strict=True))
+                m = re.search(r"compte (\d+) entreprises en (20\d\d), contre (\d+) en (20\d\d)",
+                              " ".join(pages[idx].split()))
+                if not m or out.get(int(m.group(2))) != int(m.group(1)) or out.get(int(m.group(4))) != int(m.group(3)):
+                    raise StructureChanged("opérateurs : la série ne correspond pas aux nombres cités dans le texte")
+                return idx + 1, out
+    raise StructureChanged("série du nombre d'opérateurs introuvable")
+
+
+def _digits(s: str) -> int:
+    return int(re.sub(r"\D", "", s))
+
+
+def parse_distribution(content: bytes, pages: list[str]) -> tuple[int, int, dict[str, int]]:
+    """Réseau de distribution cité dans le texte : agents, courtiers, bureaux de gestion directe, banques."""
+    idx = _page(pages, r"r[ée]seau traditionnel")
+    flat = prose(content, idx + 1)
+    m = re.search(r"À fin (20\d\d), il comprend ([\d  ]+) agents d.assurances, ([\d  ]+) courtiers "
+                  r"et ([\d  ]+) bureaux de gestion directe", flat)
+    b = re.search(r"repose sur (\d+) banques", flat)
+    if not m or not b:
+        raise StructureChanged("réseau de distribution absent du texte")
+    return idx + 1, int(m.group(1)), {"agents": _digits(m.group(2)), "courtiers": _digits(m.group(3)),
+                                      "bgd": _digits(m.group(4)),
+                                      "banques": int(b.group(1))}
+
+
+__all__ = [
+    "SINGLE",
+    "Branches",
+    "Societes",
+    "StructureChanged",
+    "concentration",
+    "discover",
+    "layout_pages",
+    "parse_branches",
+    "parse_densite",
+    "parse_distribution",
+    "parse_micro",
+    "parse_operateurs",
+    "parse_penetration",
+    "parse_placements",
+    "parse_prestations",
+    "parse_rendement",
+    "parse_roe",
+    "parse_single",
+    "parse_societes",
+    "parse_takaful",
+]

@@ -44,7 +44,9 @@ def build_maroc(store: Store) -> dict[str, Any]:
         elif ind == "primes_societe_total":
             societes_total[y] = Decimal(r["valeur"])
         else:
-            s = series.setdefault(ind, {"unite": r["unite"], "valeurs": {}, "non_controles": []})
+            key = f"{ind}_{r['cle']}" if r["cle"] else ind
+            sources.setdefault(key, {"url": r["url"], "page": r["page"], "unite": r["unite"]})
+            s = series.setdefault(key, {"unite": r["unite"], "valeurs": {}, "non_controles": []})
             s["valeurs"][str(y)] = _num(r["valeur"])
             if not r["controle"]:
                 s["non_controles"].append(y)

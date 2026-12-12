@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-11T22:34:40Z",
+ "genere_le": "2026-12-12T00:12:45Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -35,13 +35,13 @@
   },
   {
    "nom": "maroc.json",
-   "octets": 10296,
-   "sha256": "544c1e35e0a781b30d5f321fa4ebf3385971eb898b80c93330f29de65f7334f9"
+   "octets": 17343,
+   "sha256": "09be60ab58b540318aa6e5bd606850bd792c9f46dc347fc90878bdec56b972c5"
   },
   {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "c6d79c00aa8617e85d06172549d0a492199342327d5e8a1d2d26b1eeccd84e11"
+   "sha256": "401bfba50bc6e2d1fc2cdbf86dd79aab034b8abbfdfccc6843f58b4c10391042"
   },
   {
    "nom": "news.json",
@@ -71,12 +71,12 @@
   {
    "nom": "reglementation.json",
    "octets": 262176,
-   "sha256": "90c06ac9e4cb055393dfa011e0d41712b03b41796802e90aea5832a45bb5201d"
+   "sha256": "fbc5c51646dd04441c5d4573f708d400c17a8910835ae0a5044f0d3c72524bf2"
   },
   {
    "nom": "sources.json",
-   "octets": 23736,
-   "sha256": "6468c6ed738778065165162aeba4a92ea607a2a1d768b62ddcee8dc28c3d5307"
+   "octets": 23797,
+   "sha256": "ec6171a30807121a3e8931fd91fb58f8bcf47b2d93168fab3538c02e30cb3874"
   }
  ]
 }

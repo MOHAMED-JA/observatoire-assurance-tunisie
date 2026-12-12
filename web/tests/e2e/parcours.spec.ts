@@ -1303,6 +1303,13 @@ test("Tunisie et Maroc : chiffres de l'ACAPS repris tels quels, sources et docum
   await expect(page.getByTestId("maroc-micro-tn")).toContainText("non disponible");
   await expect(page.getByTestId("maroc-docs").locator("li")).toHaveCount(maroc.documents.length);
   await expect(page.getByTestId("maroc-penetration").getByRole("link", { name: /ACAPS/ })).toHaveAttribute("href", /acaps\.ma/);
+  if (maroc.series.roe) {
+    for (const id of ["roe", "rendement", "operateurs", "distribution", "solidite", "placements", "prestations"]) await expect(page.getByTestId(`maroc-${id}`)).toBeVisible();
+    const agents = maroc.series.distribution_agents.valeurs;
+    const ay = Object.keys(agents).sort().at(-1)!;
+    await expect(page.getByTestId("maroc-dist-ma-agents")).toHaveText(`${new Intl.NumberFormat("fr-FR").format(agents[ay]!)} (${ay})`);
+    await expect(page.getByTestId("maroc-dist-tn-courtiers")).toHaveText("non disponible");
+  }
   await axe(page);
   await page.goto("/ar/maroc/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("تونس والمغرب");
