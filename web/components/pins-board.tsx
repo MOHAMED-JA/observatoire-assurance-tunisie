@@ -10,14 +10,11 @@ import { fmtRatio } from "@/lib/analysis";
 import { fmtDate, fmtNumber, type Locale } from "@/lib/format";
 import { getPinsDict } from "@/lib/i18n-pins";
 import { fill } from "@/lib/i18n-plus";
+import type { CompanySummary, ExportContext } from "@/lib/selection-export";
+import { SelectionExport } from "./selection-export-panel";
 import { addPin, mergePins, movePin, pinKey, PINS_MAX, removePin, writePins, type Pin } from "@/lib/pins";
 
-export interface CompanySummary {
-  id: number; nom: string; cle: string; logo: string | null; type: string | null; cotee: boolean | null;
-  annee: number | null; primes: number | null; part: number | null; rang: number | null; n: number | null;
-  croissance: number | null; trend: [number, number][];
-  exercice: number | null; roe: string | null; combine: string | null;
-}
+export type { CompanySummary } from "@/lib/selection-export";
 
 function Sparkline({ points, label }: { points: [number, number][]; label: string }) {
   if (points.length < 2) return null;
@@ -48,7 +45,7 @@ function Order({ k, d, pins, first, last }: { k: string; d: ReturnType<typeof ge
   );
 }
 
-export function PinsBoard({ locale, companies }: { locale: Locale; companies: CompanySummary[] }) {
+export function PinsBoard({ locale, companies, context }: { locale: Locale; companies: CompanySummary[]; context: ExportContext }) {
   const d = getPinsDict(locale);
   const pins = usePins();
   const [ready, setReady] = useState(false);
@@ -113,7 +110,7 @@ export function PinsBoard({ locale, companies }: { locale: Locale; companies: Co
             onClick={() => { if (window.confirm(d.clearConfirm)) writePins([]); }}><Trash2 size={14} aria-hidden />{d.clear}</Button>
         </div>
         {/* place réservée : le message n'apparaît ni ne disparaît en décalant les cartes */}
-        <p role="status" aria-live="polite" className="min-h-5 w-full text-sm text-accent">{note}</p>
+        <p role="status" aria-live="polite" className="min-h-5 w-full text-sm text-accent" data-testid="pins-status">{note}</p>
       </div>
 
       {pins.length === 0 && (
@@ -196,6 +193,8 @@ export function PinsBoard({ locale, companies }: { locale: Locale; companies: Co
           </ul>
         </section>
       )}
+
+      {companyPins.length > 0 && <SelectionExport locale={locale} companies={companyPins.map((p) => byId.get(p.id)!)} context={context} />}
 
       <p className="text-xs text-ink-2">{d.local}</p>
     </div>

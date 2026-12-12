@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test as base, type Page } from "@playwright/test";
 import { load } from "./data";
+import { readFileSync } from "node:fs";
 
 type Rates = Record<string, { derniere: { valeur: string } | null }>;
 type Companies = { id: number; nom: string; cle: string; type: string | null; cotee: boolean | null;
@@ -1539,7 +1540,7 @@ test("mon tableau de bord : épingler une société et une vue, réordonner, exp
   expect(download.suggestedFilename()).toMatch(/^mon-tableau-de-bord-\d{4}-\d{2}-\d{2}\.json$/);
   await page.getByTestId("pin-import").setInputFiles({ name: "pins.json", mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify({ pins: [{ kind: "company", id: star.id, at: "2026-01-01T00:00:00Z" }, { kind: "view", path: "marche/", title: "Marché", at: "2026-01-01T00:00:00Z" }] })) });
-  await expect(page.getByRole("status")).toContainText("1 épingle(s) ajoutée(s).");
+  await expect(page.getByTestId("pins-status")).toContainText("1 épingle(s) ajoutée(s).");
   await expect(page.getByTestId("pin-view-row")).toHaveCount(2);
 
   // retrait
@@ -1566,4 +1567,40 @@ test("phrase de tendance sous les graphiques : calculée sur les points tracés,
   await expect(page.getByTestId("chart-trend").first()).toContainText(/\d{2}\/\d{2}\/\d{4}/);
   await page.goto("/ar/marche/");
   await expect(page.getByTestId("chart-trend").first()).toContainText("الاتجاه");
+});
+
+test("export PowerPoint / Excel de la sélection : sociétés cochées seulement, chiffres publiés et sources", async ({ page }) => {
+  const list = load<Companies>("companies.json");
+  const star = list.find((c) => c.cle === "STAR")!;
+  const other = list.find((c) => c.id !== star.id && c.type !== "reassurance")!;
+  await page.addInitScript(([a, b]) => {
+    if (!localStorage.getItem("oat-pins")) localStorage.setItem("oat-pins", JSON.stringify([
+      { kind: "company", id: a, at: "2026-01-01T00:00:00Z" }, { kind: "company", id: b, at: "2026-01-01T00:00:00Z" }]));
+  }, [star.id, other.id]);
+  await page.goto("/fr/mon-tableau/");
+  const panel = page.getByTestId("selection-export");
+  await expect(panel).toBeVisible();
+  await expect(panel.getByTestId("sel-company")).toHaveCount(2);
+  await panel.getByLabel(other.nom).uncheck();
+
+  const JSZip = (await import("jszip")).default;
+  const [pptx] = await Promise.all([page.waitForEvent("download"), panel.getByTestId("sel-pptx").click()]);
+  expect(pptx.suggestedFilename()).toMatch(/^selection-observatoire-assurance-fr-\d{4}-\d{2}-\d{2}\.pptx$/);
+  const deck = await JSZip.loadAsync(readFileSync((await pptx.path())!));
+  const slides = Object.keys(deck.files).filter((f) => /^ppt\/slides\/slide\d+\.xml$/.test(f));
+  expect(slides.length).toBeGreaterThanOrEqual(4);
+  const xml = (await Promise.all(slides.map((f) => deck.file(f)!.async("string")))).join("");
+  expect(xml).toContain(star.nom);
+  expect(xml).not.toContain(other.nom);
+  expect(xml).toContain("FTUSA");
+  expect(Object.keys(deck.files).some((f) => f.startsWith("ppt/charts/"))).toBe(true); // graphiques natifs, modifiables
+  await expect(panel.getByTestId("sel-status")).toContainText("téléchargé");
+
+  const [xlsx] = await Promise.all([page.waitForEvent("download"), panel.getByTestId("sel-xlsx").click()]);
+  const book = await JSZip.loadAsync(readFileSync((await xlsx.path())!));
+  const wb = await book.file("xl/workbook.xml")!.async("string");
+  for (const name of ["Synthèse", "Primes par année", "Parts par année", "Ratios", "Sources"]) expect(wb).toContain(name);
+  const strings = await book.file("xl/sharedStrings.xml")!.async("string");
+  expect(strings).toContain(star.nom);
+  expect(strings).not.toContain(other.nom);
 });
