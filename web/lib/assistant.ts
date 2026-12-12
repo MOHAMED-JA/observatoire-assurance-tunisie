@@ -97,7 +97,7 @@ interface Hit { at: number[]; score: number }
 const STOP_IN_PHRASE = new Set(["de", "du", "des", "d", "la", "le", "les", "l", "a", "au", "en", "et", "sur", "par", "pour"]);
 
 /** Cherche une expression dans les mots (non consommés), en tolérant un mot intercalé et les mots vides. */
-function findPhrase(tokens: string[], used: boolean[], phrase: string[], fuzzy = true): Hit | null {
+export function findPhrase(tokens: string[], used: boolean[], phrase: string[], fuzzy = true): Hit | null {
   let best: Hit | null = null;
   for (let i = 0; i < tokens.length; i++) {
     if (used[i]) continue;

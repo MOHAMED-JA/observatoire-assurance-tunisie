@@ -50,6 +50,15 @@ const fr = {
     schema: "Tables disponibles",
     error: "Erreur",
     note: "Les tables sont reconstruites à chaque publication du site à partir des fichiers ouverts (/donnees/). Le moteur DuckDB-WASM (licence MIT) est servi par le site lui-même ; la requête s'exécute entièrement sur votre appareil.",
+
+    nlTitle: "Poser une question en langage courant",
+    nlLabel: "Votre question",
+    nlPlaceholder: "Ex. : primes de STAR depuis 2018",
+    nlGo: "Traduire en SQL et exécuter",
+    nlWorking: "Lecture de la question…",
+    nlUnderstood: "Compris ainsi",
+    nlTry: "Essayez",
+    nlSamples: ["primes de STAR depuis 2018", "les 5 sociétés avec le ROE le plus élevé", "sinistralité du secteur entre 2015 et 2024", "comparer COMAR et GAT résultat net 2023", "taux directeur depuis 2020"],
   },
   sim: {
     title: "Simulateur de scénarios",
@@ -143,6 +152,15 @@ const ar: Lot2Dict = {
     schema: "الجداول المتاحة",
     error: "خطأ",
     note: "تُعاد بناء الجداول عند كل نشر للموقع انطلاقًا من الملفات المفتوحة (/donnees/). يُقدَّم محرك DuckDB-WASM (رخصة MIT) من الموقع نفسه؛ ويُنفَّذ الاستعلام كليًا على جهازك.",
+
+    nlTitle: "اطرح سؤالًا بلغة عادية",
+    nlLabel: "سؤالك",
+    nlPlaceholder: "مثال: أقساط ستار منذ 2018",
+    nlGo: "ترجمة إلى SQL وتنفيذ",
+    nlWorking: "قراءة السؤال…",
+    nlUnderstood: "فُهم السؤال هكذا",
+    nlTry: "جرّب",
+    nlSamples: ["أقساط ستار منذ 2018", "أكبر 5 شركات حسب الأقساط", "نسبة الحوادث في القطاع", "مردودية الأموال الذاتية لكومار والقطاع", "نسبة الفائدة المديرية منذ 2020"],
   },
   sim: {
     title: "محاكي السيناريوهات",

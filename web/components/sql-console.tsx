@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Check, Database, Download, Play } from "lucide-react";
+import { Check, Database, Download, MessageSquareText, Play } from "lucide-react";
 import { toCsv } from "./data-table";
 import { type Locale } from "@/lib/format";
 import { fill } from "@/lib/i18n-plus";
 import { getLot2Dict } from "@/lib/i18n-lot2";
 import type { LongData } from "@/lib/long-data";
+import { coverageOf, NL_NOTE, questionToSql, type NlContext, type NlResult } from "@/lib/nl-sql";
 import type { Rate } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -60,6 +61,9 @@ export function SqlConsole({ locale }: { locale: Locale }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{ cols: string[]; rows: unknown[][] } | null>(null);
+  const nlCtx = useRef<NlContext | null>(null);
+  const [question, setQuestion] = useState("");
+  const [nl, setNl] = useState<NlResult | null>(null);
 
   const start = async () => {
     setState("loading");
@@ -71,10 +75,18 @@ export function SqlConsole({ locale }: { locale: Locale }) {
       const db = new duckdb.AsyncDuckDB(new duckdb.VoidLogger(), worker);
       await db.instantiate(`${origin}${BASE}/duckdb/duckdb-eh.wasm`);
       const conn = await db.connect();
-      const [vals, rates] = await Promise.all([
+      const [vals, rates, kb] = await Promise.all([
         fetch(`${BASE}/donnees/valeurs.json`).then((r) => r.json() as Promise<LongData>),
         fetch(`${BASE}/donnees/rates.json`).then((r) => r.json() as Promise<Record<string, Rate>>),
+        // noms et surnoms des sociétés (ceux de l'assistant) pour lire les questions ; facultatif
+        fetch(`${BASE}/donnees/assistant.json`).then((r) => r.json() as Promise<{ companies: NlContext["companies"] }>).catch(() => ({ companies: [] })),
       ]);
+      nlCtx.current = {
+        mesures: vals.mesures,
+        coverage: coverageOf(vals.lignes as [string, string, number, number | null][]),
+        companies: kb.companies ?? [],
+        rates: Object.values(rates).map((r) => ({ code: r.code, fr: r.libelle_fr, unite: r.unite })),
+      };
       const csv = (head: string[], rows: unknown[][]) => [head.join(","), ...rows.map((r) => r.map(csvCell).join(","))].join("\n");
       await db.registerFileText("valeurs.csv", csv(["mesure", "entite", "annee", "valeur"], vals.lignes));
       await db.registerFileText("mesures.csv", csv(["code", "famille", "libelle_fr", "libelle_ar", "unite", "source", "calcule"],
@@ -127,6 +139,13 @@ export function SqlConsole({ locale }: { locale: Locale }) {
     }
   };
 
+  const ask = (text: string = question) => {
+    if (!nlCtx.current) return;
+    const res = questionToSql(text, nlCtx.current, locale === "ar" ? "ar" : "fr");
+    setNl(res);
+    if (res.ok) { setSql(res.sql); void run(res.sql); }
+  };
+
   const exportParquet = async () => {
     if (!result) return;
     try {
@@ -158,6 +177,35 @@ export function SqlConsole({ locale }: { locale: Locale }) {
           {tables.map((x) => <li key={x.name}><b>{x.name}</b> ({x.n}) : {x.cols.join(", ")}</li>)}
         </ul>
       </details>
+      <form className="rounded-xl border border-line p-3" data-testid="nl-form"
+        onSubmit={(e) => { e.preventDefault(); ask(); }}>
+        <label htmlFor="nl-q" className="flex items-center gap-2 text-sm font-medium">
+          <MessageSquareText size={16} aria-hidden />{t.nlTitle}
+        </label>
+        <div className="mt-2 flex flex-col gap-2 sm:flex-row">
+          <input id="nl-q" type="text" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t.nlPlaceholder}
+            aria-label={t.nlLabel} data-testid="nl-input" dir="auto"
+            className="h-11 w-full min-w-0 rounded-xl border border-line bg-surface px-3 sm:flex-1 text-sm outline-none placeholder:text-ink-2 hover:border-accent focus-visible:border-accent" />
+          <button type="submit" disabled={busy || !question.trim()} data-testid="nl-go"
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-4 text-sm font-medium text-accent-ink disabled:opacity-60 cursor-pointer">
+            <Play size={14} aria-hidden />{t.nlGo}
+          </button>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+          <span className="text-ink-2">{t.nlTry} :</span>
+          {t.nlSamples.map((s) => (
+            <button key={s} type="button" onClick={() => { setQuestion(s); ask(s); }} data-testid="nl-sample"
+              className="rounded-full border border-line px-3 py-1 hover:border-accent cursor-pointer" dir="auto">{s}</button>
+          ))}
+        </div>
+        {nl && (
+          <p role="status" aria-live="polite" data-testid={nl.ok ? "nl-explain" : "nl-fail"}
+            className={cn("mt-3 text-sm", nl.ok ? "text-ink" : "text-[var(--critical)]")}>
+            {nl.ok && <b>{t.nlUnderstood} : </b>}{nl.explain}
+          </p>
+        )}
+        <p className="mt-2 text-xs text-ink-2">{NL_NOTE[locale === "ar" ? "ar" : "fr"]}</p>
+      </form>
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span className="text-ink-2">{t.examples} :</span>
         {Object.keys(SQL_EXAMPLES).map((k) => (

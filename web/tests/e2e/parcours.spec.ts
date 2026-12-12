@@ -1078,6 +1078,64 @@ test("graphique intégrable : page nue pour iframe, code à copier", async ({ pa
   expect(errors).toEqual([]);
 });
 
+test("questions en langage courant traduites en SQL et exécutées (FR et AR)", async ({ page }) => {
+  test.setTimeout(180_000);
+  const errors = collectErrors(page);
+  const check = async (question: string, code: RegExp) => {
+    await page.getByTestId("nl-input").fill(question);
+    await page.getByTestId("nl-go").click();
+    await expect(page.getByTestId("nl-explain")).toBeVisible();
+    await expect(page.getByTestId("sql-input")).toHaveValue(code);
+    await expect(page.getByTestId("sql-run")).toBeEnabled();
+    await expect(page.getByTestId("sql-error")).toHaveCount(0);
+    await expect(page.getByTestId("sql-count")).toHaveText(/^[1-9]\d* ligne|^[1-9]\d* سطر|lignes affichées|سطر معروض/);
+  };
+  await page.goto("/fr/sql/");
+  await page.getByTestId("sql-start").click();
+  await expect(page.getByTestId("sql-ready")).toContainText("valeurs", { timeout: 90_000 });
+  await check("primes de STAR depuis 2018", /'ftusa\.primes' AND v\.entite IN \('c5'\)/);
+  await expect(page.getByTestId("nl-explain")).toContainText("STAR");
+  await expect(page.getByTestId("sql-result").locator("tbody tr").first()).toContainText("STAR");
+  await check("les 5 sociétés avec le ROE le plus élevé", /LIMIT 5;/);
+  await expect(page.getByTestId("sql-count")).toContainText("5 ligne");
+  await check("ratio combiné le plus faible en 2023", /ORDER BY v\.valeur ASC/);
+  await check("sinistralité du secteur entre 2015 et 2024", /entite = 'secteur'/);
+  await check("ROE moyen par année", /avg\(v\.valeur\)/);
+  await check("comparer COMAR et GAT résultat net 2023", /'poste\.RN'/);
+  // GAT n'a pas de résultat net lu au CMF : l'explication le dit
+  await expect(page.getByTestId("nl-explain")).toContainText("aucune valeur publiée pour GAT");
+  await check("indemnisations auto du marché", /entite = 'marche'/);
+  await check("primes cédées de la STAR", /activite\.primes_cedees\.total/);
+  await check("taux directeur depuis 2020", /FROM taux/);
+  await expect(page.getByTestId("sql-result").locator("tbody tr").first()).toContainText(/20\d\d-\d\d-\d\d/);
+  // chaque question proposée fonctionne
+  for (const b of await page.getByTestId("nl-sample").all()) {
+    await b.click();
+    await expect(page.getByTestId("nl-explain")).toBeVisible();
+    await expect(page.getByTestId("sql-run")).toBeEnabled();
+    await expect(page.getByTestId("sql-error")).toHaveCount(0);
+  }
+  // une question sans indicateur : réponse franche, la requête en cours n'est pas remplacée
+  const before = await page.getByTestId("sql-input").inputValue();
+  await page.getByTestId("nl-input").fill("bonjour");
+  await page.getByTestId("nl-go").click();
+  await expect(page.getByTestId("nl-fail")).toContainText("pas reconnu d'indicateur");
+  await expect(page.getByTestId("sql-input")).toHaveValue(before);
+
+  await page.goto("/ar/sql/");
+  await page.getByTestId("sql-start").click();
+  await expect(page.getByTestId("sql-ready")).toBeVisible({ timeout: 90_000 });
+  await check("أقساط ستار منذ 2018", /'ftusa\.primes' AND v\.entite IN \('c5'\)/);
+  await expect(page.getByTestId("nl-explain")).toContainText("السنوات المالية منذ");
+  for (const b of await page.getByTestId("nl-sample").all()) {
+    await b.click();
+    await expect(page.getByTestId("nl-explain")).toBeVisible();
+    await expect(page.getByTestId("sql-run")).toBeEnabled();
+    await expect(page.getByTestId("sql-error")).toHaveCount(0);
+  }
+  expect(errors).toEqual([]);
+});
+
 test("SQL dans le navigateur : moteur DuckDB servi par le site, requête et export", async ({ page }) => {
   test.setTimeout(120_000);
   const errors = collectErrors(page);

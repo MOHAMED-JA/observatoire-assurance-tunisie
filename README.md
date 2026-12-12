@@ -125,6 +125,12 @@ navigateur du visiteur.
 
 - **SQL dans le navigateur** (`/sql/`) : DuckDB-WASM (MIT) servi par le site lui-même, tables `valeurs`,
   `mesures`, `entites`, `taux` ; résultat téléchargeable en CSV ou en Parquet (écrit en JavaScript, sans serveur).
+- **Questions en langage courant → SQL** (`/sql/`, FR/AR) : « primes de STAR depuis 2018 », « les 5 sociétés
+  avec le ROE le plus élevé », « أقساط ستار منذ 2018 »… Un traducteur à règles (`lib/nl-sql.ts`, gratuit, sans
+  modèle ni serveur) reconnaît l'indicateur, les sociétés (noms et surnoms de l'assistant), les années, le
+  classement, la moyenne, le secteur ou le marché ; il écrit une requête lisible et modifiable dans la console,
+  l'exécute et dit comment la question a été comprise. Une question sans indicateur reconnu, ou une société
+  sans valeur publiée pour cet indicateur, est signalée telle quelle : rien n'est deviné.
 
 - **Simulateur de scénarios** (`/simulateur/`) : croissance des primes, inflation des sinistres, choc de
   sinistralité, variation du TMM et de sa répercussion, frais ; ratio combiné, rendement des placements et
