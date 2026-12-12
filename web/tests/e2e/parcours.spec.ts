@@ -1543,6 +1543,8 @@ test("mon tableau de bord : épingler une société et une vue, réordonner, exp
   await expect(page.getByTestId("pin-view-row")).toHaveCount(2);
 
   // retrait
+  // aucune carte ne dépasse la largeur de l'écran (téléphone compris)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   await page.getByTestId("pin-card").first().getByTestId("pin-remove").click();
   await expect(page.getByTestId("pin-card")).toHaveCount(1);
 

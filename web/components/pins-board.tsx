@@ -127,11 +127,11 @@ export function PinsBoard({ locale, companies }: { locale: Locale; companies: Co
       {companyPins.length > 0 && (
         <section>
           <h2 className="mb-3 font-display text-lg font-semibold">{fill(d.companies, { n: companyPins.length })}</h2>
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {companyPins.map((p, i) => {
               const c = byId.get(p.id)!;
               return (
-                <li key={pinKey(p)} className="pop-in flex flex-col rounded-2xl border border-line bg-surface p-4" data-testid="pin-card">
+                <li key={pinKey(p)} className="pop-in flex min-w-0 flex-col rounded-2xl border border-line bg-surface p-4" data-testid="pin-card">
                   <div className="flex items-start justify-between gap-2">
                     <Link href={`/${locale}/compagnies/${c.id}/`} className="flex min-w-0 items-center gap-3 hover:underline">
                       <CompanyLogo nom={c.nom} cle={c.cle} logo={c.logo} size="sm" />
@@ -139,7 +139,7 @@ export function PinsBoard({ locale, companies }: { locale: Locale; companies: Co
                     </Link>
                     <Order k={pinKey(p)} d={d} pins={pins} first={i === 0} last={i === companyPins.length - 1} />
                   </div>
-                  <dl className="mt-3 grid grid-cols-3 gap-x-3 gap-y-2 text-sm">
+                  <dl className="mt-3 grid grid-cols-3 gap-x-3 gap-y-2 text-sm [&_dd]:break-words [&_dt]:break-words">
                     <div><dt className="text-[11px] text-ink-2">{fill(d.primes, { y: c.annee ?? "" })}</dt>
                       <dd className="font-semibold tabular">{c.primes === null ? na : `${fmtNumber(c.primes, locale, 1)} MDT`}</dd></div>
                     <div><dt className="text-[11px] text-ink-2">{fill(d.share, { y: c.annee ?? "" })}</dt>
