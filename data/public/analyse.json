@@ -65,6 +65,16 @@
    "ar": "النتيجة غير الفنية",
    "definition": "Autres produits et charges non techniques, gains et pertes extraordinaires : PRNT2 − CHNT3 + PRNT4 − CHNT5."
   },
+  "DISP": {
+   "fr": "Disponibilités",
+   "ar": "السيولة المتاحة",
+   "definition": "Poste AC71 : avoirs en banque, CCP, chèques et caisse. Retenu s'il est positif et, quand le poste AC7 (autres éléments d'actif) est imprimé avec ses rubriques, s'il leur est cohérent."
+  },
+  "DCT": {
+   "fr": "Autres dettes",
+   "ar": "ديون أخرى",
+   "definition": "Poste PA6 : dettes nées d'opérations d'assurance directe et de réassurance, autres dettes (dépôts reçus, personnel, État et organismes sociaux, créditeurs divers). Retenu s'il est positif et égal à la somme de ses rubriques quand elles sont imprimées."
+  },
   "TREV": {
    "fr": "Total des revenus",
    "ar": "مجموع الإيرادات",
@@ -352,6 +362,36 @@
    "coef": "1"
   },
   {
+   "code": "liquidite",
+   "fr": "Liquidité immédiate (disponibilités / autres dettes)",
+   "ar": "السيولة الفورية (السيولة المتاحة / ديون أخرى)",
+   "cible": null,
+   "groupe": "liquidite",
+   "numerateur": [
+    "DISP"
+   ],
+   "moins": [],
+   "denominateur": [
+    "DCT"
+   ],
+   "coef": "1"
+  },
+  {
+   "code": "part_disp",
+   "fr": "Part des disponibilités dans le total du bilan",
+   "ar": "نسبة السيولة المتاحة من مجموع الموازنة",
+   "cible": null,
+   "groupe": "liquidite",
+   "numerateur": [
+    "DISP"
+   ],
+   "moins": [],
+   "denominateur": [
+    "TA"
+   ],
+   "coef": "1"
+  },
+  {
    "code": "croissance",
    "fr": "Taux de croissance des primes émises",
    "ar": "نسبة نمو الأقساط المصدرة",
@@ -524,7 +564,7 @@
      "annee": 2003,
      "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD3112_2003.pdf",
      "date_publication": "2003-12-31",
-     "date_collecte": "2026-12-11T08:34:21Z",
+     "date_collecte": "2026-12-12T18:52:08Z",
      "postes": {
       "TA": {
        "valeur": "129980659",
@@ -553,6 +593,14 @@
       "RT": {
        "valeur": "764673",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "4725617",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "14330238",
+       "page": 2
       }
      },
      "ratios": {
@@ -574,6 +622,8 @@
       "tms": null,
       "couverture": "1.0322",
       "autonomie": "0.2327",
+      "liquidite": "0.3298",
+      "part_disp": "0.0364",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -651,6 +701,14 @@
        "valeur": "0",
        "page": 4
       },
+      "DISP": {
+       "valeur": "4865578",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "15110841",
+       "page": 2
+      },
       "TREV": {
        "valeur": "43160033",
        "page": 3
@@ -675,6 +733,8 @@
       "tms": "3.4159",
       "couverture": "1.0752",
       "autonomie": "0.2363",
+      "liquidite": "0.3220",
+      "part_disp": "0.0350",
       "croissance": null,
       "taux_marge": "0.2943",
       "taux_primes": "0.5051",
@@ -780,6 +840,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": null,
       "croissance": "-0.8521",
       "taux_marge": "0.2878",
       "taux_primes": null,
@@ -834,6 +896,10 @@
       "PT": {
        "valeur": "131488023",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "2971898",
+       "page": 2
       }
      },
      "ratios": {
@@ -855,6 +921,8 @@
       "tms": null,
       "couverture": "1.1986",
       "autonomie": "0.2439",
+      "liquidite": null,
+      "part_disp": "0.0146",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -923,6 +991,14 @@
       "RPLAC": {
        "valeur": "6434768",
        "page": 4
+      },
+      "DISP": {
+       "valeur": "3854826",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "17489814",
+       "page": 3
       }
      },
      "ratios": {
@@ -944,6 +1020,8 @@
       "tms": null,
       "couverture": "1.2696",
       "autonomie": null,
+      "liquidite": "0.2204",
+      "part_disp": "0.0171",
       "croissance": null,
       "taux_marge": "0.4304",
       "taux_primes": "0.5626",
@@ -1032,6 +1110,14 @@
        "valeur": "115840",
        "page": 5
       },
+      "DISP": {
+       "valeur": "3428494",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "22736439",
+       "page": 2
+      },
       "TREV": {
        "valeur": "94262743",
        "page": 3
@@ -1060,6 +1146,8 @@
       "tms": "3.1877",
       "couverture": "1.3037",
       "autonomie": "0.2741",
+      "liquidite": "0.1508",
+      "part_disp": "0.0136",
       "croissance": "0.0651",
       "taux_marge": "0.1690",
       "taux_primes": "0.5511",
@@ -1149,6 +1237,14 @@
        "valeur": "141767",
        "page": 5
       },
+      "DISP": {
+       "valeur": "4993962",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "17962139",
+       "page": 2
+      },
       "TREV": {
        "valeur": "116264374",
        "page": 3
@@ -1173,6 +1269,8 @@
       "tms": "3.4961",
       "couverture": "1.2283",
       "autonomie": "0.2616",
+      "liquidite": "0.2780",
+      "part_disp": "0.0155",
       "croissance": null,
       "taux_marge": "0.2390",
       "taux_primes": "0.5019",
@@ -1254,6 +1352,14 @@
        "valeur": "0",
        "page": 5
       },
+      "DISP": {
+       "valeur": "5442957",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "21478336",
+       "page": 2
+      },
       "TREV": {
        "valeur": "119613879",
        "page": 3
@@ -1282,6 +1388,8 @@
       "tms": "3.6983",
       "couverture": "1.1231",
       "autonomie": "0.2209",
+      "liquidite": "0.2534",
+      "part_disp": "0.0137",
       "croissance": "0.0367",
       "taux_marge": "0.0775",
       "taux_primes": "0.4282",
@@ -1375,6 +1483,14 @@
        "valeur": "33676",
        "page": 6
       },
+      "DISP": {
+       "valeur": "4450276",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "26774372",
+       "page": 3
+      },
       "TREV": {
        "valeur": "123273006",
        "page": 4
@@ -1403,6 +1519,8 @@
       "tms": "3.7544",
       "couverture": "1.2457",
       "autonomie": "0.2420",
+      "liquidite": "0.1662",
+      "part_disp": "0.0116",
       "croissance": "0.0437",
       "taux_marge": "0.3265",
       "taux_primes": "0.4670",
@@ -1496,6 +1614,14 @@
        "valeur": "-2477394",
        "page": 4
       },
+      "DISP": {
+       "valeur": "8290105",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "28803714",
+       "page": 2
+      },
       "TREV": {
        "valeur": "41544992",
        "page": 3
@@ -1524,6 +1650,8 @@
       "tms": "18.4277",
       "couverture": "1.2486",
       "autonomie": "0.2382",
+      "liquidite": "0.2878",
+      "part_disp": "0.0200",
       "croissance": "-0.7843",
       "taux_marge": "0.0913",
       "taux_primes": "0.0942",
@@ -1617,6 +1745,14 @@
        "valeur": "215798",
        "page": 5
       },
+      "DISP": {
+       "valeur": "9244886",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "27575996",
+       "page": 2
+      },
       "TREV": {
        "valeur": "143260560",
        "page": 3
@@ -1645,6 +1781,8 @@
       "tms": "3.6897",
       "couverture": "1.2910",
       "autonomie": "0.2665",
+      "liquidite": "0.3353",
+      "part_disp": "0.0236",
       "croissance": "4.2714",
       "taux_marge": "-0.2165",
       "taux_primes": "0.5691",
@@ -1738,6 +1876,14 @@
        "valeur": "-2444826",
        "page": 6
       },
+      "DISP": {
+       "valeur": "9321666",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "41141432",
+       "page": 3
+      },
       "TREV": {
        "valeur": "152009611",
        "page": 4
@@ -1766,6 +1912,8 @@
       "tms": "3.6789",
       "couverture": "1.3223",
       "autonomie": "0.2607",
+      "liquidite": "0.2266",
+      "part_disp": "0.0220",
       "croissance": "0.0522",
       "taux_marge": "0.3572",
       "taux_primes": "0.5455",
@@ -1859,6 +2007,14 @@
        "valeur": "-3080899",
        "page": 6
       },
+      "DISP": {
+       "valeur": "8830742",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "38730216",
+       "page": 3
+      },
       "TREV": {
        "valeur": "166048336",
        "page": 4
@@ -1887,6 +2043,8 @@
       "tms": "3.4795",
       "couverture": "1.3050",
       "autonomie": "0.2581",
+      "liquidite": "0.2280",
+      "part_disp": "0.0195",
       "croissance": "0.1105",
       "taux_marge": "0.3588",
       "taux_primes": "0.5459",
@@ -1972,6 +2130,14 @@
        "valeur": "-2420778",
        "page": 6
       },
+      "DISP": {
+       "valeur": "7780124",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "41111551",
+       "page": 3
+      },
       "TREV": {
        "valeur": "178887128",
        "page": 4
@@ -2000,6 +2166,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.2398",
+      "liquidite": "0.1892",
+      "part_disp": "0.0151",
       "croissance": "0.0670",
       "taux_marge": "0.2079",
       "taux_primes": "0.4873",
@@ -2083,6 +2251,14 @@
        "valeur": "-4624013",
        "page": 6
       },
+      "DISP": {
+       "valeur": "13786929",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "43723906",
+       "page": 3
+      },
       "TREV": {
        "valeur": "237559792",
        "page": 4
@@ -2111,6 +2287,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.2733",
+      "liquidite": "0.3153",
+      "part_disp": "0.0230",
       "croissance": "0.0840",
       "taux_marge": "0.2741",
       "taux_primes": "0.4730",
@@ -2194,6 +2372,14 @@
        "valeur": "-6762440",
        "page": 6
       },
+      "DISP": {
+       "valeur": "19252720",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "49804369",
+       "page": 3
+      },
       "TREV": {
        "valeur": "216214855",
        "page": 4
@@ -2222,6 +2408,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.2431",
+      "liquidite": "0.3866",
+      "part_disp": "0.0305",
       "croissance": "0.0357",
       "taux_marge": "0.3202",
       "taux_primes": "0.4498",
@@ -2305,6 +2493,14 @@
        "valeur": "4714861",
        "page": 6
       },
+      "DISP": {
+       "valeur": "18709763",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "38194247",
+       "page": 3
+      },
       "TREV": {
        "valeur": "234591743",
        "page": 4
@@ -2333,6 +2529,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.2295",
+      "liquidite": "0.4899",
+      "part_disp": "0.0272",
       "croissance": "0.0743",
       "taux_marge": "0.2150",
       "taux_primes": "0.4156",
@@ -2416,6 +2614,14 @@
        "valeur": "1071008",
        "page": 6
       },
+      "DISP": {
+       "valeur": "15358197",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "51843873",
+       "page": 3
+      },
       "TREV": {
        "valeur": "279778247",
        "page": 4
@@ -2444,6 +2650,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.2066",
+      "liquidite": "0.2962",
+      "part_disp": "0.0201",
       "croissance": "0.2606",
       "taux_marge": "0.2299",
       "taux_primes": "0.4513",
@@ -2527,6 +2735,14 @@
        "valeur": "-6834185",
        "page": 6
       },
+      "DISP": {
+       "valeur": "16928074",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "64835974",
+       "page": 3
+      },
       "TREV": {
        "valeur": "302472789",
        "page": 4
@@ -2555,6 +2771,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.1951",
+      "liquidite": "0.2611",
+      "part_disp": "0.0196",
       "croissance": "0.0122",
       "taux_marge": "0.2744",
       "taux_primes": "0.4045",
@@ -2646,6 +2864,14 @@
        "valeur": "-4741987",
        "page": 6
       },
+      "DISP": {
+       "valeur": "19144719",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "64203700",
+       "page": 3
+      },
       "TREV": {
        "valeur": "313746628",
        "page": 4
@@ -2674,6 +2900,8 @@
       "tms": "2.9697",
       "couverture": "1.2017",
       "autonomie": "0.2254",
+      "liquidite": "0.2982",
+      "part_disp": "0.0234",
       "croissance": "0.0607",
       "taux_marge": "-0.4953",
       "taux_primes": "0.4818",
@@ -2767,6 +2995,14 @@
        "valeur": "-1922151",
        "page": 6
       },
+      "DISP": {
+       "valeur": "21808324",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "66061668",
+       "page": 3
+      },
       "TREV": {
        "valeur": "341912862",
        "page": 4
@@ -2795,6 +3031,8 @@
       "tms": "2.9366",
       "couverture": "1.2110",
       "autonomie": "0.2317",
+      "liquidite": "0.3301",
+      "part_disp": "0.0248",
       "croissance": "0.0959",
       "taux_marge": "0.2518",
       "taux_primes": "0.4852",
@@ -2894,6 +3132,14 @@
        "valeur": "-28436.904",
        "page": 5
       },
+      "DISP": {
+       "valeur": "10286291.781",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "30252683.411",
+       "page": 3
+      },
       "TREV": {
        "valeur": "132213265.886",
        "page": 4
@@ -2918,6 +3164,8 @@
       "tms": "2.2717",
       "couverture": "1.1670",
       "autonomie": "0.2328",
+      "liquidite": "0.3400",
+      "part_disp": "0.0385",
       "croissance": null,
       "taux_marge": "0.4536",
       "taux_primes": "0.7727",
@@ -2999,6 +3247,14 @@
        "valeur": "67430.650",
        "page": 5
       },
+      "DISP": {
+       "valeur": "23106840.319",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "39998794.577",
+       "page": 3
+      },
       "TREV": {
        "valeur": "173304675.041",
        "page": 4
@@ -3023,6 +3279,8 @@
       "tms": "2.1113",
       "couverture": "1.0989",
       "autonomie": "0.2222",
+      "liquidite": "0.5777",
+      "part_disp": "0.0661",
       "croissance": null,
       "taux_marge": "0.2702",
       "taux_primes": "0.7766",
@@ -3104,6 +3362,14 @@
        "valeur": "-1916780",
        "page": 5
       },
+      "DISP": {
+       "valeur": "22270276",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "47764599",
+       "page": 3
+      },
       "TREV": {
        "valeur": "208648600",
        "page": 4
@@ -3128,6 +3394,8 @@
       "tms": "2.1457",
       "couverture": "1.0873",
       "autonomie": "0.2273",
+      "liquidite": "0.4663",
+      "part_disp": "0.0513",
       "croissance": null,
       "taux_marge": "0.3174",
       "taux_primes": "0.7267",
@@ -3209,6 +3477,14 @@
        "valeur": "-233667",
        "page": 5
       },
+      "DISP": {
+       "valeur": "16365411",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "39945614",
+       "page": 3
+      },
       "TREV": {
        "valeur": "224821631",
        "page": 4
@@ -3237,6 +3513,8 @@
       "tms": "2.2200",
       "couverture": "1.2216",
       "autonomie": "0.2628",
+      "liquidite": "0.4097",
+      "part_disp": "0.0382",
       "croissance": "0.0901",
       "taux_marge": "0.4272",
       "taux_primes": "0.8320",
@@ -3330,6 +3608,14 @@
        "valeur": "-183226",
        "page": 5
       },
+      "DISP": {
+       "valeur": "3315478",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "55120352",
+       "page": 3
+      },
       "TREV": {
        "valeur": "252159290",
        "page": 4
@@ -3358,6 +3644,8 @@
       "tms": "2.2609",
       "couverture": "1.3091",
       "autonomie": "0.2811",
+      "liquidite": "0.0601",
+      "part_disp": "0.0074",
       "croissance": "0.1163",
       "taux_marge": "0.4245",
       "taux_primes": "0.9413",
@@ -3451,6 +3739,14 @@
        "valeur": "-534308",
        "page": 5
       },
+      "DISP": {
+       "valeur": "6397916",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "67277891",
+       "page": 3
+      },
       "TREV": {
        "valeur": "278561117",
        "page": 4
@@ -3479,6 +3775,8 @@
       "tms": "2.2964",
       "couverture": "1.2920",
       "autonomie": "0.2820",
+      "liquidite": "0.0951",
+      "part_disp": "0.0126",
       "croissance": "0.1058",
       "taux_marge": "0.3300",
       "taux_primes": "0.9423",
@@ -3572,6 +3870,14 @@
        "valeur": "-745308",
        "page": 5
       },
+      "DISP": {
+       "valeur": "3930377",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "89600774",
+       "page": 3
+      },
       "TREV": {
        "valeur": "300288871",
        "page": 4
@@ -3600,6 +3906,8 @@
       "tms": "2.3950",
       "couverture": "1.4248",
       "autonomie": "0.2961",
+      "liquidite": "0.0439",
+      "part_disp": "0.0074",
       "croissance": "0.0746",
       "taux_marge": "0.3507",
       "taux_primes": "1.0434",
@@ -3693,6 +4001,14 @@
        "valeur": "-6659971",
        "page": 5
       },
+      "DISP": {
+       "valeur": "9504661",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "103586825",
+       "page": 3
+      },
       "TREV": {
        "valeur": "328118279",
        "page": 4
@@ -3721,6 +4037,8 @@
       "tms": "2.4210",
       "couverture": "1.4844",
       "autonomie": "0.2970",
+      "liquidite": "0.0918",
+      "part_disp": "0.0166",
       "croissance": "0.0946",
       "taux_marge": "0.3545",
       "taux_primes": "1.0994",
@@ -3779,6 +4097,10 @@
       "PLAC": {
        "valeur": "81465639",
        "page": 1
+      },
+      "DISP": {
+       "valeur": "6980380",
+       "page": 1
       }
      },
      "ratios": {
@@ -3800,6 +4122,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": "0.0387",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -3834,6 +4158,10 @@
       "PLAC": {
        "valeur": "92100484",
        "page": 1
+      },
+      "DISP": {
+       "valeur": "9777190",
+       "page": 1
       }
      },
      "ratios": {
@@ -3855,6 +4183,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": "0.0459",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -3897,6 +4227,14 @@
       "PT": {
        "valeur": "93226606",
        "page": 2
+      },
+      "DISP": {
+       "valeur": "10242614",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "29543697",
+       "page": 2
       }
      },
      "ratios": {
@@ -3918,6 +4256,8 @@
       "tms": null,
       "couverture": "1.1089",
       "autonomie": null,
+      "liquidite": "0.3467",
+      "part_disp": "0.0500",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -3958,6 +4298,10 @@
       "PLAC": {
        "valeur": "114258678",
        "page": 1
+      },
+      "DISP": {
+       "valeur": "6440772",
+       "page": 1
       }
      },
      "ratios": {
@@ -3979,6 +4323,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": "0.0301",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -4054,6 +4400,14 @@
        "valeur": "-143084",
        "page": 4
       },
+      "DISP": {
+       "valeur": "17716416",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "36859695",
+       "page": 2
+      },
       "TREV": {
        "valeur": "66603150",
        "page": 3
@@ -4078,6 +4432,8 @@
       "tms": "3.8834",
       "couverture": "1.0802",
       "autonomie": null,
+      "liquidite": "0.4806",
+      "part_disp": "0.0772",
       "croissance": null,
       "taux_marge": "0.6038",
       "taux_primes": "0.5729",
@@ -4159,6 +4515,14 @@
        "valeur": "641523",
        "page": 4
       },
+      "DISP": {
+       "valeur": "17785948",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "35263726",
+       "page": 2
+      },
       "TREV": {
        "valeur": "66028078",
        "page": 3
@@ -4187,6 +4551,8 @@
       "tms": "4.0005",
       "couverture": "1.0021",
       "autonomie": null,
+      "liquidite": "0.5044",
+      "part_disp": "0.0734",
       "croissance": "0.0178",
       "taux_marge": "0.4869",
       "taux_primes": "0.5232",
@@ -4272,6 +4638,14 @@
        "valeur": "1471269",
        "page": 5
       },
+      "DISP": {
+       "valeur": "4714260",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "78535164",
+       "page": 2
+      },
       "TREV": {
        "valeur": "81879744",
        "page": 3
@@ -4296,6 +4670,8 @@
       "tms": "4.8729",
       "couverture": "1.0117",
       "autonomie": null,
+      "liquidite": "0.0600",
+      "part_disp": "0.0123",
       "croissance": null,
       "taux_marge": "0.2463",
       "taux_primes": "0.4020",
@@ -4349,6 +4725,14 @@
        "valeur": "2389889",
        "page": 4
       },
+      "DISP": {
+       "valeur": "7406265",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "53277392",
+       "page": 3
+      },
       "CA_1": {
        "valeur": "67563672",
        "page": null
@@ -4373,6 +4757,8 @@
       "tms": null,
       "couverture": "1.3709",
       "autonomie": null,
+      "liquidite": "0.1390",
+      "part_disp": "0.0176",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -4429,6 +4815,14 @@
       "RT": {
        "valeur": "6534569",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "4988551",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "49359785",
+       "page": 2
       }
      },
      "ratios": {
@@ -4450,6 +4844,8 @@
       "tms": null,
       "couverture": "1.6389",
       "autonomie": null,
+      "liquidite": "0.1011",
+      "part_disp": "0.0101",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -4498,6 +4894,14 @@
       "RT": {
        "valeur": "6310162",
        "page": 4
+      },
+      "DISP": {
+       "valeur": "6133840",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "55423051",
+       "page": 3
       }
      },
      "ratios": {
@@ -4519,6 +4923,8 @@
       "tms": null,
       "couverture": "1.5540",
       "autonomie": null,
+      "liquidite": "0.1107",
+      "part_disp": "0.0114",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -4600,6 +5006,14 @@
        "valeur": "-3552733",
        "page": 6
       },
+      "DISP": {
+       "valeur": "8319390",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "54429216",
+       "page": 3
+      },
       "TREV": {
        "valeur": "147558430",
        "page": 5
@@ -4624,6 +5038,8 @@
       "tms": "7.4259",
       "couverture": "1.4722",
       "autonomie": null,
+      "liquidite": "0.1528",
+      "part_disp": "0.0143",
       "croissance": null,
       "taux_marge": "0.3084",
       "taux_primes": "0.5168",
@@ -4689,6 +5105,14 @@
        "valeur": "8659100",
        "page": 5
       },
+      "DISP": {
+       "valeur": "6861584",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "63762293",
+       "page": 3
+      },
       "CA_1": {
        "valeur": "121672243",
        "page": null
@@ -4713,6 +5137,8 @@
       "tms": null,
       "couverture": "1.2228",
       "autonomie": "0.2865",
+      "liquidite": "0.1076",
+      "part_disp": "0.0098",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -4761,6 +5187,10 @@
       "RT": {
        "valeur": "612290",
        "page": 5
+      },
+      "DISP": {
+       "valeur": "8948892",
+       "page": 2
       }
      },
      "ratios": {
@@ -4782,6 +5212,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": "0.0121",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -4836,6 +5268,14 @@
       "RT": {
        "valeur": "2732897",
        "page": 5
+      },
+      "DISP": {
+       "valeur": "8449130",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "70077083",
+       "page": 3
       }
      },
      "ratios": {
@@ -4857,6 +5297,8 @@
       "tms": null,
       "couverture": "0.9902",
       "autonomie": "0.2313",
+      "liquidite": "0.1206",
+      "part_disp": "0.0092",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -4913,6 +5355,14 @@
       "RT": {
        "valeur": "7142041",
        "page": 5
+      },
+      "DISP": {
+       "valeur": "9931414",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "79112303",
+       "page": 3
       }
      },
      "ratios": {
@@ -4934,6 +5384,8 @@
       "tms": null,
       "couverture": "1.0664",
       "autonomie": "0.2459",
+      "liquidite": "0.1255",
+      "part_disp": "0.0109",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -4998,6 +5450,14 @@
       "RT": {
        "valeur": "13656155",
        "page": 5
+      },
+      "DISP": {
+       "valeur": "7259728",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "114282020",
+       "page": 3
       }
      },
      "ratios": {
@@ -5019,6 +5479,8 @@
       "tms": null,
       "couverture": "1.1445",
       "autonomie": "0.2510",
+      "liquidite": "0.0635",
+      "part_disp": "0.0077",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -5108,6 +5570,14 @@
        "valeur": "-99653",
        "page": 6
       },
+      "DISP": {
+       "valeur": "10683763",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "76578465",
+       "page": 3
+      },
       "TREV": {
        "valeur": "267169641",
        "page": 5
@@ -5132,6 +5602,8 @@
       "tms": "5.0033",
       "couverture": "1.0994",
       "autonomie": "0.2665",
+      "liquidite": "0.1395",
+      "part_disp": "0.0115",
       "croissance": null,
       "taux_marge": "0.3541",
       "taux_primes": "0.4901",
@@ -5201,6 +5673,14 @@
        "valeur": "14023745",
        "page": 5
       },
+      "DISP": {
+       "valeur": "5373432",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "85041876",
+       "page": 3
+      },
       "CA_1": {
        "valeur": "222533272",
        "page": null
@@ -5225,6 +5705,8 @@
       "tms": null,
       "couverture": "1.0853",
       "autonomie": "0.2529",
+      "liquidite": "0.0632",
+      "part_disp": "0.0053",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -5289,6 +5771,14 @@
       "RT": {
        "valeur": "30081931",
        "page": 5
+      },
+      "DISP": {
+       "valeur": "3807165",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "103024439",
+       "page": 3
       }
      },
      "ratios": {
@@ -5310,6 +5800,8 @@
       "tms": null,
       "couverture": "1.2168",
       "autonomie": "0.2695",
+      "liquidite": "0.0370",
+      "part_disp": "0.0037",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -5405,6 +5897,14 @@
        "valeur": "0",
        "page": 4
       },
+      "DISP": {
+       "valeur": "296097",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "3576407",
+       "page": 2
+      },
       "TREV": {
        "valeur": "6345530",
        "page": 3
@@ -5429,6 +5929,8 @@
       "tms": "7.4237",
       "couverture": "1.4258",
       "autonomie": "0.3251",
+      "liquidite": "0.0828",
+      "part_disp": "0.0079",
       "croissance": null,
       "taux_marge": "0.0637",
       "taux_primes": "0.3656",
@@ -5494,6 +5996,10 @@
        "valeur": "0",
        "page": 4
       },
+      "DCT": {
+       "valeur": "3999429.857",
+       "page": 2
+      },
       "TREV": {
        "valeur": "12594898.773",
        "page": 3
@@ -5518,6 +6024,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": "0.5758",
       "taux_primes": "0.3064",
@@ -5549,6 +6057,14 @@
        "valeur": "45894158.528",
        "page": 2
       },
+      "DISP": {
+       "valeur": "394593.740",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "6484286.262",
+       "page": 2
+      },
       "CA_1": {
        "valeur": "11839562.469",
        "page": null
@@ -5573,6 +6089,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": "0.0609",
+      "part_disp": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -5640,6 +6158,14 @@
        "valeur": "1732378.170",
        "page": 5
       },
+      "DISP": {
+       "valeur": "826919.085",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "2571832.383",
+       "page": 2
+      },
       "TREV": {
        "valeur": "40074364.310",
        "page": 3
@@ -5664,6 +6190,8 @@
       "tms": "2.2929",
       "couverture": "0.5069",
       "autonomie": null,
+      "liquidite": "0.3215",
+      "part_disp": null,
       "croissance": null,
       "taux_marge": "0.4260",
       "taux_primes": "0.6041",
@@ -5743,6 +6271,14 @@
        "valeur": "57969",
        "page": 5
       },
+      "DISP": {
+       "valeur": "770984",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "5545350",
+       "page": 2
+      },
       "TREV": {
        "valeur": "44597692",
        "page": 3
@@ -5767,6 +6303,8 @@
       "tms": "3.5919",
       "couverture": "0.3804",
       "autonomie": "0.2355",
+      "liquidite": "0.1390",
+      "part_disp": "0.0056",
       "croissance": null,
       "taux_marge": "0.2571",
       "taux_primes": "0.4819",
@@ -5848,6 +6386,14 @@
        "valeur": "-3893370",
        "page": 6
       },
+      "DISP": {
+       "valeur": "639659",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "6032823",
+       "page": 3
+      },
       "TREV": {
        "valeur": "48637747",
        "page": 4
@@ -5872,6 +6418,8 @@
       "tms": "3.7484",
       "couverture": "1.0030",
       "autonomie": "0.2182",
+      "liquidite": "0.1060",
+      "part_disp": "0.0039",
       "croissance": null,
       "taux_marge": "0.3361",
       "taux_primes": "0.4219",
@@ -5953,6 +6501,14 @@
        "valeur": "5763748",
        "page": 5
       },
+      "DISP": {
+       "valeur": "841179",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "9947366",
+       "page": 2
+      },
       "TREV": {
        "valeur": "65785709",
        "page": 3
@@ -5977,6 +6533,8 @@
       "tms": "2.9724",
       "couverture": "0.9758",
       "autonomie": "0.2152",
+      "liquidite": "0.0846",
+      "part_disp": "0.0042",
       "croissance": null,
       "taux_marge": "0.4028",
       "taux_primes": "0.5059",
@@ -6030,6 +6588,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -6096,6 +6656,14 @@
        "valeur": "-277025",
        "page": 6
       },
+      "DISP": {
+       "valeur": "4940652",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "21513556",
+       "page": 3
+      },
       "TREV": {
        "valeur": "113530951",
        "page": 4
@@ -6120,6 +6688,8 @@
       "tms": "2.1990",
       "couverture": "0.9852",
       "autonomie": "0.1901",
+      "liquidite": "0.2297",
+      "part_disp": "0.0175",
       "croissance": null,
       "taux_marge": "0.3593",
       "taux_primes": "0.6208",
@@ -6201,6 +6771,14 @@
        "valeur": "-427279",
        "page": 6
       },
+      "DISP": {
+       "valeur": "1969536",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "16878724",
+       "page": 3
+      },
       "TREV": {
        "valeur": "130432876",
        "page": 4
@@ -6229,6 +6807,8 @@
       "tms": "2.2396",
       "couverture": "1.0326",
       "autonomie": "0.2026",
+      "liquidite": "0.1167",
+      "part_disp": "0.0063",
       "croissance": "0.1432",
       "taux_marge": "0.4101",
       "taux_primes": "0.6327",
@@ -6322,6 +6902,14 @@
        "valeur": "-218730",
        "page": 6
       },
+      "DISP": {
+       "valeur": "61574916",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "18817575",
+       "page": 3
+      },
       "TREV": {
        "valeur": "164642532",
        "page": 4
@@ -6346,6 +6934,8 @@
       "tms": "2.2400",
       "couverture": "0.7821",
       "autonomie": "0.2110",
+      "liquidite": "3.2722",
+      "part_disp": "0.1610",
       "croissance": null,
       "taux_marge": "0.3180",
       "taux_primes": "0.6478",
@@ -6427,6 +7017,14 @@
        "valeur": "-300515",
        "page": 6
       },
+      "DISP": {
+       "valeur": "64444090",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "22438509",
+       "page": 3
+      },
       "TREV": {
        "valeur": "183737004",
        "page": 4
@@ -6455,6 +7053,8 @@
       "tms": "2.2959",
       "couverture": "0.7908",
       "autonomie": "0.2054",
+      "liquidite": "2.8720",
+      "part_disp": "0.1453",
       "croissance": "0.0957",
       "taux_marge": "0.2764",
       "taux_primes": "0.6063",
@@ -6536,6 +7136,10 @@
        "valeur": "-2015305",
        "page": 6
       },
+      "DCT": {
+       "valeur": "24210858",
+       "page": 3
+      },
       "TREV": {
        "valeur": "201632638",
        "page": 4
@@ -6564,6 +7168,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": null,
       "croissance": "0.0923",
       "taux_marge": "0.2961",
       "taux_primes": "0.5703",
@@ -6639,6 +7245,14 @@
        "valeur": "-973992",
        "page": 6
       },
+      "DISP": {
+       "valeur": "6963177",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "29345692",
+       "page": 3
+      },
       "TREV": {
        "valeur": "227000961",
        "page": 4
@@ -6667,6 +7281,8 @@
       "tms": "2.3287",
       "couverture": "1.0152",
       "autonomie": null,
+      "liquidite": "0.2373",
+      "part_disp": null,
       "croissance": "0.1306",
       "taux_marge": "0.1930",
       "taux_primes": "0.5646",
@@ -6746,6 +7362,14 @@
        "valeur": "-1022927",
        "page": 6
       },
+      "DISP": {
+       "valeur": "8549028",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "31460373",
+       "page": 3
+      },
       "TREV": {
        "valeur": "238954478",
        "page": 4
@@ -6774,6 +7398,8 @@
       "tms": "2.3974",
       "couverture": "1.0171",
       "autonomie": "0.1883",
+      "liquidite": "0.2717",
+      "part_disp": "0.0140",
       "croissance": "0.0455",
       "taux_marge": "0.2573",
       "taux_primes": "0.5371",
@@ -6869,6 +7495,14 @@
        "valeur": "-2171576",
        "page": 5
       },
+      "DISP": {
+       "valeur": "20005841",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "49049922",
+       "page": 2
+      },
       "TREV": {
        "valeur": "342463852",
        "page": 3
@@ -6893,6 +7527,8 @@
       "tms": "4.2282",
       "couverture": "1.2592",
       "autonomie": "0.3045",
+      "liquidite": "0.4079",
+      "part_disp": "0.0227",
       "croissance": null,
       "taux_marge": "0.2593",
       "taux_primes": "0.5379",
@@ -6974,6 +7610,14 @@
        "valeur": "507854",
        "page": 5
       },
+      "DISP": {
+       "valeur": "35222224",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "52707335",
+       "page": 2
+      },
       "TREV": {
        "valeur": "422646465",
        "page": 3
@@ -7002,6 +7646,8 @@
       "tms": "4.2062",
       "couverture": "1.2958",
       "autonomie": "0.3358",
+      "liquidite": "0.6683",
+      "part_disp": "0.0354",
       "croissance": "0.0601",
       "taux_marge": "0.3554",
       "taux_primes": "0.5263",
@@ -7095,6 +7741,14 @@
        "valeur": "-24990",
        "page": 6
       },
+      "DISP": {
+       "valeur": "57863485",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "56815035",
+       "page": 3
+      },
       "TREV": {
        "valeur": "393806167",
        "page": 4
@@ -7123,6 +7777,8 @@
       "tms": "4.7557",
       "couverture": "1.2086",
       "autonomie": "0.3168",
+      "liquidite": "1.0185",
+      "part_disp": "0.0561",
       "croissance": "0.0543",
       "taux_marge": "0.1956",
       "taux_primes": "0.5218",
@@ -7216,6 +7872,14 @@
        "valeur": "1410407",
        "page": 6
       },
+      "DISP": {
+       "valeur": "18106476",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "59852313",
+       "page": 3
+      },
       "TREV": {
        "valeur": "460059716",
        "page": 4
@@ -7240,6 +7904,8 @@
       "tms": "4.4221",
       "couverture": "1.0847",
       "autonomie": "0.2820",
+      "liquidite": "0.3025",
+      "part_disp": "0.0149",
       "croissance": null,
       "taux_marge": "0.0781",
       "taux_primes": "0.4638",
@@ -7317,6 +7983,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": null,
       "croissance": "0.0450",
       "taux_marge": "0.1930",
       "taux_primes": null,
@@ -7388,6 +8056,14 @@
        "valeur": "-7877523",
        "page": 6
       },
+      "DISP": {
+       "valeur": "52015127",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "63252974",
+       "page": 3
+      },
       "TREV": {
        "valeur": "479033691",
        "page": 4
@@ -7416,6 +8092,8 @@
       "tms": "4.7432",
       "couverture": "1.1087",
       "autonomie": "0.2758",
+      "liquidite": "0.8223",
+      "part_disp": "0.0393",
       "croissance": "-0.0359",
       "taux_marge": "0.1797",
       "taux_primes": "0.4387",
@@ -7497,6 +8175,14 @@
        "valeur": "2685118",
        "page": 6
       },
+      "DISP": {
+       "valeur": "95091906",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "69245421",
+       "page": 3
+      },
       "TREV": {
        "valeur": "491643893",
        "page": 4
@@ -7525,6 +8211,8 @@
       "tms": "4.8016",
       "couverture": "1.0814",
       "autonomie": "0.2789",
+      "liquidite": "1.3733",
+      "part_disp": "0.0699",
       "croissance": "0.0187",
       "taux_marge": "0.1530",
       "taux_primes": "0.4319",
@@ -7595,7 +8283,7 @@
        "page": 4
       },
       "PA": {
-       "valeur": "390932662",
+       "valeur": "381608774",
        "page": 4
       },
       "CS": {
@@ -7603,11 +8291,11 @@
        "page": 4
       },
       "FG": {
-       "valeur": "92708267",
+       "valeur": "91951807",
        "page": 4
       },
       "RT": {
-       "valeur": "23152033",
+       "valeur": "4840885",
        "page": 4
       },
       "RPLAC": {
@@ -7618,8 +8306,16 @@
        "valeur": "-2218447",
        "page": 6
       },
+      "DISP": {
+       "valeur": "5914209",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "68907851",
+       "page": 3
+      },
       "TREV": {
-       "valeur": "521080622",
+       "valeur": "511756734",
        "page": 4
       },
       "CA_1": {
@@ -7629,25 +8325,27 @@
      },
      "ratios": {
       "roe": "0.0860",
-      "taux_profit": "0.0816",
-      "rotation_cp": "1.0538",
-      "trt": "0.0592",
-      "sp": "0.7873",
-      "frais": "0.2371",
-      "combine": "1.0245",
-      "trp": "0.1665",
+      "taux_profit": "0.0836",
+      "rotation_cp": "1.0287",
+      "trt": "0.0127",
+      "sp": "0.8065",
+      "frais": "0.2410",
+      "combine": "1.0475",
+      "trp": "0.1705",
       "rendement_plac": "0.0729",
-      "levier_plac": "2.2849",
-      "trnt": "-0.0057",
+      "levier_plac": "2.3408",
+      "trnt": "-0.0058",
       "roa": "0.0223",
-      "marge": "0.0612",
-      "productivite": "0.3647",
+      "marge": "0.0623",
+      "productivite": "0.3582",
       "levier_fin": "3.6985",
       "tms": "4.7180",
       "couverture": "1.0097",
       "autonomie": "0.2820",
+      "liquidite": "0.0858",
+      "part_disp": "0.0041",
       "croissance": "0.0492",
-      "taux_marge": "0.2127",
+      "taux_marge": "0.1935",
       "taux_primes": "0.4366",
       "pt_primes": "2.2904",
       "pt_cp": "2.3849"
@@ -7665,7 +8363,7 @@
       },
       "primes": {
        "statut": "ok",
-       "mesure": "0.0121"
+       "mesure": "-0.0121"
       },
       "continuite_bilan": {
        "statut": "ok",
@@ -7739,6 +8437,14 @@
        "valeur": "-2192820",
        "page": 6
       },
+      "DISP": {
+       "valeur": "27692820",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "81954580",
+       "page": 3
+      },
       "TREV": {
        "valeur": "539163976",
        "page": 4
@@ -7763,6 +8469,8 @@
       "tms": "4.5365",
       "couverture": "1.1338",
       "autonomie": "0.2735",
+      "liquidite": "0.3379",
+      "part_disp": "0.0176",
       "croissance": null,
       "taux_marge": "0.2134",
       "taux_primes": "0.4394",
@@ -7836,6 +8544,10 @@
        "valeur": "-3440131",
        "page": 6
       },
+      "DCT": {
+       "valeur": "98762671",
+       "page": 3
+      },
       "TREV": {
        "valeur": "588620619",
        "page": 4
@@ -7864,6 +8576,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.2709",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": "0.1195",
       "taux_marge": "0.2615",
       "taux_primes": "0.4695",
@@ -7956,6 +8670,14 @@
       "RPLAC": {
        "valeur": "31547445",
        "page": 4
+      },
+      "DISP": {
+       "valeur": "10040472",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "6527512",
+       "page": 3
       }
      },
      "ratios": {
@@ -7977,6 +8699,8 @@
       "tms": "3.2640",
       "couverture": "1.0794",
       "autonomie": "0.1437",
+      "liquidite": "1.5382",
+      "part_disp": "0.0198",
       "croissance": null,
       "taux_marge": "0.0136",
       "taux_primes": "0.2309",
@@ -8058,6 +8782,14 @@
        "valeur": "35154",
        "page": 5
       },
+      "DISP": {
+       "valeur": "40057599",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "8773672",
+       "page": 3
+      },
       "TREV": {
        "valeur": "144150179",
        "page": 4
@@ -8086,6 +8818,8 @@
       "tms": "4.8031",
       "couverture": "1.0817",
       "autonomie": "0.1888",
+      "liquidite": "4.5657",
+      "part_disp": "0.0655",
       "croissance": "0.1262",
       "taux_marge": "0.0192",
       "taux_primes": "0.2288",
@@ -8179,6 +8913,14 @@
        "valeur": "-47307",
        "page": 5
       },
+      "DISP": {
+       "valeur": "12389296",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "11204319",
+       "page": 3
+      },
       "TREV": {
        "valeur": "157595665",
        "page": 4
@@ -8207,6 +8949,8 @@
       "tms": "4.8489",
       "couverture": "1.1287",
       "autonomie": "0.1834",
+      "liquidite": "1.1058",
+      "part_disp": "0.0180",
       "croissance": "0.0799",
       "taux_marge": "0.0406",
       "taux_primes": "0.2178",
@@ -8300,6 +9044,14 @@
        "valeur": "-63398",
        "page": 5
       },
+      "DISP": {
+       "valeur": "4292394",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "14882430",
+       "page": 3
+      },
       "TREV": {
        "valeur": "182475755",
        "page": 4
@@ -8328,6 +9080,8 @@
       "tms": "4.5927",
       "couverture": "1.1301",
       "autonomie": "0.1811",
+      "liquidite": "0.2884",
+      "part_disp": "0.0056",
       "croissance": "0.1504",
       "taux_marge": "0.0402",
       "taux_primes": "0.2249",
@@ -8421,6 +9175,14 @@
        "valeur": "-1529501",
        "page": 5
       },
+      "DISP": {
+       "valeur": "10647715",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "12646878",
+       "page": 3
+      },
       "TREV": {
        "valeur": "207823943",
        "page": 4
@@ -8449,6 +9211,8 @@
       "tms": "4.5092",
       "couverture": "1.1030",
       "autonomie": "0.1776",
+      "liquidite": "0.8419",
+      "part_disp": "0.0124",
       "croissance": "0.1143",
       "taux_marge": "-0.0438",
       "taux_primes": "0.2218",
@@ -8548,6 +9312,14 @@
        "valeur": "191035",
        "page": 5
       },
+      "DISP": {
+       "valeur": "6456233",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "3617781",
+       "page": 2
+      },
       "TREV": {
        "valeur": "97518324",
        "page": 3
@@ -8572,6 +9344,8 @@
       "tms": "-1.0148",
       "couverture": "0.7746",
       "autonomie": "-0.0356",
+      "liquidite": "1.7846",
+      "part_disp": "0.0331",
       "croissance": null,
       "taux_marge": "0.2706",
       "taux_primes": "0.4764",
@@ -8628,6 +9402,14 @@
       "RT": {
        "valeur": "5188664",
        "page": 4
+      },
+      "DISP": {
+       "valeur": "6042001",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "2920092",
+       "page": 3
       }
      },
      "ratios": {
@@ -8649,6 +9431,8 @@
       "tms": null,
       "couverture": "0.8115",
       "autonomie": "0.0454",
+      "liquidite": "2.0691",
+      "part_disp": "0.0255",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -8726,6 +9510,14 @@
        "valeur": "160",
        "page": 5
       },
+      "DISP": {
+       "valeur": "6594653",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "5364659",
+       "page": 2
+      },
       "TREV": {
        "valeur": "123253405",
        "page": 3
@@ -8750,6 +9542,8 @@
       "tms": "0.1371",
       "couverture": "0.7414",
       "autonomie": "0.0156",
+      "liquidite": "1.2293",
+      "part_disp": "0.0261",
       "croissance": null,
       "taux_marge": "0.2305",
       "taux_primes": "0.5039",
@@ -8831,6 +9625,14 @@
        "valeur": "50861",
        "page": 6
       },
+      "DISP": {
+       "valeur": "46205683",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "18997684",
+       "page": 3
+      },
       "TREV": {
        "valeur": "148500414",
        "page": 4
@@ -8855,6 +9657,8 @@
       "tms": "1.4256",
       "couverture": "0.8054",
       "autonomie": "0.1461",
+      "liquidite": "2.4322",
+      "part_disp": "0.1297",
       "croissance": null,
       "taux_marge": "0.3777",
       "taux_primes": "0.4948",
@@ -8936,6 +9740,14 @@
        "valeur": "6980144",
        "page": 6
       },
+      "DISP": {
+       "valeur": "2275490",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "22362452",
+       "page": 3
+      },
       "TREV": {
        "valeur": "238902028",
        "page": 4
@@ -8960,6 +9772,8 @@
       "tms": "1.6997",
       "couverture": "0.9876",
       "autonomie": "0.1251",
+      "liquidite": "0.1018",
+      "part_disp": "0.0034",
       "croissance": null,
       "taux_marge": "0.2843",
       "taux_primes": "0.3698",
@@ -9047,6 +9861,14 @@
        "valeur": "2347513",
        "page": 4
       },
+      "DISP": {
+       "valeur": "1765283",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "5316547",
+       "page": 2
+      },
       "TREV": {
        "valeur": "9909357",
        "page": 3
@@ -9071,6 +9893,8 @@
       "tms": "6.9411",
       "couverture": "1.1092",
       "autonomie": "0.2113",
+      "liquidite": "0.3320",
+      "part_disp": "0.0318",
       "croissance": null,
       "taux_marge": "0.4480",
       "taux_primes": "0.2231",
@@ -9148,6 +9972,14 @@
        "valeur": "32021",
        "page": 6
       },
+      "DISP": {
+       "valeur": "3022891",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "16848202",
+       "page": 3
+      },
       "TREV": {
        "valeur": "54384502",
        "page": 4
@@ -9176,6 +10008,8 @@
       "tms": "1.1388",
       "couverture": null,
       "autonomie": "0.1650",
+      "liquidite": "0.1794",
+      "part_disp": "0.0385",
       "croissance": "5.2596",
       "taux_marge": "0.3893",
       "taux_primes": "0.9338",
@@ -9268,6 +10102,14 @@
        "valeur": "-3410491",
        "page": 5
       },
+      "DISP": {
+       "valeur": "4691306",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "9332429",
+       "page": 2
+      },
       "TREV": {
        "valeur": "54800001",
        "page": 3
@@ -9296,6 +10138,8 @@
       "tms": "1.1743",
       "couverture": "0.9546",
       "autonomie": "0.1445",
+      "liquidite": "0.5027",
+      "part_disp": "0.0484",
       "croissance": "0.0320",
       "taux_marge": "0.3124",
       "taux_primes": "0.7381",
@@ -9389,6 +10233,14 @@
        "valeur": "58195",
        "page": 6
       },
+      "DISP": {
+       "valeur": "4969908",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "8391947",
+       "page": 3
+      },
       "TREV": {
        "valeur": "68612482",
        "page": 4
@@ -9413,6 +10265,8 @@
       "tms": "1.0994",
       "couverture": "0.8696",
       "autonomie": "0.1064",
+      "liquidite": "0.5922",
+      "part_disp": "0.0337",
       "croissance": null,
       "taux_marge": "0.1020",
       "taux_primes": "0.5574",
@@ -9490,6 +10344,14 @@
        "valeur": "5553631",
        "page": 4
       },
+      "DISP": {
+       "valeur": "7115653",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "9851856",
+       "page": 3
+      },
       "CA_1": {
        "valeur": "63494122",
        "page": null
@@ -9514,6 +10376,8 @@
       "tms": "1.1173",
       "couverture": "0.8983",
       "autonomie": "0.0910",
+      "liquidite": "0.7223",
+      "part_disp": "0.0429",
       "croissance": "0.0314",
       "taux_marge": "0.2629",
       "taux_primes": "0.5064",
@@ -9607,6 +10471,14 @@
        "valeur": "44745",
        "page": 5
       },
+      "DISP": {
+       "valeur": "4286896",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "10175415",
+       "page": 2
+      },
       "TREV": {
        "valeur": "77178082",
        "page": 3
@@ -9631,6 +10503,8 @@
       "tms": "1.2168",
       "couverture": "0.9453",
       "autonomie": "0.1015",
+      "liquidite": "0.4213",
+      "part_disp": "0.0208",
       "croissance": null,
       "taux_marge": "0.2969",
       "taux_primes": "0.4299",
@@ -9712,6 +10586,14 @@
        "valeur": "-147452",
        "page": 6
       },
+      "DISP": {
+       "valeur": "4404130",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "10132881",
+       "page": 3
+      },
       "TREV": {
        "valeur": "87812300",
        "page": 4
@@ -9740,6 +10622,8 @@
       "tms": "1.9544",
       "couverture": "1.0238",
       "autonomie": "0.1463",
+      "liquidite": "0.4346",
+      "part_disp": "0.0184",
       "croissance": "0.1255",
       "taux_marge": "0.3046",
       "taux_primes": "0.4307",
@@ -9833,6 +10717,14 @@
        "valeur": "-955454",
        "page": 6
       },
+      "DISP": {
+       "valeur": "5238896",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "13749889",
+       "page": 3
+      },
       "TREV": {
        "valeur": "106274317",
        "page": 4
@@ -9861,6 +10753,8 @@
       "tms": "1.6743",
       "couverture": "1.1330",
       "autonomie": "0.1216",
+      "liquidite": "0.3810",
+      "part_disp": "0.0171",
       "croissance": "0.2289",
       "taux_marge": "0.2562",
       "taux_primes": "0.4484",
@@ -9954,6 +10848,14 @@
        "valeur": "-540495",
        "page": 6
       },
+      "DISP": {
+       "valeur": "7079355",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "14623570",
+       "page": 3
+      },
       "TREV": {
        "valeur": "134821684",
        "page": 4
@@ -9982,6 +10884,8 @@
       "tms": "1.4171",
       "couverture": "1.1367",
       "autonomie": "0.1080",
+      "liquidite": "0.4841",
+      "part_disp": "0.0196",
       "croissance": "0.2554",
       "taux_marge": "0.2361",
       "taux_primes": "0.4582",
@@ -10075,6 +10979,14 @@
        "valeur": "-591030",
        "page": 6
       },
+      "DISP": {
+       "valeur": "7530741",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "12301301",
+       "page": 3
+      },
       "TREV": {
        "valeur": "148856012",
        "page": 4
@@ -10103,6 +11015,8 @@
       "tms": "1.4296",
       "couverture": "1.1157",
       "autonomie": "0.1106",
+      "liquidite": "0.6122",
+      "part_disp": "0.0184",
       "croissance": "0.0415",
       "taux_marge": "0.1620",
       "taux_primes": "0.4083",
@@ -10196,6 +11110,14 @@
        "valeur": "-737642",
        "page": 6
       },
+      "DISP": {
+       "valeur": "7932839",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "11606579",
+       "page": 3
+      },
       "TREV": {
        "valeur": "151760608",
        "page": 4
@@ -10224,6 +11146,8 @@
       "tms": "1.6578",
       "couverture": "1.2715",
       "autonomie": "0.1078",
+      "liquidite": "0.6835",
+      "part_disp": "0.0162",
       "croissance": "-0.0297",
       "taux_marge": "0.2043",
       "taux_primes": "0.3636",
@@ -10317,6 +11241,14 @@
        "valeur": "-3667045",
        "page": 6
       },
+      "DISP": {
+       "valeur": "9462131",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "15595337",
+       "page": 3
+      },
       "TREV": {
        "valeur": "157126995",
        "page": 4
@@ -10345,6 +11277,8 @@
       "tms": "1.8213",
       "couverture": "1.2775",
       "autonomie": "0.1190",
+      "liquidite": "0.6067",
+      "part_disp": "0.0178",
       "croissance": "0.0488",
       "taux_marge": "0.2447",
       "taux_primes": "0.3505",
@@ -10438,6 +11372,14 @@
        "valeur": "-5291269",
        "page": 6
       },
+      "DISP": {
+       "valeur": "11420295",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "23848551",
+       "page": 3
+      },
       "TREV": {
        "valeur": "204654215",
        "page": 4
@@ -10466,6 +11408,8 @@
       "tms": "1.5098",
       "couverture": "1.2047",
       "autonomie": "0.1159",
+      "liquidite": "0.4789",
+      "part_disp": "0.0194",
       "croissance": "0.3419",
       "taux_marge": "0.1736",
       "taux_primes": "0.4007",
@@ -10559,6 +11503,14 @@
        "valeur": "-1689470",
        "page": 6
       },
+      "DISP": {
+       "valeur": "8692982",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "18676457",
+       "page": 3
+      },
       "TREV": {
        "valeur": "247504273",
        "page": 4
@@ -10587,6 +11539,8 @@
       "tms": "1.4295",
       "couverture": "1.1821",
       "autonomie": "0.1163",
+      "liquidite": "0.4655",
+      "part_disp": "0.0128",
       "croissance": "0.2035",
       "taux_marge": "0.1891",
       "taux_primes": "0.4021",
@@ -10680,6 +11634,14 @@
        "valeur": "-3331768",
        "page": 6
       },
+      "DISP": {
+       "valeur": "7463040",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "19146581",
+       "page": 3
+      },
       "TREV": {
        "valeur": "298001633",
        "page": 4
@@ -10708,6 +11670,8 @@
       "tms": "1.4224",
       "couverture": "1.1689",
       "autonomie": "0.1093",
+      "liquidite": "0.3898",
+      "part_disp": "0.0092",
       "croissance": "0.1810",
       "taux_marge": "0.1273",
       "taux_primes": "0.3853",
@@ -10801,6 +11765,14 @@
        "valeur": "-3205906",
        "page": 6
       },
+      "DISP": {
+       "valeur": "11662571",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "27896805",
+       "page": 3
+      },
       "TREV": {
        "valeur": "347392213",
        "page": 4
@@ -10829,6 +11801,8 @@
       "tms": "1.4856",
       "couverture": "1.0756",
       "autonomie": "0.1113",
+      "liquidite": "0.4181",
+      "part_disp": "0.0125",
       "croissance": "0.1475",
       "taux_marge": "0.1229",
       "taux_primes": "0.3580",
@@ -10922,6 +11896,14 @@
        "valeur": "-4448562",
        "page": 6
       },
+      "DISP": {
+       "valeur": "7603081",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "28285286",
+       "page": 3
+      },
       "TREV": {
        "valeur": "404147424",
        "page": 4
@@ -10950,6 +11932,8 @@
       "tms": "1.6007",
       "couverture": "1.0818",
       "autonomie": "0.1134",
+      "liquidite": "0.2688",
+      "part_disp": "0.0067",
       "croissance": "0.1381",
       "taux_marge": "0.0447",
       "taux_primes": "0.3323",
@@ -11012,6 +11996,10 @@
       "RT": {
        "valeur": "0",
        "page": 4
+      },
+      "DISP": {
+       "valeur": "247276.434",
+       "page": 2
       }
      },
      "ratios": {
@@ -11033,6 +12021,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": "0.0011",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -11100,6 +12090,14 @@
        "valeur": "-71484.779",
        "page": 6
       },
+      "DISP": {
+       "valeur": "1037863.468",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "9237661.497",
+       "page": 3
+      },
       "TREV": {
        "valeur": "90641542.199",
        "page": 5
@@ -11124,6 +12122,8 @@
       "tms": null,
       "couverture": "4.5448",
       "autonomie": null,
+      "liquidite": "0.1124",
+      "part_disp": "0.0041",
       "croissance": null,
       "taux_marge": "0.2653",
       "taux_primes": "1.8334",
@@ -11208,6 +12208,14 @@
        "valeur": "-274858.588",
        "page": 4
       },
+      "DISP": {
+       "valeur": "495736.302",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "13276238.510",
+       "page": 2
+      },
       "TREV": {
        "valeur": "90291982.302",
        "page": 3
@@ -11236,6 +12244,8 @@
       "tms": "3.0493",
       "couverture": "5.0626",
       "autonomie": "0.1907",
+      "liquidite": "0.0373",
+      "part_disp": "0.0018",
       "croissance": "0.0193",
       "taux_marge": "0.2265",
       "taux_primes": "1.7307",
@@ -11321,6 +12331,14 @@
        "valeur": "-903809",
        "page": 5
       },
+      "DISP": {
+       "valeur": "8734441",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "12817115",
+       "page": 2
+      },
       "TREV": {
        "valeur": "140110543",
        "page": 3
@@ -11345,6 +12363,8 @@
       "tms": "3.0548",
       "couverture": "1.2276",
       "autonomie": "0.2676",
+      "liquidite": "0.6815",
+      "part_disp": "0.0234",
       "croissance": null,
       "taux_marge": "0.4294",
       "taux_primes": "0.4881",
@@ -11426,6 +12446,14 @@
        "valeur": "-1490747.123",
        "page": 5
       },
+      "DISP": {
+       "valeur": "4407148.368",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "11731542.936",
+       "page": 2
+      },
       "TREV": {
        "valeur": "142472556.889",
        "page": 3
@@ -11454,6 +12482,8 @@
       "tms": "3.7074",
       "couverture": "1.1841",
       "autonomie": "0.2579",
+      "liquidite": "0.3757",
+      "part_disp": "0.0106",
       "croissance": "0.0377",
       "taux_marge": "0.2314",
       "taux_primes": "0.4514",
@@ -11547,6 +12577,14 @@
        "valeur": "-1510901",
        "page": 5
       },
+      "DISP": {
+       "valeur": "7266547",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "13398722",
+       "page": 2
+      },
       "TREV": {
        "valeur": "157812621",
        "page": 3
@@ -11571,6 +12609,8 @@
       "tms": "3.8889",
       "couverture": "1.1923",
       "autonomie": "0.2618",
+      "liquidite": "0.5423",
+      "part_disp": "0.0152",
       "croissance": null,
       "taux_marge": "0.1575",
       "taux_primes": "0.4565",
@@ -11652,6 +12692,14 @@
        "valeur": "-1923036",
        "page": 6
       },
+      "DISP": {
+       "valeur": "3757117",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "18349129",
+       "page": 3
+      },
       "TREV": {
        "valeur": "175644508",
        "page": 4
@@ -11680,6 +12728,8 @@
       "tms": "3.9780",
       "couverture": "1.2307",
       "autonomie": "0.2663",
+      "liquidite": "0.2048",
+      "part_disp": "0.0073",
       "croissance": "0.0457",
       "taux_marge": "0.2585",
       "taux_primes": "0.4478",
@@ -11773,6 +12823,14 @@
        "valeur": "-384248",
        "page": 6
       },
+      "DISP": {
+       "valeur": "1948288",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "23243951",
+       "page": 3
+      },
       "TREV": {
        "valeur": "197773513",
        "page": 4
@@ -11797,6 +12855,8 @@
       "tms": "4.6185",
       "couverture": "1.3190",
       "autonomie": "0.2967",
+      "liquidite": "0.0838",
+      "part_disp": "0.0032",
       "croissance": null,
       "taux_marge": "0.3905",
       "taux_primes": "0.4435",
@@ -11878,6 +12938,14 @@
        "valeur": "806437",
        "page": 6
       },
+      "DISP": {
+       "valeur": "11550900",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "21401017",
+       "page": 3
+      },
       "TREV": {
        "valeur": "222377611",
        "page": 4
@@ -11902,6 +12970,8 @@
       "tms": "4.5921",
       "couverture": "1.3557",
       "autonomie": "0.3133",
+      "liquidite": "0.5397",
+      "part_disp": "0.0170",
       "croissance": null,
       "taux_marge": "0.3762",
       "taux_primes": "0.4918",
@@ -11983,6 +13053,14 @@
        "valeur": "-886577",
        "page": 6
       },
+      "DISP": {
+       "valeur": "3543608",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "37614365",
+       "page": 3
+      },
       "TREV": {
        "valeur": "258603473",
        "page": 4
@@ -12007,6 +13085,8 @@
       "tms": "4.8495",
       "couverture": "1.3598",
       "autonomie": "0.2996",
+      "liquidite": "0.0942",
+      "part_disp": "0.0045",
       "croissance": null,
       "taux_marge": "0.3965",
       "taux_primes": "0.4686",
@@ -12088,6 +13168,14 @@
        "valeur": "-4887612",
        "page": 6
       },
+      "DISP": {
+       "valeur": "6393209",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "55047579",
+       "page": 3
+      },
       "TREV": {
        "valeur": "259509352",
        "page": 4
@@ -12116,6 +13204,8 @@
       "tms": "4.8947",
       "couverture": "1.3364",
       "autonomie": "0.2854",
+      "liquidite": "0.1161",
+      "part_disp": "0.0074",
       "croissance": "0.0510",
       "taux_marge": "0.2477",
       "taux_primes": "0.4654",
@@ -12209,6 +13299,14 @@
        "valeur": "-2082998",
        "page": 6
       },
+      "DISP": {
+       "valeur": "2921336",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "68357488",
+       "page": 3
+      },
       "TREV": {
        "valeur": "283827331",
        "page": 4
@@ -12237,6 +13335,8 @@
       "tms": "4.8766",
       "couverture": "1.3869",
       "autonomie": "0.2927",
+      "liquidite": "0.0427",
+      "part_disp": "0.0032",
       "croissance": "0.0465",
       "taux_marge": "0.4193",
       "taux_primes": "0.4771",
@@ -12330,6 +13430,14 @@
        "valeur": "-1000698",
        "page": 6
       },
+      "DISP": {
+       "valeur": "6069009",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "77641247",
+       "page": 3
+      },
       "TREV": {
        "valeur": "307523049",
        "page": 4
@@ -12358,6 +13466,8 @@
       "tms": "4.8016",
       "couverture": "1.3761",
       "autonomie": "0.2866",
+      "liquidite": "0.0782",
+      "part_disp": "0.0063",
       "croissance": "0.0832",
       "taux_marge": "0.3598",
       "taux_primes": "0.4843",
@@ -12451,6 +13561,14 @@
        "valeur": "-2152874",
        "page": 6
       },
+      "DISP": {
+       "valeur": "7074988",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "87551925",
+       "page": 3
+      },
       "TREV": {
        "valeur": "359279449",
        "page": 4
@@ -12479,6 +13597,8 @@
       "tms": "4.8188",
       "couverture": "1.3974",
       "autonomie": "0.2917",
+      "liquidite": "0.0808",
+      "part_disp": "0.0068",
       "croissance": "0.0430",
       "taux_marge": "0.3534",
       "taux_primes": "0.4801",
@@ -12572,6 +13692,14 @@
        "valeur": "-3198564",
        "page": 6
       },
+      "DISP": {
+       "valeur": "10454182",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "120231073",
+       "page": 3
+      },
       "TREV": {
        "valeur": "365868649",
        "page": 4
@@ -12600,6 +13728,8 @@
       "tms": "5.0879",
       "couverture": "1.4610",
       "autonomie": "0.3021",
+      "liquidite": "0.0870",
+      "part_disp": "0.0091",
       "croissance": "0.0265",
       "taux_marge": "0.2832",
       "taux_primes": "0.4777",
@@ -12693,6 +13823,14 @@
        "valeur": "-5224230",
        "page": 6
       },
+      "DISP": {
+       "valeur": "4096782",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "107448968",
+       "page": 3
+      },
       "TREV": {
        "valeur": "401918838",
        "page": 4
@@ -12721,6 +13859,8 @@
       "tms": "5.3200",
       "couverture": "1.5972",
       "autonomie": "0.3345",
+      "liquidite": "0.0381",
+      "part_disp": "0.0035",
       "croissance": "0.0430",
       "taux_marge": "0.4157",
       "taux_primes": "0.5033",
@@ -12820,6 +13960,14 @@
        "valeur": "187099",
        "page": 6
       },
+      "DISP": {
+       "valeur": "10303741",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "9994292",
+       "page": 3
+      },
       "TREV": {
        "valeur": "62076873",
        "page": 5
@@ -12844,6 +13992,8 @@
       "tms": "-3.2562",
       "couverture": "0.3520",
       "autonomie": "-0.2242",
+      "liquidite": "1.0310",
+      "part_disp": "0.0625",
       "croissance": null,
       "taux_marge": "0.3816",
       "taux_primes": "0.3782",
@@ -12925,6 +14075,14 @@
        "valeur": "-120857",
        "page": 6
       },
+      "DISP": {
+       "valeur": "5133069",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "16837702",
+       "page": 3
+      },
       "TREV": {
        "valeur": "72959864",
        "page": 4
@@ -12949,6 +14107,8 @@
       "tms": "-2.1647",
       "couverture": "0.4820",
       "autonomie": "-0.1198",
+      "liquidite": "0.3049",
+      "part_disp": "0.0246",
       "croissance": null,
       "taux_marge": "0.2804",
       "taux_primes": "0.4671",
@@ -13030,6 +14190,14 @@
        "valeur": "-205077",
        "page": 6
       },
+      "DISP": {
+       "valeur": "5185486",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "25470383",
+       "page": 3
+      },
       "TREV": {
        "valeur": "80857475",
        "page": 4
@@ -13058,6 +14226,8 @@
       "tms": "1.4161",
       "couverture": "0.8167",
       "autonomie": "0.0919",
+      "liquidite": "0.2036",
+      "part_disp": "0.0177",
       "croissance": "0.0774",
       "taux_marge": "0.3549",
       "taux_primes": "0.4696",
@@ -13119,6 +14289,14 @@
        "valeur": "157302434",
        "page": 3
       },
+      "DISP": {
+       "valeur": "4752456",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "24795139",
+       "page": 3
+      },
       "CA_1": {
        "valeur": "75251403",
        "page": null
@@ -13143,6 +14321,8 @@
       "tms": null,
       "couverture": "0.8853",
       "autonomie": "0.0495",
+      "liquidite": "0.1917",
+      "part_disp": "0.0161",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -13232,6 +14412,14 @@
        "valeur": "-241024",
        "page": 6
       },
+      "DISP": {
+       "valeur": "5276919",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "31192701",
+       "page": 3
+      },
       "TREV": {
        "valeur": "99963433",
        "page": 4
@@ -13256,6 +14444,8 @@
       "tms": "1.4818",
       "couverture": "0.9307",
       "autonomie": "0.0995",
+      "liquidite": "0.1692",
+      "part_disp": "0.0163",
       "croissance": null,
       "taux_marge": "0.2702",
       "taux_primes": "0.5355",
@@ -13349,6 +14539,14 @@
        "valeur": "-14215",
        "page": 6
       },
+      "DISP": {
+       "valeur": "6721576",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "37423337",
+       "page": 3
+      },
       "TREV": {
        "valeur": "106661545",
        "page": 4
@@ -13377,6 +14575,8 @@
       "tms": "2.4942",
       "couverture": "0.9945",
       "autonomie": "0.1483",
+      "liquidite": "0.1796",
+      "part_disp": "0.0171",
       "croissance": "0.0236",
       "taux_marge": "0.2382",
       "taux_primes": "0.4844",
@@ -13431,7 +14631,7 @@
        "page": 2
       },
       "CP": {
-       "valeur": "104906481",
+       "valeur": "63173519",
        "page": 3
       },
       "RN": {
@@ -13451,27 +14651,35 @@
        "page": 4
       },
       "CS": {
-       "valeur": "68675357",
+       "valeur": "68638755",
        "page": 4
       },
       "FG": {
-       "valeur": "24467517",
+       "valeur": "24665325",
        "page": 4
       },
       "RT": {
-       "valeur": "7429836",
+       "valeur": "6850166",
        "page": 4
       },
       "RPLAC": {
-       "valeur": "8523956",
+       "valeur": "9310188",
        "page": 4
       },
       "RNT": {
        "valeur": "-608796",
        "page": 6
       },
+      "DISP": {
+       "valeur": "15834984",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "44348364",
+       "page": 3
+      },
       "TREV": {
-       "valeur": "122149554",
+       "valeur": "121951746",
        "page": 4
       },
       "CA_1": {
@@ -13480,29 +14688,31 @@
       }
      },
      "ratios": {
-      "roe": "0.0815",
+      "roe": "0.1354",
       "taux_profit": "0.0829",
-      "rotation_cp": "0.9838",
-      "trt": "0.0720",
-      "sp": "0.6654",
-      "frais": "0.2371",
-      "combine": "0.9025",
-      "trp": "0.0826",
-      "rendement_plac": "0.0396",
+      "rotation_cp": "1.6337",
+      "trt": "0.0664",
+      "sp": "0.6651",
+      "frais": "0.2390",
+      "combine": "0.9040",
+      "trp": "0.0902",
+      "rendement_plac": "0.0433",
       "levier_plac": "2.0837",
       "trnt": "-0.0059",
       "roa": "0.0198",
-      "marge": "0.0700",
-      "productivite": "0.2833",
+      "marge": "0.0701",
+      "productivite": "0.2829",
       "levier_fin": "3.9742",
-      "tms": "4.6830",
+      "tms": "2.7596",
       "couverture": "1.0633",
-      "autonomie": "0.2632",
+      "autonomie": "0.1664",
+      "liquidite": "0.3571",
+      "part_disp": "0.0367",
       "croissance": "0.1623",
-      "taux_marge": "0.3346",
+      "taux_marge": "0.3349",
       "taux_primes": "0.5364",
       "pt_primes": "1.8643",
-      "pt_cp": "1.9280"
+      "pt_cp": "3.2016"
      },
      "controles": {
       "bilan": {
@@ -13528,8 +14738,8 @@
        "mesure": "0.0496"
       },
       "continuite_cp": {
-       "statut": "a_verifier",
-       "mesure": "0.9399"
+       "statut": "ok",
+       "mesure": "0.1006"
       }
      }
     },
@@ -13591,6 +14801,14 @@
        "valeur": "-249775",
        "page": 6
       },
+      "DISP": {
+       "valeur": "12910892",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "47313069",
+       "page": 3
+      },
       "TREV": {
        "valeur": "142051114",
        "page": 4
@@ -13619,6 +14837,8 @@
       "tms": "2.6412",
       "couverture": "1.0297",
       "autonomie": "0.1820",
+      "liquidite": "0.2729",
+      "part_disp": "0.0285",
       "croissance": "0.2005",
       "taux_marge": "0.4187",
       "taux_primes": "0.6104",
@@ -13650,7 +14870,7 @@
       },
       "continuite_cp": {
        "statut": "ok",
-       "mesure": "-0.3978"
+       "mesure": "0.0000"
       }
      }
     },
@@ -13712,6 +14932,14 @@
        "valeur": "155474",
        "page": 6
       },
+      "DISP": {
+       "valeur": "18428136",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "46349566",
+       "page": 3
+      },
       "TREV": {
        "valeur": "153407078",
        "page": 4
@@ -13740,6 +14968,8 @@
       "tms": "2.6610",
       "couverture": "0.9744",
       "autonomie": "0.1852",
+      "liquidite": "0.3976",
+      "part_disp": "0.0384",
       "croissance": "0.1086",
       "taux_marge": "0.4398",
       "taux_primes": "0.6337",
@@ -13794,7 +15024,7 @@
        "page": 2
       },
       "CP": {
-       "valeur": "71699868",
+       "valeur": "73880132",
        "page": 3
       },
       "RN": {
@@ -13814,7 +15044,7 @@
        "page": 4
       },
       "CS": {
-       "valeur": "96451452",
+       "valeur": "96377370",
        "page": 4
       },
       "FG": {
@@ -13833,6 +15063,14 @@
        "valeur": "-741885",
        "page": 6
       },
+      "DISP": {
+       "valeur": "21286572",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "97757381",
+       "page": 3
+      },
       "TREV": {
        "valeur": "182093248",
        "page": 4
@@ -13843,13 +15081,13 @@
       }
      },
      "ratios": {
-      "roe": "0.1283",
+      "roe": "0.1245",
       "taux_profit": "0.0583",
-      "rotation_cp": "2.1995",
+      "rotation_cp": "2.1346",
       "trt": "0.0466",
-      "sp": "0.6116",
+      "sp": "0.6111",
       "frais": "0.2526",
-      "combine": "0.8642",
+      "combine": "0.8638",
       "trp": "0.0402",
       "rendement_plac": "0.0334",
       "levier_plac": "1.2038",
@@ -13858,14 +15096,16 @@
       "marge": "0.0505",
       "productivite": "0.3986",
       "levier_fin": "2.8680",
-      "tms": "2.1656",
+      "tms": "2.2340",
       "couverture": "1.0528",
-      "autonomie": "0.1771",
+      "autonomie": "0.1819",
+      "liquidite": "0.2177",
+      "part_disp": "0.0466",
       "croissance": "0.1031",
-      "taux_marge": "0.3884",
+      "taux_marge": "0.3889",
       "taux_primes": "0.8832",
       "pt_primes": "1.1322",
-      "pt_cp": "2.5150"
+      "pt_cp": "2.4408"
      },
      "controles": {
       "bilan": {
@@ -13892,7 +15132,7 @@
       },
       "continuite_cp": {
        "statut": "ok",
-       "mesure": "-0.2085"
+       "mesure": "-0.1820"
       }
      }
     },
@@ -13954,6 +15194,14 @@
        "valeur": "-574600",
        "page": 6
       },
+      "DISP": {
+       "valeur": "20178378",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "98402862",
+       "page": 3
+      },
       "TREV": {
        "valeur": "211141302",
        "page": 4
@@ -13982,6 +15230,8 @@
       "tms": "2.0544",
       "couverture": "1.1518",
       "autonomie": "0.1750",
+      "liquidite": "0.2051",
+      "part_disp": "0.0383",
       "croissance": "0.2352",
       "taux_marge": "0.3736",
       "taux_primes": "0.9548",
@@ -14013,7 +15263,7 @@
       },
       "continuite_cp": {
        "statut": "ok",
-       "mesure": "0.0304"
+       "mesure": "0.0000"
       }
      }
     },
@@ -14075,6 +15325,14 @@
        "valeur": "-399389",
        "page": 6
       },
+      "DISP": {
+       "valeur": "38741564",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "109673480",
+       "page": 3
+      },
       "TREV": {
        "valeur": "238271180",
        "page": 4
@@ -14103,6 +15361,8 @@
       "tms": "2.0737",
       "couverture": "1.1123",
       "autonomie": "0.1717",
+      "liquidite": "0.3532",
+      "part_disp": "0.0661",
       "croissance": "0.1002",
       "taux_marge": "0.3779",
       "taux_primes": "0.9677",
@@ -14196,6 +15456,14 @@
        "valeur": "-195110",
        "page": 6
       },
+      "DISP": {
+       "valeur": "30395081",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "164092300",
+       "page": 3
+      },
       "TREV": {
        "valeur": "276636026",
        "page": 4
@@ -14224,6 +15492,8 @@
       "tms": "1.4880",
       "couverture": "1.1745",
       "autonomie": "0.1297",
+      "liquidite": "0.1852",
+      "part_disp": "0.0475",
       "croissance": "0.1402",
       "taux_marge": "0.3570",
       "taux_primes": "1.0104",
@@ -14323,6 +15593,14 @@
        "valeur": "-3648750",
        "page": 6
       },
+      "DISP": {
+       "valeur": "4700525",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "19660611",
+       "page": 3
+      },
       "TREV": {
        "valeur": "123725856",
        "page": 4
@@ -14347,6 +15625,8 @@
       "tms": "-1.4772",
       "couverture": "0.7121",
       "autonomie": "-0.0977",
+      "liquidite": "0.2391",
+      "part_disp": "0.0157",
       "croissance": null,
       "taux_marge": "0.4059",
       "taux_primes": "0.4436",
@@ -14393,6 +15673,10 @@
       "PLAC": {
        "valeur": "5000",
        "page": 1
+      },
+      "DISP": {
+       "valeur": "9975656",
+       "page": 1
       }
      },
      "ratios": {
@@ -14414,6 +15698,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": "0.9944",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -14460,6 +15746,14 @@
       "PT": {
        "valeur": "16162360",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "6466244",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "342202",
+       "page": 3
       }
      },
      "ratios": {
@@ -14481,6 +15775,8 @@
       "tms": null,
       "couverture": "1.0986",
       "autonomie": "0.3336",
+      "liquidite": "18.8960",
+      "part_disp": "0.2519",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -14562,6 +15858,14 @@
        "valeur": "-213301",
        "page": 5
       },
+      "DISP": {
+       "valeur": "712710",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "3954144",
+       "page": 3
+      },
       "TREV": {
        "valeur": "60908848",
        "page": 4
@@ -14586,6 +15890,8 @@
       "tms": "0.8359",
       "couverture": "0.9944",
       "autonomie": "0.0660",
+      "liquidite": "0.1802",
+      "part_disp": "0.0045",
       "croissance": null,
       "taux_marge": "0.0487",
       "taux_primes": "0.3755",
@@ -14663,6 +15969,14 @@
        "valeur": "24016",
        "page": 5
       },
+      "DISP": {
+       "valeur": "957338",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "10059488",
+       "page": 3
+      },
       "TREV": {
        "valeur": "103709555",
        "page": 4
@@ -14687,6 +16001,8 @@
       "tms": "0.8221",
       "couverture": null,
       "autonomie": "0.0642",
+      "liquidite": "0.0952",
+      "part_disp": "0.0032",
       "croissance": null,
       "taux_marge": "-0.0049",
       "taux_primes": "0.3248",
@@ -14767,6 +16083,14 @@
        "valeur": "-12561168",
        "page": 5
       },
+      "DISP": {
+       "valeur": "21843593",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "15224573",
+       "page": 3
+      },
       "TREV": {
        "valeur": "133574948",
        "page": 4
@@ -14791,6 +16115,8 @@
       "tms": "1.2401",
       "couverture": "0.9751",
       "autonomie": "0.0683",
+      "liquidite": "1.4348",
+      "part_disp": "0.0450",
       "croissance": null,
       "taux_marge": "-0.0759",
       "taux_primes": "0.2360",
@@ -14844,6 +16170,14 @@
        "valeur": "16042139",
        "page": 4
       },
+      "DISP": {
+       "valeur": "18919906",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "6143201",
+       "page": 3
+      },
       "CA_1": {
        "valeur": "101028184",
        "page": null
@@ -14868,6 +16202,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.0738",
+      "liquidite": "3.0798",
+      "part_disp": "0.0314",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -14956,6 +16292,14 @@
        "valeur": "-1392389",
        "page": 5
       },
+      "DISP": {
+       "valeur": "39540341",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "7036281",
+       "page": 3
+      },
       "TREV": {
        "valeur": "163765590",
        "page": 4
@@ -14980,6 +16324,8 @@
       "tms": "1.9513",
       "couverture": "0.9730",
       "autonomie": "0.0806",
+      "liquidite": "5.6195",
+      "part_disp": "0.0553",
       "croissance": null,
       "taux_marge": "-0.1474",
       "taux_primes": "0.1755",
@@ -15073,6 +16419,14 @@
        "valeur": "-1265873",
        "page": 5
       },
+      "DISP": {
+       "valeur": "41433841",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "11824036",
+       "page": 3
+      },
       "TREV": {
        "valeur": "194591792",
        "page": 4
@@ -15101,6 +16455,8 @@
       "tms": "2.1282",
       "couverture": "0.9859",
       "autonomie": "0.0828",
+      "liquidite": "3.5042",
+      "part_disp": "0.0495",
       "croissance": "0.1934",
       "taux_marge": "-0.1673",
       "taux_primes": "0.1803",
@@ -15194,6 +16550,14 @@
        "valeur": "-996701",
        "page": 5
       },
+      "DISP": {
+       "valeur": "97137703",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "14918391",
+       "page": 3
+      },
       "TREV": {
        "valeur": "209181518",
        "page": 4
@@ -15222,6 +16586,8 @@
       "tms": "1.9617",
       "couverture": "0.9144",
       "autonomie": "0.0741",
+      "liquidite": "6.5113",
+      "part_disp": "0.1056",
       "croissance": "0.0629",
       "taux_marge": "-0.1744",
       "taux_primes": "0.1731",
@@ -15315,6 +16681,14 @@
        "valeur": "52495",
        "page": 5
       },
+      "DISP": {
+       "valeur": "47663060",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "11204435",
+       "page": 3
+      },
       "TREV": {
        "valeur": "243045121",
        "page": 4
@@ -15343,6 +16717,8 @@
       "tms": "1.7807",
       "couverture": "0.9670",
       "autonomie": "0.0715",
+      "liquidite": "4.2539",
+      "part_disp": "0.0466",
       "croissance": "0.1842",
       "taux_marge": "-0.1697",
       "taux_primes": "0.1830",
@@ -15430,6 +16806,10 @@
        "valeur": "-18708.623",
        "page": 3
       },
+      "DISP": {
+       "valeur": "980022.092",
+       "page": 1
+      },
       "TREV": {
        "valeur": "10715531.264",
        "page": 2
@@ -15454,6 +16834,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": "0.0259",
       "croissance": null,
       "taux_marge": "-0.0015",
       "taux_primes": null,
@@ -15492,6 +16874,10 @@
       "PLAC": {
        "valeur": "71801240.365",
        "page": 1
+      },
+      "DISP": {
+       "valeur": "66079.962",
+       "page": 2
       }
      },
      "ratios": {
@@ -15513,6 +16899,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": "0.0007",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -15588,6 +16976,14 @@
        "valeur": "-24887",
        "page": 4
       },
+      "DISP": {
+       "valeur": "167177",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "1889392",
+       "page": 2
+      },
       "TREV": {
        "valeur": "22970374",
        "page": 3
@@ -15612,6 +17008,8 @@
       "tms": "1.7193",
       "couverture": "0.9477",
       "autonomie": "0.0675",
+      "liquidite": "0.0885",
+      "part_disp": "0.0016",
       "croissance": null,
       "taux_marge": "-0.0199",
       "taux_primes": "0.1811",
@@ -15697,6 +17095,14 @@
        "valeur": "130099.361",
        "page": 4
       },
+      "DISP": {
+       "valeur": "2538339.659",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "2443344.057",
+       "page": 2
+      },
       "TREV": {
        "valeur": "30637551.789",
        "page": 3
@@ -15721,6 +17127,8 @@
       "tms": "2.0708",
       "couverture": "0.9936",
       "autonomie": "0.0847",
+      "liquidite": "1.0389",
+      "part_disp": "0.0181",
       "croissance": null,
       "taux_marge": "0.0760",
       "taux_primes": "0.1871",
@@ -15802,6 +17210,14 @@
        "valeur": "-100691",
        "page": 5
       },
+      "DISP": {
+       "valeur": "926393",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "3362303",
+       "page": 3
+      },
       "TREV": {
        "valeur": "35425982",
        "page": 4
@@ -15830,6 +17246,8 @@
       "tms": "1.9193",
       "couverture": "0.9766",
       "autonomie": "0.0799",
+      "liquidite": "0.2755",
+      "part_disp": "0.0058",
       "croissance": "0.1690",
       "taux_marge": "0.0611",
       "taux_primes": "0.1903",
@@ -15923,6 +17341,14 @@
        "valeur": "-132516",
        "page": 4
       },
+      "DISP": {
+       "valeur": "11573889",
+       "page": 1
+      },
+      "DCT": {
+       "valeur": "2719320",
+       "page": 2
+      },
       "TREV": {
        "valeur": "40425124",
        "page": 3
@@ -15947,6 +17373,8 @@
       "tms": "1.3296",
       "couverture": "0.8765",
       "autonomie": "0.0677",
+      "liquidite": "4.2562",
+      "part_disp": "0.0587",
       "croissance": null,
       "taux_marge": "-0.0619",
       "taux_primes": "0.1707",
@@ -16028,6 +17456,14 @@
        "valeur": "-151832",
        "page": 5
       },
+      "DISP": {
+       "valeur": "7187865",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "3290997",
+       "page": 3
+      },
       "TREV": {
        "valeur": "51234543",
        "page": 4
@@ -16056,6 +17492,8 @@
       "tms": "1.1538",
       "couverture": "0.9056",
       "autonomie": "0.0684",
+      "liquidite": "2.1841",
+      "part_disp": "0.0328",
       "croissance": "0.2620",
       "taux_marge": "-0.0612",
       "taux_primes": "0.1946",
@@ -16149,6 +17587,14 @@
        "valeur": "-400075.700",
        "page": 5
       },
+      "DISP": {
+       "valeur": "1529820.924",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "4284819.151",
+       "page": 3
+      },
       "TREV": {
        "valeur": "64540933.200",
        "page": 4
@@ -16177,6 +17623,8 @@
       "tms": "1.7529",
       "couverture": "0.9845",
       "autonomie": "0.1021",
+      "liquidite": "0.3570",
+      "part_disp": "0.0061",
       "croissance": "0.3219",
       "taux_marge": "0.0003",
       "taux_primes": "0.2339",
@@ -16270,6 +17718,14 @@
        "valeur": "-469201",
        "page": 5
       },
+      "DISP": {
+       "valeur": "14878297",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "4739478",
+       "page": 3
+      },
       "TREV": {
        "valeur": "60970176",
        "page": 4
@@ -16298,6 +17754,8 @@
       "tms": "2.1280",
       "couverture": "0.9293",
       "autonomie": "0.1003",
+      "liquidite": "3.1392",
+      "part_disp": "0.0543",
       "croissance": "-0.1031",
       "taux_marge": "0.0055",
       "taux_primes": "0.1910",
@@ -16391,6 +17849,14 @@
        "valeur": "-4243185",
        "page": 5
       },
+      "DISP": {
+       "valeur": "2126393",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "7287936",
+       "page": 3
+      },
       "TREV": {
        "valeur": "81515982",
        "page": 4
@@ -16415,6 +17881,8 @@
       "tms": "2.4720",
       "couverture": "1.0348",
       "autonomie": "0.1107",
+      "liquidite": "0.2918",
+      "part_disp": "0.0062",
       "croissance": null,
       "taux_marge": "-0.0053",
       "taux_primes": "0.1982",
@@ -16496,6 +17964,14 @@
        "valeur": "-1668753",
        "page": 5
       },
+      "DISP": {
+       "valeur": "5462243",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "13373017",
+       "page": 3
+      },
       "TREV": {
        "valeur": "106273535",
        "page": 4
@@ -16524,6 +18000,8 @@
       "tms": "2.0584",
       "couverture": "1.0301",
       "autonomie": "0.1127",
+      "liquidite": "0.4085",
+      "part_disp": "0.0143",
       "croissance": "0.3793",
       "taux_marge": "-0.0175",
       "taux_primes": "0.2514",
@@ -16617,6 +18095,14 @@
        "valeur": "-292080",
        "page": 5
       },
+      "DISP": {
+       "valeur": "389530",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "10521163",
+       "page": 3
+      },
       "TREV": {
        "valeur": "112147993",
        "page": 4
@@ -16645,6 +18131,8 @@
       "tms": "2.2324",
       "couverture": "1.0259",
       "autonomie": "0.1108",
+      "liquidite": "0.0370",
+      "part_disp": "0.0010",
       "croissance": "0.0307",
       "taux_marge": "-0.0264",
       "taux_primes": "0.2368",
@@ -16738,6 +18226,14 @@
        "valeur": "-888676",
        "page": 5
       },
+      "DISP": {
+       "valeur": "6965368",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "4996281",
+       "page": 3
+      },
       "TREV": {
        "valeur": "129406074",
        "page": 4
@@ -16766,6 +18262,8 @@
       "tms": "2.1016",
       "couverture": "1.0287",
       "autonomie": "0.1155",
+      "liquidite": "1.3941",
+      "part_disp": "0.0149",
       "croissance": "0.1406",
       "taux_marge": "0.0287",
       "taux_primes": "0.2345",
@@ -16859,6 +18357,14 @@
        "valeur": "-1002435",
        "page": 5
       },
+      "DISP": {
+       "valeur": "8264007",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "6201795",
+       "page": 3
+      },
       "TREV": {
        "valeur": "154808946",
        "page": 4
@@ -16887,6 +18393,8 @@
       "tms": "2.0630",
       "couverture": "1.0279",
       "autonomie": "0.1052",
+      "liquidite": "1.3325",
+      "part_disp": "0.0153",
       "croissance": "0.1859",
       "taux_marge": "-0.0540",
       "taux_primes": "0.2375",
@@ -16980,6 +18488,14 @@
        "valeur": "-643247",
        "page": 5
       },
+      "DISP": {
+       "valeur": "3363525",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "13587268",
+       "page": 3
+      },
       "TREV": {
        "valeur": "182252896",
        "page": 4
@@ -17008,6 +18524,8 @@
       "tms": "1.8459",
       "couverture": "1.0380",
       "autonomie": "0.0969",
+      "liquidite": "0.2475",
+      "part_disp": "0.0053",
       "croissance": "0.1945",
       "taux_marge": "-0.0640",
       "taux_primes": "0.2434",
@@ -17049,6 +18567,329 @@
    "company_id": 19,
    "cotee": false,
    "exercices": [
+    {
+     "annee": 2010,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311210.pdf",
+     "date_publication": "2010-12-31",
+     "date_collecte": "2026-12-12T18:42:04Z",
+     "postes": {
+      "TA": {
+       "valeur": "18865319",
+       "page": 1
+      },
+      "AI": {
+       "valeur": "115166",
+       "page": 1
+      },
+      "PLAC": {
+       "valeur": "16365282",
+       "page": 1
+      },
+      "CP": {
+       "valeur": "2711604",
+       "page": 2
+      },
+      "RN": {
+       "valeur": "270624",
+       "page": 2
+      },
+      "PT": {
+       "valeur": "12642052",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "3210479",
+       "page": 2
+      }
+     },
+     "ratios": {
+      "roe": "0.0998",
+      "taux_profit": null,
+      "rotation_cp": null,
+      "trt": null,
+      "sp": null,
+      "frais": null,
+      "combine": null,
+      "trp": null,
+      "rendement_plac": null,
+      "levier_plac": null,
+      "trnt": null,
+      "roa": "0.0143",
+      "marge": null,
+      "productivite": null,
+      "levier_fin": null,
+      "tms": null,
+      "couverture": "1.2945",
+      "autonomie": "0.1581",
+      "liquidite": null,
+      "part_disp": null,
+      "croissance": null,
+      "taux_marge": null,
+      "taux_primes": null,
+      "pt_primes": null,
+      "pt_cp": "4.6622"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      }
+     }
+    },
+    {
+     "annee": 2011,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311211.pdf",
+     "date_publication": "2011-12-31",
+     "date_collecte": "2026-12-12T18:40:04Z",
+     "postes": {
+      "TA": {
+       "valeur": "18560479",
+       "page": 2
+      },
+      "AI": {
+       "valeur": "77162",
+       "page": 2
+      },
+      "PLAC": {
+       "valeur": "15154916",
+       "page": 2
+      },
+      "CP": {
+       "valeur": "2440980",
+       "page": 3
+      },
+      "RN": {
+       "valeur": "-997305",
+       "page": 3
+      },
+      "PT": {
+       "valeur": "14123537",
+       "page": 3
+      },
+      "CA": {
+       "valeur": "3220991",
+       "page": 4
+      },
+      "PA": {
+       "valeur": "3220991",
+       "page": 4
+      },
+      "CS": {
+       "valeur": "3841170",
+       "page": 4
+      },
+      "FG": {
+       "valeur": "995919",
+       "page": 4
+      },
+      "RT": {
+       "valeur": "1088690",
+       "page": 4
+      },
+      "RPLAC": {
+       "valeur": "197417",
+       "page": 4
+      },
+      "RNT": {
+       "valeur": "62819",
+       "page": 5
+      },
+      "DISP": {
+       "valeur": "60283",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "2248313",
+       "page": 3
+      },
+      "TREV": {
+       "valeur": "4281274",
+       "page": 4
+      }
+     },
+     "ratios": {
+      "roe": "-0.4086",
+      "taux_profit": "-0.3096",
+      "rotation_cp": "1.3195",
+      "trt": "0.3380",
+      "sp": "1.1925",
+      "frais": "0.3092",
+      "combine": "1.5017",
+      "trp": "0.0613",
+      "rendement_plac": "0.0130",
+      "levier_plac": "4.7050",
+      "trnt": "0.0195",
+      "roa": "-0.0537",
+      "marge": "-0.2329",
+      "productivite": "0.2307",
+      "levier_fin": "5.7624",
+      "tms": "3.6694",
+      "couverture": "1.0730",
+      "autonomie": "0.0778",
+      "liquidite": "0.0268",
+      "part_disp": "0.0032",
+      "croissance": null,
+      "taux_marge": "-0.1925",
+      "taux_primes": "0.2281",
+      "pt_primes": "4.3848",
+      "pt_cp": "5.7860"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.0162"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1172"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1996"
+      }
+     }
+    },
+    {
+     "annee": 2012,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311212.pdf",
+     "date_publication": "2012-12-31",
+     "date_collecte": "2026-12-12T18:38:35Z",
+     "postes": {
+      "TA": {
+       "valeur": "19980765",
+       "page": 2
+      },
+      "CP": {
+       "valeur": "1443675",
+       "page": 3
+      },
+      "RN": {
+       "valeur": "150465",
+       "page": 3
+      },
+      "PT": {
+       "valeur": "15159373",
+       "page": 3
+      },
+      "CA": {
+       "valeur": "4623080",
+       "page": 4
+      },
+      "PA": {
+       "valeur": "4623080",
+       "page": 4
+      },
+      "CS": {
+       "valeur": "4028211",
+       "page": 4
+      },
+      "FG": {
+       "valeur": "1212048",
+       "page": 4
+      },
+      "RT": {
+       "valeur": "139313",
+       "page": 4
+      },
+      "RPLAC": {
+       "valeur": "780883",
+       "page": 4
+      },
+      "RNT": {
+       "valeur": "-64578",
+       "page": 5
+      },
+      "DISP": {
+       "valeur": "172977",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "1227643",
+       "page": 3
+      },
+      "TREV": {
+       "valeur": "7544872",
+       "page": 4
+      },
+      "CA_1": {
+       "valeur": "3220991",
+       "page": null
+      }
+     },
+     "ratios": {
+      "roe": "0.1042",
+      "taux_profit": "0.0325",
+      "rotation_cp": "3.2023",
+      "trt": "0.0301",
+      "sp": "0.8713",
+      "frais": "0.2622",
+      "combine": "1.1335",
+      "trp": "0.1689",
+      "rendement_plac": null,
+      "levier_plac": null,
+      "trnt": "-0.0140",
+      "roa": "0.0075",
+      "marge": "0.0199",
+      "productivite": "0.3776",
+      "levier_fin": "4.3220",
+      "tms": null,
+      "couverture": null,
+      "autonomie": "0.0798",
+      "liquidite": "0.1409",
+      "part_disp": "0.0087",
+      "croissance": "0.4353",
+      "taux_marge": "0.1287",
+      "taux_primes": "0.3050",
+      "pt_primes": "3.2791",
+      "pt_cp": "10.5005"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0765"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0733"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
+     }
+    },
     {
      "annee": 2013,
      "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/GAT_VIE_EFD311213.pdf",
@@ -17099,9 +18940,21 @@
        "valeur": "12049",
        "page": 5
       },
+      "DISP": {
+       "valeur": "554302",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "682330",
+       "page": 3
+      },
       "TREV": {
        "valeur": "7746712",
        "page": 4
+      },
+      "CA_1": {
+       "valeur": "4623080",
+       "page": null
       }
      },
      "ratios": {
@@ -17123,7 +18976,9 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.2191",
-      "croissance": null,
+      "liquidite": "0.8124",
+      "part_disp": "0.0207",
+      "croissance": "0.3750",
       "taux_marge": "0.1230",
       "taux_primes": "0.3762",
       "pt_primes": "2.6581",
@@ -17141,6 +18996,18 @@
       "primes": {
        "statut": "ok",
        "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.3406"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1146"
+      },
+      "continuite_cp": {
+       "statut": "a_verifier",
+       "mesure": "2.7707"
       }
      }
     },
@@ -17202,6 +19069,10 @@
        "valeur": "13",
        "page": 4
       },
+      "DCT": {
+       "valeur": "1726284",
+       "page": 2
+      },
       "TREV": {
        "valeur": "10993319",
        "page": 3
@@ -17230,6 +19101,8 @@
       "tms": "3.7625",
       "couverture": "1.0333",
       "autonomie": "0.0942",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": "0.2269",
       "taux_marge": "-0.2101",
       "taux_primes": "0.1372",
@@ -17291,6 +19164,10 @@
        "valeur": "1555552",
        "page": 4
       },
+      "DCT": {
+       "valeur": "1298540",
+       "page": 3
+      },
       "CA_1": {
        "valeur": "7798944",
        "page": null
@@ -17315,6 +19192,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.1020",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -17385,6 +19264,14 @@
       "RPLAC": {
        "valeur": "4493622",
        "page": 4
+      },
+      "DISP": {
+       "valeur": "2744450",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "1338018",
+       "page": 3
       }
      },
      "ratios": {
@@ -17406,6 +19293,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.1049",
+      "liquidite": "2.0511",
+      "part_disp": "0.0305",
       "croissance": null,
       "taux_marge": "-0.0082",
       "taux_primes": "0.2869",
@@ -17461,6 +19350,10 @@
        "valeur": "76217132",
        "page": 3
       },
+      "DCT": {
+       "valeur": "937853",
+       "page": 3
+      },
       "CA_1": {
        "valeur": "18572560",
        "page": null
@@ -17485,6 +19378,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.0953",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -17555,6 +19450,14 @@
       "RPLAC": {
        "valeur": "8366121",
        "page": 4
+      },
+      "DISP": {
+       "valeur": "2165972",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "1294961",
+       "page": 3
       }
      },
      "ratios": {
@@ -17576,6 +19479,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.0886",
+      "liquidite": "1.6726",
+      "part_disp": "0.0161",
       "croissance": null,
       "taux_marge": "-0.0538",
       "taux_primes": "0.3641",
@@ -17651,6 +19556,14 @@
        "valeur": "12986544",
        "page": 4
       },
+      "DISP": {
+       "valeur": "1373529",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "1790440",
+       "page": 3
+      },
       "CA_1": {
        "valeur": "41757969",
        "page": null
@@ -17675,6 +19588,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.0720",
+      "liquidite": "0.7671",
+      "part_disp": "0.0071",
       "croissance": "0.4808",
       "taux_marge": "-0.0828",
       "taux_primes": "0.3695",
@@ -17730,6 +19645,10 @@
        "valeur": "198747040",
        "page": 3
       },
+      "DCT": {
+       "valeur": "1441229",
+       "page": 3
+      },
       "CA_1": {
        "valeur": "61834100",
        "page": null
@@ -17754,6 +19673,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.0651",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -17804,6 +19725,10 @@
       "PT": {
        "valeur": "171267960",
        "page": 3
+      },
+      "DCT": {
+       "valeur": "1515538",
+       "page": 3
       }
      },
      "ratios": {
@@ -17825,6 +19750,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.0824",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -17875,6 +19802,10 @@
       "PT": {
        "valeur": "206175947",
        "page": 3
+      },
+      "DCT": {
+       "valeur": "1799053",
+       "page": 3
       }
      },
      "ratios": {
@@ -17896,6 +19827,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.0808",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -17946,6 +19879,10 @@
       "PT": {
        "valeur": "251696562",
        "page": 3
+      },
+      "DCT": {
+       "valeur": "4059223",
+       "page": 3
       }
      },
      "ratios": {
@@ -17967,6 +19904,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.0763",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -18017,6 +19956,10 @@
       "PT": {
        "valeur": "310933412",
        "page": 3
+      },
+      "DCT": {
+       "valeur": "2836979",
+       "page": 3
       }
      },
      "ratios": {
@@ -18038,6 +19981,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.0723",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -18125,6 +20070,14 @@
        "valeur": "391049",
        "page": 5
       },
+      "DISP": {
+       "valeur": "7244276",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "7095949",
+       "page": 3
+      },
       "TREV": {
        "valeur": "125059610",
        "page": 4
@@ -18149,6 +20102,8 @@
       "tms": "1.3126",
       "couverture": "0.9990",
       "autonomie": "0.0731",
+      "liquidite": "1.0209",
+      "part_disp": "0.0171",
       "croissance": null,
       "taux_marge": "-0.1825",
       "taux_primes": "0.2405",
@@ -18223,6 +20178,14 @@
       "RT": {
        "valeur": "-189015",
        "page": 4
+      },
+      "DISP": {
+       "valeur": "541997",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "1021419",
+       "page": 3
       }
      },
      "ratios": {
@@ -18244,6 +20207,8 @@
       "tms": null,
       "couverture": "0.8542",
       "autonomie": "0.1321",
+      "liquidite": "0.5306",
+      "part_disp": "0.0532",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -18321,6 +20286,14 @@
        "valeur": "649",
        "page": 5
       },
+      "DISP": {
+       "valeur": "680634",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "758659",
+       "page": 3
+      },
       "TREV": {
        "valeur": "6953873",
        "page": 4
@@ -18345,6 +20318,8 @@
       "tms": "3.3262",
       "couverture": "0.8998",
       "autonomie": "0.1555",
+      "liquidite": "0.8972",
+      "part_disp": "0.0257",
       "croissance": null,
       "taux_marge": "-0.2593",
       "taux_primes": "0.5195",
@@ -18438,6 +20413,14 @@
        "valeur": "-9550",
        "page": 5
       },
+      "DISP": {
+       "valeur": "525157",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "7156863",
+       "page": 3
+      },
       "TREV": {
        "valeur": "15147838",
        "page": 4
@@ -18466,6 +20449,8 @@
       "tms": "2.3732",
       "couverture": "0.9532",
       "autonomie": "0.0494",
+      "liquidite": "0.0734",
+      "part_disp": "0.0043",
       "croissance": "0.3146",
       "taux_marge": "-0.0148",
       "taux_primes": "0.1127",
@@ -18559,6 +20544,14 @@
        "valeur": "-7165",
        "page": 5
       },
+      "DISP": {
+       "valeur": "815537",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "7179270",
+       "page": 3
+      },
       "TREV": {
        "valeur": "30672969",
        "page": 4
@@ -18583,6 +20576,8 @@
       "tms": "1.4875",
       "couverture": "1.0744",
       "autonomie": "0.0598",
+      "liquidite": "0.1136",
+      "part_disp": "0.0057",
       "croissance": null,
       "taux_marge": "0.0277",
       "taux_primes": "0.2371",
@@ -18664,6 +20659,14 @@
        "valeur": "24709",
        "page": 5
       },
+      "DISP": {
+       "valeur": "248715",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "8676798",
+       "page": 3
+      },
       "TREV": {
        "valeur": "52078731",
        "page": 4
@@ -18692,6 +20695,8 @@
       "tms": "0.8514",
       "couverture": "1.0400",
       "autonomie": "0.0459",
+      "liquidite": "0.0287",
+      "part_disp": "0.0014",
       "croissance": "0.8068",
       "taux_marge": "-0.0929",
       "taux_primes": "0.3055",
@@ -18750,6 +20755,10 @@
       "PLAC": {
        "valeur": "31713",
        "page": 2
+      },
+      "DISP": {
+       "valeur": "14679170",
+       "page": 2
       }
      },
      "ratios": {
@@ -18771,6 +20780,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": "0.9917",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -18813,6 +20824,10 @@
       "RN": {
        "valeur": "-2763800",
        "page": 3
+      },
+      "DCT": {
+       "valeur": "1904494",
+       "page": 3
       }
      },
      "ratios": {
@@ -18834,6 +20849,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.8616",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -18879,6 +20896,10 @@
       "PLAC": {
        "valeur": "12000000",
        "page": 1
+      },
+      "DISP": {
+       "valeur": "2117097",
+       "page": 1
       }
      },
      "ratios": {
@@ -18900,6 +20921,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": "0.1288",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -18962,6 +20985,10 @@
       "RPLAC": {
        "valeur": "3686",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "1347738",
+       "page": 1
       }
      },
      "ratios": {
@@ -18983,6 +21010,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": "0.0843",
       "croissance": null,
       "taux_marge": "0.1246",
       "taux_primes": null,
@@ -19066,6 +21095,10 @@
        "valeur": "129305",
        "page": 6
       },
+      "DCT": {
+       "valeur": "2572605",
+       "page": 3
+      },
       "TREV": {
        "valeur": "25041474",
        "page": 4
@@ -19090,6 +21123,8 @@
       "tms": "1.1644",
       "couverture": "0.8475",
       "autonomie": "0.1788",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": "0.4120",
       "taux_primes": "0.9047",
@@ -19171,6 +21206,10 @@
        "valeur": "225068",
        "page": 6
       },
+      "DCT": {
+       "valeur": "4331929",
+       "page": 3
+      },
       "TREV": {
        "valeur": "44119459",
        "page": 4
@@ -19195,6 +21234,8 @@
       "tms": "1.1174",
       "couverture": "0.9148",
       "autonomie": "0.1607",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": "0.3422",
       "taux_primes": "0.7215",
@@ -19247,6 +21288,14 @@
       "PT": {
        "valeur": "102283503",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "2995152",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "13658649",
+       "page": 3
       }
      },
      "ratios": {
@@ -19268,6 +21317,8 @@
       "tms": null,
       "couverture": "0.9893",
       "autonomie": "0.1954",
+      "liquidite": "0.2193",
+      "part_disp": "0.0194",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -19316,6 +21367,10 @@
       "PT": {
        "valeur": "151830235",
        "page": 3
+      },
+      "DCT": {
+       "valeur": "18572157",
+       "page": 3
       }
      },
      "ratios": {
@@ -19337,6 +21392,8 @@
       "tms": null,
       "couverture": "1.1028",
       "autonomie": "0.1816",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -19385,6 +21442,14 @@
       "PT": {
        "valeur": "193231389",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "2449386",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "13825455",
+       "page": 3
       }
      },
      "ratios": {
@@ -19406,6 +21471,8 @@
       "tms": null,
       "couverture": "1.0996",
       "autonomie": "0.1718",
+      "liquidite": "0.1772",
+      "part_disp": "0.0089",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -19466,6 +21533,14 @@
       "PT": {
        "valeur": "240166476",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "970110",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "18867937",
+       "page": 3
       }
      },
      "ratios": {
@@ -19487,6 +21562,8 @@
       "tms": null,
       "couverture": "1.1181",
       "autonomie": "0.1723",
+      "liquidite": "0.0514",
+      "part_disp": "0.0028",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -19547,6 +21624,10 @@
       "PT": {
        "valeur": "297203922",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "5523532",
+       "page": 2
       }
      },
      "ratios": {
@@ -19568,6 +21649,8 @@
       "tms": null,
       "couverture": "1.0623",
       "autonomie": "0.1619",
+      "liquidite": null,
+      "part_disp": "0.0132",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -19628,6 +21711,14 @@
       "PT": {
        "valeur": "357470771",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "3688312",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "20576643",
+       "page": 3
       }
      },
      "ratios": {
@@ -19649,6 +21740,8 @@
       "tms": null,
       "couverture": "1.0896",
       "autonomie": "0.1539",
+      "liquidite": "0.1792",
+      "part_disp": "0.0076",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -19695,6 +21788,10 @@
       "TA": {
        "valeur": "14952536.425",
        "page": 2
+      },
+      "DISP": {
+       "valeur": "1326015.178",
+       "page": 2
       }
      },
      "ratios": {
@@ -19716,6 +21813,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": null,
+      "liquidite": null,
+      "part_disp": "0.0887",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -19741,6 +21840,10 @@
       "RN": {
        "valeur": "-252954.889",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "1540234.277",
+       "page": 2
       }
      },
      "ratios": {
@@ -19762,6 +21865,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.1880",
+      "liquidite": null,
+      "part_disp": "0.0509",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -19795,6 +21900,10 @@
       "RN": {
        "valeur": "-649994",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "3654548",
+       "page": 2
       }
      },
      "ratios": {
@@ -19816,6 +21925,8 @@
       "tms": null,
       "couverture": null,
       "autonomie": "0.0886",
+      "liquidite": null,
+      "part_disp": "0.0632",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -19861,6 +21972,10 @@
       "PT": {
        "valeur": "42062206",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "7943223",
+       "page": 2
       }
      },
      "ratios": {
@@ -19882,6 +21997,8 @@
       "tms": null,
       "couverture": "0.5987",
       "autonomie": "0.1372",
+      "liquidite": null,
+      "part_disp": "0.1038",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -19938,6 +22055,10 @@
       "PT": {
        "valeur": "48246734",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "6456677",
+       "page": 2
       }
      },
      "ratios": {
@@ -19959,6 +22080,8 @@
       "tms": null,
       "couverture": "0.6784",
       "autonomie": "0.1458",
+      "liquidite": null,
+      "part_disp": "0.0887",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -20019,6 +22142,10 @@
       "PT": {
        "valeur": "59250916",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "5165034",
+       "page": 2
       }
      },
      "ratios": {
@@ -20040,6 +22167,8 @@
       "tms": null,
       "couverture": "0.7450",
       "autonomie": "0.1502",
+      "liquidite": null,
+      "part_disp": "0.0617",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -20100,6 +22229,10 @@
       "PT": {
        "valeur": "72674537",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "28980178",
+       "page": 2
       }
      },
      "ratios": {
@@ -20121,6 +22254,8 @@
       "tms": null,
       "couverture": "0.6199",
       "autonomie": "0.2748",
+      "liquidite": null,
+      "part_disp": "0.2606",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -20202,6 +22337,8 @@
       "tms": null,
       "couverture": "1.0379",
       "autonomie": "0.2385",
+      "liquidite": null,
+      "part_disp": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -20262,6 +22399,10 @@
       "PT": {
        "valeur": "125285751",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "8297897",
+       "page": 2
       }
      },
      "ratios": {
@@ -20283,6 +22424,8 @@
       "tms": null,
       "couverture": "0.9771",
       "autonomie": "0.1855",
+      "liquidite": null,
+      "part_disp": "0.0462",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -20343,6 +22486,10 @@
       "PT": {
        "valeur": "156719017",
        "page": 3
+      },
+      "DISP": {
+       "valeur": "5461021",
+       "page": 2
       }
      },
      "ratios": {
@@ -20364,6 +22511,8 @@
       "tms": null,
       "couverture": "1.0259",
       "autonomie": "0.1593",
+      "liquidite": null,
+      "part_disp": "0.0249",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
@@ -20494,6 +22643,16 @@
      "valeur": null,
      "societes": []
     },
+    "liquidite": {
+     "valeur": null,
+     "societes": []
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": [
+      17
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -20587,6 +22746,14 @@
      "societes": []
     },
     "autonomie": {
+     "valeur": null,
+     "societes": []
+    },
+    "liquidite": {
+     "valeur": null,
+     "societes": []
+    },
+    "part_disp": {
      "valeur": null,
      "societes": []
     },
@@ -20728,6 +22895,21 @@
       4
      ]
     },
+    "liquidite": {
+     "valeur": null,
+     "societes": [
+      1,
+      4
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0133",
+     "societes": [
+      1,
+      4,
+      11
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -20871,6 +23053,21 @@
       4
      ]
     },
+    "liquidite": {
+     "valeur": null,
+     "societes": [
+      1,
+      4
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0345",
+     "societes": [
+      1,
+      3,
+      4
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -20928,6 +23125,14 @@
     },
     "RT": {
      "valeur": "-81871",
+     "societes": [
+      1,
+      4,
+      11
+     ]
+    },
+    "DISP": {
+     "valeur": "5268990.434",
      "societes": [
       1,
       4,
@@ -21058,6 +23263,20 @@
       1
      ]
     },
+    "liquidite": {
+     "valeur": null,
+     "societes": [
+      1,
+      11
+     ]
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": [
+      1,
+      11
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -21194,6 +23413,18 @@
      ]
     },
     "autonomie": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "liquidite": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "part_disp": {
      "valeur": null,
      "societes": [
       1
@@ -21351,6 +23582,18 @@
       11
      ]
     },
+    "liquidite": {
+     "valeur": null,
+     "societes": [
+      11
+     ]
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": [
+      11
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": [
@@ -21476,6 +23719,16 @@
     "autonomie": {
      "valeur": null,
      "societes": []
+    },
+    "liquidite": {
+     "valeur": null,
+     "societes": []
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": [
+      3
+     ]
     },
     "croissance": {
      "valeur": null,
@@ -21579,6 +23832,14 @@
      "valeur": null,
      "societes": []
     },
+    "liquidite": {
+     "valeur": null,
+     "societes": []
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": []
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -21674,6 +23935,18 @@
     "autonomie": {
      "valeur": null,
      "societes": []
+    },
+    "liquidite": {
+     "valeur": null,
+     "societes": [
+      3
+     ]
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": [
+      3
+     ]
     },
     "croissance": {
      "valeur": null,
@@ -21824,6 +24097,19 @@
       9
      ]
     },
+    "liquidite": {
+     "valeur": null,
+     "societes": [
+      9
+     ]
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": [
+      1,
+      9
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -21954,6 +24240,17 @@
      "valeur": null,
      "societes": [
       1
+     ]
+    },
+    "liquidite": {
+     "valeur": null,
+     "societes": []
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": [
+      1,
+      3
      ]
     },
     "croissance": {
@@ -22150,6 +24447,24 @@
       11
      ]
     },
+    "liquidite": {
+     "valeur": "0.2984",
+     "societes": [
+      1,
+      4,
+      9,
+      11
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0204",
+     "societes": [
+      1,
+      9,
+      11,
+      17
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": [
@@ -22303,6 +24618,21 @@
      "valeur": null,
      "societes": []
     },
+    "liquidite": {
+     "valeur": "0.3611",
+     "societes": [
+      1,
+      3,
+      4
+     ]
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": [
+      1,
+      3
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -22425,6 +24755,25 @@
      "valeur": "20096049",
      "societes": [
       1,
+      9,
+      11
+     ]
+    },
+    "DISP": {
+     "valeur": "16072831.702",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17
+     ]
+    },
+    "DCT": {
+     "valeur": "53639417.262",
+     "societes": [
+      1,
+      4,
       9,
       11
      ]
@@ -22617,6 +24966,27 @@
     },
     "autonomie": {
      "valeur": "0.1791",
+     "societes": [
+      1,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "liquidite": {
+     "valeur": "0.3851",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0180",
      "societes": [
       1,
       8,
@@ -22828,6 +25198,23 @@
       8
      ]
     },
+    "liquidite": {
+     "valeur": "0.4440",
+     "societes": [
+      1,
+      3,
+      4,
+      8
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0401",
+     "societes": [
+      1,
+      3,
+      8
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": [
@@ -23013,6 +25400,28 @@
       17
      ]
     },
+    "DISP": {
+     "valeur": "19977277.453",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
+    "DCT": {
+     "valeur": "51879416.319",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
     "TREV": {
      "valeur": "452098363.199",
      "societes": [
@@ -23027,190 +25436,451 @@
    }
   },
   {
-   "annee": 2011,
+   "annee": 2010,
    "secteur": {
     "roe": {
-     "valeur": "0.1616",
+     "valeur": null,
      "societes": [
-      1,
-      4,
-      8,
-      9,
-      11,
-      17
+      19
      ]
     },
     "taux_profit": {
-     "valeur": "0.0928",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "rotation_cp": {
-     "valeur": "1.5370",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "trt": {
-     "valeur": "0.0855",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "sp": {
-     "valeur": "0.8238",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "frais": {
-     "valeur": "0.1959",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "combine": {
-     "valeur": "1.0197",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "trp": {
-     "valeur": "0.0923",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "rendement_plac": {
-     "valeur": "0.0387",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "levier_plac": {
-     "valeur": "2.3867",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "trnt": {
-     "valeur": "-0.0031",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "roa": {
-     "valeur": "0.0266",
+     "valeur": null,
      "societes": [
-      1,
-      4,
-      8,
-      9,
-      11,
-      17
+      19
      ]
     },
     "marge": {
-     "valeur": "0.0804",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "productivite": {
-     "valeur": "0.3414",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "levier_fin": {
-     "valeur": "3.3361",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "tms": {
-     "valeur": "3.1499",
-     "societes": [
-      1,
-      4,
-      9,
-      11,
-      17
-     ]
+     "valeur": null,
+     "societes": []
     },
     "couverture": {
-     "valeur": "0.9972",
+     "valeur": null,
      "societes": [
-      1,
-      4,
-      8,
-      9,
-      11,
-      17
+      19
      ]
     },
     "autonomie": {
-     "valeur": "0.1915",
+     "valeur": null,
+     "societes": [
+      19
+     ]
+    },
+    "liquidite": {
+     "valeur": null,
+     "societes": []
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": []
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": [
+      19
+     ]
+    }
+   },
+   "cotees": {
+    "roe": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_profit": {
+     "valeur": null,
+     "societes": []
+    },
+    "rotation_cp": {
+     "valeur": null,
+     "societes": []
+    },
+    "trt": {
+     "valeur": null,
+     "societes": []
+    },
+    "sp": {
+     "valeur": null,
+     "societes": []
+    },
+    "frais": {
+     "valeur": null,
+     "societes": []
+    },
+    "combine": {
+     "valeur": null,
+     "societes": []
+    },
+    "trp": {
+     "valeur": null,
+     "societes": []
+    },
+    "rendement_plac": {
+     "valeur": null,
+     "societes": []
+    },
+    "levier_plac": {
+     "valeur": null,
+     "societes": []
+    },
+    "trnt": {
+     "valeur": null,
+     "societes": []
+    },
+    "roa": {
+     "valeur": null,
+     "societes": []
+    },
+    "marge": {
+     "valeur": null,
+     "societes": []
+    },
+    "productivite": {
+     "valeur": null,
+     "societes": []
+    },
+    "levier_fin": {
+     "valeur": null,
+     "societes": []
+    },
+    "tms": {
+     "valeur": null,
+     "societes": []
+    },
+    "couverture": {
+     "valeur": null,
+     "societes": []
+    },
+    "autonomie": {
+     "valeur": null,
+     "societes": []
+    },
+    "liquidite": {
+     "valeur": null,
+     "societes": []
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": []
+    },
+    "croissance": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_marge": {
+     "valeur": null,
+     "societes": []
+    },
+    "taux_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_primes": {
+     "valeur": null,
+     "societes": []
+    },
+    "pt_cp": {
+     "valeur": null,
+     "societes": []
+    }
+   },
+   "postes_secteur": {}
+  },
+  {
+   "annee": 2011,
+   "secteur": {
+    "roe": {
+     "valeur": "0.1559",
      "societes": [
       1,
       4,
       8,
       9,
       11,
-      17
+      17,
+      19
+     ]
+    },
+    "taux_profit": {
+     "valeur": "0.0893",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "rotation_cp": {
+     "valeur": "1.5348",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "trt": {
+     "valeur": "0.0877",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "sp": {
+     "valeur": "0.8270",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "frais": {
+     "valeur": "0.1969",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "combine": {
+     "valeur": "1.0240",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "trp": {
+     "valeur": "0.0921",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "rendement_plac": {
+     "valeur": "0.0382",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "levier_plac": {
+     "valeur": "2.4071",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "trnt": {
+     "valeur": "-0.0029",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "roa": {
+     "valeur": "0.0256",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "marge": {
+     "valeur": "0.0772",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "productivite": {
+     "valeur": "0.3397",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "levier_fin": {
+     "valeur": "3.3572",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "tms": {
+     "valeur": "3.1544",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "couverture": {
+     "valeur": "0.9983",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "autonomie": {
+     "valeur": "0.1901",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "liquidite": {
+     "valeur": "0.5035",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0192",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11,
+      17,
+      19,
+      22
      ]
     },
     "croissance": {
@@ -23218,44 +25888,48 @@
      "societes": []
     },
     "taux_marge": {
-     "valeur": "0.1762",
+     "valeur": "0.1730",
      "societes": [
       1,
       4,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "taux_primes": {
-     "valeur": "0.4436",
+     "valeur": "0.4400",
      "societes": [
       1,
       4,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "pt_primes": {
-     "valeur": "2.2543",
+     "valeur": "2.2729",
      "societes": [
       1,
       4,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "pt_cp": {
-     "valeur": "4.3025",
+     "valeur": "4.3174",
      "societes": [
       1,
       4,
       8,
       9,
       11,
-      17
+      17,
+      19
      ]
     }
    },
@@ -23403,6 +26077,24 @@
       8
      ]
     },
+    "liquidite": {
+     "valeur": "0.1574",
+     "societes": [
+      1,
+      3,
+      4,
+      8
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0153",
+     "societes": [
+      1,
+      3,
+      4,
+      8
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -23443,7 +26135,7 @@
    },
    "postes_secteur": {
     "TA": {
-     "valeur": "1477568417.673",
+     "valeur": "1496128896.673",
      "societes": [
       1,
       4,
@@ -23451,11 +26143,12 @@
       9,
       11,
       17,
+      19,
       22
      ]
     },
     "AI": {
-     "valeur": "4756017.156",
+     "valeur": "4833179.156",
      "societes": [
       1,
       4,
@@ -23463,11 +26156,12 @@
       9,
       11,
       17,
+      19,
       22
      ]
     },
     "PLAC": {
-     "valeur": "1045676363.561",
+     "valeur": "1060831279.561",
      "societes": [
       1,
       4,
@@ -23475,121 +26169,158 @@
       9,
       11,
       17,
+      19,
       22
      ]
     },
     "CP": {
-     "valeur": "240914699.481",
+     "valeur": "243355679.481",
      "societes": [
       1,
       4,
       8,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "RN": {
-     "valeur": "38931364.510",
+     "valeur": "37934059.510",
      "societes": [
       1,
       4,
       8,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "PT": {
-     "valeur": "1036528344.859",
+     "valeur": "1050651881.859",
      "societes": [
       1,
       4,
       8,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "CA": {
-     "valeur": "366960371.306",
+     "valeur": "370181362.306",
      "societes": [
       1,
       4,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "PA": {
-     "valeur": "361940525.306",
+     "valeur": "365161516.306",
      "societes": [
       1,
       4,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "CS": {
-     "valeur": "298163119.105",
+     "valeur": "302004289.105",
      "societes": [
       1,
       4,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "FG": {
-     "valeur": "70908044.303",
+     "valeur": "71903963.303",
      "societes": [
       1,
       4,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "RT": {
-     "valeur": "36124177.215",
+     "valeur": "37212867.215",
      "societes": [
       1,
       4,
       8,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "RPLAC": {
-     "valeur": "33423557.737",
+     "valeur": "33620974.737",
      "societes": [
       1,
       4,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "RNT": {
-     "valeur": "-1122870.639",
+     "valeur": "-1060051.639",
      "societes": [
       1,
       4,
       9,
       11,
-      17
+      17,
+      19
+     ]
+    },
+    "DISP": {
+     "valeur": "28759121.659",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11,
+      17,
+      19,
+      22
+     ]
+    },
+    "DCT": {
+     "valeur": "52909907.057",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11,
+      17,
+      19
      ]
     },
     "TREV": {
-     "valeur": "417924720.789",
+     "valeur": "422205994.789",
      "societes": [
       1,
       4,
       9,
       11,
-      17
+      17,
+      19
      ]
     }
    }
@@ -23598,86 +26329,94 @@
    "annee": 2012,
    "secteur": {
     "roe": {
-     "valeur": "0.1354",
+     "valeur": "0.1352",
      "societes": [
       1,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "taux_profit": {
-     "valeur": "0.0735",
+     "valeur": "0.0730",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19,
       22
      ]
     },
     "rotation_cp": {
-     "valeur": "1.5377",
+     "valeur": "1.5484",
      "societes": [
       1,
       9,
       11,
-      17
+      17,
+      19
      ]
     },
     "trt": {
-     "valeur": "0.0739",
+     "valeur": "0.0734",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19,
       22
      ]
     },
     "sp": {
-     "valeur": "0.7843",
+     "valeur": "0.7853",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19,
       22
      ]
     },
     "frais": {
-     "valeur": "0.1860",
+     "valeur": "0.1868",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19,
       22
      ]
     },
     "combine": {
-     "valeur": "0.9703",
+     "valeur": "0.9722",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19,
       22
      ]
     },
     "trp": {
-     "valeur": "0.0886",
+     "valeur": "0.0895",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19,
       22
      ]
     },
@@ -23704,51 +26443,56 @@
      ]
     },
     "trnt": {
-     "valeur": "-0.0056",
+     "valeur": "-0.0057",
      "societes": [
       1,
       11,
       12,
-      17
+      17,
+      19
      ]
     },
     "roa": {
-     "valeur": "0.0207",
+     "valeur": "0.0205",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19,
       22
      ]
     },
     "marge": {
-     "valeur": "0.0735",
+     "valeur": "0.0725",
      "societes": [
       1,
       11,
       12,
-      17
+      17,
+      19
      ]
     },
     "productivite": {
-     "valeur": "0.3174",
+     "valeur": "0.3183",
      "societes": [
       1,
       11,
       12,
-      17
+      17,
+      19
      ]
     },
     "levier_fin": {
-     "valeur": "3.5430",
+     "valeur": "3.5518",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19,
       22
      ]
     },
@@ -23773,62 +26517,92 @@
      ]
     },
     "autonomie": {
-     "valeur": "0.1538",
-     "societes": [
-      1,
-      9,
-      11,
-      12,
-      17
-     ]
-    },
-    "croissance": {
-     "valeur": "0.0489",
-     "societes": [
-      1,
-      9,
-      11,
-      17
-     ]
-    },
-    "taux_marge": {
-     "valeur": "0.2157",
+     "valeur": "0.1527",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19
+     ]
+    },
+    "liquidite": {
+     "valeur": "0.4313",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0269",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      22
+     ]
+    },
+    "croissance": {
+     "valeur": "0.0526",
+     "societes": [
+      1,
+      9,
+      11,
+      17,
+      19
+     ]
+    },
+    "taux_marge": {
+     "valeur": "0.2147",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19,
       22
      ]
     },
     "taux_primes": {
-     "valeur": "0.4030",
+     "valeur": "0.4015",
      "societes": [
       1,
       9,
       11,
       12,
-      17
+      17,
+      19
      ]
     },
     "pt_primes": {
-     "valeur": "2.4816",
+     "valeur": "2.4908",
      "societes": [
       1,
       9,
       11,
       12,
-      17
+      17,
+      19
      ]
     },
     "pt_cp": {
-     "valeur": "3.7748",
+     "valeur": "3.8181",
      "societes": [
       1,
       9,
       11,
-      17
+      17,
+      19
      ]
     }
    },
@@ -23942,6 +26716,20 @@
       1
      ]
     },
+    "liquidite": {
+     "valeur": null,
+     "societes": [
+      1,
+      3
+     ]
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": [
+      1,
+      3
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": [
@@ -23976,7 +26764,7 @@
    },
    "postes_secteur": {
     "TA": {
-     "valeur": "1429495435",
+     "valeur": "1449476200",
      "societes": [
       1,
       9,
@@ -23984,6 +26772,7 @@
       12,
       16,
       17,
+      19,
       22
      ]
     },
@@ -24012,118 +26801,153 @@
      ]
     },
     "CP": {
-     "valeur": "186459478",
-     "societes": [
-      1,
-      9,
-      11,
-      12,
-      17
-     ]
-    },
-    "RN": {
-     "valeur": "29338123",
+     "valeur": "187903153",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19
+     ]
+    },
+    "RN": {
+     "valeur": "29488588",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19,
       22
      ]
     },
     "PT": {
-     "valeur": "990517492",
-     "societes": [
-      1,
-      9,
-      11,
-      12,
-      17
-     ]
-    },
-    "CA": {
-     "valeur": "400644290",
+     "valeur": "1005676865",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19
+     ]
+    },
+    "CA": {
+     "valeur": "405267370",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19,
       22
      ]
     },
     "PA": {
-     "valeur": "399372785",
+     "valeur": "403995865",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19,
       22
      ]
     },
     "CS": {
-     "valeur": "313243713",
+     "valeur": "317271924",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19,
       22
      ]
     },
     "FG": {
-     "valeur": "74271530",
+     "valeur": "75483578",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19,
       22
      ]
     },
     "RT": {
-     "valeur": "29495561",
+     "valeur": "29634874",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19,
       22
      ]
     },
     "RPLAC": {
-     "valeur": "35368182",
+     "valeur": "36149065",
      "societes": [
       1,
       9,
       11,
       12,
       17,
+      19,
       22
      ]
     },
     "RNT": {
-     "valeur": "-1836628",
+     "valeur": "-1901206",
      "societes": [
       1,
       11,
       12,
-      17
+      17,
+      19
+     ]
+    },
+    "DISP": {
+     "valeur": "39042232",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      22
+     ]
+    },
+    "DCT": {
+     "valeur": "64263559",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19
      ]
     },
     "TREV": {
-     "valeur": "392761242",
+     "valeur": "400306114",
      "societes": [
       1,
       11,
       12,
-      17
+      17,
+      19
      ]
     }
    }
@@ -24293,10 +27117,31 @@
       19
      ]
     },
+    "liquidite": {
+     "valeur": "0.4772",
+     "societes": [
+      1,
+      4,
+      8,
+      16,
+      19
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0219",
+     "societes": [
+      1,
+      4,
+      8,
+      16,
+      19
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": [
-      1
+      1,
+      19
      ]
     },
     "taux_marge": {
@@ -24482,6 +27327,22 @@
       8
      ]
     },
+    "liquidite": {
+     "valeur": "0.3061",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0146",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": [
@@ -24640,6 +27501,26 @@
       1,
       4,
       8,
+      19
+     ]
+    },
+    "DISP": {
+     "valeur": "18705134",
+     "societes": [
+      1,
+      4,
+      8,
+      16,
+      19
+     ]
+    },
+    "DCT": {
+     "valeur": "39196386",
+     "societes": [
+      1,
+      4,
+      8,
+      16,
       19
      ]
     },
@@ -24853,6 +27734,27 @@
       19
      ]
     },
+    "liquidite": {
+     "valeur": "0.4581",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      17
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0263",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      17,
+      24
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": [
@@ -25031,6 +27933,20 @@
       5
      ]
     },
+    "liquidite": {
+     "valeur": null,
+     "societes": [
+      1,
+      5
+     ]
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": [
+      1,
+      5
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": [
@@ -25202,6 +28118,28 @@
     },
     "RNT": {
      "valeur": "-4857585",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      17,
+      19
+     ]
+    },
+    "DISP": {
+     "valeur": "50615815.178",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      17,
+      24
+     ]
+    },
+    "DCT": {
+     "valeur": "109312357",
      "societes": [
       1,
       5,
@@ -25500,6 +28438,34 @@
       22
      ]
     },
+    "liquidite": {
+     "valeur": "0.5978",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0338",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
     "croissance": {
      "valeur": "0.2914",
      "societes": [
@@ -25749,6 +28715,28 @@
      "societes": [
       1,
       2,
+      4,
+      5,
+      8
+     ]
+    },
+    "liquidite": {
+     "valeur": "0.5655",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      8
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0395",
+     "societes": [
+      1,
+      2,
+      3,
       4,
       5,
       8
@@ -26004,6 +28992,36 @@
       22
      ]
     },
+    "DISP": {
+     "valeur": "120526032.781",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
+    "DCT": {
+     "valeur": "205490421.411",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      9,
+      11,
+      12,
+      17,
+      19,
+      22
+     ]
+    },
     "TREV": {
      "valeur": "1355125718.886",
      "societes": [
@@ -26221,6 +29239,31 @@
       24
      ]
     },
+    "liquidite": {
+     "valeur": "0.5625",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17,
+      19
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0324",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17,
+      19,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.0976",
      "societes": [
@@ -26401,6 +29444,22 @@
      "valeur": null,
      "societes": [
       1,
+      5
+     ]
+    },
+    "liquidite": {
+     "valeur": "0.4780",
+     "societes": [
+      1,
+      3,
+      5
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0368",
+     "societes": [
+      1,
+      3,
       5
      ]
     },
@@ -26588,6 +29647,31 @@
       9,
       16,
       17
+     ]
+    },
+    "DISP": {
+     "valeur": "83703718.201",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17,
+      19,
+      24
+     ]
+    },
+    "DCT": {
+     "valeur": "146078476.151",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17,
+      19
      ]
     },
     "TREV": {
@@ -26806,6 +29890,26 @@
       22
      ]
     },
+    "liquidite": {
+     "valeur": "0.4302",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0228",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
     "croissance": {
      "valeur": "0.1214",
      "societes": [
@@ -26980,6 +30084,20 @@
      "valeur": null,
      "societes": [
       1
+     ]
+    },
+    "liquidite": {
+     "valeur": null,
+     "societes": [
+      1,
+      3
+     ]
+    },
+    "part_disp": {
+     "valeur": null,
+     "societes": [
+      1,
+      3
      ]
     },
     "croissance": {
@@ -27163,6 +30281,28 @@
       11,
       12,
       17,
+      22
+     ]
+    },
+    "DISP": {
+     "valeur": "47616213",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
+    "DCT": {
+     "valeur": "115956764",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19,
       22
      ]
     },
@@ -27404,6 +30544,33 @@
       24
      ]
     },
+    "liquidite": {
+     "valeur": "0.3190",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16,
+      19
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0205",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16,
+      19,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.0473",
      "societes": [
@@ -27628,6 +30795,26 @@
       5
      ]
     },
+    "liquidite": {
+     "valeur": "0.2687",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0198",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": [
@@ -27838,6 +31025,33 @@
       16
      ]
     },
+    "DISP": {
+     "valeur": "74964267.319",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16,
+      19,
+      24
+     ]
+    },
+    "DCT": {
+     "valeur": "223555301.577",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16,
+      19
+     ]
+    },
     "TREV": {
      "valeur": "1285009582.041",
      "societes": [
@@ -27856,7 +31070,7 @@
    "annee": 2019,
    "secteur": {
     "roe": {
-     "valeur": "0.1994",
+     "valeur": "0.2152",
      "societes": [
       1,
       4,
@@ -27880,7 +31094,7 @@
      ]
     },
     "rotation_cp": {
-     "valeur": "1.4573",
+     "valeur": "1.5810",
      "societes": [
       1,
       4,
@@ -27891,7 +31105,7 @@
      ]
     },
     "trt": {
-     "valeur": "0.1004",
+     "valeur": "0.0999",
      "societes": [
       1,
       4,
@@ -27914,7 +31128,7 @@
      ]
     },
     "frais": {
-     "valeur": "0.2362",
+     "valeur": "0.2363",
      "societes": [
       1,
       4,
@@ -27926,7 +31140,7 @@
      ]
     },
     "combine": {
-     "valeur": "0.9731",
+     "valeur": "0.9732",
      "societes": [
       1,
       4,
@@ -27938,7 +31152,7 @@
      ]
     },
     "trp": {
-     "valeur": "0.1447",
+     "valeur": "0.1454",
      "societes": [
       1,
       4,
@@ -27950,7 +31164,7 @@
      ]
     },
     "rendement_plac": {
-     "valeur": "0.0419",
+     "valeur": "0.0425",
      "societes": [
       4,
       9,
@@ -28022,7 +31236,7 @@
      ]
     },
     "tms": {
-     "valeur": "3.5772",
+     "valeur": "3.2040",
      "societes": [
       4,
       9,
@@ -28042,7 +31256,32 @@
      ]
     },
     "autonomie": {
-     "valeur": "0.2247",
+     "valeur": "0.2110",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      12,
+      19,
+      22,
+      24
+     ]
+    },
+    "liquidite": {
+     "valeur": "0.2797",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      12,
+      19,
+      22
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0182",
      "societes": [
       1,
       4,
@@ -28100,7 +31339,7 @@
      ]
     },
     "pt_cp": {
-     "valeur": "3.2286",
+     "valeur": "3.4834",
      "societes": [
       1,
       4,
@@ -28241,6 +31480,21 @@
       4
      ]
     },
+    "liquidite": {
+     "valeur": null,
+     "societes": [
+      1,
+      4
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0150",
+     "societes": [
+      1,
+      3,
+      4
+     ]
+    },
     "croissance": {
      "valeur": "0.0711",
      "societes": [
@@ -28316,7 +31570,7 @@
      ]
     },
     "CP": {
-     "valeur": "570530287",
+     "valeur": "528797325",
      "societes": [
       1,
       4,
@@ -28379,7 +31633,7 @@
      ]
     },
     "CS": {
-     "valeur": "846261634",
+     "valeur": "846225032",
      "societes": [
       1,
       4,
@@ -28391,7 +31645,7 @@
      ]
     },
     "FG": {
-     "valeur": "271215096",
+     "valeur": "271412904",
      "societes": [
       1,
       4,
@@ -28403,7 +31657,7 @@
      ]
     },
     "RT": {
-     "valeur": "109119792",
+     "valeur": "108540122",
      "societes": [
       1,
       4,
@@ -28414,7 +31668,7 @@
      ]
     },
     "RPLAC": {
-     "valeur": "166215569",
+     "valeur": "167001801",
      "societes": [
       1,
       4,
@@ -28435,8 +31689,33 @@
       12
      ]
     },
+    "DISP": {
+     "valeur": "55379800",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      12,
+      19,
+      22,
+      24
+     ]
+    },
+    "DCT": {
+     "valeur": "169621027",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      12,
+      19,
+      22
+     ]
+    },
     "TREV": {
-     "valeur": "900506303",
+     "valeur": "900308495",
      "societes": [
       1,
       4,
@@ -28707,6 +31986,38 @@
       24
      ]
     },
+    "liquidite": {
+     "valeur": "0.4706",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17,
+      20
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0316",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17,
+      20,
+      21,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.0315",
      "societes": [
@@ -28914,6 +32225,24 @@
     },
     "autonomie": {
      "valeur": "0.2509",
+     "societes": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    "liquidite": {
+     "valeur": "0.4417",
+     "societes": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0308",
      "societes": [
       1,
       2,
@@ -29161,6 +32490,39 @@
       13,
       16,
       17
+     ]
+    },
+    "DISP": {
+     "valeur": "172652710",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17,
+      20,
+      21,
+      24
+     ]
+    },
+    "DCT": {
+     "valeur": "323413695",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17,
+      19,
+      20
      ]
     },
     "TREV": {
@@ -29462,6 +32824,39 @@
       24
      ]
     },
+    "liquidite": {
+     "valeur": "0.7830",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0412",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.1006",
      "societes": [
@@ -29708,6 +33103,28 @@
     },
     "autonomie": {
      "valeur": "0.2402",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ]
+    },
+    "liquidite": {
+     "valeur": "0.8407",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0495",
      "societes": [
       1,
       2,
@@ -29987,6 +33404,42 @@
       20
      ]
     },
+    "DISP": {
+     "valeur": "264780052",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20,
+      24
+     ]
+    },
+    "DCT": {
+     "valeur": "353553040",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      21,
+      22
+     ]
+    },
     "TREV": {
      "valeur": "1870815831",
      "societes": [
@@ -30007,7 +33460,7 @@
    "annee": 2022,
    "secteur": {
     "roe": {
-     "valeur": "0.1443",
+     "valeur": "0.1441",
      "societes": [
       1,
       2,
@@ -30026,7 +33479,7 @@
      ]
     },
     "taux_profit": {
-     "valeur": "0.0947",
+     "valeur": "0.0952",
      "societes": [
       1,
       2,
@@ -30042,7 +33495,7 @@
      ]
     },
     "rotation_cp": {
-     "valeur": "1.5317",
+     "valeur": "1.5217",
      "societes": [
       1,
       2,
@@ -30058,7 +33511,7 @@
      ]
     },
     "trt": {
-     "valeur": "0.0929",
+     "valeur": "0.0838",
      "societes": [
       1,
       2,
@@ -30074,7 +33527,7 @@
      ]
     },
     "sp": {
-     "valeur": "0.7672",
+     "valeur": "0.7709",
      "societes": [
       1,
       2,
@@ -30090,7 +33543,7 @@
      ]
     },
     "frais": {
-     "valeur": "0.2137",
+     "valeur": "0.2144",
      "societes": [
       1,
       2,
@@ -30106,7 +33559,7 @@
      ]
     },
     "combine": {
-     "valeur": "0.9810",
+     "valeur": "0.9853",
      "societes": [
       1,
       2,
@@ -30122,7 +33575,7 @@
      ]
     },
     "trp": {
-     "valeur": "0.1599",
+     "valeur": "0.1607",
      "societes": [
       1,
       2,
@@ -30153,7 +33606,7 @@
      ]
     },
     "levier_plac": {
-     "valeur": "2.6432",
+     "valeur": "2.6579",
      "societes": [
       2,
       4,
@@ -30203,7 +33656,7 @@
      ]
     },
     "marge": {
-     "valeur": "0.0758",
+     "valeur": "0.0761",
      "societes": [
       1,
       2,
@@ -30219,7 +33672,7 @@
      ]
     },
     "productivite": {
-     "valeur": "0.3418",
+     "valeur": "0.3405",
      "societes": [
       1,
       2,
@@ -30251,7 +33704,7 @@
      ]
     },
     "tms": {
-     "valeur": "3.2241",
+     "valeur": "3.2305",
      "societes": [
       2,
       4,
@@ -30283,7 +33736,7 @@
      ]
     },
     "autonomie": {
-     "valeur": "0.2003",
+     "valeur": "0.2006",
      "societes": [
       1,
       2,
@@ -30296,6 +33749,41 @@
       16,
       17,
       19,
+      20,
+      22,
+      24
+     ]
+    },
+    "liquidite": {
+     "valeur": "0.4731",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20,
+      22
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0319",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
       20,
       22,
       24
@@ -30317,7 +33805,7 @@
      ]
     },
     "taux_marge": {
-     "valeur": "0.2328",
+     "valeur": "0.2291",
      "societes": [
       1,
       2,
@@ -30365,7 +33853,7 @@
      ]
     },
     "pt_cp": {
-     "valeur": "3.8090",
+     "valeur": "3.8028",
      "societes": [
       1,
       2,
@@ -30397,7 +33885,7 @@
      ]
     },
     "taux_profit": {
-     "valeur": "0.0917",
+     "valeur": "0.0924",
      "societes": [
       1,
       2,
@@ -30407,7 +33895,7 @@
      ]
     },
     "rotation_cp": {
-     "valeur": "1.4036",
+     "valeur": "1.3919",
      "societes": [
       1,
       2,
@@ -30417,7 +33905,7 @@
      ]
     },
     "trt": {
-     "valeur": "0.0799",
+     "valeur": "0.0639",
      "societes": [
       1,
       2,
@@ -30427,7 +33915,7 @@
      ]
     },
     "sp": {
-     "valeur": "0.7502",
+     "valeur": "0.7565",
      "societes": [
       1,
       2,
@@ -30437,7 +33925,7 @@
      ]
     },
     "frais": {
-     "valeur": "0.2139",
+     "valeur": "0.2150",
      "societes": [
       1,
       2,
@@ -30447,7 +33935,7 @@
      ]
     },
     "combine": {
-     "valeur": "0.9641",
+     "valeur": "0.9715",
      "societes": [
       1,
       2,
@@ -30457,7 +33945,7 @@
      ]
     },
     "trp": {
-     "valeur": "0.1413",
+     "valeur": "0.1425",
      "societes": [
       1,
       2,
@@ -30476,7 +33964,7 @@
      ]
     },
     "levier_plac": {
-     "valeur": "2.1744",
+     "valeur": "2.1978",
      "societes": [
       2,
       4,
@@ -30506,7 +33994,7 @@
      ]
     },
     "marge": {
-     "valeur": "0.0737",
+     "valeur": "0.0742",
      "societes": [
       1,
       2,
@@ -30516,7 +34004,7 @@
      ]
     },
     "productivite": {
-     "valeur": "0.3736",
+     "valeur": "0.3711",
      "societes": [
       1,
       2,
@@ -30565,6 +34053,28 @@
       7
      ]
     },
+    "liquidite": {
+     "valeur": "0.4243",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0294",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ]
+    },
     "croissance": {
      "valeur": "0.1165",
      "societes": [
@@ -30576,7 +34086,7 @@
      ]
     },
     "taux_marge": {
-     "valeur": "0.2498",
+     "valeur": "0.2435",
      "societes": [
       1,
       2,
@@ -30672,7 +34182,7 @@
      ]
     },
     "CP": {
-     "valeur": "1343744282",
+     "valeur": "1345924546",
      "societes": [
       1,
       2,
@@ -30745,7 +34255,7 @@
      ]
     },
     "PA": {
-     "valeur": "1926801246",
+     "valeur": "1917477358",
      "societes": [
       1,
       2,
@@ -30761,7 +34271,7 @@
      ]
     },
     "CS": {
-     "valeur": "1478302161",
+     "valeur": "1478228079",
      "societes": [
       1,
       2,
@@ -30777,7 +34287,7 @@
      ]
     },
     "FG": {
-     "valeur": "411852157",
+     "valeur": "411095697",
      "societes": [
       1,
       2,
@@ -30793,7 +34303,7 @@
      ]
     },
     "RT": {
-     "valeur": "178930266",
+     "valeur": "160619118",
      "societes": [
       1,
       2,
@@ -30840,8 +34350,44 @@
       20
      ]
     },
+    "DISP": {
+     "valeur": "237022728",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20,
+      22,
+      24
+     ]
+    },
+    "DCT": {
+     "valeur": "441498157",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22
+     ]
+    },
     "TREV": {
-     "valeur": "2409087333",
+     "valeur": "2399763445",
      "societes": [
       1,
       2,
@@ -31112,6 +34658,34 @@
       24
      ]
     },
+    "liquidite": {
+     "valeur": "0.3119",
+     "societes": [
+      1,
+      2,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      22
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0197",
+     "societes": [
+      1,
+      2,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      22
+     ]
+    },
     "croissance": {
      "valeur": "0.1097",
      "societes": [
@@ -31348,6 +34922,24 @@
     },
     "autonomie": {
      "valeur": "0.2294",
+     "societes": [
+      1,
+      2,
+      3,
+      7
+     ]
+    },
+    "liquidite": {
+     "valeur": "0.2110",
+     "societes": [
+      1,
+      2,
+      3,
+      7
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0155",
      "societes": [
       1,
       2,
@@ -31597,6 +35189,36 @@
       12,
       16,
       17
+     ]
+    },
+    "DISP": {
+     "valeur": "119801011",
+     "societes": [
+      1,
+      2,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      22
+     ]
+    },
+    "DCT": {
+     "valeur": "412377887",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      22
      ]
     },
     "TREV": {
@@ -31913,6 +35535,39 @@
       24
      ]
     },
+    "liquidite": {
+     "valeur": "0.4047",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0276",
+     "societes": [
+      1,
+      2,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20,
+      22,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.0945",
      "societes": [
@@ -32168,6 +35823,27 @@
     },
     "autonomie": {
      "valeur": "0.2483",
+     "societes": [
+      1,
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    "liquidite": {
+     "valeur": "0.1846",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0128",
      "societes": [
       1,
       2,
@@ -32448,6 +36124,41 @@
       12,
       16,
       17,
+      20
+     ]
+    },
+    "DISP": {
+     "valeur": "242920480",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      20,
+      22,
+      24
+     ]
+    },
+    "DCT": {
+     "valeur": "568924969",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
       20
      ]
     },
@@ -32800,6 +36511,43 @@
       24
      ]
     },
+    "liquidite": {
+     "valeur": "0.2631",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0171",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.1170",
      "societes": [
@@ -33086,6 +36834,28 @@
       3,
       4,
       5,
+      7,
+      8
+     ]
+    },
+    "liquidite": {
+     "valeur": "0.1669",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      8
+     ]
+    },
+    "part_disp": {
+     "valeur": "0.0123",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
       7,
       8
      ]
@@ -33389,6 +37159,44 @@
       17,
       19,
       20
+     ]
+    },
+    "DISP": {
+     "valeur": "162549071",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
+    "DCT": {
+     "valeur": "695848514",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22
      ]
     },
     "TREV": {

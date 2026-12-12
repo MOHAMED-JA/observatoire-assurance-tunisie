@@ -5,7 +5,17 @@ from pathlib import Path
 
 import pytest
 
-from oat.etats_financiers import RATIOS, Block, extract, ratio_parts, respaced, split_lines
+from oat.etats_financiers import (
+    POSTES_BASE,
+    POSTES_COMPLEMENTAIRES,
+    RATIOS,
+    Block,
+    complete,
+    extract,
+    ratio_parts,
+    respaced,
+    split_lines,
+)
 
 EF = Path(__file__).resolve().parents[1] / "fixtures" / "cmf" / "ef"
 
@@ -23,6 +33,8 @@ def test_star_2024_full_statements() -> None:
     assert v["PLAC"] == Decimal("1112770497") and v["PT"] == Decimal("981457298")
     assert v["PA"] == Decimal("428865079") and v["RT"] == Decimal("14305796")
     assert e.pages["TA"] == 2 and e.pages["PA"] == 4
+    # disponibilités : colonne nette (brut 28 180 945 − dépréciation 488 125)
+    assert v["DISP"] == Decimal("27692820") and complete(v)
 
 
 def test_unit_inferred_when_not_printed() -> None:
@@ -189,3 +201,35 @@ def test_notes_page_is_not_taken_for_the_balance_sheet() -> None:
       "                                       TOTAL       21 152 367        7 786 533      13 365 834     12 911 703"]
     e = extract("Bilan exprimé en dinars au 31/12/2023\f" + "\n".join(rows))
     assert "TA" not in e.values
+
+
+def test_cash_and_other_debts_read_from_the_balance_sheet() -> None:
+    # AC71 (avoirs en banque, CCP, chèques et caisse) ; PA6 sans montant sur sa ligne : somme de PA61 à PA64
+    e = extract(read("bh_assurance_efd311224"))
+    assert e.problems == []
+    assert e.values["DISP"] == Decimal("6963177")
+    assert e.values["DCT"] == Decimal("29345692")      # = sous-total imprimé sous PA64
+    liq = next(r for r in RATIOS if r.code == "liquidite")
+    num, den = ratio_parts(liq, e.values) or (Decimal(0), Decimal(1))
+    assert (num, den) == (Decimal("6963177"), Decimal("29345692"))
+
+
+def test_complementary_items_are_dropped_not_quarantined() -> None:
+    text = read("bh_assurance_efd311224")
+    # disponibilités imprimées négatives (découvert) : non retenues, le reste du document reste publié
+    neg = text.replace("6 963 177                    6 963 177", "(6 963 177)                  (6 963 177)")
+    e = extract(neg)
+    assert "DISP" not in e.values and e.problems == [] and "PLAC" in e.values
+    assert any("disponibilités (AC71)" in n for n in e.notes)
+    # total imprimé du groupe PA6 différent de la somme de ses rubriques : autres dettes non retenues
+    printed = " PA6 Autres Dettes" + " " * 63 + "99 999 999    24 210 858"
+    bad = text.replace(" PA6 Autres Dettes", printed)
+    e = extract(bad)
+    assert "DCT" not in e.values and e.problems == [] and "DISP" in e.values
+    assert any("rubriques de PA6" in n for n in e.notes)
+
+
+def test_complete_ignores_complementary_items() -> None:
+    base = {k: Decimal(1) for k in POSTES_BASE}
+    assert complete(base) and not complete({k: v for k, v in base.items() if k != "TA"})
+    assert {"DISP", "DCT"} == POSTES_COMPLEMENTAIRES and not POSTES_COMPLEMENTAIRES & POSTES_BASE

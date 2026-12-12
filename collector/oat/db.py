@@ -417,6 +417,10 @@ class Store(_BaseStore):
         )
         self.conn.commit()
 
+    def set_ef_parser_version(self, url: str, version: int) -> None:
+        self.conn.execute("UPDATE ef_documents SET parser_version=? WHERE url=?", (version, url))
+        self.conn.commit()
+
     def record_ef_interim(self, *, url: str, societe: str, company_id: int, annee: int | None, periode: str,
                           date_publication: str | None) -> bool:
         """Recense un état financier intermédiaire. Renvoie True s'il est nouveau."""

@@ -27,7 +27,7 @@ const fr = {
     summary: "{ok} contrôle(s) conforme(s), {warn} à vérifier",
     checked: "{n} poste(s) contrôlé(s)", over: "dépassement : {postes}",
     gap: "écart {v}", variation: "variation {v}", gapCp: "écart {v} des capitaux propres de N-1",
-    liquidity: "Liquidité : les disponibilités (avoirs en banque et caisse) ne sont pas encore lues dans les bilans ; aucun ratio de liquidité n'est calculé.",
+    liquidity: "Liquidité : les disponibilités (poste AC71, avoirs en banque et caisse) et les autres dettes (PA6) sont lues dans le bilan quand elles sont imprimées et cohérentes avec leur groupe ; voir les ratios « Liquidité ».",
   },
   marketViews: "Vues du marché",
   mviews: {
@@ -151,7 +151,7 @@ const ar: AnalysisToolsDict = {
     summary: "{ok} اختبار(ات) مطابق(ة)، {warn} للتحقق",
     checked: "{n} بند(ود) تم التحقق منها", over: "تجاوز: {postes}",
     gap: "فارق {v}", variation: "تغيّر {v}", gapCp: "فارق {v} من الأموال الذاتية للسنة N‑1",
-    liquidity: "السيولة: لم تُقرأ بعد الأموال المتاحة (الأرصدة البنكية والخزينة) في الموازنات؛ لا تُحسب أي نسبة سيولة.",
+    liquidity: "السيولة: تُقرأ الأموال المتاحة (البند AC71، الأرصدة البنكية والخزينة) والديون الأخرى (PA6) في الموازنة عندما تكون مطبوعة ومتسقة مع مجموعتها؛ انظر نسب «السيولة».",
   },
   marketViews: "عروض السوق",
   mviews: {

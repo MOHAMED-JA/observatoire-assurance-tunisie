@@ -4,7 +4,7 @@ import { fmtNumber, toNumber, type Locale } from "./format";
 /** Ratios exprimés en multiple (« 2,4 x ») ; les autres sont des pourcentages. */
 export const MULTIPLES = new Set(["rotation_cp", "levier_plac", "productivite", "levier_fin", "pt_primes", "pt_cp"]);
 
-export const GROUPS = ["roe", "technique", "placements", "roa", "prudentiel", "structure"] as const;
+export const GROUPS = ["roe", "technique", "placements", "roa", "prudentiel", "liquidite", "structure"] as const;
 
 export function fmtRatio(code: string, v: string | null | undefined, locale: Locale): string | null {
   const n = toNumber(v);

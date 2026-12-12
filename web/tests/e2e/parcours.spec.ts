@@ -259,6 +259,12 @@ test("analyse financière : ratios d'une société, document source et agrégats
   await page.getByRole("tab", { name: "Exploitation technique" }).click();
   await expect(page.getByTestId("ratio-sp")).toContainText("Sur 100 dinars de primes");
   await expect(page.getByTestId("ratio-roe")).toHaveCount(0);
+  // liquidité : disponibilités (AC71) face aux autres dettes (PA6), valeur publiée ou « non disponible »
+  await page.getByRole("tab", { name: "Liquidité", exact: true }).click();
+  const liq = ex.ratios["liquidite"];
+  await expect(page.getByTestId("ratio-liquidite").getByTestId("ratio-value"))
+    .toHaveText(liq ? `${nf(Number(liq) * 100, 1)} %` : "non disponible");
+  await expect(page.getByTestId("ratio-part_disp")).toContainText("Quelle part du bilan est en banque et en caisse");
   // aperçu des liens partagés (LinkedIn) : image et adresse absolues
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/.+\/og-v2\.png$/);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", /\/fr\/analyse\/$/);

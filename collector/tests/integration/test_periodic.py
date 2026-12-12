@@ -8,7 +8,7 @@ from pathlib import Path
 import httpx
 
 from oat.alerts import Alerts
-from oat.collect_periodic import CMF_PARSER_VERSION, PeriodicCollector
+from oat.collect_periodic import CMF_PARSER_VERSION, EF_PARSER_VERSION, PeriodicCollector
 from oat.db import Store
 from oat.export import export_public
 from oat.export_obs import market_concentration
@@ -233,6 +233,19 @@ def test_etats_financiers_and_bourse_to_analysis(store: Store, make_client, tmp_
     assert out.statut == "succes" and out.added > 0
     doc = store.conn.execute("SELECT * FROM ef_documents").fetchone()
     assert doc["url"].endswith("star_efd311225.pdf") and doc["annee"] == 2025 and doc["statut"] in ("ok", "partiel")
+    # relecture depuis la copie archivée (sans réseau) d'un document marqué lu par un ancien lecteur : la lecture
+    # obtenue est partielle (actif scanné), elle ne remplace donc rien et le document n'est plus relu
+    before = store.conn.execute("SELECT COUNT(*) FROM observations WHERE est_courante=1").fetchone()[0]
+    store.conn.execute("UPDATE ef_documents SET statut='ok', parser_version=5")
+    store.conn.commit()
+    relu = pc.cmf_etats_relecture()
+    assert relu.statut == "rien_de_neuf" and relu.added == 0
+    row = store.conn.execute("SELECT statut, parser_version FROM ef_documents").fetchone()
+    assert (row["statut"], row["parser_version"]) == ("ok", EF_PARSER_VERSION)
+    assert store.conn.execute("SELECT COUNT(*) FROM observations WHERE est_courante=1").fetchone()[0] == before
+    assert pc.cmf_etats_relecture().added == 0              # plus rien à relire
+    store.conn.execute("UPDATE ef_documents SET statut=?", (doc["statut"],))
+    store.conn.commit()
     again = pc.cmf_etats(sweep=True, max_docs=1)            # déjà lu : on passe au suivant (STAR 2024)…
     assert again.added == 0 and "PDF illisible" in alerts.render()   # … absent du faux réseau : réessayé plus tard
     assert store.conn.execute("SELECT COUNT(*) FROM ef_documents").fetchone()[0] == 1

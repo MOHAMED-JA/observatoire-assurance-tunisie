@@ -308,6 +308,36 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
     (analyse, ratios, comparateur). Dans la veille, ils sont présentés comme « 1er semestre » et comparés au même
     semestre de l'année précédente quand il est lu, jamais à un exercice complet.
   - **Autres dates** (un dépôt « intermédiaires au 31/12 ») : listés avec leur lien, chiffres non repris.
+- **Lecteur v6 (12/12/2026) : liquidité**. Deux postes complémentaires sont lus dans le bilan :
+  - **Disponibilités** (`DISP`) : poste AC71 « avoirs en banque, CCP, chèques et caisse », colonne nette de l'actif
+    (STAR 2024 : brut 28 180 945, dépréciation 488 125, net 27 692 820 retenu) ;
+  - **Autres dettes** (`DCT`) : poste PA6, dettes nées d'opérations d'assurance directe (PA61) et de réassurance
+    (PA62), autres dettes (PA63 : dépôts reçus, personnel, État et organismes sociaux, créditeurs divers), ressources
+    spéciales (PA64) ; sans montant sur la ligne PA6, somme de ses rubriques (BH 2024 : 29 345 692, égale au
+    sous-total imprimé).
+  - **Contrôles propres** : montant positif ; somme des rubriques égale au total imprimé du groupe (AC7 pour les
+    disponibilités, PA6 pour les dettes) quand les deux sont imprimés ; disponibilités ≤ AC7 et poste ≤ total du bilan.
+    Un écart **écarte le poste seul**, avec une note, sans mettre le document en quarantaine : les autres chiffres,
+    déjà contrôlés, restent publiés. Exemple réel : Zitouna Takaful 2017, rubriques de AC7 (3,7 MDT) ≠ AC7 imprimé
+    (7,8 MDT) : disponibilités non retenues ; La Tunisienne des assurances Takaful 2023, AC71 lu à −270 536 : non retenu.
+  - **Ratios** (famille « Liquidité » de la page Analyse) : liquidité immédiate = disponibilités / autres dettes ;
+    part des disponibilités dans le total du bilan. Aucun objectif n'est publié pour les assureurs tunisiens : aucun
+    repère n'est affiché. Un assureur détient surtout des placements, mobilisables vite : un taux bas ne signifie pas
+    à lui seul une difficulté, ce que la page explique.
+  - **Relecture** : les documents déjà lus sans réserve sont relus une fois depuis leur copie archivée (`data/raw`,
+    sans téléchargement ; commande `oat backfill etats-relecture`, faite aussi chaque jour par la collecte) ; ceux
+    dont la copie n'est pas archivée (PDF de plus d'1 Mo) sont relus au balayage de la liste. Une relecture moins
+    complète que la lecture publiée (OCR indisponible…) ne remplace rien. La lecture « complète » d'un document se
+    juge sur les 16 postes de base, pas sur ces deux postes.
+  - **Résultat au 12/12/2026** (balayage complet de la liste du CMF) : disponibilités lues pour 178 exercices,
+    autres dettes pour 172 ; liquidité immédiate calculable pour 156 exercices de 16 sociétés, part des disponibilités
+    pour 175. Secteur (assurance directe) : liquidité immédiate de 26,3 % en 2025 (13 sociétés), part des
+    disponibilités de 1,7 % du bilan.
+  - **Corrections apportées par la relecture** : trois documents lus par une version ancienne du lecteur avaient des
+    signes moins typographiques perdus ou des capitaux propres mal sommés ; relus, ils donnent les valeurs du PDF :
+    STAR 2022, résultat technique 4 840 885 (= −9 155 574 non-vie + 13 996 459 vie ; 23 152 033 auparavant) ;
+    LLOYD 2019, capitaux propres avant résultat 63 173 519 (CP1 à CP5) et résultat technique 6 850 166 ; LLOYD 2022,
+    capitaux propres avant résultat 73 880 132. Les anciennes valeurs restent dans l'historique des révisions.
 - **Pagination** : la liste filtrée d'une société est paginée (30 dépôts par page) ; toutes les pages sont lues lors du
   balayage mensuel (10 pages au plus), et pas seulement la première comme avant le 09/12/2026.
 - **Rapports annuels ≠ états financiers** : la rubrique « Rapports annuels » du CMF publie d'autres fichiers (rapport

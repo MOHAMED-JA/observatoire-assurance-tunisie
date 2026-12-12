@@ -42,6 +42,8 @@ export const METRICS: MetricDef[] = [
   { id: "r:taux_marge", kind: "ratio", key: "taux_marge", phrases: ["solde de souscription", "marge d assurance", "marge de souscription"] },
   { id: "r:taux_primes", kind: "ratio", key: "taux_primes", phrases: ["taux de primes"] },
   { id: "r:pt_primes", kind: "ratio", key: "pt_primes", phrases: ["provisions sur primes", "provisions techniques sur primes"] },
+  { id: "r:liquidite", kind: "ratio", key: "liquidite", phrases: ["liquidite", "liquidite immediate", "ratio de liquidite", "tresorerie", "السيوله"] },
+  { id: "r:part_disp", kind: "ratio", key: "part_disp", phrases: ["part des disponibilites", "disponibilites", "avoirs en banque", "السيوله المتاحه"] },
   { id: "r:pt_cp", kind: "ratio", key: "pt_cp", phrases: ["risque de provisionnement", "provisions sur capitaux propres"] },
   // indicateurs trimestriels (CMF) propres
   { id: "cmf:primes_cedees", kind: "cmf", key: "primes_cedees", phrases: ["primes cedees", "cessions", "reassurance cedee", "cede", "cedees", "الاقساط المسنده", "الاسناد"] },

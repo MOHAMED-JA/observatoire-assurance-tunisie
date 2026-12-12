@@ -21,7 +21,7 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("collect", help="lancer une collecte")
     c.add_argument("passe", choices=["daily"])
     b = sub.add_parser("backfill", help="reprise de l'historique (CMF, rapports annuels, états financiers)")
-    b.add_argument("source", choices=["cmf", "rapports", "etats", "textes-rapports"])
+    b.add_argument("source", choices=["cmf", "rapports", "etats", "etats-relecture", "textes-rapports"])
     b.add_argument("--depuis", type=int, default=2021, help="première année reprise")
     b.add_argument("--pages", type=int, default=13, help="nombre de pages de liste à parcourir")
     a = sub.add_parser("agents", help="agents d'assurance par gouvernorat (rapport annuel du CGA)")
@@ -79,6 +79,8 @@ def main(argv: list[str] | None = None) -> int:
                             pc.sites_rapports()]
                 elif args.source == "textes-rapports":
                     outs = [pc.rapports_texte(max_docs=None)]
+                elif args.source == "etats-relecture":  # copies archivées, sans téléchargement
+                    outs = [pc.cmf_etats_relecture()]
                 elif args.source == "etats":
                     outs = [pc.cmf_etats(sweep=True, max_docs=None), pc.bourse()]
                 else:

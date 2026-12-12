@@ -51,20 +51,28 @@ log = logging.getLogger("oat")
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
-EF_PARSER_VERSION = 5  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
+EF_PARSER_VERSION = 6  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
+#                        6 : disponibilités (AC71) et autres dettes (PA6), ratio de liquidité ; documents relus
+#                            depuis la copie archivée, sans nouveau téléchargement
+EF_COMPLEMENT_VERSION = 6  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
 
 
 def _with_respaced(text: str, ext: etats_financiers.Extraction, fin: str = "31/12") -> etats_financiers.Extraction:
     """Lecture de secours d'une couche texte aux espaces mal placés dans les nombres : retenue seulement si elle
     passe tous les contrôles, donne le total du bilan et apporte plus de postes que la lecture normale."""
-    if ext.values and not ext.problems and len(ext.values) == len(etats_financiers.POSTES):
+    if ext.values and not ext.problems and etats_financiers.complete(ext.values):
         return ext
     alt = etats_financiers.extract(etats_financiers.respaced(text), fin=fin)
-    if alt.values and not alt.problems and "TA" in alt.values and len(alt.values) > len(ext.values):
+    if alt.values and not alt.problems and "TA" in alt.values and _nb_base(alt) > _nb_base(ext):
         alt.notes.append("nombres aux espaces mal placés dans la couche texte du PDF : chiffres recollés, "
                          "contrôles comptables réussis")
         return alt
     return ext
+
+
+def _nb_base(ext: etats_financiers.Extraction) -> int:
+    """Nombre de postes de base lus : c'est lui qui départage deux lectures (les postes complémentaires non)."""
+    return len(etats_financiers.POSTES_BASE & set(ext.values))
 
 
 def interim_plausibility(s1: dict[str, Decimal], annuel: dict[str, Decimal]) -> list[str]:
@@ -1040,7 +1048,8 @@ class PeriodicCollector(Collector):
                         todo[d.url] = (cid, d)
                     continue
                 known = store.ef_document(d.url)
-                if known is None or (known["statut"] != "ok" and known["parser_version"] < EF_PARSER_VERSION):
+                if known is None or (known["parser_version"] < EF_PARSER_VERSION and (
+                        known["statut"] != "ok" or known["parser_version"] < EF_COMPLEMENT_VERSION)):
                     todo[d.url] = (cid, d)
             store.commit()
             # les exercices complets d'abord (ils alimentent l'analyse), puis les semestres ; les plus récents
@@ -1059,15 +1068,54 @@ class PeriodicCollector(Collector):
 
         return self._run(sid, job)
 
+    def cmf_etats_relecture(self) -> SourceOutcome:
+        """Relit, depuis leur copie archivée et sans téléchargement, les états financiers annuels déjà publiés
+        (« ok ») par une version du lecteur antérieure aux postes complémentaires (disponibilités, autres dettes).
+        Une relecture moins complète ne remplace rien (voir `_ef_document`)."""
+        sid = "cmf_etats"
+        store = self.store
+
+        def job(run_id: int) -> tuple[int, int, str | None]:
+            rows = store.conn.execute(
+                """SELECT url, societe, company_id, annee, date_publication, sha256 FROM ef_documents
+                   WHERE statut = 'ok' AND parser_version < ? AND company_id IS NOT NULL AND sha256 IS NOT NULL
+                   ORDER BY annee DESC, url""", (EF_COMPLEMENT_VERSION,)).fetchall()
+            added = quarantined = relus = 0
+            for r in rows:
+                if store.raw_content(r["sha256"]) is None:
+                    continue           # pas de copie archivée : relu au prochain balayage de la liste du CMF
+                doc = StatementDoc(societe=r["societe"], annee=r["annee"], periode="31/12", url=r["url"],
+                                   date_depot=date.fromisoformat(r["date_publication"][:10])
+                                   if r["date_publication"] else None)
+                a, q = self._ef_document(int(r["company_id"]), doc, run_id)
+                added += a
+                quarantined += q
+                relus += 1
+            if relus:
+                self.alerts.add("info", sid, f"{relus} état(s) financier(s) relu(s) depuis leur copie archivée : "
+                                f"{added} valeur(s) ajoutée(s) (disponibilités, autres dettes)")
+            return added, quarantined, None
+
+        return self._run(sid, job)
+
     def _ef_document(self, cid: int, doc: StatementDoc, run_id: int) -> tuple[int, int]:
         sid = "cmf_etats"
         store = self.store
         label = f"{doc.societe} {doc.annee or ''}".strip()
-        try:
-            res = self._fetch(sid, doc.url, conditional=False)
-        except FetchError as exc:
-            self.alerts.add("erreur", sid, f"{label} : PDF illisible ({exc.reason}), nouvel essai au prochain passage")
-            return 0, 0
+        known = store.ef_document(doc.url)
+        # document déjà lu sans écart : relu depuis la copie archivée (même empreinte), pour les postes ajoutés
+        relire = known is not None and known["statut"] == "ok"
+        archived = store.raw_content(known["sha256"]) if known is not None and relire and known["sha256"] else None
+        if archived is not None:
+            res = FetchResult(url=doc.url, status=200, content=archived, content_type="application/pdf",
+                              fetched_at=datetime.now(UTC))
+        else:
+            try:
+                res = self._fetch(sid, doc.url, conditional=False)
+            except FetchError as exc:
+                self.alerts.add("erreur", sid,
+                                f"{label} : PDF illisible ({exc.reason}), nouvel essai au prochain passage")
+                return 0, 0
         pub = doc.date_depot.isoformat() if doc.date_depot else None
         raw_id = store.store_raw(sid, res, pub)
 
@@ -1083,13 +1131,13 @@ class PeriodicCollector(Collector):
             record("echec", doc.annee, exc.detail, 0)
             return 0, 0
         ocr_note = None
-        if (ext.problems or len(ext.values) < len(etats_financiers.POSTES)) and self.ocr_enabled:
+        if (ext.problems or not etats_financiers.complete(ext.values)) and self.ocr_enabled:
             # pages presque vides (tableaux insérés en image) : lecture par OCR, retenue seulement si tous les
             # contrôles comptables renforcés réussissent et si elle apporte plus de postes
             low = ocr.low_text_pages(text)
             if low:
                 alt = etats_financiers.extract(ocr.merge_pages(text, ocr.layout_pages(res.content, low)), strict=True)
-                if alt.values and not alt.problems and len(alt.values) > len(ext.values):
+                if alt.values and not alt.problems and _nb_base(alt) > _nb_base(ext):
                     ext = alt
                     ocr_note = f"lu par OCR (pages {', '.join(map(str, low))}), contrôles comptables réussis"
         if ocr_note is None:
@@ -1100,6 +1148,12 @@ class PeriodicCollector(Collector):
             problems.append(f"exercice du document {ext.exercice} ≠ exercice annoncé par le CMF {doc.annee}")
         if annee is None:
             problems.append("exercice introuvable")
+        if relire and (problems or not etats_financiers.complete(ext.values)):
+            # une relecture moins bonne que la lecture publiée (OCR indisponible, par exemple) ne remplace rien :
+            # les chiffres déjà contrôlés restent, le document n'est plus relu
+            store.set_ef_parser_version(doc.url, EF_PARSER_VERSION)
+            log.info("États financiers %s : relecture moins complète, lecture précédente conservée", label)
+            return 0, 0
         if problems:
             payload: dict[str, object] = {"document": doc.url, "societe": doc.societe, "exercice": annee,
                                           "valeurs": {k: str(v) for k, v in ext.values.items()}}
@@ -1127,10 +1181,10 @@ class PeriodicCollector(Collector):
                 added += 1
         store.retire_document_values(sid, doc.url, {ef_indicator_def(p).code for p in ext.values})
         store.commit()
-        complete = len(ext.values) == len(etats_financiers.POSTES)
+        complete = etats_financiers.complete(ext.values)
         record("ok" if complete else "partiel", annee, "; ".join(([ocr_note] if ocr_note else []) + ext.notes) or None,
                len(ext.values), "ocr" if ocr_note else "texte")
-        if added:
+        if added and not relire:  # une relecture est résumée en une seule alerte (cmf_etats_relecture)
             self.alerts.add("info", sid, f"{label} : {len(ext.values)} postes des états financiers lus"
                             + (" par OCR" if ocr_note else ""))
         log.info("États financiers %s : %d postes, %d nouveaux", label, len(ext.values), added)
@@ -1177,7 +1231,7 @@ class PeriodicCollector(Collector):
         if not ext.values:
             record("echec", "; ".join(ext.notes) or "aucun poste lisible", {})
             return 0, 0
-        complete = len(ext.values) == len(etats_financiers.POSTES)
+        complete = etats_financiers.complete(ext.values)
         record("ok" if complete else "partiel", "; ".join(ext.notes) or None,
                {k: (v, ext.pages.get(k)) for k, v in ext.values.items()})
         log.info("États intermédiaires %s : %d postes", label, len(ext.values))
@@ -1402,6 +1456,7 @@ class PeriodicCollector(Collector):
     def run_daily(self) -> list[SourceOutcome]:
         super().run_daily()
         self.bourse()
+        self.cmf_etats_relecture()  # sans réseau ; avant la liste du jour, qui fixe l'état de la source
         self.cmf_etats(sweep=date.today().day == 1)
         self.cga()
         self.cmf()

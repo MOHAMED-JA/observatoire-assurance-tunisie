@@ -2452,6 +2452,55 @@
    "statut": "en_attente"
   },
   {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311212.pdf",
+   "sha256": "a029b595eae8470be57567dba822c794c349022ab5c4f76a33b0d40c9bd98029",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311211.pdf",
+   "sha256": "536c603c1c532e7bb5c343697104fa1fd3f799c96fbb424b32bc34c52a416672",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311210.pdf",
+   "sha256": "38c94eac71d41634432c776134b18b959524e1d374d8a6bad742502f592d5d7a",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311209.pdf",
+   "sha256": "8329ad50e160623d3dcb69f85e3e2cb09eda98501ec324a9b36b9659f8eb8630",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311208.pdf",
+   "sha256": "af3e3883c7e01e23672f6bd835b87f61241afe15621d8d639dc2ced959794b2f",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311207.pdf",
+   "sha256": "ea9bbbeb3d268c52a7e9f9944dfe6458c6c88fccaf1f3274d47bd053083ce893",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311206.pdf",
+   "sha256": "a989ba9e8e2db7edbac34fc07b051ff1ada71a4da2cdf3cfcb607b271edc5204",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_assurances_efi300624.pdf",
    "sha256": "0e3b4d5f55a3c16028bcb479df60c8cea5d52067c64c2fed95b1964559ffddbf",
    "archive": null,
@@ -3140,6 +3189,13 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Tunis_Re_EFI300610.pdf",
    "sha256": "df2637a52443f3d18c42a5ffb14a9d5397baf5756803c5f353affb64b0232e72",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCEAMINA_EFI3006_2006.pdf",
+   "sha256": "bba9195b7911d859e92f75c45645781310cc26faa51ad314b736873481dc1fdc",
    "archive": null,
    "archive_le": null,
    "statut": "en_attente"
@@ -7391,6 +7447,6 @@
   "archive": 4,
   "existant": 42,
   "echec": 2,
-  "en_attente": 1007
+  "en_attente": 1015
  }
 }

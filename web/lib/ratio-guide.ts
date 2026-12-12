@@ -20,6 +20,8 @@ export const POSTE_PLAIN: Record<string, Text> = {
   RPLAC: { fr: "Gains des placements", ar: "أرباح التوظيفات" },
   RNT: { fr: "Résultat hors assurance", ar: "النتيجة خارج نشاط التأمين" },
   TREV: { fr: "Tous les revenus (primes et produits financiers)", ar: "كل الإيرادات (أقساط وعائدات مالية)" },
+  DISP: { fr: "Argent disponible tout de suite (banque, caisse)", ar: "أموال متاحة فورًا (بنك، خزينة)" },
+  DCT: { fr: "Sommes à payer bientôt (assurés, réassureurs, État, fournisseurs)", ar: "مبالغ تُدفع قريبًا (مؤمَّن لهم، معيدو تأمين، الدولة، مزودون)" },
   CA_1: { fr: "Primes facturées l'année précédente", ar: "الأقساط المفوترة في السنة السابقة" },
 };
 
@@ -97,6 +99,14 @@ export const RATIO_PLAIN: Record<string, { q: Text; read: Text }> = {
     q: { fr: "Quelle part du bilan appartient aux actionnaires ?", ar: "ما الجزء من الموازنة الذي يعود إلى المساهمين؟" },
     read: { fr: "Fonds propres après résultat divisés par le total du bilan. Plus elle est élevée, plus la société peut absorber des pertes sans toucher à ce qu'elle doit aux assurés. Le cours ne fixe pas d'objectif.", ar: "الأموال الذاتية بعد النتيجة مقسومة على مجموع الموازنة. كلما ارتفعت زادت قدرة الشركة على امتصاص الخسائر دون المساس بما تدين به للمؤمَّن لهم. لا يحدد الدرس هدفًا." },
   },
+  liquidite: {
+    q: { fr: "L'argent en banque et en caisse suffit-il à payer les dettes courantes ?", ar: "هل تكفي الأموال في البنك والخزينة لتسديد الديون الجارية؟" },
+    read: { fr: "Disponibilités divisées par les autres dettes du bilan (dettes envers les assurés, les réassureurs, l'État, le personnel et les fournisseurs). À 100 %, chaque dinar dû est disponible tout de suite. Un assureur garde surtout des placements, vendables rapidement : un taux bas n'est pas à lui seul un signe de difficulté. Aucun objectif n'est publié.", ar: "السيولة المتاحة مقسومة على الديون الأخرى في الموازنة (ديون تجاه المؤمَّن لهم ومعيدي التأمين والدولة والأعوان والمزودين). عند 100 % يكون كل دينار مستحق متاحًا فورًا. تحتفظ شركة التأمين أساسًا بتوظيفات يمكن بيعها بسرعة: النسبة المنخفضة وحدها ليست علامة صعوبة. لا يوجد هدف منشور." },
+  },
+  part_disp: {
+    q: { fr: "Quelle part du bilan est en banque et en caisse ?", ar: "ما الجزء من الموازنة الموجود في البنك والخزينة؟" },
+    read: { fr: "Disponibilités divisées par le total du bilan. Trop bas, la société devra vendre des placements pour payer un gros sinistre ; trop haut, l'argent dort au lieu de rapporter. À comparer entre exercices et avec le secteur.", ar: "السيولة المتاحة مقسومة على مجموع الموازنة. إذا كانت منخفضة جدًا ستضطر الشركة إلى بيع توظيفات لدفع حادث كبير؛ وإذا كانت مرتفعة جدًا تبقى الأموال دون مردود. تُقارن بين السنوات ومع القطاع." },
+  },
   croissance: {
     q: { fr: "Les primes facturées ont-elles augmenté par rapport à l'année précédente ?", ar: "هل زادت الأقساط المفوترة مقارنة بالسنة السابقة؟" },
     read: { fr: "Mesure le développement de l'activité. À comparer au secteur : croître plus vite que le marché fait gagner des parts de marché, mais une croissance trop rapide peut cacher des affaires mal tarifées.", ar: "يقيس تطور النشاط. يُقارن بالقطاع: النمو أسرع من السوق يكسب حصصًا، لكن النمو السريع جدًا قد يخفي عقودًا سيئة التسعير." },
@@ -126,6 +136,7 @@ export const GROUP_PLAIN: Record<string, Text> = {
   placements: { fr: "Ce que rapporte l'argent placé en attendant de payer les sinistres.", ar: "ما تدره الأموال الموظفة في انتظار دفع الحوادث." },
   roa: { fr: "La rentabilité de tout le bilan, décomposée en marge et productivité.", ar: "مردودية كامل الموازنة، مفككة إلى هامش وإنتاجية." },
   prudentiel: { fr: "La solidité : la société peut-elle tenir ses engagements ?", ar: "الصلابة: هل تستطيع الشركة الوفاء بالتزاماتها؟" },
+  liquidite: { fr: "La trésorerie : l'argent disponible tout de suite face aux dettes à payer.", ar: "الخزينة: الأموال المتاحة فورًا مقابل الديون الواجب دفعها." },
   structure: { fr: "Croissance de l'activité et équilibre du bilan : primes, sinistres, provisions et fonds propres.", ar: "نمو النشاط وتوازن الموازنة: الأقساط والحوادث والمدخرات والأموال الذاتية." },
 };
 

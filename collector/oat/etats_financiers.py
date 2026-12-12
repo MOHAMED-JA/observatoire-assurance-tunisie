@@ -481,6 +481,13 @@ POSTES: dict[str, tuple[str, str, str]] = {
     "RNT": ("Résultat non technique", "النتيجة غير الفنية",
             "Autres produits et charges non techniques, gains et pertes extraordinaires : "
             "PRNT2 − CHNT3 + PRNT4 − CHNT5."),
+    "DISP": ("Disponibilités", "السيولة المتاحة",
+             "Poste AC71 : avoirs en banque, CCP, chèques et caisse. Retenu s'il est positif et, quand le poste AC7 "
+             "(autres éléments d'actif) est imprimé avec ses rubriques, s'il leur est cohérent."),
+    "DCT": ("Autres dettes", "ديون أخرى",
+            "Poste PA6 : dettes nées d'opérations d'assurance directe et de réassurance, autres dettes (dépôts "
+            "reçus, personnel, État et organismes sociaux, créditeurs divers). Retenu s'il est positif et égal à la "
+            "somme de ses rubriques quand elles sont imprimées."),
     "TREV": ("Total des revenus", "مجموع الإيرادات",
              "Primes acquises, produits des placements (PRNT1, PRV2, PRV3) et autres produits "
              "(PRNV2, PRV4, PRNT2, PRNT4)."),
@@ -495,6 +502,51 @@ class Extraction:
     pages: dict[str, int]                 # poste → page du document
     problems: list[str]                   # écarts de contrôle : document en quarantaine s'il y en a
     notes: list[str]                      # informations (état absent, page image…)
+
+
+# postes ajoutés après coup (lecture de 2026) : leur absence ne rend pas la lecture d'un document « partielle »
+POSTES_COMPLEMENTAIRES = frozenset({"DISP", "DCT"})
+POSTES_BASE = frozenset(POSTES) - POSTES_COMPLEMENTAIRES
+
+
+def complete(values: dict[str, Decimal]) -> bool:
+    """Lecture complète : tous les postes de base lus (les postes complémentaires peuvent manquer)."""
+    return set(values) >= POSTES_BASE
+
+
+def _header(b: Block, code: str, col: int) -> Decimal | None:
+    """Montant imprimé sur la ligne même du poste (None s'il n'y en a pas ou s'il est ambigu)."""
+    i = b.first.get(code)
+    if i is None:
+        return None
+    hit = [t.value for t in b.lines[i].tokens if t.col == col]
+    return hit[0] if len(hit) == 1 else None
+
+
+def _checked_item(b: Block, code: str, parent: str | None, col: int, notes: list[str], label: str) -> Decimal | None:
+    """Poste complémentaire (AC71, PA6) : retenu seulement s'il est positif et cohérent avec son groupe. Un écart
+    l'écarte (avec une note) sans mettre le document en quarantaine : les postes de base restent publiés."""
+    if not b.has(code):
+        return None
+    v = b.value(code, col)
+    if v is None or v <= 0:
+        notes.append(f"{label} lu{'' if v is None else f' à {v}'} : non retenu")
+        return None
+    group = parent or code
+    head = _header(b, group, col)
+    kids = b._children(group)
+    if head is not None and kids:
+        total = _total([b.value(k, col) for k in kids])
+        if total is None:
+            notes.append(f"{label} : rubriques de {group} illisibles, non retenu")
+            return None
+        if not _ok(total, head):
+            notes.append(f"{label} : rubriques de {group} ({total}) ≠ total imprimé ({head}), non retenu")
+            return None
+    if parent and head is not None and v > head * Decimal("1.01"):
+        notes.append(f"{label} ({v}) supérieur au poste {parent} ({head}) : non retenu")
+        return None
+    return v
 
 
 _REQUIRED = {"PRNV1", "PRNV11", "CHNV1", "CHNV4", "PRV1", "PRV11", "CHV1", "CHV4"}
@@ -566,6 +618,8 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
                     problems.append(f"capitaux propres avant résultat : CP1 à CP5 = {vals['CP']}, total = {total}")
         put("RN", passif.value("CP6", c) if "CP6" in passif.first else None, passif.page_of("CP6"))
         put("PT", passif.value("PA3", c) if "PA3" in passif.first else None, passif.page_of("PA3"))
+        put("DCT", _checked_item(passif, "PA6", None, c, notes, "autres dettes (PA6)"),
+            passif.page_of("PA6") or passif.page_of("PA61"))
         ta_passif = passif.labelled(r"^total.{0,30}c ?apitaux propres et (du |de |des )?passifs?$", c)
         if ta_passif is None:
             ta_passif = passif.labelled(r"^total( general)?$", c)
@@ -580,6 +634,7 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
     if actif and (c := _col_actif(actif)) is not None:
         put("AI", actif.value("AC1", c) if "AC1" in actif.first else None, actif.page_of("AC1"))
         put("PLAC", actif.value("AC3", c) if "AC3" in actif.first else None, actif.page_of("AC3"))
+        put("DISP", _checked_item(actif, "AC71", "AC7", c, notes, "disponibilités (AC71)"), actif.page_of("AC71"))
         ta_actif = actif.labelled(_TOTAL_ACTIF, c)
         if ta_actif is None:
             ta_actif = actif.labelled(r"^total( general)?$", c)
@@ -685,6 +740,10 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
         problems.append(f"charge de sinistres {cs} hors de proportion avec les primes acquises {pa}")
     if (nv is not None or vie is not None) and vals.get("PA") == 0:
         problems.append("primes acquises nulles alors qu'un état technique est présent")
+    for k in POSTES_COMPLEMENTAIRES:
+        if k in vals and "TA" in vals and vals[k] > vals["TA"]:
+            notes.append(f"{POSTES[k][0]} ({vals.pop(k)}) supérieur au total du bilan : non retenu")
+            pages.pop(k, None)
     if "TA" in vals:
         # capitaux propres comparés après résultat : une perte peut les ramener sous le total du bilan
         after = {"CP": vals["CP"] + vals.get("RN", Decimal(0))} if "CP" in vals else {}
@@ -759,6 +818,12 @@ RATIOS: list[Ratio] = [
     Ratio("autonomie", "Autonomie financière (fonds propres après résultat / total du bilan)",
           "الاستقلالية المالية (الأموال الذاتية بعد النتيجة / مجموع الموازنة)", ("CP", "RN"), ("TA",), None,
           "prudentiel"),
+    # liquidité : disponibilités face aux dettes à court terme (dettes d'assurance, de réassurance et autres
+    # dettes) et part des disponibilités dans le bilan ; aucun objectif publié pour les assureurs tunisiens
+    Ratio("liquidite", "Liquidité immédiate (disponibilités / autres dettes)",
+          "السيولة الفورية (السيولة المتاحة / ديون أخرى)", ("DISP",), ("DCT",), None, "liquidite"),
+    Ratio("part_disp", "Part des disponibilités dans le total du bilan", "نسبة السيولة المتاحة من مجموع الموازنة",
+          ("DISP",), ("TA",), None, "liquidite"),
     # revue d'activité et structure (cours ANAF, séances 6-7) ; CA_1 = primes émises de l'exercice précédent,
     # ajouté par l'export quand les états de l'année N-1 ont été lus
     Ratio("croissance", "Taux de croissance des primes émises", "نسبة نمو الأقساط المصدرة", ("CA",), ("CA_1",), None,
