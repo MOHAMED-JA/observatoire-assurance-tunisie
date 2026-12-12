@@ -438,6 +438,18 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
 - Relecture : les lois de finances déjà enregistrées sont relues d'elles-mêmes quand la version du découpage
   (`LF_VERSION`) change.
 
+### Frise des textes sur les graphiques du marché (12/12/2026)
+
+- Aucune nouvelle source : les textes viennent de `reglementation.json` (CGA, FTUSA, jibaya, Ministère des Finances).
+- Groupes : lois de finances (thème « lois de finances ») ; lois, décrets et arrêtés ; règlements, décisions, avis et
+  circulaires ; lutte contre le blanchiment (thème LBA/FT, masqué par défaut). Codes consolidés, notes communes,
+  normes, avenants, conventions et textes sans type reconnu ne sont pas placés ; le thème « accès à l'information »
+  non plus.
+- Année : celle de la date du texte, à défaut celle de sa référence ; une loi de finances est placée sur l'année
+  qu'elle régit (« لسنة 2026 », votée en décembre 2025).
+- Les repères ne s'affichent que sur les graphiques dont l'axe est une suite d'années. Ils situent les textes dans
+  le temps ; ils ne disent pas qu'un texte a fait varier un chiffre.
+
 ### Doublons entre sources
 
 Un même texte (même type, numéro et année, ou même code) publié par plusieurs sites n'est affiché qu'une fois.

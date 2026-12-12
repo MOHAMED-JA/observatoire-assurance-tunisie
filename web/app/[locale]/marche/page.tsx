@@ -4,7 +4,10 @@ import { CompanyProfiles } from "@/components/company-profiles";
 import { SectorBranchesView } from "@/components/sector-branches";
 import { SectorLongRun } from "@/components/sector-long-run";
 import { PageTitle } from "@/components/page-title";
-import { getCompanies, getMarket } from "@/lib/data";
+import { FriseList, FriseProvider, FriseToggle } from "@/components/frise";
+import { getCompanies, getMarket, getReglementation } from "@/lib/data";
+import { friseEvents } from "@/lib/frise";
+import { marketYears } from "@/lib/series";
 import type { Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 
@@ -17,9 +20,17 @@ export default async function MarketPage({ params }: { params: Promise<{ locale:
   const d = getDict(locale);
   const names = Object.fromEntries(getCompanies().map((c) => [c.id, c.nom]));
   const market = getMarket();
+  const events = friseEvents(getReglementation().documents);
+  // Intervalle couvert par les graphiques de la page : la liste de la frise s'y limite.
+  const years = [
+    ...marketYears(market).map(Number),
+    ...(market.secteur?.penetration ?? []).map((p) => p.annee),
+    ...(market.secteur?.branches?.annees ?? []).map((a) => a.annee),
+  ].filter((y) => Number.isFinite(y));
   return (
-    <>
+    <FriseProvider events={events}>
       <PageTitle locale={locale} title={d.market.title} intro={d.market.intro} />
+      <div className="mb-6"><FriseToggle locale={locale} /></div>
       <MarketExplorer locale={locale} market={market} names={names} />
       {market.secteur && market.secteur.parts.length + market.secteur.penetration.length > 0 && (
         <div className="mt-10"><SectorLongRun locale={locale} sector={market.secteur} names={names} /></div>
@@ -30,6 +41,7 @@ export default async function MarketPage({ params }: { params: Promise<{ locale:
           <div className="mt-10"><CompanyProfiles locale={locale} data={market.secteur.branches} names={names} /></div>
         </>
       )}
-    </>
+      {years.length > 0 && <div className="mt-10"><FriseList locale={locale} from={Math.min(...years)} to={Math.max(...years)} /></div>}
+    </FriseProvider>
   );
 }

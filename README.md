@@ -110,6 +110,11 @@ navigateur du visiteur.
   fonds de garantie, code et contrôle, régimes sociaux), les dispositions qu'ils modifient, et la comparaison des deux
   lois les plus récentes (texte presque identique, voisin, même disposition, sans équivalent ; chiffres différents
   signalés ; les deux textes côte à côte). Rapprochement automatique, texte officiel en arabe tel qu'extrait du PDF.
+- **Frise des textes sur les graphiques du marché** (`/marche/?textes=1`) : case « Textes réglementaires sur les
+  graphiques » ; une ligne verticale pointillée marque, sur chaque graphique dont l'axe est en années, les années où
+  paraît un texte (lois de finances, lois/décrets/arrêtés, règlements/décisions/avis/circulaires, et au choix lutte
+  contre le blanchiment), avec leur nombre ; la liste datée des textes, avec liens, suit en bas de page. Une loi de
+  finances est placée sur l'année qu'elle régit. Une coïncidence de dates ne prouve pas un effet.
 - **Récit « Le secteur en 2025 »** (`/recit/`) : les mêmes étapes en page défilante ; sur grand écran le graphique reste
   fixe et suit le texte. Tous les chiffres viennent des fichiers publiés (FTUSA, CMF) ; un exercice manquant reste « non disponible ».
 

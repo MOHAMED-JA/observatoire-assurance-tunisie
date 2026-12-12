@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/format";
+import { useFriseMarks } from "./frise";
 
 export interface ChartSeries {
   name: string;
@@ -23,6 +24,8 @@ export interface ChartProps {
   locale: Locale;
   height?: number;
   ariaLabel: string;
+  /** Repères verticaux (frise des textes réglementaires), posés par `Chart` sur une page qui en a une. */
+  marks?: { x: string; n: number; label: string }[];
 }
 
 function Placeholder({ height }: { height: number }) {
@@ -54,6 +57,8 @@ function enqueue(task: () => void): () => void {
  * ECharts (≈ 180 Ko compressés) n'est téléchargé que lorsqu'un graphique entre à l'écran, et les
  * graphiques sont créés l'un après l'autre : le texte et les chiffres de la page s'affichent d'abord.
  */
+const NO_CATEGORIES: string[] = [];
+
 export function Chart(props: ChartProps) {
   const height = props.height ?? 280;
   const ref = useRef<HTMLDivElement>(null);
@@ -72,5 +77,10 @@ export function Chart(props: ChartProps) {
     return () => { io.disconnect(); cancel?.(); };
   }, [ready]);
 
-  return <div ref={ref}>{ready ? <ChartImpl {...props} /> : <Placeholder height={height} />}</div>;
+  // axe des exercices (années) : la frise de la page, si elle est affichée, y ajoute ses repères
+  const years = props.kind !== "hbar" && (props.xType ?? "category") === "category" && !!props.categories?.length
+    && props.categories.every((c) => /^\d{4}$/.test(c));
+  const marks = useFriseMarks(years ? props.categories! : NO_CATEGORIES, props.locale);
+  const withMarks = marks?.length ? { ...props, marks, ariaLabel: `${props.ariaLabel}. ${marks.map((m) => m.label).join(" ; ")}` } : props;
+  return <div ref={ref}>{ready ? <ChartImpl {...withMarks} /> : <Placeholder height={height} />}</div>;
 }

@@ -4,26 +4,26 @@ import { useEffect, useRef } from "react";
 import { ImageDown } from "lucide-react";
 import * as echarts from "echarts/core";
 import { BarChart, LineChart } from "echarts/charts";
-import { AriaComponent, GridComponent, TooltipComponent } from "echarts/components";
+import { AriaComponent, GridComponent, MarkLineComponent, TooltipComponent } from "echarts/components";
 import { SVGRenderer } from "echarts/renderers";
 import type { ChartProps } from "./chart";
 import { numberFormat, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { slugify } from "@/lib/utils";
 
-echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, AriaComponent, SVGRenderer]);
+echarts.use([BarChart, LineChart, GridComponent, TooltipComponent, AriaComponent, MarkLineComponent, SVGRenderer]);
 
 function readTheme() {
   const s = getComputedStyle(document.documentElement);
   const v = (n: string) => s.getPropertyValue(n).trim();
   return {
-    surface: v("--surface"), ink: v("--ink"), ink2: v("--ink-2"), grid: v("--grid"), axis: v("--axis"),
+    surface: v("--surface"), ink: v("--ink"), ink2: v("--ink-2"), grid: v("--grid"), axis: v("--axis"), accent: v("--accent"),
     series: [1, 2, 3, 4, 5, 6, 7, 8].map((i) => v(`--series-${i}`)),
   };
 }
 
 export default function ChartImpl({ kind, categories, xType = "category", series, digits = 1, unit, locale,
-  height = 280, ariaLabel }: ChartProps) {
+  height = 280, ariaLabel, marks }: ChartProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inst = useRef<echarts.ECharts | null>(null);
 
@@ -68,7 +68,7 @@ export default function ChartImpl({ kind, categories, xType = "category", series
         aria: { enabled: true, label: { description: ariaLabel } },
         textStyle: { fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif", color: th.ink },
         // la légende est rendue en HTML au-dessus du graphique : elle passe à la ligne sans recouvrir le tracé
-        grid: { left: 8, right: 16, top: 16, bottom: 8, containLabel: true },
+        grid: { left: 8, right: 16, top: marks?.length ? 28 : 16, bottom: 8, containLabel: true },
         tooltip: {
           trigger: "axis",
           axisPointer: { type: isBar ? "shadow" : "line", lineStyle: { color: th.axis } },
@@ -83,9 +83,17 @@ export default function ChartImpl({ kind, categories, xType = "category", series
         series: series.map((s, i) => {
           const color = th.series[(s.slot ?? i) % 8];
           const top = !s.stack || lastStack.get(s.stack) === i;
+          // frise des textes réglementaires : une ligne verticale par année, portée par la première série
+          const markLine = i === 0 && marks?.length && !horizontal ? {
+            symbol: "none", silent: false, animation: false,
+            lineStyle: { type: "dashed" as const, color: th.accent, width: 1, opacity: 0.8 },
+            label: { show: true, position: "end" as const, color: th.accent, fontSize: 11, formatter: (p: { data?: { n?: number } }) => `§${p.data?.n ?? ""}` },
+            tooltip: { show: true, formatter: (p: { name?: string }) => p.name ?? "" },
+            data: marks.map((m) => ({ xAxis: m.x, name: m.label, n: m.n })),
+          } : undefined;
           return isBar
             ? {
-                type: "bar", name: s.name, data: s.data, stack: s.stack, barMaxWidth: 28,
+                type: "bar", name: s.name, data: s.data, stack: s.stack, barMaxWidth: 28, markLine,
                 itemStyle: {
                   color, borderColor: th.surface, borderWidth: s.stack ? 1 : 0,
                   borderRadius: top ? (horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]) : 0,
@@ -93,7 +101,7 @@ export default function ChartImpl({ kind, categories, xType = "category", series
                 emphasis: { focus: "series" },
               }
             : {
-                type: "line", name: s.name, data: s.data, step: s.step ? "end" : undefined,
+                type: "line", name: s.name, data: s.data, step: s.step ? "end" : undefined, markLine,
                 showSymbol: s.data.length < 40, symbolSize: 8, connectNulls: false,
                 lineStyle: { width: 2, color }, itemStyle: { color, borderColor: th.surface, borderWidth: 2 },
               };
@@ -113,7 +121,7 @@ export default function ChartImpl({ kind, categories, xType = "category", series
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     mq.addEventListener("change", render);
     return () => { ro.disconnect(); mo.disconnect(); mq.removeEventListener("change", render); chart.dispose(); inst.current = null; };
-  }, [kind, categories, xType, series, digits, unit, locale, ariaLabel]);
+  }, [kind, categories, xType, series, digits, unit, locale, ariaLabel, marks]);
 
   const png = () => { if (inst.current && ref.current) void exportPng(inst.current, ref.current, ariaLabel, series, locale); };
   return (

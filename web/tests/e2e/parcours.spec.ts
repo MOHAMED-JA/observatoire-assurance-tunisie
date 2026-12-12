@@ -704,6 +704,38 @@ test("lois de finances : articles qui touchent l'assurance et comparaison articl
   expect(errors).toEqual([]);
 });
 
+test("marché : frise des textes réglementaires sur les graphiques", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/marche/");
+  await expect(page.getByTestId("frise-list")).toHaveCount(0);
+  await page.getByTestId("frise-on").check();
+  await expect(page).toHaveURL(/[?&]textes=1/);
+  const list = page.getByTestId("frise-list");
+  await expect(list).toBeVisible();
+  const years = list.locator("[data-testid^=frise-year-]");
+  const before = await years.count();
+  expect(before).toBeGreaterThan(0);
+  // repères sur au moins un graphique dont l'axe est en années
+  await expect(page.locator("svg text").filter({ hasText: /^§\d+$/ }).first()).toBeAttached();
+  // sans les lois de finances ni les lois, il reste moins (ou autant) de textes ; l'adresse garde le choix
+  await page.getByTestId("frise-group-lf").uncheck();
+  await expect(page).toHaveURL(/frise=lois%2Ccga|frise=lois,cga/);
+  await page.getByTestId("frise-group-lois").uncheck();
+  await page.getByTestId("frise-group-cga").uncheck();
+  await expect(page.getByTestId("frise-list")).toContainText("Aucun texte");
+  await expect(page.locator("svg text").filter({ hasText: /^§\d+$/ })).toHaveCount(0);
+  await page.getByTestId("frise-group-lf").check();
+  await expect(years.first()).toBeVisible();
+  await axe(page);
+  // l'adresse partagée rouvre la frise telle quelle, en arabe aussi
+  await page.goto("/ar/marche/?textes=1&frise=lf,lois,cga");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByTestId("frise-list").locator("[data-testid^=frise-year-]")).toHaveCount(before);
+  await expect(page.getByTestId("frise-list").locator("a").first()).toHaveAttribute("href", /^\/ar\/reglementation\/.+\/$/);
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
 test("réglementation : lecture d'un code et recherche par mots clés", async ({ page }) => {
   const doc = reg.documents.find((d) => d.type === "code" && d.versions.fr?.fichier && d.versions.fr.nb_articles > 50)
     ?? reg.documents.find((d) => d.versions.fr?.fichier);
