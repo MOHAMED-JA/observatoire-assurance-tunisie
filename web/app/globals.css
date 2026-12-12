@@ -149,6 +149,9 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 .fade-in { animation: fade-in 0.25s ease-out both; }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
 .pop-in { animation: pop-in 0.3s var(--ease-apple) both; }
+/* Épingle : petit rebond quand une vue ou une société est épinglée. */
+@keyframes pin-pop { 0% { transform: scale(0.6) rotate(-25deg); } 60% { transform: scale(1.25) rotate(8deg); } 100% { transform: none; } }
+.pin-pop { animation: pin-pop 0.35s var(--ease-apple) both; }
 /* Diapositive (mode présentation) : entrée en fondu avec un léger glissement. */
 @keyframes slide-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .slide-in { animation: slide-in 0.45s var(--ease-apple) both; }

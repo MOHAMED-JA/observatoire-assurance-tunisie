@@ -1493,3 +1493,61 @@ test("fiche d'une page : chiffres de la société, sources, et chaque fiche tien
     }
   }
 });
+
+test("mon tableau de bord : épingler une société et une vue, réordonner, exporter, importer, retirer", async ({ page }) => {
+  const list = load<Companies>("companies.json");
+  const star = list.find((c) => c.cle === "STAR")!;
+  const other = list.find((c) => c.id !== star.id && c.type !== "reassurance")!;
+
+  await page.goto("/fr/mon-tableau/");
+  await expect(page.getByTestId("pins-empty")).toBeVisible();
+  await expect(page.getByTestId("pin-view")).toHaveCount(0); // pas d'épingle de la page elle-même
+
+  // société épinglée depuis sa page
+  await page.goto(`/fr/compagnies/${star.id}/`);
+  await page.getByTestId("pin-company").click();
+  await expect(page.getByTestId("pin-company")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("pin-company")).toContainText("Société épinglée");
+
+  // vue épinglée avec ses filtres
+  await page.goto(`/fr/analyse/?societe=${star.id}&groupe=liquidite`);
+  await page.getByTestId("pin-view").click();
+  await expect(page.getByTestId("pin-view")).toHaveAttribute("aria-pressed", "true");
+
+  await page.goto("/fr/mon-tableau/");
+  await expect(page.getByTestId("pin-card")).toHaveCount(1);
+  await expect(page.getByTestId("pin-card").first()).toContainText(star.nom);
+  await expect(page.getByTestId("pin-card").first()).toContainText("Primes émises");
+  const row = page.getByTestId("pin-view-row");
+  await expect(row).toHaveCount(1);
+  await expect(row.getByRole("link")).toHaveAttribute("href", new RegExp(`/fr/analyse/\\?societe=${star.id}&groupe=liquidite$`));
+  await expect(page.getByTestId("pin-count")).toContainText("2 sur 40");
+
+  // ajout depuis le tableau de bord : la plus récente en tête, puis « Descendre »
+  await page.getByTestId("pin-add").selectOption(String(other.id));
+  await expect(page.getByTestId("pin-card")).toHaveCount(2);
+  await expect(page.getByTestId("pin-card").first()).toContainText(other.nom);
+  await page.getByTestId("pin-card").first().getByRole("button", { name: "Descendre" }).click();
+  await expect(page.getByTestId("pin-card").first()).toContainText(star.nom);
+
+  // gardé après rechargement
+  await page.reload();
+  await expect(page.getByTestId("pin-card")).toHaveCount(2);
+
+  // export puis import (fusion sans doublon)
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Exporter (fichier)" }).click()]);
+  expect(download.suggestedFilename()).toMatch(/^mon-tableau-de-bord-\d{4}-\d{2}-\d{2}\.json$/);
+  await page.getByTestId("pin-import").setInputFiles({ name: "pins.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ pins: [{ kind: "company", id: star.id, at: "2026-01-01T00:00:00Z" }, { kind: "view", path: "marche/", title: "Marché", at: "2026-01-01T00:00:00Z" }] })) });
+  await expect(page.getByRole("status")).toContainText("1 épingle(s) ajoutée(s).");
+  await expect(page.getByTestId("pin-view-row")).toHaveCount(2);
+
+  // retrait
+  await page.getByTestId("pin-card").first().getByTestId("pin-remove").click();
+  await expect(page.getByTestId("pin-card")).toHaveCount(1);
+
+  // la même liste en arabe
+  await page.goto("/ar/mon-tableau/");
+  await expect(page.getByTestId("pin-card")).toHaveCount(1);
+  await expect(page.getByTestId("pin-view-row").first().getByRole("link")).toHaveAttribute("href", /\/ar\//);
+});

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {
   ArrowLeftRight, Bell, Building2, ChartCandlestick, ChartLine, ChartPie, ChevronLeft, ChevronRight, Ellipsis, Gauge, House,
-  MapPin, MessageCircle, Newspaper, Percent, Scale, X, ChartSpline, Database, SlidersHorizontal, FileText, Presentation, BookOpen, Globe2, type LucideIcon,
+  MapPin, MessageCircle, Newspaper, Percent, Scale, X, ChartSpline, Database, SlidersHorizontal, FileText, Presentation, BookOpen, Globe2, Pin, type LucideIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/format";
@@ -15,7 +15,7 @@ type Key = (typeof NAV)[number];
 
 /** Icônes lucide (le web n'a pas accès aux SF Symbols) : un seul jeu, trait de même épaisseur. */
 export const NAV_ICONS: Record<Key, LucideIcon> = {
-  home: House, market: ChartPie, companies: Building2, compare: ArrowLeftRight, analysis: ChartLine, dashboards: Gauge,
+  home: House, market: ChartPie, companies: Building2, compare: ArrowLeftRight, analysis: ChartLine, dashboards: Gauge, pins: Pin,
   agents: MapPin, regulation: Scale, news: Newspaper, updates: Bell, assistant: MessageCircle, builder: ChartSpline, sql: Database, simulator: SlidersHorizontal, report: FileText, presentation: Presentation, story: BookOpen, morocco: Globe2, stock: ChartCandlestick, rates: Percent,
 };
 

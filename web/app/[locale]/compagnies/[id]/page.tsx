@@ -7,6 +7,7 @@ import { CompanyExplorer, type CompanyData } from "@/components/company-explorer
 import { DataTable } from "@/components/data-table";
 import { PageTitle } from "@/components/page-title";
 import { OwnProfile } from "@/components/company-profiles";
+import { PinCompanyButton } from "@/components/pin-button";
 import { SectorBranchesView } from "@/components/sector-branches";
 import { SourceNote } from "@/components/source-note";
 import { Badge } from "@/components/ui/badge";
@@ -77,6 +78,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
           className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-accent-ink hover:opacity-90">
           <FileText size={14} aria-hidden />{getFicheDict(locale).open}
         </Link>
+        <PinCompanyButton locale={locale} id={company.id} />
       </div>
       <PageTitle locale={locale} title={company.nom}>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">

@@ -10,7 +10,7 @@ const fr = {
   skip: "Aller au contenu",
   nav: {
     home: "Accueil", market: "Marché", companies: "Compagnies", compare: "Comparateur", analysis: "Analyse financière", agents: "Agents", regulation: "Réglementation", stock: "Bourse",
-    rates: "Taux et macro", news: "Veille", updates: "Nouveautés", dashboards: "Tableaux de bord", assistant: "Assistant", builder: "Constructeur de graphiques", sql: "Requêtes SQL", simulator: "Simulateur de scénarios", report: "Rapport mensuel", presentation: "Mode présentation", story: "Le secteur en bref", morocco: "Tunisie et Maroc", more: "Plus", method: "Méthodologie", sources: "Sources", legal: "Mentions légales",
+    rates: "Taux et macro", news: "Veille", updates: "Nouveautés", dashboards: "Tableaux de bord", pins: "Mon tableau de bord", assistant: "Assistant", builder: "Constructeur de graphiques", sql: "Requêtes SQL", simulator: "Simulateur de scénarios", report: "Rapport mensuel", presentation: "Mode présentation", story: "Le secteur en bref", morocco: "Tunisie et Maroc", more: "Plus", method: "Méthodologie", sources: "Sources", legal: "Mentions légales",
     search: "Recherche par le sens", api: "Données ouvertes (API)", proofs: "Preuves et archives",
   },
   menu: "Menu",
@@ -468,7 +468,7 @@ const ar: Dict = {
   skip: "الانتقال إلى المحتوى",
   nav: {
     home: "الرئيسية", market: "السوق", companies: "الشركات", compare: "المقارنة", analysis: "التحليل المالي", agents: "الوكلاء", regulation: "التشريع", stock: "البورصة",
-    rates: "النسب والاقتصاد", news: "الرصد", updates: "المستجدات", dashboards: "لوحات القيادة", assistant: "المساعد", builder: "منشئ الرسوم البيانية", sql: "استعلامات SQL", simulator: "محاكي السيناريوهات", report: "التقرير الشهري", presentation: "وضع العرض", story: "القطاع باختصار", morocco: "تونس والمغرب", more: "المزيد", method: "المنهجية", sources: "المصادر", legal: "البيانات القانونية",
+    rates: "النسب والاقتصاد", news: "الرصد", updates: "المستجدات", dashboards: "لوحات القيادة", pins: "لوحتي الشخصية", assistant: "المساعد", builder: "منشئ الرسوم البيانية", sql: "استعلامات SQL", simulator: "محاكي السيناريوهات", report: "التقرير الشهري", presentation: "وضع العرض", story: "القطاع باختصار", morocco: "تونس والمغرب", more: "المزيد", method: "المنهجية", sources: "المصادر", legal: "البيانات القانونية",
     search: "البحث حسب المعنى", api: "البيانات المفتوحة (API)", proofs: "الإثباتات والأرشيف",
   },
   menu: "القائمة",
