@@ -1466,3 +1466,30 @@ test("mise à jour : carte en arabe, de droite à gauche", async ({ page }) => {
   await expect(card).toContainText("نسخة جديدة متاحة");
   await expect(page.getByTestId("update-now")).toHaveText("تحديث");
 });
+
+test("fiche d'une page : chiffres de la société, sources, et chaque fiche tient sur une page A4", async ({ page }, info) => {
+  const companies = load<Companies>("companies.json");
+  const star = companies.find((c) => c.cle === "STAR")!;
+  await page.goto(`/fr/compagnies/${star.id}/`);
+  await page.getByTestId("fiche-link").click();
+  await expect(page).toHaveURL(new RegExp(`/fr/compagnies/${star.id}/fiche/$`));
+  const fiche = page.getByTestId("fiche");
+  await expect(fiche).toContainText("Fiche société");
+  await expect(fiche).toContainText(star.nom);
+  await expect(page.getByTestId("fiche-primes")).toContainText("MDT");
+  await expect(page.getByTestId("fiche-ratios")).toContainText("Rentabilité des capitaux propres (ROE)");
+  await expect(fiche).toContainText("Sources");
+  await expect(page.getByTestId("print")).toBeVisible();
+
+  if (info.project.name !== "desktop") return;
+  // A4 moins 10 mm de marge de chaque côté : 190 × 277 mm (718 × 1047 px)
+  await page.setViewportSize({ width: 718, height: 1047 });
+  await page.emulateMedia({ media: "print" });
+  for (const c of companies) {
+    for (const lang of ["fr", "ar"]) {
+      await page.goto(`/${lang}/compagnies/${c.id}/fiche/`);
+      const h = await page.getByTestId("fiche").evaluate((e) => e.getBoundingClientRect().height);
+      expect(h, `${c.nom} (${lang})`).toBeLessThanOrEqual(1047);
+    }
+  }
+});

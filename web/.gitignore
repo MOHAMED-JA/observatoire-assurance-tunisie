@@ -8,3 +8,4 @@ playwright-report/
 coverage
 public/duckdb/
 public/version.json
+public/fiches/

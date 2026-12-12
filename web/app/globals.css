@@ -191,6 +191,22 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media print { header, .no-print { display: none !important; } }
 
+/* Fiche d'une page par société : feuille A4 blanche (aussi en thème sombre), imprimée sur une seule page. */
+@page fiche { size: A4; margin: 10mm; }
+.fiche {
+  page: fiche; color-scheme: light; width: 190mm; min-width: 190mm; padding: 8mm;
+  --ink: #0b1630; --ink-2: #4a5878; --surface: #ffffff; --surface-2: #e9eef7; --line: rgba(11, 22, 48, 0.13);
+  --accent: #1550e0; --accent-ink: #ffffff;
+  background: #ffffff; color: var(--ink); border-radius: 10px; box-shadow: 0 10px 40px -12px rgba(11, 22, 48, 0.35);
+}
+.fiche header { display: flex !important; }
+@media print {
+  html:has(.fiche), body:has(.fiche) { padding: 0 !important; background: #ffffff !important; min-height: 0 !important; }
+  body:has(.fiche) main { padding: 0 !important; max-width: none !important; }
+  .fiche-wrap { overflow: visible !important; padding: 0 !important; }
+  .fiche { width: auto; min-width: 0; padding: 0; box-shadow: none; border-radius: 0; }
+}
+
 /* Tableaux : en-tête teinté de la couleur d'accent, lignes alternées, survol, ligne de total marquée.
    Dans la couche « base » : une classe utilitaire posée sur une ligne garde la priorité. */
 @layer base {

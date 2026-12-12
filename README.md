@@ -65,6 +65,7 @@ navigateur du visiteur.
   export **PNG** de chaque graphique (titre, légende et source inclus), CSV et Excel des tableaux.
 - **Application installable** (PWA) : ajout à l'écran d'accueil, pages déjà consultées lisibles hors connexion.
 - **Mise à jour en un clic** : le site compare sa version à `version.json` (écrit à chaque construction) au chargement, au retour sur l'onglet et toutes les 5 minutes ; quand une version plus récente est publiée, une carte « Nouvelle version disponible » propose « Mettre à jour » (mémoire du site vidée, page rechargée depuis le serveur), sans Ctrl+F5.
+- **Fiche PDF d'une page par société** (FR/AR) : primes émises, part, rang et 12 exercices (FTUSA), répartition par branche, 11 ratios clés comparés au secteur et aux repères du cours (états financiers CMF), indicateurs boursiers, sources cliquables. Imprimée pour chaque société pendant la publication (`scripts/company-sheets.mjs`) ; la publication échoue si une fiche dépasse une page A4.
 
 ## Fonctions ajoutées le 11/12/2026
 

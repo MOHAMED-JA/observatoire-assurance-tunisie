@@ -51,6 +51,8 @@ jobs:
           exit 1
       - name: Tests de bout en bout sur les données du jour
         run: npm run e2e
+      - name: Fiches PDF d'une page par société (copiées dans le site par la construction suivante)
+        run: node scripts/company-sheets.mjs
       - name: Construction pour GitHub Pages
         run: |
           npm run build

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Globe } from "lucide-react";
+import { ArrowLeft, FileText, Globe } from "lucide-react";
 import { CompanyLogo } from "@/components/company-logo";
 import { CompanyExplorer, type CompanyData } from "@/components/company-explorer";
 import { DataTable } from "@/components/data-table";
@@ -14,6 +14,7 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { getActivity, getCompanies, getCompany, getMarket, getNews } from "@/lib/data";
 import { fmtDate, fmtNumber, fmtPeriod, newsYear, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
+import { getFicheDict } from "@/lib/i18n-fiche";
 import { companyBases } from "@/lib/series";
 
 export function generateStaticParams() {
@@ -72,6 +73,10 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
             <Globe size={14} aria-hidden />{d.ui.officialSite}
           </a>
         )}
+        <Link href={`/${locale}/compagnies/${company.id}/fiche/`} data-testid="fiche-link"
+          className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-accent-ink hover:opacity-90">
+          <FileText size={14} aria-hidden />{getFicheDict(locale).open}
+        </Link>
       </div>
       <PageTitle locale={locale} title={company.nom}>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
