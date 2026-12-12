@@ -118,7 +118,33 @@ export async function buildXlsx(sel: CompanySummary[], ctx: ExportContext, local
       ...sel.filter((c) => c.ex).map((c) => [txt(fill(t.srcCmfCompany, { y: c.ex!.annee, n: c.nom })), link(c.ex!.url, c.ex!.url)]),
     ],
   });
-  return writeXlsxFile(sheets as never).toBlob();
+  return conformXlsx(await writeXlsxFile(sheets as never).toBlob());
+}
+
+/**
+ * Remet chaque feuille dans l'ordre exigé par le schéma Office Open XML, qu'Excel vérifie strictement
+ * (sinon : « Nous avons rencontré un problème dans le contenu… ») : write-excel-file place `<sheetViews>`
+ * avant `<dimension>`. `<dimension>` est facultatif et Excel le recalcule : on le retire. Le volet figé
+ * sur des lignes seulement s'appelle `bottomLeft` (`bottomRight` n'existe qu'avec des colonnes figées).
+ */
+export async function conformXlsx(blob: Blob): Promise<Blob> {
+  const { default: JSZip } = await import("jszip");
+  const zip = await JSZip.loadAsync(await blob.arrayBuffer());
+  for (const name of Object.keys(zip.files).filter((f) => /^xl\/worksheets\/sheet\d+\.xml$/.test(f))) {
+    const xml = await zip.file(name)!.async("string");
+    zip.file(name, conformSheetXml(xml));
+  }
+  return zip.generateAsync({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", compression: "DEFLATE" });
+}
+
+export function conformSheetXml(xml: string): string {
+  return xml
+    .replace(/<dimension [^>]*\/>/g, "")
+    .replace(/<pane ([^>]*)\/>/g, (m, attrs: string) => {
+      const x = /xSplit="(\d+)"/.exec(attrs)?.[1];
+      if (x && x !== "0") return m;
+      return `<pane ${attrs.replace(/\s*xSplit="0"/, "").replace(/activePane="bottomRight"/, 'activePane="bottomLeft"')}/>`;
+    });
 }
 
 /* ------------------------------------------------------------- PowerPoint */
