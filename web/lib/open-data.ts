@@ -40,6 +40,8 @@ export const OPEN_FILES: OpenFile[] = [
     ar: "التقارير السنوية: قابلية القراءة والملخص (جمل من التقرير مع صفحاتها).", cles: ["rapports"], sources: ["rapports_texte"] },
   { fichier: "reglementation.json", fr: "Textes législatifs et réglementaires : référence, date, langues, lisibilité (texte natif ou OCR).",
     ar: "النصوص التشريعية والترتيبية: المرجع، التاريخ، اللغات، قابلية القراءة.", cles: ["documents"], sources: ["cga_reglementation", "ftusa_reglementation"] },
+  { fichier: "lois_finances.json", fr: "Lois de finances découpées en articles : intitulé, texte, thèmes d'assurance, dispositions visées, et comparaison article par article des deux lois les plus récentes (rapprochement automatique).",
+    ar: "قوانين المالية مقسمة إلى فصول: العنوان والنص ومواضيع التأمين والأحكام المعنية، ومقارنة فصلا بفصل بين آخر قانونين (مقارنة آلية).", cles: ["lois", "comparaison", "categories"], sources: ["finances_lois"] },
   { fichier: "preuves.json", fr: "Preuves : chaque document source avec son empreinte SHA-256 au moment de la collecte et sa capture horodatée sur la Wayback Machine (Internet Archive).",
     ar: "الإثباتات: كل وثيقة مصدر مع بصمتها SHA-256 عند الجمع ونسختها المؤرخة في أرشيف الإنترنت.", cles: ["documents", "resume"], sources: [] },
   { fichier: "manifest.json", fr: "Empreinte SHA-256 et taille de chaque fichier publié, pour vérifier qu'un fichier téléchargé est intact.",

@@ -649,6 +649,61 @@ test("réglementation : liste filtrable, codes et codes manquants", async ({ pag
   expect(errors).toEqual([]);
 });
 
+type LfData = { lois: { annee: number; slug: string | null; nb_articles: number; nb_assurance: number;
+  articles: { n: number; assurance: string[] }[] }[];
+  comparaison: { recente: number; precedente: number; sans_suite: number[];
+    lignes: { n: number; statut: string; avec: number | null; chiffres_differents: boolean | null }[] } | null };
+const lfData = load<LfData>("lois_finances.json");
+
+test("lois de finances : articles qui touchent l'assurance et comparaison article par article", async ({ page }) => {
+  test.skip(!lfData.lois.length, "aucune loi de finances découpée");
+  const errors = collectErrors(page);
+  const [recente] = lfData.lois;
+  await page.goto("/fr/reglementation/");
+  await page.getByTestId("lf-link").click();
+  await expect(page).toHaveURL(/\/fr\/reglementation\/lois-de-finances\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Lois de finances et assurance");
+  await expect(page.getByTestId("lf-kpi-articles").locator("[data-value]")).toHaveAttribute("data-value", String(recente!.nb_articles));
+  await expect(page.getByTestId("lf-kpi-assurance").locator("[data-value]")).toHaveAttribute("data-value", String(recente!.nb_assurance));
+  const insured = recente!.articles.filter((a) => a.assurance.length);
+  if (insured.length) {
+    await expect(page.getByTestId("lf-assurance-list").locator(":scope > li")).toHaveCount(insured.length);
+    await expect(page.getByTestId(`lf-art-${recente!.annee}-${insured[0]!.n}`).locator("p[lang=ar]").first()).toHaveAttribute("dir", "rtl");
+  }
+  if (recente!.slug) await expect(page.getByTestId("lf-reader-link")).toHaveAttribute("href", `/fr/reglementation/${recente!.slug}/`);
+  const c = lfData.comparaison;
+  if (c) {
+    await expect(page.getByTestId("lf-compare-list").locator(":scope > li")).toHaveCount(c.lignes.length);
+    // filtre : seulement les articles qui touchent l'assurance (dans l'une ou l'autre loi)
+    const old = lfData.lois.find((l) => l.annee === c.precedente)!;
+    const oldIns = new Set(old.articles.filter((a) => a.assurance.length).map((a) => a.n));
+    const recIns = new Set(recente!.articles.filter((a) => a.assurance.length).map((a) => a.n));
+    const expected = c.lignes.filter((l) => recIns.has(l.n) || (l.avec !== null && oldIns.has(l.avec))).length;
+    await expect(async () => {
+      await page.getByTestId("lf-only-insurance").check();
+      await expect(page.getByTestId("lf-compare-list").locator(":scope > li")).toHaveCount(expected, { timeout: 1000 });
+    }).toPass();
+    await page.getByTestId("lf-only-insurance").uncheck();
+    const proches = c.lignes.filter((l) => l.statut === "proche").length;
+    await page.getByTestId("lf-statut").selectOption("proche");
+    await expect(page.getByTestId("lf-compare-list").locator(":scope > li")).toHaveCount(proches);
+    if (proches) {
+      const row = page.getByTestId("lf-compare-list").locator(":scope > li").first();
+      await row.locator("summary").click();
+      await expect(row.locator("p[lang=ar]")).toHaveCount(2);
+    }
+    const numbersFlagged = c.lignes.filter((l) => l.statut === "proche" && l.chiffres_differents).length;
+    await expect(page.getByTestId("lf-compare-list").getByTestId("lf-numbers")).toHaveCount(numbersFlagged);
+    if (c.sans_suite.length) await expect(page.getByTestId("lf-dropped")).toContainText(String(c.sans_suite.length));
+  }
+  await axe(page);
+  await page.goto("/ar/reglementation/lois-de-finances/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("قوانين المالية والتأمين");
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
 test("réglementation : lecture d'un code et recherche par mots clés", async ({ page }) => {
   const doc = reg.documents.find((d) => d.type === "code" && d.versions.fr?.fichier && d.versions.fr.nb_articles > 50)
     ?? reg.documents.find((d) => d.versions.fr?.fichier);
@@ -1116,7 +1171,7 @@ test("application installable : manifeste autonome et service worker actif", asy
 test("données ouvertes : catalogue des fichiers et description OpenAPI servie", async ({ page, request }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/donnees-ouvertes/");
-  await expect(page.getByTestId("open-data-table").locator("tbody tr")).toHaveCount(16);
+  await expect(page.getByTestId("open-data-table").locator("tbody tr")).toHaveCount(17);
   await expect(page.getByTestId("openapi-link")).toHaveAttribute("href", /openapi\.json$/);
   const api = await (await request.get("/donnees/openapi.json")).json();
   expect(api.openapi).toBe("3.1.0");

@@ -1,5 +1,6 @@
 // Lecture des JSON publics au moment de la construction (export statique). Côté serveur uniquement.
 import "server-only";
+import type { LoisFinances } from "./lois-finances";
 import type { Maroc } from "./maroc";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -30,6 +31,7 @@ export const getAgents = () => load<Agents>("agents.json");
 export const getReglementation = () => load<Reglementation>("reglementation.json");
 export const getPublications = () => load<Publications>("publications.json");
 export const getMaroc = () => load<Maroc>("maroc.json");
+export const getLoisFinances = () => load<LoisFinances>("lois_finances.json");
 export const getChanges = () => load<Changes>("changes.json");
 export const getRapports = () => load<{ rapports: RapportTexte[] }>("rapports.json").rapports;
 
