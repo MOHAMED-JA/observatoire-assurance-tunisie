@@ -64,6 +64,7 @@ navigateur du visiteur.
 - **Partage et export** : bouton « Partager cette vue » (l'adresse garde la société, l'exercice et l'onglet),
   export **PNG** de chaque graphique (titre, légende et source inclus), CSV et Excel des tableaux.
 - **Application installable** (PWA) : ajout à l'écran d'accueil, pages déjà consultées lisibles hors connexion.
+- **Mise à jour en un clic** : le site compare sa version à `version.json` (écrit à chaque construction) au chargement, au retour sur l'onglet et toutes les 5 minutes ; quand une version plus récente est publiée, une carte « Nouvelle version disponible » propose « Mettre à jour » (mémoire du site vidée, page rechargée depuis le serveur), sans Ctrl+F5.
 
 ## Fonctions ajoutées le 11/12/2026
 

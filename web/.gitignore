@@ -7,3 +7,4 @@ playwright-report/
 *.tsbuildinfo
 coverage
 public/duckdb/
+public/version.json

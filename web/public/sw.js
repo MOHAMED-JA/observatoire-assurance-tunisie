@@ -3,7 +3,7 @@
 // Fichiers à nom unique (_next/static, images, polices) : mémoire d'abord, mise à jour en arrière-plan.
 // Tout le reste (données JSON, pages lues lors d'une navigation interne « .txt ») : réseau d'abord,
 // sinon une page déjà visitée garderait son ancienne mise en forme.
-const VERSION = "oat-v2";
+const VERSION = "oat-v3";
 const SCOPE = new URL(self.registration.scope).pathname; // « / » ou « /observatoire-assurance-tunisie/ »
 const START = [`${SCOPE}fr/`, `${SCOPE}ar/`, `${SCOPE}manifest.webmanifest`, `${SCOPE}icon-192.png`];
 
@@ -23,6 +23,8 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE)) return;
   // moteur SQL (≈ 36 Mo) : laissé au cache HTTP du navigateur, jamais retéléchargé en arrière-plan
   if (url.pathname.startsWith(`${SCOPE}duckdb/`)) return;
+  // numéro de version du site : toujours lu sur le serveur (carte « Nouvelle version disponible »)
+  if (url.pathname === `${SCOPE}version.json`) return;
 
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then((res) => {

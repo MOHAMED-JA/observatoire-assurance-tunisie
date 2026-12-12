@@ -8,6 +8,7 @@ import "../globals.css";
 import { Analytics } from "@/components/analytics";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { UpdatePrompt } from "@/components/update-prompt";
 import { getCompanies, getMeta } from "@/lib/data";
 import { SITE_URL, shareMeta } from "@/lib/seo";
 import { LOCALES } from "@/lib/format";
@@ -67,6 +68,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           d={{ nav: d.nav, site: d.site, siteShort: d.siteShort, siteCountry: d.siteCountry, menu: d.menu, language: d.language, languageShort: d.languageShort, languageLabel: d.languageLabel, ui: d.ui, tabBar: d.tabBar, theme: d.theme }} />
         <main id="contenu" className="mx-auto max-w-7xl px-4 pb-10 pt-6">{children}</main>
         <SiteFooter locale={locale} meta={meta} />
+        <UpdatePrompt locale={locale} d={d.ui.update} />
         <Analytics />
       </body>
     </html>

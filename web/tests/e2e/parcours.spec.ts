@@ -1421,3 +1421,48 @@ test("Tunisie et Maroc : chiffres de l'ACAPS repris tels quels, sources et docum
   await axe(page);
   expect(errors).toEqual([]);
 });
+
+test("mise à jour : la carte apparaît quand une nouvelle version est publiée et recharge le site", async ({ page }) => {
+  // même version que la page : aucune carte
+  await page.goto("/fr/");
+  await page.waitForTimeout(2500);
+  await expect(page.getByTestId("update-prompt")).toHaveCount(0);
+
+  // une nouvelle version est publiée (version.json simulé)
+  await page.route("**/version.json*", (r) => r.fulfill({ contentType: "application/json",
+    body: JSON.stringify({ id: "nouvelle-version-test", builtAt: "2026-12-12T15:30:00Z" }) }));
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  const card = page.getByTestId("update-prompt");
+  await expect(card).toBeVisible();
+  await expect(card).toContainText("Nouvelle version disponible");
+  await expect(card).toContainText("12 décembre 2026");
+  const results = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0]).include("[data-testid=update-prompt]").analyze();
+  expect(results.violations).toEqual([]);
+
+  // « Plus tard » : la carte disparaît et ne revient pas pour cette version
+  await page.getByTestId("update-later").click();
+  await expect(card).toHaveCount(0);
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await page.waitForTimeout(500);
+  await expect(card).toHaveCount(0);
+
+  // nouvelle version suivante : « Mettre à jour » recharge la page, qui est alors à jour
+  await page.route("**/version.json*", (r) => r.fulfill({ contentType: "application/json",
+    body: JSON.stringify({ id: "encore-plus-recente", builtAt: "2026-12-12T16:00:00Z" }) }));
+  await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+  await expect(card).toBeVisible();
+  await page.unrouteAll();
+  await Promise.all([page.waitForEvent("load"), page.getByTestId("update-now").click()]);
+  await page.waitForTimeout(2500);
+  await expect(page.getByTestId("update-prompt")).toHaveCount(0);
+});
+
+test("mise à jour : carte en arabe, de droite à gauche", async ({ page }) => {
+  await page.route("**/version.json*", (r) => r.fulfill({ contentType: "application/json",
+    body: JSON.stringify({ id: "nouvelle-version-test", builtAt: "2026-12-12T15:30:00Z" }) }));
+  await page.goto("/ar/");
+  const card = page.getByTestId("update-prompt");
+  await expect(card).toBeVisible();
+  await expect(card).toContainText("نسخة جديدة متاحة");
+  await expect(page.getByTestId("update-now")).toHaveText("تحديث");
+});
