@@ -455,6 +455,22 @@
   "segments_non_traduits": 3,
   "segments": 112
  },
+ "textes/guide-dorientation-destine-aux-parties-concernees--5072de.ar.json": {
+  "fichier": "traductions/guide-dorientation-destine-aux-parties-concernees--5072de.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-12T09:16:00Z",
+  "segments_non_traduits": 33,
+  "segments": 255
+ },
+ "textes/guide-dorientation-relatif-a-la-mise-en-uvre-des-s-e342b0.ar.json": {
+  "fichier": "traductions/guide-dorientation-relatif-a-la-mise-en-uvre-des-s-e342b0.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-12T09:20:49Z",
+  "segments_non_traduits": 29,
+  "segments": 294
+ },
  "textes/les-tarifs-cadres-des-frais-de-soin-des-victimes-d-57256d.fr.json": {
   "fichier": "traductions/les-tarifs-cadres-des-frais-de-soin-des-victimes-d-57256d.fr-ar.json",
   "langue": "ar",
@@ -518,6 +534,30 @@
   "genere_le": "2026-12-11T15:00:22Z",
   "segments_non_traduits": 0,
   "segments": 22
+ },
+ "textes/loi-2018-52.ar.json": {
+  "fichier": "traductions/loi-2018-52.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-12T09:13:30Z",
+  "segments_non_traduits": 36,
+  "segments": 329
+ },
+ "textes/loi-2024-48-art3.ar.json": {
+  "fichier": "traductions/loi-2024-48-art3.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-12T09:35:39Z",
+  "segments_non_traduits": 27,
+  "segments": 653
+ },
+ "textes/loi-2025-17-art3.ar.json": {
+  "fichier": "traductions/loi-2025-17-art3.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-12T09:28:37Z",
+  "segments_non_traduits": 14,
+  "segments": 545
  },
  "textes/medecins-ayant-le-certificat-daptitude-de-levaluat-2edd5d.fr.json": {
   "fichier": "traductions/medecins-ayant-le-certificat-daptitude-de-levaluat-2edd5d.fr-ar.json",
@@ -687,6 +727,14 @@
   "segments_non_traduits": 0,
   "segments": 15
  },
+ "textes/reglement-2019-2-art1.ar.json": {
+  "fichier": "traductions/reglement-2019-2-art1.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-12T09:18:31Z",
+  "segments_non_traduits": 11,
+  "segments": 351
+ },
  "textes/reglement-2022-06-24-art1.fr.json": {
   "fichier": "traductions/reglement-2022-06-24-art1.fr-ar.json",
   "langue": "ar",
@@ -782,6 +830,14 @@
   "genere_le": "2026-12-11T15:00:48Z",
   "segments_non_traduits": 0,
   "segments": 22
+ },
+ "textes/texte-6897e6.ar.json": {
+  "fichier": "traductions/texte-6897e6.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-12T09:23:08Z",
+  "segments_non_traduits": 29,
+  "segments": 294
  },
  "textes/texte-6a476d.ar.json": {
   "fichier": "traductions/texte-6a476d.ar-fr.json",

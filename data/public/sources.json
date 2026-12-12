@@ -6,11 +6,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-12T00:12:45Z",
-  "dernier_succes": "2026-12-12T00:12:45Z",
+  "derniere_verification": "2026-12-12T09:01:38Z",
+  "dernier_succes": "2026-12-12T09:01:38Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-12T09:01:27Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-12T00:12:29Z",
     "succes",
@@ -28,13 +33,18 @@
   "nom": "BCT : cours moyens du marché interbancaire",
   "url": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
   "frequence": "quotidienne",
-  "statut": "degrade",
-  "couleur": "orange",
-  "derniere_verification": "2026-12-11T21:54:48Z",
-  "dernier_succes": "2026-12-11T14:50:27Z",
-  "derniere_publication": "2026-12-09",
-  "message": "HTTP 500",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-12T08:57:10Z",
+  "dernier_succes": "2026-12-12T08:57:10Z",
+  "derniere_publication": "2026-12-10",
+  "message": null,
   "historique": [
+   [
+    "2026-12-12T08:57:01Z",
+    "succes",
+    2
+   ],
    [
     "2026-12-11T21:54:01Z",
     "echec",
@@ -112,13 +122,18 @@
   "nom": "BCT : indicateurs monétaires et financiers quotidiens",
   "url": "https://www.bct.gov.tn/bct/siteprod/indicateurs.jsp",
   "frequence": "quotidienne",
-  "statut": "degrade",
-  "couleur": "orange",
-  "derniere_verification": "2026-12-11T21:54:01Z",
-  "dernier_succes": "2026-12-11T14:50:12Z",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-12T08:57:01Z",
+  "dernier_succes": "2026-12-12T08:57:01Z",
   "derniere_publication": "2026-12-11",
-  "message": "HTTP 500",
+  "message": null,
   "historique": [
+   [
+    "2026-12-12T08:56:57Z",
+    "succes",
+    2
+   ],
    [
     "2026-12-11T21:53:24Z",
     "echec",
@@ -196,13 +211,18 @@
   "nom": "BCT : taux d'intérêt directeur (série mensuelle)",
   "url": "https://www.bct.gov.tn/bct/siteprod/tableau_statistique_a.jsp?params=PL203260",
   "frequence": "evenementielle",
-  "statut": "degrade",
-  "couleur": "orange",
-  "derniere_verification": "2026-12-11T21:56:14Z",
-  "dernier_succes": "2026-12-11T14:50:41Z",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-12T08:57:29Z",
+  "dernier_succes": "2026-12-12T08:57:29Z",
   "derniere_publication": "2026-11-30",
-  "message": "HTTP 500",
+  "message": null,
   "historique": [
+   [
+    "2026-12-12T08:57:20Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T21:55:30Z",
     "echec",
@@ -280,13 +300,18 @@
   "nom": "BCT : taux moyen mensuel du marché monétaire (TMM)",
   "url": "https://www.bct.gov.tn/bct/siteprod/tableau_statistique_a.jsp?params=PL203105",
   "frequence": "mensuelle",
-  "statut": "degrade",
-  "couleur": "orange",
-  "derniere_verification": "2026-12-11T21:55:30Z",
-  "dernier_succes": "2026-12-11T14:50:33Z",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-12T08:57:20Z",
+  "dernier_succes": "2026-12-12T08:57:20Z",
   "derniere_publication": "2026-11-30",
-  "message": "HTTP 500",
+  "message": null,
   "historique": [
+   [
+    "2026-12-12T08:57:10Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T21:54:48Z",
     "echec",
@@ -405,11 +430,16 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-11T21:58:56Z",
-  "dernier_succes": "2026-12-11T21:58:56Z",
+  "derniere_verification": "2026-12-12T09:00:11Z",
+  "dernier_succes": "2026-12-12T09:00:11Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-12T08:57:50Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T21:56:35Z",
     "rien_de_neuf",
@@ -509,11 +539,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-11T22:00:16Z",
-  "dernier_succes": "2026-12-11T22:00:16Z",
+  "derniere_verification": "2026-12-12T09:01:27Z",
+  "dernier_succes": "2026-12-12T09:01:27Z",
   "derniere_publication": "2023-12-31",
   "message": null,
   "historique": [
+   [
+    "2026-12-12T09:01:27Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T22:00:16Z",
     "rien_de_neuf",
@@ -588,11 +623,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-11T22:00:16Z",
-  "dernier_succes": "2026-12-11T22:00:16Z",
+  "derniere_verification": "2026-12-12T09:01:27Z",
+  "dernier_succes": "2026-12-12T09:01:27Z",
   "derniere_publication": "2026-02-10",
   "message": null,
   "historique": [
+   [
+    "2026-12-12T09:01:16Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T22:00:04Z",
     "rien_de_neuf",
@@ -725,11 +765,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-11T21:59:30Z",
-  "dernier_succes": "2026-12-11T21:59:30Z",
+  "derniere_verification": "2026-12-12T09:00:43Z",
+  "dernier_succes": "2026-12-12T09:00:43Z",
   "derniere_publication": "2025-12-31",
   "message": null,
   "historique": [
+   [
+    "2026-12-12T09:00:12Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T21:58:57Z",
     "rien_de_neuf",
@@ -799,11 +844,16 @@
   "frequence": "evenementielle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-11T22:00:02Z",
-  "dernier_succes": "2026-12-11T22:00:02Z",
+  "derniere_verification": "2026-12-12T09:01:15Z",
+  "dernier_succes": "2026-12-12T09:01:15Z",
   "derniere_publication": "2026-12-11",
   "message": null,
   "historique": [
+   [
+    "2026-12-12T09:01:07Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T21:59:51Z",
     "rien_de_neuf",
@@ -863,11 +913,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-11T21:58:57Z",
-  "dernier_succes": "2026-12-11T21:58:57Z",
+  "derniere_verification": "2026-12-12T09:00:12Z",
+  "dernier_succes": "2026-12-12T09:00:12Z",
   "derniere_publication": "2026-09-16",
   "message": null,
   "historique": [
+   [
+    "2026-12-12T09:00:11Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T21:58:56Z",
     "rien_de_neuf",
@@ -942,11 +997,16 @@
   "frequence": "trimestrielle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-11T21:59:32Z",
-  "dernier_succes": "2026-12-11T21:59:32Z",
+  "derniere_verification": "2026-12-12T09:00:45Z",
+  "dernier_succes": "2026-12-12T09:00:45Z",
   "derniere_publication": "2026-10-21",
   "message": null,
   "historique": [
+   [
+    "2026-12-12T09:00:43Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T21:59:30Z",
     "rien_de_neuf",
@@ -1031,11 +1091,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-11T21:59:51Z",
-  "dernier_succes": "2026-12-11T21:59:51Z",
+  "derniere_verification": "2026-12-12T09:01:07Z",
+  "dernier_succes": "2026-12-12T09:01:07Z",
   "derniere_publication": "2025-12-31",
   "message": null,
   "historique": [
+   [
+    "2026-12-12T09:00:45Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T21:59:32Z",
     "rien_de_neuf",
@@ -1105,11 +1170,16 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-12T00:36:31Z",
-  "dernier_succes": "2026-12-12T00:36:31Z",
+  "derniere_verification": "2026-12-12T09:01:40Z",
+  "dernier_succes": "2026-12-12T09:01:40Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-12T09:01:38Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-12T00:36:29Z",
     "rien_de_neuf",
@@ -1129,11 +1199,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-11T22:00:04Z",
-  "dernier_succes": "2026-12-11T22:00:04Z",
+  "derniere_verification": "2026-12-12T09:01:16Z",
+  "dernier_succes": "2026-12-12T09:01:16Z",
   "derniere_publication": "2025-12-31",
   "message": null,
   "historique": [
+   [
+    "2026-12-12T09:01:15Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T22:00:02Z",
     "rien_de_neuf",
@@ -1232,11 +1307,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-11T22:00:16Z",
-  "dernier_succes": "2026-12-11T22:00:16Z",
+  "derniere_verification": "2026-12-12T09:01:27Z",
+  "dernier_succes": "2026-12-12T09:01:27Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-12T09:01:27Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T22:00:16Z",
     "rien_de_neuf",
@@ -1286,11 +1366,16 @@
   "frequence": "mensuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-11T21:56:35Z",
-  "dernier_succes": "2026-12-11T21:56:35Z",
+  "derniere_verification": "2026-12-12T08:57:50Z",
+  "dernier_succes": "2026-12-12T08:57:50Z",
   "derniere_publication": "2026-12-05",
   "message": null,
   "historique": [
+   [
+    "2026-12-12T08:57:29Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T21:56:14Z",
     "rien_de_neuf",
@@ -1394,11 +1479,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-11T22:00:16Z",
-  "dernier_succes": "2026-12-11T22:00:16Z",
+  "derniere_verification": "2026-12-12T09:01:27Z",
+  "dernier_succes": "2026-12-12T09:01:27Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-12T09:01:27Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-11T22:00:16Z",
     "rien_de_neuf",
@@ -1456,7 +1546,7 @@
   "url": "https://www.transport.tn/fr/maritime/reglement",
   "frequence": "hebdomadaire",
   "statut": "ok",
-  "couleur": "vert",
+  "couleur": "orange",
   "derniere_verification": "2026-12-08T08:08:36Z",
   "dernier_succes": "2026-12-08T08:08:36Z",
   "derniere_publication": null,

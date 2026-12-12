@@ -7,12 +7,12 @@
   "frequence": "evenementielle",
   "definition": "Taux auquel la BCT refinance les banques (appels d'offres).",
   "derniere": {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "valeur": "7.00000",
    "source_id": "bct_indicateurs",
    "url_document": "https://www.bct.gov.tn/bct/siteprod/indicateurs.jsp",
-   "date_publication": "2026-12-10",
-   "date_collecte": "2026-12-10T20:45:08Z"
+   "date_publication": "2026-12-11",
+   "date_collecte": "2026-12-12T08:57:01Z"
   },
   "serie": [
    {
@@ -394,6 +394,11 @@
     "date": "2026-12-10",
     "valeur": "7.00000",
     "source_id": "bct_indicateurs"
+   },
+   {
+    "date": "2026-12-11",
+    "valeur": "7.00000",
+    "source_id": "bct_indicateurs"
    }
   ]
  },
@@ -405,12 +410,12 @@
   "frequence": "quotidienne",
   "definition": "Taux moyen pondéré des transactions interbancaires du jour, publié par la BCT.",
   "derniere": {
-   "date": "2026-12-10",
-   "valeur": "6.99000",
+   "date": "2026-12-11",
+   "valeur": "7.00000",
    "source_id": "bct_indicateurs",
    "url_document": "https://www.bct.gov.tn/bct/siteprod/indicateurs.jsp",
-   "date_publication": "2026-12-10",
-   "date_collecte": "2026-12-10T20:45:08Z"
+   "date_publication": "2026-12-11",
+   "date_collecte": "2026-12-12T08:57:01Z"
   },
   "serie": [
    {
@@ -436,6 +441,11 @@
    {
     "date": "2026-12-10",
     "valeur": "6.99000",
+    "source_id": "bct_indicateurs"
+   },
+   {
+    "date": "2026-12-11",
+    "valeur": "7.00000",
     "source_id": "bct_indicateurs"
    }
   ]
@@ -821,12 +831,12 @@
   "frequence": "quotidienne",
   "definition": "Nombre de dinars pour 1 euro, cours moyen du marché interbancaire (BCT).",
   "derniere": {
-   "date": "2026-12-09",
-   "valeur": "3.3550",
+   "date": "2026-12-10",
+   "valeur": "3.3570",
    "source_id": "bct_cours",
    "url_document": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
-   "date_publication": "2026-12-09",
-   "date_collecte": "2026-12-10T20:45:11Z"
+   "date_publication": "2026-12-10",
+   "date_collecte": "2026-12-12T08:57:10Z"
   },
   "serie": [
    {
@@ -853,6 +863,11 @@
     "date": "2026-12-09",
     "valeur": "3.3550",
     "source_id": "bct_cours"
+   },
+   {
+    "date": "2026-12-10",
+    "valeur": "3.3570",
+    "source_id": "bct_cours"
    }
   ]
  },
@@ -864,12 +879,12 @@
   "frequence": "quotidienne",
   "definition": "Nombre de dinars pour 1 dollar US, cours moyen du marché interbancaire (BCT).",
   "derniere": {
-   "date": "2026-12-09",
-   "valeur": "3.0612",
+   "date": "2026-12-10",
+   "valeur": "3.0606",
    "source_id": "bct_cours",
    "url_document": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
-   "date_publication": "2026-12-09",
-   "date_collecte": "2026-12-10T20:45:11Z"
+   "date_publication": "2026-12-10",
+   "date_collecte": "2026-12-12T08:57:10Z"
   },
   "serie": [
    {
@@ -895,6 +910,11 @@
    {
     "date": "2026-12-09",
     "valeur": "3.0612",
+    "source_id": "bct_cours"
+   },
+   {
+    "date": "2026-12-10",
+    "valeur": "3.0606",
     "source_id": "bct_cours"
    }
   ]

@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-12T00:36:31Z",
+ "genere_le": "2026-12-12T09:09:45Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -16,7 +16,7 @@
   {
    "nom": "analyse.json",
    "octets": 596445,
-   "sha256": "3793d7f1d518211836c99412dd04bf0f99564d88cc7ed398f6d450ebef41a9d0"
+   "sha256": "1b204be5366ab52dfc9279a98f86f449b885248e43e890b769e9fffe25652422"
   },
   {
    "nom": "changes.json",
@@ -41,7 +41,7 @@
   {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "d158f6157d64d1f5f11cfdb90c0b1d9a20b01c8f3c10763bb70b7cd7ff1672d5"
+   "sha256": "8b5e1cb47560aba37b796c5811621e3c159f74acb4dbf327f4cb7899036f7869"
   },
   {
    "nom": "news.json",
@@ -50,8 +50,8 @@
   },
   {
    "nom": "preuves.json",
-   "octets": 296704,
-   "sha256": "3ab5eb5670a4c1ab1c72577967bf6b2f577c109179e33f7629b8cf7b1ccb7d1c"
+   "octets": 298306,
+   "sha256": "fef5e30a6e29328ce117b41ef18de832a3199874a7c67173599495b06c42a4f6"
   },
   {
    "nom": "publications.json",
@@ -65,18 +65,18 @@
   },
   {
    "nom": "rates.json",
-   "octets": 19713,
-   "sha256": "3f5d604544c7fc03f532facf9216297011d4be717863a4dc38767de831193e7a"
+   "octets": 20087,
+   "sha256": "5c5e76c2b12a2ad68b4ccabca99526ce5a60cefd41e1c53b32dd59380cee2268"
   },
   {
    "nom": "reglementation.json",
    "octets": 265733,
-   "sha256": "ad1695b2aec310ee35765cb74a52321e2972f2c50791b807cebcb0d99c0e5002"
+   "sha256": "9147ccdd596c23cb30000c9ae143e68e380a1c7833a3975f30c42db4b96a8473"
   },
   {
    "nom": "sources.json",
-   "octets": 24301,
-   "sha256": "ab000768decda5071c74abe399e302e39f3dc6051b5ef952c8983c4aac09544d"
+   "octets": 25409,
+   "sha256": "1f566e1cee381664dfaf978462d814036ec5bd01747958bc5234f420803933c6"
   }
  ]
 }

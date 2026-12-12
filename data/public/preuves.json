@@ -137,16 +137,16 @@
   {
    "url": "https://www.acaps.ma/sites/default/files/2026-02/ACAPS_Rapport%20Secteur%20assurance%202024.pdf",
    "sha256": "5931372a5fb7a121426f39f4de452daad310150005ecd338c3c0172f7643a60a",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261118160709/https://www.acaps.ma/sites/default/files/2026-02/ACAPS_Rapport%20Secteur%20assurance%202024.pdf",
+   "archive_le": "2026-11-18T16:07:09Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
    "sha256": "9a1452ba8eac363c8d816080908f24c5899e503f678c5b322835c964a86b6f66",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261212090221/https://www.acaps.ma/sites/default/files/2026-11/ACAPS_Situation_secteur_assurances_2015-2025.pdf",
+   "archive_le": "2026-12-12T09:02:21Z",
+   "statut": "archive"
   },
   {
    "url": "https://drive.google.com/file/d/1p9lNuly9JRxA9sxxRVWWKWTK29LcbLMY/view?usp=sharing",
@@ -270,72 +270,72 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Hayett_EFD3112_2002.pdf",
    "sha256": "899d8be9c7751d90911b8e2dea562d60b13dbf60989a8f1a017e1ff893fe5f31",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260115232041/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Hayett_EFD3112_2002.pdf",
+   "archive_le": "2026-01-15T23:20:41Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD3112_2002.pdf",
    "sha256": "45549e54c9dbb66f4012d2972ccebb4c8ee10087091994e27a5cecc112907628",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240811181241/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD3112_2002.pdf",
+   "archive_le": "2024-08-11T18:12:41Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Maghrebia_EFD3112_2002.pdf",
    "sha256": "b1ab315f5a3916a2fe074a16ae23837b1925d31fac98e2d5e1e95a9b3e9a9de0",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240602082606/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Maghrebia_EFD3112_2002.pdf",
+   "archive_le": "2024-06-02T08:26:06Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Salim_EFD3112_2002.pdf",
    "sha256": "0d2aec6ed1aa6b6fd7ae97569464c6f23cb8615344abd745351d1563e5c13d15",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250803182837/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Salim_EFD3112_2002.pdf",
+   "archive_le": "2025-08-03T18:28:37Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AssurancesBiat_EFD3112_2003.pdf",
    "sha256": "6dcdc8b317fa8750c4aee47df0f4fb70cff60a492b08498507dfb1e061cd6d44",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20241114190225/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AssurancesBiat_EFD3112_2003.pdf",
+   "archive_le": "2024-11-14T19:02:25Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/efd_2025_lloyd_tunisien.pdf",
    "sha256": "61249521c9868c0ede80ac45c21613b69c98a76ac55a6973c98d4460ab24fe00",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261206182358/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/efd_2025_lloyd_tunisien.pdf",
+   "archive_le": "2026-12-06T18:23:58Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/lloyd_vie_efd311225.pdf",
    "sha256": "78c03772d70e507da348e415ec92ef0f48604672f52aadaa8c1243fa66f3bd91",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260815162249/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/lloyd_vie_efd311225.pdf",
+   "archive_le": "2026-08-15T16:22:49Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efd311225.pdf",
    "sha256": "8a28435e3b5b8a8c7ff0840c888dca2d69bacec5c2abe18e68326ebc768ea549",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/cotunace_efd311225.pdf",
    "sha256": "9965787a1e51b6c9228488298e8d8321283ff224f37ac56000cd6bbd6a3d6060",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/biat_assurances_efd311225.pdf",
    "sha256": "8b4d0ef81b3601f27b403f9de8d5c14abd335d9f2ebdb1a88d3fe878e26e7c0c",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260810111918/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/biat_assurances_efd311225.pdf",
+   "archive_le": "2026-08-10T11:19:18Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/attijari_assurance_fd311225.pdf",
@@ -7388,9 +7388,9 @@
   }
  ],
  "resume": {
-  "archive": 3,
-  "existant": 33,
-  "echec": 0,
-  "en_attente": 1019
+  "archive": 4,
+  "existant": 42,
+  "echec": 2,
+  "en_attente": 1007
  }
 }
