@@ -239,6 +239,14 @@
   "segments_non_traduits": 7,
   "segments": 256
  },
+ "textes/code-commerce-maritime.fr.json": {
+  "fichier": "traductions/code-commerce-maritime.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-12T20:52:15Z",
+  "segments_non_traduits": 51,
+  "segments": 1637
+ },
  "textes/code-des-regles-deontologiques-de-lagent-dassuranc-d5a8ec.fr.json": {
   "fichier": "traductions/code-des-regles-deontologiques-de-lagent-dassuranc-d5a8ec.fr-ar.json",
   "langue": "ar",
@@ -254,6 +262,14 @@
   "genere_le": "2026-12-11T15:19:11Z",
   "segments_non_traduits": 7,
   "segments": 181
+ },
+ "textes/code-obligations-contrats.fr.json": {
+  "fichier": "traductions/code-obligations-contrats.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-12T21:02:43Z",
+  "segments_non_traduits": 113,
+  "segments": 3481
  },
  "textes/communique-de-presse-version-arabe-2f76d3.ar.json": {
   "fichier": "traductions/communique-de-presse-version-arabe-2f76d3.ar-fr.json",
