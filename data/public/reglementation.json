@@ -1,5 +1,5 @@
 {
- "date_export": "2026-12-12T00:26:44+00:00",
+ "date_export": "2026-12-12T00:36:31+00:00",
  "themes": {
   "code_assurances": {
    "fr": "Code des assurances",
@@ -28,6 +28,10 @@
   "fiscalite": {
    "fr": "Fiscalité",
    "ar": "الجباية"
+  },
+  "lois_finances": {
+   "fr": "Lois de finances",
+   "ar": "قوانين المالية"
   },
   "lbaft": {
    "fr": "Lutte contre le blanchiment (LBA/FT)",
@@ -1541,6 +1545,77 @@
    "doublons": []
   },
   {
+   "slug": "loi-2025-17-art3",
+   "cle": "loi:2025:17:art3",
+   "type": "loi",
+   "numero": 17,
+   "annee": 2025,
+   "date": "2025-12-12",
+   "code": null,
+   "theme": "lois_finances",
+   "titres": {
+    "ar": "قانون المالية لسنة 2026"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "finances_lois",
+     "url": "https://www.finances.gov.tn/sites/default/files/2026-01/115725.pdf",
+     "page": "https://www.finances.gov.tn/fr/loi_finance",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 101,
+     "nb_articles": 58,
+     "nb_caracteres": 77189,
+     "version": {
+      "annee": 2024,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1989,
+       "numero": 113
+      },
+      {
+       "type": "decret",
+       "annee": 2001,
+       "numero": 576
+      },
+      {
+       "type": "loi",
+       "annee": 2002,
+       "numero": 101
+      },
+      {
+       "type": "decret",
+       "annee": 2017,
+       "numero": 191
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2021,
+       "numero": 21
+      },
+      {
+       "type": "loi",
+       "annee": 2023,
+       "numero": 13
+      },
+      {
+       "type": "loi",
+       "annee": 2024,
+       "numero": 48
+      }
+     ],
+     "date_collecte": "2026-12-12T00:35:07Z",
+     "fichier": "textes/loi-2025-17-art3.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
    "slug": "reglement-2025-1",
    "cle": "reglement:2025:1",
    "type": "reglement",
@@ -1728,6 +1803,112 @@
      "modificatifs": [],
      "date_collecte": "2026-12-08T07:53:51Z",
      "fichier": "textes/arrete-2024-1-art1.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "loi-2024-48-art3",
+   "cle": "loi:2024:48:art3",
+   "type": "loi",
+   "numero": 48,
+   "annee": 2024,
+   "date": "2024-12-09",
+   "code": null,
+   "theme": "lois_finances",
+   "titres": {
+    "ar": "قانون المالية لسنة 2025"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "finances_lois",
+     "url": "https://www.finances.gov.tn/sites/default/files/2024-12/LF2025.pdf",
+     "page": "https://www.finances.gov.tn/fr/loi_finance",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 169,
+     "nb_articles": 58,
+     "nb_caracteres": 96405,
+     "version": {
+      "annee": 2023,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1983,
+       "numero": 113
+      },
+      {
+       "type": "loi",
+       "annee": 1989,
+       "numero": 114
+      },
+      {
+       "type": "loi",
+       "annee": 2001,
+       "numero": 123
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 77
+      },
+      {
+       "type": "loi",
+       "annee": 2010,
+       "numero": 29
+      },
+      {
+       "type": "loi",
+       "annee": 2013,
+       "numero": 54
+      },
+      {
+       "type": "loi",
+       "annee": 2014,
+       "numero": 47
+      },
+      {
+       "type": "loi",
+       "annee": 2016,
+       "numero": 78
+      },
+      {
+       "type": "loi",
+       "annee": 2017,
+       "numero": 66
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2020,
+       "numero": 22
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2020,
+       "numero": 30
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2020,
+       "numero": 33
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2022,
+       "numero": 79
+      },
+      {
+       "type": "loi",
+       "annee": 2023,
+       "numero": 13
+      }
+     ],
+     "date_collecte": "2026-12-12T00:35:18Z",
+     "fichier": "textes/loi-2024-48-art3.ar.json"
     }
    },
    "doublons": []

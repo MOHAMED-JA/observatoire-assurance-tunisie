@@ -246,7 +246,7 @@ def test_collect_dedup_and_export(store: Store, make_client, tmp_path: Path,  # 
     alerts = Alerts()
     pc = PeriodicCollector(store, make_client(_handler(calls)), alerts)
     outs = pc.reglementation(max_docs=None)
-    assert [o.statut for o in outs] == ["succes", "succes", "rien_de_neuf", "rien_de_neuf", "rien_de_neuf"]
+    assert [o.statut for o in outs] == ["succes", "succes"] + ["rien_de_neuf"] * 4
     rows = store.reg_rows()
     by_url = {r["url"]: r for r in rows}
     inc = by_url["https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.2_assurance_incendie.pdf"]
@@ -357,3 +357,49 @@ def test_outdated_extraction_is_read_again_and_cached(store: Store, make_client,
     row = next(r for r in store.reg_rows() if r["url"] == url)
     assert row["extracteur"] == textes.EXTRACTEUR and row["contenu"]["blocs"]
     assert rg.cache_name("https://drive.google.com/file/d/AbC/view") == "drive-AbC.pdf"
+
+
+# --- lois de finances (DEMO-TEST : page construite sur le modèle de finances.gov.tn/fr/loi_finance) ---
+
+FINANCES_PAGE = """<ul class="viewsLien">
+""" + "".join(f"""<li><div class="wrpLien wrpDocList"><div class="theme">Loi des Finances | Loi de finances</div>
+<div class="cntLien"><div class="ttr">{t}</div></div>
+<div class="linkLien"><a href="{h}">Télécharger</a></div></div></li>""" for t, h in [
+    ("Loi des finances pour l'année 2027 (Ar)", "/sites/default/files/2026-12/LF2027.pdf"),
+    ("Loi des finances pour l'année 2026 (Ar)", "/sites/default/files/2026-01/115725.pdf"),
+    ("Loi des finances pour l'année 2025(Ar)", "/sites/default/files/2024-12/LF2025.pdf"),
+    ("Rapport CBMT 2024-2026", "/sites/default/files/2024-09/cbmt.pdf"),
+    ("Loi de finances complémentaire pour l'année 2026", "/sites/default/files/2026-07/lfc.pdf"),
+]) + "</ul>"
+
+
+
+def test_lois_de_finances_les_deux_plus_recentes() -> None:
+    rub = next(r for r in rg.RUBRIQUES if r.source_id == rg.SID_FINANCES)
+    found = rg.parse_finances(FINANCES_PAGE, rub)
+    assert [(c.langue, c.titre, c.url) for c in found] == [
+        ("ar", "قانون المالية لسنة 2027", "https://www.finances.gov.tn/sites/default/files/2026-12/LF2027.pdf"),
+        ("ar", "قانون المالية لسنة 2026", "https://www.finances.gov.tn/sites/default/files/2026-01/115725.pdf"),
+    ]
+    assert all(c.theme == "lois_finances" for c in found)
+
+
+def test_page_des_lois_de_finances_changee() -> None:
+    rub = next(r for r in rg.RUBRIQUES if r.source_id == rg.SID_FINANCES)
+    with pytest.raises(StructureChanged):
+        rg.parse_finances("<html><body><p>maintenance</p></body></html>", rub)
+
+
+def _jibaya_doc(slug: str, title: str) -> dict[str, object]:
+    return {"slug": slug, "title": {"rendered": title}, "link": f"https://jibaya.tn/docs/{slug}/",
+            "modified": "2026-09-07T10:00:00", "content": {"rendered": f'<a href="https://jibaya.tn/{slug}.pdf">x</a>'}}
+
+
+def test_jibaya_lois_de_finances_et_annee() -> None:
+    payload = json.dumps([_jibaya_doc("loi-des-finances-2026-disponible-en-langue-arabe", "Loi des Finances 2026."),
+                          _jibaya_doc("loi-de-finances-2025-disponible-seulement-en-arabe", "Loi de Finances 2025"),
+                          _jibaya_doc("loi-de-finances-2024", "Loi de Finances 2024")])
+    found = rg.parse_jibaya(payload, "fr", "loi de finances", "lois_finances")
+    assert sorted(c.titre for c in found) == ["Loi de Finances 2025", "Loi des Finances 2026."]
+    assert rg.lf_year("قانون المالية لسنة 2027") == 2027
+    assert rg.lf_year("Loi de finances complémentaire pour l'année 2026") is None

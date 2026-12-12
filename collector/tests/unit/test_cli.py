@@ -33,7 +33,8 @@ def test_cli_collect(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, make_clien
     # seuls les PDF absents des fixtures (T2 2026) sont illisibles ; aucune structure inconnue
     assert "**structure**" not in alerts
     # Le faux site de test ne sert ni la Bourse ni le PDF du rapport annuel (annexe des agents).
-    rest = alerts.replace("`bvmt` · lecture impossible", "").replace("`cga_agents` · lecture impossible", "")
+    rest = alerts.replace("`bvmt` · lecture impossible", "").replace("`cga_agents` · lecture impossible", "")\
+        .replace("`finances_lois` · lecture impossible", "")  # page quotidienne absente du faux serveur
     # Le lundi, la collecte réglementaire tourne aussi ; ses pages ne sont pas dans le faux site.
     rest = "\n".join(line for line in rest.splitlines()
                      if "_reglementation`" not in line and "jibaya_codes" not in line)

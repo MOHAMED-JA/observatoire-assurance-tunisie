@@ -392,6 +392,25 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   `uploads/Loi/commaritime_ar.pdf` (arabe : police à encodage non standard, texte non extractible, listé avec son
   lien). Le code régit notamment les assurances maritimes. Source signalée par l'auteur du projet le 08/12/2026.
 
+## S28 — Ministère des Finances (finances.gov.tn) : lois de finances ✅ (vérifié le 12/12/2026)
+
+- Demande de l'auteur du projet (12/12/2026) : chercher chaque jour la loi de finances 2027 sur les sites officiels
+  et l'ajouter aux documents de réglementation.
+- Page « Loi de finances » du ministère : `https://www.finances.gov.tn/fr/loi_finance`, une fiche par document
+  (intitulé, lien « Télécharger »). Au 12/12/2026 : « Loi des finances pour l'année 2026 (Ar) »
+  (`sites/default/files/2026-01/115725.pdf`, 101 pages, loi n° 2025-17 du 12 décembre 2025) et « … 2025 (Ar) »
+  (`2024-12/LF2025.pdf`, loi n° 2024-48) ; le reste de la page (rapports annexes, budget économique) n'est pas
+  retenu. Textes en arabe, extraits sans OCR (58 articles chacun).
+- Règle : seules les lois de finances des deux années les plus récentes publiées sont gardées. Celle de 2027
+  entrera donc d'elle-même dans la liste dès sa mise en ligne, et la plus ancienne en sortira. Les lois de
+  finances complémentaires ne sont pas retenues par cette règle.
+- Fréquence : page lue chaque jour (les autres sources réglementaires restent hebdomadaires, le lundi), cinq
+  téléchargements au plus par passage. Thème « Lois de finances ».
+- Seconde source : jibaya.tn (S22), recherche « loi de finances » (fiches « Loi des Finances 2026 », « … 2025 »,
+  même règle des deux années). La loi de finances 2027 n'y était pas encore le 12/12/2026.
+- Non utilisables depuis l'environnement de vérification : arp.tn (projet de loi de finances, connexion
+  refusée par le réseau) et iort.gov.tn (JORT, nom de domaine non résolu, voir S13).
+
 ### Doublons entre sources
 
 Un même texte (même type, numéro et année, ou même code) publié par plusieurs sites n'est affiché qu'une fois.

@@ -83,6 +83,10 @@ SOURCES: list[SourceDef] = [
     SourceDef("jibaya_codes", "jibaya.tn (ministère des Finances) : code de l'IRPP et de l'IS, notes communes",
               "https://jibaya.tn/docs/code-de-lirpp-et-is-2026/", "pdf", "hebdomadaire",
               "Édition la plus récente du code (français et arabe) et notes communes relatives à l'assurance."),
+    SourceDef("finances_lois", "Ministère des Finances : lois de finances",
+              "https://www.finances.gov.tn/fr/loi_finance", "pdf", "quotidienne",
+              "Page « Loi de finances » du ministère, lue chaque jour : lois de finances des deux années les plus "
+              "récentes (celle de l'année suivante dès sa mise en ligne) ; jibaya.tn sert de seconde source."),
     SourceDef("transport_reglementation", "Ministère du Transport : code de commerce maritime",
               "https://www.transport.tn/fr/maritime/reglement", "pdf", "hebdomadaire",
               "Page « Réglementation » du transport maritime (français et arabe) ; seuls les codes suivis par "

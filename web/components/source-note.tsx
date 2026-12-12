@@ -21,6 +21,7 @@ export const SOURCE_LABELS: Record<string, { fr: string; ar: string }> = {
   cga_reglementation: { fr: "CGA, cadre légal", ar: "الهيئة العامة للتأمين، الإطار القانوني" },
   ftusa_reglementation: { fr: "FTUSA, cadre institutionnel", ar: "الجامعة التونسية لشركات التأمين، الإطار التشريعي" },
   jibaya_codes: { fr: "jibaya.tn, ministère des Finances", ar: "jibaya.tn، وزارة المالية" },
+  finances_lois: { fr: "Ministère des Finances, lois de finances", ar: "وزارة المالية، قوانين المالية" },
   transport_reglementation: { fr: "Ministère du Transport", ar: "وزارة النقل" },
   bna_documents: { fr: "BNA (copie non officielle)", ar: "البنك الوطني الفلاحي (نسخة غير رسمية)" },
   ftusa_rapport: { fr: "FTUSA", ar: "الجامعة التونسية لشركات التأمين" },

@@ -656,15 +656,15 @@ class PeriodicCollector(Collector):
 
     # ------------------------------------------------------------------ cadre législatif et réglementaire
     def reglementation(self, *, max_docs: int | None = 40, cache_dir: Path | None = None,
-                       recheck_days: int = 60) -> list[SourceOutcome]:
-        """Textes du CGA, de la FTUSA, de jibaya.tn et du ministère du Transport : pages de rubrique lues à chaque
-        passage, documents nouveaux téléchargés et extraits ; les documents connus sont revérifiés (requête
-        conditionnelle) après `recheck_days` jours. `max_docs` borne le nombre de téléchargements par source et
-        par passage.
+                       recheck_days: int = 60, sids: tuple[str, ...] | None = None) -> list[SourceOutcome]:
+        """Textes du CGA, de la FTUSA, de jibaya.tn, du ministère du Transport et du ministère des Finances (lois
+        de finances) : pages de rubrique lues à chaque passage, documents nouveaux téléchargés et extraits ; les
+        documents connus sont revérifiés (requête conditionnelle) après `recheck_days` jours. `max_docs` borne le
+        nombre de téléchargements par source et par passage. `sids` : sources à lire (toutes par défaut).
         `cache_dir` : dossier de PDF déjà téléchargés (nom de fichier = dernier segment de l'adresse)."""
         rg = reglementation
         outs: list[SourceOutcome] = []
-        for sid in (rg.SID_CGA, rg.SID_FTUSA, rg.SID_JIBAYA, rg.SID_TRANSPORT, rg.SID_BNA):
+        for sid in sids or (rg.SID_CGA, rg.SID_FTUSA, rg.SID_JIBAYA, rg.SID_TRANSPORT, rg.SID_BNA, rg.SID_FINANCES):
             job = partial(self._reg_job, sid, max_docs=max_docs, cache_dir=cache_dir, recheck_days=recheck_days)
             outs.append(self._run(sid, job))
         return outs
@@ -702,7 +702,8 @@ class PeriodicCollector(Collector):
                     failures += 1
                     self.alerts.add("info", sid, f"page {rub.url} : {exc.reason}")
                     continue
-                parse = {rg.SID_CGA: rg.parse_cga, rg.SID_TRANSPORT: rg.parse_transport}.get(sid, rg.parse_ftusa)
+                parse = {rg.SID_CGA: rg.parse_cga, rg.SID_TRANSPORT: rg.parse_transport,
+                         rg.SID_FINANCES: rg.parse_finances}.get(sid, rg.parse_ftusa)
                 items = parse(res.text("utf-8"), rub)
                 found.extend(items)
                 self.store.reg_mark_absent(rub.url, {c.url for c in items})
@@ -1386,6 +1387,8 @@ class PeriodicCollector(Collector):
         self.maroc()
         if date.today().weekday() == 0:  # textes réglementaires : une fois par semaine (le lundi)
             self.reglementation(max_docs=25)
+        else:  # loi de finances de l'année suivante : cherchée chaque jour sur le site du ministère des Finances
+            self.reglementation(max_docs=5, sids=(reglementation.SID_FINANCES,))
         if date.today().day == 1:  # logos et rapports des sites changent rarement : une fois par mois
             self.logos()
             self.sites_rapports()

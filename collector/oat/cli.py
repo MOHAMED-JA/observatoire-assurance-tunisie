@@ -29,9 +29,10 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--annee", type=int, help="exercice du rapport (avec --pdf)")
     a.add_argument("--url", help="adresse publique du rapport, citée comme source (avec --pdf)")
     r = sub.add_parser("reglementation",
-                       help="cadre législatif et réglementaire (CGA, FTUSA, jibaya.tn, ministère du Transport)")
+                       help="cadre législatif et réglementaire (CGA, FTUSA, jibaya.tn, ministères)")
     r.add_argument("--max", type=int, default=40, help="téléchargements au plus par source (0 = sans limite)")
     r.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
+    r.add_argument("--source", action="append", help="source à lire seulement (ex. finances_lois), répétable")
     se = sub.add_parser("secteur", help="primes par société, pénétration et densité (rapports annuels de la FTUSA)")
     se.add_argument("--max", type=int, default=0, help="rapports lus au plus (0 = tous)")
     se.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (<slug>.pdf, ex. ftusa-2024.pdf)")
@@ -110,7 +111,8 @@ def main(argv: list[str] | None = None) -> int:
             alerts = Alerts()
             try:
                 outs = PeriodicCollector(store, client, alerts).reglementation(
-                    max_docs=args.max or None, cache_dir=Path(args.cache_dir) if args.cache_dir else None)
+                    max_docs=args.max or None, cache_dir=Path(args.cache_dir) if args.cache_dir else None,
+                    sids=tuple(args.source) if args.source else None)
             finally:
                 client.close()
             for out in outs:

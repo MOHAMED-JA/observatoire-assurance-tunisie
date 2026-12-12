@@ -23,11 +23,13 @@ SID_FTUSA = "ftusa_reglementation"
 SID_JIBAYA = "jibaya_codes"
 SID_TRANSPORT = "transport_reglementation"
 SID_BNA = "bna_documents"
+SID_FINANCES = "finances_lois"
 
 CGA_BASE = "https://www.cga.gov.tn/"
 FTUSA_BASE = "https://www.ftusanet.org/"
 JIBAYA_BASE = "https://jibaya.tn/"
 TRANSPORT_BASE = "https://www.transport.tn/"
+FINANCES_BASE = "https://www.finances.gov.tn/"
 _FTUSA_AR_CADRE = "ar/الإطار-التشريعي/"
 
 # Thèmes (rubriques du site) : clé → (libellé FR, libellé AR)
@@ -39,6 +41,7 @@ THEMES: dict[str, tuple[str, str]] = {
     "mutuelles": ("Mutuelles", "التعاونيات"),
     "normes_comptables": ("Normes comptables", "المعايير المحاسبية"),
     "fiscalite": ("Fiscalité", "الجباية"),
+    "lois_finances": ("Lois de finances", "قوانين المالية"),
     "lbaft": ("Lutte contre le blanchiment (LBA/FT)", "مكافحة غسل الأموال وتمويل الإرهاب"),
     "acces_information": ("Accès à l'information", "النفاذ إلى المعلومة"),
     "deontologie": ("Déontologie des intermédiaires", "قواعد أخلاقيات المهنة"),
@@ -85,6 +88,9 @@ RUBRIQUES: list[Rubrique] = [
     # ministère du Transport, « Réglementation » du transport maritime : seuls les codes reconnus sont retenus
     Rubrique(SID_TRANSPORT, f"{TRANSPORT_BASE}fr/maritime/reglement", "fr", "maritime", "liens"),
     Rubrique(SID_TRANSPORT, f"{TRANSPORT_BASE}ar/maritime/reglement", "ar", "maritime", "liens"),
+    # ministère des Finances, page « Loi de finances » : la loi de l'année et celle de l'année suivante dès sa
+    # publication (lue chaque jour)
+    Rubrique(SID_FINANCES, f"{FINANCES_BASE}fr/loi_finance", "fr", "lois_finances", "liens"),
 ]
 
 # Documents publiés à une adresse fixe, sans page de rubrique à lire. Le code des obligations et des contrats n'est
@@ -100,7 +106,27 @@ DOCUMENTS_FIXES: list[tuple[str, str, str, str, str]] = [
 JIBAYA_SEARCHES: list[tuple[str, str]] = [
     ("Code de l'IRPP et IS", "fiscalite"),
     ("assurance", "fiscalite"),  # notes communes du ministère des Finances sur l'assurance
+    ("loi de finances", "lois_finances"),  # lois de finances (les deux années les plus récentes)
 ]
+
+# lois de finances suivies : les LF_ANNEES années les plus récentes publiées (loi de l'année et suivante)
+LF_ANNEES = 2
+_LF = re.compile(r"lois?[\s-]+(?:des?[\s-]+)?finances?(?![\s-]+(?:compl|rectif))[\s-]+"
+                 r"(?:pour[\s-]+l.ann[ée]e[\s-]+)?(20\d\d)"
+                 r"|قانون[\s-]+المالية[\s-]+(?:لسنة[\s-]+)?(20\d\d)", re.I)
+
+
+def lf_year(text: str) -> int | None:
+    """Année d'une loi de finances d'après son intitulé ou son adresse (« Loi des finances pour l'année 2026 »,
+    « loi-des-finances-2026 », « قانون المالية لسنة 2027 ») ; None pour un autre document ou une loi
+    complémentaire."""
+    m = _LF.search(text)
+    return int(m.group(1) or m.group(2)) if m else None
+
+
+def _latest_lf(cands: list[tuple[int, Candidat]]) -> list[Candidat]:
+    years = sorted({y for y, _ in cands}, reverse=True)[:LF_ANNEES]
+    return [c for y, c in cands if y in years]
 
 
 @dataclass
@@ -264,6 +290,7 @@ def parse_jibaya(payload: str, langue: str, query: str, theme: str) -> list[Cand
         raise StructureChanged(SID_JIBAYA, f"réponse inattendue pour « {query} »")
     out: list[Candidat] = []
     codes: list[tuple[int, Candidat]] = []
+    lfs: list[tuple[int, Candidat]] = []
     for d in docs:
         title = BeautifulSoup(d.get("title", {}).get("rendered", ""), "lxml").get_text(" ", strip=True)
         content = d.get("content", {}).get("rendered", "")
@@ -278,11 +305,37 @@ def parse_jibaya(payload: str, langue: str, query: str, theme: str) -> list[Cand
             if year:
                 codes.append((int(year.group(1)), c))
             continue
+        if theme == "lois_finances":
+            y = lf_year(slug) or lf_year(title)
+            if y:
+                lfs.append((y, c))
+            continue
         if "note-commune" in slug and re.search(r"assurance", title + " " + content[:4000], re.I):
             out.append(c)
     if codes:
         out.append(max(codes, key=lambda t: t[0])[1])  # édition la plus récente du code
-    return out
+    return out + _latest_lf(lfs)
+
+
+def parse_finances(html: str, rub: Rubrique) -> list[Candidat]:
+    """Page « Loi de finances » du ministère des Finances : une fiche par document (intitulé, lien « Télécharger »).
+    Seules les lois de finances des deux années les plus récentes sont retenues (pas les rapports annexes) ; la
+    langue est celle indiquée dans l'intitulé (« (Ar) »)."""
+    soup = BeautifulSoup(html, "lxml")
+    items = soup.select("div.wrpLien")
+    if not items:
+        raise StructureChanged(SID_FINANCES, f"aucune fiche de document sur {rub.url}")
+    found: list[tuple[int, Candidat]] = []
+    for it in items:
+        title = _text(it.select_one(".ttr"))
+        a = it.select_one(".linkLien a[href]")
+        y = lf_year(title)
+        if not a or y is None:
+            continue
+        langue = "ar" if re.search(r"\(\s*ar\s*\)", title, re.I) else rub.langue
+        titre = f"قانون المالية لسنة {y}" if langue == "ar" else re.sub(r"\s*\(\s*fr\s*\)\s*$", "", title, flags=re.I)
+        found.append((y, Candidat(SID_FINANCES, rub.url, rub.theme, langue, titre, urljoin(rub.url, str(a["href"])))))
+    return _latest_lf(found)
 
 
 def parse_transport(html: str, rub: Rubrique) -> list[Candidat]:
