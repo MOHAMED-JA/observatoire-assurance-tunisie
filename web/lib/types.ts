@@ -215,6 +215,8 @@ export interface AnalysisExercise {
   postes: Record<string, { valeur: string; page: number | null }>;
   /** Ratio en fraction (0,0912 = 9,12 %), null si un poste manque */
   ratios: Record<string, string | null>;
+  /** Contrôles de cohérence comptable : seuls ceux dont les postes sont publiés */
+  controles?: Record<string, { statut: "ok" | "a_verifier"; mesure?: string; postes?: string[]; depassement?: string[] }>;
 }
 export interface AnalysisAggregate { valeur: string | null; societes: number[] }
 export interface StockSheet {
@@ -227,6 +229,7 @@ export interface StockSheet {
 export interface Analysis {
   postes: Record<string, AnalysisPoste>;
   ratios: AnalysisRatio[];
+  controles?: { code: string; fr: string; ar: string; regle: string; regle_ar: string }[];
   bourse_items: Record<string, { fr: string; ar: string; unite: string }>;
   societes: { company_id: number; cotee: boolean; exercices: AnalysisExercise[] }[];
   marche: {

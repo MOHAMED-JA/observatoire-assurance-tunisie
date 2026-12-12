@@ -307,6 +307,18 @@ test("analyse : tableau de pilotage, arbre DuPont, face au secteur et écarts d'
   } else {
     await expect(gap).toContainText("n'ont pas pu être lus");
   }
+
+  await tabs.getByRole("tab", { name: "Contrôles de cohérence" }).click();
+  const ctrl = page.getByTestId("view-controles");
+  await expect(ctrl).toContainText("total de l'actif égal au total du passif");
+  const res = (ex as { controles?: Record<string, { statut: string }> }).controles ?? {};
+  const codes = Object.keys(res);
+  if (codes.length) {
+    for (const code of codes) await expect(ctrl.getByTestId(`ctrl-${code}`)).toHaveAttribute("data-statut", res[code]!.statut);
+    if (res["bilan"]?.statut === "ok") await expect(ctrl.getByTestId("ctrl-detail-bilan")).toContainText("poste(s) contrôlé(s)");
+  } else {
+    await expect(ctrl.getByTestId("ctrl-none")).toBeVisible();
+  }
   await axe(page);
 });
 

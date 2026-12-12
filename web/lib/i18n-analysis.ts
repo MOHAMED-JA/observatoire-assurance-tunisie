@@ -9,6 +9,7 @@ const fr = {
     dupont: "Arbre DuPont",
     secteur: "Face au secteur",
     ecarts: "Écarts avec l'année précédente",
+    controles: "Contrôles de cohérence",
   },
   viewHints: {
     ratios: "Chaque ratio du cours, avec sa formule, le calcul détaillé et la valeur du secteur.",
@@ -16,6 +17,17 @@ const fr = {
     dupont: "D'où vient la rentabilité des fonds propres : du métier d'assurer, des placements, ou du volume d'activité porté par chaque dinar de fonds propres.",
     secteur: "Chaque montant et chaque ratio de la société, comparé à l'année précédente et au secteur de la même année.",
     ecarts: "Ce qui a changé depuis l'année précédente et pourquoi : plus ou moins d'activité (effet volume) ou un taux meilleur ou moins bon (effet taux).",
+    controles: "Les chiffres publiés se tiennent-ils entre eux et d'une année à l'autre ? Un point « à vérifier » n'est pas une erreur : il invite à lire le document (fusion, augmentation de capital, changement d'unité…).",
+  },
+  ctrl: {
+    title: "Contrôles de cohérence comptable", rule: "Règle", result: "Résultat", detail: "Détail",
+    ok: "conforme", warn: "à vérifier",
+    readTime: "Déjà vérifié à la lecture du PDF : total de l'actif égal au total du passif, somme des rubriques égale aux totaux imprimés, résultat net du bilan égal à celui de l'état de résultat. Une valeur qui échoue n'est pas publiée.",
+    none: "Aucun contrôle possible : les postes nécessaires n'ont pas été publiés ou lus pour cet exercice.",
+    summary: "{ok} contrôle(s) conforme(s), {warn} à vérifier",
+    checked: "{n} poste(s) contrôlé(s)", over: "dépassement : {postes}",
+    gap: "écart {v}", variation: "variation {v}", gapCp: "écart {v} des capitaux propres de N-1",
+    liquidity: "Liquidité : les disponibilités (avoirs en banque et caisse) ne sont pas encore lues dans les bilans ; aucun ratio de liquidité n'est calculé.",
   },
   marketViews: "Vues du marché",
   mviews: {
@@ -121,6 +133,7 @@ const ar: AnalysisToolsDict = {
     dupont: "شجرة دوبون",
     secteur: "مقارنة بالقطاع",
     ecarts: "الفوارق مع السنة السابقة",
+    controles: "اختبارات الاتساق",
   },
   viewHints: {
     ratios: "كل نسبة من الدرس مع صيغتها والحساب المفصل وقيمة القطاع.",
@@ -128,6 +141,17 @@ const ar: AnalysisToolsDict = {
     dupont: "من أين تأتي مردودية الأموال الذاتية: من نشاط التأمين أو من التوظيفات أو من حجم النشاط الذي يحمله كل دينار من الأموال الذاتية.",
     secteur: "كل مبلغ وكل نسبة للشركة مقارنة بالسنة السابقة وبالقطاع في السنة نفسها.",
     ecarts: "ما الذي تغيّر منذ السنة السابقة ولماذا: نشاط أكثر أو أقل (أثر الحجم) أو نسبة أفضل أو أسوأ (أثر النسبة).",
+    controles: "هل تتسق الأرقام المنشورة فيما بينها ومن سنة إلى أخرى؟ عبارة « للتحقق » ليست خطأ: هي دعوة إلى قراءة الوثيقة (اندماج، زيادة في رأس المال، تغيير الوحدة…).",
+  },
+  ctrl: {
+    title: "اختبارات الاتساق المحاسبي", rule: "القاعدة", result: "النتيجة", detail: "التفاصيل",
+    ok: "مطابق", warn: "للتحقق",
+    readTime: "تم التحقق عند قراءة الملف: مجموع الأصول يساوي مجموع الخصوم، ومجموع البنود يساوي المجاميع المطبوعة، والنتيجة الصافية في الموازنة تساوي نتيجة قائمة النتائج. القيمة التي لا تجتاز ذلك لا تُنشر.",
+    none: "لا يمكن إجراء أي اختبار: البنود اللازمة لم تُنشر أو لم تُقرأ لهذه السنة المالية.",
+    summary: "{ok} اختبار(ات) مطابق(ة)، {warn} للتحقق",
+    checked: "{n} بند(ود) تم التحقق منها", over: "تجاوز: {postes}",
+    gap: "فارق {v}", variation: "تغيّر {v}", gapCp: "فارق {v} من الأموال الذاتية للسنة N‑1",
+    liquidity: "السيولة: لم تُقرأ بعد الأموال المتاحة (الأرصدة البنكية والخزينة) في الموازنات؛ لا تُحسب أي نسبة سيولة.",
   },
   marketViews: "عروض السوق",
   mviews: {

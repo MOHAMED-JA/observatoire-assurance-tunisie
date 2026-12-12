@@ -11,6 +11,7 @@ from collections import defaultdict
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
+from oat.coherence import CONTROLES, controler
 from oat.db import Store
 from oat.etats_financiers import POSTES, POSTES_DERIVES, RATIOS, ratio_parts
 from oat.referentiel import BOURSE_ITEMS
@@ -88,10 +89,12 @@ def build_analysis(store: Store) -> dict[str, Any]:
             for r in RATIOS:
                 parts = ratio_parts(r, v)
                 ratios[r.code] = _q(parts[0] / parts[1]) if parts else None
+            before = values[cid].get(str(int(year) - 1))
             exercices.append({
                 "annee": int(year), **docs[(cid, year)],
                 "postes": {k: {"valeur": str(v[k]), "page": pages[(cid, year)].get(k)} for k in TOUS if k in v},
                 "ratios": ratios,
+                "controles": controler(v, before),
             })
         societes.append({"company_id": cid, "cotee": cid in listed, "exercices": exercices})
 
@@ -140,6 +143,8 @@ def build_analysis(store: Store) -> dict[str, Any]:
         "ratios": [{"code": r.code, "fr": r.fr, "ar": r.ar, "cible": r.cible, "groupe": r.groupe,
                     "numerateur": list(r.num), "moins": list(r.moins), "denominateur": list(r.den),
                     "coef": str(r.coef)} for r in RATIOS],
+        "controles": [{"code": c.code, "fr": c.fr, "ar": c.ar, "regle": c.regle, "regle_ar": c.regle_ar}
+                      for c in CONTROLES],
         "bourse_items": {k: {"fr": fr, "ar": ar, "unite": u} for k, (fr, ar, u, _) in BOURSE_ITEMS.items()},
         "societes": societes,
         "marche": marche,

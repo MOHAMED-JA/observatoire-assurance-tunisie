@@ -93,6 +93,10 @@ export const RATIO_PLAIN: Record<string, { q: Text; read: Text }> = {
     q: { fr: "Les placements couvrent-ils ce qui est dû aux assurés ?", ar: "هل تغطي التوظيفات ما هو مستحق للمؤمَّن لهم؟" },
     read: { fr: "Les provisions techniques sont l'argent dû aux assurés (sinistres à payer, épargne). Au-dessus de 100 %, chaque dinar dû est couvert par un dinar placé.", ar: "المدخرات الفنية هي الأموال المستحقة للمؤمَّن لهم (حوادث للدفع، ادخار). فوق 100 % كل دينار مستحق يقابله دينار موظف." },
   },
+  autonomie: {
+    q: { fr: "Quelle part du bilan appartient aux actionnaires ?", ar: "ما الجزء من الموازنة الذي يعود إلى المساهمين؟" },
+    read: { fr: "Fonds propres après résultat divisés par le total du bilan. Plus elle est élevée, plus la société peut absorber des pertes sans toucher à ce qu'elle doit aux assurés. Le cours ne fixe pas d'objectif.", ar: "الأموال الذاتية بعد النتيجة مقسومة على مجموع الموازنة. كلما ارتفعت زادت قدرة الشركة على امتصاص الخسائر دون المساس بما تدين به للمؤمَّن لهم. لا يحدد الدرس هدفًا." },
+  },
   croissance: {
     q: { fr: "Les primes facturées ont-elles augmenté par rapport à l'année précédente ?", ar: "هل زادت الأقساط المفوترة مقارنة بالسنة السابقة؟" },
     read: { fr: "Mesure le développement de l'activité. À comparer au secteur : croître plus vite que le marché fait gagner des parts de marché, mais une croissance trop rapide peut cacher des affaires mal tarifées.", ar: "يقيس تطور النشاط. يُقارن بالقطاع: النمو أسرع من السوق يكسب حصصًا، لكن النمو السريع جدًا قد يخفي عقودًا سيئة التسعير." },

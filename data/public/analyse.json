@@ -336,6 +336,22 @@
    "coef": "1"
   },
   {
+   "code": "autonomie",
+   "fr": "Autonomie financière (fonds propres après résultat / total du bilan)",
+   "ar": "الاستقلالية المالية (الأموال الذاتية بعد النتيجة / مجموع الموازنة)",
+   "cible": null,
+   "groupe": "prudentiel",
+   "numerateur": [
+    "CP",
+    "RN"
+   ],
+   "moins": [],
+   "denominateur": [
+    "TA"
+   ],
+   "coef": "1"
+  },
+  {
    "code": "croissance",
    "fr": "Taux de croissance des primes émises",
    "ar": "نسبة نمو الأقساط المصدرة",
@@ -413,6 +429,43 @@
     "CP"
    ],
    "coef": "1"
+  }
+ ],
+ "controles": [
+  {
+   "code": "bilan",
+   "fr": "Postes inférieurs au total du bilan",
+   "ar": "البنود أقل من مجموع الموازنة",
+   "regle": "Provisions techniques, placements, actifs incorporels et capitaux propres après résultat ne dépassent pas le total du bilan (marge de 1 %).",
+   "regle_ar": "المدخرات الفنية والتوظيفات والأصول غير المادية والأموال الذاتية بعد النتيجة لا تتجاوز مجموع الموازنة (هامش 1 %)."
+  },
+  {
+   "code": "primes",
+   "fr": "Primes acquises proches des primes émises",
+   "ar": "الأقساط المكتسبة قريبة من الأقساط المصدرة",
+   "regle": "Les primes acquises diffèrent des primes émises de la seule variation des primes non acquises : écart de 25 % au plus.",
+   "regle_ar": "تختلف الأقساط المكتسبة عن الأقساط المصدرة بتغير الأقساط غير المكتسبة فقط: فارق لا يتجاوز 25 %."
+  },
+  {
+   "code": "continuite_bilan",
+   "fr": "Total du bilan d'une année à l'autre",
+   "ar": "مجموع الموازنة من سنة إلى أخرى",
+   "regle": "Le total du bilan ne double pas et ne diminue pas de moitié d'un exercice au suivant.",
+   "regle_ar": "لا يتضاعف مجموع الموازنة ولا ينخفض إلى النصف من سنة مالية إلى التالية."
+  },
+  {
+   "code": "continuite_pt",
+   "fr": "Provisions techniques d'une année à l'autre",
+   "ar": "المدخرات الفنية من سنة إلى أخرى",
+   "regle": "Les provisions techniques ne doublent pas et ne diminuent pas de moitié d'un exercice au suivant.",
+   "regle_ar": "لا تتضاعف المدخرات الفنية ولا تنخفض إلى النصف من سنة مالية إلى التالية."
+  },
+  {
+   "code": "continuite_cp",
+   "fr": "Capitaux propres et résultat de l'année précédente",
+   "ar": "الأموال الذاتية ونتيجة السنة السابقة",
+   "regle": "Capitaux propres avant résultat de N ≈ capitaux propres avant résultat de N-1 + résultat de N-1 ; l'écart (dividendes, augmentation de capital, réserves) ne dépasse pas 50 % des capitaux propres de N-1.",
+   "regle_ar": "الأموال الذاتية قبل النتيجة للسنة N ≈ الأموال الذاتية قبل النتيجة للسنة N-1 + نتيجة N-1؛ الفارق (أرباح موزعة، زيادة في رأس المال، احتياطيات) لا يتجاوز 50 % من الأموال الذاتية للسنة N-1."
   }
  ],
  "bourse_items": {
@@ -520,11 +573,24 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.0322",
+      "autonomie": "0.2327",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "2.8232"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -608,11 +674,40 @@
       "levier_fin": "3.3030",
       "tms": "3.4159",
       "couverture": "1.0752",
+      "autonomie": "0.2363",
       "croissance": null,
       "taux_marge": "0.2943",
       "taux_primes": "0.5051",
       "pt_primes": "1.9796",
       "pt_cp": "2.8885"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0123"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0699"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0710"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0507"
+      }
      }
     },
     {
@@ -684,11 +779,30 @@
       "levier_fin": "24.7866",
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": "-0.8521",
       "taux_marge": "0.2878",
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1100"
+      }
      }
     },
     {
@@ -740,11 +854,24 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.1986",
+      "autonomie": "0.2439",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "3.3640"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -816,11 +943,35 @@
       "levier_fin": "2.8599",
       "tms": null,
       "couverture": "1.2696",
+      "autonomie": null,
       "croissance": null,
       "taux_marge": "0.4304",
       "taux_primes": "0.5626",
       "pt_primes": "1.7774",
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0226"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1035"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0625"
+      }
      }
     },
     {
@@ -908,11 +1059,36 @@
       "levier_fin": "3.0148",
       "tms": "3.1877",
       "couverture": "1.3037",
+      "autonomie": "0.2741",
       "croissance": "0.0651",
       "taux_marge": "0.1690",
       "taux_primes": "0.5511",
       "pt_primes": "1.8145",
       "pt_cp": "2.8448"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0147"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1228"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0873"
+      }
      }
     },
     {
@@ -996,11 +1172,28 @@
       "levier_fin": "3.1758",
       "tms": "3.4961",
       "couverture": "1.2283",
+      "autonomie": "0.2616",
       "croissance": null,
       "taux_marge": "0.2390",
       "taux_primes": "0.5019",
       "pt_primes": "1.9923",
       "pt_cp": "2.8459"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0099"
+      }
      }
     },
     {
@@ -1088,11 +1281,40 @@
       "levier_fin": "3.7740",
       "tms": "3.6983",
       "couverture": "1.1231",
+      "autonomie": "0.2209",
       "croissance": "0.0367",
       "taux_marge": "0.0775",
       "taux_primes": "0.4282",
       "pt_primes": "2.3351",
       "pt_cp": "3.1543"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0174"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2319"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2150"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0903"
+      }
      }
     },
     {
@@ -1180,11 +1402,40 @@
       "levier_fin": "3.5124",
       "tms": "3.7544",
       "couverture": "1.2457",
+      "autonomie": "0.2420",
       "croissance": "0.0437",
       "taux_marge": "0.3265",
       "taux_primes": "0.4670",
       "pt_primes": "2.1415",
       "pt_cp": "2.8506"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0266"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.0286"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "-0.0428"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0669"
+      }
      }
     },
     {
@@ -1272,11 +1523,40 @@
       "levier_fin": "17.5463",
       "tms": "18.4277",
       "couverture": "1.2486",
+      "autonomie": "0.2382",
       "croissance": "-0.7843",
       "taux_marge": "0.0913",
       "taux_primes": "0.0942",
       "pt_primes": "10.6183",
       "pt_cp": "2.8804"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0775"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0694"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0729"
+      }
      }
     },
     {
@@ -1364,11 +1644,40 @@
       "levier_fin": "3.1520",
       "tms": "3.6897",
       "couverture": "1.2910",
+      "autonomie": "0.2665",
       "croissance": "4.2714",
       "taux_marge": "-0.2165",
       "taux_primes": "0.5691",
       "pt_primes": "1.7570",
       "pt_cp": "2.3798"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0005"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.0530"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "-0.1277"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0781"
+      }
      }
     },
     {
@@ -1456,11 +1765,40 @@
       "levier_fin": "3.2322",
       "tms": "3.6789",
       "couverture": "1.3223",
+      "autonomie": "0.2607",
       "croissance": "0.0522",
       "taux_marge": "0.3572",
       "taux_primes": "0.5455",
       "pt_primes": "1.8332",
       "pt_cp": "2.4865"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0053"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0790"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0978"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0870"
+      }
      }
     },
     {
@@ -1548,11 +1886,40 @@
       "levier_fin": "3.1057",
       "tms": "3.4795",
       "couverture": "1.3050",
+      "autonomie": "0.2581",
       "croissance": "0.1105",
       "taux_marge": "0.3588",
       "taux_primes": "0.5459",
       "pt_primes": "1.8319",
       "pt_cp": "2.6238"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0223"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0670"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1097"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0911"
+      }
      }
     },
     {
@@ -1632,11 +1999,38 @@
       "levier_fin": "3.3129",
       "tms": null,
       "couverture": null,
+      "autonomie": "0.2398",
       "croissance": "0.0670",
       "taux_marge": "0.2079",
       "taux_primes": "0.4873",
       "pt_primes": "2.0522",
       "pt_cp": "2.9771"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0229"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1381"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1953"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0945"
+      }
      }
     },
     {
@@ -1716,11 +2110,38 @@
       "levier_fin": "3.5618",
       "tms": null,
       "couverture": null,
+      "autonomie": "0.2733",
       "croissance": "0.0840",
       "taux_marge": "0.2741",
       "taux_primes": "0.4730",
       "pt_primes": "2.1144",
       "pt_cp": "3.1617"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0281"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1654"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1168"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1009"
+      }
      }
     },
     {
@@ -1800,11 +2221,38 @@
       "levier_fin": "3.6195",
       "tms": null,
       "couverture": null,
+      "autonomie": "0.2431",
       "croissance": "0.0357",
       "taux_marge": "0.3202",
       "taux_primes": "0.4498",
       "pt_primes": "2.2230",
       "pt_cp": "3.0312"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0061"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0525"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0889"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.3199"
+      }
      }
     },
     {
@@ -1884,11 +2332,38 @@
       "levier_fin": "3.6680",
       "tms": null,
       "couverture": null,
+      "autonomie": "0.2295",
       "croissance": "0.0743",
       "taux_marge": "0.2150",
       "taux_primes": "0.4156",
       "pt_primes": "2.4064",
       "pt_cp": "3.2999"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0149"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0887"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1630"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1314"
+      }
      }
     },
     {
@@ -1968,11 +2443,38 @@
       "levier_fin": "3.2386",
       "tms": null,
       "couverture": null,
+      "autonomie": "0.2066",
       "croissance": "0.2606",
       "taux_marge": "0.2299",
       "taux_primes": "0.4513",
       "pt_primes": "2.2160",
       "pt_cp": "3.7150"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0089"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1131"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1609"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1230"
+      }
      }
     },
     {
@@ -2052,11 +2554,38 @@
       "levier_fin": "3.6166",
       "tms": null,
       "couverture": null,
+      "autonomie": "0.1951",
       "croissance": "0.0122",
       "taux_marge": "0.2744",
       "taux_primes": "0.4045",
       "pt_primes": "2.4721",
       "pt_cp": "4.0483"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0233"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1303"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1292"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0852"
+      }
      }
     },
     {
@@ -2144,11 +2673,40 @@
       "levier_fin": "3.2273",
       "tms": "2.9697",
       "couverture": "1.2017",
+      "autonomie": "0.2254",
       "croissance": "0.0607",
       "taux_marge": "-0.4953",
       "taux_primes": "0.4818",
       "pt_primes": "2.0755",
       "pt_cp": "3.3850"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0036"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.0535"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "-0.1095"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0905"
+      }
      }
     },
     {
@@ -2236,11 +2794,40 @@
       "levier_fin": "3.1726",
       "tms": "2.9366",
       "couverture": "1.2110",
+      "autonomie": "0.2317",
       "croissance": "0.0959",
       "taux_marge": "0.2518",
       "taux_primes": "0.4852",
       "pt_primes": "2.0612",
       "pt_cp": "3.3799"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0077"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0773"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0883"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0965"
+      }
      }
     }
    ]
@@ -2330,11 +2917,28 @@
       "levier_fin": "2.2093",
       "tms": "2.2717",
       "couverture": "1.1670",
+      "autonomie": "0.2328",
       "croissance": null,
       "taux_marge": "0.4536",
       "taux_primes": "0.7727",
       "pt_primes": "1.2942",
       "pt_cp": "2.8432"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0001"
+      }
      }
     },
     {
@@ -2418,11 +3022,28 @@
       "levier_fin": "2.1928",
       "tms": "2.1113",
       "couverture": "1.0989",
+      "autonomie": "0.2222",
       "croissance": null,
       "taux_marge": "0.2702",
       "taux_primes": "0.7766",
       "pt_primes": "1.2876",
       "pt_cp": "3.0387"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0335"
+      }
      }
     },
     {
@@ -2506,11 +3127,28 @@
       "levier_fin": "2.3383",
       "tms": "2.1457",
       "couverture": "1.0873",
+      "autonomie": "0.2273",
       "croissance": null,
       "taux_marge": "0.3174",
       "taux_primes": "0.7267",
       "pt_primes": "1.3761",
       "pt_cp": "3.1939"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0123"
+      }
      }
     },
     {
@@ -2598,11 +3236,40 @@
       "levier_fin": "2.1135",
       "tms": "2.2200",
       "couverture": "1.2216",
+      "autonomie": "0.2628",
       "croissance": "0.0901",
       "taux_marge": "0.4272",
       "taux_primes": "0.8320",
       "pt_primes": "1.2019",
       "pt_cp": "2.6920"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0102"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.0147"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "-0.0479"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1042"
+      }
      }
     },
     {
@@ -2690,11 +3357,40 @@
       "levier_fin": "1.9823",
       "tms": "2.2609",
       "couverture": "1.3091",
+      "autonomie": "0.2811",
       "croissance": "0.1163",
       "taux_marge": "0.4245",
       "taux_primes": "0.9413",
       "pt_primes": "1.0624",
       "pt_cp": "2.3407"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0191"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0470"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "-0.0132"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1091"
+      }
      }
     },
     {
@@ -2782,11 +3478,40 @@
       "levier_fin": "2.0338",
       "tms": "2.2964",
       "couverture": "1.2920",
+      "autonomie": "0.2820",
       "croissance": "0.1058",
       "taux_marge": "0.3300",
       "taux_primes": "0.9423",
       "pt_primes": "1.0612",
       "pt_cp": "2.2963"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0140"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1345"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1046"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1017"
+      }
      }
     },
     {
@@ -2874,11 +3599,40 @@
       "levier_fin": "1.9836",
       "tms": "2.3950",
       "couverture": "1.4248",
+      "autonomie": "0.2961",
       "croissance": "0.0746",
       "taux_marge": "0.3507",
       "taux_primes": "1.0434",
       "pt_primes": "0.9584",
       "pt_cp": "1.9897"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0194"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0481"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "-0.0294"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1210"
+      }
      }
     },
     {
@@ -2966,11 +3720,40 @@
       "levier_fin": "1.9436",
       "tms": "2.4210",
       "couverture": "1.4844",
+      "autonomie": "0.2970",
       "croissance": "0.0946",
       "taux_marge": "0.3545",
       "taux_primes": "1.0994",
       "pt_primes": "0.9096",
       "pt_cp": "1.8619"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0166"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0726"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0388"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1091"
+      }
      }
     }
    ]
@@ -3016,11 +3799,22 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -3060,11 +3854,22 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -3112,11 +3917,28 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.1089",
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "2.1762"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.0392"
+      }
      }
     },
     {
@@ -3156,11 +3978,26 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0438"
+      }
      }
     },
     {
@@ -3240,11 +4077,32 @@
       "levier_fin": "3.8437",
       "tms": "3.8834",
       "couverture": "1.0802",
+      "autonomie": null,
       "croissance": null,
       "taux_marge": "0.6038",
       "taux_primes": "0.5729",
       "pt_primes": "1.7456",
       "pt_cp": "2.2465"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0845"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0733"
+      }
      }
     },
     {
@@ -3328,11 +4186,36 @@
       "levier_fin": "3.9859",
       "tms": "4.0005",
       "couverture": "1.0021",
+      "autonomie": null,
       "croissance": "0.0178",
       "taux_marge": "0.4869",
       "taux_primes": "0.5232",
       "pt_primes": "1.9114",
       "pt_cp": "2.3852"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0880"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0555"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1145"
+      }
      }
     },
     {
@@ -3412,11 +4295,28 @@
       "levier_fin": "5.6803",
       "tms": "4.8729",
       "couverture": "1.0117",
+      "autonomie": null,
       "croissance": null,
       "taux_marge": "0.2463",
       "taux_primes": "0.4020",
       "pt_primes": "2.4875",
       "pt_cp": "2.5497"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0189"
+      }
      }
     },
     {
@@ -3472,11 +4372,32 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.3709",
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "1.3689"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0937"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0205"
+      }
      }
     },
     {
@@ -3528,11 +4449,24 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.6389",
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "1.1082"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -3584,11 +4518,32 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.5540",
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "1.1963"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0863"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1061"
+      }
      }
     },
     {
@@ -3668,11 +4623,36 @@
       "levier_fin": "4.7955",
       "tms": "7.4259",
       "couverture": "1.4722",
+      "autonomie": null,
       "croissance": null,
       "taux_marge": "0.3084",
       "taux_primes": "0.5168",
       "pt_primes": "1.9351",
       "pt_cp": "1.2969"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0550"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0883"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1219"
+      }
      }
     },
     {
@@ -3732,11 +4712,32 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.2228",
+      "autonomie": "0.2865",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "1.6994"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2000"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.3246"
+      }
      }
     },
     {
@@ -3780,11 +4781,26 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0567"
+      }
      }
     },
     {
@@ -3840,11 +4856,28 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "0.9902",
+      "autonomie": "0.2313",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "2.0986"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2435"
+      }
      }
     },
     {
@@ -3900,11 +4933,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.0664",
+      "autonomie": "0.2459",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "2.0019"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.0084"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "-0.0127"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0260"
+      }
      }
     },
     {
@@ -3960,11 +5018,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.1445",
+      "autonomie": "0.2510",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "1.9865"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0343"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0369"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0356"
+      }
      }
     },
     {
@@ -4048,11 +5131,40 @@
       "levier_fin": "4.1631",
       "tms": "5.0033",
       "couverture": "1.0994",
+      "autonomie": "0.2665",
       "croissance": null,
       "taux_marge": "0.3541",
       "taux_primes": "0.4901",
       "pt_primes": "2.0402",
       "pt_cp": "1.9884"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0371"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.0182"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0533"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0392"
+      }
      }
     },
     {
@@ -4112,11 +5224,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.0853",
+      "autonomie": "0.2529",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "2.1277"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1046"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1127"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0416"
+      }
      }
     },
     {
@@ -4172,11 +5309,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.2168",
+      "autonomie": "0.2695",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "1.9882"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.0009"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "-0.0218"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0433"
+      }
      }
     }
    ]
@@ -4266,11 +5428,28 @@
       "levier_fin": "5.1916",
       "tms": "7.4237",
       "couverture": "1.4258",
+      "autonomie": "0.3251",
       "croissance": null,
       "taux_marge": "0.0637",
       "taux_primes": "0.3656",
       "pt_primes": "2.7355",
       "pt_cp": "1.8418"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.1182"
+      }
      }
     },
     {
@@ -4338,11 +5517,18 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": "0.5758",
       "taux_primes": "0.3064",
       "pt_primes": "3.2641",
       "pt_cp": "3.0759"
+     },
+     "controles": {
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -4386,11 +5572,22 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "3.1858"
+     },
+     "controles": {
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1876"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0576"
+      }
      }
     },
     {
@@ -4466,11 +5663,26 @@
       "levier_fin": null,
       "tms": "2.2929",
       "couverture": "0.5069",
+      "autonomie": null,
       "croissance": null,
       "taux_marge": "0.4260",
       "taux_primes": "0.6041",
       "pt_primes": "1.6552",
       "pt_cp": "3.6038"
+     },
+     "controles": {
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0414"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1981"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0972"
+      }
      }
     },
     {
@@ -4554,11 +5766,28 @@
       "levier_fin": "3.3892",
       "tms": "3.5919",
       "couverture": "0.3804",
+      "autonomie": "0.2355",
       "croissance": null,
       "taux_marge": "0.2571",
       "taux_primes": "0.4819",
       "pt_primes": "2.0752",
       "pt_cp": "2.8865"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0037"
+      }
      }
     },
     {
@@ -4642,11 +5871,28 @@
       "levier_fin": "3.8373",
       "tms": "3.7484",
       "couverture": "1.0030",
+      "autonomie": "0.2182",
       "croissance": null,
       "taux_marge": "0.3361",
       "taux_primes": "0.4219",
       "pt_primes": "2.3700",
       "pt_cp": "3.1505"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0087"
+      }
      }
     },
     {
@@ -4730,11 +5976,28 @@
       "levier_fin": "3.2319",
       "tms": "2.9724",
       "couverture": "0.9758",
+      "autonomie": "0.2152",
       "croissance": null,
       "taux_marge": "0.4028",
       "taux_primes": "0.5059",
       "pt_primes": "1.9768",
       "pt_cp": "3.3109"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0433"
+      }
      }
     },
     {
@@ -4766,12 +6029,14 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
-     }
+     },
+     "controles": {}
     },
     {
      "annee": 2018,
@@ -4854,11 +6119,28 @@
       "levier_fin": "2.7686",
       "tms": "2.1990",
       "couverture": "0.9852",
+      "autonomie": "0.1901",
       "croissance": null,
       "taux_marge": "0.3593",
       "taux_primes": "0.6208",
       "pt_primes": "1.6107",
       "pt_cp": "3.5683"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0173"
+      }
      }
     },
     {
@@ -4946,11 +6228,40 @@
       "levier_fin": "2.6736",
       "tms": "2.2396",
       "couverture": "1.0326",
+      "autonomie": "0.2026",
       "croissance": "0.1432",
       "taux_marge": "0.4101",
       "taux_primes": "0.6327",
       "pt_primes": "1.5806",
       "pt_cp": "3.4337"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0053"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1040"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1219"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -5034,11 +6345,28 @@
       "levier_fin": "2.5927",
       "tms": "2.2400",
       "couverture": "0.7821",
+      "autonomie": "0.2110",
       "croissance": null,
       "taux_marge": "0.3180",
       "taux_primes": "0.6478",
       "pt_primes": "1.5437",
       "pt_cp": "3.3706"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0075"
+      }
      }
     },
     {
@@ -5126,11 +6454,40 @@
       "levier_fin": "2.7435",
       "tms": "2.2959",
       "couverture": "0.7908",
+      "autonomie": "0.2054",
       "croissance": "0.0957",
       "taux_marge": "0.2764",
       "taux_primes": "0.6063",
       "pt_primes": "1.6493",
       "pt_cp": "3.4271"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0040"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1594"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1707"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0432"
+      }
      }
     },
     {
@@ -5206,11 +6563,26 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": "0.0923",
       "taux_marge": "0.2961",
       "taux_primes": "0.5703",
       "pt_primes": "1.7535",
       "pt_cp": "3.5273"
+     },
+     "controles": {
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0193"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1613"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0428"
+      }
      }
     },
     {
@@ -5294,11 +6666,26 @@
       "levier_fin": null,
       "tms": "2.3287",
       "couverture": "1.0152",
+      "autonomie": null,
       "croissance": "0.1306",
       "taux_marge": "0.1930",
       "taux_primes": "0.5646",
       "pt_primes": "1.7712",
       "pt_cp": "3.6467"
+     },
+     "controles": {
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0133"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1420"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0455"
+      }
      }
     },
     {
@@ -5386,11 +6773,36 @@
       "levier_fin": "2.9283",
       "tms": "2.3974",
       "couverture": "1.0171",
+      "autonomie": "0.1883",
       "croissance": "0.0455",
       "taux_marge": "0.2573",
       "taux_primes": "0.5371",
       "pt_primes": "1.8618",
       "pt_cp": "3.7368"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0222"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0990"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0411"
+      }
      }
     }
    ]
@@ -5480,11 +6892,28 @@
       "levier_fin": "3.0553",
       "tms": "4.2282",
       "couverture": "1.2592",
+      "autonomie": "0.3045",
       "croissance": null,
       "taux_marge": "0.2593",
       "taux_primes": "0.5379",
       "pt_primes": "1.8593",
       "pt_cp": "2.1800"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0277"
+      }
      }
     },
     {
@@ -5572,11 +7001,40 @@
       "levier_fin": "3.2553",
       "tms": "4.2062",
       "couverture": "1.2958",
+      "autonomie": "0.3358",
       "croissance": "0.0601",
       "taux_marge": "0.3554",
       "taux_primes": "0.5263",
       "pt_primes": "1.9000",
       "pt_cp": "2.2281"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1296"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0834"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0307"
+      }
      }
     },
     {
@@ -5664,11 +7122,40 @@
       "levier_fin": "3.2033",
       "tms": "4.7557",
       "couverture": "1.2086",
+      "autonomie": "0.3168",
       "croissance": "0.0543",
       "taux_marge": "0.1956",
       "taux_primes": "0.5218",
       "pt_primes": "1.9166",
       "pt_cp": "1.9826"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0117"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0374"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0634"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0868"
+      }
      }
     },
     {
@@ -5752,11 +7239,28 @@
       "levier_fin": "3.3900",
       "tms": "4.4221",
       "couverture": "1.0847",
+      "autonomie": "0.2820",
       "croissance": null,
       "taux_marge": "0.0781",
       "taux_primes": "0.4638",
       "pt_primes": "2.1559",
       "pt_cp": "2.3781"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0025"
+      }
      }
     },
     {
@@ -5812,11 +7316,18 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": "0.0450",
       "taux_marge": "0.1930",
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0114"
+      }
      }
     },
     {
@@ -5904,11 +7415,28 @@
       "levier_fin": "3.6658",
       "tms": "4.7432",
       "couverture": "1.1087",
+      "autonomie": "0.2758",
       "croissance": "-0.0359",
       "taux_marge": "0.1797",
       "taux_primes": "0.4387",
       "pt_primes": "2.2797",
       "pt_cp": "2.3605"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0037"
+      }
      }
     },
     {
@@ -5996,11 +7524,40 @@
       "levier_fin": "3.6974",
       "tms": "4.8016",
       "couverture": "1.0814",
+      "autonomie": "0.2789",
       "croissance": "0.0187",
       "taux_marge": "0.1530",
       "taux_primes": "0.4319",
       "pt_primes": "2.3151",
       "pt_cp": "2.3770"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0013"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0275"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0346"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0196"
+      }
      }
     },
     {
@@ -6088,11 +7645,40 @@
       "levier_fin": "3.6985",
       "tms": "4.7180",
       "couverture": "1.0097",
+      "autonomie": "0.2820",
       "croissance": "0.0492",
       "taux_marge": "0.2127",
       "taux_primes": "0.4366",
       "pt_primes": "2.2904",
       "pt_cp": "2.3849"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0121"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0495"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0380"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0242"
+      }
      }
     },
     {
@@ -6176,11 +7762,28 @@
       "levier_fin": "3.6452",
       "tms": "4.5365",
       "couverture": "1.1338",
+      "autonomie": "0.2735",
       "croissance": null,
       "taux_marge": "0.2134",
       "taux_primes": "0.4394",
       "pt_primes": "2.2761",
       "pt_cp": "2.4531"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0054"
+      }
      }
     },
     {
@@ -6260,11 +7863,38 @@
       "levier_fin": "3.4419",
       "tms": null,
       "couverture": null,
+      "autonomie": "0.2709",
       "croissance": "0.1195",
       "taux_marge": "0.2615",
       "taux_primes": "0.4695",
       "pt_primes": "2.1298",
       "pt_cp": "2.5061"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0378"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0571"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0476"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0491"
+      }
      }
     }
    ]
@@ -6346,11 +7976,28 @@
       "levier_fin": "5.5140",
       "tms": "3.2640",
       "couverture": "1.0794",
+      "autonomie": "0.1437",
       "croissance": null,
       "taux_marge": "0.0136",
       "taux_primes": "0.2309",
       "pt_primes": "4.3315",
       "pt_cp": "6.6117"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -6438,11 +8085,40 @@
       "levier_fin": "5.9185",
       "tms": "4.8031",
       "couverture": "1.0817",
+      "autonomie": "0.1888",
       "croissance": "0.1262",
       "taux_marge": "0.0192",
       "taux_primes": "0.2288",
       "pt_primes": "4.3703",
       "pt_cp": "4.5469"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2088"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1363"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.4429"
+      }
      }
     },
     {
@@ -6530,11 +8206,40 @@
       "levier_fin": "6.1580",
       "tms": "4.8489",
       "couverture": "1.1287",
+      "autonomie": "0.1834",
       "croissance": "0.0799",
       "taux_marge": "0.0406",
       "taux_primes": "0.2178",
       "pt_primes": "4.5907",
       "pt_cp": "4.7337"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1236"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1344"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0730"
+      }
      }
     },
     {
@@ -6622,11 +8327,40 @@
       "levier_fin": "5.9464",
       "tms": "4.5927",
       "couverture": "1.1301",
+      "autonomie": "0.1811",
       "croissance": "0.1504",
       "taux_marge": "0.0402",
       "taux_primes": "0.2249",
       "pt_primes": "4.4455",
       "pt_cp": "4.8346"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1108"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1140"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0741"
+      }
      }
     },
     {
@@ -6714,11 +8448,40 @@
       "levier_fin": "6.0025",
       "tms": "4.5092",
       "couverture": "1.1030",
+      "autonomie": "0.1776",
       "croissance": "0.1143",
       "taux_marge": "-0.0438",
       "taux_primes": "0.2218",
       "pt_primes": "4.5093",
       "pt_cp": "4.9944"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1248"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1303"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0769"
+      }
      }
     }
    ]
@@ -6808,11 +8571,28 @@
       "levier_fin": "2.1250",
       "tms": "-1.0148",
       "couverture": "0.7746",
+      "autonomie": "-0.0356",
       "croissance": null,
       "taux_marge": "0.2706",
       "taux_primes": "0.4764",
       "pt_primes": "2.0992",
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0219"
+      }
      }
     },
     {
@@ -6868,11 +8648,24 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "0.8115",
+      "autonomie": "0.0454",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "38.5556"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -6956,11 +8749,28 @@
       "levier_fin": "2.1254",
       "tms": "0.1371",
       "couverture": "0.7414",
+      "autonomie": "0.0156",
       "croissance": null,
       "taux_marge": "0.2305",
       "taux_primes": "0.5039",
       "pt_primes": "1.9846",
       "pt_cp": "66.5928"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0230"
+      }
      }
     },
     {
@@ -7044,11 +8854,28 @@
       "levier_fin": "2.5784",
       "tms": "1.4256",
       "couverture": "0.8054",
+      "autonomie": "0.1461",
       "croissance": null,
       "taux_marge": "0.3777",
       "taux_primes": "0.4948",
       "pt_primes": "2.0210",
       "pt_cp": "6.9779"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0307"
+      }
      }
     },
     {
@@ -7132,11 +8959,28 @@
       "levier_fin": "3.4890",
       "tms": "1.6997",
       "couverture": "0.9876",
+      "autonomie": "0.1251",
       "croissance": null,
       "taux_marge": "0.2843",
       "taux_primes": "0.3698",
       "pt_primes": "2.7042",
       "pt_cp": "7.7952"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0131"
+      }
      }
     }
    ]
@@ -7226,11 +9070,28 @@
       "levier_fin": "7.0704",
       "tms": "6.9411",
       "couverture": "1.1092",
+      "autonomie": "0.2113",
       "croissance": null,
       "taux_marge": "0.4480",
       "taux_primes": "0.2231",
       "pt_primes": "4.4817",
       "pt_cp": "3.2269"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -7314,11 +9175,39 @@
       "levier_fin": "1.6013",
       "tms": "1.1388",
       "couverture": null,
+      "autonomie": "0.1650",
       "croissance": "5.2596",
       "taux_marge": "0.3893",
       "taux_primes": "0.9338",
       "pt_primes": "1.0709",
       "pt_cp": "4.7018"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0444"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.4177"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.4957"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0491"
+      }
      }
     },
     {
@@ -7406,11 +9295,40 @@
       "levier_fin": "1.9130",
       "tms": "1.1743",
       "couverture": "0.9546",
+      "autonomie": "0.1445",
       "croissance": "0.0320",
       "taux_marge": "0.3124",
       "taux_primes": "0.7381",
       "pt_primes": "1.3548",
       "pt_cp": "5.7604"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0133"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2328"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.3055"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0946"
+      }
      }
     },
     {
@@ -7494,11 +9412,28 @@
       "levier_fin": "2.3261",
       "tms": "1.0994",
       "couverture": "0.8696",
+      "autonomie": "0.1064",
       "croissance": null,
       "taux_marge": "0.1020",
       "taux_primes": "0.5574",
       "pt_primes": "1.7940",
       "pt_cp": "7.7037"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0014"
+      }
      }
     },
     {
@@ -7578,11 +9513,40 @@
       "levier_fin": "2.5340",
       "tms": "1.1173",
       "couverture": "0.8983",
+      "autonomie": "0.0910",
       "croissance": "0.0314",
       "taux_marge": "0.2629",
       "taux_primes": "0.5064",
       "pt_primes": "1.9746",
       "pt_cp": "8.8353"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0240"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1236"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1352"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0733"
+      }
      }
     },
     {
@@ -7666,11 +9630,28 @@
       "levier_fin": "2.9743",
       "tms": "1.2168",
       "couverture": "0.9453",
+      "autonomie": "0.1015",
       "croissance": null,
       "taux_marge": "0.2969",
       "taux_primes": "0.4299",
       "pt_primes": "2.3260",
       "pt_cp": "9.4933"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0166"
+      }
      }
     },
     {
@@ -7758,11 +9739,40 @@
       "levier_fin": "3.0680",
       "tms": "1.9544",
       "couverture": "1.0238",
+      "autonomie": "0.1463",
       "croissance": "0.1255",
       "taux_marge": "0.3046",
       "taux_primes": "0.4307",
       "pt_primes": "2.3219",
       "pt_cp": "5.9198"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0127"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1610"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1235"
+      },
+      "continuite_cp": {
+       "statut": "a_verifier",
+       "mesure": "0.5696"
+      }
      }
     },
     {
@@ -7850,11 +9860,40 @@
       "levier_fin": "3.1847",
       "tms": "1.6743",
       "couverture": "1.1330",
+      "autonomie": "0.1216",
       "croissance": "0.2289",
       "taux_marge": "0.2562",
       "taux_primes": "0.4484",
       "pt_primes": "2.2303",
       "pt_cp": "6.5189"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0325"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2757"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1805"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0725"
+      }
      }
     },
     {
@@ -7942,11 +9981,40 @@
       "levier_fin": "2.9924",
       "tms": "1.4171",
       "couverture": "1.1367",
+      "autonomie": "0.1080",
       "croissance": "0.2554",
       "taux_marge": "0.2361",
       "taux_primes": "0.4582",
       "pt_primes": "2.1826",
       "pt_cp": "7.5483"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0161"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1796"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2286"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0705"
+      }
      }
     },
     {
@@ -8034,11 +10102,40 @@
       "levier_fin": "3.2683",
       "tms": "1.4296",
       "couverture": "1.1157",
+      "autonomie": "0.1106",
       "croissance": "0.0415",
       "taux_marge": "0.1620",
       "taux_primes": "0.4083",
       "pt_primes": "2.4490",
       "pt_cp": "8.3943"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0120"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1375"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1686"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0670"
+      }
      }
     },
     {
@@ -8126,11 +10223,40 @@
       "levier_fin": "4.0086",
       "tms": "1.6578",
       "couverture": "1.2715",
+      "autonomie": "0.1078",
       "croissance": "-0.0297",
       "taux_marge": "0.2043",
       "taux_primes": "0.3636",
       "pt_primes": "2.7506",
       "pt_cp": "8.1630"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0029"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1901"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0898"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1188"
+      }
      }
     },
     {
@@ -8218,11 +10344,40 @@
       "levier_fin": "4.1543",
       "tms": "1.8213",
       "couverture": "1.2775",
+      "autonomie": "0.1190",
       "croissance": "0.0488",
       "taux_marge": "0.2447",
       "taux_primes": "0.3505",
       "pt_primes": "2.8527",
       "pt_cp": "7.7547"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0080"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0869"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0878"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1377"
+      }
      }
     },
     {
@@ -8310,11 +10465,40 @@
       "levier_fin": "3.4363",
       "tms": "1.5098",
       "couverture": "1.2047",
+      "autonomie": "0.1159",
       "croissance": "0.3419",
       "taux_marge": "0.1736",
       "taux_primes": "0.4007",
       "pt_primes": "2.4957",
       "pt_cp": "8.2016"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0191"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1100"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1740"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.2339"
+      }
      }
     },
     {
@@ -8402,11 +10586,40 @@
       "levier_fin": "3.2950",
       "tms": "1.4295",
       "couverture": "1.1821",
+      "autonomie": "0.1163",
       "croissance": "0.2035",
       "taux_marge": "0.1891",
       "taux_primes": "0.4021",
       "pt_primes": "2.4870",
       "pt_cp": "8.6272"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0077"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1540"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1993"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1684"
+      }
      }
     },
     {
@@ -8494,11 +10707,40 @@
       "levier_fin": "3.3251",
       "tms": "1.4224",
       "couverture": "1.1689",
+      "autonomie": "0.1093",
       "croissance": "0.1810",
       "taux_marge": "0.1273",
       "taux_primes": "0.3853",
       "pt_primes": "2.5953",
       "pt_cp": "9.0420"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0098"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1917"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2324"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1531"
+      }
      }
     },
     {
@@ -8586,11 +10828,40 @@
       "levier_fin": "3.3341",
       "tms": "1.4856",
       "couverture": "1.0756",
+      "autonomie": "0.1113",
       "croissance": "0.1475",
       "taux_marge": "0.1229",
       "taux_primes": "0.3580",
       "pt_primes": "2.7931",
       "pt_cp": "9.3107"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0180"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1506"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2349"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0672"
+      }
      }
     },
     {
@@ -8678,11 +10949,40 @@
       "levier_fin": "3.5693",
       "tms": "1.6007",
       "couverture": "1.0818",
+      "autonomie": "0.1134",
       "croissance": "0.1381",
       "taux_marge": "0.0447",
       "taux_primes": "0.3323",
       "pt_primes": "3.0091",
       "pt_cp": "9.2832"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0028"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2184"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2261"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0072"
+      }
      }
     }
    ]
@@ -8732,11 +11032,22 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -8812,11 +11123,31 @@
       "levier_fin": "3.5447",
       "tms": null,
       "couverture": "4.5448",
+      "autonomie": null,
       "croissance": null,
       "taux_marge": "0.2653",
       "taux_primes": "1.8334",
       "pt_primes": "0.5454",
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0070"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1007"
+      }
      }
     },
     {
@@ -8904,11 +11235,36 @@
       "levier_fin": "3.8623",
       "tms": "3.0493",
       "couverture": "5.0626",
+      "autonomie": "0.1907",
       "croissance": "0.0193",
       "taux_marge": "0.2265",
       "taux_primes": "1.7307",
       "pt_primes": "0.5778",
       "pt_cp": "0.9414"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0507"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1107"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0798"
+      }
      }
     },
     {
@@ -8988,11 +11344,28 @@
       "levier_fin": "3.2390",
       "tms": "3.0548",
       "couverture": "1.2276",
+      "autonomie": "0.2676",
       "croissance": null,
       "taux_marge": "0.4294",
       "taux_primes": "0.4881",
       "pt_primes": "2.0487",
       "pt_cp": "3.3296"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0125"
+      }
      }
     },
     {
@@ -9080,11 +11453,40 @@
       "levier_fin": "3.4869",
       "tms": "3.7074",
       "couverture": "1.1841",
+      "autonomie": "0.2579",
       "croissance": "0.0377",
       "taux_marge": "0.2314",
       "taux_primes": "0.4514",
       "pt_primes": "2.2151",
       "pt_cp": "2.9638"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0087"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1171"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1219"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1480"
+      }
      }
     },
     {
@@ -9168,11 +11570,28 @@
       "levier_fin": "3.4494",
       "tms": "3.8889",
       "couverture": "1.1923",
+      "autonomie": "0.2618",
       "croissance": null,
       "taux_marge": "0.1575",
       "taux_primes": "0.4565",
       "pt_primes": "2.1905",
       "pt_cp": "2.7436"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0273"
+      }
      }
     },
     {
@@ -9260,11 +11679,40 @@
       "levier_fin": "3.5619",
       "tms": "3.9780",
       "couverture": "1.2307",
+      "autonomie": "0.2663",
       "croissance": "0.0457",
       "taux_marge": "0.2585",
       "taux_primes": "0.4478",
       "pt_primes": "2.2330",
       "pt_cp": "2.7155"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0016"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0798"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0660"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0543"
+      }
      }
     },
     {
@@ -9348,11 +11796,28 @@
       "levier_fin": "3.7197",
       "tms": "4.6185",
       "couverture": "1.3190",
+      "autonomie": "0.2967",
       "croissance": null,
       "taux_marge": "0.3905",
       "taux_primes": "0.4435",
       "pt_primes": "2.2548",
       "pt_cp": "2.3911"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -9436,11 +11901,28 @@
       "levier_fin": "3.5430",
       "tms": "4.5921",
       "couverture": "1.3557",
+      "autonomie": "0.3133",
       "croissance": null,
       "taux_marge": "0.3762",
       "taux_primes": "0.4918",
       "pt_primes": "2.0332",
       "pt_cp": "2.1610"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0372"
+      }
      }
     },
     {
@@ -9524,11 +12006,28 @@
       "levier_fin": "3.7223",
       "tms": "4.8495",
       "couverture": "1.3598",
+      "autonomie": "0.2996",
       "croissance": null,
       "taux_marge": "0.3965",
       "taux_primes": "0.4686",
       "pt_primes": "2.1342",
       "pt_cp": "2.1487"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0023"
+      }
      }
     },
     {
@@ -9616,11 +12115,40 @@
       "levier_fin": "3.8957",
       "tms": "4.8947",
       "couverture": "1.3364",
+      "autonomie": "0.2854",
       "croissance": "0.0510",
       "taux_marge": "0.2477",
       "taux_primes": "0.4654",
       "pt_primes": "2.1487",
       "pt_cp": "2.1526"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0002"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0999"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0581"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0664"
+      }
      }
     },
     {
@@ -9708,11 +12236,40 @@
       "levier_fin": "3.8912",
       "tms": "4.8766",
       "couverture": "1.3869",
+      "autonomie": "0.2927",
       "croissance": "0.0465",
       "taux_marge": "0.4193",
       "taux_primes": "0.4771",
       "pt_primes": "2.0958",
       "pt_cp": "2.1085"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0241"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0453"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0208"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0719"
+      }
      }
     },
     {
@@ -9800,11 +12357,40 @@
       "levier_fin": "3.8410",
       "tms": "4.8016",
       "couverture": "1.3761",
+      "autonomie": "0.2866",
       "croissance": "0.0832",
       "taux_marge": "0.3598",
       "taux_primes": "0.4843",
       "pt_primes": "2.0647",
       "pt_cp": "2.1064"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0120"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0692"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0671"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0776"
+      }
      }
     },
     {
@@ -9892,11 +12478,40 @@
       "levier_fin": "3.9586",
       "tms": "4.8188",
       "couverture": "1.3974",
+      "autonomie": "0.2917",
       "croissance": "0.0430",
       "taux_marge": "0.3534",
       "taux_primes": "0.4801",
       "pt_primes": "2.0831",
       "pt_cp": "2.1102"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0122"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0750"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0523"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0727"
+      }
      }
     },
     {
@@ -9984,11 +12599,40 @@
       "levier_fin": "4.2323",
       "tms": "5.0879",
       "couverture": "1.4610",
+      "autonomie": "0.3021",
       "croissance": "0.0265",
       "taux_marge": "0.2832",
       "taux_primes": "0.4777",
       "pt_primes": "2.0934",
       "pt_cp": "2.0061"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0012"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0975"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0316"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0845"
+      }
      }
     },
     {
@@ -10076,11 +12720,40 @@
       "levier_fin": "4.1320",
       "tms": "5.3200",
       "couverture": "1.5972",
+      "autonomie": "0.3345",
       "croissance": "0.0430",
       "taux_marge": "0.4157",
       "taux_primes": "0.5033",
       "pt_primes": "1.9868",
       "pt_cp": "1.8206"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0056"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0182"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "-0.0102"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1346"
+      }
      }
     }
    ]
@@ -10170,11 +12843,28 @@
       "levier_fin": "2.9067",
       "tms": "-3.2562",
       "couverture": "0.3520",
+      "autonomie": "-0.2242",
       "croissance": null,
       "taux_marge": "0.3816",
       "taux_primes": "0.3782",
       "pt_primes": "2.6441",
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0219"
+      }
      }
     },
     {
@@ -10258,11 +12948,28 @@
       "levier_fin": "2.9855",
       "tms": "-2.1647",
       "couverture": "0.4820",
+      "autonomie": "-0.1198",
       "croissance": null,
       "taux_marge": "0.2804",
       "taux_primes": "0.4671",
       "pt_primes": "2.1409",
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0159"
+      }
      }
     },
     {
@@ -10350,11 +13057,36 @@
       "levier_fin": "3.8936",
       "tms": "1.4161",
       "couverture": "0.8167",
+      "autonomie": "0.0919",
       "croissance": "0.0774",
       "taux_marge": "0.3549",
       "taux_primes": "0.4696",
       "pt_primes": "2.1296",
       "pt_cp": "6.4048"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0269"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.4051"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0717"
+      }
      }
     },
     {
@@ -10410,11 +13142,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "0.8853",
+      "autonomie": "0.0495",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "13.2048"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0075"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "-0.0184"
+      },
+      "continuite_cp": {
+       "statut": "a_verifier",
+       "mesure": "-0.5995"
+      }
      }
     },
     {
@@ -10498,11 +13255,40 @@
       "levier_fin": "3.5516",
       "tms": "1.4818",
       "couverture": "0.9307",
+      "autonomie": "0.0995",
       "croissance": null,
       "taux_marge": "0.2702",
       "taux_primes": "0.5355",
       "pt_primes": "1.8675",
       "pt_cp": "5.7483"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0224"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0971"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0825"
+      },
+      "continuite_cp": {
+       "statut": "a_verifier",
+       "mesure": "1.2592"
+      }
      }
     },
     {
@@ -10590,11 +13376,40 @@
       "levier_fin": "4.2012",
       "tms": "2.4942",
       "couverture": "0.9945",
+      "autonomie": "0.1483",
       "croissance": "0.0236",
       "taux_marge": "0.2382",
       "taux_primes": "0.4844",
       "pt_primes": "2.0645",
       "pt_cp": "3.8755"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0073"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2108"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1316"
+      },
+      "continuite_cp": {
+       "statut": "a_verifier",
+       "mesure": "0.5907"
+      }
      }
     },
     {
@@ -10682,11 +13497,40 @@
       "levier_fin": "3.9742",
       "tms": "4.6830",
       "couverture": "1.0633",
+      "autonomie": "0.2632",
       "croissance": "0.1623",
       "taux_marge": "0.3346",
       "taux_primes": "0.5364",
       "pt_primes": "1.8643",
       "pt_cp": "1.9280"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0487"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0995"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0496"
+      },
+      "continuite_cp": {
+       "statut": "a_verifier",
+       "mesure": "0.9399"
+      }
      }
     },
     {
@@ -10774,11 +13618,40 @@
       "levier_fin": "3.4776",
       "tms": "2.6412",
       "couverture": "1.0297",
+      "autonomie": "0.1820",
       "croissance": "0.2005",
       "taux_marge": "0.4187",
       "taux_primes": "0.6104",
       "pt_primes": "1.6382",
       "pt_cp": "2.9745"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0245"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0505"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0549"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.3978"
+      }
      }
     },
     {
@@ -10866,11 +13739,40 @@
       "levier_fin": "3.3231",
       "tms": "2.6610",
       "couverture": "0.9744",
+      "autonomie": "0.1852",
       "croissance": "0.1086",
       "taux_marge": "0.4398",
       "taux_primes": "0.6337",
       "pt_primes": "1.5780",
       "pt_cp": "2.7647"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0429"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0594"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0679"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -10958,11 +13860,40 @@
       "levier_fin": "2.8680",
       "tms": "2.1656",
       "couverture": "1.0528",
+      "autonomie": "0.1771",
       "croissance": "0.1031",
       "taux_marge": "0.3884",
       "taux_primes": "0.8832",
       "pt_primes": "1.1322",
       "pt_cp": "2.5150"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0098"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.0480"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "-0.2085"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.2085"
+      }
      }
     },
     {
@@ -11050,11 +13981,40 @@
       "levier_fin": "2.6814",
       "tms": "2.0544",
       "couverture": "1.1518",
+      "autonomie": "0.1750",
       "croissance": "0.2352",
       "taux_marge": "0.3736",
       "taux_primes": "0.9548",
       "pt_primes": "1.0474",
       "pt_cp": "2.4801"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0606"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1548"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1426"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0304"
+      }
      }
     },
     {
@@ -11142,11 +14102,40 @@
       "levier_fin": "2.7094",
       "tms": "2.0737",
       "couverture": "1.1123",
+      "autonomie": "0.1717",
       "croissance": "0.1002",
       "taux_marge": "0.3779",
       "taux_primes": "0.9677",
       "pt_primes": "1.0334",
       "pt_cp": "2.4245"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0307"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1117"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0855"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0007"
+      }
      }
     },
     {
@@ -11234,11 +14223,40 @@
       "levier_fin": "2.5927",
       "tms": "1.4880",
       "couverture": "1.1745",
+      "autonomie": "0.1297",
       "croissance": "0.1402",
       "taux_marge": "0.3570",
       "taux_primes": "1.0104",
       "pt_primes": "0.9897",
       "pt_cp": "3.2255"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0310"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0911"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0920"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.2704"
+      }
      }
     }
    ]
@@ -11328,11 +14346,28 @@
       "levier_fin": "2.4583",
       "tms": "-1.4772",
       "couverture": "0.7121",
+      "autonomie": "-0.0977",
       "croissance": null,
       "taux_marge": "0.4059",
       "taux_primes": "0.4436",
       "pt_primes": "2.2544",
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0775"
+      }
      }
     }
    ]
@@ -11378,11 +14413,22 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -11434,11 +14480,28 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.0986",
+      "autonomie": "0.3336",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "1.6162"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "a_verifier",
+       "mesure": "1.5593"
+      }
      }
     },
     {
@@ -11522,11 +14585,28 @@
       "levier_fin": "2.9675",
       "tms": "0.8359",
       "couverture": "0.9944",
+      "autonomie": "0.0660",
       "croissance": null,
       "taux_marge": "0.0487",
       "taux_primes": "0.3755",
       "pt_primes": "2.6632",
       "pt_cp": "15.9301"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -11606,11 +14686,27 @@
       "levier_fin": "3.4449",
       "tms": "0.8221",
       "couverture": null,
+      "autonomie": "0.0642",
       "croissance": null,
       "taux_marge": "-0.0049",
       "taux_primes": "0.3248",
       "pt_primes": "3.0791",
       "pt_cp": "18.7242"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -11694,11 +14790,28 @@
       "levier_fin": "4.8072",
       "tms": "1.2401",
       "couverture": "0.9751",
+      "autonomie": "0.0683",
       "croissance": null,
       "taux_marge": "-0.0759",
       "taux_primes": "0.2360",
       "pt_primes": "4.2368",
       "pt_cp": "17.0274"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -11754,11 +14867,35 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": "0.0738",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "16.3531"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2389"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2670"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -11842,11 +14979,40 @@
       "levier_fin": "6.3654",
       "tms": "1.9513",
       "couverture": "0.9730",
+      "autonomie": "0.0806",
       "croissance": null,
       "taux_marge": "-0.1474",
       "taux_primes": "0.1755",
       "pt_primes": "5.6969",
       "pt_cp": "14.3892"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1873"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1789"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -11934,11 +15100,40 @@
       "levier_fin": "6.2449",
       "tms": "2.1282",
       "couverture": "0.9859",
+      "autonomie": "0.0828",
       "croissance": "0.1934",
       "taux_marge": "-0.1673",
       "taux_primes": "0.1803",
       "pt_primes": "5.5453",
       "pt_cp": "12.8962"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1708"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1616"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -12026,11 +15221,40 @@
       "levier_fin": "6.4637",
       "tms": "1.9617",
       "couverture": "0.9144",
+      "autonomie": "0.0741",
       "croissance": "0.0629",
       "taux_marge": "-0.1744",
       "taux_primes": "0.1731",
       "pt_primes": "5.7773",
       "pt_cp": "14.6097"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1002"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1074"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.2257"
+      }
      }
     },
     {
@@ -12118,11 +15342,40 @@
       "levier_fin": "6.0709",
       "tms": "1.7807",
       "couverture": "0.9670",
+      "autonomie": "0.0715",
       "croissance": "0.1842",
       "taux_marge": "-0.1697",
       "taux_primes": "0.1830",
       "pt_primes": "5.4638",
       "pt_cp": "15.2483"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1122"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1199"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1384"
+      }
      }
     }
    ]
@@ -12200,11 +15453,26 @@
       "levier_fin": "4.5848",
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": "-0.0015",
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -12244,11 +15512,22 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -12332,11 +15611,32 @@
       "levier_fin": "6.1239",
       "tms": "1.7193",
       "couverture": "0.9477",
+      "autonomie": "0.0675",
       "croissance": null,
       "taux_marge": "-0.0199",
       "taux_primes": "0.1811",
       "pt_primes": "5.5218",
       "pt_cp": "15.4867"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1540"
+      }
      }
     },
     {
@@ -12420,11 +15720,28 @@
       "levier_fin": "6.0245",
       "tms": "2.0708",
       "couverture": "0.9936",
+      "autonomie": "0.0847",
       "croissance": null,
       "taux_marge": "0.0760",
       "taux_primes": "0.1871",
       "pt_primes": "5.3452",
       "pt_cp": "12.2421"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -12512,11 +15829,40 @@
       "levier_fin": "5.9178",
       "tms": "1.9193",
       "couverture": "0.9766",
+      "autonomie": "0.0799",
       "croissance": "0.1690",
       "taux_marge": "0.0611",
       "taux_primes": "0.1903",
       "pt_primes": "5.2542",
       "pt_cp": "12.6706"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1483"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1491"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0591"
+      }
      }
     },
     {
@@ -12600,11 +15946,28 @@
       "levier_fin": "6.4510",
       "tms": "1.3296",
       "couverture": "0.8765",
+      "autonomie": "0.0677",
       "croissance": null,
       "taux_marge": "-0.0619",
       "taux_primes": "0.1707",
       "pt_primes": "5.8595",
       "pt_cp": "13.8983"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -12692,11 +16055,40 @@
       "levier_fin": "5.6795",
       "tms": "1.1538",
       "couverture": "0.9056",
+      "autonomie": "0.0684",
       "croissance": "0.2620",
       "taux_marge": "-0.0612",
       "taux_primes": "0.1946",
       "pt_primes": "5.1379",
       "pt_cp": "14.8519"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1111"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1066"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -12784,11 +16176,40 @@
       "levier_fin": "4.8981",
       "tms": "1.7529",
       "couverture": "0.9845",
+      "autonomie": "0.1021",
       "croissance": "0.3219",
       "taux_marge": "0.0003",
       "taux_primes": "0.2339",
       "pt_primes": "4.2760",
       "pt_cp": "9.7352"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1401"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1002"
+      },
+      "continuite_cp": {
+       "statut": "a_verifier",
+       "mesure": "0.5547"
+      }
      }
     },
     {
@@ -12876,11 +16297,40 @@
       "levier_fin": "5.9878",
       "tms": "2.1280",
       "couverture": "0.9293",
+      "autonomie": "0.1003",
       "croissance": "-0.1031",
       "taux_marge": "0.0055",
       "taux_primes": "0.1910",
       "pt_primes": "5.2348",
       "pt_cp": "9.9747"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0965"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0980"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0670"
+      }
      }
     },
     {
@@ -12964,11 +16414,28 @@
       "levier_fin": "5.9154",
       "tms": "2.4720",
       "couverture": "1.0348",
+      "autonomie": "0.1107",
       "croissance": null,
       "taux_marge": "-0.0053",
       "taux_primes": "0.1982",
       "pt_primes": "5.0456",
       "pt_cp": "9.2629"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -13056,11 +16523,40 @@
       "levier_fin": "4.7315",
       "tms": "2.0584",
       "couverture": "1.0301",
+      "autonomie": "0.1127",
       "croissance": "0.3793",
       "taux_marge": "-0.0175",
       "taux_primes": "0.2514",
       "pt_primes": "3.9784",
       "pt_cp": "9.0930"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1033"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0876"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0943"
+      }
      }
     },
     {
@@ -13148,11 +16644,40 @@
       "levier_fin": "4.9353",
       "tms": "2.2324",
       "couverture": "1.0259",
+      "autonomie": "0.1108",
       "croissance": "0.0307",
       "taux_marge": "-0.0264",
       "taux_primes": "0.2368",
       "pt_primes": "4.2229",
       "pt_cp": "8.9979"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0751"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0940"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1134"
+      }
      }
     },
     {
@@ -13240,11 +16765,40 @@
       "levier_fin": "4.9245",
       "tms": "2.1016",
       "couverture": "1.0287",
+      "autonomie": "0.1155",
       "croissance": "0.1406",
       "taux_marge": "0.0287",
       "taux_primes": "0.2345",
       "pt_primes": "4.2650",
       "pt_cp": "9.7558"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1381"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1519"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1026"
+      }
      }
     },
     {
@@ -13332,11 +16886,40 @@
       "levier_fin": "4.8122",
       "tms": "2.0630",
       "couverture": "1.0279",
+      "autonomie": "0.1052",
       "croissance": "0.1859",
       "taux_marge": "-0.0540",
       "taux_primes": "0.2375",
       "pt_primes": "4.2101",
       "pt_cp": "9.8817"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1588"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1706"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1449"
+      }
      }
     },
     {
@@ -13424,11 +17007,40 @@
       "levier_fin": "4.7035",
       "tms": "1.8459",
       "couverture": "1.0380",
+      "autonomie": "0.0969",
       "croissance": "0.1945",
       "taux_marge": "-0.0640",
       "taux_primes": "0.2434",
       "pt_primes": "4.1076",
       "pt_cp": "10.8336"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1675"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1655"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1253"
+      }
      }
     }
    ]
@@ -13510,11 +17122,26 @@
       "levier_fin": "4.2140",
       "tms": null,
       "couverture": null,
+      "autonomie": "0.2191",
       "croissance": null,
       "taux_marge": "0.1230",
       "taux_primes": "0.3762",
       "pt_primes": "2.6581",
       "pt_cp": "3.0204"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -13602,11 +17229,40 @@
       "levier_fin": "9.4907",
       "tms": "3.7625",
       "couverture": "1.0333",
+      "autonomie": "0.0942",
       "croissance": "0.2269",
       "taux_marge": "-0.2101",
       "taux_primes": "0.1372",
       "pt_primes": "7.2896",
       "pt_cp": "9.6871"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "a_verifier",
+       "mesure": "1.7632"
+      },
+      "continuite_pt": {
+       "statut": "a_verifier",
+       "mesure": "2.3646"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -13658,11 +17314,34 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": "0.1020",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "8.6944"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1257"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0666"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0000"
+      }
      }
     },
     {
@@ -13726,11 +17405,38 @@
       "levier_fin": "4.8498",
       "tms": null,
       "couverture": null,
+      "autonomie": "0.1049",
       "croissance": null,
       "taux_marge": "-0.0082",
       "taux_primes": "0.2869",
       "pt_primes": "3.4861",
       "pt_cp": "8.0877"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.0810"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.0678"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0703"
+      }
      }
     },
     {
@@ -13778,11 +17484,34 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": "0.0953",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "8.8798"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2077"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1772"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1084"
+      }
      }
     },
     {
@@ -13846,11 +17575,38 @@
       "levier_fin": "3.2146",
       "tms": null,
       "couverture": null,
+      "autonomie": "0.0886",
       "croissance": null,
       "taux_marge": "-0.0538",
       "taux_primes": "0.3641",
       "pt_primes": "2.7463",
       "pt_cp": "12.0311"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2340"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.5047"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0979"
+      }
      }
     },
     {
@@ -13918,11 +17674,38 @@
       "levier_fin": "3.1302",
       "tms": null,
       "couverture": null,
+      "autonomie": "0.0720",
       "croissance": "0.4808",
       "taux_marge": "-0.0828",
       "taux_primes": "0.3695",
       "pt_primes": "2.7063",
       "pt_cp": "15.5345"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.4419"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.4592"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1175"
+      }
      }
     },
     {
@@ -13970,11 +17753,34 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": "0.0651",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "15.5430"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1874"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1877"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1058"
+      }
      }
     },
     {
@@ -14018,11 +17824,34 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": "0.0824",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "12.3822"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.1159"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "-0.1383"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0879"
+      }
      }
     },
     {
@@ -14066,11 +17895,34 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": "0.0808",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "13.4301"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1885"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2038"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1012"
+      }
      }
     },
     {
@@ -14114,11 +17966,34 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": "0.0763",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "13.9922"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2140"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2208"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1000"
+      }
      }
     },
     {
@@ -14162,11 +18037,34 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": "0.0723",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "15.0861"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2144"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2354"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0979"
+      }
      }
     },
     {
@@ -14250,11 +18148,40 @@
       "levier_fin": "4.7249",
       "tms": "1.3126",
       "couverture": "0.9990",
+      "autonomie": "0.0731",
       "croissance": null,
       "taux_marge": "-0.1825",
       "taux_primes": "0.2405",
       "pt_primes": "4.1586",
       "pt_cp": "15.7550"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1898"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1990"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.1006"
+      }
      }
     }
    ]
@@ -14316,11 +18243,24 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "0.8542",
+      "autonomie": "0.1321",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "3.5151"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -14404,11 +18344,40 @@
       "levier_fin": "4.1324",
       "tms": "3.3262",
       "couverture": "0.8998",
+      "autonomie": "0.1555",
       "croissance": null,
       "taux_marge": "-0.2593",
       "taux_primes": "0.5195",
       "pt_primes": "1.9251",
       "pt_cp": "2.8379"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "a_verifier",
+       "mesure": "1.5982"
+      },
+      "continuite_pt": {
+       "statut": "a_verifier",
+       "mesure": "1.2952"
+      },
+      "continuite_cp": {
+       "statut": "a_verifier",
+       "mesure": "1.9625"
+      }
      }
     },
     {
@@ -14496,11 +18465,40 @@
       "levier_fin": "14.3384",
       "tms": "2.3732",
       "couverture": "0.9532",
+      "autonomie": "0.0494",
       "croissance": "0.3146",
       "taux_marge": "-0.0148",
       "taux_primes": "0.1127",
       "pt_primes": "8.8699",
       "pt_cp": "18.1432"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "a_verifier",
+       "mesure": "3.5612"
+      },
+      "continuite_pt": {
+       "statut": "a_verifier",
+       "mesure": "5.0569"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -14584,11 +18582,28 @@
       "levier_fin": "6.2539",
       "tms": "1.4875",
       "couverture": "1.0744",
+      "autonomie": "0.0598",
       "croissance": null,
       "taux_marge": "0.0277",
       "taux_primes": "0.2371",
       "pt_primes": "4.2184",
       "pt_cp": "14.1565"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -14676,11 +18691,40 @@
       "levier_fin": "4.4747",
       "tms": "0.8514",
       "couverture": "1.0400",
+      "autonomie": "0.0459",
       "croissance": "0.8068",
       "taux_marge": "-0.0929",
       "taux_primes": "0.3055",
       "pt_primes": "3.2734",
       "pt_cp": "19.2140"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2928"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.4021"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.2210"
+      }
      }
     }
    ]
@@ -14726,11 +18770,22 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -14778,11 +18833,27 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": "0.8616",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.0707"
+      }
      }
     }
    ]
@@ -14828,11 +18899,22 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -14900,11 +18982,30 @@
       "levier_fin": "10.6295",
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": "0.1246",
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PLAC",
+        "AI"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.0278"
+      }
      }
     },
     {
@@ -14988,11 +19089,28 @@
       "levier_fin": "1.5416",
       "tms": "1.1644",
       "couverture": "0.8475",
+      "autonomie": "0.1788",
       "croissance": null,
       "taux_marge": "0.4120",
       "taux_primes": "0.9047",
       "pt_primes": "1.1054",
       "pt_cp": "4.6634"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.1320"
+      }
      }
     },
     {
@@ -15076,11 +19194,28 @@
       "levier_fin": "1.8798",
       "tms": "1.1174",
       "couverture": "0.9148",
+      "autonomie": "0.1607",
       "croissance": null,
       "taux_marge": "0.3422",
       "taux_primes": "0.7215",
       "pt_primes": "1.3861",
       "pt_cp": "6.1703"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0759"
+      }
      }
     },
     {
@@ -15132,11 +19267,24 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "0.9893",
+      "autonomie": "0.1954",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "3.8369"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -15188,11 +19336,24 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.1028",
+      "autonomie": "0.1816",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "4.2650"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -15244,11 +19405,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.0996",
+      "autonomie": "0.1718",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "4.7256"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2109"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2727"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0078"
+      }
      }
     },
     {
@@ -15300,11 +19486,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.1181",
+      "autonomie": "0.1723",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "4.5793"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2588"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2429"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.1296"
+      }
      }
     },
     {
@@ -15356,11 +19567,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.0623",
+      "autonomie": "0.1619",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "5.0319"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2089"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2375"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0089"
+      }
      }
     },
     {
@@ -15412,11 +19648,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.0896",
+      "autonomie": "0.1539",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "5.2872"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1664"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2028"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0001"
+      }
      }
     }
    ]
@@ -15454,12 +19715,14 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": null,
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
-     }
+     },
+     "controles": {}
     },
     {
      "annee": 2016,
@@ -15498,11 +19761,21 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": "0.1880",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "CP+RN"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -15542,11 +19815,21 @@
       "levier_fin": null,
       "tms": null,
       "couverture": null,
+      "autonomie": "0.0886",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": null
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "CP+RN"
+       ],
+       "depassement": []
+      }
      }
     },
     {
@@ -15598,11 +19881,32 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "0.5987",
+      "autonomie": "0.1372",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "4.1383"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.3244"
+      },
+      "continuite_cp": {
+       "statut": "a_verifier",
+       "mesure": "0.8739"
+      }
      }
     },
     {
@@ -15654,11 +19958,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "0.6784",
+      "autonomie": "0.1458",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "4.5955"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "-0.0493"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1470"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -15710,11 +20039,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "0.7450",
+      "autonomie": "0.1502",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "5.5827"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1501"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2281"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0000"
+      }
      }
     },
     {
@@ -15766,11 +20120,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "0.6199",
+      "autonomie": "0.2748",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "2.4577"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.3286"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2266"
+      },
+      "continuite_cp": {
+       "statut": "a_verifier",
+       "mesure": "1.6016"
+      }
      }
     },
     {
@@ -15822,11 +20201,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.0379",
+      "autonomie": "0.2385",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "2.9823"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2191"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2537"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0003"
+      }
      }
     },
     {
@@ -15878,11 +20282,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "0.9771",
+      "autonomie": "0.1855",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "3.8771"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.3255"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.3750"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0003"
+      }
      }
     },
     {
@@ -15934,11 +20363,36 @@
       "levier_fin": null,
       "tms": null,
       "couverture": "1.0259",
+      "autonomie": "0.1593",
       "croissance": null,
       "taux_marge": null,
       "taux_primes": null,
       "pt_primes": null,
       "pt_cp": "4.7017"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2207"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.2509"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "-0.0001"
+      }
      }
     }
    ]
@@ -16036,6 +20490,10 @@
      "valeur": null,
      "societes": []
     },
+    "autonomie": {
+     "valeur": null,
+     "societes": []
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -16125,6 +20583,10 @@
      "societes": []
     },
     "couverture": {
+     "valeur": null,
+     "societes": []
+    },
+    "autonomie": {
      "valeur": null,
      "societes": []
     },
@@ -16259,6 +20721,13 @@
       4
      ]
     },
+    "autonomie": {
+     "valeur": null,
+     "societes": [
+      1,
+      4
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -16389,6 +20858,13 @@
      ]
     },
     "couverture": {
+     "valeur": null,
+     "societes": [
+      1,
+      4
+     ]
+    },
+    "autonomie": {
      "valeur": null,
      "societes": [
       1,
@@ -16576,6 +21052,12 @@
       11
      ]
     },
+    "autonomie": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -16706,6 +21188,12 @@
      ]
     },
     "couverture": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "autonomie": {
      "valeur": null,
      "societes": [
       1
@@ -16857,6 +21345,12 @@
       11
      ]
     },
+    "autonomie": {
+     "valeur": null,
+     "societes": [
+      11
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": [
@@ -16976,6 +21470,10 @@
      "societes": []
     },
     "couverture": {
+     "valeur": null,
+     "societes": []
+    },
+    "autonomie": {
      "valeur": null,
      "societes": []
     },
@@ -17077,6 +21575,10 @@
      "valeur": null,
      "societes": []
     },
+    "autonomie": {
+     "valeur": null,
+     "societes": []
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -17168,6 +21670,10 @@
      "societes": [
       3
      ]
+    },
+    "autonomie": {
+     "valeur": null,
+     "societes": []
     },
     "croissance": {
      "valeur": null,
@@ -17311,6 +21817,13 @@
       9
      ]
     },
+    "autonomie": {
+     "valeur": null,
+     "societes": [
+      1,
+      9
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -17432,6 +21945,12 @@
      "societes": []
     },
     "couverture": {
+     "valeur": null,
+     "societes": [
+      1
+     ]
+    },
+    "autonomie": {
      "valeur": null,
      "societes": [
       1
@@ -17624,6 +22143,13 @@
       11
      ]
     },
+    "autonomie": {
+     "valeur": null,
+     "societes": [
+      9,
+      11
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": [
@@ -17772,6 +22298,10 @@
       1,
       3
      ]
+    },
+    "autonomie": {
+     "valeur": null,
+     "societes": []
     },
     "croissance": {
      "valeur": null,
@@ -18085,6 +22615,16 @@
       17
      ]
     },
+    "autonomie": {
+     "valeur": "0.1791",
+     "societes": [
+      1,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
     "croissance": {
      "valeur": "0.0454",
      "societes": [
@@ -18278,6 +22818,13 @@
       1,
       3,
       4,
+      8
+     ]
+    },
+    "autonomie": {
+     "valeur": null,
+     "societes": [
+      1,
       8
      ]
     },
@@ -18655,6 +23202,17 @@
       17
      ]
     },
+    "autonomie": {
+     "valeur": "0.1915",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11,
+      17
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": []
@@ -18833,6 +23391,14 @@
      "societes": [
       1,
       3,
+      4,
+      8
+     ]
+    },
+    "autonomie": {
+     "valeur": "0.1828",
+     "societes": [
+      1,
       4,
       8
      ]
@@ -19206,6 +23772,16 @@
       17
      ]
     },
+    "autonomie": {
+     "valeur": "0.1538",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
     "croissance": {
      "valeur": "0.0489",
      "societes": [
@@ -19358,6 +23934,12 @@
      "societes": [
       1,
       3
+     ]
+    },
+    "autonomie": {
+     "valeur": null,
+     "societes": [
+      1
      ]
     },
     "croissance": {
@@ -19701,6 +24283,16 @@
       16
      ]
     },
+    "autonomie": {
+     "valeur": "0.1725",
+     "societes": [
+      1,
+      4,
+      8,
+      16,
+      19
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": [
@@ -19876,6 +24468,14 @@
     },
     "couverture": {
      "valeur": "0.9945",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "autonomie": {
+     "valeur": "0.1658",
      "societes": [
       1,
       4,
@@ -20242,6 +24842,17 @@
       19
      ]
     },
+    "autonomie": {
+     "valeur": "0.1934",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      17,
+      19
+     ]
+    },
     "croissance": {
      "valeur": null,
      "societes": [
@@ -20407,6 +25018,13 @@
      ]
     },
     "couverture": {
+     "valeur": null,
+     "societes": [
+      1,
+      5
+     ]
+    },
+    "autonomie": {
      "valeur": null,
      "societes": [
       1,
@@ -20866,6 +25484,22 @@
       22
      ]
     },
+    "autonomie": {
+     "valeur": "0.2351",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      9,
+      11,
+      12,
+      17,
+      19,
+      22
+     ]
+    },
     "croissance": {
      "valeur": "0.2914",
      "societes": [
@@ -21105,6 +25739,16 @@
       1,
       2,
       3,
+      4,
+      5,
+      8
+     ]
+    },
+    "autonomie": {
+     "valeur": "0.2696",
+     "societes": [
+      1,
+      2,
       4,
       5,
       8
@@ -21564,6 +26208,19 @@
       17
      ]
     },
+    "autonomie": {
+     "valeur": "0.2090",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17,
+      19,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.0976",
      "societes": [
@@ -21737,6 +26394,13 @@
      "societes": [
       1,
       3,
+      5
+     ]
+    },
+    "autonomie": {
+     "valeur": null,
+     "societes": [
+      1,
       5
      ]
     },
@@ -22130,6 +26794,18 @@
       22
      ]
     },
+    "autonomie": {
+     "valeur": "0.1981",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19,
+      22
+     ]
+    },
     "croissance": {
      "valeur": "0.1214",
      "societes": [
@@ -22298,6 +26974,12 @@
      "societes": [
       1,
       3
+     ]
+    },
+    "autonomie": {
+     "valeur": null,
+     "societes": [
+      1
      ]
     },
     "croissance": {
@@ -22708,6 +27390,20 @@
       12
      ]
     },
+    "autonomie": {
+     "valeur": "0.2018",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      12,
+      16,
+      19,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.0473",
      "societes": [
@@ -22916,6 +27612,16 @@
     "couverture": {
      "valeur": "1.1051",
      "societes": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    "autonomie": {
+     "valeur": "0.2606",
+     "societes": [
+      1,
       2,
       3,
       4,
@@ -23335,6 +28041,19 @@
       24
      ]
     },
+    "autonomie": {
+     "valeur": "0.2247",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      12,
+      19,
+      22,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.0859",
      "societes": [
@@ -23512,6 +28231,13 @@
     "couverture": {
      "valeur": null,
      "societes": [
+      4
+     ]
+    },
+    "autonomie": {
+     "valeur": null,
+     "societes": [
+      1,
       4
      ]
     },
@@ -23964,6 +28690,23 @@
       24
      ]
     },
+    "autonomie": {
+     "valeur": "0.1900",
+     "societes": [
+      1,
+      2,
+      5,
+      9,
+      11,
+      12,
+      13,
+      16,
+      17,
+      19,
+      20,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.0315",
      "societes": [
@@ -24164,6 +28907,15 @@
     "couverture": {
      "valeur": "1.0718",
      "societes": [
+      2,
+      3,
+      5
+     ]
+    },
+    "autonomie": {
+     "valeur": "0.2509",
+     "societes": [
+      1,
       2,
       3,
       5
@@ -24690,6 +29442,26 @@
       24
      ]
     },
+    "autonomie": {
+     "valeur": "0.2035",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      21,
+      22,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.1006",
      "societes": [
@@ -24927,6 +29699,17 @@
     "couverture": {
      "valeur": "1.0622",
      "societes": [
+      2,
+      3,
+      4,
+      5,
+      7
+     ]
+    },
+    "autonomie": {
+     "valeur": "0.2402",
+     "societes": [
+      1,
       2,
       3,
       4,
@@ -25499,6 +30282,25 @@
       24
      ]
     },
+    "autonomie": {
+     "valeur": "0.2003",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.1162",
      "societes": [
@@ -25745,6 +30547,17 @@
     "couverture": {
      "valeur": "1.0555",
      "societes": [
+      2,
+      3,
+      4,
+      5,
+      7
+     ]
+    },
+    "autonomie": {
+     "valeur": "0.2436",
+     "societes": [
+      1,
       2,
       3,
       4,
@@ -26283,6 +31096,22 @@
       24
      ]
     },
+    "autonomie": {
+     "valeur": "0.1781",
+     "societes": [
+      1,
+      2,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      22,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.1097",
      "societes": [
@@ -26512,6 +31341,15 @@
     "couverture": {
      "valeur": "1.1531",
      "societes": [
+      2,
+      3,
+      7
+     ]
+    },
+    "autonomie": {
+     "valeur": "0.2294",
+     "societes": [
+      1,
       2,
       3,
       7
@@ -27057,6 +31895,24 @@
       24
      ]
     },
+    "autonomie": {
+     "valeur": "0.1932",
+     "societes": [
+      1,
+      2,
+      5,
+      7,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.0945",
      "societes": [
@@ -27306,6 +32162,16 @@
       2,
       3,
       4,
+      5,
+      7
+     ]
+    },
+    "autonomie": {
+     "valeur": "0.2483",
+     "societes": [
+      1,
+      2,
+      3,
       5,
       7
      ]
@@ -27914,6 +32780,26 @@
       24
      ]
     },
+    "autonomie": {
+     "valeur": "0.1846",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      16,
+      17,
+      19,
+      20,
+      22,
+      24
+     ]
+    },
     "croissance": {
      "valeur": "0.1170",
      "societes": [
@@ -28188,6 +33074,18 @@
       2,
       3,
       4,
+      7,
+      8
+     ]
+    },
+    "autonomie": {
+     "valeur": "0.2313",
+     "societes": [
+      1,
+      2,
+      3,
+      4,
+      5,
       7,
       8
      ]

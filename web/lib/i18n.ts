@@ -166,7 +166,7 @@ const fr = {
     ranking: "Classement {annee}",
     missing: "Ratios non disponibles : un poste nécessaire n'a pas pu être lu (états scannés, en arabe ou au format non standard).",
     noData: "Aucun état financier n'a encore été lu.",
-    shareDescription: "22 ratios d'analyse financière des assureurs tunisiens expliqués simplement, tableau de pilotage, arbre DuPont, écarts et tableau de bord du secteur, à partir des états financiers déposés au CMF.",
+    shareDescription: "23 ratios d'analyse financière des assureurs tunisiens expliqués simplement, tableau de pilotage, arbre DuPont, écarts et tableau de bord du secteur, à partir des états financiers déposés au CMF.",
     howTitle: "Comment lire cette page",
     how: [
       "Chaque année, les assureurs déposent leurs comptes au CMF. On y lit quelques montants clés : primes, sinistres, frais, placements, bénéfice.",
@@ -616,7 +616,7 @@ const ar: Dict = {
     ranking: "الترتيب {annee}",
     missing: "نسب غير متوفرة: تعذرت قراءة بند ضروري (قوائم ممسوحة ضوئيًا أو بالعربية أو بصيغة غير معيارية).",
     noData: "لم تُقرأ بعد أي قوائم مالية.",
-    shareDescription: "22 نسبة للتحليل المالي لشركات التأمين التونسية مشروحة ببساطة، لوحة قيادة، شجرة دوبون، الفوارق ولوحة قيادة القطاع، انطلاقًا من القوائم المالية المودعة لدى هيئة السوق المالية.",
+    shareDescription: "23 نسبة للتحليل المالي لشركات التأمين التونسية مشروحة ببساطة، لوحة قيادة، شجرة دوبون، الفوارق ولوحة قيادة القطاع، انطلاقًا من القوائم المالية المودعة لدى هيئة السوق المالية.",
     howTitle: "كيف تُقرأ هذه الصفحة",
     how: [
       "تودع شركات التأمين حساباتها كل سنة لدى هيئة السوق المالية. نقرأ فيها بعض المبالغ الأساسية: الأقساط، الحوادث، المصاريف، التوظيفات، الربح.",

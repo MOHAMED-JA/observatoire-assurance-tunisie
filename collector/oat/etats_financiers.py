@@ -755,6 +755,10 @@ RATIOS: list[Ratio] = [
           "> 100 %", "prudentiel", Decimal("0.2"), ("AI",)),
     Ratio("couverture", "Taux de couverture des provisions techniques (simplifié)", "نسبة تغطية المدخرات الفنية",
           ("PLAC",), ("PT",), "> 100 %", "prudentiel"),
+    # solvabilité vue du bilan : part des fonds propres (après résultat) dans le total ; pas d'objectif publié
+    Ratio("autonomie", "Autonomie financière (fonds propres après résultat / total du bilan)",
+          "الاستقلالية المالية (الأموال الذاتية بعد النتيجة / مجموع الموازنة)", ("CP", "RN"), ("TA",), None,
+          "prudentiel"),
     # revue d'activité et structure (cours ANAF, séances 6-7) ; CA_1 = primes émises de l'exercice précédent,
     # ajouté par l'export quand les états de l'année N-1 ont été lus
     Ratio("croissance", "Taux de croissance des primes émises", "نسبة نمو الأقساط المصدرة", ("CA",), ("CA_1",), None,

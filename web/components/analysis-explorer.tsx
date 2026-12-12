@@ -1,9 +1,9 @@
 "use client";
 
 import { BarChart3, ChevronDown, CircleCheck, CircleX, ExternalLink, Gauge, GitFork, LayoutGrid, ListOrdered, Scale,
-  ScatterChart, Shield, TrendingUp, Users } from "lucide-react";
+  ScatterChart, Shield, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
-import { DupontTree, GapAnalysis, PilotageBoard, SectorCompare, type Cession } from "./analysis-company";
+import { Coherence, DupontTree, GapAnalysis, PilotageBoard, SectorCompare, type Cession } from "./analysis-company";
 import { ScatterView, SectorDashboard, TechFinView } from "./analysis-market";
 import { CompanyLogo } from "./company-logo";
 import { RatioCard } from "./ratio-card";
@@ -25,11 +25,11 @@ export interface AnalysisCompany { id: number; nom: string; cle: string; logo: s
 
 const na = (v: string | null, locale: Locale) => v ?? getDict(locale).na;
 
-const COMPANY_VIEWS = ["ratios", "pilotage", "dupont", "secteur", "ecarts"] as const;
+const COMPANY_VIEWS = ["ratios", "pilotage", "dupont", "secteur", "ecarts", "controles"] as const;
 const MARKET_VIEWS = ["classement", "tableau", "croissance", "solvabilite", "technique"] as const;
 type CompanyView = (typeof COMPANY_VIEWS)[number];
 type MarketView = (typeof MARKET_VIEWS)[number];
-const COMPANY_ICONS = { ratios: LayoutGrid, pilotage: Gauge, dupont: GitFork, secteur: Users, ecarts: Scale };
+const COMPANY_ICONS = { ratios: LayoutGrid, pilotage: Gauge, dupont: GitFork, secteur: Users, ecarts: Scale, controles: ShieldCheck };
 const MARKET_ICONS = { classement: ListOrdered, tableau: BarChart3, croissance: TrendingUp, solvabilite: Shield, technique: ScatterChart };
 
 export function AnalysisExplorer({ locale, data, companies, cession }: {
@@ -132,6 +132,7 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
             {view === "pilotage" && <PilotageBoard locale={locale} data={data} ex={ex} prev={prev} cid={societe.company_id} cession={cession} />}
             {view === "dupont" && <DupontTree locale={locale} data={data} ex={ex} prev={prev} cid={societe.company_id} cession={cession} />}
             {view === "secteur" && <SectorCompare locale={locale} data={data} ex={ex} prev={prev} cid={societe.company_id} cession={cession} />}
+            {view === "controles" && <Coherence locale={locale} data={data} ex={ex} prev={prev} cid={societe.company_id} cession={cession} />}
             {view === "ecarts" && <GapAnalysis locale={locale} data={data} ex={ex} prev={prev} cid={societe.company_id} cession={cession} />}
           </ViewPanel>
         )}

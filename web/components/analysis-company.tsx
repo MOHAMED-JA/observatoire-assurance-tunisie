@@ -395,3 +395,67 @@ export function GapAnalysis({ locale, data, ex, prev }: CompanyViewProps) {
   );
 }
 
+
+/** Contrôles de cohérence comptable de l'exercice (calculés par le collecteur, jamais corrigés). */
+export function Coherence({ locale, data, ex }: CompanyViewProps) {
+  const d = getDict(locale);
+  const tt = getToolsDict(locale);
+  const c = tt.ctrl;
+  const res = ex.controles ?? {};
+  const rows = (data.controles ?? []).filter((k) => res[k.code]);
+  const warn = rows.filter((k) => res[k.code]!.statut !== "ok").length;
+  const posteName = (p: string) => p.split("+").map((x) => (locale === "ar" ? data.postes[x]?.ar : data.postes[x]?.fr) ?? x).join(" + ");
+  const detail = (code: string, r: NonNullable<AnalysisExercise["controles"]>[string]) => {
+    const v = fmtPctSigned(toNumber(r.mesure) ?? null, locale) ?? d.na;
+    if (code === "bilan") return r.depassement?.length ? t(c.over, { postes: r.depassement.map(posteName).join(", ") }) : t(c.checked, { n: r.postes?.length ?? 0 });
+    if (code === "primes") return t(c.gap, { v });
+    if (code === "continuite_cp") return t(c.gapCp, { v });
+    return t(c.variation, { v });
+  };
+  return (
+    <div className="space-y-4" data-testid="view-controles">
+      <p className="rounded-xl bg-surface-2 px-3 py-2 text-sm text-ink-2">{c.readTime}</p>
+      {rows.length === 0 ? (
+        <p className="text-sm text-ink-2" data-testid="ctrl-none">{c.none}</p>
+      ) : (
+        <>
+          <p className="text-sm font-medium" data-testid="ctrl-summary">{t(c.summary, { ok: rows.length - warn, warn })}</p>
+          <div className="overflow-x-auto">
+            <Table className="min-w-[40rem]" data-testid="ctrl-table">
+              <caption className="sr-only">{c.title} {ex.annee}</caption>
+              <THead>
+                <TR>
+                  <TH scope="col">{c.rule}</TH>
+                  <TH scope="col">{c.result}</TH>
+                  <TH scope="col">{c.detail}</TH>
+                </TR>
+              </THead>
+              <TBody>
+                {rows.map((k) => {
+                  const r = res[k.code]!;
+                  const ok = r.statut === "ok";
+                  return (
+                    <TR key={k.code} data-testid={`ctrl-${k.code}`} data-statut={r.statut}>
+                      <TD>
+                        <span className="font-medium">{locale === "ar" ? k.ar : k.fr}</span>
+                        <span className="mt-0.5 block text-xs text-ink-2">{locale === "ar" ? k.regle_ar : k.regle}</span>
+                      </TD>
+                      <TD>
+                        <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium",
+                          ok ? "bg-good/12 text-good-ink" : "bg-warning/25 text-ink")}>
+                          <span aria-hidden>{ok ? "✓" : "!"}</span>{ok ? c.ok : c.warn}
+                        </span>
+                      </TD>
+                      <TD className="tabular text-sm text-ink-2" data-testid={`ctrl-detail-${k.code}`}>{detail(k.code, r)}</TD>
+                    </TR>
+                  );
+                })}
+              </TBody>
+            </Table>
+          </div>
+        </>
+      )}
+      <p className="text-xs text-ink-2">{c.liquidity}</p>
+    </div>
+  );
+}
