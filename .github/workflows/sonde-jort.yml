@@ -1,12 +1,14 @@
 name: Sonde JORT
 
-# Essai ponctuel : explorer le site du Journal officiel (www.iort.tn) depuis les serveurs de GitHub.
+# Essai ponctuel : explorer le site du Journal officiel (www.iort.tn) depuis les serveurs de GitHub,
+# avec le script versionné collector/scripts/sonde_jort.py (lecture seule).
 on:
   workflow_dispatch:
     inputs:
-      urls:
-        description: "Adresses à lire (séparées par des espaces)"
-        required: true
+      pages:
+        description: "Pages supplémentaires à lire (adresses séparées par des espaces)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -14,18 +16,14 @@ permissions:
 jobs:
   sonde:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
-      - name: Lecture des pages
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests beautifulsoup4
+      - name: Sonde
         env:
-          URLS: ${{ inputs.urls }}
-        run: |
-          UA="ObservatoireAssuranceTN/0.2"
-          for u in $URLS; do
-            echo "===== $u"
-            curl -4 -sS -A "$UA" -c /tmp/jar -b /tmp/jar -o /tmp/p -D /tmp/h -w "HTTP %{http_code}, %{size_download} octets, %{content_type}, %{url_effective}\n" --max-time 60 -L "$u" || true
-            grep -iE '^(location|set-cookie|content-type)' /tmp/h || true
-            if file /tmp/p | grep -q PDF; then file /tmp/p; else iconv -f utf-8 -t utf-8 -c /tmp/p | head -c 15000; echo; fi
-            echo "--- liens"; grep -oiE '(href|src|action)="[^"]*"' /tmp/p | sort -u | head -80
-            rm -f /tmp/p /tmp/h; sleep 10
-          done
+          PAGES: ${{ inputs.pages }}
+        run: python collector/scripts/sonde_jort.py $PAGES
