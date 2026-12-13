@@ -14,6 +14,8 @@ UA = "ObservatoireAssuranceTN/0.2"
 BASE = "https://www.iort.tn"
 s = requests.Session()
 s.headers["User-Agent"] = UA
+# cookie que le JavaScript de la page d'accueil pose avant de rediriger (largeur de la fenêtre)
+s.cookies.set("wbNavigateurLargeur", "1280", domain="www.iort.tn", path="/")
 
 
 def show(r: requests.Response) -> BeautifulSoup:
