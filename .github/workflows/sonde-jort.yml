@@ -1,0 +1,26 @@
+name: Sonde JORT
+
+# Essai ponctuel : le site du Journal officiel (iort.gov.tn) répond-il depuis les serveurs de GitHub ?
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sonde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Résolution DNS et pages d'accueil
+        run: |
+          UA="ObservatoireAssuranceTN/0.2"
+          for h in www.iort.gov.tn iort.gov.tn www.iort.tn; do
+            echo "== $h"; getent hosts "$h" || echo "DNS : non résolu"
+            for s in https http; do
+              curl -sS -A "$UA" -o /tmp/p.html -w "$s : HTTP %{http_code}, %{size_download} octets, %{url_effective}\n" \
+                --max-time 30 -L "$s://$h/" || true
+              [ -s /tmp/p.html ] && grep -oiE '<title>[^<]*' /tmp/p.html | head -1 && grep -oiE 'href="[^"]*(jort|pdf|journal)[^"]*"' /tmp/p.html | head -15
+              rm -f /tmp/p.html; sleep 10
+            done
+          done
