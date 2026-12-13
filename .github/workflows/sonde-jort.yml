@@ -23,9 +23,9 @@ jobs:
           UA="ObservatoireAssuranceTN/0.2"
           for u in $URLS; do
             echo "===== $u"
-            curl -sS -A "$UA" -o /tmp/p -D /tmp/h -w "HTTP %{http_code}, %{size_download} octets, %{content_type}, %{url_effective}\n" --max-time 60 -L "$u" || true
+            curl -sS -A "$UA" -c /tmp/jar -b /tmp/jar -o /tmp/p -D /tmp/h -w "HTTP %{http_code}, %{size_download} octets, %{content_type}, %{url_effective}\n" --max-time 60 -L "$u" || true
             grep -iE '^(location|set-cookie|content-type)' /tmp/h || true
-            if file /tmp/p | grep -q PDF; then file /tmp/p; else iconv -f utf-8 -t utf-8 -c /tmp/p | head -c 6000; echo; fi
+            if file /tmp/p | grep -q PDF; then file /tmp/p; else iconv -f utf-8 -t utf-8 -c /tmp/p | head -c 15000; echo; fi
             echo "--- liens"; grep -oiE '(href|src|action)="[^"]*"' /tmp/p | sort -u | head -80
             rm -f /tmp/p /tmp/h; sleep 10
           done
