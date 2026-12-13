@@ -205,10 +205,74 @@ def test_jort_lf2027_is_a_fixed_finance_law(store: Store, make_client) -> None: 
     calls: list[str] = []
     pc = PeriodicCollector(store, make_client(_handler(calls)), Alerts())
     found, failures = pc._reg_candidates(rg.SID_JORT_LAPRESSE)
-    assert failures == 0 and not calls
+    assert failures == 0 and calls == [rg.PRESSE_SITEMAP]  # plan des articles lu, aucun article de loi de finances
     assert [(c.theme, c.langue) for c in found] == [("lois_finances", "ar")]
     # l'année régie (2027) se lit dans l'intitulé, pas l'année du numéro de loi (2026)
     assert rg.lf_year(found[0].titre) == 2027
+
+
+# DEMO-TEST : plan d'articles, article et textes fictifs
+_SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+<url><loc>https://www.lapresse.tn/2099/12/12/loi-de-finances-2099-telechargez-le-texte-integral/</loc>
+<news:news><news:title><![CDATA[Loi de finances 2099 : téléchargez le texte intégral]]></news:title></news:news></url>
+<url><loc>https://www.lapresse.tn/2099/12/12/meteo/</loc>
+<news:news><news:title><![CDATA[Météo : temps doux]]></news:title></news:news></url>
+<url><loc>https://www.lapresse.tn/2099/12/12/lfc/</loc>
+<news:news><news:title><![CDATA[Loi de finances complémentaire 2099 adoptée]]></news:title></news:news></url>
+</urlset>"""
+_ARTICLE = """<html><body><article><p>Le texte est paru au JORT.</p>
+<a href="/wp-content/uploads/2099/12/Journal-Arabe-1182099.pdf">Télécharger</a>
+<a href="https://www.lapresse.tn/wp-content/uploads/2099/12/Journal-Arabe-1182099.pdf#page=2">PDF</a>
+<a href="https://www.lapresse.tn/wp-content/uploads/2099/12/photo.jpg">Photo</a>
+<a href="https://exemple.org/autre.pdf">Ailleurs</a></article></body></html>"""
+_JORT_TXT = ("الجمعة 2 رجب 1521 – 11 ديسمبر 2098 السنة 241 عدد 118 قانون عدد 22 لسنة 2098 مؤرخ في 10 ديسمبر 2098 "
+             "يتعلق بقانون المالية لسنة 2099.... 2950")
+
+
+def test_presse_sitemap_article_and_jort_check() -> None:
+    arts = rg.parse_presse_sitemap(_SITEMAP)
+    assert [(u.rsplit("/", 2)[-2], y) for u, _, y in arts] == [("loi-de-finances-2099-telechargez-le-texte-integral",
+                                                                 2099)]
+    with pytest.raises(StructureChanged):
+        rg.parse_presse_sitemap("<html><body>erreur</body></html>")
+    found = rg.parse_presse_article(_ARTICLE, arts[0][0], 2099)
+    assert [c.url for c in found] == ["https://www.lapresse.tn/wp-content/uploads/2099/12/Journal-Arabe-1182099.pdf"]
+    assert (found[0].source_id, found[0].theme, found[0].langue, found[0].extra) == (
+        rg.SID_JORT_LAPRESSE, "lois_finances", "ar", {"annee": 2099})
+    assert rg.lf_year(found[0].titre) == 2099
+    assert rg.jort_lf_year(_JORT_TXT) == 2099
+    # cachet de dépôt légal en fin de numéro, sans en-tête lisible
+    assert rg.jort_lf_year("نص " * 400 + "قانون عدد 3 لسنة 2098 مؤرخ في 1 ديسمبر 2098 يتعلق بقانون المالية لسنة 2099"
+                           " تم إيداع هذا العدد من الرائد الرسمي للجمهورية التونسية") == 2099
+    assert rg.jort_lf_year("مشروع قانون المالية لسنة 2099 : قراءة في أهم الإجراءات") is None  # pas un numéro du JORT
+    assert rg.jort_lf_year("السنة 241 عدد 119 أمر حكومي يتعلق بضبط التعريفات") is None  # JORT sans loi de finances
+
+
+def test_presse_lf_collected_only_if_jort(store: Store, make_client,  # type: ignore[no-untyped-def]
+                                          monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(rg, "DOCUMENTS_FIXES", [])
+    calls: list[str] = []
+    texts = iter(["مقال صحفي حول قانون المالية لسنة 2099", _JORT_TXT])
+    monkeypatch.setattr(textes, "extract_pdf", lambda content, use_ocr=False: textes.Extraction(
+        langue="ar", blocs=[textes.Bloc("p", next(texts))]))
+    alerts = Alerts()
+    pc = PeriodicCollector(store, make_client(_handler(calls, presse=True)), alerts)
+    pc.reglementation(max_docs=None, sids=(rg.SID_JORT_LAPRESSE,))
+    assert not store.reg_rows()  # 1er passage : le PDF n'est pas un numéro du JORT, il est écarté
+    pc.reglementation(max_docs=None, sids=(rg.SID_JORT_LAPRESSE,))
+    rows = store.reg_rows()
+    assert [(r["source_id"], r["theme"], r["url"].rsplit("/", 1)[-1]) for r in rows] == [
+        (rg.SID_JORT_LAPRESSE, "lois_finances", "Journal-Arabe-1182099.pdf")]
+    assert any("loi de finances 2099" in m for _, _, m in alerts.items)
+
+
+def test_presse_sitemap_failure_keeps_fixed_copy(store: Store, make_client) -> None:  # type: ignore[no-untyped-def]
+    calls: list[str] = []
+    alerts = Alerts()
+    pc = PeriodicCollector(store, make_client(lambda r: (calls.append(str(r.url)), httpx.Response(503))[1]), alerts)
+    found, failures = pc._reg_candidates(rg.SID_JORT_LAPRESSE)
+    assert failures == 0 and len(found) == 1 and any("plan des articles" in m for _, _, m in alerts.items)
 
 
 def test_article_header_with_amending_law() -> None:
@@ -227,7 +291,7 @@ def test_article_header_with_amending_law() -> None:
 
 # --- collecte, base et export -------------------------------------------------------------------------------------
 
-def _handler(calls: list[str]) -> httpx.MockTransport | object:
+def _handler(calls: list[str], presse: bool = False) -> httpx.MockTransport | object:
     pdfs = {"8.2.2_assurance_incendie.pdf", "Traite_de_Nomination-types_des_agents_d_assurance_AR.pdf"}
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -242,6 +306,14 @@ def _handler(calls: list[str]) -> httpx.MockTransport | object:
         if host == "www.ftusanet.org" and "les-decrets" in httpx.URL(str(request.url)).path:
             name = "ftusa_ar_les-decrets.html" if "/ar/" in path else "ftusa_cadre-institutionnel_les-decrets.html"
             return httpx.Response(200, content=read_bytes(FIX + name), headers={"content-type": "text/html"})
+        if host == "www.lapresse.tn" and path == "/news-sitemap.xml":
+            xml = _SITEMAP if presse else _SITEMAP.split("<url>")[0] + "<url><loc>https://www.lapresse.tn/x/</loc>" \
+                "<news:news><news:title>Météo</news:title></news:news></url></urlset>"
+            return httpx.Response(200, content=xml.encode(), headers={"content-type": "application/xml"})
+        if presse and host == "www.lapresse.tn" and path.endswith("-texte-integral/"):
+            return httpx.Response(200, content=_ARTICLE.encode(), headers={"content-type": "text/html"})
+        if presse and host == "www.lapresse.tn" and path.endswith(".pdf"):
+            return httpx.Response(200, content=b"%PDF-1.4 DEMO-TEST", headers={"content-type": "application/pdf"})
         if host == "jibaya.tn":
             return httpx.Response(200, content=b"[]", headers={"content-type": "application/json"})
         return httpx.Response(404)

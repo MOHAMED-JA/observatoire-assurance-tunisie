@@ -699,6 +699,8 @@ class PeriodicCollector(Collector):
         pages = 0
         fixed = [Candidat(s, url, theme, langue, titre, url) for s, url, langue, theme, titre in rg.DOCUMENTS_FIXES
                  if s == sid]
+        if sid == rg.SID_JORT_LAPRESSE:
+            return fixed + self._presse_lf(), 0
         if fixed:
             return fixed, 0
         if sid == rg.SID_JIBAYA:
@@ -729,6 +731,27 @@ class PeriodicCollector(Collector):
         if pages and failures == pages:
             raise FetchError(sid, "aucune page de rubrique n'a pu être lue")
         return found, failures
+
+    def _presse_lf(self) -> list[Candidat]:
+        """PDF des lois de finances mis en ligne par La Presse (articles des 48 dernières heures). Une page
+        illisible est signalée sans faire échouer la source : la copie déjà enregistrée reste publiée."""
+        rg = reglementation
+        sid = rg.SID_JORT_LAPRESSE
+        try:
+            articles = rg.parse_presse_sitemap(self._fetch(sid, rg.PRESSE_SITEMAP, conditional=False).text("utf-8"))
+        except (FetchError, StructureChanged) as exc:
+            why = exc.reason if isinstance(exc, FetchError) else exc.detail
+            self.alerts.add("info", sid, f"plan des articles récents : {why}")
+            return []
+        found: list[Candidat] = []
+        for url, _titre, annee in articles:
+            try:
+                res = self._fetch(sid, url, conditional=False)
+            except FetchError as exc:
+                self.alerts.add("info", sid, f"article {url} : {exc.reason}")
+                continue
+            found.extend(rg.parse_presse_article(res.text("utf-8"), url, annee))
+        return found
 
     def _reglementation_source(self, sid: str, *, max_docs: int | None, cache_dir: Path | None,
                                recheck_days: int) -> tuple[int, int, str | None]:
@@ -785,11 +808,24 @@ class PeriodicCollector(Collector):
             except Exception as exc:  # PDF corrompu ou non pris en charge : listé avec son lien
                 log.warning("lecture impossible de %s : %s", c.url, exc)
                 ext = textes.Extraction(langue=c.langue, lisible=False, motif="erreur")
+            if "annee" in c.extra and not self._presse_ok(c, ext):
+                continue
             payload = self._reg_payload(c, ext, sha)
             if c.theme == "lois_finances" and payload["contenu"] is not None:
                 payload["contenu"]["lf"] = self._lf_articles(c.url, content)
             changed += store.reg_upsert(**payload)
         return changed, 0, None
+
+    def _presse_ok(self, c: Candidat, ext: textes.Extraction) -> bool:
+        """Un PDF trouvé dans un article de presse n'est gardé que s'il s'agit d'un numéro du JORT contenant la loi
+        de finances annoncée par l'article (et non d'un résumé, d'un projet de loi ou d'un autre texte)."""
+        annee = reglementation.jort_lf_year("\n".join(b.x for b in ext.blocs))
+        if annee == c.extra["annee"]:
+            self.alerts.add("info", c.source_id, f"loi de finances {annee} trouvée dans {c.page_url} "
+                                                 "(JORT, copie non officielle)")
+            return True
+        log.info("PDF écarté (pas un numéro du JORT contenant la loi de finances %s) : %s", c.extra["annee"], c.url)
+        return False
 
     @staticmethod
     def _lf_articles(url: str, content: bytes) -> dict[str, Any]:

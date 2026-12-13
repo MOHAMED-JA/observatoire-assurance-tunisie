@@ -457,6 +457,21 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   l'État de 50 % des primes d'assurance-crédit à l'exportation vers l'Afrique, art. 101 du code des assurances).
 - Quand le ministère des Finances publiera la loi, sa version (source officielle, rang supérieur) remplacera
   d'elle-même cette copie dans la page « Lois de finances et assurance » si elle est au moins aussi complète.
+- **Veille automatique (13/12/2026)** : la loi 2027 n'avait pas été trouvée seule, la collecte ne lisant que le
+  ministère des Finances et jibaya.tn. Deux pistes vérifiées :
+  - JORT : `iort.gov.tn` ne se résout pas, mais `www.iort.tn` répond depuis les serveurs de GitHub (essai
+    ponctuel, workflow retiré ensuite). Sa page d'accueil affiche le dernier numéro (n° 118 du 11/12/2026), mais
+    le site (WebDev) lie chaque session à une adresse IP et contrôle le navigateur : il protège sa navigation
+    contre les outils automatiques. Il n'est donc pas lu.
+  - La Presse : le plan des articles récents `https://www.lapresse.tn/news-sitemap.xml` (48 dernières heures,
+    autorisé par robots.txt, qui interdit seulement la recherche `?s=`) est lu à chaque collecte (2 fois par
+    jour). Un article dont le titre annonce une loi de finances (`lf_year`, lois complémentaires exclues) est
+    ouvert (5 au plus), et les PDF qu'il met en ligne (`wp-content/uploads`) sont téléchargés. Un PDF n'est gardé
+    que s'il s'agit d'un numéro du JORT (en-tête « السنة … عدد … » ou cachet de dépôt légal de la dernière page,
+    le titre de la première page étant une image) contenant « قانون عدد … مؤرخ في … يتعلق بقانون المالية لسنة
+    AAAA » de l'année annoncée (`jort_lf_year`). Une alerte d'information signale la loi trouvée. Vérifié sur le
+    vrai site avec une base vide : les articles du 11/12 et du 12/12/2026 sont lus, le JORT n° 118 est reconnu,
+    téléchargé et découpé. La loi 2027 aurait donc été trouvée seule dès le 12/12 au matin.
 
 ### Découpage en articles, assurance et comparaison (12/12/2026)
 
@@ -767,6 +782,9 @@ table `FORMER_NAMES` (`collector/oat/referentiel.py`) et journalisé dans `audit
 ## S13 — JORT
 
 - `www.iort.gov.tn` : nom de domaine non résolu depuis l'environnement. Pour la veille réglementaire, on passe par les pages réglementaires de la CGA et de la FTUSA. Le JORT sera revu en phase 3.
+- 13/12/2026 : `www.iort.tn` répond depuis GitHub mais bloque la navigation automatisée (session liée à l'adresse
+  IP, contrôle du navigateur) : non lu. Les lois de finances parues au JORT sont repérées par la veille de La
+  Presse (voir « Loi de finances 2027 » plus haut).
 
 ## Parc automobile (ministère du Transport)
 

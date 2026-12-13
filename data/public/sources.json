@@ -1674,9 +1674,9 @@
  },
  {
   "id": "jort_lapresse",
-  "nom": "JORT n° 118 du 11/12/2026 : loi de finances 2027 (copie mise en ligne par La Presse)",
-  "url": "https://www.lapresse.tn/wp-content/uploads/2026/12/Journal-Arabe-1182026.pdf",
-  "frequence": "hebdomadaire",
+  "nom": "JORT : lois de finances mises en ligne par La Presse (copie non officielle)",
+  "url": "https://www.lapresse.tn/news-sitemap.xml",
+  "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
   "derniere_verification": "2026-12-13T13:19:54Z",

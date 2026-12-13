@@ -108,6 +108,62 @@ DOCUMENTS_FIXES: list[tuple[str, str, str, str, str]] = [
      "lois_finances", "قانون المالية لسنة 2027 (القانون عدد 22 لسنة 2026، الرائد الرسمي عدد 118)"),
 ]
 
+# La Presse (lapresse.tn) : le plan des articles récents (« news-sitemap », 48 dernières heures, autorisé par
+# robots.txt) est lu à chaque passage. Un article dont le titre annonce une loi de finances est ouvert, et les PDF
+# qu'il met en ligne sont retenus. Un PDF n'est gardé que s'il s'agit bien d'un numéro du JORT contenant la loi de
+# finances annoncée (`jort_lf_year`) : copie non officielle, remplacée par la version du ministère des Finances dès
+# sa publication. Le site du JORT (iort.tn) n'est pas lu : il bloque la navigation automatisée.
+PRESSE_SITEMAP = "https://www.lapresse.tn/news-sitemap.xml"
+PRESSE_MAX_ARTICLES = 5
+_PRESSE_HOSTS = ("www.lapresse.tn", "lapresse.tn")
+# Marques d'un numéro du JORT dans le texte (le titre de la première page est une image) : l'en-tête « السنة 169
+# … عدد 118 » au début, ou le cachet de dépôt légal de la dernière page.
+_JORT_HEAD = re.compile(r"السن[ـ]*ة\s+\d{2,3}\s+(?:.{0,200}?\s)?ع[ـ]*دد\s+\d{1,3}\b", re.S)
+_JORT_DEPOT = re.compile(r"هذا\s+العدد\s+من\s+الرائد\s+الرسمي\s+للجمهورية\s+التونسية")
+_JORT_LF = re.compile(r"قانون\s+عدد\s+\d+\s+لسنة\s+20\d\d\s+مؤرخ\s+في\s+.{0,40}?يتعلق\s+بقانون\s+المالية"
+                      r"\s+لسنة\s+(20\d\d)", re.S)
+
+
+def parse_presse_sitemap(xml: str) -> list[tuple[str, str, int]]:
+    """Articles récents de La Presse qui annoncent une loi de finances : (adresse, titre, année de la loi)."""
+    soup = BeautifulSoup(xml, "xml")
+    urls = soup.find_all("url")
+    if not urls:
+        raise StructureChanged(SID_JORT_LAPRESSE, "plan des articles récents vide ou illisible")
+    out: list[tuple[str, str, int]] = []
+    for u in urls:
+        loc, title = _text(u.find("loc")), _text(u.find("title"))
+        y = lf_year(title)
+        if loc and y is not None:
+            out.append((loc, title, y))
+    return out[:PRESSE_MAX_ARTICLES]
+
+
+def parse_presse_article(html: str, page_url: str, annee: int) -> list[Candidat]:
+    """PDF mis en ligne par un article de La Presse (dossier « wp-content/uploads » du journal)."""
+    soup = BeautifulSoup(html, "lxml")
+    seen: dict[str, Candidat] = {}
+    for a in soup.select("a[href]"):
+        url = urljoin(page_url, str(a["href"])).split("#")[0]
+        parts = urlsplit(url)
+        if parts.hostname in _PRESSE_HOSTS and "/wp-content/uploads/" in parts.path \
+                and parts.path.lower().endswith(".pdf"):
+            seen.setdefault(url, Candidat(SID_JORT_LAPRESSE, page_url, "lois_finances", "ar",
+                                          f"قانون المالية لسنة {annee} (الرائد الرسمي، نسخة نشرتها جريدة لابراس)",
+                                          url, extra={"annee": annee}))
+    return list(seen.values())
+
+
+def jort_lf_year(text: str) -> int | None:
+    """Année de la loi de finances publiée dans un numéro du JORT (édition arabe), d'après son texte ; None si ce
+    n'est pas un numéro du JORT ou s'il ne contient pas de loi de finances (« قانون عدد 22 لسنة 2026 مؤرخ في …
+    يتعلق بقانون المالية لسنة 2027 »)."""
+    if not (_JORT_HEAD.search(text[:600]) or _JORT_DEPOT.search(text)):
+        return None
+    m = _JORT_LF.search(text)
+    return int(m.group(1)) if m else None
+
+
 # jibaya.tn (WordPress) : recherche des documents ; le code le plus récent est choisi d'après l'année du titre.
 JIBAYA_SEARCHES: list[tuple[str, str]] = [
     ("Code de l'IRPP et IS", "fiscalite"),
