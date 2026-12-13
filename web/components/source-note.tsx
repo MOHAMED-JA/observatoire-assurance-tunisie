@@ -24,6 +24,7 @@ export const SOURCE_LABELS: Record<string, { fr: string; ar: string }> = {
   finances_lois: { fr: "Ministère des Finances, lois de finances", ar: "وزارة المالية، قوانين المالية" },
   transport_reglementation: { fr: "Ministère du Transport", ar: "وزارة النقل" },
   bna_documents: { fr: "BNA (copie non officielle)", ar: "البنك الوطني الفلاحي (نسخة غير رسمية)" },
+  jort_lapresse: { fr: "JORT n° 118 du 11/12/2026, copie mise en ligne par La Presse", ar: "الرائد الرسمي عدد 118 بتاريخ 11/12/2026، نسخة نشرتها جريدة لابراس" },
   ftusa_rapport: { fr: "FTUSA", ar: "الجامعة التونسية لشركات التأمين" },
   ftusa_secteur: { fr: "FTUSA, rapport annuel", ar: "الجامعة التونسية لشركات التأمين، التقرير السنوي" },
   acaps_maroc: { fr: "ACAPS (Maroc)", ar: "هيئة مراقبة التأمينات والاحتياط الاجتماعي (المغرب)" },

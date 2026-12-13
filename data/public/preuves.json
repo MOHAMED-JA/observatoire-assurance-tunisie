@@ -7429,6 +7429,13 @@
    "statut": "en_attente"
   },
   {
+   "url": "https://www.lapresse.tn/wp-content/uploads/2026/12/Journal-Arabe-1182026.pdf",
+   "sha256": "df50f37f78b3e9a48a18fbfa84e1594c964f8a3b4dfca83372d7d4f372f04080",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
    "sha256": "87ef69844f9e9b1b599f252a92d00195514096a336e41ac56f343fcd58192e53",
    "archive": null,
@@ -7447,6 +7454,6 @@
   "archive": 9,
   "existant": 60,
   "echec": 3,
-  "en_attente": 991
+  "en_attente": 992
  }
 }

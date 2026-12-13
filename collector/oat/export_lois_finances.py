@@ -14,6 +14,11 @@ from oat.db import Store
 from oat.sources import reglementation as rg
 
 
+def _rank(source_id: str) -> int:
+    from oat.export_reglementation import SOURCE_RANK
+    return SOURCE_RANK.get(source_id, 9)
+
+
 def _slugs(reglementation: dict[str, Any]) -> dict[str, str]:
     """Adresse d'un document -> identifiant de sa page dans la rubrique réglementation."""
     out: dict[str, str] = {}
@@ -40,8 +45,11 @@ def build_lois_finances(store: Store, reglementation: dict[str, Any], now: datet
         if annee is None or not arts:
             continue
         cur = by_year.get(annee)
-        if cur is not None and len(cur["articles"]) >= len(arts):
-            continue  # même loi dans une autre langue ou une autre source : la version la plus complète
+        # même loi dans une autre langue ou une autre source : la version la plus complète, et à égalité la
+        # source la mieux classée (le ministère des Finances avant une copie du JORT mise en ligne par un journal)
+        if cur is not None and ((len(cur["articles"]), -_rank(cur["source_id"]))
+                                >= (len(arts), -_rank(row["source_id"]))):
+            continue
         by_year[annee] = {
             "annee": annee, "titre": row["titre"], "langue": row["langue"], "url": row["url"],
             "source_id": row["source_id"], "slug": slugs.get(str(row["url"])), "pages": row["pages"],

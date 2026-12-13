@@ -201,6 +201,16 @@ def test_fixed_document_is_a_candidate_without_rubric_page(store: Store, make_cl
     assert textes.detect_code(found[0].titre) == "obligations_contrats"
 
 
+def test_jort_lf2027_is_a_fixed_finance_law(store: Store, make_client) -> None:  # type: ignore[no-untyped-def]
+    calls: list[str] = []
+    pc = PeriodicCollector(store, make_client(_handler(calls)), Alerts())
+    found, failures = pc._reg_candidates(rg.SID_JORT_LAPRESSE)
+    assert failures == 0 and not calls
+    assert [(c.theme, c.langue) for c in found] == [("lois_finances", "ar")]
+    # l'année régie (2027) se lit dans l'intitulé, pas l'année du numéro de loi (2026)
+    assert rg.lf_year(found[0].titre) == 2027
+
+
 def test_article_header_with_amending_law() -> None:
     lines = ["Article 14 - Le navire est meuble.",  # DEMO-TEST
              "Article 15 (Modifié par la loi n° 2004-3 du 20 janvier 2004).- Celui qui construit un navire.",
@@ -246,7 +256,7 @@ def test_collect_dedup_and_export(store: Store, make_client, tmp_path: Path,  # 
     alerts = Alerts()
     pc = PeriodicCollector(store, make_client(_handler(calls)), alerts)
     outs = pc.reglementation(max_docs=None)
-    assert [o.statut for o in outs] == ["succes", "succes"] + ["rien_de_neuf"] * 4
+    assert [o.statut for o in outs] == ["succes", "succes"] + ["rien_de_neuf"] * 5
     rows = store.reg_rows()
     by_url = {r["url"]: r for r in rows}
     inc = by_url["https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.2_assurance_incendie.pdf"]

@@ -1,5 +1,5 @@
 {
- "date_export": "2026-12-13T07:13:37+00:00",
+ "date_export": "2026-12-13T13:25:19+00:00",
  "themes": {
   "code_assurances": {
    "fr": "Code des assurances",
@@ -1540,6 +1540,117 @@
      ],
      "date_collecte": "2026-12-10T23:39:26Z",
      "fichier": "textes/code-obligations-contrats.fr.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "loi-2026-22",
+   "cle": "loi:2026:22",
+   "type": "loi",
+   "numero": 22,
+   "annee": 2026,
+   "date": null,
+   "code": null,
+   "theme": "lois_finances",
+   "titres": {
+    "ar": "قانون المالية لسنة 2027 (القانون عدد 22 لسنة 2026، الرائد الرسمي عدد 118)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jort_lapresse",
+     "url": "https://www.lapresse.tn/wp-content/uploads/2026/12/Journal-Arabe-1182026.pdf",
+     "page": "https://www.lapresse.tn/wp-content/uploads/2026/12/Journal-Arabe-1182026.pdf",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 160,
+     "nb_articles": 59,
+     "nb_caracteres": 71834,
+     "version": {
+      "annee": 2025,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1988,
+       "numero": 62
+      },
+      {
+       "type": "loi",
+       "annee": 1994,
+       "numero": 90
+      },
+      {
+       "type": "loi",
+       "annee": 2000,
+       "numero": 98
+      },
+      {
+       "type": "loi",
+       "annee": 2001,
+       "numero": 123
+      },
+      {
+       "type": "loi",
+       "annee": 2010,
+       "numero": 15
+      },
+      {
+       "type": "loi",
+       "annee": 2011,
+       "numero": 7
+      },
+      {
+       "type": "loi",
+       "annee": 2016,
+       "numero": 71
+      },
+      {
+       "type": "loi",
+       "annee": 2018,
+       "numero": 52
+      },
+      {
+       "type": "loi",
+       "annee": 2019,
+       "numero": 47
+      },
+      {
+       "type": "decret",
+       "annee": 2020,
+       "numero": 162
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2022,
+       "numero": 70
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2022,
+       "numero": 79
+      },
+      {
+       "type": "loi",
+       "annee": 2023,
+       "numero": 13
+      },
+      {
+       "type": "loi",
+       "annee": 2024,
+       "numero": 48
+      },
+      {
+       "type": "loi",
+       "annee": 2025,
+       "numero": 17
+      }
+     ],
+     "date_collecte": "2026-12-13T13:19:54Z",
+     "fichier": "textes/loi-2026-22.ar.json"
     }
    },
    "doublons": []

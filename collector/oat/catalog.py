@@ -95,6 +95,11 @@ SOURCES: list[SourceDef] = [
               "http://www.bna.tn/documents/Code_des_obligations_et_des_contrats.pdf", "pdf", "hebdomadaire",
               "Édition du ministère de la Justice (réorganisation, loi n° 2005-87) mise en ligne par la BNA ; "
               "copie non officielle, seul le JORT fait foi."),
+    SourceDef("jort_lapresse", "JORT n° 118 du 11/12/2026 : loi de finances 2027 (copie mise en ligne par La Presse)",
+              "https://www.lapresse.tn/wp-content/uploads/2026/12/Journal-Arabe-1182026.pdf", "pdf", "hebdomadaire",
+              "Édition arabe du Journal officiel (loi n° 2026-22 du 10 décembre 2026) mise en ligne par le journal "
+              "La Presse ; copie non officielle, seul le JORT fait foi. Remplacée par la version du ministère des "
+              "Finances dès sa publication."),
     SourceDef("ftusa_rapport", "FTUSA : rapport annuel du marché",
               "https://www.ftusanet.org/rapports-annuels/", "pdf", "annuelle"),
 ]

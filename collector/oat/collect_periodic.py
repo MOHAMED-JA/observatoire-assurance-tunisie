@@ -682,7 +682,8 @@ class PeriodicCollector(Collector):
         `cache_dir` : dossier de PDF déjà téléchargés (nom de fichier = dernier segment de l'adresse)."""
         rg = reglementation
         outs: list[SourceOutcome] = []
-        for sid in sids or (rg.SID_CGA, rg.SID_FTUSA, rg.SID_JIBAYA, rg.SID_TRANSPORT, rg.SID_BNA, rg.SID_FINANCES):
+        for sid in sids or (rg.SID_CGA, rg.SID_FTUSA, rg.SID_JIBAYA, rg.SID_TRANSPORT, rg.SID_BNA, rg.SID_FINANCES,
+                            rg.SID_JORT_LAPRESSE):
             job = partial(self._reg_job, sid, max_docs=max_docs, cache_dir=cache_dir, recheck_days=recheck_days)
             outs.append(self._run(sid, job))
         return outs

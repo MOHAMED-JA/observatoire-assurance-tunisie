@@ -23,6 +23,7 @@ SID_FTUSA = "ftusa_reglementation"
 SID_JIBAYA = "jibaya_codes"
 SID_TRANSPORT = "transport_reglementation"
 SID_BNA = "bna_documents"
+SID_JORT_LAPRESSE = "jort_lapresse"
 SID_FINANCES = "finances_lois"
 
 CGA_BASE = "https://www.cga.gov.tn/"
@@ -100,6 +101,11 @@ RUBRIQUES: list[Rubrique] = [
 DOCUMENTS_FIXES: list[tuple[str, str, str, str, str]] = [
     (SID_BNA, "http://www.bna.tn/documents/Code_des_obligations_et_des_contrats.pdf", "fr", "droit_civil",
      "Code des obligations et des contrats"),
+    # JORT n° 118 du 11/12/2026 (édition arabe) : loi n° 2026-22 du 10/12/2026, loi de finances 2027. Copie
+    # intégrale mise en ligne par La Presse (signalée par l'auteur du projet le 13/12/2026) tant que le
+    # ministère des Finances et jibaya.tn ne la publient pas ; seul le JORT fait foi.
+    (SID_JORT_LAPRESSE, "https://www.lapresse.tn/wp-content/uploads/2026/12/Journal-Arabe-1182026.pdf", "ar",
+     "lois_finances", "قانون المالية لسنة 2027 (القانون عدد 22 لسنة 2026، الرائد الرسمي عدد 118)"),
 ]
 
 # jibaya.tn (WordPress) : recherche des documents ; le code le plus récent est choisi d'après l'année du titre.

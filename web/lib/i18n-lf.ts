@@ -3,7 +3,7 @@ import type { Locale } from "./format";
 
 const fr = {
   title: "Lois de finances et assurance",
-  intro: "Les lois de finances publiées par le ministère des Finances, découpées article par article : celles qui touchent l'assurance, et ce qui change d'une loi à la suivante.",
+  intro: "Les lois de finances publiées au Journal officiel (JORT) et par le ministère des Finances, découpées article par article : celles qui touchent l'assurance, et ce qui change d'une loi à la suivante.",
   shareDescription: "Articles des lois de finances tunisiennes qui touchent l'assurance, et comparaison article par article d'une loi à l'autre.",
   link: "Lois de finances : articles qui touchent l'assurance",
   linkSub: "Découpage article par article et comparaison d'une loi à la suivante.",
@@ -16,6 +16,8 @@ const fr = {
   arabicOnly: "Texte officiel publié en arabe par le ministère des Finances, reproduit tel qu'il a été extrait du PDF.",
   readFull: "Lire la loi entière",
   pdf: "PDF officiel",
+  pressPdf: "PDF du JORT (copie La Presse)",
+  pressNote: "Texte publié en arabe au JORT, copie mise en ligne par La Presse en attendant la version du ministère des Finances (seul le JORT fait foi), reproduit tel qu'il a été extrait du PDF.",
   assuranceTitle: "Articles qui touchent l'assurance",
   assuranceSub: "Un article est retenu s'il contient une expression précise : « شركات التأمين » (sociétés d'assurance), « إعادة التأمين » (réassurance), « التأمين التكافلي » (takaful), fonds de garantie des victimes des accidents de la circulation… Le mot « تأمين » seul ne suffit pas : il veut aussi dire « garantir », par exemple l'approvisionnement.",
   noneForLaw: "Aucun article de cette loi ne contient d'expression liée à l'assurance.",
@@ -53,13 +55,13 @@ const fr = {
   dropped: "Articles de la loi {b} sans équivalent dans la loi {a} ({n})",
   droppedSub: "Mesures de la loi précédente qu'aucun article de la loi suivante ne reprend ni ne modifie de nouveau, d'après le rapprochement automatique. Beaucoup sont des mesures ponctuelles, prévues pour une seule année.",
   method: "Méthode",
-  methodText: "Le texte est lu dans le PDF officiel. Un article commence par « الفصل N » en début de ligne, les numéros se suivant ; les mentions « الفصل N من … » au fil du texte sont des renvois. La loi s'arrête à la formule de signature (« تونس في … ») : l'arrêté de répartition des crédits et les tableaux annexés n'en font pas partie. Seuils : texte presque identique à partir de {p} % de mots communs, voisin à partir de {v} %.",
+  methodText: "Le texte est lu dans le PDF de la loi. Un article commence par « الفصل N » en début de ligne, les numéros se suivant ; les mentions « الفصل N من … » au fil du texte sont des renvois. La loi s'arrête à la formule de signature (« تونس في … ») : l'arrêté de répartition des crédits et les tableaux annexés n'en font pas partie. Seuils : texte presque identique à partir de {p} % de mots communs, voisin à partir de {v} %.",
   categoriesLabel: "Thèmes",
 };
 
 const ar: typeof fr = {
   title: "قوانين المالية والتأمين",
-  intro: "قوانين المالية التي تنشرها وزارة المالية، مقسمة فصلا فصلا: الفصول التي تهم التأمين، وما يتغير من قانون إلى الذي يليه.",
+  intro: "قوانين المالية المنشورة بالرائد الرسمي وعلى موقع وزارة المالية، مقسمة فصلا فصلا: الفصول التي تهم التأمين، وما يتغير من قانون إلى الذي يليه.",
   shareDescription: "فصول قوانين المالية التونسية التي تهم التأمين، ومقارنة فصلا بفصل بين قانون وآخر.",
   link: "قوانين المالية: الفصول التي تهم التأمين",
   linkSub: "تقسيم فصلا بفصل ومقارنة بين قانون والقانون الذي يليه.",
@@ -72,6 +74,8 @@ const ar: typeof fr = {
   arabicOnly: "النص الرسمي كما نشرته وزارة المالية باللغة العربية، كما استخرج من ملف PDF.",
   readFull: "قراءة القانون كاملا",
   pdf: "ملف PDF الرسمي",
+  pressPdf: "ملف الرائد الرسمي (نسخة لابراس)",
+  pressNote: "النص كما نشر بالرائد الرسمي، في نسخة وضعتها جريدة لابراس على الخط في انتظار نسخة وزارة المالية (والعبرة بالرائد الرسمي)، كما استخرج من ملف PDF.",
   assuranceTitle: "الفصول التي تهم التأمين",
   assuranceSub: "يعتمد الفصل إذا تضمن عبارة دقيقة: «شركات التأمين»، «إعادة التأمين»، «التأمين التكافلي»، صندوق ضمان ضحايا حوادث المرور… كلمة «تأمين» وحدها لا تكفي لأنها تعني أيضا الضمان، مثل تأمين التزويد.",
   noneForLaw: "لا يتضمن أي فصل من هذا القانون عبارة تتعلق بالتأمين.",
@@ -109,7 +113,7 @@ const ar: typeof fr = {
   dropped: "فصول قانون {b} دون مقابل في قانون {a} ({n})",
   droppedSub: "إجراءات القانون السابق التي لا يعيدها أو ينقحها أي فصل من القانون الموالي حسب المقارنة الآلية. كثير منها إجراءات ظرفية لسنة واحدة.",
   method: "المنهجية",
-  methodText: "يقرأ النص من ملف PDF الرسمي. يبدأ الفصل بعبارة «الفصل N» في بداية السطر مع تتابع الأرقام؛ أما عبارة «الفصل N من …» داخل النص فهي إحالة. ينتهي القانون عند صيغة الختم («تونس في …»): قرار توزيع الاعتمادات والجداول الملحقة ليست جزءا منه. العتبات: نص شبه مطابق ابتداء من {p}% من الكلمات المشتركة، وقريب ابتداء من {v}%.",
+  methodText: "يقرأ النص من ملف PDF الخاص بالقانون. يبدأ الفصل بعبارة «الفصل N» في بداية السطر مع تتابع الأرقام؛ أما عبارة «الفصل N من …» داخل النص فهي إحالة. ينتهي القانون عند صيغة الختم («تونس في …»): قرار توزيع الاعتمادات والجداول الملحقة ليست جزءا منه. العتبات: نص شبه مطابق ابتداء من {p}% من الكلمات المشتركة، وقريب ابتداء من {v}%.",
   categoriesLabel: "المواضيع",
 };
 

@@ -1673,6 +1673,25 @@
   ]
  },
  {
+  "id": "jort_lapresse",
+  "nom": "JORT n° 118 du 11/12/2026 : loi de finances 2027 (copie mise en ligne par La Presse)",
+  "url": "https://www.lapresse.tn/wp-content/uploads/2026/12/Journal-Arabe-1182026.pdf",
+  "frequence": "hebdomadaire",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-13T13:19:54Z",
+  "dernier_succes": "2026-12-13T13:19:54Z",
+  "derniere_publication": null,
+  "message": null,
+  "historique": [
+   [
+    "2026-12-13T13:19:47Z",
+    "succes",
+    1
+   ]
+  ]
+ },
+ {
   "id": "rapports_texte",
   "nom": "CGA et FTUSA : texte intégral des rapports annuels du secteur (recherche, synthèse)",
   "url": "https://www.cga.gov.tn/index.php?id=96&L=0",

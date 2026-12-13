@@ -440,6 +440,23 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   même règle des deux années). La loi de finances 2027 n'y était pas encore le 12/12/2026.
 - Non utilisables depuis l'environnement de vérification : arp.tn (projet de loi de finances, connexion
   refusée par le réseau) et iort.gov.tn (JORT, nom de domaine non résolu, voir S13).
+- **Loi de finances 2027 (13/12/2026)** : signalée par l'auteur du projet via l'article de La Presse du
+  12/12/2026 « Loi de finances 2027 : téléchargez le texte intégral »
+  (`https://www.lapresse.tn/2026/12/12/loi-de-finances-2027-telechargez-le-texte-integral/`). Le 13/12/2026, ni
+  le ministère des Finances (pages FR et AR « Loi de finances ») ni jibaya.tn ne la publiaient encore. Le PDF
+  lié par l'article (`wp-content/uploads/2026/12/Journal-Arabe-1182026.pdf`, 2,4 Mo, 160 pages, SHA-256
+  `df50f37f…f04080`) est l'édition arabe du JORT n° 118 du 11 décembre 2026 : « قانون عدد 22 لسنة 2026 مؤرخ في
+  10 ديسمبر 2026 يتعلق بقانون المالية لسنة 2027 » (p. 2950), suivi de l'arrêté de la ministre des Finances
+  répartissant les crédits (p. 3050). Source `jort_lapresse`, document fixe, thème « Lois de finances » ;
+  copie non officielle, seul le JORT fait foi.
+- Lecture : 100 articles (1 à 100, sans trou ; l'article 100 s'arrête à la formule de promulgation, avant
+  l'arrêté), comme annoncé par l'article de presse. Assurance : 3 articles — 34 (ressources du fonds créé par
+  l'article 36 de la loi n° 2000-98, cotisations des entreprises d'assurance et des assurés, renvoi à
+  l'article 43 du code des assurances), 35 (délai de trois ans pour la demande d'indemnisation au compte de
+  garantie des victimes des accidents de la circulation, loi n° 2024-48, art. 18), 45 (prise en charge par
+  l'État de 50 % des primes d'assurance-crédit à l'exportation vers l'Afrique, art. 101 du code des assurances).
+- Quand le ministère des Finances publiera la loi, sa version (source officielle, rang supérieur) remplacera
+  d'elle-même cette copie dans la page « Lois de finances et assurance » si elle est au moins aussi complète.
 
 ### Découpage en articles, assurance et comparaison (12/12/2026)
 

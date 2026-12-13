@@ -103,3 +103,16 @@ def test_export_lois_finances(store: Store, tmp_path: Path) -> None:
     assert comp["recente"] == 2099 and comp["precedente"] == 2098
     assert [x["statut"] for x in comp["lignes"]][:2] == ["proche", "proche"]
     assert set(data["categories"]) >= {"entreprises", "reassurance", "takaful", "auto"}
+
+
+def test_official_version_preferred_over_press_copy(store: Store) -> None:
+    """Même loi (DEMO-TEST) lue dans une copie du JORT mise en ligne par un journal puis chez le ministère : à
+    nombre d'articles égal, la version du ministère est retenue, quel que soit l'ordre de lecture."""
+    arts = [a.as_json() for a in lf.split_articles(LINES_2026)]
+    for sid, url in ((rg.SID_JORT_LAPRESSE, "https://www.lapresse.tn/demo/JORT.pdf"),
+                     (rg.SID_FINANCES, "https://www.finances.gov.tn/demo/LF2099.pdf")):
+        store.reg_upsert(url=url, titre="قانون المالية لسنة 2099", sha256=sid, source_id=sid, page_url=url,
+                         theme="lois_finances", langue="ar", date_source=None, pages=3, lisible=True, motif=None,
+                         contenu={"blocs": [], "modificatifs": [], "lf": {"version": lf.LF_VERSION, "articles": arts}})
+    data = build_lois_finances(store, {"documents": []})
+    assert [(x["annee"], x["source_id"]) for x in data["lois"]] == [(2099, rg.SID_FINANCES)]

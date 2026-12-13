@@ -678,6 +678,10 @@ test("lois de finances : articles qui touchent l'assurance et comparaison articl
     await expect(page.getByTestId(`lf-art-${recente!.annee}-${insured[0]!.n}`).locator("p[lang=ar]").first()).toHaveAttribute("dir", "rtl");
   }
   if (recente!.slug) await expect(page.getByTestId("lf-reader-link")).toHaveAttribute("href", `/fr/reglementation/${recente!.slug}/`);
+  // une copie de presse n'est jamais présentée comme le texte du ministère (seul le JORT fait foi)
+  if ((recente as { source_id?: string }).source_id === "jort_lapresse")
+    await expect(page.getByTestId("lf-source-note")).toContainText("seul le JORT fait foi");
+  else await expect(page.getByTestId("lf-source-note")).toContainText("ministère des Finances");
   const c = lfData.comparaison;
   if (c) {
     await expect(page.getByTestId("lf-compare-list").locator(":scope > li")).toHaveCount(c.lignes.length);

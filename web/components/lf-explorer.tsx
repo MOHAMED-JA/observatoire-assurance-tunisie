@@ -227,9 +227,9 @@ export function LfExplorer({ data, locale }: { data: LoisFinances; locale: Local
             </Link>
           )}
           <a href={loi.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-accent hover:underline">
-            <FileText size={15} aria-hidden />{L.pdf}
+            <FileText size={15} aria-hidden />{loi.source_id === "jort_lapresse" ? L.pressPdf : L.pdf}
           </a>
-          <span className="text-xs text-ink-2">{L.arabicOnly}</span>
+          <span className="text-xs text-ink-2" data-testid="lf-source-note">{loi.source_id === "jort_lapresse" ? L.pressNote : L.arabicOnly}</span>
         </p>
         <InsuranceArticles data={data} loi={loi} locale={locale} />
       </section>
