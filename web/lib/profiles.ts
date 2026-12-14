@@ -68,6 +68,46 @@ export function companyProfiles(years: BranchYear[], annee: number): CompanyProf
   return out.sort((a, b) => b.total - a.total);
 }
 
+/** Compagnie multibranche et sa filiale vie (identifiants des fiches). Lien documenté par les sociétés elles-mêmes :
+ * GAT Vie se présente comme « compagnie d'assurance vie de GAT Assurances » (gatvie.com.tn), COMAR place « HAYETT
+ * Assurances » dans le menu de son groupe (comar.tn), Maghrebia et Maghrebia Vie, Lloyd et Lloyd Vie partagent un même
+ * site (maghrebia.com.tn, lloyd.com.tn). Carte et Carte Vie ne sont pas réunies faute de source vérifiable. */
+export const GROUPS: { parent: number; vie: number }[] = [
+  { parent: 10, vie: 19 }, // GAT + GAT VIE
+  { parent: 11, vie: 17 }, // COMAR + HAYETT
+  { parent: 2, vie: 7 }, // MAGHREBIA + MAGHREBIA VIE
+  { parent: 12, vie: 20 }, // LLOYD TUNISIEN + LLOYD VIE
+];
+
+function addAmounts(a: string | null | undefined, b: string | null | undefined): string | null {
+  const x = a == null || a === "" ? null : Number(a);
+  const y = b == null || b === "" ? null : Number(b);
+  if (x === null && y === null) return null;
+  return String((x ?? 0) + (y ?? 0));
+}
+
+/** Exercices où chaque compagnie et sa filiale vie (GROUPS) forment une seule ligne : montants additionnés branche par
+ * branche, sous l'identifiant de la compagnie multibranche. Une filiale absente d'un exercice laisse la ligne telle
+ * quelle. `members` donne, par clé de ligne réunie, les libellés réunis. */
+export function groupedYears(years: BranchYear[]): { years: BranchYear[]; members: Record<string, string[]> } {
+  const members: Record<string, string[]> = {};
+  const out = years.map((y) => {
+    let societes = [...y.societes];
+    for (const g of GROUPS) {
+      const parent = societes.find((s) => s.company_id === g.parent);
+      const vie = societes.find((s) => s.company_id === g.vie);
+      if (!parent || !vie) continue;
+      const keys = new Set([...Object.keys(parent.valeurs), ...Object.keys(vie.valeurs)]);
+      const valeurs = Object.fromEntries([...keys].map((k) => [k, addAmounts(parent.valeurs[k], vie.valeurs[k])])) as Record<string, string>;
+      members[parent.cle] = [parent.libelle, vie.libelle];
+      societes = societes.filter((s) => s !== vie).map((s) => (s === parent
+        ? { ...parent, libelle: `${parent.libelle} + ${vie.libelle}`, valeurs, deduite: parent.deduite || vie.deduite } : s));
+    }
+    return { ...y, societes };
+  });
+  return { years: out, members };
+}
+
 /** Nombre de sociétés et poids dans le chiffre d'affaires de chaque profil. */
 export function profileSummary(list: CompanyProfile[]): { profile: Profile; n: number; weight: number }[] {
   const all = list.reduce((a, c) => a + c.total, 0) || 1;

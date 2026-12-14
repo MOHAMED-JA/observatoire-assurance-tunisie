@@ -635,6 +635,20 @@ listées sous « Doublons écartés », avec leur lien et la raison.
 - Exemple 2025 : STAR (auto 46,0 %, santé 28,5 %, vie 13,7 %) → multibranche ; MAE (auto 83,0 %) → automobile
   dominante ; COTUNACE (crédit 100 %) → crédit et export.
 - Les seuils sont des choix de l'observatoire, affichés sur la page ; ils ne viennent d'aucun texte officiel.
+- **Colonne « Vie » des sociétés non vie (14/12/2026)** : question de l'auteur du projet sur GAT (1,3 % de vie en
+  2025) et COMAR (3,2 %). La FTUSA imprime bien ces montants (rapport 2025, p. 82, colonne « ASS.VIE » : GAT
+  3 797 616 DT, COMAR 8 911 710 DT, LLOYD 2 989 760 DT), chaque année depuis 2006. Le CGA classe GAT, COMAR,
+  LLOYD TUNISIEN, CARTE et MAGHREBIA en spécialité « MULTI - BRANCHES » (rapports annuels 2016, 2020, 2023 et
+  2024, annexe 1 « Structure du marché d'assurance & son activité », p. 39 en 2024), et GAT VIE, HAYETT, CARTE VIE
+  en « VIE & CAPITALISATION » : ces sociétés peuvent donc vendre de la vie. Le rapport de la FTUSA ne dit pas à
+  quels contrats ces primes correspondent. Une note sous le tableau l'explique (FR/AR).
+- **Vue par groupe** (option du tableau, `profil-vue=groupe`) : compagnie et filiale vie additionnées branche par
+  branche (`GROUPS`, `groupedYears` dans `web/lib/profiles.ts`), par identifiant de fiche : GAT + GAT VIE (le site
+  gatvie.com.tn se présente comme « compagnie d'assurance vie de GAT Assurances »), COMAR + HAYETT (comar.tn place
+  « HAYETT Assurances » dans le menu de son groupe), MAGHREBIA + MAGHREBIA VIE (site commun maghrebia.com.tn),
+  LLOYD TUNISIEN + LLOYD VIE (site commun lloyd.com.tn). CARTE et CARTE VIE restent séparées : leurs sites ne sont
+  pas joignables depuis l'environnement de travail et aucun document lu ne relie les deux sociétés. Regroupement de
+  l'observatoire, signalé sur la page ; la vue par société reste celle de la FTUSA.
 
 ## Calcul : indice de santé du secteur (dérivé des ratios d'analyse)
 

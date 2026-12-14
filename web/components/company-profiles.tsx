@@ -4,14 +4,14 @@ import { useMemo } from "react";
 import { DataTable } from "./data-table";
 import { SourceLink } from "./source-link";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
-import { Select } from "./ui/select";
+import { Segmented, Select } from "./ui/select";
 import { pageUrl } from "@/lib/analysis";
 import { fmtNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
-import { RULES, companyProfiles, profileSummary, type CompanyProfile } from "@/lib/profiles";
+import { RULES, companyProfiles, groupedYears, profileSummary, type CompanyProfile } from "@/lib/profiles";
 import type { SectorBranches } from "@/lib/types";
-import { intIn, useUrlState } from "@/lib/url-state";
+import { intIn, oneOf, useUrlState } from "@/lib/url-state";
 
 /** Profils des compagnies selon le poids de leurs branches (règles publiées), pour un exercice au choix. */
 export function CompanyProfiles({ locale, data, names }: { locale: Locale; data: SectorBranches; names: Record<number, string> }) {
@@ -19,12 +19,17 @@ export function CompanyProfiles({ locale, data, names }: { locale: Locale; data:
   const p = getPlusDict(locale).profiles;
   const yearsList = data.annees.map((y) => y.annee);
   const [annee, setAnnee] = useUrlState("profil-annee", yearsList.at(-1) ?? 0, intIn(yearsList));
-  const list = useMemo(() => companyProfiles(data.annees, annee), [data.annees, annee]);
+  const [vue, setVue] = useUrlState("profil-vue", "societe", oneOf(["societe", "groupe"] as const));
+  const grouped = useMemo(() => groupedYears(data.annees), [data.annees]);
+  const years = vue === "groupe" ? grouped.years : data.annees;
+  const list = useMemo(() => companyProfiles(years, annee), [years, annee]);
+  const groupsShown = vue === "groupe" ? list.filter((c) => grouped.members[c.cle]).map((c) => c.libelle) : [];
   const summary = profileSummary(list);
   const year = data.annees.find((y) => y.annee === annee);
   if (!year) return null;
   const n = (v: number | null) => (v === null ? "—" : fmtNumber(v, locale, 1) ?? d.na);
-  const nom = (c: CompanyProfile) => (c.company_id !== null ? names[c.company_id] : null) ?? c.libelle;
+  const nom = (c: CompanyProfile) => (vue === "groupe" && grouped.members[c.cle] ? c.libelle : null)
+    ?? (c.company_id !== null ? names[c.company_id] : null) ?? c.libelle;
   const other = (c: CompanyProfile) => {
     const known = [c.shares.auto, c.shares.sante, c.shares.vie].reduce<number>((a, x) => a + (x ?? 0), 0);
     return Math.max(0, 100 - known);
@@ -39,6 +44,8 @@ export function CompanyProfiles({ locale, data, names }: { locale: Locale; data:
         <Select id="profile-year" label={p.year} value={annee} onChange={(e) => setAnnee(Number(e.target.value))}>
           {[...yearsList].reverse().map((y) => <option key={y} value={y}>{y}</option>)}
         </Select>
+        <Segmented label={p.view} value={vue} onChange={setVue}
+          options={[{ value: "societe", label: p.bySociety }, { value: "groupe", label: p.byGroup }]} />
       </div>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="profiles-summary">
         {summary.map((s) => (
@@ -51,7 +58,7 @@ export function CompanyProfiles({ locale, data, names }: { locale: Locale; data:
       <Card>
         <CardHeader><div><CardTitle>{fill(p.tableTitle, { y: annee })}</CardTitle><CardDescription>{getPlusDict(locale).branches.title}</CardDescription></div></CardHeader>
         <div data-testid="profiles-table">
-          <DataTable caption={fill(p.tableTitle, { y: annee })} exportLabel={d.exportLabel} filename={`profils-${annee}`}
+          <DataTable caption={fill(p.tableTitle, { y: annee })} exportLabel={d.exportLabel} filename={`profils-${vue === "groupe" ? "groupes-" : ""}${annee}`}
             columns={[{ label: p.company }, { label: p.profile }, { label: p.auto, numeric: true }, { label: p.sante, numeric: true },
               { label: p.vie, numeric: true }, { label: p.other, numeric: true }]}
             rows={list.map((c) => [
@@ -61,6 +68,10 @@ export function CompanyProfiles({ locale, data, names }: { locale: Locale; data:
               { raw: c.shares.vie, text: n(c.shares.vie) }, { raw: other(c), text: n(other(c)) },
             ])} />
         </div>
+        <p className="mt-3 max-w-3xl text-sm text-ink-2" data-testid="profiles-vie-note">{p.vieNote}</p>
+        {groupsShown.length > 0 && (
+          <p className="mt-2 max-w-3xl text-sm text-ink-2" data-testid="profiles-group-note">{fill(p.groupNote, { g: groupsShown.join(locale === "ar" ? "، " : ", ") })}</p>
+        )}
         <details className="mt-3 text-sm" open>
           <summary className="cursor-pointer font-medium text-accent">{p.method}</summary>
           <ol className="mt-2 list-decimal space-y-1 ps-5 text-ink-2" data-testid="profiles-rules">

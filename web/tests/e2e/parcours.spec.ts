@@ -1346,6 +1346,24 @@ test("marché : profils des compagnies, règles publiées, lien partageable de l
   await expect(page).toHaveURL(new RegExp(`profil-annee=${first}`));
   await page.reload();
   await expect(page.getByTestId("company-profiles").getByRole("heading", { name: new RegExp(`exercice ${first}`) })).toBeVisible();
+  // la colonne « Vie » reprend celle de la FTUSA : note sur les sociétés multi-branches (CGA)
+  await expect(page.getByTestId("profiles-vie-note")).toContainText("multi-branches");
+  // vue par groupe : GAT et GAT VIE sur une seule ligne, au dernier exercice
+  await page.getByTestId("company-profiles").getByLabel("Exercice").selectOption(String(last.annee));
+  const sec = page.getByTestId("company-profiles");
+  const rows = sec.getByTestId("profiles-table").locator("tbody tr");
+  const before = await rows.count();
+  await sec.getByRole("radio", { name: /Par groupe/ }).click();
+  await expect(page).toHaveURL(/profil-vue=groupe/);
+  const pairs = [[10, 19], [11, 17], [2, 7], [12, 20]].filter(([a, b]) =>
+    last.societes.some((s) => s.company_id === a) && last.societes.some((s) => s.company_id === b)).length;
+  await expect(rows).toHaveCount(before - pairs);
+  await expect(sec.getByTestId("profiles-table")).toContainText("GAT + GAT VIE");
+  await expect(page.getByTestId("profiles-group-note")).toContainText("Carte Vie restent séparées");
+  await axe(page);
+  await page.goto(`/ar/marche/?profil-vue=groupe&profil-annee=${last.annee}`);
+  await expect(page.getByTestId("profiles-group-note")).toBeVisible();
+  await expect(page.getByTestId("profiles-vie-note")).toContainText("متعددة الفروع");
   await axe(page);
   expect(errors).toEqual([]);
 });

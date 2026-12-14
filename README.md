@@ -85,6 +85,8 @@ navigateur du visiteur.
   dans l'ordre (spécialiste vie ≥ 80 % ; crédit et export ≥ 80 % ; à dominante vie 50–80 % ; automobile
   dominante ≥ 50 % ; santé forte ≥ 30 % ; sinon multibranche), pour chaque exercice de 2006 à 2025. Un changement
   de profil depuis l'exercice précédent est signalé. Classement de l'observatoire, pas une appréciation de qualité.
+  Option « par groupe » : chaque compagnie additionnée à sa filiale vie (GAT + GAT Vie, COMAR + Hayett, Maghrebia +
+  Maghrebia Vie, Lloyd + Lloyd Vie) ; une note explique la petite part « vie » des sociétés multi-branches (CGA).
 
 - **Indice de santé du secteur** (Tableaux de bord › Santé du secteur) : ROE, ratio combiné, rendement des
   placements, marge de solvabilité et couverture agrégés, notés par rapport à leur cible ; formule publiée,
