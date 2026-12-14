@@ -575,6 +575,14 @@
   "segments_non_traduits": 14,
   "segments": 545
  },
+ "textes/loi-2026-22.ar.json": {
+  "fichier": "traductions/loi-2026-22.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-13T20:13:04Z",
+  "segments_non_traduits": 18,
+  "segments": 457
+ },
  "textes/medecins-ayant-le-certificat-daptitude-de-levaluat-2edd5d.fr.json": {
   "fichier": "traductions/medecins-ayant-le-certificat-daptitude-de-levaluat-2edd5d.fr-ar.json",
   "langue": "ar",
