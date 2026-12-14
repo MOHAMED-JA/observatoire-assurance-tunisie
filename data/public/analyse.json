@@ -55,6 +55,16 @@
    "ar": "النتيجة الفنية",
    "definition": "RTNV + RTV (après réassurance)."
   },
+  "RTNV": {
+   "fr": "Résultat technique non-vie",
+   "ar": "النتيجة الفنية لتأمين غير الحياة",
+   "definition": "Poste RTNV de l'état de résultat technique de l'assurance non-vie (après réassurance). Publié seulement si la société exerce la non-vie et si RTNV + RTV est égal au résultat technique de l'état de résultat."
+  },
+  "RTV": {
+   "fr": "Résultat technique vie",
+   "ar": "النتيجة الفنية لتأمين الحياة",
+   "definition": "Poste RTV de l'état de résultat technique de l'assurance vie (après réassurance). Publié seulement si la société exerce la vie et si RTNV + RTV est égal au résultat technique de l'état de résultat."
+  },
   "RPLAC": {
    "fr": "Résultat des placements (solde financier)",
    "ar": "نتيجة التوظيفات",
@@ -1102,6 +1112,14 @@
        "valeur": "16834675",
        "page": 3
       },
+      "RTNV": {
+       "valeur": "16166623",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "668052",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "5579546",
        "page": 3
@@ -1229,6 +1247,14 @@
        "valeur": "11760675",
        "page": 3
       },
+      "RTNV": {
+       "valeur": "8286778",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "3473897",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "8267218",
        "page": 3
@@ -1343,6 +1369,14 @@
       "RT": {
        "valeur": "11881767",
        "page": 3
+      },
+      "RTNV": {
+       "valeur": "6880800",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "5000967",
+       "page": 4
       },
       "RPLAC": {
        "valeur": "8614340",
@@ -1475,6 +1509,14 @@
        "valeur": "11027211",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "8310879",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "2716332",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "7656587",
        "page": 4
@@ -1603,6 +1645,10 @@
        "page": 3
       },
       "RT": {
+       "valeur": "3542941",
+       "page": 3
+      },
+      "RTV": {
        "valeur": "3542941",
        "page": 3
       },
@@ -1737,6 +1783,14 @@
        "valeur": "13562013",
        "page": 3
       },
+      "RTNV": {
+       "valeur": "9464947",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "4097066",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "4406254",
        "page": 3
@@ -1868,6 +1922,14 @@
        "valeur": "17062077",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "12618115",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "4443962",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "5168130",
        "page": 4
@@ -1998,6 +2060,14 @@
       "RT": {
        "valeur": "19364443",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "13943685",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "5420758",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "9624404",
@@ -2987,6 +3057,14 @@
        "valeur": "33681930",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "16910531",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "16771399",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "40357110",
        "page": 4
@@ -3121,6 +3199,10 @@
        "page": 4
       },
       "RT": {
+       "valeur": "8240398.896",
+       "page": 4
+      },
+      "RTNV": {
        "valeur": "8240398.896",
        "page": 4
       },
@@ -3354,6 +3436,10 @@
        "valeur": "21729471",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "21729471",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "14171820",
        "page": 4
@@ -3466,6 +3552,10 @@
        "page": 4
       },
       "RT": {
+       "valeur": "24084423",
+       "page": 4
+      },
+      "RTNV": {
        "valeur": "24084423",
        "page": 4
       },
@@ -3597,6 +3687,10 @@
        "page": 4
       },
       "RT": {
+       "valeur": "24283771",
+       "page": 4
+      },
+      "RTNV": {
        "valeur": "24283771",
        "page": 4
       },
@@ -3862,6 +3956,10 @@
        "valeur": "26497528",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "26497528",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "20238059",
        "page": 4
@@ -3990,6 +4088,10 @@
        "page": 4
       },
       "RT": {
+       "valeur": "34309327",
+       "page": 4
+      },
+      "RTNV": {
        "valeur": "34309327",
        "page": 4
       },
@@ -5889,6 +5991,10 @@
        "valeur": "-846544",
        "page": 3
       },
+      "RTNV": {
+       "valeur": "-846544",
+       "page": 3
+      },
       "RPLAC": {
        "valeur": "531948",
        "page": 3
@@ -6263,6 +6369,14 @@
        "valeur": "3482112",
        "page": 3
       },
+      "RTNV": {
+       "valeur": "-2754992",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "6237104",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "2713362",
        "page": 3
@@ -6378,6 +6492,14 @@
        "valeur": "5250771",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "1058866",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "4191905",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "3138317",
        "page": 4
@@ -6492,6 +6614,14 @@
       "RT": {
        "valeur": "7952102",
        "page": 3
+      },
+      "RTNV": {
+       "valeur": "3449638",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "4502464",
+       "page": 4
       },
       "RPLAC": {
        "valeur": "4479479",
@@ -6647,6 +6777,14 @@
       "RT": {
        "valeur": "9225129",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "3701592",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "5523537",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "9006980",
@@ -6894,6 +7032,14 @@
        "valeur": "13762180",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "8463943",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "5298237",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "11159813",
        "page": 4
@@ -7008,6 +7154,14 @@
       "RT": {
        "valeur": "13880222",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "5464280",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "8415942",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "14611069",
@@ -7354,6 +7508,14 @@
        "valeur": "9098821",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "-3291577",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "12390398",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "22853956",
        "page": 4
@@ -7487,6 +7649,14 @@
        "valeur": "16998201",
        "page": 3
       },
+      "RTNV": {
+       "valeur": "17244797",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "-246596",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "25264966",
        "page": 3
@@ -7601,6 +7771,14 @@
       "RT": {
        "valeur": "52044676",
        "page": 3
+      },
+      "RTNV": {
+       "valeur": "48277631",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "3767045",
+       "page": 4
       },
       "RPLAC": {
        "valeur": "62722677",
@@ -7733,6 +7911,14 @@
        "valeur": "2722404",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "3226120",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "-503716",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "29368151",
        "page": 4
@@ -7863,6 +8049,14 @@
       "RT": {
        "valeur": "1102026",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "-719917",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "1821943",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "41372347",
@@ -8167,6 +8361,14 @@
        "valeur": "-3704291",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "-6976284",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "3271993",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "49209003",
        "page": 4
@@ -8298,6 +8500,14 @@
        "valeur": "4840885",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "-9155574",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "13996459",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "65077235",
        "page": 4
@@ -8428,6 +8638,14 @@
       "RT": {
        "valeur": "14305796",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "-133141",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "14438937",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "65097436",
@@ -8774,6 +8992,10 @@
        "valeur": "13631045",
        "page": 4
       },
+      "RTV": {
+       "valeur": "13631045",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "36088952",
        "page": 4
@@ -8902,6 +9124,10 @@
        "page": 4
       },
       "RT": {
+       "valeur": "15249332",
+       "page": 4
+      },
+      "RTV": {
        "valeur": "15249332",
        "page": 4
       },
@@ -9036,6 +9262,10 @@
        "valeur": "17531778",
        "page": 4
       },
+      "RTV": {
+       "valeur": "17531778",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "45477548",
        "page": 4
@@ -9164,6 +9394,10 @@
        "page": 4
       },
       "RT": {
+       "valeur": "21344957",
+       "page": 4
+      },
+      "RTV": {
        "valeur": "21344957",
        "page": 4
       },
@@ -9303,6 +9537,14 @@
       "RT": {
        "valeur": "11043590",
        "page": 3
+      },
+      "RTNV": {
+       "valeur": "12883500",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "-1839910",
+       "page": 4
       },
       "RPLAC": {
        "valeur": "321362",
@@ -9501,6 +9743,14 @@
       "RT": {
        "valeur": "316331",
        "page": 3
+      },
+      "RTNV": {
+       "valeur": "-735854",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "1052185",
+       "page": 4
       },
       "RPLAC": {
        "valeur": "5653776",
@@ -9853,6 +10103,10 @@
        "valeur": "927886",
        "page": 3
       },
+      "RTV": {
+       "valeur": "927886",
+       "page": 3
+      },
       "RPLAC": {
        "valeur": "590886",
        "page": 3
@@ -10094,6 +10348,14 @@
        "valeur": "3185556",
        "page": 3
       },
+      "RTNV": {
+       "valeur": "3940501",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "-754945",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "2806004",
        "page": 3
@@ -10224,6 +10486,14 @@
       "RT": {
        "valeur": "1189311",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "466061",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "723250",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "4577740",
@@ -10463,6 +10733,14 @@
        "valeur": "4825229",
        "page": 3
       },
+      "RTNV": {
+       "valeur": "478307",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "4346922",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "7629752",
        "page": 3
@@ -10577,6 +10855,14 @@
       "RT": {
        "valeur": "5532771",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "210758",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "5322013",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "9394614",
@@ -10709,6 +10995,14 @@
        "valeur": "6240609",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "565783",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "5674826",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "11278614",
        "page": 4
@@ -10840,6 +11134,14 @@
        "valeur": "5903384",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "-639203",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "6542587",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "14637436",
        "page": 4
@@ -10970,6 +11272,14 @@
       "RT": {
        "valeur": "12439090",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "3009538",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "9429552",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "20836198",
@@ -11233,6 +11543,14 @@
        "valeur": "19447736",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "7205110",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "12242626",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "25676074",
        "page": 4
@@ -11363,6 +11681,14 @@
       "RT": {
        "valeur": "19095136",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "12506837",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "6588299",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "29642129",
@@ -11626,6 +11952,14 @@
        "valeur": "26795165",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "6455299",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "20339866",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "46872752",
        "page": 4
@@ -11757,6 +12091,14 @@
        "valeur": "31241519",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "6314230",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "24927289",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "59669414",
        "page": 4
@@ -11887,6 +12229,14 @@
       "RT": {
        "valeur": "39219741",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "9612937",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "29606804",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "75510790",
@@ -12200,6 +12550,10 @@
        "valeur": "9552038.987",
        "page": 3
       },
+      "RTNV": {
+       "valeur": "9552038.987",
+       "page": 3
+      },
       "RPLAC": {
        "valeur": "7965308.038",
        "page": 3
@@ -12438,6 +12792,14 @@
        "valeur": "17616908.548",
        "page": 3
       },
+      "RTNV": {
+       "valeur": "15105124.177",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "2511784.371",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "13384907.474",
        "page": 3
@@ -12569,6 +12931,14 @@
        "valeur": "12874228",
        "page": 3
       },
+      "RTNV": {
+       "valeur": "10615681",
+       "page": 3
+      },
+      "RTV": {
+       "valeur": "2258547",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "13432339",
        "page": 3
@@ -12683,6 +13053,14 @@
       "RT": {
        "valeur": "15745432",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "13577257",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "2168175",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "13106376",
@@ -12815,6 +13193,14 @@
        "valeur": "22769397",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "19902468",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "2866929",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "15061615",
        "page": 4
@@ -12929,6 +13315,14 @@
       "RT": {
        "valeur": "35649292",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "32426463",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "3222829",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "16827055",
@@ -13160,6 +13554,14 @@
        "valeur": "35283845",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "31971780",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "3312065",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "12753768",
        "page": 4
@@ -13291,6 +13693,14 @@
        "valeur": "34574985",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "32694044",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "1880941",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "21731347",
        "page": 4
@@ -13421,6 +13831,14 @@
       "RT": {
        "valeur": "25930096",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "20614401",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "5315695",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "24633154",
@@ -13814,6 +14232,14 @@
       "RT": {
        "valeur": "77791954",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "72204915",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "5587039",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "64738482",
@@ -15585,6 +16011,14 @@
        "valeur": "11580672",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "16639770",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "-5059098",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "-73436",
        "page": 4
@@ -15850,6 +16284,10 @@
        "valeur": "4954182",
        "page": 4
       },
+      "RTV": {
+       "valeur": "4954182",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "7399587",
        "page": 4
@@ -16075,6 +16513,10 @@
        "valeur": "14526390",
        "page": 4
       },
+      "RTV": {
+       "valeur": "14526390",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "32168858",
        "page": 4
@@ -16284,6 +16726,10 @@
        "valeur": "20664305",
        "page": 4
       },
+      "RTV": {
+       "valeur": "20664305",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "49248873",
        "page": 4
@@ -16408,6 +16854,10 @@
        "page": 4
       },
       "RT": {
+       "valeur": "20210207",
+       "page": 4
+      },
+      "RTV": {
        "valeur": "20210207",
        "page": 4
       },
@@ -16542,6 +16992,10 @@
        "valeur": "21778102",
        "page": 4
       },
+      "RTV": {
+       "valeur": "21778102",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "64386238",
        "page": 4
@@ -16670,6 +17124,10 @@
        "page": 4
       },
       "RT": {
+       "valeur": "20397838",
+       "page": 4
+      },
+      "RTV": {
        "valeur": "20397838",
        "page": 4
       },
@@ -17202,6 +17660,10 @@
        "valeur": "2376977",
        "page": 4
       },
+      "RTV": {
+       "valeur": "2376977",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "5479491",
        "page": 4
@@ -17333,6 +17795,10 @@
        "valeur": "563808",
        "page": 3
       },
+      "RTV": {
+       "valeur": "563808",
+       "page": 3
+      },
       "RPLAC": {
        "valeur": "9693343",
        "page": 3
@@ -17445,6 +17911,10 @@
        "page": 4
       },
       "RT": {
+       "valeur": "2826510",
+       "page": 4
+      },
+      "RTV": {
        "valeur": "2826510",
        "page": 4
       },
@@ -17579,6 +18049,10 @@
        "valeur": "3846453.259",
        "page": 4
       },
+      "RTV": {
+       "valeur": "3846453.259",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "13361403.437",
        "page": 4
@@ -17707,6 +18181,10 @@
        "page": 4
       },
       "RT": {
+       "valeur": "4179897",
+       "page": 4
+      },
+      "RTV": {
        "valeur": "4179897",
        "page": 4
       },
@@ -17841,6 +18319,10 @@
        "valeur": "8791264",
        "page": 4
       },
+      "RTV": {
+       "valeur": "8791264",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "22679190",
        "page": 4
@@ -17953,6 +18435,10 @@
        "page": 4
       },
       "RT": {
+       "valeur": "7484261",
+       "page": 4
+      },
+      "RTV": {
        "valeur": "7484261",
        "page": 4
       },
@@ -18087,6 +18573,10 @@
        "valeur": "7834102",
        "page": 4
       },
+      "RTV": {
+       "valeur": "7834102",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "28741855",
        "page": 4
@@ -18215,6 +18705,10 @@
        "page": 4
       },
       "RT": {
+       "valeur": "16765992",
+       "page": 4
+      },
+      "RTV": {
        "valeur": "16765992",
        "page": 4
       },
@@ -18692,6 +19186,10 @@
        "valeur": "1088690",
        "page": 4
       },
+      "RTV": {
+       "valeur": "1088690",
+       "page": 4
+      },
       "RPLAC": {
        "valeur": "197417",
        "page": 4
@@ -19058,6 +19556,10 @@
        "page": 3
       },
       "RT": {
+       "valeur": "979164",
+       "page": 3
+      },
+      "RTV": {
        "valeur": "979164",
        "page": 3
       },
@@ -21197,6 +21699,14 @@
       "RT": {
        "valeur": "3270628",
        "page": 4
+      },
+      "RTNV": {
+       "valeur": "2234810",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "1035818",
+       "page": 5
       },
       "RPLAC": {
        "valeur": "2476848",
@@ -25378,6 +25888,24 @@
       17
      ]
     },
+    "RTNV": {
+     "valeur": "48095748.177",
+     "societes": [
+      1,
+      8,
+      9,
+      11
+     ]
+    },
+    "RTV": {
+     "valeur": "584981.371",
+     "societes": [
+      1,
+      8,
+      9,
+      11
+     ]
+    },
     "RPLAC": {
      "valeur": "28722563.445",
      "societes": [
@@ -26265,6 +26793,25 @@
       19
      ]
     },
+    "RTNV": {
+     "valeur": "16613528",
+     "societes": [
+      1,
+      4,
+      9,
+      11
+     ]
+    },
+    "RTV": {
+     "valeur": "13781488",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      19
+     ]
+    },
     "RPLAC": {
      "valeur": "33620974.737",
      "societes": [
@@ -26894,6 +27441,14 @@
       22
      ]
     },
+    "RTV": {
+     "valeur": "9546119",
+     "societes": [
+      1,
+      11,
+      17
+     ]
+    },
     "RPLAC": {
      "valeur": "36149065",
      "societes": [
@@ -27484,6 +28039,22 @@
       4,
       8,
       19
+     ]
+    },
+    "RTNV": {
+     "valeur": "8633891",
+     "societes": [
+      1,
+      4,
+      8
+     ]
+    },
+    "RTV": {
+     "valeur": "7960422",
+     "societes": [
+      1,
+      4,
+      8
      ]
     },
     "RPLAC": {
@@ -28101,6 +28672,16 @@
       5,
       9,
       12,
+      17,
+      19
+     ]
+    },
+    "RTV": {
+     "valeur": "9186239",
+     "societes": [
+      1,
+      5,
+      9,
       17,
       19
      ]
@@ -28962,6 +29543,28 @@
       22
      ]
     },
+    "RTNV": {
+     "valeur": "89545840.896",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      11
+     ]
+    },
+    "RTV": {
+     "valeur": "23382027",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      17
+     ]
+    },
     "RPLAC": {
      "valeur": "124941592.274",
      "societes": [
@@ -29628,6 +30231,24 @@
       17
      ]
     },
+    "RTNV": {
+     "valeur": "16410018",
+     "societes": [
+      1,
+      5,
+      9
+     ]
+    },
+    "RTV": {
+     "valeur": "18415707.259",
+     "societes": [
+      1,
+      5,
+      9,
+      16,
+      17
+     ]
+    },
     "RPLAC": {
      "valeur": "71069507.437",
      "societes": [
@@ -30258,6 +30879,25 @@
       9,
       11,
       12,
+      17,
+      22
+     ]
+    },
+    "RTNV": {
+     "valeur": "47965755",
+     "societes": [
+      1,
+      9,
+      11,
+      22
+     ]
+    },
+    "RTV": {
+     "valeur": "20401889",
+     "societes": [
+      1,
+      9,
+      11,
       17,
       22
      ]
@@ -30998,6 +31638,22 @@
       9,
       12,
       16
+     ]
+    },
+    "RTNV": {
+     "valeur": "5991213",
+     "societes": [
+      4,
+      5,
+      9
+     ]
+    },
+    "RTV": {
+     "valeur": "16775032",
+     "societes": [
+      4,
+      5,
+      9
      ]
     },
     "RPLAC": {
@@ -32464,6 +33120,25 @@
       20
      ]
     },
+    "RTNV": {
+     "valeur": "77546131",
+     "societes": [
+      2,
+      9,
+      11,
+      13
+     ]
+    },
+    "RTV": {
+     "valeur": "33813247",
+     "societes": [
+      9,
+      11,
+      13,
+      16,
+      17
+     ]
+    },
     "RPLAC": {
      "valeur": "176974851",
      "societes": [
@@ -33373,6 +34048,26 @@
       16,
       17,
       20
+     ]
+    },
+    "RTNV": {
+     "valeur": "70772963",
+     "societes": [
+      2,
+      4,
+      5,
+      9,
+      11
+     ]
+    },
+    "RTV": {
+     "valeur": "24523731",
+     "societes": [
+      4,
+      5,
+      9,
+      11,
+      17
      ]
     },
     "RPLAC": {
@@ -34318,6 +35013,26 @@
       20
      ]
     },
+    "RTNV": {
+     "valeur": "41206878",
+     "societes": [
+      2,
+      4,
+      5,
+      11
+     ]
+    },
+    "RTV": {
+     "valeur": "69857548",
+     "societes": [
+      4,
+      5,
+      7,
+      11,
+      16,
+      17
+     ]
+    },
     "RPLAC": {
      "valeur": "308136527",
      "societes": [
@@ -35159,6 +35874,15 @@
       9,
       11,
       12,
+      16,
+      17
+     ]
+    },
+    "RTV": {
+     "valeur": "72565397",
+     "societes": [
+      7,
+      9,
       16,
       17
      ]
@@ -36093,6 +36817,23 @@
       16,
       17,
       20
+     ]
+    },
+    "RTNV": {
+     "valeur": "32678617",
+     "societes": [
+      2,
+      5,
+      9
+     ]
+    },
+    "RTV": {
+     "valeur": "78676106",
+     "societes": [
+      5,
+      7,
+      9,
+      16
      ]
     },
     "RPLAC": {
@@ -37123,6 +37864,27 @@
       17,
       19,
       20
+     ]
+    },
+    "RTNV": {
+     "valeur": "129746133",
+     "societes": [
+      1,
+      2,
+      4,
+      9,
+      11
+     ]
+    },
+    "RTV": {
+     "valeur": "106098435",
+     "societes": [
+      1,
+      4,
+      7,
+      9,
+      11,
+      16
      ]
     },
     "RPLAC": {

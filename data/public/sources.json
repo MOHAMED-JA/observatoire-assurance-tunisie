@@ -1053,11 +1053,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-13T19:54:54Z",
-  "dernier_succes": "2026-12-13T19:54:54Z",
+  "derniere_verification": "2026-12-14T07:53:01Z",
+  "dernier_succes": "2026-12-14T07:53:01Z",
   "derniere_publication": "2026-10-09",
   "message": null,
   "historique": [
+   [
+    "2026-12-14T07:52:48Z",
+    "succes",
+    125
+   ],
    [
     "2026-12-13T19:54:52Z",
     "rien_de_neuf",
@@ -1150,11 +1155,6 @@
    ],
    [
     "2026-12-09T02:57:54Z",
-    "rien_de_neuf",
-    0
-   ],
-   [
-    "2026-12-08T16:38:36Z",
     "rien_de_neuf",
     0
    ]

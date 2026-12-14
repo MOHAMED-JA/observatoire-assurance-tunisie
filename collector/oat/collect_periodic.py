@@ -51,10 +51,11 @@ log = logging.getLogger("oat")
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
-EF_PARSER_VERSION = 6  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
+EF_PARSER_VERSION = 7  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
 #                        6 : disponibilités (AC71) et autres dettes (PA6), ratio de liquidité ; documents relus
 #                            depuis la copie archivée, sans nouveau téléchargement
-EF_COMPLEMENT_VERSION = 6  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
+#                        7 : résultats techniques non-vie (RTNV) et vie (RTV) publiés séparément
+EF_COMPLEMENT_VERSION = 7  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
 
 
 def _with_respaced(text: str, ext: etats_financiers.Extraction, fin: str = "31/12") -> etats_financiers.Extraction:
@@ -1130,7 +1131,7 @@ class PeriodicCollector(Collector):
                 relus += 1
             if relus:
                 self.alerts.add("info", sid, f"{relus} état(s) financier(s) relu(s) depuis leur copie archivée : "
-                                f"{added} valeur(s) ajoutée(s) (disponibilités, autres dettes)")
+                                f"{added} valeur(s) ajoutée(s) (postes complémentaires)")
             return added, quarantined, None
 
         return self._run(sid, job)

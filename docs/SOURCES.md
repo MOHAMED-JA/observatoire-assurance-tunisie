@@ -308,6 +308,19 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
     (analyse, ratios, comparateur). Dans la veille, ils sont présentés comme « 1er semestre » et comparés au même
     semestre de l'année précédente quand il est lu, jamais à un exercice complet.
   - **Autres dates** (un dépôt « intermédiaires au 31/12 ») : listés avec leur lien, chiffres non repris.
+- **Lecteur v7 (14/12/2026) : résultats vie et non vie**. Deux postes complémentaires, lus dans les états de
+  résultat technique (déjà utilisés pour contrôler le résultat technique total) :
+  - **Résultat technique non vie** (`RTNV`) et **résultat technique vie** (`RTV`), après réassurance, chacun avec la
+    page de son état. Publiés seulement si la société a l'état technique de la catégorie et si RTNV + RTV est égal au
+    résultat technique de l'état de résultat (sinon : document en quarantaine, comme avant). Exemples réels :
+    COMAR 2025, 72 204 915 + 5 587 039 = 77 791 954 (pages 4 et 5) ; STAR 2024, −133 141 + 14 438 937 ;
+    Hayett 2025, vie seule : RTV = résultat technique = 15 041 401.
+  - **Pas de résultat net par catégorie** : le résultat non technique (`RNT`) et l'impôt sur les sociétés ne sont
+    publiés que pour toute la société ; aucune clé de répartition n'est publiée, l'observatoire n'en calcule pas.
+  - Page Analyse, vue du marché « Résultats vie et non vie » : par exercice (toutes les sociétés) ou par société (tous
+    les exercices) ; « non exercée » quand l'autre catégorie a un état technique et pas celle-ci, « non disponible »
+    quand la ventilation n'est pas lue. Documents déjà lus : relus depuis leur copie archivée (92 documents,
+    125 valeurs ajoutées) ; ceux sans copie archivée seront relus au prochain balayage de la liste du CMF.
 - **Lecteur v6 (12/12/2026) : liquidité**. Deux postes complémentaires sont lus dans le bilan :
   - **Disponibilités** (`DISP`) : poste AC71 « avoirs en banque, CCP, chèques et caisse », colonne nette de l'actif
     (STAR 2024 : brut 28 180 945, dépréciation 488 125, net 27 692 820 retenu) ;

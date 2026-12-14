@@ -26,7 +26,8 @@ const rates = load<Rates>("rates.json");
 const companies = load<Companies>("companies.json");
 const activity = load<Activity>("activity.json");
 const news = load<News>("news.json");
-type Analyse = { societes: { company_id: number; exercices: { annee: number; url_document: string; ratios: Record<string, string | null> }[] }[];
+type Analyse = { societes: { company_id: number; exercices: { annee: number; url_document: string; ratios: Record<string, string | null>;
+    postes: Record<string, { valeur: string; page: number | null } | undefined> }[] }[];
   bourse: { isin: string | null }[] };
 const analyse = load<Analyse>("analyse.json");
 type PubDoc = { company_id: number | null; annee: number | null; trimestre?: number; nature?: string; statut: string; url: string;
@@ -371,6 +372,30 @@ test("analyse : tableau de bord sectoriel (tri, ouverture d'une société) et nu
   await expect(page.getByTestId("view-croissance")).toContainText("Croissance des primes émises");
   await mtabs.getByRole("tab", { name: "Technique ou financier" }).click();
   await expect(page.getByTestId("techfin-table")).toContainText("Secteur (pondéré)");
+  await axe(page);
+});
+
+test("analyse : résultats vie et non vie publiés, avec la page du PDF (FR et AR)", async ({ page }) => {
+  const known = new Set(companies.map((c) => c.id));
+  const hit = analyse.societes.flatMap((s) => s.exercices.map((e) => ({ s, e })))
+    .find(({ s, e }) => known.has(s.company_id) && e.postes["RTNV"] && e.postes["RTV"]);
+  if (!hit) return;
+  const nom = companies.find((c) => c.id === hit.s.company_id)!.nom;
+  await page.goto(`/fr/analyse/?marche=resultats&classement-annee=${hit.e.annee}`);
+  const view = page.getByTestId("view-resultats");
+  const row = view.getByRole("row").filter({ hasText: nom });
+  await expect(row).toHaveCount(1);
+  const nv = (Number(hit.e.postes["RTNV"]!.valeur) / 1e6).toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  await expect(row.getByRole("link", { name: new RegExp(nv.replace(/\s/g, "\\s")) })).toHaveAttribute("href", `${hit.e.url_document}#page=${hit.e.postes["RTNV"]!.page}`);
+  await expect(view.getByTestId("split-note")).toContainText("il n'existe pas de résultat net après impôt par catégorie");
+  await expect(view.getByTestId("export-csv")).toBeVisible();
+  // une société : une ligne par exercice
+  await page.locator("#an-split-company").selectOption(String(hit.s.company_id));
+  await expect(view.getByRole("row").filter({ hasText: String(hit.e.annee) }).first()).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`resultats-societe=${hit.s.company_id}`));
+  await axe(page);
+  await page.goto(`/ar/analyse/?marche=resultats&classement-annee=${hit.e.annee}`);
+  await expect(page.getByTestId("split-note")).toContainText("لا توجد نتيجة صافية بعد الأداء لكل صنف");
   await axe(page);
 });
 

@@ -1,10 +1,11 @@
 "use client";
 
 import { BarChart3, ChevronDown, CircleCheck, CircleX, ExternalLink, Gauge, GitFork, LayoutGrid, ListOrdered, Scale,
-  ScatterChart, Shield, ShieldCheck, TrendingUp, Users } from "lucide-react";
+  ScatterChart, Shield, ShieldCheck, Split, TrendingUp, Users } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import { Coherence, DupontTree, GapAnalysis, PilotageBoard, SectorCompare, type Cession } from "./analysis-company";
 import { ScatterView, SectorDashboard, TechFinView } from "./analysis-market";
+import { ResultsSplit } from "./analysis-results";
 import { CompanyLogo } from "./company-logo";
 import { RatioCard } from "./ratio-card";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
@@ -26,11 +27,11 @@ export interface AnalysisCompany { id: number; nom: string; cle: string; logo: s
 const na = (v: string | null, locale: Locale) => v ?? getDict(locale).na;
 
 const COMPANY_VIEWS = ["ratios", "pilotage", "dupont", "secteur", "ecarts", "controles"] as const;
-const MARKET_VIEWS = ["classement", "tableau", "croissance", "solvabilite", "technique"] as const;
+const MARKET_VIEWS = ["classement", "tableau", "croissance", "solvabilite", "technique", "resultats"] as const;
 type CompanyView = (typeof COMPANY_VIEWS)[number];
 type MarketView = (typeof MARKET_VIEWS)[number];
 const COMPANY_ICONS = { ratios: LayoutGrid, pilotage: Gauge, dupont: GitFork, secteur: Users, ecarts: Scale, controles: ShieldCheck };
-const MARKET_ICONS = { classement: ListOrdered, tableau: BarChart3, croissance: TrendingUp, solvabilite: Shield, technique: ScatterChart };
+const MARKET_ICONS = { classement: ListOrdered, tableau: BarChart3, croissance: TrendingUp, solvabilite: Shield, technique: ScatterChart, resultats: Split };
 
 export function AnalysisExplorer({ locale, data, companies, cession }: {
   locale: Locale; data: Analysis; companies: AnalysisCompany[]; cession: Cession;
@@ -236,6 +237,7 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
               <ScatterView kind={mView} locale={locale} data={data} year={rankYear} companies={marketCompanies} onOpen={(id) => openCompany(id)} />
             )}
             {mView === "technique" && <TechFinView locale={locale} data={data} year={rankYear} companies={marketCompanies} onOpen={(id) => openCompany(id)} />}
+            {mView === "resultats" && <ResultsSplit locale={locale} data={data} year={rankYear} companies={marketCompanies} onOpen={(id) => openCompany(id)} />}
           </ViewPanel>
         )}
         {mView === "classement" && (

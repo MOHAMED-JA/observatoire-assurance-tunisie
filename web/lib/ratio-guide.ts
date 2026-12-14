@@ -17,6 +17,8 @@ export const POSTE_PLAIN: Record<string, Text> = {
   CS: { fr: "Coût des sinistres (indemnisations)", ar: "كلفة الحوادث (التعويضات)" },
   FG: { fr: "Frais de fonctionnement et de vente", ar: "مصاريف التسيير والبيع" },
   RT: { fr: "Bénéfice du métier d'assurance", ar: "ربح نشاط التأمين نفسه" },
+  RTNV: { fr: "Bénéfice du métier d'assurer, hors vie (auto, santé, incendie…)", ar: "ربح نشاط التأمين على غير الحياة (سيارات، صحة، حريق…)" },
+  RTV: { fr: "Bénéfice du métier d'assurer, vie et capitalisation", ar: "ربح نشاط التأمين على الحياة والرسملة" },
   RPLAC: { fr: "Gains des placements", ar: "أرباح التوظيفات" },
   RNT: { fr: "Résultat hors assurance", ar: "النتيجة خارج نشاط التأمين" },
   TREV: { fr: "Tous les revenus (primes et produits financiers)", ar: "كل الإيرادات (أقساط وعائدات مالية)" },

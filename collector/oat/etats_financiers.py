@@ -475,6 +475,12 @@ POSTES: dict[str, tuple[str, str, str]] = {
            "Frais d'exploitation et autres charges techniques nets des autres produits techniques, brut : "
            "CHNV4 + CHNV5 − PRNV2 + CHV4 + CHV5 − PRV4."),
     "RT": ("Résultat technique", "النتيجة الفنية", "RTNV + RTV (après réassurance)."),
+    "RTNV": ("Résultat technique non-vie", "النتيجة الفنية لتأمين غير الحياة",
+             "Poste RTNV de l'état de résultat technique de l'assurance non-vie (après réassurance). Publié seulement "
+             "si la société exerce la non-vie et si RTNV + RTV est égal au résultat technique de l'état de résultat."),
+    "RTV": ("Résultat technique vie", "النتيجة الفنية لتأمين الحياة",
+            "Poste RTV de l'état de résultat technique de l'assurance vie (après réassurance). Publié seulement si la "
+            "société exerce la vie et si RTNV + RTV est égal au résultat technique de l'état de résultat."),
     "RPLAC": ("Résultat des placements (solde financier)", "نتيجة التوظيفات",
               "Produits de placements alloués à la non-vie (PRNT3) et produits nets de placements vie "
               "(PRV2 + PRV3 − CHV9 − CHV10), moins les participations aux bénéfices (CHNV3 + CHV3)."),
@@ -504,8 +510,8 @@ class Extraction:
     notes: list[str]                      # informations (état absent, page image…)
 
 
-# postes ajoutés après coup (lecture de 2026) : leur absence ne rend pas la lecture d'un document « partielle »
-POSTES_COMPLEMENTAIRES = frozenset({"DISP", "DCT"})
+# RTNV ou RTV manque si la catégorie (non-vie ou vie) n'est pas exercée
+POSTES_COMPLEMENTAIRES = frozenset({"DISP", "DCT", "RTNV", "RTV"})
 POSTES_BASE = frozenset(POSTES) - POSTES_COMPLEMENTAIRES
 
 
@@ -718,6 +724,12 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
         if rt_nv is not None and rt_v is not None:
             if rt is not None and not _ok(rt, rt_nv + rt_v):
                 problems.append(f"résultat technique : état de résultat {rt} ≠ états techniques {rt_nv + rt_v}")
+            else:
+                # vie et non-vie séparées : seulement pour une catégorie exercée (état technique présent)
+                if nv is not None:
+                    put("RTNV", rt_nv, nv.pages[0])
+                if vie is not None:
+                    put("RTV", rt_v, vie.pages[0])
             rt = rt if rt is not None else rt_nv + rt_v
         elif strict:
             problems.append("OCR : résultat technique non contrôlable")

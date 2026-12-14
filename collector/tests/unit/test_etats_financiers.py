@@ -232,4 +232,22 @@ def test_complementary_items_are_dropped_not_quarantined() -> None:
 def test_complete_ignores_complementary_items() -> None:
     base = {k: Decimal(1) for k in POSTES_BASE}
     assert complete(base) and not complete({k: v for k, v in base.items() if k != "TA"})
-    assert {"DISP", "DCT"} == POSTES_COMPLEMENTAIRES and not POSTES_COMPLEMENTAIRES & POSTES_BASE
+    assert {"DISP", "DCT", "RTNV", "RTV"} == POSTES_COMPLEMENTAIRES and not POSTES_COMPLEMENTAIRES & POSTES_BASE
+
+
+def test_technical_result_split_life_non_life() -> None:
+    # multibranche : RTNV + RTV = résultat technique de l'état de résultat
+    for name, nv, vie in (("comar_efd311225", "72204915", "5587039"), ("star_efd311224", "-133141", "14438937")):
+        e = extract(read(name))
+        v = e.values
+        assert (v["RTNV"], v["RTV"]) == (Decimal(nv), Decimal(vie)) and v["RTNV"] + v["RTV"] == v["RT"]
+        assert e.pages["RTNV"] == 4 and e.pages["RTV"] == 5
+    # spécialiste vie : pas d'état technique non-vie, donc pas de RTNV (ni zéro inventé)
+    e = extract(read("hayett_assurances_efd311225"))
+    assert "RTNV" not in e.values and e.values["RTV"] == e.values["RT"] == Decimal("15041401")
+
+
+def test_split_results_are_complementary() -> None:
+    # une société vie seule n'a pas de RTNV : sa lecture reste complète
+    e = extract(read("hayett_assurances_efd311225"))
+    assert complete(e.values)

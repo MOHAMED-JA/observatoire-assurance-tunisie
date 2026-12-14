@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-13T20:08:25Z",
+ "genere_le": "2026-12-14T07:53:07Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -15,13 +15,13 @@
   },
   {
    "nom": "analyse.json",
-   "octets": 660607,
-   "sha256": "89d524b5ce9073eb74065f671716f6d57bf9320dc33d47cae33cd0e2a2c8d811"
+   "octets": 673116,
+   "sha256": "db3792140bbc46dc81ede0479b723b19aef31b34e5be8f2e1e00c4ec57a3b3e7"
   },
   {
    "nom": "changes.json",
    "octets": 313204,
-   "sha256": "29024c012aaa1584b50845085c521bded81d8cb0de2a4a2039af842587f0431f"
+   "sha256": "16a96ed030cfdb6b05752314481ff81716993ae17f9aa6acff8ebaa5140a9d31"
   },
   {
    "nom": "companies.json",
@@ -31,7 +31,7 @@
   {
    "nom": "lois_finances.json",
    "octets": 510816,
-   "sha256": "e60fc972fd58eeb0fd45542e422296dbfeaa45c9a2887c19e07836c9a4ff849c"
+   "sha256": "852630609b9d556a7269c4083317bad116fb19b33ba3e167a4a33266a222741d"
   },
   {
    "nom": "market.json",
@@ -46,7 +46,7 @@
   {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "567bf45016564c545b2dc490f2fa6caf5e048e72d8f0ef58f9a845ab54c53c29"
+   "sha256": "f9156ea95cb95e48be22d3a91cd5fd71c33661071e93302ba8382c19670d616e"
   },
   {
    "nom": "news.json",
@@ -61,7 +61,7 @@
   {
    "nom": "publications.json",
    "octets": 365979,
-   "sha256": "1c698c20649e2b8a21ee501446a8ebd4b03a335ccac7df3836b0636aaff3c694"
+   "sha256": "6ecf82ce035f6dad99f190f4eba29a16d3b1b81db914a043fc26abaea35a9fb2"
   },
   {
    "nom": "rapports.json",
@@ -76,12 +76,12 @@
   {
    "nom": "reglementation.json",
    "octets": 267924,
-   "sha256": "f1463245aa7ec5c1f4acf894c97f90021df39ae1283a38bb0a52fb6a69621134"
+   "sha256": "95ca3b8b2160bb6a8392809384f0e84e91c0d083acad7df5fd479e6cbaefb89d"
   },
   {
    "nom": "sources.json",
-   "octets": 29677,
-   "sha256": "029b67c7faba8cd135fa7ccbf61ebd8eecd82faf3069b86b5d8ab4ae1887376f"
+   "octets": 29673,
+   "sha256": "31c2cb966d60aeae52eb07ec435341a3b34ce59fb82ee70a49848b6705ae714a"
   }
  ]
 }
