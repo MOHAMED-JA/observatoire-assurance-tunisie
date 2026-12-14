@@ -646,9 +646,11 @@ listées sous « Doublons écartés », avec leur lien et la raison.
   branche (`GROUPS`, `groupedYears` dans `web/lib/profiles.ts`), par identifiant de fiche : GAT + GAT VIE (le site
   gatvie.com.tn se présente comme « compagnie d'assurance vie de GAT Assurances »), COMAR + HAYETT (comar.tn place
   « HAYETT Assurances » dans le menu de son groupe), MAGHREBIA + MAGHREBIA VIE (site commun maghrebia.com.tn),
-  LLOYD TUNISIEN + LLOYD VIE (site commun lloyd.com.tn). CARTE et CARTE VIE restent séparées : leurs sites ne sont
-  pas joignables depuis l'environnement de travail et aucun document lu ne relie les deux sociétés. Regroupement de
-  l'observatoire, signalé sur la page ; la vue par société reste celle de la FTUSA.
+  LLOYD TUNISIEN + LLOYD VIE (site commun lloyd.com.tn), CARTE + CARTE VIE : le rapport annuel 2016 de Carte Vie
+  déposé au CMF (`rapports-societes/rapport_annuel_carte_vie_2016.pdf`, p. 5, « Actionnariat ») donne CARTE pour
+  1 283 150 actions sur 1 300 000 (98,7 %), et le rapport 2016 de CARTE (`rapport_annuel_assurance_carte_2016.pdf`)
+  cite « CARTE Vie » parmi les onze filiales du groupe CARTE (ajouté le 14/12/2026, à la demande de l'auteur du
+  projet). Regroupement de l'observatoire, signalé sur la page ; la vue par société reste celle de la FTUSA.
 
 ## Calcul : indice de santé du secteur (dérivé des ratios d'analyse)
 

@@ -259,8 +259,8 @@ const fr = {
     view: "Lignes du tableau",
     bySociety: "Par société (comme la FTUSA)",
     byGroup: "Par groupe (compagnie + filiale vie)",
-    vieNote: "La colonne « Vie » reprend la colonne « ASS.VIE » de la FTUSA. GAT, COMAR, LLOYD, MAGHREBIA et CARTE sont des sociétés « multi-branches » selon le Comité général des assurances (rapport annuel 2024, annexe 1, p. 39) : elles peuvent vendre de l'assurance vie, et certaines en déclarent de petits montants (GAT, COMAR, LLOYD), alors que les sociétés « vie et capitalisation » liées (GAT Vie, Hayett, Lloyd Vie, Maghrebia Vie) figurent sur leur propre ligne.",
-    groupNote: "Vue par groupe : chaque compagnie est additionnée à sa filiale vie, branche par branche ({g}). Ces regroupements sont faits par l'observatoire, d'après les sites des sociétés ; Carte et Carte Vie restent séparées faute de source vérifiable.",
+    vieNote: "La colonne « Vie » reprend la colonne « ASS.VIE » de la FTUSA. GAT, COMAR, LLOYD, MAGHREBIA et CARTE sont des sociétés « multi-branches » selon le Comité général des assurances (rapport annuel 2024, annexe 1, p. 39) : elles peuvent vendre de l'assurance vie, et certaines en déclarent de petits montants (GAT, COMAR, LLOYD), alors que les sociétés « vie et capitalisation » liées (GAT Vie, Hayett, Lloyd Vie, Maghrebia Vie, Carte Vie) figurent sur leur propre ligne.",
+    groupNote: "Vue par groupe : chaque compagnie est additionnée à sa filiale vie, branche par branche ({g}). Ces regroupements sont faits par l'observatoire, d'après les sites des sociétés et, pour Carte Vie, son rapport annuel déposé au CMF (CARTE détient 98,7 % de son capital).",
   },
   branches: {
     title: "Chiffre d'affaires par branche",
@@ -592,8 +592,8 @@ const ar: PlusDict = {
     view: "أسطر الجدول",
     bySociety: "حسب الشركة (كما تنشرها الجامعة)",
     byGroup: "حسب المجمع (الشركة + فرعها للحياة)",
-    vieNote: "يأخذ عمود «الحياة» عمود «ASS.VIE» من جدول الجامعة التونسية لشركات التأمين. شركات GAT وCOMAR وLLOYD وMAGHREBIA وCARTE «متعددة الفروع» حسب الهيئة العامة للتأمين (التقرير السنوي 2024، الملحق 1، ص. 39): يمكنها بيع تأمين الحياة، ويصرّح بعضها بمبالغ صغيرة منه (GAT وCOMAR وLLOYD)، في حين تظهر شركات «الحياة والرسملة» المرتبطة بها (GAT Vie وHayett وLloyd Vie وMaghrebia Vie) في أسطر خاصة بها.",
-    groupNote: "العرض حسب المجمع: تُجمع كل شركة مع فرعها للحياة، فرعًا بفرع ({g}). هذه التجميعات من إنجاز المرصد، استنادًا إلى مواقع الشركات؛ وتبقى CARTE وCARTE VIE منفصلتين لعدم توفر مصدر يمكن التحقق منه.",
+    vieNote: "يأخذ عمود «الحياة» عمود «ASS.VIE» من جدول الجامعة التونسية لشركات التأمين. شركات GAT وCOMAR وLLOYD وMAGHREBIA وCARTE «متعددة الفروع» حسب الهيئة العامة للتأمين (التقرير السنوي 2024، الملحق 1، ص. 39): يمكنها بيع تأمين الحياة، ويصرّح بعضها بمبالغ صغيرة منه (GAT وCOMAR وLLOYD)، في حين تظهر شركات «الحياة والرسملة» المرتبطة بها (GAT Vie وHayett وLloyd Vie وMaghrebia Vie وCarte Vie) في أسطر خاصة بها.",
+    groupNote: "العرض حسب المجمع: تُجمع كل شركة مع فرعها للحياة، فرعًا بفرع ({g}). هذه التجميعات من إنجاز المرصد، استنادًا إلى مواقع الشركات، وبالنسبة إلى CARTE VIE إلى تقريرها السنوي المودع لدى هيئة السوق المالية (تملك CARTE ‏98,7 % من رأس مالها).",
   },
   branches: {
     title: "رقم المعاملات حسب الفرع",

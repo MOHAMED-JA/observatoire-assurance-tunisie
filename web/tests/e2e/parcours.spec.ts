@@ -1355,11 +1355,11 @@ test("marché : profils des compagnies, règles publiées, lien partageable de l
   const before = await rows.count();
   await sec.getByRole("radio", { name: /Par groupe/ }).click();
   await expect(page).toHaveURL(/profil-vue=groupe/);
-  const pairs = [[10, 19], [11, 17], [2, 7], [12, 20]].filter(([a, b]) =>
+  const pairs = [[10, 19], [11, 17], [2, 7], [12, 20], [15, 18]].filter(([a, b]) =>
     last.societes.some((s) => s.company_id === a) && last.societes.some((s) => s.company_id === b)).length;
   await expect(rows).toHaveCount(before - pairs);
   await expect(sec.getByTestId("profiles-table")).toContainText("GAT + GAT VIE");
-  await expect(page.getByTestId("profiles-group-note")).toContainText("Carte Vie restent séparées");
+  await expect(page.getByTestId("profiles-group-note")).toContainText("98,7 %");
   await axe(page);
   await page.goto(`/ar/marche/?profil-vue=groupe&profil-annee=${last.annee}`);
   await expect(page.getByTestId("profiles-group-note")).toBeVisible();

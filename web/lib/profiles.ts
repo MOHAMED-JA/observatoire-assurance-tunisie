@@ -71,12 +71,14 @@ export function companyProfiles(years: BranchYear[], annee: number): CompanyProf
 /** Compagnie multibranche et sa filiale vie (identifiants des fiches). Lien documenté par les sociétés elles-mêmes :
  * GAT Vie se présente comme « compagnie d'assurance vie de GAT Assurances » (gatvie.com.tn), COMAR place « HAYETT
  * Assurances » dans le menu de son groupe (comar.tn), Maghrebia et Maghrebia Vie, Lloyd et Lloyd Vie partagent un même
- * site (maghrebia.com.tn, lloyd.com.tn). Carte et Carte Vie ne sont pas réunies faute de source vérifiable. */
+ * site (maghrebia.com.tn, lloyd.com.tn), et CARTE détient 98,7 % du capital de Carte Vie (rapport annuel 2016 de Carte
+ * Vie déposé au CMF, p. 5 : 1 283 150 actions sur 1 300 000). */
 export const GROUPS: { parent: number; vie: number }[] = [
   { parent: 10, vie: 19 }, // GAT + GAT VIE
   { parent: 11, vie: 17 }, // COMAR + HAYETT
   { parent: 2, vie: 7 }, // MAGHREBIA + MAGHREBIA VIE
   { parent: 12, vie: 20 }, // LLOYD TUNISIEN + LLOYD VIE
+  { parent: 15, vie: 18 }, // CARTE + CARTE VIE
 ];
 
 function addAmounts(a: string | null | undefined, b: string | null | undefined): string | null {
