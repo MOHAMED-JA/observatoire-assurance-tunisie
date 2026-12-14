@@ -592,86 +592,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_ami_efd311223.pdf",
    "sha256": "17373fb1b2b16609154b2188ff438fa5c20ddeb96b00d344ae10f9b0a20a9091",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260209171017/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_ami_efd311223.pdf",
+   "archive_le": "2026-02-09T17:10:17Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attijari_assurance_efd311223.pdf",
    "sha256": "0a139f1352509d90cd844b7f5827f27b3f7ae07828d919548a5629f987f6b193",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240922015854/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attijari_assurance_efd311223.pdf",
+   "archive_le": "2024-09-22T01:58:54Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_biat_efd311223.pdf",
    "sha256": "636f74bf5b62fbb0c4359a00d1cb338e5a6b7baccf051523349f082e888f5959",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240920125419/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_biat_efd311223.pdf",
+   "archive_le": "2024-09-20T12:54:19Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efd311223.pdf",
    "sha256": "c43fa6236b0fd4b6541630def05285973bc9f78c8259f2d14a51c1c34cfe2301",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250427235408/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efd311223.pdf",
+   "archive_le": "2025-04-27T23:54:08Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_vie_efd311223.pdf",
    "sha256": "59575f1aa773e2418454eadab9a391363d7096a24d8dd9513db02e36d3bd50a6",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250426182000/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_vie_efd311223.pdf",
+   "archive_le": "2025-04-26T18:20:00Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/zitouna_takaful_efd311223.pdf",
    "sha256": "a33ac2fa915014fb9081997effa7b21a7de593fda471b58e6b328eed0a6bbef8",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261214075217/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/zitouna_takaful_efd311223.pdf",
+   "archive_le": "2026-12-14T07:52:17Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efd311223.pdf",
    "sha256": "ec9a6c297739967d201de6d146ffde2fdf99ecd7d964902b9ff8394cb42d6ad2",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240812145123/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efd311223.pdf",
+   "archive_le": "2024-08-12T14:51:23Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/comar_efd_2023.pdf",
    "sha256": "6ac8f259068beb8e188aab2096da96bfd7020c473f621b8d9275b77000152909",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250504041048/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/comar_efd_2023.pdf",
+   "archive_le": "2025-05-04T04:10:48Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efd311223.pdf",
    "sha256": "9401b0cc9ca2989cb39af95deae01fb6525852d0e3b9dd7a6fe6177c4db915da",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250504054616/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efd311223.pdf",
+   "archive_le": "2025-05-04T05:46:16Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_hayett_efd311223.pdf",
    "sha256": "68503faf94f2251133d54eb8a210cc3a05e6e086531b39c3643dd532fd014975",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240831182204/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_hayett_efd311223.pdf",
+   "archive_le": "2024-08-31T18:22:04Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efd311223.pdf",
    "sha256": "8ed718eabe5f5040d662008461d4df4de28d04cf643d1f8cb9569ce2b169cfc2",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240812192614/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efd311223.pdf",
+   "archive_le": "2024-08-12T19:26:14Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/at_takafulia_efd311223.pdf",
    "sha256": "74e79d7726ec5a345fdc5f0a26bafaad7deaf13812232a06ff492cf518c1d9a9",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/uib_assurances_efd311223.pdf",
@@ -7436,6 +7436,181 @@
    "statut": "en_attente"
   },
   {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/06/مذكرة-عامة-عدد-13-لسنة-2026.pdf",
+   "sha256": "3717c0a1f5997c4ee9be8fb4ba0b0572e3ac7fdeed5a1fe0aa294ef18b43e05b",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/04/مذكرة-عامة-عدد-12.pdf",
+   "sha256": "aaac501fa322cb74f6eca07712a1e837d75c5a00f20eb31d5ecf09b03b9a00a3",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-11.pdf",
+   "sha256": "cf83de3cc72e3994150aba5b7897669eed30d83f899df3f12205873f0959b0d7",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-10.pdf",
+   "sha256": "622ebcf63bcf80adae6289ef86d7146e6038cb34e0201974ed3f429d55751707",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-09.pdf",
+   "sha256": "8bd224dacfeb695734e5b6329eabd75ec74349557db6361e1aca53b1eec1c644",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-07.pdf",
+   "sha256": "8c3b2a79eedadeabc98ad9c0574a0cc26ac433551ed17c2b2c12fa5dc32818de",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-04.pdf",
+   "sha256": "e7f5a7410b08bdfdc4c4e0314fac0d91cda4873eb88571e8e809f6991a5c84a3",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-06.pdf",
+   "sha256": "6ceb22faab01ba3dd610e5eb1bf687e27e554e9b9df044334c90c6e4f4b02c26",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-08.pdf",
+   "sha256": "61d165a4e3255913231aaca7c5bd0aff307177d8a691acff7146ffb72b4c3082",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-05.pdf",
+   "sha256": "3b77055ef6dffc4e99ff93e0c11e1715511c11bce52b8a5ecf574b41d07b28f3",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-03-1.pdf",
+   "sha256": "3c63eae606e9f79547817e0f1ef9e0ef1ef3aec18944e6966fc4046ecb37b677",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/01/مذكرة-عامة-عدد-2-لسنة-2026.pdf",
+   "sha256": "027a6f0e06e7ee856f6138537c245bfaa0eca3d40fb4659b537bdaabba1023fd",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/12/Loi2025_17-1.pdf",
+   "sha256": "0ef6d475d86fa681a3aaa594ab3db34e0c9f80e167f455644f10b82594d85c47",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/06/مذكرة-عامة-عدد-10-لسنة-2025.pdf",
+   "sha256": "acd0358dfcd6c29ac3f41b2312f2a2354696b93a519d408b27717a61c94f921a",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/06/Note-Commune-N°09.pdf",
+   "sha256": "882e3b7b1730af3e2b2cc3cf5f0bec0ac540fb0a9e72e6525a11d64ae3542573",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/03/مذكرة-عامة-عدد-08.pdf",
+   "sha256": "7a5d88e0819ffe1e992580648cfbf16e0e9f29374ddafbe59f499d9298ff7207",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/03/مذكرة-عامة-عدد-07.pdf",
+   "sha256": "6a12f41bd6498c8de345389ae6eb76c2565e62c8f646f4c24438a97e3a0bc007",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/03/Note-Commune-N°06.pdf",
+   "sha256": "ed83cd800f3e80e4a84dabc0a83f23ffdf1755ed9a685a285cb392be8ab84d82",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/02/Note-Commune-N°05.pdf",
+   "sha256": "17dc09901c5a2e6971619752d8f695c6f1bd85b083cdd70b15296e8c63659b9a",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/02/Note-Commune-N°04-2.pdf",
+   "sha256": "b528b5342df1c4507d27770a1956ad76cc2706e997d729dbdd52a027ea2cc83a",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/01/Note-Commune-03-1.pdf",
+   "sha256": "a0aeaac7efb7cda0f03f958c56a360238cc86bbb253670b51ca2ee25de251eba",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/01/Note-Commune-N°02-2.pdf",
+   "sha256": "e6828a23496a2a52e49fb5f9f52dcc87c364640ccdb122c0f6ab8327de46fbb6",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/01/مذكرة-عامة-عدد-2-4.pdf",
+   "sha256": null,
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2024/12/Loi2024_48.pdf",
+   "sha256": "56188d6176e3404b35390e3e59da1da706434956c30475a40be30e07894a8e00",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/12/Loi2025_17Arabe.pdf",
+   "sha256": "84f96735cc24a3fd90920e83c7fe4de2d0b22c128ada5b48df8a16135f053fc4",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
    "sha256": "87ef69844f9e9b1b599f252a92d00195514096a336e41ac56f343fcd58192e53",
    "archive": null,
@@ -7452,8 +7627,8 @@
  ],
  "resume": {
   "archive": 9,
-  "existant": 68,
-  "echec": 7,
-  "en_attente": 980
+  "existant": 79,
+  "echec": 8,
+  "en_attente": 993
  }
 }

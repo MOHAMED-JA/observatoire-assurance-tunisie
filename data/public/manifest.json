@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-14T07:53:07Z",
+ "genere_le": "2026-12-14T22:48:19Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -16,7 +16,7 @@
   {
    "nom": "analyse.json",
    "octets": 673116,
-   "sha256": "db3792140bbc46dc81ede0479b723b19aef31b34e5be8f2e1e00c4ec57a3b3e7"
+   "sha256": "49ddf5f9b57e33684438d0362e9c4c4ba457a11530af3d22552a85961f489c99"
   },
   {
    "nom": "changes.json",
@@ -30,8 +30,8 @@
   },
   {
    "nom": "lois_finances.json",
-   "octets": 510816,
-   "sha256": "852630609b9d556a7269c4083317bad116fb19b33ba3e167a4a33266a222741d"
+   "octets": 510813,
+   "sha256": "9d2786b96522e71fc150f3a5e05535338a364513cfda79d0c963dcbd528642b0"
   },
   {
    "nom": "market.json",
@@ -46,7 +46,7 @@
   {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "f9156ea95cb95e48be22d3a91cd5fd71c33661071e93302ba8382c19670d616e"
+   "sha256": "54bb23630ab71b731ea0335094096143492dd3d98f61d631080745a8d7f7476f"
   },
   {
    "nom": "news.json",
@@ -55,8 +55,8 @@
   },
   {
    "nom": "preuves.json",
-   "octets": 305894,
-   "sha256": "4b0fe8f34b206a9b2d510b779bfd06f518c6c97213acad118b224f57b19507aa"
+   "octets": 313888,
+   "sha256": "9673ff18980ffdeef39b60e4d2883c1c941989a0106927fedcbf426738030fd8"
   },
   {
    "nom": "publications.json",
@@ -70,18 +70,18 @@
   },
   {
    "nom": "rates.json",
-   "octets": 20087,
-   "sha256": "5c5e76c2b12a2ad68b4ccabca99526ce5a60cefd41e1c53b32dd59380cee2268"
+   "octets": 20461,
+   "sha256": "75da04a8e2faa69afc47bafdd656a6e944a671c3827ac10c7340c661174ac266"
   },
   {
    "nom": "reglementation.json",
-   "octets": 267924,
-   "sha256": "95ca3b8b2160bb6a8392809384f0e84e91c0d083acad7df5fd479e6cbaefb89d"
+   "octets": 300726,
+   "sha256": "a13caa8a1bb0eca2455ec6da40053a10177049251eb58a06e9a2b7f55879f946"
   },
   {
    "nom": "sources.json",
-   "octets": 29673,
-   "sha256": "31c2cb966d60aeae52eb07ec435341a3b34ce59fb82ee70a49848b6705ae714a"
+   "octets": 31029,
+   "sha256": "8fbb147384cb738f89c7016b805fa2ccc5f27da52bfc18b68bc8889a2af23b61"
   }
  ]
 }

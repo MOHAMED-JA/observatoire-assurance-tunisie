@@ -1,5 +1,5 @@
 {
- "date_export": "2026-12-14T07:53:07+00:00",
+ "date_export": "2026-12-14T22:48:19+00:00",
  "methode": {
   "version": 3,
   "seuil_proche": 0.6,
@@ -1191,11 +1191,11 @@
    "annee": 2026,
    "titre": "قانون المالية لسنة 2026",
    "langue": "ar",
-   "url": "https://www.finances.gov.tn/sites/default/files/2026-01/115725.pdf",
-   "source_id": "finances_lois",
+   "url": "https://jibaya.tn/wp-content/uploads/2025/12/Loi2025_17Arabe.pdf",
+   "source_id": "jibaya_codes",
    "slug": "loi-2025-17-art3",
    "pages": 101,
-   "date_collecte": "2026-12-12T17:15:54Z",
+   "date_collecte": "2026-12-14T22:41:39Z",
    "articles": [
     {
      "n": 1,

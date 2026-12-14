@@ -1,5 +1,5 @@
 {
- "date_export": "2026-12-14T07:53:07+00:00",
+ "date_export": "2026-12-14T22:48:19+00:00",
  "themes": {
   "code_assurances": {
    "fr": "Code des assurances",
@@ -239,7 +239,7 @@
        "numero": 1050
       }
      ],
-     "date_collecte": "2026-12-08T07:53:02Z",
+     "date_collecte": "2026-12-14T22:27:49Z",
      "fichier": "textes/code-assurances.ar.json"
     },
     "fr": {
@@ -569,7 +569,7 @@
        "numero": 78
       }
      ],
-     "date_collecte": "2026-12-08T07:52:41Z",
+     "date_collecte": "2026-12-14T22:27:27Z",
      "fichier": "textes/code-assurances.fr.json"
     }
    },
@@ -608,20 +608,36 @@
      "source_id": "transport_reglementation",
      "url": "https://www.transport.tn/uploads/Loi/commaritime_ar.pdf",
      "page": "https://www.transport.tn/ar/maritime/reglement",
-     "lisible": false,
-     "motif": "police",
-     "ocr": false,
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
      "pages": 131,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "nb_articles": 272,
+     "nb_caracteres": 96597,
      "version": {
-      "annee": null,
+      "annee": 2004,
       "date": null,
-      "base": null
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-08T08:08:36Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1972,
+       "numero": 4
+      },
+      {
+       "type": "loi",
+       "annee": 1998,
+       "numero": 22
+      },
+      {
+       "type": "loi",
+       "annee": 2004,
+       "numero": 3
+      }
+     ],
+     "date_collecte": "2026-12-14T22:45:04Z",
+     "fichier": "textes/code-commerce-maritime.ar.json"
     },
     "fr": {
      "source_id": "transport_reglementation",
@@ -639,6 +655,11 @@
       "base": "modificatifs"
      },
      "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1972,
+       "numero": 4
+      },
       {
        "type": "decret",
        "annee": 1974,
@@ -666,6 +687,11 @@
       },
       {
        "type": "loi",
+       "annee": 1998,
+       "numero": 22
+      },
+      {
+       "type": "loi",
        "annee": 2004,
        "numero": 3
       },
@@ -680,7 +706,7 @@
        "numero": 71
       }
      ],
-     "date_collecte": "2026-12-08T08:08:30Z",
+     "date_collecte": "2026-12-14T22:42:08Z",
      "fichier": "textes/code-commerce-maritime.fr.json"
     }
    },
@@ -1656,6 +1682,147 @@
    "doublons": []
   },
   {
+   "slug": "loi-2025-17-art1",
+   "cle": "loi:2025:17:art1",
+   "type": "loi",
+   "numero": 17,
+   "annee": 2025,
+   "date": "2025-12-12",
+   "code": null,
+   "theme": "lois_finances",
+   "titres": {
+    "fr": "Loi des Finances 2026."
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2025/12/Loi2025_17-1.pdf",
+     "page": "https://jibaya.tn/docs/loi-des-finances-2026-disponible-en-langue-arabe-uniquement/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 102,
+     "nb_articles": 113,
+     "nb_caracteres": 109940,
+     "version": {
+      "annee": 2024,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1960,
+       "numero": 19
+      },
+      {
+       "type": "loi",
+       "annee": 1974,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 1977,
+       "numero": 54
+      },
+      {
+       "type": "loi",
+       "annee": 1982,
+       "numero": 91
+      },
+      {
+       "type": "loi",
+       "annee": 1983,
+       "numero": 113
+      },
+      {
+       "type": "loi",
+       "annee": 1984,
+       "numero": 2
+      },
+      {
+       "type": "loi",
+       "annee": 1985,
+       "numero": 16
+      },
+      {
+       "type": "loi",
+       "annee": 1999,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2001,
+       "numero": 123
+      },
+      {
+       "type": "decret",
+       "annee": 2001,
+       "numero": 576
+      },
+      {
+       "type": "loi",
+       "annee": 2002,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 82
+      },
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 106
+      },
+      {
+       "type": "loi",
+       "annee": 2009,
+       "numero": 71
+      },
+      {
+       "type": "loi",
+       "annee": 2012,
+       "numero": 1
+      },
+      {
+       "type": "loi",
+       "annee": 2017,
+       "numero": 66
+      },
+      {
+       "type": "loi",
+       "annee": 2018,
+       "numero": 56
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2021,
+       "numero": 21
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2022,
+       "numero": 79
+      },
+      {
+       "type": "loi",
+       "annee": 2023,
+       "numero": 13
+      },
+      {
+       "type": "loi",
+       "annee": 2024,
+       "numero": 48
+      }
+     ],
+     "date_collecte": "2026-12-14T22:39:21Z",
+     "fichier": "textes/loi-2025-17-art1.fr.json"
+    }
+   },
+   "doublons": []
+  },
+  {
    "slug": "loi-2025-17-art3",
    "cle": "loi:2025:17:art3",
    "type": "loi",
@@ -1669,9 +1836,9 @@
    },
    "versions": {
     "ar": {
-     "source_id": "finances_lois",
-     "url": "https://www.finances.gov.tn/sites/default/files/2026-01/115725.pdf",
-     "page": "https://www.finances.gov.tn/fr/loi_finance",
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2025/12/Loi2025_17Arabe.pdf",
+     "page": "https://jibaya.tn/ar/docs/loi-des-finances-2026-disponible-en-langue-arabe-uniquement/",
      "lisible": true,
      "motif": null,
      "ocr": false,
@@ -1720,11 +1887,19 @@
        "numero": 48
       }
      ],
-     "date_collecte": "2026-12-12T17:15:54Z",
+     "date_collecte": "2026-12-14T22:41:39Z",
      "fichier": "textes/loi-2025-17-art3.ar.json"
     }
    },
-   "doublons": []
+   "doublons": [
+    {
+     "langue": "ar",
+     "source_id": "finances_lois",
+     "url": "https://www.finances.gov.tn/sites/default/files/2026-01/115725.pdf",
+     "version_annee": 2024,
+     "raison": "meme_version"
+    }
+   ]
   },
   {
    "slug": "reglement-2025-1",
@@ -1919,6 +2094,152 @@
    "doublons": []
   },
   {
+   "slug": "loi-2024-48-art1",
+   "cle": "loi:2024:48:art1",
+   "type": "loi",
+   "numero": 48,
+   "annee": 2024,
+   "date": "2024-12-09",
+   "code": null,
+   "theme": "lois_finances",
+   "titres": {
+    "fr": "Loi de Finances 2025"
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2024/12/Loi2024_48.pdf",
+     "page": "https://jibaya.tn/docs/loi-de-finances-2025-disponible-seulement-en-arabe/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 117,
+     "nb_articles": 87,
+     "nb_caracteres": 132209,
+     "version": {
+      "annee": 2023,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1960,
+       "numero": 22
+      },
+      {
+       "type": "loi",
+       "annee": 1983,
+       "numero": 113
+      },
+      {
+       "type": "loi",
+       "annee": 1984,
+       "numero": 84
+      },
+      {
+       "type": "loi",
+       "annee": 1988,
+       "numero": 62
+      },
+      {
+       "type": "loi",
+       "annee": 1989,
+       "numero": 114
+      },
+      {
+       "type": "loi",
+       "annee": 1992,
+       "numero": 122
+      },
+      {
+       "type": "loi",
+       "annee": 1999,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2001,
+       "numero": 123
+      },
+      {
+       "type": "loi",
+       "annee": 2002,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 82
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 77
+      },
+      {
+       "type": "loi",
+       "annee": 2009,
+       "numero": 40
+      },
+      {
+       "type": "loi",
+       "annee": 2010,
+       "numero": 29
+      },
+      {
+       "type": "loi",
+       "annee": 2013,
+       "numero": 54
+      },
+      {
+       "type": "loi",
+       "annee": 2014,
+       "numero": 47
+      },
+      {
+       "type": "loi",
+       "annee": 2015,
+       "numero": 53
+      },
+      {
+       "type": "loi",
+       "annee": 2016,
+       "numero": 78
+      },
+      {
+       "type": "loi",
+       "annee": 2017,
+       "numero": 66
+      },
+      {
+       "type": "loi",
+       "annee": 2018,
+       "numero": 20
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2020,
+       "numero": 30
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2022,
+       "numero": 79
+      },
+      {
+       "type": "loi",
+       "annee": 2023,
+       "numero": 13
+      }
+     ],
+     "date_collecte": "2026-12-14T22:41:20Z",
+     "fichier": "textes/loi-2024-48-art1.fr.json"
+    }
+   },
+   "doublons": []
+  },
+  {
    "slug": "loi-2024-48-art3",
    "cle": "loi:2024:48:art3",
    "type": "loi",
@@ -2108,7 +2429,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:17Z",
+     "date_collecte": "2026-12-14T22:31:43Z",
      "fichier": "textes/arrete-2022-03-15-art1.ar.json"
     }
    },
@@ -2174,7 +2495,7 @@
        "numero": 138
       }
      ],
-     "date_collecte": "2026-12-08T07:53:05Z",
+     "date_collecte": "2026-12-14T22:29:13Z",
      "fichier": "textes/arrete-2022-08-16-art1.fr.json"
     }
    },
@@ -4213,7 +4534,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:58:29Z",
+     "date_collecte": "2026-12-14T22:35:52Z",
      "fichier": null
     }
    },
@@ -4623,7 +4944,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:26Z",
      "fichier": "textes/decret-2007-1487-art1.fr.json"
     }
    },
@@ -4658,7 +4979,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/decret-2007-1871-art1.fr.json"
     }
    },
@@ -4700,7 +5021,7 @@
        "numero": 86
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2006-01-17-art1.ar.json"
     },
     "fr": {
@@ -4719,7 +5040,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2006-01-17-art1.fr.json"
     }
    },
@@ -4754,7 +5075,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2006-01-17-artunique.fr.json"
     }
    },
@@ -4796,7 +5117,7 @@
        "numero": 86
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2006-04-12-art1.ar.json"
     },
     "fr": {
@@ -4815,7 +5136,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2006-04-12-art1.fr.json"
     }
    },
@@ -4850,7 +5171,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/certificat-daptitude-a-levaluation-du-dommage-corp-a2f8e2.fr.json"
     }
    },
@@ -4885,7 +5206,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:26Z",
      "fichier": "textes/decret-2006-1224-art1.fr.json"
     }
    },
@@ -4941,7 +5262,7 @@
        "numero": 106
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/decret-2006-1224-art2.ar.json"
     }
    },
@@ -4982,7 +5303,7 @@
        "numero": 25
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:26Z",
      "fichier": "textes/decret-2006-2069-art1.fr.json"
     }
    },
@@ -5033,7 +5354,7 @@
        "numero": 106
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/decret-2006-2069-art2.ar.json"
     }
    },
@@ -5074,7 +5395,7 @@
        "numero": 2336
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:26Z",
      "fichier": "textes/decret-2006-2336-art1.fr.json"
     }
    },
@@ -5155,7 +5476,7 @@
        "numero": 106
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/decret-2006-2336-art2.ar.json"
     }
    },
@@ -5206,7 +5527,7 @@
        "numero": 367
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:26Z",
      "fichier": "textes/decret-2006-873-art1.fr.json"
     }
    },
@@ -5267,7 +5588,7 @@
        "numero": 106
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/decret-2006-873-art2.ar.json"
     }
    },
@@ -5302,7 +5623,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/medecins-ayant-le-certificat-daptitude-de-levaluat-2edd5d.fr.json"
     }
    },
@@ -5337,7 +5658,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/texte-462f06.ar.json"
     }
    },
@@ -5378,7 +5699,7 @@
        "numero": 86
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/texte-f17f23.ar.json"
     }
    },
@@ -5476,7 +5797,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:10:36Z",
+     "date_collecte": "2026-12-14T22:28:52Z",
      "fichier": "textes/assurance-maladie-66d5f4.fr.json"
     }
    },
@@ -5637,7 +5958,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:11:25Z",
+     "date_collecte": "2026-12-14T22:31:40Z",
      "fichier": "textes/texte-73038c.ar.json"
     }
    },
@@ -5672,7 +5993,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2003-03-07-art1.fr.json"
     }
    },
@@ -5713,7 +6034,7 @@
        "numero": 91
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2002-06-05-artunique.fr.json"
     }
    },
@@ -5765,7 +6086,7 @@
        "numero": 37
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2002-08-08-art1.ar.json"
     },
     "fr": {
@@ -5784,7 +6105,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2002-08-08-art1.fr.json"
     }
    },
@@ -5840,7 +6161,7 @@
        "numero": 37
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2002-09-02-art1.ar.json"
     }
    },
@@ -5875,7 +6196,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2002-11-02-art1.fr.json"
     }
    },
@@ -5922,7 +6243,7 @@
        "numero": 91
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/decret-2002-543-art1.ar.json"
     },
     "fr": {
@@ -5947,7 +6268,7 @@
        "numero": 2260
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:26Z",
      "fichier": "textes/decret-2002-543-art1.fr.json"
     }
    },
@@ -5982,7 +6303,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:57:17Z",
+     "date_collecte": "2026-12-14T22:35:08Z",
      "fichier": null
     }
    },
@@ -6018,7 +6339,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2001-02-27-art1.ar.json"
     },
     "fr": {
@@ -6037,7 +6358,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2001-02-27-art1.fr.json"
     }
    },
@@ -6072,7 +6393,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2001-07-31-art1.fr.json"
     }
    },
@@ -6113,8 +6434,43 @@
        "numero": 91
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-2001-11-22-art1.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "texte-df00f3",
+   "cle": null,
+   "type": "arrete",
+   "numero": null,
+   "annee": 2001,
+   "date": "2001-02-27",
+   "code": null,
+   "theme": "textes_application",
+   "titres": {
+    "ar": "بيان ترسيم وتجميد قيم مخصصة لتوظيف أموال المدخرات الفنية لحساب مؤسسة التأمين وإعادة التأمين"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "ftusa_reglementation",
+     "url": "http://ftusanet.org/userfiles/pdf1-ar.pdf",
+     "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
+     "pages": 1,
+     "nb_articles": 0,
+     "nb_caracteres": 538,
+     "version": {
+      "annee": 2001,
+      "date": "2001-02-27",
+      "base": "texte"
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:35:30Z",
+     "fichier": "textes/texte-df00f3.ar.json"
     }
    },
    "doublons": []
@@ -6148,7 +6504,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:05Z",
+     "date_collecte": "2026-12-14T22:28:52Z",
      "fichier": "textes/arrete-2000-06-26-art1.fr.json"
     }
    },
@@ -6195,7 +6551,7 @@
        "numero": 2123
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/loi-2000-98-art35.ar.json"
     },
     "fr": {
@@ -6220,7 +6576,7 @@
        "numero": 2123
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/loi-2000-98-art35.fr.json"
     }
    },
@@ -6256,7 +6612,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/loi-1999-95-art1.ar.json"
     },
     "fr": {
@@ -6275,7 +6631,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:05Z",
+     "date_collecte": "2026-12-14T22:28:21Z",
      "fichier": "textes/loi-1999-95-art1.fr.json"
     }
    },
@@ -6324,7 +6680,7 @@
        "numero": 2074
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:26Z",
      "fichier": "textes/decret-1998-1690-art1.fr.json"
     }
    },
@@ -6370,7 +6726,7 @@
        "numero": 2074
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/decret-1998-1690-art2.ar.json"
     }
    },
@@ -6405,7 +6761,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/loi-1996-112-art1.ar.json"
     }
    },
@@ -6455,7 +6811,7 @@
        "numero": 1360
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/decret-1995-415-art1.ar.json"
     },
     "fr": {
@@ -6480,7 +6836,7 @@
        "numero": 1360
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:26Z",
      "fichier": "textes/decret-1995-415-art1.fr.json"
     }
    },
@@ -6527,7 +6883,7 @@
        "numero": 100
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/loi-1994-9-art1.ar.json"
     },
     "fr": {
@@ -6557,7 +6913,7 @@
        "numero": 100
       }
      ],
-     "date_collecte": "2026-12-08T07:53:03Z",
+     "date_collecte": "2026-12-14T22:27:52Z",
      "fichier": "textes/loi-1994-9-art1.fr.json"
     }
    },
@@ -6601,7 +6957,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-1993-01-02-art1.ar.json"
     },
     "fr": {
@@ -6626,7 +6982,7 @@
        "numero": 52
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/arrete-1993-01-02-art1.fr.json"
     }
    },
@@ -6675,7 +7031,7 @@
        "numero": 94
       }
      ],
-     "date_collecte": "2026-12-08T07:53:05Z",
+     "date_collecte": "2026-12-14T22:29:02Z",
      "fichier": "textes/arrete-1992-9-art1.fr.json"
     }
    },
@@ -6710,7 +7066,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:26Z",
      "fichier": "textes/decret-1992-2257-art1.fr.json"
     }
    },
@@ -6745,7 +7101,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/decret-1992-2257-art2.ar.json"
     }
    },
@@ -6786,7 +7142,7 @@
        "numero": 512
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/decret-1992-2258-art1.ar.json"
     }
    },
@@ -6827,7 +7183,7 @@
        "numero": 512
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:26Z",
      "fichier": "textes/decret-1992-2258-art2.fr.json"
     }
    },
@@ -6888,7 +7244,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:26Z",
      "fichier": "textes/decret-1992-2259-art1.fr.json"
     }
    },
@@ -6986,7 +7342,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/loi-1986-106-art52.ar.json"
     },
     "fr": {
@@ -7005,7 +7361,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/loi-1986-106-art52.fr.json"
     }
    },
@@ -7076,7 +7432,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/loi-1980-88-art29.ar.json"
     },
     "fr": {
@@ -7095,7 +7451,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:03Z",
+     "date_collecte": "2026-12-14T22:28:00Z",
      "fichier": "textes/loi-1980-88-art29.fr.json"
     }
    },
@@ -7120,7 +7476,7 @@
    "theme": "textes_application",
    "titres": {
     "ar": "تأمين نقل البضائع عند التوريد",
-    "fr": "Obligation d’assurance du transport des marchandises à l’importation"
+    "fr": "Assurance du transport des marchandises à l'importation"
    },
    "versions": {
     "ar": {
@@ -7145,19 +7501,19 @@
        "numero": 2364
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/loi-1980-88-art30.ar.json"
     },
     "fr": {
-     "source_id": "ftusa_reglementation",
-     "url": "https://www.ftusanet.org/cadre-institutionnel/les-textes-legislatifs-et-reglementaires/#obligation-d-assurance-du-transport-des-marchandises-à-l-importation",
-     "page": "https://www.ftusanet.org/cadre-institutionnel/les-textes-legislatifs-et-reglementaires/",
+     "source_id": "cga_reglementation",
+     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.5_Assurance_transport_marchan.pdf",
+     "page": "https://www.cga.gov.tn/index.php?id=29&L=0",
      "lisible": true,
      "motif": null,
      "ocr": false,
-     "pages": 0,
-     "nb_articles": 21,
-     "nb_caracteres": 8526,
+     "pages": 3,
+     "nb_articles": 12,
+     "nb_caracteres": 5701,
      "version": {
       "annee": 1999,
       "date": null,
@@ -7175,7 +7531,7 @@
        "numero": 2364
       }
      ],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:28:30Z",
      "fichier": "textes/loi-1980-88-art30.fr.json"
     }
    },
@@ -7189,10 +7545,10 @@
     },
     {
      "langue": "fr",
-     "source_id": "cga_reglementation",
-     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.5_Assurance_transport_marchan.pdf",
-     "version_annee": 1993,
-     "raison": "version_plus_ancienne"
+     "source_id": "ftusa_reglementation",
+     "url": "https://www.ftusanet.org/cadre-institutionnel/les-textes-legislatifs-et-reglementaires/#obligation-d-assurance-du-transport-des-marchandises-à-l-importation",
+     "version_annee": 1999,
+     "raison": "meme_version"
     }
    ]
   },
@@ -7225,7 +7581,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/decret-1931-03-26.fr.json"
     }
    },
@@ -7261,7 +7617,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/decret-1931-03-26-art1.ar.json"
     },
     "fr": {
@@ -7272,15 +7628,15 @@
      "motif": null,
      "ocr": false,
      "pages": 8,
-     "nb_articles": 37,
-     "nb_caracteres": 24271,
+     "nb_articles": 41,
+     "nb_caracteres": 24267,
      "version": {
       "annee": 1931,
       "date": "1931-03-26",
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:04Z",
+     "date_collecte": "2026-12-14T22:28:11Z",
      "fichier": "textes/decret-1931-03-26-art1.fr.json"
     }
    },
@@ -7351,14 +7707,14 @@
      "ocr": true,
      "pages": 1,
      "nb_articles": 0,
-     "nb_caracteres": 674,
+     "nb_caracteres": 614,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:57:49Z",
+     "date_collecte": "2026-12-14T22:35:41Z",
      "fichier": "textes/1-1-bdbe62.ar.json"
     }
    },
@@ -7386,14 +7742,14 @@
      "ocr": true,
      "pages": 1,
      "nb_articles": 0,
-     "nb_caracteres": 637,
+     "nb_caracteres": 571,
      "version": {
       "annee": null,
       "date": null,
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:57:59Z",
+     "date_collecte": "2026-12-14T22:35:50Z",
      "fichier": "textes/1-2-4c2f47.ar.json"
     }
    },
@@ -7994,7 +8350,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:37Z",
+     "date_collecte": "2026-12-14T22:34:28Z",
      "fichier": null
     }
    },
@@ -8226,7 +8582,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:57Z",
+     "date_collecte": "2026-12-14T22:34:48Z",
      "fichier": null
     }
    },
@@ -8261,7 +8617,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:57:06Z",
+     "date_collecte": "2026-12-14T22:34:59Z",
      "fichier": null
     }
    },
@@ -8296,7 +8652,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:46Z",
+     "date_collecte": "2026-12-14T22:34:39Z",
      "fichier": null
     }
    },
@@ -8331,7 +8687,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/les-tarifs-cadres-des-frais-de-soin-des-victimes-d-57256d.fr.json"
     }
    },
@@ -8562,7 +8918,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:57:27Z",
+     "date_collecte": "2026-12-14T22:35:18Z",
      "fichier": null
     }
    },
@@ -8597,7 +8953,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:07Z",
+     "date_collecte": "2026-12-14T22:29:25Z",
      "fichier": "textes/norme-26.fr.json"
     }
    },
@@ -8632,7 +8988,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:08Z",
+     "date_collecte": "2026-12-14T22:29:34Z",
      "fichier": "textes/norme-27.fr.json"
     }
    },
@@ -8667,7 +9023,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:09Z",
+     "date_collecte": "2026-12-14T22:29:44Z",
      "fichier": "textes/norme-28.fr.json"
     }
    },
@@ -8702,7 +9058,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:10Z",
+     "date_collecte": "2026-12-14T22:29:53Z",
      "fichier": "textes/norme-29.fr.json"
     }
    },
@@ -8737,7 +9093,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:11Z",
+     "date_collecte": "2026-12-14T22:30:03Z",
      "fichier": "textes/norme-30.fr.json"
     }
    },
@@ -8772,7 +9128,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:12Z",
+     "date_collecte": "2026-12-14T22:30:13Z",
      "fichier": "textes/norme-31.fr.json"
     }
    },
@@ -8884,6 +9240,49 @@
    "doublons": []
   },
   {
+   "slug": "note-commune-2-loi-2024-48",
+   "cle": "note_commune:2:loi:2024:48",
+   "type": "note_commune",
+   "numero": 2,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "fr": "Note Commune N°02: Commentaire des dispositions de l’article 74 de la loi n°2024-48 du 9 décembre 2024 portant loi de finances pour l’année 2025 relatives aux mesures pour faciliter la régularisation de la situation des personnes au titre des créances fiscales, amendes fiscales administratives, défaut relatif à la déclaration d’impôt et au dépôt des déclarations rectificatives et à l’abandon des amendes et condamnations pécuniaires."
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2025/01/Note-Commune-N°02-2.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n02-2/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 9,
+     "nb_articles": 0,
+     "nb_caracteres": 16299,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:40:46Z",
+     "fichier": "textes/note-commune-2-loi-2024-48.fr.json"
+    }
+   },
+   "doublons": [
+    {
+     "langue": "fr",
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2025/01/مذكرة-عامة-عدد-2-4.pdf",
+     "version_annee": null,
+     "raison": "lien_mort"
+    }
+   ]
+  },
+  {
    "slug": "note-commune-20-loi-2017-66",
    "cle": "note_commune:20:loi:2017:66",
    "type": "note_commune",
@@ -8919,6 +9318,152 @@
    "doublons": []
   },
   {
+   "slug": "note-commune-3-loi-2024-48",
+   "cle": "note_commune:3:loi:2024:48",
+   "type": "note_commune",
+   "numero": 3,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "fr": "Note Commune N°03 : Commentaire des dispositions de l’article 36 de la loi n°2024-48 du 09 décembre 2024, portant loi de finances pour l’année 2025 relatives à l’allègement de la charge fiscale des individus et au renforcement de l’équité fiscale."
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2025/01/Note-Commune-03-1.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n03/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 6,
+     "nb_articles": 0,
+     "nb_caracteres": 10380,
+     "version": {
+      "annee": 1989,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1989,
+       "numero": 114
+      }
+     ],
+     "date_collecte": "2026-12-14T22:40:35Z",
+     "fichier": "textes/note-commune-3-loi-2024-48.fr.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-4-loi-2024-48",
+   "cle": "note_commune:4:loi:2024:48",
+   "type": "note_commune",
+   "numero": 4,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "fr": "Note Commune N°04: Commentaire des dispositions de l’article 39 de la loi n°2024-48 du 09décembre 2024, portant loi de finances pour l’année 2025 relatives à la maîtrise du recouvrement de l’impôt sur les revenus des propriétés bâties."
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2025/02/Note-Commune-N°04-2.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n04-2025/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 3,
+     "nb_articles": 0,
+     "nb_caracteres": 5058,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:40:23Z",
+     "fichier": "textes/note-commune-4-loi-2024-48.fr.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-5-loi-2024-48",
+   "cle": "note_commune:5:loi:2024:48",
+   "type": "note_commune",
+   "numero": 5,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "fr": "Note Commune N°05: Commentaire des dispositions de l’article 38 de la loi n°2024-48 du 09 décembre 2024 portant loi de finances pour l’année 2025, relatives à l’institution d’une contribution conjoncturelle due par les grandes entreprises au profit du budget de l’Etat pour l’année 2025."
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2025/02/Note-Commune-N°05.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n05-2025/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 5,
+     "nb_articles": 0,
+     "nb_caracteres": 8523,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:40:14Z",
+     "fichier": "textes/note-commune-5-loi-2024-48.fr.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-6-loi-2024-48",
+   "cle": "note_commune:6:loi:2024:48",
+   "type": "note_commune",
+   "numero": 6,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "fr": "Note Commune N°06: Commentaire des dispositions de l’article 68 de la loi n°2024-48 du 09 décembre 2024, portant loi de finances pour l’année 2025 relatives à la lutte contre l’évasion fiscale pour les opérations de vente à travers l’internet et à travers les moyens de diffusion audiovisuelle."
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2025/03/Note-Commune-N°06.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n06-2025/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 4,
+     "nb_articles": 0,
+     "nb_caracteres": 7368,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:40:04Z",
+     "fichier": "textes/note-commune-6-loi-2024-48.fr.json"
+    }
+   },
+   "doublons": []
+  },
+  {
    "slug": "note-commune-8-loi-2019-78",
    "cle": "note_commune:8:loi:2019:78",
    "type": "note_commune",
@@ -8949,6 +9494,623 @@
      "modificatifs": [],
      "date_collecte": "2026-12-08T00:32:22Z",
      "fichier": null
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-9-loi-2024-48",
+   "cle": "note_commune:9:loi:2024:48",
+   "type": "note_commune",
+   "numero": 9,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "fr": "Note Commune n°09 : Commentaire des dispositions de l’article 42 de la loi n°2024-48 du 9 décembre 2024 portant loi de finances pour l’année 2025 relatives à l’habilitation de l’administration fiscale à utiliser les résultats des constatations faites sur place pour déterminer la valeur commerciale des immeubles, des droits immobiliers et des fonds de commerce dans le cadre de la vérification fiscale préliminaire."
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2025/06/Note-Commune-N°09.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n09-2025/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 6,
+     "nb_articles": 0,
+     "nb_caracteres": 8431,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:39:34Z",
+     "fichier": "textes/note-commune-9-loi-2024-48.fr.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n02-commentaire-des-dispositions-de-l-e8e13f",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 2,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note Commune N°02: Commentaire des dispositions de l’article 53 de la loi n°2025-17 du 12 décembre 2025 portant loi de finances pour l’année 2026 relatives aux mesures concernant l’élargissement du champ d’application du régime de la facturation électronique. (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2026/01/مذكرة-عامة-عدد-2-لسنة-2026.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n02-2026/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 8,
+     "nb_articles": 0,
+     "nb_caracteres": 9416,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:38:48Z",
+     "fichier": "textes/note-commune-n02-commentaire-des-dispositions-de-l-e8e13f.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n03-commentaire-des-dispositions-de-l-1f78a1",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 3,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note commune N°03: Commentaire des dispositions de l’article 52 de la loi n°2025-17 du 12 décembre 2025, portant loi de finances pour l’année 2026 relatives à l’assouplissement des procédures administratives pour les tunisiens non-résidents en Tunisie. (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-03-1.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-03-2026/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 3,
+     "nb_articles": 0,
+     "nb_caracteres": 3661,
+     "version": {
+      "annee": 2025,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2025,
+       "numero": 17
+      }
+     ],
+     "date_collecte": "2026-12-14T22:38:38Z",
+     "fichier": "textes/note-commune-n03-commentaire-des-dispositions-de-l-1f78a1.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n04-commentaire-des-dispositions-de-l-1369b7",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 4,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note commune N°04: Commentaire des dispositions de l’article 69 de la loi n°2025-17 du 12 décembre 2025, portant loi de finances pour l’année 2026 relatives à l’assouplissement de la régularisation de la situation des contribuables au titre des créances fiscales. (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-04.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n04-2026/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 7,
+     "nb_articles": 0,
+     "nb_caracteres": 9705,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:37:56Z",
+     "fichier": "textes/note-commune-n04-commentaire-des-dispositions-de-l-1369b7.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n05-commentaire-des-dispositions-de-l-f3e9d8",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 5,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note Commune N°05: Commentaire des dispositions de l’article 60 de la loi n° 2025-17 du 12 décembre 2025 portant loi de finances pour l’année 2026 relatives à l’alignement de la fiscalité en matière de la taxe pour la protection de l’environnement de certains produits fabriqués localement avec leurs similaires importés. (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-05.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n05-2026/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 41,
+     "nb_articles": 0,
+     "nb_caracteres": 64674,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:38:35Z",
+     "fichier": "textes/note-commune-n05-commentaire-des-dispositions-de-l-f3e9d8.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n06-commentaire-des-dispositions-des--ad2b69",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 6,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note Commune N°06: Commentaire des dispositions des articles 46 et 47 de la loi n°2025-17, du 12 décembre 2025 portant loi de finances pour l’année 2026 relatives aux dispositions concernant l’allègement de la fiscalité des véhicules automobiles équipés d’un moteur thermique et d’un moteur électrique rechargeable et les bornes de recharge pour véhicules, ainsi que les intrants nécessaires à la fabrication des batteries au lithium. (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-06.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n06-2026/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 11,
+     "nb_articles": 0,
+     "nb_caracteres": 12873,
+     "version": {
+      "annee": 2025,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2025,
+       "numero": 17
+      }
+     ],
+     "date_collecte": "2026-12-14T22:38:07Z",
+     "fichier": "textes/note-commune-n06-commentaire-des-dispositions-des--ad2b69.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n07-commentaire-des-dispositions-de-l-1ff435",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 7,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note Commune N°07: Commentaire des dispositions de l’article 20 de la loi n°2025-17 du 12 décembre 2025, portant loi de finances pour l’année 2026. (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-07.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n07-2026/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 3,
+     "nb_articles": 0,
+     "nb_caracteres": 3169,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:37:45Z",
+     "fichier": "textes/note-commune-n07-commentaire-des-dispositions-de-l-1ff435.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n07-commentaire-des-dispositions-des--ff7ea8",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 7,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note Commune N°07:  Commentaire des dispositions des articles 31 et 64 de la loi n°2024-48   du 9 décembre 2024 portant loi de finances pour l’année 2025 relative à  la révision des taux de la taxe sur la valeur ajoutée (TVA).  (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2025/03/مذكرة-عامة-عدد-07.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n07-2025/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 6,
+     "nb_articles": 0,
+     "nb_caracteres": 6757,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:39:54Z",
+     "fichier": "textes/note-commune-n07-commentaire-des-dispositions-des--ff7ea8.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n08-commentaire-des-dispositions-de-l-6ef351",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 8,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note Commune N°08: Commentaire des dispositions de l’article 38 de la loi n°2025-17 du 12 décembre 2025 portant loi de finances pour l’année 2026 relatives à l’appui à la contribution sociale des individus et des entreprises. (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-08.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n08-2026/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 5,
+     "nb_articles": 0,
+     "nb_caracteres": 7064,
+     "version": {
+      "annee": 2025,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2025,
+       "numero": 17
+      }
+     ],
+     "date_collecte": "2026-12-14T22:38:15Z",
+     "fichier": "textes/note-commune-n08-commentaire-des-dispositions-de-l-6ef351.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n08-commentaire-des-dispositions-de-l-a543c8",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 8,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note Commune n°08 : Commentaire des dispositions de l’article 37 de la loi n°2024-48 du 09 décembre 2024, portant loi de finances pour l’année 2025 relatives à l’appui à l’équité fiscale par l’adoption de taux progressifs de l’impôt sur les sociétés. (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2025/03/مذكرة-عامة-عدد-08.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n08-2025/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 12,
+     "nb_articles": 0,
+     "nb_caracteres": 19758,
+     "version": {
+      "annee": 2024,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2014,
+       "numero": 47
+      },
+      {
+       "type": "loi",
+       "annee": 2024,
+       "numero": 48
+      }
+     ],
+     "date_collecte": "2026-12-14T22:39:46Z",
+     "fichier": "textes/note-commune-n08-commentaire-des-dispositions-de-l-a543c8.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n09-commentaire-des-dispositions-de-l-d36afe",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 9,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note Commune N°09: Commentaire des dispositions de l’article 44 de la loi n°2025-17 du 12 décembre 2025 portant loi de finances pour l’année 2026 relatives aux mesures concernant l’allègement du coût des projets publics financés par des crédits extérieurs affectés. (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-09.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n09-2026/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 7,
+     "nb_articles": 0,
+     "nb_caracteres": 11908,
+     "version": {
+      "annee": 2025,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2025,
+       "numero": 17
+      }
+     ],
+     "date_collecte": "2026-12-14T22:37:35Z",
+     "fichier": "textes/note-commune-n09-commentaire-des-dispositions-de-l-d36afe.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n10-commentaire-des-dispositions-de-l-2a6485",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 10,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note Commune n°10: Commentaire des dispositions de l’article 71 de la loi n°2024-48 du 9 décembre 2024, portant loi de finances pour l’année 2025 relatives au renforcement de la conformité aux obligations relatives au régime de facturation électronique. (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2025/06/مذكرة-عامة-عدد-10-لسنة-2025.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n10/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 9,
+     "nb_articles": 0,
+     "nb_caracteres": 10138,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:39:26Z",
+     "fichier": "textes/note-commune-n10-commentaire-des-dispositions-de-l-2a6485.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n10-commentaires-des-dispositions-de--13326c",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 10,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note Commune N°10: Commentaires des dispositions de l’article 32 de la loi n° 2025-17 du 12 décembre 2025, relative à la loi de finances pour l’année 2026, portant création du « Fonds de soutien des personnes à handicap ». . (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-10.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n10-commentaires-des-dispositions-de-larticle-32-de-la-loi-n-2025-17-du-12-decembre-2025-relative-a-la-loi-de-finances-pour-lannee-2026-portant-creat-2/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 7,
+     "nb_articles": 0,
+     "nb_caracteres": 8807,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:37:25Z",
+     "fichier": "textes/note-commune-n10-commentaires-des-dispositions-de--13326c.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n11-commentaire-des-dispositions-des--7134d9",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 11,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note Commune N°11: Commentaire des dispositions des articles 20,30,48,49 et 54 de la loi n°2025-17 du 12 décembre 2025 portant loi de finances pour l’année 2026 relatives aux droits d’enregistrement et de timbre. (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-11.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n11-2026/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 5,
+     "nb_articles": 0,
+     "nb_caracteres": 9315,
+     "version": {
+      "annee": 2018,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1981,
+       "numero": 100
+      },
+      {
+       "type": "decret",
+       "annee": 2017,
+       "numero": 1253
+      },
+      {
+       "type": "loi",
+       "annee": 2018,
+       "numero": 56
+      }
+     ],
+     "date_collecte": "2026-12-14T22:37:15Z",
+     "fichier": "textes/note-commune-n11-commentaire-des-dispositions-des--7134d9.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n12-commentaire-des-dispositions-de-l-91f0ea",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 12,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note Commune N°12: Commentaire des dispositions de l’article 43 de la loi n°2025-17 du 12 décembre 2025 portant loi de finances pour l’année 2026 relatives à l’exonération des services de l’Etat, des collectivités locales et établissements publics à caractère administratif de la taxe due sur les demandes d’ordonnances sur requêtes, d’injonctions de payer et les demandes en rétraction formées à leurs à leur encontre. (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2026/04/مذكرة-عامة-عدد-12.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n12-2026/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 4,
+     "nb_articles": 0,
+     "nb_caracteres": 4979,
+     "version": {
+      "annee": 2023,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2023,
+       "numero": 13
+      }
+     ],
+     "date_collecte": "2026-12-14T22:37:06Z",
+     "fichier": "textes/note-commune-n12-commentaire-des-dispositions-de-l-91f0ea.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "note-commune-n13-commentaire-des-dispositions-de-l-fea501",
+   "cle": null,
+   "type": "note_commune",
+   "numero": 13,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "fiscalite",
+   "titres": {
+    "ar": "Note Commune N°13: Commentaire des dispositions de l’article 88 de la loi n°2025-17 du 12 décembre 2025 portant loi de finances pour l’année 2026 relatives à l’instauration de l’impôt sur la fortune. (Cette note commune est disponible en langue arabe uniquement)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2026/06/مذكرة-عامة-عدد-13-لسنة-2026.pdf",
+     "page": "https://jibaya.tn/docs/note-commune-n13-commentaire-des-dispositions-de-larticle-88-de-la-loi-n2025-17-du-12-decembre-2025-portant-loi-de-finances-pour-lannee-2026-relatives-a-linsta/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 10,
+     "nb_articles": 0,
+     "nb_caracteres": 15707,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:36:56Z",
+     "fichier": "textes/note-commune-n13-commentaire-des-dispositions-de-l-fea501.ar.json"
     }
    },
    "doublons": []
@@ -9530,7 +10692,7 @@
        "numero": 36
       }
      ],
-     "date_collecte": "2026-12-08T07:53:15Z",
+     "date_collecte": "2026-12-14T22:31:11Z",
      "fichier": "textes/texte-2d8659.ar.json"
     }
    },
@@ -9681,7 +10843,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:14Z",
+     "date_collecte": "2026-12-14T22:30:24Z",
      "fichier": null
     }
    },
@@ -9786,7 +10948,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:56:36Z",
+     "date_collecte": "2026-12-14T22:34:27Z",
      "fichier": "textes/texte-7b0031.ar.json"
     }
    },
@@ -10038,41 +11200,6 @@
    "doublons": []
   },
   {
-   "slug": "texte-df00f3",
-   "cle": null,
-   "type": "autre",
-   "numero": null,
-   "annee": null,
-   "date": null,
-   "code": null,
-   "theme": "textes_application",
-   "titres": {
-    "ar": "بيان ترسيم وتجميد قيم مخصصة لتوظيف أموال المدخرات الفنية لحساب مؤسسة التأمين وإعادة التأمين"
-   },
-   "versions": {
-    "ar": {
-     "source_id": "ftusa_reglementation",
-     "url": "http://ftusanet.org/userfiles/pdf1-ar.pdf",
-     "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
-     "lisible": false,
-     "motif": "police",
-     "ocr": false,
-     "pages": 1,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
-     "version": {
-      "annee": null,
-      "date": null,
-      "base": null
-     },
-     "modificatifs": [],
-     "date_collecte": "2026-12-10T21:57:36Z",
-     "fichier": null
-    }
-   },
-   "doublons": []
-  },
-  {
    "slug": "texte-f16792",
    "cle": null,
    "type": "autre",
@@ -10200,5 +11327,5 @@
   }
  ],
  "codes_manquants": [],
- "nb_doublons": 18
+ "nb_doublons": 20
 }
