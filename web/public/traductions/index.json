@@ -551,6 +551,14 @@
   "segments_non_traduits": 36,
   "segments": 329
  },
+ "textes/loi-2024-48-art1.fr.json": {
+  "fichier": "traductions/loi-2024-48-art1.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-15T13:46:28Z",
+  "segments_non_traduits": 130,
+  "segments": 711
+ },
  "textes/loi-2024-48-art3.ar.json": {
   "fichier": "traductions/loi-2024-48-art3.ar-fr.json",
   "langue": "fr",
