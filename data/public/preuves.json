@@ -1012,86 +1012,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efd311220.pdf",
    "sha256": "8c1f17750fa2e8cac7c1a4bd8a896ad3cf6acd0e42e20d0aac968d0e8cccde0b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216233826/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efd311220.pdf",
+   "archive_le": "2026-12-16T23:38:26Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_biat_efd311220.pdf",
    "sha256": "d69bd9a2a4da6a5d972804c54bdada3aa92aee1ed63c9ce0a52f15d2fa799a28",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260208162137/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_biat_efd311220.pdf",
+   "archive_le": "2026-02-08T16:21:37Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attijari_assurance_efd311220.pdf",
    "sha256": "e4a8fc8203e465bd017eb72792a9b481b1461774c6cb72deea5d6b56fd56ab6c",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216233929/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attijari_assurance_efd311220.pdf",
+   "archive_le": "2026-12-16T23:39:29Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efd_31-12-2020_annule_et_remplace.pdf",
    "sha256": "6b670c2fdc17310dca42ee9bb175828eebdb6bb73edab7c0ad24f4c354c39a47",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216234012/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efd_31-12-2020_annule_et_remplace.pdf",
+   "archive_le": "2026-12-16T23:40:12Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/zitouna_takaful_ef31-12-2020.pdf",
    "sha256": "cc7ee633c3eb970edf00e5fe708bb7eb475aa302ca5cf727dff96647a26cb55c",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216234052/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/zitouna_takaful_ef31-12-2020.pdf",
+   "archive_le": "2026-12-16T23:40:52Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/hayett_efd311220.pdf",
    "sha256": "2f17c099a3ba02e11efdb9e0d0c9d2a32e24132840ec36bd5e0b02c3132ff448",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216234243/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/hayett_efd311220.pdf",
+   "archive_le": "2026-12-16T23:42:43Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_vie_efd311220.pdf",
    "sha256": "f859b4515bc442a6edb0429f3efba26551e8dfd7e8d71af1a1ca014aa3908571",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250423111330/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_vie_efd311220.pdf",
+   "archive_le": "2025-04-23T11:13:30Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/comar_efd311220.pdf",
    "sha256": "a069cac686e1ab4ba928961905d843a903f0f3fcca6cc04524386bd8dc1b37d8",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216234339/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/comar_efd311220.pdf",
+   "archive_le": "2026-12-16T23:43:39Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_ef31-12-2020.pdf",
    "sha256": "4e048620173305b0be1279822142ea257a5d2bf4f365ac169efe65ccc21c9938",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216234422/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_ef31-12-2020.pdf",
+   "archive_le": "2026-12-16T23:44:22Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ef_attakafulia31-12-2019.pdf",
    "sha256": "5564f1be29ca375dc3ab86083dc615820916048ce5c141f215a0fb27bdaf3a6a",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216234511/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ef_attakafulia31-12-2019.pdf",
+   "archive_le": "2026-12-16T23:45:11Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efd311219.pdf",
    "sha256": "49f8470e2eccd2408d89b731d4d44676cfee3a6fed79322dead77f671a2b9eb7",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240213001607/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efd311219.pdf",
+   "archive_le": "2024-02-13T00:16:07Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_efd311219.pdf",
    "sha256": "bb255dab28572d871fe7becd1dc7cb11a1bd4d0d8bf855e098d784f82ab8b98b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216234718/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_efd311219.pdf",
+   "archive_le": "2026-12-16T23:47:18Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_efd311219.pdf",
@@ -7633,9 +7633,9 @@
   }
  ],
  "resume": {
-  "archive": 25,
-  "existant": 103,
+  "archive": 34,
+  "existant": 106,
   "echec": 16,
-  "en_attente": 946
+  "en_attente": 934
  }
 }
