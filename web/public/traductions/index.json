@@ -559,14 +559,6 @@
   "segments_non_traduits": 130,
   "segments": 711
  },
- "textes/loi-2024-48-art3.ar.json": {
-  "fichier": "traductions/loi-2024-48-art3.ar-fr.json",
-  "langue": "fr",
-  "modele": "Helsinki-NLP/opus-mt-ar-fr",
-  "genere_le": "2026-12-12T09:35:39Z",
-  "segments_non_traduits": 27,
-  "segments": 653
- },
  "textes/loi-2025-17-art1.fr.json": {
   "fichier": "traductions/loi-2025-17-art1.fr-ar.json",
   "langue": "ar",
@@ -582,6 +574,14 @@
   "genere_le": "2026-12-12T09:28:37Z",
   "segments_non_traduits": 14,
   "segments": 545
+ },
+ "textes/loi-2026-22-art3.ar.json": {
+  "fichier": "traductions/loi-2026-22-art3.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-16T16:21:57Z",
+  "segments_non_traduits": 38,
+  "segments": 877
  },
  "textes/loi-2026-22.ar.json": {
   "fichier": "traductions/loi-2026-22.ar-fr.json",

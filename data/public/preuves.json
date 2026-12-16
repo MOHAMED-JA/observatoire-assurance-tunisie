@@ -928,86 +928,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_maghrebia_efd311221.pdf",
    "sha256": "11a503b7ef3e93a32244a15dfd44c87ae0abe297e68bebad629b2037ee48dd02",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216160020/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_maghrebia_efd311221.pdf",
+   "archive_le": "2026-12-16T16:00:20Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_maghrebia_efc311221.pdf",
    "sha256": "a75cb16e1cf140dc1141c75a285533ad8e3b9d79002143c6d8eccbadb12a6f2e",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216160108/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_maghrebia_efc311221.pdf",
+   "archive_le": "2026-12-16T16:01:08Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurances_efd311221.pdf",
    "sha256": "06665295b955df9460ebcd9e66a49570c7faa59b9a9955bf07c89b2ca38d18bd",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216160151/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurances_efd311221.pdf",
+   "archive_le": "2026-12-16T16:01:51Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_vie_efd311220.pdf",
    "sha256": "a581641bb9563830c9802e105b5e4771cb095fb4c18c1107ed2bca676ee1c837",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216160238/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_vie_efd311220.pdf",
+   "archive_le": "2026-12-16T16:02:38Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attakafulia_efd311220.pdf",
    "sha256": "e14907912713f5c55a2071098acc8f2579cc6d5e93f20eebd89875fdcc3e0118",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efd311220.pdf",
    "sha256": "c26191efca2b3318250f8a12ce5add2b441d81a9e21215c169125fcf529652f5",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_efd311220.pdf",
    "sha256": "4e45769efd5d546688905ee0db67af9c155ed9d0af95b381812c9abc04d01bf2",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_ef31-12-2020.pdf",
    "sha256": "74312a37f5ce2de6841b3158c7ccb82209d4f544d6c1fc2495476fb7c1daad66",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216160744/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_ef31-12-2020.pdf",
+   "archive_le": "2026-12-16T16:07:44Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/astree_ef31-12-2020.pdf",
    "sha256": "60be68294fd7be9ef2f24ee6b12107a0e5ead997e21e5db94fb604b0d0b30886",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216160941/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/astree_ef31-12-2020.pdf",
+   "archive_le": "2026-12-16T16:09:41Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/maghrebia_vie_ef31-12-2020.pdf",
    "sha256": "62b90ecd6f943bdb3d1568617f4b0b01aeed6ecd434daf5a1141064e2c4d6fc5",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216161102/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/maghrebia_vie_ef31-12-2020.pdf",
+   "archive_le": "2026-12-16T16:11:02Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/uib_assurances_ef31-12_-2020.pdf",
    "sha256": "66d4e314c504f21613b75b34c75d8e4c9e98f19ec32a7c8690405e43f8ea10e2",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_maghrebia_efd311220.pdf",
    "sha256": "ce4061ca9b62184c2ccf4da73fa7c8cac63272dd29896797df406a646040712b",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efd311220.pdf",
@@ -7611,6 +7611,13 @@
    "statut": "en_attente"
   },
   {
+   "url": "https://www.finances.gov.tn/sites/default/files/2026-12/LF2027_compressed.pdf",
+   "sha256": "a2caeec817f809268a22518e2c76ff2868b2cf9e7485ecf8aa99bdb94b900a72",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
    "sha256": "87ef69844f9e9b1b599f252a92d00195514096a336e41ac56f343fcd58192e53",
    "archive": null,
@@ -7626,9 +7633,9 @@
   }
  ],
  "resume": {
-  "archive": 18,
+  "archive": 25,
   "existant": 103,
-  "echec": 11,
-  "en_attente": 957
+  "echec": 16,
+  "en_attente": 946
  }
 }

@@ -851,12 +851,12 @@
   "frequence": "quotidienne",
   "definition": "Nombre de dinars pour 1 euro, cours moyen du marché interbancaire (BCT).",
   "derniere": {
-   "date": "2026-12-14",
-   "valeur": "3.3526",
+   "date": "2026-12-15",
+   "valeur": "3.3606",
    "source_id": "bct_cours",
    "url_document": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
-   "date_publication": "2026-12-14",
-   "date_collecte": "2026-12-16T01:01:09Z"
+   "date_publication": "2026-12-15",
+   "date_collecte": "2026-12-16T15:54:55Z"
   },
   "serie": [
    {
@@ -898,6 +898,11 @@
     "date": "2026-12-14",
     "valeur": "3.3526",
     "source_id": "bct_cours"
+   },
+   {
+    "date": "2026-12-15",
+    "valeur": "3.3606",
+    "source_id": "bct_cours"
    }
   ]
  },
@@ -909,12 +914,12 @@
   "frequence": "quotidienne",
   "definition": "Nombre de dinars pour 1 dollar US, cours moyen du marché interbancaire (BCT).",
   "derniere": {
-   "date": "2026-12-14",
-   "valeur": "3.0816",
+   "date": "2026-12-15",
+   "valeur": "3.1044",
    "source_id": "bct_cours",
    "url_document": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
-   "date_publication": "2026-12-14",
-   "date_collecte": "2026-12-16T01:01:09Z"
+   "date_publication": "2026-12-15",
+   "date_collecte": "2026-12-16T15:54:55Z"
   },
   "serie": [
    {
@@ -955,6 +960,11 @@
    {
     "date": "2026-12-14",
     "valeur": "3.0816",
+    "source_id": "bct_cours"
+   },
+   {
+    "date": "2026-12-15",
+    "valeur": "3.1044",
     "source_id": "bct_cours"
    }
   ]
