@@ -844,86 +844,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efd311221.pdf",
    "sha256": "0483794c9b2a4b402110444b83934d4e024d55685bb8b126282b38e461670422",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20220627185539/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efd311221.pdf",
+   "archive_le": "2022-06-27T18:55:39Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/zitouna_takaful_efd311221.pdf",
    "sha256": "36c6cf0f8c88d5b0797a408fb52dfe4cf1238ad16d27518fe706ba047233f7cc",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251117041611/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/zitouna_takaful_efd311221.pdf",
+   "archive_le": "2025-11-17T04:16:11Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_biat_efd311221.pdf",
    "sha256": "4049419b73561ea2561b38029cfca42caea0a95e852102f6244cc30f0becde6c",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20220625224933/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_biat_efd311221.pdf",
+   "archive_le": "2022-06-25T22:49:33Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_efd311221.pdf",
    "sha256": "d33bc4cae411bed3e9ea5ab1cd81f8caa8c40f44e8ac024985ae957c0eed9efe",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20220625232016/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_efd311221.pdf",
+   "archive_le": "2022-06-25T23:20:16Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/at_takafulia_efd311221.pdf",
    "sha256": "ca76ee4e97d5567bb0e6181a5a2cebd77b55ae0acfbdff506ca4051ae75a87df",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20220627180637/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/at_takafulia_efd311221.pdf",
+   "archive_le": "2022-06-27T18:06:37Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/uib_assurances_efd311221.pdf",
    "sha256": "9d74fd39c5aa5dc12363c890b1fdab0d44aac11f0ad6cb1ad6f15fc31c196d20",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216081613/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/uib_assurances_efd311221.pdf",
+   "archive_le": "2026-12-16T08:16:13Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_vie_efd311221.pdf",
    "sha256": "ba6a3882c0d5cd537af268cebf405d37d5a6cdd82865e960286e266e66daaaf9",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250114121003/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_vie_efd311221.pdf",
+   "archive_le": "2025-01-14T12:10:03Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efd311221.pdf",
    "sha256": "c79c6241ecb6ace4571c17f9c666d32b0384d8243acaeefbfa0fb0fa3fc2ba4d",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216081710/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efd311221.pdf",
+   "archive_le": "2026-12-16T08:17:10Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_vie_efd311221.pdf",
    "sha256": "07e370f9cd07c2cbace5a67f1d81f6f433a18839f3017890391ede17280acf5c",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216081750/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_vie_efd311221.pdf",
+   "archive_le": "2026-12-16T08:17:50Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/hayett_assurances_efd311221.pdf",
    "sha256": "afd822f7d9b86544e1c014257f97bcf3d0bdecf8b0e59022858d899c63979867",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261216081830/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/hayett_assurances_efd311221.pdf",
+   "archive_le": "2026-12-16T08:18:30Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/comar_efd311221.pdf",
    "sha256": "e4320d84fcf0434c540539f599517e15101c88d76c11f606ebdec9ba668ad2f8",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/maghrebia_vie_efd311221.pdf",
    "sha256": "cb8a9aa9804e28cf2e7231f376af9ddc752ea121fffa72eeef2eae9cb599608b",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_maghrebia_efd311221.pdf",
@@ -7626,9 +7626,9 @@
   }
  ],
  "resume": {
-  "archive": 14,
-  "existant": 97,
-  "echec": 9,
-  "en_attente": 969
+  "archive": 18,
+  "existant": 103,
+  "echec": 11,
+  "en_attente": 957
  }
 }
