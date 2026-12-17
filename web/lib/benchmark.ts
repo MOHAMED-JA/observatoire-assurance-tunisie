@@ -2,7 +2,16 @@
 // pondérés des ensembles de comparaison, rangs, écarts et points d'attention. Aucune valeur n'est inventée :
 // un poste manquant donne « non disponible » (null), jamais zéro.
 
-export type Unite = "%" | "x";
+/** % : taux ; x : multiple ; nb : effectif (nombre) ; dt : dinars (montant par employé). */
+export type Unite = "%" | "x" | "nb" | "dt";
+
+/** Échelle d'affichage (valeur × échelle), nombre de décimales et suffixe de l'unité. */
+export function unitFormat(u: Unite, locale: "fr" | "ar"): { scale: number; digits: number; suffix: string } {
+  if (u === "%") return { scale: 100, digits: 1, suffix: "%" };
+  if (u === "x") return { scale: 1, digits: 2, suffix: "x" };
+  if (u === "dt") return { scale: 0.001, digits: 0, suffix: locale === "ar" ? "ألف د" : "mille DT" };
+  return { scale: 1, digits: 0, suffix: "" };
+}
 export type Sens = "up" | "down" | null;
 
 export interface Indicateur {
@@ -126,6 +135,7 @@ export function evaluate(ind: Indicateur, v: Record<string, number | undefined>)
   if (keysOf(ind).some((k) => v[k] === undefined || v[k] === null)) return null;
   const vv = v as Record<string, number>;
   const num = sum(ind.num, vv) - sum(ind.moins, vv);
+  if (ind.den.length === 0) return num; // valeur brute (effectif), pas un ratio
   const den = (sum(ind.den, vv) - sum(ind.den_moins, vv)) * ind.coef;
   return den > 0 ? num / den : null;
 }
@@ -195,7 +205,9 @@ export function aggregate(b: Benchmark, ind: Indicateur, members: Entite[], year
     n++;
   }
   for (const k of keysOf(ind)) if (k.startsWith("M.") && m[k] !== undefined) acc[k] = m[k]!;
-  return { value: n ? evaluate(ind, acc) : null, n, total: members.length, median: median(vals) };
+  // valeur brute (effectif) : la référence est la moyenne par entité, pas la somme de l'ensemble
+  const value = !n ? null : ind.den.length === 0 ? evaluate(ind, acc)! / n : evaluate(ind, acc);
+  return { value, n, total: members.length, median: median(vals) };
 }
 
 export interface Rank {
@@ -237,7 +249,8 @@ export interface Attention {
 }
 
 /** Seuil de signalement : 5 points pour un pourcentage, 0,25 pour un multiple. */
-const THRESHOLD: Record<Unite, number> = { "%": 0.05, x: 0.25 };
+// effectif et montant par employé : pas de seuil absolu commun, pas de point d'attention automatique
+const THRESHOLD: Record<Unite, number> = { "%": 0.05, x: 0.25, nb: Infinity, dt: Infinity };
 
 /** Points d'attention automatiques : écarts significatifs à la référence, les plus marqués d'abord. Les parts de
  *  marché sont exclues (une part n'a pas de « norme ») ; la solvabilité estimée sous 100 % est toujours signalée. */

@@ -9,7 +9,7 @@ import { BenchmarkExport } from "./benchmark-export";
 import { Badge } from "./ui/badge";
 import { Select, Segmented } from "./ui/select";
 import {
-  aggregate, attentionPoints, favorable, gap, indicatorsOf, inkOn, label, peerSet, rankOf, SECTIONS, sourcesOf, top5, valueOf, yearsOf,
+  aggregate, attentionPoints, favorable, gap, indicatorsOf, inkOn, label, peerSet, rankOf, SECTIONS, sourcesOf, top5, unitFormat, valueOf, yearsOf,
   type Attention, type Benchmark, type Entite, type Indicateur, type Mode, type Section,
 } from "@/lib/benchmark";
 import { pageUrl } from "@/lib/analysis";
@@ -22,21 +22,26 @@ import { cn } from "@/lib/utils";
 
 const MODES: Mode[] = ["marche", "categorie", "top5", "pairs"];
 
-/** Valeur d'un indicateur à l'écran : pourcentage à une décimale, multiple à deux. */
+/** Valeur d'un indicateur à l'écran : pourcentage à une décimale, multiple à deux, effectif entier, montant en
+ *  milliers de dinars. */
 export function fmtInd(ind: Indicateur, v: number | null, locale: Locale): string | null {
   if (v === null) return null;
-  return ind.unite === "x" ? `${fmtNumber(v, locale, 2)} x` : `${fmtNumber(v * 100, locale, 1)} %`;
+  const f = unitFormat(ind.unite, locale);
+  return `${fmtNumber(v * f.scale, locale, f.digits)}${f.suffix ? ` ${f.suffix}` : ""}`;
 }
 
-/** Écart signé : en points pour un pourcentage, en multiple sinon. */
+/** Écart signé : en points pour un pourcentage, dans l'unité de l'indicateur sinon. */
 export function fmtGap(ind: Indicateur, g: number | null, locale: Locale, pt: string): string | null {
   if (g === null) return null;
   const s = g > 0 ? "+" : g < 0 ? "−" : "";
-  return ind.unite === "x" ? `${s}${fmtNumber(Math.abs(g), locale, 2)} x` : `${s}${fmtNumber(Math.abs(g * 100), locale, 1)} ${pt}`;
+  const f = unitFormat(ind.unite, locale);
+  const suffix = ind.unite === "%" ? pt : f.suffix;
+  return `${s}${fmtNumber(Math.abs(g * f.scale), locale, f.digits)}${suffix ? ` ${suffix}` : ""}`;
 }
 
 function sourceName(url: string): string {
-  return /ftusa/.test(url) ? "FTUSA" : /cmf\.tn/.test(url) ? "CMF" : /cga\.gov\.tn/.test(url) ? "CGA" : "source";
+  // les rapports annuels 2023 et suivants du CGA sont publiés par le CGA via des liens Google Drive
+  return /ftusa/.test(url) ? "FTUSA" : /cmf\.tn/.test(url) ? "CMF" : /cga\.gov\.tn|drive\.google\.com/.test(url) ? "CGA" : "source";
 }
 
 function Sources({ b, e, ind, year, t }: { b: Benchmark; e: Entite; ind: Indicateur; year: number; t: BenchDict }) {
@@ -108,28 +113,21 @@ function SectionCard({ b, e, s, members, year, locale, t, mode }: {
   const sel = inds[Math.min(pick, inds.length - 1)];
   const series = useMemo(() => {
     if (!sel) return [];
-    const k = sel.unite === "x" ? 1 : 100;
+    const k = unitFormat(sel.unite, locale).scale;
     const round = (v: number | null) => (v === null ? null : Math.round(v * k * 100) / 100);
     return [
       { name: e.nom, data: b.annees.map((y) => round(valueOf(e, sel.code, y))), color: "--brand" },
       { name: `${t.reference} : ${t.modes[mode]}`, data: b.annees.map((y) => round(aggregate(b, sel, peerSet(b, e, mode, y, members.map((m) => m.id)), y).value)), color: "--ink-2" },
     ];
-  }, [b, e, sel, mode, members, t]);
-  if (s === "salaries") {
-    return (
-      <section id={`bm-${s}`} className="scroll-mt-24 rounded-2xl border border-line bg-surface p-5 shadow-panel" data-testid={`bm-section-${s}`}>
-        <h3 className="font-display text-lg font-semibold">{t.sections[s]}</h3>
-        <p className="mt-2 flex items-start gap-2 text-sm text-ink-2"><CircleAlert size={16} aria-hidden className="mt-0.5 shrink-0" />{t.salariesNa}</p>
-      </section>
-    );
-  }
+  }, [b, e, sel, mode, members, t, locale]);
+  const uf = sel ? unitFormat(sel.unite, locale) : null;
   return (
     <section id={`bm-${s}`} className="bm-rise scroll-mt-24 rounded-2xl border border-line bg-surface p-5 shadow-panel" data-testid={`bm-section-${s}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-display text-lg font-semibold">{t.sections[s]}</h3>
         {s === "solvabilite" && <Badge variant="calc">{t.estimate}</Badge>}
       </div>
-      <div className="mt-3 overflow-x-auto">
+      <div className="relative mt-3 overflow-x-auto">
         <table className="tbl w-full min-w-[720px] text-sm">
           <caption className="sr-only">{t.sections[s]} — {e.nom} {year}</caption>
           <thead>
@@ -167,12 +165,13 @@ function SectionCard({ b, e, s, members, year, locale, t, mode }: {
       {sel && (
         <div className="mt-5">
           <p className="mb-2 text-sm font-medium">{t.evolution} — {label(sel, locale)}</p>
-          <Chart kind="bar" locale={locale} categories={b.annees.map(String)} unit={sel.unite === "x" ? "x" : "%"} digits={sel.unite === "x" ? 2 : 1}
+          <Chart kind="bar" locale={locale} categories={b.annees.map(String)} unit={uf!.suffix} digits={uf!.digits}
             series={series} height={220} ariaLabel={`${label(sel, locale)} — ${e.nom}`} />
           <ChartTable summary={d.showTable} caption={label(sel, locale)} exportLabel={d.exportLabel} filename={`benchmark-${e.cle}-${sel.code}`}
             columns={[{ label: d.year }, ...series.map((x) => ({ label: x.name, numeric: true }))]}
-            rows={b.annees.map((y, j) => [{ raw: y, text: String(y) }, ...series.map((x) => ({ raw: x.data[j] ?? null, text: fmtNumber(x.data[j] ?? null, locale, sel.unite === "x" ? 2 : 1) ?? d.na }))])} />
+            rows={b.annees.map((y, j) => [{ raw: y, text: String(y) }, ...series.map((x) => ({ raw: x.data[j] ?? null, text: fmtNumber(x.data[j] ?? null, locale, uf!.digits) ?? d.na }))])} />
           {sel.note && <p className="mt-2 text-xs text-ink-2">{locale === "ar" ? (NOTES_AR[sel.note] ?? "") : sel.note}</p>}
+          {s === "salaries" && <p className="mt-2 flex items-start gap-2 text-xs text-ink-2" data-testid="bm-salaries-note"><CircleAlert size={14} aria-hidden className="mt-0.5 shrink-0" />{t.salariesNa}</p>}
         </div>
       )}
     </section>

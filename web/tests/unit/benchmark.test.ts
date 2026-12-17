@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   aggregate, attentionPoints, evaluate, favorable, gap, indicatorsOf, label, marketMembers, median, peerSet, prepareBenchmark,
-  rankOf, SECTIONS, sourcesOf, top5, valueOf, yearsOf, type Benchmark, type Indicateur,
+  rankOf, SECTIONS, sourcesOf, top5, unitFormat, valueOf, yearsOf, type Benchmark, type Indicateur,
 } from "@/lib/benchmark";
 import { load } from "./load";
 
@@ -146,5 +146,29 @@ describe("points d'attention et sources", () => {
     for (const s of SECTIONS) if (s !== "salaries") expect(indicatorsOf(b, s).length, s).toBeGreaterThan(0);
     expect(indicatorsOf(b, "synthese")[0]!.code).toBe("part.total");
     expect(label(b.indicateurs[0]!, "ar")).toBe(b.indicateurs[0]!.ar);
+  });
+});
+
+describe("effectifs (rapport annuel du CGA)", () => {
+  const eff = b.indicateurs.find((i) => i.code === "effectifs")!;
+  it("valeur brute : la référence est la moyenne par entité, pas la somme", () => {
+    const peers = marketMembers(b).filter((e) => valueOf(e, "effectifs", 2024) !== null);
+    const vals = peers.map((e) => valueOf(e, "effectifs", 2024)!);
+    const agg = aggregate(b, eff, peers, 2024);
+    expect(agg.n).toBe(peers.length);
+    expect(agg.value).toBeCloseTo(vals.reduce((a, x) => a + x, 0) / vals.length, 6);
+    expect(evaluate(eff, { EFF: 42 })).toBe(42);
+  });
+  it("évolution et primes par employé recalculées depuis les postes publiés", () => {
+    const bh = b.entites.find((e) => e.id === "c4")!;
+    const v = bh.annees["2024"]!.v;
+    expect(valueOf(bh, "effectifs.croissance", 2024)).toBeCloseTo((v.EFF! - v.EFF_1!) / v.EFF_1!, 4);
+    expect(valueOf(bh, "primes_par_salarie", 2024)).toBeCloseTo(v.CA! / v.EFF!, 2);
+    expect(valueOf(bh, "effectifs", 2025)).toBeNull(); // rapport CGA 2025 pas encore publié : non disponible
+  });
+  it("formats : nombre entier, milliers de dinars", () => {
+    expect(unitFormat("nb", "fr")).toEqual({ scale: 1, digits: 0, suffix: "" });
+    expect(unitFormat("dt", "fr").suffix).toBe("mille DT");
+    expect(unitFormat("dt", "ar").scale).toBe(0.001);
   });
 });

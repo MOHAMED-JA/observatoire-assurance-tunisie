@@ -6,18 +6,23 @@
  * Une valeur absente reste « ND » (non disponible) : rien n'est estimé, sauf la marge de solvabilité (signalée).
  */
 import {
-  aggregate, attentionPoints, gap, inkOn, valueOf, type Benchmark, type Entite, type Indicateur,
+  aggregate, attentionPoints, gap, inkOn, unitFormat, valueOf, type Benchmark, type Entite, type Indicateur,
 } from "./benchmark";
 import { fmtNumber, type Locale } from "./format";
 import { conformXlsx, MIME } from "./selection-export";
 
 export type Theme = "sombre" | "clair";
-export type Fmt = "mdt" | "pct" | "x" | "rank";
+export type Fmt = "mdt" | "pct" | "x" | "rank" | "nb" | "kdt";
+
+/** Format d'export d'un indicateur selon son unité (effectif : nombre ; montant par employé : milliers de DT). */
+export const fmtOfUnit = (u: Indicateur["unite"]): Fmt => (u === "x" ? "x" : u === "nb" ? "nb" : u === "dt" ? "kdt" : "pct");
 
 export interface Row {
   label: string;
   cells: (number | null)[];
   fmt: Fmt;
+  /** Format propre à chaque cellule (tableau qui mêle des unités) ; sinon `fmt`. */
+  cellFmt?: Fmt[];
   /** Sens favorable, pour la coloration (échelle rouge-jaune-vert) ; null = pas de coloration. */
   sens?: "up" | "down" | null;
   focus?: boolean;
@@ -64,7 +69,7 @@ const T = {
     is: "Taux d'IS et rentabilité comparée (résultat brut)",
     rt: "Résultat technique / PA par branche",
     sal: "Évolution des salariés et coût moyen par salarié",
-    salNa: "Non disponible : les effectifs ne sont publiés ni dans les états financiers déposés au CMF ni dans les rapports de la FTUSA.",
+    salNa: "Effectifs : rapport annuel du CGA (principaux indicateurs par compagnie). Coût moyen par salarié non disponible : les frais de personnel ne sont pas publiés dans les états financiers.",
     cre: "Évolution du ratio créances / PE",
     immo: "Ratio actifs corporels et incorporels / fonds propres",
     adv: "Ratios avancés",
@@ -90,6 +95,7 @@ const T = {
     footer: "Source : {s} · Calculs : Observatoire Assurance Tunisie · {u}",
     srcEF: "états financiers publiés au CMF (annexe 13 pour les branches)",
     srcFtusa: "rapport annuel de la FTUSA",
+    srcCga: "rapport annuel du CGA (effectifs)",
     methodItems: [
       "Ratios calculés à partir des postes publiés. La référence est un ratio agrégé (sommes des postes des sociétés qui publient tous les postes) : une moyenne pondérée.",
       "S/P net : (charges de sinistres − charges cédées) / (primes acquises − primes cédées) ; charges cédées = solde de réassurance + primes cédées − commissions reçues.",
@@ -121,7 +127,7 @@ const T = {
     is: "نسبة الضريبة والمردودية المقارنة (النتيجة الخام)",
     rt: "النتيجة الفنية / الأقساط المكتسبة حسب الفرع",
     sal: "تطور عدد الأعوان ومتوسط الكلفة",
-    salNa: "غير متوفر: عدد الأعوان غير منشور في القوائم المالية المودعة لدى هيئة السوق المالية ولا في تقارير الجامعة.",
+    salNa: "عدد الأعوان: التقرير السنوي للهيئة العامة للتأمين. متوسط الكلفة لكل عون غير متوفر لأن أعباء الأعوان غير منشورة في القوائم المالية.",
     cre: "تطور نسبة المستحقات / الأقساط المصدرة",
     immo: "نسبة الأصول المادية وغير المادية / الأموال الذاتية",
     adv: "نسب متقدمة",
@@ -147,6 +153,7 @@ const T = {
     footer: "المصدر: {s} · الحسابات: مرصد التأمين في تونس · {u}",
     srcEF: "القوائم المالية المنشورة لدى هيئة السوق المالية (الملحق 13 للفروع)",
     srcFtusa: "التقرير السنوي للجامعة التونسية لشركات التأمين",
+    srcCga: "التقرير السنوي للهيئة العامة للتأمين (عدد الأعوان)",
     methodItems: [
       "تُحتسب النسب من البنود المنشورة. المرجع نسبة مجمّعة (مجموع بنود الشركات التي تنشر كل البنود): متوسط مرجّح.",
       "نسبة الحوادث الصافية: (عبء الحوادث − الأعباء المسندة) / (الأقساط المكتسبة − الأقساط المسندة)؛ الأعباء المسندة = رصيد إعادة التأمين + الأقساط المسندة − العمولات المقبوضة.",
@@ -210,13 +217,16 @@ export function evolutionTable(b: Benchmark, id: string, title: string, codes: s
   const t = T[locale];
   const inds = codes.map((c) => ind(b, c));
   const ys = b.annees;
+  const cellFmt = inds.flatMap((i) => ys.map(() => fmtOfUnit(i.unite)));
+  const mixed = new Set(cellFmt).size > 1;
   const rows: Row[] = rowsOf.map((e) => ({
-    label: e.nom, focus: e.id === focus.id, fmt: inds[0]!.unite === "x" ? "x" : "pct",
+    label: e.nom, focus: e.id === focus.id, fmt: fmtOfUnit(inds[0]!.unite), ...(mixed ? { cellFmt } : {}),
     sens: inds[0]!.sens, cells: inds.flatMap((i) => ys.map((y) => valueOf(e, i.code, y))),
   }));
-  rows.push({ label: refLabel, reference: true, fmt: inds[0]!.unite === "x" ? "x" : "pct", sens: null,
+  rows.push({ label: refLabel, reference: true, fmt: fmtOfUnit(inds[0]!.unite), ...(mixed ? { cellFmt } : {}), sens: null,
     cells: inds.flatMap((i) => ys.map((y) => aggregate(b, i, refOf(y), y).value)) });
-  const lab = (i: Indicateur) => (locale === "ar" ? i.ar : i.fr).replace(/ — .*$/, "");
+  const unitNote = (i: Indicateur) => (i.unite === "dt" ? (locale === "ar" ? " (ألف د)" : " (mille DT)") : "");
+  const lab = (i: Indicateur) => (locale === "ar" ? i.ar : i.fr).replace(/ — .*$/, "") + unitNote(i);
   const branchLab = (i: Indicateur) => {
     const m = / — (.*)$/.exec(locale === "ar" ? i.ar : i.fr);
     return m ? m[1]! : lab(i);
@@ -264,7 +274,7 @@ export function buildPlan(b: Benchmark, focus: Entite, year: number, mode: strin
     ev("renta", t.renta, ["roe", "ror", "croissance"]),
     ev("is", t.is, ["taux_is", "rentabilite_brute"]),
     ev("rt", t.rt, [...br.map((x) => `rt_pa.${x}`), "rt_pa.global"]),
-    { id: "sal", title: t.sal, subtitle: t.consolidated, head: [], rows: [], na: true, note: t.salNa },
+    { ...ev("sal", t.sal, ["effectifs", "effectifs.croissance", "primes_par_salarie"]), note: t.salNa },
     ev("cre", t.cre, ["creances_pe"]),
     ev("immo", t.immo, ["immo_fp"]),
     ev("adv", t.adv, ["combine.nv", "cession.nv", "solvabilite"], t.advSub),
@@ -321,6 +331,8 @@ export function fmtCell(x: number | null, f: Fmt, locale: Locale, digits?: numbe
   if (f === "mdt") return fmtNumber(x, locale, digits ?? 2)!;
   if (f === "x") return `${fmtNumber(x, locale, digits ?? 2)} x`;
   if (f === "rank") return String(x);
+  if (f === "nb") return fmtNumber(x, locale, 0)!;
+  if (f === "kdt") return fmtNumber(x / 1000, locale, digits ?? 0)!;
   return `${fmtNumber(x * 100, locale, digits ?? 0)} %`;
 }
 
@@ -359,7 +371,7 @@ export async function buildBenchXlsx(x: ExportInput): Promise<Blob> {
   const sub = (s: string): XCell => ({ value: s, backgroundColor: c(p.bg), textColor: c(p.ink2) });
   const head = (s: string, focusCol = false): XCell => ({ value: s, fontWeight: "bold", wrap: true, align: "center",
     backgroundColor: c(focusCol ? p.brand : p.head), textColor: c(focusCol ? p.brandInk : p.headInk), borderColor: c(p.line) });
-  const fmtX = (f: Fmt) => (f === "mdt" ? "#,##0.00" : f === "x" ? '0.00" x"' : f === "rank" ? "0" : "0.0%");
+  const fmtX = (f: Fmt) => (f === "mdt" ? "#,##0.00" : f === "x" ? '0.00" x"' : f === "rank" || f === "nb" ? "#,##0" : f === "kdt" ? "#,##0," : "0.0%");
   const pad = (row: XCell[], n: number): XCell[] => [...row, ...Array.from({ length: Math.max(0, n - row.length) }, () => ({ value: null, backgroundColor: c(p.bg) }))];
 
   const tableRows = (tb: Table): XCell[][] => {
@@ -382,7 +394,7 @@ export async function buildBenchXlsx(x: ExportInput): Promise<Blob> {
         const h = tb.focusCol !== undefined ? (r.ratio ? heat(colVals, i, r.sens, p) : null) : heat(colVals, tb.rows.filter((z) => !z.reference).indexOf(r), r.sens, p);
         const isFocus = r.focus || (tb.focusCol !== undefined && i === tb.focusCol);
         return {
-          ...base, value: val, type: val === null ? undefined : Number, format: fmtX(r.fmt), align: "right",
+          ...base, value: val, type: val === null ? undefined : Number, format: fmtX(r.cellFmt?.[i] ?? r.fmt), align: "right",
           ...(val === null ? { value: t.na, type: String } : {}),
           backgroundColor: c(h ?? (isFocus ? p.brandSoft : r.reference ? p.head : p.surface)),
           textColor: c(h ? p.heatInk : r.reference ? p.headInk : p.ink), fontWeight: strong || isFocus ? "bold" : undefined,
@@ -408,8 +420,8 @@ export async function buildBenchXlsx(x: ExportInput): Promise<Blob> {
     [head(locale === "ar" ? "المؤشر" : "Indicateur"), ...ys.map((y) => head(`${focus.nom} ${y}`, true)), ...ys.map((y) => head(`${t.ref} ${y}`))]];
   for (const i of b.indicateurs) {
     ind1.push([{ ...base, value: locale === "ar" ? i.ar : i.fr },
-      ...ys.map((y) => { const val = valueOf(focus, i.code, y); return { ...base, backgroundColor: c(p.brandSoft), value: val ?? t.na, type: val === null ? String : Number, format: i.unite === "x" ? '0.00" x"' : "0.0%", align: "right" as const }; }),
-      ...ys.map((y) => { const val = aggregate(b, i, x.peerOf(y), y).value; return { ...base, value: val ?? t.na, type: val === null ? String : Number, format: i.unite === "x" ? '0.00" x"' : "0.0%", align: "right" as const }; })]);
+      ...ys.map((y) => { const val = valueOf(focus, i.code, y); return { ...base, backgroundColor: c(p.brandSoft), value: val ?? t.na, type: val === null ? String : Number, format: fmtX(fmtOfUnit(i.unite)), align: "right" as const }; }),
+      ...ys.map((y) => { const val = aggregate(b, i, x.peerOf(y), y).value; return { ...base, value: val ?? t.na, type: val === null ? String : Number, format: fmtX(fmtOfUnit(i.unite)), align: "right" as const }; })]);
   }
   add(t.sheets[0]!, ind1, 52, 14);
   const by = (k: number) => plan.tables.filter((tb) => plan.sheetOf[tb.id] === k);
@@ -532,7 +544,8 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
           const colVals = tb.focusCol !== undefined ? r.cells : body.map((z) => z.cells[i] ?? null);
           const h = tb.focusCol !== undefined ? (r.ratio ? heat(colVals, i, r.sens, p) : null) : (r.reference ? null : heat(colVals, body.indexOf(r), r.sens, p));
           const isFocus = r.focus || (tb.focusCol !== undefined && i === tb.focusCol);
-          return { text: iso(fmtCell(val, r.fmt, locale, wide ? 0 : r.fmt === "pct" ? 1 : undefined)),
+          const f = r.cellFmt?.[i] ?? r.fmt;
+          return { text: iso(fmtCell(val, f, locale, wide ? 0 : f === "pct" ? 1 : undefined)),
             options: { ...cellOpt(h ?? (isFocus ? p.brandSoft : r.reference ? p.head : p.surface), h ? p.heatInk : r.reference ? p.headInk : p.ink, isFocus || !!r.reference), align: "right" } };
         })]);
     }
@@ -545,7 +558,7 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
   };
 
   const chartFor = (s: ReturnType<typeof frame>, i: Indicateur, area: { x: number; y: number; w: number; h: number }) => {
-    const k = i.unite === "x" ? 1 : 100;
+    const k = unitFormat(i.unite, locale).scale;
     const r = (val: number | null) => (val === null ? null : Math.round(val * k * 10) / 10);
     const labels = b.annees.map(String);
     s.addChart("bar", [
@@ -555,7 +568,7 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
       x: area.x, y: area.y, w: area.w, h: area.h, barDir: "col", chartColors: [p.brand, p.ink2], showLegend: true, legendPos: "b",
       legendColor: p.ink2, legendFontFace: font, legendFontSize: 10, catAxisLabelColor: p.ink2, valAxisLabelColor: p.ink2,
       catAxisLabelFontFace: font, valAxisLabelFontFace: font, valGridLine: { color: p.line, size: 0.5 }, showValue: true,
-      dataLabelColor: p.ink, dataLabelFontSize: 9, dataLabelFormatCode: i.unite === "x" ? "0.0" : '0.0"%"', valAxisHidden: true,
+      dataLabelColor: p.ink, dataLabelFontSize: 9, dataLabelFormatCode: i.unite === "x" ? "0.0" : i.unite === "%" ? '0.0"%"' : "#,##0", valAxisHidden: true,
       showTitle: true, title: locale === "ar" ? i.ar : i.fr, titleColor: p.ink, titleFontFace: font, titleFontSize: 11,
       plotArea: { fill: { color: p.bg } }, barGapWidthPct: 60,
     } as never);
@@ -597,7 +610,7 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
 
   // 3-19 : tableaux au plan du fichier de référence
   for (const tb of plan.tables) {
-    const src = tb.id === "ranking" ? t.srcFtusa : tb.id.startsWith("tech-") ? t.srcEF : `${t.srcEF} · ${t.srcFtusa}`;
+    const src = tb.id === "ranking" ? t.srcFtusa : tb.id.startsWith("tech-") ? t.srcEF : tb.id === "sal" ? `${t.srcCga} · ${t.srcEF}` : `${t.srcEF} · ${t.srcFtusa}`;
     const s = frame(tb.title, tb.subtitle, src);
     if (tb.na) {
       s.addShape("roundRect", { x: 2, y: 2.6, w: W - 4, h: 1.6, fill: { color: p.surface }, line: { color: p.line }, rectRadius: 0.12 });
@@ -605,8 +618,9 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
       continue;
     }
     const narrow = tb.head.length <= 10 && !tb.id.startsWith("tech-") && tb.id !== "ranking";
+    if (tb.note) s.addText(tb.note, { ...base, x: 0.55, y: 6.55, w: W - 1.1, h: 0.4, fontSize: 9, color: p.ink2 });
     if (narrow && tb.chart) {
-      addTable(s, tb, { x: 0.55, y: 1.3, w: 8.1, h: 5.6 });
+      addTable(s, tb, { x: 0.55, y: 1.3, w: 8.1, h: tb.note ? 5.1 : 5.6 });
       chartFor(s, tb.chart, { x: 8.85, y: 1.3, w: 4.0, h: 5.4 });
     } else {
       addTable(s, tb, { x: 0.4, y: 1.3, w: W - 0.8, h: 5.65 });

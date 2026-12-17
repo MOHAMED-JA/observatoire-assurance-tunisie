@@ -47,7 +47,7 @@ const fr = {
     creances: "Créances", immobilisations: "Actifs corporels et incorporels", cession: "Réassurance (taux de cession)",
     parts: "Parts de marché par branche", solvabilite: "Marge de solvabilité (estimation)",
   } satisfies Record<Section, string>,
-  salariesNa: "Les effectifs ne figurent ni dans les états financiers publiés au CMF ni dans les rapports de la FTUSA : non disponible.",
+  salariesNa: "Effectifs : rapport annuel du Comité général des assurances (tableau des principaux indicateurs par compagnie), disponible jusqu'au dernier rapport publié. Le coût moyen par salarié n'est pas calculable : les frais de personnel ne sont pas publiés dans les états financiers (non disponible).",
   evolution: "Évolution",
   positioning: "Position dans l'ensemble",
   positioningHelp: "Chaque point est une société de l'ensemble ; le grand point est la compagnie choisie, le trait la référence pondérée.",
@@ -86,6 +86,8 @@ const fr = {
 
 /** Notes des indicateurs (rédigées en français par le collecteur) traduites pour la page en arabe. */
 export const NOTES_AR: Record<string, string> = {
+  "Rapport annuel du Comité général des assurances, annexe « Principaux indicateurs du secteur d'assurance par compagnie ».": "التقرير السنوي للهيئة العامة للتأمين، ملحق « المؤشرات الرئيسية لقطاع التأمين حسب الشركة ».",
+  "Primes émises (états financiers) / effectif publié par le CGA pour le même exercice.": "الأقساط المصدرة (القوائم المالية) / عدد الأعوان المنشور من الهيئة العامة للتأمين لنفس السنة.",
   "Charges cédées = solde de réassurance + primes cédées − commissions reçues.": "الأعباء المسندة = رصيد إعادة التأمين + الأقساط المسندة − العمولات المقبوضة.",
   "Primes du rapport annuel de la FTUSA.": "أقساط التقرير السنوي للجامعة التونسية لشركات التأمين.",
   "Capitaux propres avant affectation (y compris le résultat de l'exercice).": "الأموال الذاتية قبل التخصيص (بما فيها نتيجة السنة).",
@@ -140,7 +142,7 @@ const ar: BenchDict = {
     creances: "المستحقات", immobilisations: "الأصول المادية وغير المادية", cession: "إعادة التأمين (نسبة الإسناد)",
     parts: "الحصص السوقية حسب الفرع", solvabilite: "هامش الملاءة (تقدير)",
   },
-  salariesNa: "عدد الأعوان غير منشور في القوائم المالية ولا في تقارير الجامعة: غير متوفر.",
+  salariesNa: "عدد الأعوان: التقرير السنوي للهيئة العامة للتأمين (جدول المؤشرات الرئيسية حسب الشركة) إلى غاية آخر تقرير منشور. متوسط الكلفة لكل عون غير قابل للاحتساب لأن أعباء الأعوان غير منشورة في القوائم المالية (غير متوفر).",
   evolution: "التطور",
   positioning: "الموقع داخل المجموعة",
   positioningHelp: "كل نقطة شركة من المجموعة؛ النقطة الكبيرة هي الشركة المختارة والخط هو المرجع المرجّح.",
