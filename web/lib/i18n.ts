@@ -9,7 +9,7 @@ const fr = {
   disclaimer: "Chiffres issus des publications officielles (CGA, FTUSA, CMF, BCT, INS, Bourse de Tunis), chacun relié à sa source. Site personnel et indépendant, sans lien avec ces institutions ; à titre d'information, sans valeur de conseil en investissement.",
   skip: "Aller au contenu",
   nav: {
-    home: "Accueil", market: "Marché", companies: "Compagnies", compare: "Comparateur", analysis: "Analyse financière", agents: "Agents", regulation: "Réglementation", stock: "Bourse",
+    home: "Accueil", market: "Marché", companies: "Compagnies", compare: "Comparateur", analysis: "Analyse financière", benchmark: "Benchmark", agents: "Agents", regulation: "Réglementation", stock: "Bourse",
     rates: "Taux et macro", news: "Veille", updates: "Nouveautés", dashboards: "Tableaux de bord", pins: "Mon tableau de bord", assistant: "Assistant", builder: "Constructeur de graphiques", sql: "Requêtes SQL", simulator: "Simulateur de scénarios", report: "Rapport mensuel", presentation: "Mode présentation", story: "Le secteur en bref", morocco: "Tunisie et Maroc", more: "Plus", method: "Méthodologie", sources: "Sources", legal: "Mentions légales",
     search: "Recherche par le sens", api: "Données ouvertes (API)", proofs: "Preuves et archives",
   },
@@ -467,7 +467,7 @@ const ar: Dict = {
   disclaimer: "أرقام مأخوذة من المنشورات الرسمية (الهيئة العامة للتأمين، الجامعة التونسية لشركات التأمين، هيئة السوق المالية، البنك المركزي، المعهد الوطني للإحصاء، بورصة تونس)، كل رقم مرفق بمصدره. موقع شخصي ومستقل لا صلة له بهذه المؤسسات؛ للإعلام فقط ولا يمثّل نصيحة استثمارية.",
   skip: "الانتقال إلى المحتوى",
   nav: {
-    home: "الرئيسية", market: "السوق", companies: "الشركات", compare: "المقارنة", analysis: "التحليل المالي", agents: "الوكلاء", regulation: "التشريع", stock: "البورصة",
+    home: "الرئيسية", market: "السوق", companies: "الشركات", compare: "المقارنة", analysis: "التحليل المالي", benchmark: "المقارنة المرجعية", agents: "الوكلاء", regulation: "التشريع", stock: "البورصة",
     rates: "النسب والاقتصاد", news: "الرصد", updates: "المستجدات", dashboards: "لوحات القيادة", pins: "لوحتي الشخصية", assistant: "المساعد", builder: "منشئ الرسوم البيانية", sql: "استعلامات SQL", simulator: "محاكي السيناريوهات", report: "التقرير الشهري", presentation: "وضع العرض", story: "القطاع باختصار", morocco: "تونس والمغرب", more: "المزيد", method: "المنهجية", sources: "المصادر", legal: "البيانات القانونية",
     search: "البحث حسب المعنى", api: "البيانات المفتوحة (API)", proofs: "الإثباتات والأرشيف",
   },

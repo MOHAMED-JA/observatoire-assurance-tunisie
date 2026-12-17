@@ -11,6 +11,8 @@ export interface ChartSeries {
   data: (number | null)[] | [string, number][];
   /** Rang dans la palette catégorielle (fixe par entité, jamais par rang). */
   slot?: number;
+  /** Couleur propre (variable CSS, ex. « --brand ») : prioritaire sur la palette ; lue sur l'élément du graphique. */
+  color?: string;
   step?: boolean;
   stack?: string;
   /** Estimation de l'observatoire (prévision) : tracée, mais ignorée par la phrase de tendance. */

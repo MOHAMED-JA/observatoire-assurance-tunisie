@@ -1297,7 +1297,7 @@ test("application installable : manifeste autonome et service worker actif", asy
 test("données ouvertes : catalogue des fichiers et description OpenAPI servie", async ({ page, request }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/donnees-ouvertes/");
-  await expect(page.getByTestId("open-data-table").locator("tbody tr")).toHaveCount(17);
+  await expect(page.getByTestId("open-data-table").locator("tbody tr")).toHaveCount(18);
   await expect(page.getByTestId("openapi-link")).toHaveAttribute("href", /openapi\.json$/);
   const api = await (await request.get("/donnees/openapi.json")).json();
   expect(api.openapi).toBe("3.1.0");
@@ -1708,4 +1708,42 @@ test("export PowerPoint / Excel de la sélection : sociétés cochées seulement
   const strings = await book.file("xl/sharedStrings.xml")!.async("string");
   expect(strings).toContain(star.nom);
   expect(strings).not.toContain(other.nom);
+});
+
+type Bench = { annees: number[]; entites: { id: string; nom: string; type: string; couleur: { clair: string; secondaire?: { clair: string } };
+  annees: Record<string, { ratios: Record<string, string> }> }[] };
+const bench = load<Bench>("benchmark.json");
+
+test("benchmark : choix d'une compagnie, valeurs du collecteur, sources, ND, arabe et accessibilité", async ({ page }) => {
+  const errors = collectErrors(page);
+  const last = Math.max(...bench.annees);
+  const e = bench.entites.find((x) => x.id === "c4")!;
+  await page.goto("/fr/benchmark/?e=c4");
+  await expect(page.getByTestId("bm-name")).toHaveText(e.nom);
+  // la valeur affichée est celle calculée par le collecteur
+  for (const code of ["roe", "sp_brut.global"]) {
+    const r = e.annees[String(last)]?.ratios[code];
+    const row = page.getByTestId(`bm-row-${code}`).first();
+    if (r === undefined) await expect(row).toHaveAttribute("data-value", "na");
+    else expect(Number(await row.getAttribute("data-value"))).toBeCloseTo(Number(r), 4);
+  }
+  await expect(page.getByTestId("bm-source").first()).toHaveAttribute("href", /^https:\/\/(www\.)?(cmf\.tn|ftusanet\.org)\//);
+  await expect(page.getByTestId("bm-section-salaries")).toContainText("non disponible");
+  // les deux couleurs du logo (bleu et rouge pour BH Assurance) : bandeau en dégradé
+  expect(e.couleur.secondaire).toBeDefined();
+  const band = await page.getByTestId("bm-band").evaluate((el) => getComputedStyle(el).backgroundImage);
+  expect(band).toContain("linear-gradient");
+  const hex2rgb = (h: string) => `rgb(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(", ")})`;
+  expect(band).toContain(hex2rgb(e.couleur.secondaire!.clair));
+  // changement de compagnie et de référence : l'adresse garde le choix
+  await page.getByTestId("bm-entity").selectOption("g-comar");
+  await expect(page.getByTestId("bm-name")).toHaveText(bench.entites.find((x) => x.id === "g-comar")!.nom);
+  await page.getByRole("radio", { name: "Top 5" }).click();
+  await expect(page).toHaveURL(/e=g-comar/);
+  await expect(page).toHaveURL(/m=top5/);
+  await axe(page);
+  await page.goto("/ar/benchmark/?e=c4");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByTestId("bm-hero")).toBeVisible();
+  expect(errors).toEqual([]);
 });

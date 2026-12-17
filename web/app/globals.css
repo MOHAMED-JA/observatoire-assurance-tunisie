@@ -223,3 +223,21 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
   .tbl tbody th[scope="row"] { font-weight: 500; }
   @media (prefers-reduced-motion: reduce) { .tbl tbody tr { transition: none; } }
 }
+
+/* Benchmark : couleur de la société choisie (dominante du logo, contraste ≥ 4,5:1 sur chaque fond). */
+.brand-scope { --brand2: var(--brand2-clair, var(--brand)); --brand: var(--brand-clair, var(--accent)); --brand-ink: var(--brand-ink-clair, #fff); --brand-soft: color-mix(in srgb, var(--brand) 14%, transparent); --brand-line: color-mix(in srgb, var(--brand) 40%, transparent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-scope { --brand2: var(--brand2-sombre, var(--brand)); --brand: var(--brand-sombre, var(--accent)); --brand-ink: var(--brand-ink-sombre, #0b1630); } }
+:root[data-theme="dark"] .brand-scope { --brand2: var(--brand2-sombre, var(--brand)); --brand: var(--brand-sombre, var(--accent)); --brand-ink: var(--brand-ink-sombre, #0b1630); }
+:root[data-contrast="high"] .brand-scope { --brand2: var(--ink); --brand: var(--ink); --brand-ink: var(--page); }
+.bm-glow { background: radial-gradient(120% 140% at 0% 0%, var(--brand-soft), transparent 60%), radial-gradient(80% 120% at 100% 100%, color-mix(in srgb, var(--brand2) 12%, transparent), transparent 70%); }
+.bm-band { background: linear-gradient(90deg, var(--brand) 0%, var(--brand) 55%, var(--brand2) 100%); }
+[dir="rtl"] .bm-band { background: linear-gradient(-90deg, var(--brand) 0%, var(--brand) 55%, var(--brand2) 100%); }
+.bm-grid { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 28px 28px; mask-image: radial-gradient(ellipse at 30% 0%, #000 0%, transparent 75%); }
+@keyframes bm-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes bm-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes bm-pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--brand-line); } 50% { box-shadow: 0 0 0 6px transparent; } }
+.bm-rise { animation: bm-rise 0.5s var(--ease-apple) both; }
+.bm-grow { transform-origin: left; animation: bm-grow 0.7s var(--ease-apple) both; }
+[dir="rtl"] .bm-grow { transform-origin: right; }
+.bm-pulse { animation: bm-pulse 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .bm-rise, .bm-grow, .bm-pulse { animation: none; } }

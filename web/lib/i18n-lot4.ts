@@ -47,6 +47,7 @@ const fr = {
       market: "Cette page montre tout le marché. Les « primes » sont l'argent que les clients paient aux assureurs. La « part de marché » dit quelle part de cet argent va à chaque compagnie. Vous pouvez changer l'année en haut de la page.",
       companies: "Voici la liste des compagnies d'assurance. Cliquez sur un nom pour voir ses chiffres : l'argent reçu des clients, le bénéfice et les documents publiés.",
       company: "Cette page montre les chiffres d'une seule compagnie. Les chiffres viennent de ses états financiers publiés au CMF (le gendarme de la Bourse). Le lien « Source » ouvre le document original.",
+      benchmark: "Choisissez une compagnie : la page compare chacun de ses ratios à ceux du marché (ou de ses concurrents). Vert : mieux que le marché. Orange : moins bien. Chaque chiffre a un lien vers le document officiel ; « non disponible » veut dire que le chiffre n'est pas publié.",
       compare: "Choisissez plusieurs compagnies pour voir leurs chiffres côte à côte. Le même indicateur est montré pour toutes, la même année.",
       analysis: "Cette page explique la santé financière des compagnies avec des « ratios » : un ratio compare deux chiffres, par exemple le bénéfice et l'argent investi. Chaque ratio a une explication et sa formule.",
       agents: "Un agent d'assurance vend des contrats pour une compagnie. La carte montre combien d'agents travaillent dans chaque gouvernorat. Plus la couleur est foncée, plus il y a d'agents.",
@@ -141,6 +142,7 @@ const ar: typeof fr = {
     simpleHint: "حروف أكبر ومسافات أوسع وشرح بكلمات بسيطة",
     plainTitle: "بوضوح",
     plain: {
+      benchmark: "اختر شركة: تقارن الصفحة كل نسبة من نسبها بنسب السوق (أو المنافسين). الأخضر: أفضل من السوق. البرتقالي: أقل. لكل رقم رابط إلى الوثيقة الرسمية؛ « غير متوفر » يعني أن الرقم غير منشور.",
       home: "يجمع هذا الموقع الأرقام العمومية لشركات التأمين في تونس. الأرقام مأخوذة من وثائق رسمية، ولكل رقم رابط إلى وثيقته. إذا غاب رقم يكتب الموقع « غير متوفر »: لا يخمّن أبدا.",
       market: "تعرض هذه الصفحة السوق كاملة. « الأقساط » هي المال الذي يدفعه الحرفاء لشركات التأمين. و« الحصة السوقية » تبيّن نصيب كل شركة من هذا المال. يمكنك تغيير السنة أعلى الصفحة.",
       companies: "هذه قائمة شركات التأمين. انقر على اسم لترى أرقامه: المال المحصّل من الحرفاء والربح والوثائق المنشورة.",

@@ -81,7 +81,7 @@ export default function ChartImpl({ kind, categories, xType = "category", series
         xAxis: horizontal ? valueAxis : catAxis,
         yAxis: horizontal ? catAxis : valueAxis,
         series: series.map((s, i) => {
-          const color = th.series[(s.slot ?? i) % 8];
+          const color = (s.color && getComputedStyle(el).getPropertyValue(s.color).trim()) || th.series[(s.slot ?? i) % 8];
           const top = !s.stack || lastStack.get(s.stack) === i;
           // frise des textes réglementaires : une ligne verticale par année, portée par la première série
           const markLine = i === 0 && marks?.length && !horizontal ? {
@@ -132,7 +132,7 @@ export default function ChartImpl({ kind, categories, xType = "category", series
           <ul className="flex min-w-0 flex-wrap gap-x-4 gap-y-1.5 text-sm text-ink-2" aria-hidden>
             {series.map((s, i) => (
               <li key={s.name} className="flex min-w-0 items-center gap-2">
-                <span className="size-3 shrink-0 rounded-[3px]" style={{ background: `var(--series-${((s.slot ?? i) % 8) + 1})` }} />
+                <span className="size-3 shrink-0 rounded-[3px]" style={{ background: s.color ? `var(${s.color})` : `var(--series-${((s.slot ?? i) % 8) + 1})` }} />
                 <span className="min-w-0">{s.name}</span>
               </li>
             ))}
@@ -161,7 +161,9 @@ async function exportPng(chart: echarts.ECharts, el: HTMLElement, title: string,
   const probe = document.createElement("canvas").getContext("2d")!;
   probe.font = `13px ${font}`;
   // légende sur plusieurs lignes si nécessaire
-  const items = series.length > 1 ? series.map((s, i) => ({ name: s.name, color: th.series[(s.slot ?? i) % 8] ?? th.ink })) : [];
+  const items = series.length > 1 ? series.map((s, i) => ({
+    name: s.name, color: (s.color && getComputedStyle(el).getPropertyValue(s.color).trim()) || (th.series[(s.slot ?? i) % 8] ?? th.ink),
+  })) : [];
   const rows: { name: string; color: string; x: number }[][] = [];
   let x = 0;
   for (const it of items) {
