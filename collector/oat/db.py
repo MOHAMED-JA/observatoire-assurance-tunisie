@@ -449,6 +449,28 @@ class Store(_BaseStore):
             (sha256, statut, message, len(values), parser_version, now_iso(), url))
         self.conn.commit()
 
+    def record_ef_branches(self, *, url: str, company_id: int | None, annee: int | None, sha256: str | None,
+                           statut: str, message: str | None, colonnes: str | None, page: int | None,
+                           values: dict[str, dict[str, Decimal]], version: int) -> None:
+        """Lecture de l'annexe 13 d'un état financier annuel : remplace celle d'avant (aucun chiffre gardé si la
+        lecture n'a rien retenu)."""
+        self.conn.execute("DELETE FROM ef_branches WHERE url=?", (url,))
+        self.conn.execute(
+            """INSERT INTO ef_branches_documents(url, company_id, annee, sha256, statut, message, colonnes, page,
+               version, traite_le) VALUES (?,?,?,?,?,?,?,?,?,?)
+               ON CONFLICT(url) DO UPDATE SET company_id=excluded.company_id, annee=excluded.annee,
+               sha256=excluded.sha256, statut=excluded.statut, message=excluded.message, colonnes=excluded.colonnes,
+               page=excluded.page, version=excluded.version, traite_le=excluded.traite_le""",
+            (url, company_id, annee, sha256, statut, message, colonnes, page, version, now_iso()))
+        self.conn.executemany(
+            "INSERT INTO ef_branches(url, branche, element, valeur) VALUES (?,?,?,?)",
+            [(url, b, e, str(v)) for b, vals in values.items() for e, v in vals.items()])
+        self.conn.commit()
+
+    def ef_branches_version(self, url: str) -> int | None:
+        row = self.conn.execute("SELECT version FROM ef_branches_documents WHERE url=?", (url,)).fetchone()
+        return int(row["version"]) if row else None
+
     def retire_document_values(self, source_id: str, url_document: str, keep: set[str]) -> int:
         """Une nouvelle lecture d'un document ne retrouve plus certains postes : leurs valeurs cessent d'être
         courantes (elles restent dans l'historique, la modification est tracée par le journal d'audit)."""

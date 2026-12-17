@@ -15,6 +15,7 @@ from typing import Any
 
 from oat import (
     acaps,
+    annexes,
     config,
     etats_financiers,
     lois_finances,
@@ -56,6 +57,8 @@ EF_PARSER_VERSION = 7  # 5 : capitaux propres hors modèle, codes coupés, colon
 #                            depuis la copie archivée, sans nouveau téléchargement
 #                        7 : résultats techniques non-vie (RTNV) et vie (RTV) publiés séparément
 EF_COMPLEMENT_VERSION = 7  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
+ANNEXE_VERSION = 1  # lecteur de l'annexe 13 (résultat technique non-vie par catégorie)
+ANNEXE_DEPUIS = 2022  # exercices dont l'annexe 13 est lue (benchmark à partir de 2023, comparaison à N-1)
 
 
 def _with_respaced(text: str, ext: etats_financiers.Extraction, fin: str = "31/12") -> etats_financiers.Extraction:
@@ -1089,6 +1092,9 @@ class PeriodicCollector(Collector):
                 if known is None or (known["parser_version"] < EF_PARSER_VERSION and (
                         known["statut"] != "ok" or known["parser_version"] < EF_COMPLEMENT_VERSION)):
                     todo[d.url] = (cid, d)
+                elif known["statut"] in ("ok", "partiel") and (d.annee or 0) >= ANNEXE_DEPUIS \
+                        and (store.ef_branches_version(d.url) or 0) < ANNEXE_VERSION:
+                    todo[d.url] = (cid, d)      # annexe 13 pas encore lue
             store.commit()
             # les exercices complets d'abord (ils alimentent l'analyse), puis les semestres ; les plus récents
             # d'abord : une reprise interrompue a déjà lu les derniers documents
@@ -1143,7 +1149,8 @@ class PeriodicCollector(Collector):
         known = store.ef_document(doc.url)
         # document déjà lu sans écart : relu depuis la copie archivée (même empreinte), pour les postes ajoutés
         relire = known is not None and known["statut"] == "ok"
-        archived = store.raw_content(known["sha256"]) if known is not None and relire and known["sha256"] else None
+        archived = store.raw_content(known["sha256"]) if known is not None and known["statut"] in ("ok", "partiel") \
+            and known["sha256"] else None
         if archived is not None:
             res = FetchResult(url=doc.url, status=200, content=archived, content_type="application/pdf",
                               fetched_at=datetime.now(UTC))
@@ -1186,6 +1193,9 @@ class PeriodicCollector(Collector):
             problems.append(f"exercice du document {ext.exercice} ≠ exercice annoncé par le CMF {doc.annee}")
         if annee is None:
             problems.append("exercice introuvable")
+        if annee is not None and annee >= ANNEXE_DEPUIS and not any("exercice" in p for p in problems):
+            self._ef_branches(cid, doc.url, annee, text, res.sha256,
+                              None if problems else ext.values.get("RTNV"))
         if relire and (problems or not etats_financiers.complete(ext.values)):
             # une relecture moins bonne que la lecture publiée (OCR indisponible, par exemple) ne remplace rien :
             # les chiffres déjà contrôlés restent, le document n'est plus relu
@@ -1227,6 +1237,61 @@ class PeriodicCollector(Collector):
                             + (" par OCR" if ocr_note else ""))
         log.info("États financiers %s : %d postes, %d nouveaux", label, len(ext.values), added)
         return added, 0
+
+    def _ef_branches(self, cid: int, url: str, annee: int, text: str, sha256: str | None,
+                     rtnv: Decimal | None) -> None:
+        """Lit l'annexe 13 (résultat technique non-vie par catégorie). Le total est contrôlé contre le résultat
+        technique non-vie de l'état de résultat (lu dans ce document, sinon la valeur publiée de l'exercice)."""
+        store = self.store
+        if rtnv is None:
+            row = store.conn.execute(
+                """SELECT o.valeur FROM observations o JOIN indicators i ON i.id = o.indicator_id
+                   WHERE o.company_id=? AND o.periode=? AND o.source_id='cmf_etats' AND o.est_courante=1
+                     AND i.code='ef.RTNV'""", (cid, str(annee))).fetchone()
+            rtnv = Decimal(str(row["valeur"])) if row else None
+        ex = annexes.extract(text, annee, rtnv)
+        values = {b: v for b, v in ex.branches.items() if v}
+        if values and rtnv is None and "total" in values:
+            ex.notes.append("résultat technique non-vie de l'état de résultat non disponible : total non contrôlé")
+        statut = "absent" if not values else ("ok" if "total" in values and rtnv is not None else "partiel")
+        colonnes = json.dumps({"lues": ex.columns, "retenues": list(ex.values)}, ensure_ascii=False) \
+            if ex.columns else None
+        store.record_ef_branches(url=url, company_id=cid, annee=annee, sha256=sha256, statut=statut,
+                                 message="; ".join(ex.notes)[:500] or None, colonnes=colonnes, page=ex.page,
+                                 values=values, version=ANNEXE_VERSION)
+        log.info("Annexe 13 %s %s : %s (%d branches)", cid, annee, statut, len(values))
+
+    def cmf_annexes_relecture(self) -> SourceOutcome:
+        """Lit l'annexe 13 des états financiers annuels déjà archivés (sans téléchargement) quand elle ne l'a pas
+        été par la version actuelle du lecteur. Les autres documents sont lus au prochain balayage du CMF."""
+        sid = "cmf_etats"
+        store = self.store
+
+        def job(run_id: int) -> tuple[int, int, str | None]:
+            rows = store.conn.execute(
+                """SELECT e.url, e.company_id, e.annee, e.sha256 FROM ef_documents e
+                   LEFT JOIN ef_branches_documents b ON b.url = e.url
+                   WHERE e.statut IN ('ok', 'partiel') AND e.annee >= ? AND e.company_id IS NOT NULL
+                     AND e.sha256 IS NOT NULL AND (b.version IS NULL OR b.version < ?)
+                   ORDER BY e.annee DESC, e.url""", (ANNEXE_DEPUIS, ANNEXE_VERSION)).fetchall()
+            lus = 0
+            for r in rows:
+                content = store.raw_content(r["sha256"])
+                if content is None:
+                    continue
+                try:
+                    text = cmf.pdf_to_text(content)
+                except StructureChanged:
+                    continue
+                self._ef_branches(int(r["company_id"]), r["url"], int(r["annee"]), text, r["sha256"], None)
+                lus += 1
+            n = store.conn.execute("SELECT COUNT(*) FROM ef_branches_documents WHERE statut != 'absent'").fetchone()[0]
+            if lus:
+                self.alerts.add("info", sid, f"annexe 13 (résultat technique par catégorie) lue dans {lus} état(s) "
+                                f"financier(s) archivé(s) ; {n} document(s) au total avec des comptes par branche")
+            return lus, 0, None
+
+        return self._run(sid, job)
 
     def _ef_interim_document(self, cid: int, doc: StatementDoc, run_id: int) -> tuple[int, int]:
         """Lit un état financier semestriel (30/06). Mêmes contrôles que pour l'exercice, plus une vraisemblance
@@ -1495,6 +1560,7 @@ class PeriodicCollector(Collector):
         super().run_daily()
         self.bourse()
         self.cmf_etats_relecture()  # sans réseau ; avant la liste du jour, qui fixe l'état de la source
+        self.cmf_annexes_relecture()  # sans réseau : annexe 13 des copies archivées
         self.cmf_etats(sweep=date.today().day == 1)
         self.cga()
         self.cmf()

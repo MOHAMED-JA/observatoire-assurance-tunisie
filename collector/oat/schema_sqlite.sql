@@ -218,6 +218,30 @@ CREATE TABLE IF NOT EXISTS ef_interim_values (
   PRIMARY KEY (url, poste)
 );
 
+-- Annexe 13 des états financiers annuels (résultat technique par catégorie d'assurance non-vie), lue colonne par
+-- colonne ; une colonne n'est retenue que si ses montants vérifient les égalités du compte technique. Les
+-- catégories sont regroupées en branches (auto, incendie, transport, sante, rds) et en un total (« total »).
+-- Montants en dinars ; charges en positif. Un document relu remplace ses valeurs.
+CREATE TABLE IF NOT EXISTS ef_branches_documents (
+  url TEXT PRIMARY KEY,
+  company_id INTEGER REFERENCES companies(id),
+  annee INTEGER,
+  sha256 TEXT,
+  statut TEXT NOT NULL CHECK (statut IN ('ok','partiel','absent')),
+  message TEXT,
+  colonnes TEXT,                         -- JSON : en-têtes lus et colonnes retenues
+  page INTEGER,
+  version INTEGER NOT NULL,
+  traite_le TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS ef_branches (
+  url TEXT NOT NULL REFERENCES ef_branches_documents(url),
+  branche TEXT NOT NULL,                 -- auto | incendie | transport | sante | rds | total
+  element TEXT NOT NULL,                 -- pe | pa | charges | ss | facq | fadm | cag | sf | ced | com | sr | rt
+  valeur TEXT NOT NULL,
+  PRIMARY KEY (url, branche, element)
+);
+
 -- Fiche boursière (Bourse de Tunis) des sociétés cotées.
 CREATE TABLE IF NOT EXISTS stock_profiles (
   company_id INTEGER PRIMARY KEY REFERENCES companies(id),
