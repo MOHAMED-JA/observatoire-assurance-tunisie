@@ -1045,7 +1045,15 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   risque n'est pas publiée (exigence vie sous-estimée d'autant, dit sur la page).
 - **Groupes** : vision consolidée sans élimination (somme des sociétés) ; un poste manquant chez une société rend le
   poste du groupe non disponible.
-- **Effectifs** : non publiés (ni CMF ni FTUSA) : « non disponible ».
+- **Effectifs (nombre de salariés)** : rapport annuel du CGA, annexe « Principaux indicateurs du secteur des
+  assurances par compagnie », colonne « nombre d'employés » (texte intégral déjà extrait, `web/public/rapports/cga-AAAA.json`,
+  lien Google Drive publié par le CGA ; `collector/oat/effectifs.py`). Contrôle : la somme des compagnies doit égaler la
+  ligne TOTAL du tableau, sinon l'année est rejetée. Lus et contrôlés : 2014 à 2017 et 2021 à 2024 (utilisés par le
+  benchmark depuis 2021) ; rejetés faute d'égalité avec le total : 2013, 2018, 2019, 2020 ; tableau absent : 2006, 2008,
+  2012. Variante d'écriture « ATTAKAFULIA » rapprochée de « AT TAKAFULIA ». Indicateurs : effectifs, croissance des
+  effectifs, primes par salarié (chiffre d'affaires / effectifs). L'exercice 2025 reste « non disponible » jusqu'à la
+  publication du rapport CGA 2025 (lu automatiquement à la collecte suivante). Le **coût par salarié** reste « non
+  disponible » : les charges de personnel ne sont publiées par société ni par le CGA ni par le CMF.
 - **Couleurs de chaque compagnie** : dominante du logo officiel (S16), pixels colorés seulement (hors blanc, noir et
   gris) ; plus une **couleur secondaire** quand le logo en porte une deuxième, de teinte écartée d'au moins 45° et
   couvrant au moins 6 % des pixels colorés (ex. bleu + rouge pour BH Assurance et COMAR, violet + rouge pour GAT,

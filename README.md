@@ -77,7 +77,7 @@ l'exercice (depuis 2023) ; chaque indicateur est comparé au marché, à la mêm
 concurrents choisis : valeur, référence pondérée, écart, rang, bande de positionnement et lien vers la page du
 document source. Rubriques au plan du benchmark de référence : S/P brut et net par branche, rendement des
 placements, rentabilité comparée (ROE, ROR, croissance), taux d'IS, résultat technique par branche, créances / PE,
-actifs corporels et incorporels / fonds propres, effectifs (non disponibles), puis ratio combiné, taux de cession,
+actifs corporels et incorporels / fonds propres, effectifs, croissance des effectifs et primes par salarié (rapport annuel du CGA, depuis 2021 ; coût par salarié non disponible), puis ratio combiné, taux de cession,
 parts de marché par branche et marge de solvabilité (estimation, formule réglementaire affichée). Points
 d'attention générés automatiquement. Couleurs tirées du logo de la compagnie (principale et, s'il y en a une, secondaire : bleu et rouge pour BH
 Assurance). Exports PowerPoint (22 diapositives)
