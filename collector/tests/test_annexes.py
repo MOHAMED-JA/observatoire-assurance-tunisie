@@ -103,3 +103,60 @@ def test_annexe_absente() -> None:
     ex = annexes.extract("BILAN\nActif 1 000\n", 2025)
     assert ex.branches == {}
     assert ex.notes
+
+
+def _ligne(texte: str, debut: str) -> int:
+    lignes = texte.split("\n")
+    return next(i for i, ln in enumerate(lignes) if ln.startswith(debut))
+
+
+def test_libelle_imprime_autour_des_montants() -> None:
+    # « Charges d'acquisition et de » / montants sans libellé / « gestion nettes » (BH 2022)
+    lignes = _table(DEMO).split("\n")
+    i = _ligne("\n".join(lignes), "Charges d'acquisition")
+    montants = lignes[i][52:]
+    lignes[i:i + 1] = ["Charges d'acquisition et de", " " * 52 + montants, "gestion nettes"]
+    ex = annexes.extract("\n".join(lignes), 2025)
+    assert ex.branches["auto"]["cag"] == Decimal(10_000_000)
+
+
+def test_montant_coupe_sur_deux_lignes() -> None:
+    # case trop étroite : « 80 000 » au-dessus de la ligne, « 000 » au-dessous (BH 2024)
+    lignes = _table(DEMO).split("\n")
+    i = _ligne("\n".join(lignes), "Primes émises")
+    total = _fmt(sum(c["pe"] for c in DEMO.values()))           # « 80 000 000 »
+    fin = len(lignes[i])
+    lignes[i] = lignes[i][: fin - len(total)].rstrip().ljust(fin)
+    haut, bas = total[:-4], total[-3:]
+    lignes[i:i + 1] = [haut.rjust(fin - 2), lignes[i], bas.rjust(fin)]
+    ex = annexes.extract("\n".join(lignes), 2025)
+    assert ex.branches["total"]["pe"] == Decimal(80_000_000)
+
+
+def test_en_tetes_numerotes_et_intitule_de_rubrique() -> None:
+    # « 1-AUTO … TOTAL » sur deux lignes en quinconce, puis l'intitulé « Primes acquises » sans montant (CARTE)
+    lignes = _table(DEMO).split("\n")
+    i = _ligne("\n".join(lignes), " " * 52)
+    lignes[i:i + 1] = ["LIBELLES" + " " * 50 + "1-AUTO" + " " * 26 + "3-MALADIE",
+                       " " * 74 + "2-INCENDIE" + " " * 26 + "TOTAL", "Primes acquises"]
+    ex = annexes.extract("\n".join(lignes), 2025)
+    assert ex.columns == ["AUTO", "INCENDIE", "MALADIE", "TOTAL"]
+    assert ex.branches["auto"]["pe"] == Decimal(50_000_000)          # pas pris pour les primes acquises
+    assert ex.branches["sante"]["rt"] == Decimal(_comptes(DEMO["MALADIE"])["rt"])
+
+
+def test_ligne_primes_acquises_portant_les_primes_emises() -> None:
+    # ASTREE 2024 : la ligne intitulée « Primes acquises » porte les primes émises ; les égalités le révèlent
+    lignes = _table(DEMO).split("\n")
+    del lignes[_ligne("\n".join(lignes), "Primes acquises")]
+    i = _ligne("\n".join(lignes), "Primes émises")
+    lignes[i] = "Primes acquises".ljust(52) + lignes[i][52:]
+    ex = annexes.extract("\n".join(lignes), 2025)
+    auto = _comptes(DEMO["AUTO"])
+    assert ex.branches["auto"]["pa"] == Decimal(auto["pa"])
+    assert ex.branches["auto"]["pe"] == Decimal(auto["pe"])
+
+
+def test_colonne_total_intitulee_montant() -> None:
+    assert annexes.branche("Montant") is None
+    assert annexes.branche("ASSURANCE DE GR") == "sante"

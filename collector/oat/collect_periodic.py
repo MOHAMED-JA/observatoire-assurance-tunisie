@@ -63,7 +63,8 @@ EF_PARSER_VERSION = 11  # 5 : capitaux propres hors modèle, codes coupés, colo
 #                        11 : valeurs brutes des actifs incorporels et corporels (AC1, AC2) ; notes : effectif,
 #                             charges de personnel, total des charges par nature (`oat.personnel`)
 EF_COMPLEMENT_VERSION = 11  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
-ANNEXE_VERSION = 2  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation
+ANNEXE_VERSION = 3  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation ;
+# 3 : montants coupés sur deux lignes, libellés autour des montants, en-têtes numérotés (CARTE), tirets-zéros
 ANNEXE_DEPUIS = 2021  # exercices dont l'annexe 13 est lue (benchmark dès 2023 : N-1 et charge moyenne sur 3 ans)
 
 

@@ -41,7 +41,7 @@ BRANCHES: dict[str, tuple[str, str]] = {
 def branche(label: str) -> str | None:
     """Branche d'une colonne d'après son en-tête ; None pour la colonne « Total »."""
     t = _plain(label)
-    if re.search(r"\btotal", t):
+    if re.search(r"\btotal", t) or re.fullmatch(r"\s*montant\s*", t):
         return None
     if re.search(r"\bauto", t):
         return "auto"
@@ -49,7 +49,7 @@ def branche(label: str) -> str | None:
         return "incendie"
     if re.search(r"transport|maritime|aviation|marchandise|\bcorps\b|facultes", t):
         return "transport"
-    if re.search(r"maladie|groupe|\bsante", t):
+    if re.search(r"maladie|groupe|\bsante|assurance de gr", t):
         return "sante"
     return "rds"
 
@@ -62,13 +62,13 @@ _REASS = r"reassur|retrocess|cession|cede"
 ELEMENTS: list[tuple[str, str, str]] = [
     ("sr", "Solde de réassurance", r"solde.{0,6}(de )?reassurance|solde.{0,4}de retrocession"),
     ("ced", "Primes cédées", r"primes? cedee|part des reassureurs.{0,60}primes acquises"),
-    ("com", "Commissions reçues des réassureurs", r"commissions? recue"),
+    ("com", "Commissions reçues des réassureurs", r"commissions? recu"),
     ("pe", "Primes émises", r"^\W*primes? emises"),
     ("vpna", "Variation des primes non acquises", r"variation des primes non acquises"),
     ("pa", "Primes acquises", r"^\W*primes? acquises?\W*$|^\W*primes? acquises?\s"),
     ("ppay", "Prestations et frais payés", r"prestations et frais payes|sinistres payes"),
     ("cprov", "Charges des provisions pour prestations",
-     r"charges? des? provisions? (pour|de) (prestations|sinistres)"),
+     r"charges? des? provisions? (pour|de) (prestations?|sinistres)"),
     ("vaptp", "Variation des autres provisions techniques", r"variation des autres provisions techniques"),
     ("cprest", "Charges de prestations", r"^\W*charges? de prestations?\W*$|^\W*charges? de prestations?\s*$"),
     ("ss", "Solde de souscription", r"solde (de )?souscription"),
@@ -216,20 +216,63 @@ def _classify(label: str, exercice: int | None) -> str | None:
     return None
 
 
+_NUMBERED = re.compile(r"(?<![\d,.])\d{1,2}\s?-\s?[A-Za-zÀ-ÿ]")
+_FRAG_HAUT = re.compile(r"-?\d{1,3}(?: \d{3})*")
+_FRAG_BAS = re.compile(r"\d{3}")
+
+
+def _merge_wrapped(lines: list[str]) -> list[str]:
+    """Montant imprimé sur deux lignes dans une case trop étroite (« 108 320 » au-dessus de la ligne, « 535 »
+    au-dessous) : réuni dans la ligne du milieu, à la place vide de sa colonne. Seulement si chaque morceau est
+    le seul montant de sa ligne, que les deux finissent au même endroit et que la case est vide."""
+    out = list(lines)
+
+    def lone(i: int) -> re.Match[str] | None:
+        ms = list(re.finditer(r"(?<![\w-])-?\d{1,3}(?: \d{3})*(?![\w])", out[i]))
+        return ms[0] if len(ms) == 1 else None
+
+    for i in range(1, len(out) - 1):
+        up, down = lone(i - 1), lone(i + 1)
+        if up is None or down is None:
+            continue
+        a, b = up.group(0).strip(), down.group(0).strip()
+        if not _FRAG_HAUT.fullmatch(a) or not _FRAG_BAS.fullmatch(b) or abs(up.end() - down.end()) > 4:
+            continue
+        mid = out[i]
+        if len([c for c in re.split(r"\s{2,}", mid) if re.search(r"\d", c)]) < 3:
+            continue
+        merged = f"{a} {b}"
+        end = max(up.end(), down.end())
+        start = end - len(merged)
+        padded = mid.ljust(end)
+        # case vide : deux espaces au moins de part et d'autre
+        if start < 2 or padded[start - 2:end + 2].strip():
+            continue
+        out[i] = padded[:start] + merged + padded[end:]
+        out[i - 1] = out[i - 1][:up.start()] + " " * (up.end() - up.start()) + out[i - 1][up.end():]
+        out[i + 1] = out[i + 1][:down.start()] + " " * (down.end() - down.start()) + out[i + 1][down.end():]
+    return out
+
+
 def parse_rows(lines: list[str], page: int, exercice: int | None) -> tuple[list[str], list[Row]]:
     """Lignes reconnues (premier exemplaire de chaque élément) et lignes d'en-tête (avant la première ligne)."""
     rows: list[Row] = []
     header: list[str] = []
     buffer: list[str] = []
     seen: set[str] = set()
-    for raw in lines:
-        raw = re.sub(r"[\u00ad\u2010\u2011\u2012\u2013\u2212]", "-", raw)
-        if not raw.strip():
+    clean = [re.sub(r"[\u00ad\u2010\u2011\u2012\u2013\u2212]", "-", r) for r in lines if r.strip()]
+    clean = [r for r in _merge_wrapped(clean) if r.strip()]
+    consumed: set[int] = set()
+    for i, raw in enumerate(clean):
+        if i in consumed:
             continue
         cut = _label_end(raw)
         label = raw[:cut].strip()
         toks = _toks(raw, cut)
         nums = [t for t in toks if t.value is not None]
+        if not rows and _NUMBERED.search(raw) and not [
+                t for t in _toks(_NUMBERED.sub(" ", raw), 0) if t.value is not None]:
+            nums = []                                   # en-têtes numérotés (« 1-AUTO   2-TRANSPORT »)
         if not nums:
             if not rows and re.search(r"[A-Za-zÀ-ÿ]", raw):
                 header.append(raw)
@@ -237,7 +280,22 @@ def parse_rows(lines: list[str], page: int, exercice: int | None) -> tuple[list[
                 buffer.append(raw.strip())
                 buffer = buffer[-2:]
             continue
-        key = _classify(" ".join([*buffer, label]), exercice) or _classify(label, exercice)
+        own = _classify(label, exercice)
+        if own is not None and buffer and _classify(buffer[-1], exercice) is not None:
+            # la ligne au-dessus est l'intitulé d'une rubrique (« Primes acquises », puis « Primes émises ») :
+            # le libellé de la ligne suffit
+            key: str | None = own
+        else:
+            key = _classify(" ".join([*buffer, label]), exercice) or own
+        if key is None and buffer and not label and i + 1 < len(clean):
+            # libellé imprimé de part et d'autre des montants (« Charges d'acquisition et de » / montants /
+            # « gestion nettes ») : la fin du libellé est sur la ligne suivante, sans montant
+            nxt = clean[i + 1]
+            # suite en minuscule : pas le titre de la ligne suivante
+            if re.match(r"\s*[a-zà-ÿ]{3}", nxt) and not [t for t in _toks(nxt, _label_end(nxt)) if t.value]:
+                key = _classify(" ".join([*buffer, label, nxt.strip()]), exercice)
+                if key is not None:
+                    consumed.add(i + 1)
         buffer = []
         if key is None or key in seen:
             continue
@@ -266,6 +324,7 @@ def _header_columns(header: list[str], ends: list[int]) -> list[str]:
     """Libellé de chaque colonne : mots de l'en-tête rattachés à la colonne dont la fin est la plus proche à
     droite de leur centre (les montants sont alignés à droite sous l'en-tête)."""
     labels: list[list[tuple[int, int, str]]] = [[] for _ in ends]
+    spans: list[tuple[int, int, str]] = []        # libellés coupés mot à mot sur plusieurs colonnes
 
     def nearest(centre: float) -> int | None:
         k = min(range(len(ends)), key=lambda j: abs(ends[j] - 4 - centre))
@@ -275,7 +334,7 @@ def _header_columns(header: list[str], ends: list[int]) -> list[str]:
         for m in re.finditer(r"\S+(?: \S+)*", ln):
             group = m.group(0)
             if not re.search(r"[A-Za-zÀ-ÿ]", group) or re.search(r"annexe|exprim|dinar|\(en|elements|categories",
-                                                                 _plain(group)):
+                                                                 _plain(group)) or _not_a_column(group):
                 continue
             # mots séparés d'un seul espace : un même libellé, sauf s'ils tombent sur des colonnes différentes
             # (« AUTOMOBILE ACCEPTATION » imprimés côte à côte)
@@ -285,6 +344,7 @@ def _header_columns(header: list[str], ends: list[int]) -> list[str]:
             if len(words) > 1 and len({c for c in cols if c is not None}) > 1 and all(c is not None for c in cols):
                 for (a, _, w), c in zip(words, cols, strict=True):
                     labels[c].append((i, a, w))  # type: ignore[index]
+                spans.append((m.start(), m.end(), group))
             elif whole is not None:
                 labels[whole].append((i, m.start(), group))
     # colonne sans en-tête à côté d'un libellé de plusieurs mots (« TRANSPORT MALADIE » imprimés côte à côte au
@@ -297,7 +357,38 @@ def _header_columns(header: list[str], ends: list[int]) -> list[str]:
         if len(mots) == 2 and all(len(w) >= 3 for w in mots):
             labels[k - 1] = [(i, a, mots[0])]
             labels[k] = [(i, a + len(mots[0]) + 1, mots[1])]
-    return [" ".join(w for _, _, w in sorted(ws)) for ws in labels]
+    out = [" ".join(w for _, _, w in sorted(ws)) for ws in labels]
+    # colonne restée sans libellé sous un libellé coupé mot à mot (« CREDIT EXPORT RISQUES FINANCIE
+    # ACCEPTATION ») : le libellé entier, seulement si tous ses mots relèvent de la même branche (le découpage
+    # exact n'importe alors pas pour le regroupement par branche)
+    for k, nm in enumerate(out):
+        if nm or k == len(out) - 1:
+            continue
+        for a, b, group in spans:
+            brs = {branche(w) for w in group.split(" ")}
+            if a <= ends[k] and b >= ends[k] - 20 and len(brs) == 1 and None not in brs:
+                out[k] = group
+                break
+    return out
+
+
+def _not_a_column(group: str) -> bool:
+    """« LIBELLES », « Rubriques » ou intitulé d'une rubrique du compte (« Primes acquises ») : pas une colonne."""
+    t = _plain(group).strip(" :")
+    return bool(re.fullmatch(r"libelles?|rubriques?|designations?|elements?", t)) or _classify(t, None) is not None
+
+
+def _unique(names: list[str]) -> list[str]:
+    """Deux colonnes du même nom (libellé partagé) : numérotées, pour ne pas se recouvrir."""
+    seen: dict[str, int] = {}
+    out = []
+    for nm in names:
+        if nm and names.count(nm) > 1:
+            seen[nm] = seen.get(nm, 0) + 1
+            out.append(f"{nm} ({seen[nm]})")
+        else:
+            out.append(nm)
+    return out
 
 
 def _header_by_order(header: list[str], n: int) -> list[str] | None:
@@ -308,7 +399,7 @@ def _header_by_order(header: list[str], n: int) -> list[str] | None:
         for m in re.finditer(r"\S+(?: \S+)*", ln):
             g = m.group(0)
             if not re.search(r"[A-Za-zÀ-ÿ]", g) or re.search(r"annexe|exprim|dinar|\(en|elements|categories",
-                                                             _plain(g)):
+                                                             _plain(g)) or _not_a_column(g):
                 continue
             groups.append(((m.start() + m.end()) / 2, i, g))
     groups.sort()
@@ -321,6 +412,24 @@ def _header_by_order(header: list[str], n: int) -> list[str] | None:
     if len(merged) != n:
         return None
     return [" ".join(w for _, _, w in sorted(col, key=lambda x: x[1])) for col in merged]
+
+
+_NUMBERED_ITEM = re.compile(r"(?<![\d,.])(\d{1,2})\s?-\s?([A-Za-zÀ-ÿ].*?)"
+                            r"(?=[ ]?(?<![\d,.])\d{1,2}\s?-\s?[A-Za-zÀ-ÿ]|\s{2,}|$)")
+
+
+def _header_numbered(header: list[str], n: int) -> list[str] | None:
+    """En-têtes numérotés (« 1-AUTO », « 2-TRANSPORT »… « TOTAL ») imprimés sur deux lignes en quinconce : rangés
+    par leur numéro, la colonne « Total » en dernier ; None si leur nombre n'est pas celui des colonnes."""
+    items: list[tuple[int, str]] = []
+    total: list[str] = []
+    for ln in header:
+        for m in _NUMBERED_ITEM.finditer(ln):
+            items.append((int(m.group(1)), m.group(2).strip()))
+        total += re.findall(r"(?<!\S)total(?: general)?(?!\S)", ln, flags=re.I)
+    if len(items) < 3 or len({k for k, _ in items}) != len(items) or len(items) + len(total) != n:
+        return None
+    return [nm for _, nm in sorted(items)] + total
 
 
 def _col_of(ends: list[int], end: int) -> int | None:
@@ -358,7 +467,7 @@ def _split(t: Tok, ends: list[int]) -> list[Tok]:
     return [Tok(-lv if neg else lv, t.start, lend, left), Tok(rv, lend + 1, t.end, right)]
 
 
-def _assign(row: Row, ends: list[int], n: int) -> dict[int, Decimal] | None:
+def _assign(row: Row, ends: list[int], n: int, dash_zero: bool = False) -> dict[int, Decimal] | None:
     """Montants d'une ligne par colonne. Tirets : zéro s'ils tombent sur une colonne vide, sinon signe du montant
     qui suit."""
     def col_of(end: int) -> int | None:
@@ -385,6 +494,8 @@ def _assign(row: Row, ends: list[int], n: int) -> dict[int, Decimal] | None:
             out[k] = Decimal(0)
             used.add(k)
             continue
+        if dash_zero:
+            continue                     # négatifs entre parenthèses : un tiret n'est jamais un signe
         nxt = next((x for x in toks[i + 1:] if x.value is not None), None)
         if nxt is None:
             continue
@@ -457,6 +568,16 @@ def _check(col: dict[str, Decimal]) -> dict[str, Decimal] | None:
     return out
 
 
+def _check_col(col: dict[str, Decimal]) -> dict[str, Decimal] | None:
+    """Comme `_check` ; si la ligne intitulée « Primes acquises » porte en fait les primes émises (ASTREE 2024 :
+    solde de souscription = cette ligne + variation des primes non acquises − charges), seconde lecture où les
+    primes acquises sont recalculées. Les égalités du compte tranchent."""
+    res = _check(col)
+    if res is None and "pa" in col and "vpna" in col and "pe" not in col and col["vpna"] != 0:
+        res = _check({**col, "pe": col["pa"], "pa": col["pa"] + col["vpna"]})
+    return res
+
+
 # --------------------------------------------------------------------------- lecture
 
 
@@ -511,22 +632,25 @@ def _read_section(lines: list[str], page: int, exercice: int | None) -> BranchEx
     else:
         n = len(ends)
         cols = {k: {} for k in range(n)}
+        # montants négatifs imprimés entre parenthèses dans le tableau : les tirets sont des zéros
+        dash_zero = sum(1 for r in rows for t in r.toks if t.raw.startswith("(")) >= 3
         for r in rows:
-            got = _assign(r, ends, n)
+            got = _assign(r, ends, n, dash_zero)
             if got is None:
                 continue
             # case vide sur une ligne lue : montant nul (les égalités du compte le vérifient)
             for k in range(n):
                 cols[k][r.key] = got.get(k, Decimal(0))
-        names = _header_columns(header, ends)
+        names = _header_numbered(header, n) or _header_columns(header, ends)
         if any(not nm for nm in names):
             # une colonne sans en-tête : les libellés sont décalés ; lecture dans l'ordre si elle donne autant
             # d'en-têtes que de colonnes, sinon aucune catégorie n'est nommée (seul le total, contrôlé, compte)
             names = _header_by_order(header, n) or [""] * n
+    names = _unique(names)
     ex = BranchExtraction(columns=names, page=page)
     checked: dict[int, dict[str, Decimal]] = {}
     for k in range(n):
-        c = _check(cols[k])
+        c = _check_col(cols[k])
         if c is not None:
             checked[k] = c
     if not checked:
