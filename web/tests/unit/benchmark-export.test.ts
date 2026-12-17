@@ -48,12 +48,13 @@ describe("plan des exports", () => {
     const row = sp.rows.find((r) => r.focus)!;
     expect(row.cells[b.annees.indexOf(2025)]).toBe(valueOf(bh, "sp_brut.auto", 2025));
     expect(sp.rows.at(-1)!.reference).toBe(true);
-    // effectifs (rapport annuel du CGA) : nombre, évolution, primes par employé ; unités propres à chaque colonne
+    // effectifs (notes des états financiers, CGA en repli) : nombre, évolution, primes par employé ; unités propres à chaque colonne
     const sal = plan.tables.find((t) => t.id === "sal")!;
     expect(sal.na).toBeUndefined();
     const bhRow = sal.rows.find((r) => r.focus)!;
     expect(bhRow.cells[b.annees.indexOf(2024)]).toBe(valueOf(bh, "effectifs", 2024));
-    expect(valueOf(bh, "effectifs", 2024)).toBe(115); // BH Assurance : 115 employés en 2024 (rapport CGA 2024)
+    // BH Assurance 2024 : effectif des notes des états financiers (CMF), le rapport du CGA en repli
+    expect(Number.isInteger(valueOf(bh, "effectifs", 2024)) && valueOf(bh, "effectifs", 2024)! > 0).toBe(true);
     expect(bhRow.cellFmt![0]).toBe("nb");
     expect(bhRow.cellFmt!.at(-1)).toBe("kdt");
     expect(fmtCell(1735850.5478, "kdt", "fr")).toMatch(/^1\s?736$/);

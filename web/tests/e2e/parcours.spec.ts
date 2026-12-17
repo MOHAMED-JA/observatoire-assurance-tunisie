@@ -1728,7 +1728,12 @@ test("benchmark : choix d'une compagnie, valeurs du collecteur, sources, ND, ara
     else expect(Number(await row.getAttribute("data-value"))).toBeCloseTo(Number(r), 4);
   }
   await expect(page.getByTestId("bm-source").first()).toHaveAttribute("href", /^https:\/\/(www\.)?(cmf\.tn|ftusanet\.org)\//);
-  await expect(page.getByTestId("bm-section-salaries")).toContainText("non disponible"); // coût moyen par salarié
+  // coût moyen par salarié : « non disponible » tant que l'effectif ou la masse salariale manque
+  const cms = page.getByTestId("bm-row-cout_moyen_salarie").first();
+  if (e.annees[String(last)]?.ratios["cout_moyen_salarie"] === undefined) {
+    await expect(cms).toHaveAttribute("data-value", "na");
+    await expect(cms).toContainText("non disponible");
+  } else await expect(cms).not.toHaveAttribute("data-value", "na");
   // les deux couleurs du logo (bleu et rouge pour BH Assurance) : bandeau en dégradé
   expect(e.couleur.secondaire).toBeDefined();
   const band = await page.getByTestId("bm-band").evaluate((el) => getComputedStyle(el).backgroundImage);
@@ -1742,12 +1747,13 @@ test("benchmark : choix d'une compagnie, valeurs du collecteur, sources, ND, ara
   await expect(page).toHaveURL(/e=g-comar/);
   await expect(page).toHaveURL(/m=top5/);
   await axe(page);
-  // effectifs du rapport annuel du CGA : BH Assurance, 115 employés en 2024 (source : CGA)
+  // effectif 2024 de BH Assurance : notes des états financiers (CMF), sinon rapport annuel du CGA en repli
   await page.goto("/fr/benchmark/?e=c4&y=2024");
   const effRow = page.getByTestId("bm-row-effectifs").first();
-  await expect(effRow).toHaveAttribute("data-value", String(Number(e.annees["2024"]!.ratios["effectifs"])));
-  await expect(effRow).toContainText("115");
-  await expect(page.getByTestId("bm-section-salaries").getByTestId("bm-source").first()).toContainText("CGA");
+  const eff = Number(e.annees["2024"]!.ratios["effectifs"]);
+  await expect(effRow).toHaveAttribute("data-value", String(eff));
+  await expect(effRow).toContainText(String(eff));
+  await expect(page.getByTestId("bm-section-salaries").getByTestId("bm-source").first()).toContainText(/CMF|CGA/);
   await page.goto("/ar/benchmark/?e=c4");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByTestId("bm-hero")).toBeVisible();
