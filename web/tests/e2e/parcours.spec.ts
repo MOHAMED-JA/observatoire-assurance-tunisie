@@ -1130,9 +1130,9 @@ test("questions en langage courant traduites en SQL et exécutées (FR et AR)", 
   await check("ratio combiné le plus faible en 2023", /ORDER BY v\.valeur ASC/);
   await check("sinistralité du secteur entre 2015 et 2024", /entite = 'secteur'/);
   await check("ROE moyen par année", /avg\(v\.valeur\)/);
-  await check("comparer COMAR et GAT résultat net 2023", /'poste\.RN'/);
-  // GAT n'a pas de résultat net lu au CMF : l'explication le dit
-  await expect(page.getByTestId("nl-explain")).toContainText("aucune valeur publiée pour GAT");
+  await check("comparer COMAR et MAE résultat net 2023", /'poste\.RN'/);
+  // la MAE ne publie pas d'états financiers au CMF : l'explication le dit
+  await expect(page.getByTestId("nl-explain")).toContainText("aucune valeur publiée pour MAE");
   await check("indemnisations auto du marché", /entite = 'marche'/);
   await check("primes cédées de la STAR", /activite\.primes_cedees\.total/);
   await check("taux directeur depuis 2020", /FROM taux/);

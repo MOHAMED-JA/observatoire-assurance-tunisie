@@ -49,7 +49,9 @@ describe("questions libres", () => {
     expect(a.sources.length).toBe(2);
   });
   it("montre l'évolution, même sans états financiers lus (primes du CGA)", () => {
-    const a = ok(fr("évolution des primes de gat"));
+    // MAE : aucun état financier publié au CMF, primes connues par le rapport du CGA
+    expect(Object.keys(kb.ef[String(kb.companies.find((c) => c.cle === "MAE")!.id)] ?? {})).toHaveLength(0);
+    const a = ok(fr("évolution des primes de la mae"));
     expect(a.text).toContain("CGA");
     expect(a.list?.length).toBeGreaterThan(0);
   });
@@ -118,7 +120,7 @@ describe("ne jamais inventer", () => {
     expect(a.search).toEqual(["capitale", "japon"]);
   });
   it("une valeur absente est signalée comme non disponible", () => {
-    const a = fr("rentabilite carte");
+    const a = fr("rentabilite mae");
     expect(a.ok).toBe(false);
     expect(a.text).toMatch(/non disponible/);
   });
