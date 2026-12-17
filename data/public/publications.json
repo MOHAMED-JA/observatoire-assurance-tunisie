@@ -3067,7 +3067,7 @@
     "total_bilan": "739909005",
     "resultat_technique": "612290"
    },
-   "date_collecte": "2026-12-12T18:20:50Z"
+   "date_collecte": "2026-12-17T23:02:32Z"
   },
   {
    "company_id": 9,
@@ -3103,7 +3103,7 @@
     "primes_emises": "168279337",
     "resultat_technique": "46311783"
    },
-   "date_collecte": "2026-12-12T18:21:03Z"
+   "date_collecte": "2026-12-17T23:02:35Z"
   },
   {
    "company_id": 22,
@@ -3117,9 +3117,10 @@
    "chiffres": {
     "fonds_propres": "26657871",
     "resultat_net": "3513257",
-    "total_bilan": "154402611"
+    "total_bilan": "154402611",
+    "primes_emises": "60562678"
    },
-   "date_collecte": "2026-12-12T18:21:12Z"
+   "date_collecte": "2026-12-17T23:02:44Z"
   },
   {
    "company_id": 17,
@@ -3131,7 +3132,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/hayett_ef2019.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:21:33Z"
+   "date_collecte": "2026-12-17T23:03:06Z"
   },
   {
    "company_id": 5,
@@ -3146,7 +3147,7 @@
     "primes_emises": "374867470",
     "resultat_technique": "6907661"
    },
-   "date_collecte": "2026-12-12T18:21:46Z"
+   "date_collecte": "2026-12-17T23:03:19Z"
   },
   {
    "company_id": 4,
@@ -3164,7 +3165,7 @@
     "primes_emises": "116707458",
     "resultat_technique": "12587223"
    },
-   "date_collecte": "2026-12-12T18:21:49Z"
+   "date_collecte": "2026-12-17T23:03:21Z"
   },
   {
    "company_id": 4,
@@ -3275,7 +3276,7 @@
     "resultat_net": "-649994",
     "total_bilan": "57797015"
    },
-   "date_collecte": "2026-12-12T18:22:07Z"
+   "date_collecte": "2026-12-17T23:03:31Z"
   },
   {
    "company_id": 12,
@@ -3359,7 +3360,7 @@
     "primes_emises": "159486364.115",
     "resultat_technique": "11744092.431"
    },
-   "date_collecte": "2026-12-12T18:22:56Z"
+   "date_collecte": "2026-12-17T23:03:41Z"
   },
   {
    "company_id": 11,
@@ -3371,7 +3372,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/comar_ef_2018.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:23:51Z"
+   "date_collecte": "2026-12-17T23:04:53Z"
   },
   {
    "company_id": 3,
@@ -3400,7 +3401,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/zitouna_takaful_efd311218.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:25:05Z"
+   "date_collecte": "2026-12-17T23:06:10Z"
   },
   {
    "company_id": 17,
@@ -3412,7 +3413,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/hayett_efd311218.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:24:18Z"
+   "date_collecte": "2026-12-17T23:05:14Z"
   },
   {
    "company_id": 25,
@@ -3424,7 +3425,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/cotunace_efd311218.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:25:07Z"
+   "date_collecte": "2026-12-17T23:06:11Z"
   },
   {
    "company_id": 19,
@@ -3566,7 +3567,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ami_assurances_ef_2017.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:26:25Z"
+   "date_collecte": "2026-12-17T23:07:15Z"
   },
   {
    "company_id": 12,
@@ -3608,7 +3609,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/maghrebia_vie_ef_2017.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:26:38Z"
+   "date_collecte": "2026-12-17T23:07:18Z"
   },
   {
    "company_id": 11,
@@ -3739,7 +3740,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/cotunace_efd311217.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:27:17Z"
+   "date_collecte": "2026-12-17T23:07:38Z"
   },
   {
    "company_id": 19,
@@ -3889,7 +3890,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ami_assurances_efd311216.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:28:41Z"
+   "date_collecte": "2026-12-17T23:08:04Z"
   },
   {
    "company_id": 22,
@@ -3901,7 +3902,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/zitouna_takaful_efd311216.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:29:23Z"
+   "date_collecte": "2026-12-17T23:08:58Z"
   },
   {
    "company_id": 9,
@@ -3943,7 +3944,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/maghrebia_efd311216.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:29:25Z"
+   "date_collecte": "2026-12-17T23:08:59Z"
   },
   {
    "company_id": 11,
@@ -3955,7 +3956,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/comar_efd311216.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:30:22Z"
+   "date_collecte": "2026-12-17T23:09:51Z"
   },
   {
    "company_id": 3,
@@ -4172,7 +4173,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/attakafulia_efd311215.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:31:58Z"
+   "date_collecte": "2026-12-17T23:10:51Z"
   },
   {
    "company_id": 22,

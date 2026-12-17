@@ -3684,6 +3684,16 @@
   },
   {
    "type": "etats",
+   "company_id": 3,
+   "annee": 2019,
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_ef_31_12_2019.pdf",
+   "date": "2020-05-05",
+   "date_collecte": "2026-12-17T23:02:32Z",
+   "source_id": "cmf_etats",
+   "lu": true
+  },
+  {
+   "type": "etats",
    "company_id": 16,
    "annee": 2019,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/attijari_assurances_ef_31_12_2019.pdf",
@@ -3694,21 +3704,11 @@
   },
   {
    "type": "etats",
-   "company_id": 3,
-   "annee": 2019,
-   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_ef_31_12_2019.pdf",
-   "date": "2020-05-05",
-   "date_collecte": "2026-12-12T18:20:50Z",
-   "source_id": "cmf_etats",
-   "lu": true
-  },
-  {
-   "type": "etats",
    "company_id": 1,
    "annee": 2019,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_ef2019.pdf",
    "date": "2020-04-29",
-   "date_collecte": "2026-12-12T18:21:03Z",
+   "date_collecte": "2026-12-17T23:02:35Z",
    "source_id": "cmf_etats",
    "lu": true
   },
@@ -3728,7 +3728,7 @@
    "annee": 2019,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/zitouna_takaful_ef2019.pdf",
    "date": "2020-04-27",
-   "date_collecte": "2026-12-12T18:21:12Z",
+   "date_collecte": "2026-12-17T23:02:44Z",
    "source_id": "cmf_etats",
    "lu": true
   },
@@ -3771,7 +3771,7 @@
    "annee": 2019,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/hayett_ef2019.pdf",
    "date": "2020-04-17",
-   "date_collecte": "2026-12-12T18:21:33Z",
+   "date_collecte": "2026-12-17T23:03:06Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -3792,7 +3792,7 @@
    "annee": 2019,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_ef_2019.pdf",
    "date": "2020-04-07",
-   "date_collecte": "2026-12-12T18:21:46Z",
+   "date_collecte": "2026-12-17T23:03:19Z",
    "source_id": "cmf_etats",
    "lu": true
   },
@@ -3802,7 +3802,7 @@
    "annee": 2019,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/bh_assurance_ef_2019.pdf",
    "date": "2020-03-30",
-   "date_collecte": "2026-12-12T18:21:49Z",
+   "date_collecte": "2026-12-17T23:03:21Z",
    "source_id": "cmf_etats",
    "lu": true
   },
@@ -3910,7 +3910,7 @@
    "annee": 2018,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/at-takafulia_efd300618.pdf",
    "date": "2019-09-12",
-   "date_collecte": "2026-12-12T18:22:07Z",
+   "date_collecte": "2026-12-17T23:03:31Z",
    "source_id": "cmf_etats",
    "lu": true
   },
@@ -4044,7 +4044,7 @@
    "annee": 2018,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_maghrebia_ef_2018.pdf",
    "date": "2019-05-07",
-   "date_collecte": "2026-12-12T18:22:56Z",
+   "date_collecte": "2026-12-17T23:03:41Z",
    "source_id": "cmf_etats",
    "lu": true
   },
@@ -4054,7 +4054,7 @@
    "annee": 2018,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/comar_ef_2018.pdf",
    "date": "2019-05-06",
-   "date_collecte": "2026-12-12T18:23:51Z",
+   "date_collecte": "2026-12-17T23:04:53Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -4074,7 +4074,7 @@
    "annee": 2018,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/zitouna_takaful_efd311218.pdf",
    "date": "2019-04-26",
-   "date_collecte": "2026-12-12T18:25:05Z",
+   "date_collecte": "2026-12-17T23:06:10Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -4084,7 +4084,7 @@
    "annee": 2018,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/hayett_efd311218.pdf",
    "date": "2019-04-26",
-   "date_collecte": "2026-12-12T18:24:18Z",
+   "date_collecte": "2026-12-17T23:05:14Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -4094,7 +4094,7 @@
    "annee": 2018,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/cotunace_efd311218.pdf",
    "date": "2019-04-24",
-   "date_collecte": "2026-12-12T18:25:07Z",
+   "date_collecte": "2026-12-17T23:06:11Z",
    "source_id": "cmf_etats",
    "lu": false
   },
