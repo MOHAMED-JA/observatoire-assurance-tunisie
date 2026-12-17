@@ -12,6 +12,7 @@ from oat.collect_periodic import CMF_PARSER_VERSION, EF_PARSER_VERSION, Periodic
 from oat.db import Store
 from oat.export import export_public
 from oat.export_obs import market_concentration
+from oat.sources import cmf_etats
 from tests.conftest import site_handler
 
 
@@ -278,3 +279,24 @@ def test_etats_financiers_and_bourse_to_analysis(store: Store, make_client, tmp_
     astree = next(b for b in analyse["bourse"] if b["isin"] == "TN0003000452")
     assert astree["company_id"] == ids["ASTREE"] and astree["series"]["resultat_net"]["2025"] == "34769144"
     assert next(s for s in analyse["societes"] if s["company_id"] == ids["STAR"])["cotee"] is False
+
+    # historique complet (DEMO-TEST : exercices 2021 à 2024 marqués lus) mais un document lu par un ancien lecteur et
+    # sans copie archivée : la liste de l'assureur est parcourue dès le passage du jour, le PDF est relu
+    for y in range(2021, 2025):
+        store.record_ef_document(url=f"https://demo.test/star_{y}.pdf", societe="STAR", company_id=ids["STAR"],
+                                 annee=y, date_publication=None, sha256=None, statut="ok", message=None,
+                                 nb_valeurs=0, parser_version=EF_PARSER_VERSION, methode="texte")
+    store.conn.execute("UPDATE ef_documents SET parser_version=5, statut='partiel' "
+                       "WHERE url LIKE '%star_efd311225.pdf'")
+    store.conn.commit()
+    base, vus = site_handler(), []
+
+    def espion(request: httpx.Request) -> httpx.Response:
+        vus.append(str(request.url))
+        return base(request)
+
+    pc2, _ = collector(store, make_client, espion)
+    pc2.cmf_etats(max_docs=1)
+    assert any(cmf_etats.FILTER in u and "STAR+-" in u for u in vus)    # liste de STAR, sans balayage mensuel
+    relu = store.conn.execute("SELECT parser_version FROM ef_documents WHERE url LIKE '%star_efd311225.pdf'").fetchone()
+    assert relu["parser_version"] == EF_PARSER_VERSION

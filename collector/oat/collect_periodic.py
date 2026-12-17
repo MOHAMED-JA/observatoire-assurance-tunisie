@@ -1086,8 +1086,13 @@ class PeriodicCollector(Collector):
             complets = {int(r[0]) for r in store.conn.execute(
                 """SELECT company_id FROM ef_documents WHERE company_id IS NOT NULL AND annee >= ?
                    GROUP BY company_id HAVING COUNT(DISTINCT annee) >= ?""", (ANNEXE_DEPUIS, attendus))}
+            # … et celle des assureurs dont un document non archivé attend une relecture (nouvelle version du lecteur :
+            # le PDF est retéléchargé, sans attendre le balayage mensuel)
+            a_relire = {int(r[0]) for r in store.conn.execute(
+                """SELECT DISTINCT company_id FROM ef_documents WHERE company_id IS NOT NULL AND parser_version < ?
+                   AND statut != 'ok'""", (EF_PARSER_VERSION,))}
             a_lister = [o for o in options if (c := cmf_etats.match_option(o, companies, aliases)) is not None
-                        and (sweep or c not in complets)]
+                        and (sweep or c not in complets or c in a_relire)]
             if a_lister:
                 for opt in a_lister:
                     for page in range(SWEEP_MAX_PAGES):  # liste paginée quand une société a beaucoup de dépôts
