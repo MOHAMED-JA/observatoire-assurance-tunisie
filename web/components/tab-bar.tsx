@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {
   ArrowLeftRight, Bell, Building2, ChartCandlestick, ChartLine, ChartPie, ChevronLeft, ChevronRight, Ellipsis, Gauge, House,
-  MapPin, MessageCircle, Newspaper, Percent, Scale, X, ChartSpline, Database, SlidersHorizontal, FileText, Presentation, BookOpen, GraduationCap, Globe2, Pin, Target, type LucideIcon,
+  MapPin, MessageCircle, Newspaper, Percent, Scale, X, ChartSpline, Database, SlidersHorizontal, FileText, Presentation, BookOpen, GraduationCap, History, Globe2, Pin, Target, type LucideIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/format";
@@ -16,7 +16,7 @@ type Key = (typeof NAV)[number];
 /** Icônes lucide (le web n'a pas accès aux SF Symbols) : un seul jeu, trait de même épaisseur. */
 export const NAV_ICONS: Record<Key, LucideIcon> = {
   home: House, market: ChartPie, companies: Building2, compare: ArrowLeftRight, analysis: ChartLine, benchmark: Target, dashboards: Gauge, pins: Pin,
-  agents: MapPin, regulation: Scale, news: Newspaper, updates: Bell, assistant: MessageCircle, builder: ChartSpline, sql: Database, simulator: SlidersHorizontal, report: FileText, presentation: Presentation, story: BookOpen, learn: GraduationCap, morocco: Globe2, stock: ChartCandlestick, rates: Percent,
+  agents: MapPin, regulation: Scale, news: Newspaper, updates: Bell, assistant: MessageCircle, builder: ChartSpline, sql: Database, simulator: SlidersHorizontal, report: FileText, presentation: Presentation, story: BookOpen, learn: GraduationCap, vintage: History, morocco: Globe2, stock: ChartCandlestick, rates: Percent,
 };
 
 /** Les quatre rubriques les plus consultées ; les autres sont rangées sous « Plus ». */

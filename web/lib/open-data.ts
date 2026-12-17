@@ -50,6 +50,8 @@ export const OPEN_FILES: OpenFile[] = [
     ar: "بصمة SHA-256 وحجم كل ملف منشور، للتحقق من سلامة ملف محمّل.", cles: ["fichiers", "algorithme"], sources: [] },
   { fichier: "changes.json", fr: "Journal des changements : nouveaux documents et chiffres corrigés.",
     ar: "سجل التغييرات: الوثائق الجديدة والأرقام المصححة.", cles: ["evenements", "revisions"], sources: [] },
+  { fichier: "millesimes.json", fr: "Données telles que publiées à une date : toutes les versions successives de chaque valeur (indicateurs trimestriels et états financiers CMF), avec leur date de publication, leur document et leur page.",
+    ar: "المعطيات كما نُشرت في تاريخ معيّن: كل النسخ المتتالية لكل قيمة (المؤشرات الثلاثية والقوائم المالية لهيئة السوق المالية) مع تاريخ نشرها ووثيقتها وصفحتها.", cles: ["methode", "indicateurs", "documents", "series", "nb_revisions"], sources: ["cmf_indic_trim", "cmf_etats"] },
 ];
 
 export const OPEN_FILE_NAMES = OPEN_FILES.map((f) => f.fichier);

@@ -96,9 +96,19 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Plus ») :
   n'est retenue que si chacun de ses postes a sa valeur et son document source, cité sous la question avec sa page.
   Correction à 0,5 point près, explication du calcul, score, « Nouvelle série ».
 
+## Données à une date (18/12/2026)
+
+La rubrique « Données à une date » (`/fr/millesimes/`, `/ar/millesimes/`) montre chaque chiffre tel qu'il était publié
+à un jour choisi. Le collecteur garde toutes les versions d'une valeur (table `observations`, colonnes `version`,
+`date_publication`, `remplace_par`) ; l'export `millesimes.json` en tire, pour les indicateurs trimestriels et cinq postes des
+états financiers du CMF, la suite des valeurs successives avec la date officielle du document, le document et la page.
+La page compare la valeur publiée à la date avec la valeur actuelle (écart en MDT, date de la correction, lien vers chaque
+document) et liste les dernières corrections. Une valeur reprise à l'identique par le document suivant n'est pas une
+nouvelle version. Le fichier est aussi servi en données ouvertes (`/donnees/millesimes.json`).
+
 ## Tests visuels automatiques (18/12/2026)
 
-À chaque contrôle et à chaque publication, les 30 rubriques sont ouvertes en français et en arabe, en thème clair
+À chaque contrôle et à chaque publication, les 31 rubriques sont ouvertes en français et en arabe, en thème clair
 et sombre, sur ordinateur et sur mobile. La publication échoue si une page défile à l'horizontale,
 si un élément sort de l'écran, si une image est cassée, si deux liens ou boutons se recouvrent ou si une erreur
 JavaScript survient. Ces règles ne dépendent pas des chiffres et restent valables quand les données changent.

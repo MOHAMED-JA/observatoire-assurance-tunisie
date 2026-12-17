@@ -776,6 +776,16 @@ Calcul de l'observatoire, **non officiel**, affiché dans Tableaux de bord › S
 - Flux Atom statiques générés à la construction du site : `/flux/fr.xml`, `/flux/ar.xml` et un flux par société
   (`/flux/fr-<id>.xml`) ; gratuits, sans compte ni envoi de courriel par le site.
 
+## Données telles que publiées à une date (dérivé)
+
+- `data/public/millesimes.json`, calculé à chaque export à partir de la table `observations` (aucune nouvelle collecte) :
+  pour les primes émises et cédées, sinistres réglés, charges de sinistres et produits des placements (indicateurs
+  trimestriels du CMF, kTND) et pour le chiffre d'affaires, le résultat net, le résultat technique, les capitaux propres
+  et le total de l'actif (états financiers du CMF, TND), toutes les versions successives de chaque valeur par société et
+  période (cumuls exclus).
+- Date d'une version : date officielle de publication du document ; à défaut, date de collecte. Deux versions
+  consécutives identiques n'en font qu'une. Chaque version garde l'adresse du document et la page lue.
+
 ## Changements de nom et noms courts (rapprochement des sociétés)
 
 Chaque rapprochement repose sur un document officiel ; il est appliqué partout (CMF, CGA, FTUSA, veille) par la

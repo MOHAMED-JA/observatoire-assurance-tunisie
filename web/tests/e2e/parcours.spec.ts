@@ -1297,13 +1297,14 @@ test("application installable : manifeste autonome et service worker actif", asy
 test("données ouvertes : catalogue des fichiers et description OpenAPI servie", async ({ page, request }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/donnees-ouvertes/");
-  await expect(page.getByTestId("open-data-table").locator("tbody tr")).toHaveCount(18);
+  await expect(page.getByTestId("open-data-table").locator("tbody tr")).toHaveCount(19);
   await expect(page.getByTestId("openapi-link")).toHaveAttribute("href", /openapi\.json$/);
   const api = await (await request.get("/donnees/openapi.json")).json();
   expect(api.openapi).toBe("3.1.0");
   expect(Object.keys(api.paths).length).toBeGreaterThanOrEqual(13);
   expect((await request.get("/donnees/market.json")).status()).toBe(200);
   expect((await request.get("/donnees/maroc.json")).status()).toBe(200);
+  expect((await request.get("/donnees/millesimes.json")).status()).toBe(200);
   await axe(page);
   expect(errors).toEqual([]);
 });
@@ -1811,4 +1812,30 @@ test("apprendre : exercices sur les chiffres réels, correction, score et glossa
   await expect(page.getByTestId("ap-term-takaful")).toBeVisible();
   await axe(page);
   expect(errors).toEqual([]);
+});
+
+test("données à une date : valeur publiée à la date, correction et document (FR/AR)", async ({ page }) => {
+  await page.goto("/fr/millesimes/?s=5&d=2026-03-01");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Données à une date");
+  await expect(page.getByTestId("ml-table")).toBeVisible();
+  await expect(page.getByTestId("ml-date")).toHaveValue("2026-03-01");
+  // STAR, primes émises 2025 : 483 985 kTND publiés le 21/01/2026, corrigés en 484 114 kTND le 21/04/2026
+  const row = page.locator('[data-testid="ml-row"][data-periode="2025"]');
+  await expect(row).toHaveAttribute("data-corrigee", "true");
+  await expect(row).toContainText("484,11");
+  await expect(row).toContainText("corrigée le 21/04/2026");
+  await expect(row.getByTestId("ml-doc").first()).toHaveAttribute("href", /#page=1$/);
+  await expect(page.getByTestId("ml-row")).toHaveCount(12);
+  await page.getByTestId("ml-tout").click();
+  expect(await page.getByTestId("ml-row").count()).toBeGreaterThan(12);
+  // avant la première publication, la valeur n'existe pas encore
+  await page.getByTestId("ml-date").fill("2026-01-01");
+  await expect(row).toContainText("pas encore publiée");
+  await expect(page).toHaveURL(/d=2026-01-01/);
+  await expect(page.getByTestId("ml-corrections").locator("li").first()).toBeVisible();
+
+  await page.goto("/ar/millesimes/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("المعطيات في تاريخ معيّن");
+  await expect(page.getByTestId("ml-table")).toBeVisible();
 });

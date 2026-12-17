@@ -65,7 +65,7 @@ def test_export_empty_store_gives_non_disponible(store: Store, tmp_path: Path) -
     import json
     files = export_public(store, tmp_path / "public")
     rates = json.loads((tmp_path / "public" / "rates.json").read_text(encoding="utf-8"))
-    assert len(files) == 18  # 14 fichiers de données + preuves, maroc, benchmark + manifest.json
+    assert len(files) == 19  # 14 fichiers de données + preuves, maroc, benchmark, millesimes + manifest.json
     lois = json.loads((tmp_path / "public" / "lois_finances.json").read_text(encoding="utf-8"))
     assert lois["lois"] == [] and lois["comparaison"] is None
     maroc = json.loads((tmp_path / "public" / "maroc.json").read_text(encoding="utf-8"))

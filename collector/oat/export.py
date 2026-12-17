@@ -16,6 +16,7 @@ from oat.export_benchmark import build_benchmark
 from oat.export_changes import build_changes
 from oat.export_lois_finances import build_lois_finances
 from oat.export_maroc import build_maroc
+from oat.export_millesimes import build_millesimes
 from oat.export_obs import build_activity, build_companies, build_market, build_news
 from oat.export_publications import build_publications, build_rapports
 from oat.export_reglementation import build_reglementation
@@ -124,6 +125,7 @@ def export_public(store: Store, target: Path, now: datetime | None = None,
         "publications.json": build_publications(store),
         "rapports.json": build_rapports(store),
         "changes.json": build_changes(store),
+        "millesimes.json": build_millesimes(store),
         "preuves.json": build_preuves(store),
         "maroc.json": build_maroc(store),
         "benchmark.json": build_benchmark(store),
