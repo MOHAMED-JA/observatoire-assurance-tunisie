@@ -1770,3 +1770,45 @@ test("mobile : la barre d'onglets du bas reste alignée (aucune page plus large 
     if (nav) expect(Math.round(nav.x + nav.width), url).toBeLessThanOrEqual(320);
   }
 });
+
+test("apprendre : exercices sur les chiffres réels, correction, score et glossaire (FR/AR)", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/apprendre/");
+  const qs = page.getByTestId("ap-question");
+  await expect(qs).toHaveCount(5);
+  // Cinq calculs différents, chacun avec son document source.
+  const kinds = await qs.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.kind));
+  expect(new Set(kinds).size).toBe(5);
+  for (let i = 0; i < 5; i++) await expect(qs.nth(i).getByTestId("ap-source").first()).toHaveAttribute("href", /^https:\/\//);
+  // Réponse fausse : correction affichée avec la bonne valeur, score mis à jour.
+  const numeric = qs.filter({ has: page.getByTestId("ap-answer") });
+  await numeric.nth(0).getByTestId("ap-answer").fill("9999");
+  await numeric.nth(0).getByTestId("ap-check").click();
+  const fb = numeric.nth(0).getByTestId("ap-feedback");
+  await expect(fb).toHaveAttribute("data-ok", "false");
+  await expect(fb).toContainText(/Réponse : -?[\d\s\u202f]+,\d %/);
+  await expect(page.getByTestId("ap-score")).toHaveText("Score : 0 sur 1");
+  await page.getByTestId("ap-new").click();
+  await expect(page.getByTestId("ap-score")).toHaveText("Score : 0 sur 0");
+  // Saisie invalide : message, pas de note.
+  const n2 = page.getByTestId("ap-question").filter({ has: page.getByTestId("ap-answer") }).first();
+  await n2.getByTestId("ap-answer").fill("abc");
+  await n2.getByTestId("ap-check").click();
+  await expect(n2).toContainText("Tapez un nombre");
+  // Glossaire : recherche par sigle, exemple réel, lien vers la rubrique.
+  await page.getByTestId("ap-search").fill("S/P");
+  await expect(page.getByTestId("ap-count")).toHaveText("1 terme");
+  const sp = page.getByTestId("ap-term-sp");
+  await expect(sp.getByTestId("ap-example")).toContainText("%");
+  await expect(sp.getByRole("link", { name: /Benchmark/ })).toHaveAttribute("href", "/fr/benchmark/");
+  await page.getByTestId("ap-search").fill("hhi");
+  await expect(page.getByTestId("ap-term-hhi").getByTestId("ap-source")).toHaveAttribute("href", /ftusanet\.org.*#page=\d+/);
+  await axe(page);
+  await page.goto("/ar/apprendre/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByTestId("ap-question")).toHaveCount(5);
+  await page.getByTestId("ap-search").fill("التكافلي");
+  await expect(page.getByTestId("ap-term-takaful")).toBeVisible();
+  await axe(page);
+  expect(errors).toEqual([]);
+});

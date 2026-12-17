@@ -83,14 +83,28 @@ d'attention générés automatiquement. Couleurs tirées du logo de la compagnie
 Assurance). Exports PowerPoint (22 diapositives)
 et Excel (15 feuilles), thème sombre ou clair, français ou arabe. Mise à jour automatique avec la collecte.
 
+## Apprendre l'assurance (18/12/2026)
+
+Rubrique « Apprendre l'assurance » (FR/AR, menu « Plus ») :
+- **Glossaire** de 29 termes (prime émise et acquise, S/P, ratio combiné, provisions techniques, ROE, réassurance,
+  marge de solvabilité, takaful, HHI, pénétration…), avec recherche sans accents ni casse ou par sigle. Chaque terme
+  donne sa formule, renvoie à la rubrique du site où il est utilisé et aux termes liés. Certains termes ont un
+  **exemple réel** tiré des chiffres publiés (FTUSA, agrégat des états financiers), avec sa source ; un exemple dont
+  la valeur manque n'est pas affiché.
+- **Exercices** : cinq calculs différents (S/P, ROE, croissance des primes, part de marché, première compagnie) tirés
+  au hasard parmi les deux derniers exercices des états financiers et le dernier classement de la FTUSA. Une donnée
+  n'est retenue que si chacun de ses postes a sa valeur et son document source, cité sous la question avec sa page.
+  Correction à 0,5 point près, explication du calcul, score, « Nouvelle série ».
+
 ## Tests visuels automatiques (18/12/2026)
 
-À chaque contrôle et à chaque publication, les 29 rubriques sont ouvertes en français et en arabe, en thème clair
-et sombre, sur ordinateur et sur mobile (232 affichages). La publication échoue si une page défile à l'horizontale,
+À chaque contrôle et à chaque publication, les 30 rubriques sont ouvertes en français et en arabe, en thème clair
+et sombre, sur ordinateur et sur mobile. La publication échoue si une page défile à l'horizontale,
 si un élément sort de l'écran, si une image est cassée, si deux liens ou boutons se recouvrent ou si une erreur
 JavaScript survient. Ces règles ne dépendent pas des chiffres et restent valables quand les données changent.
 L'en-tête et la barre d'onglets mobile, qui ne dépendent pas des données, sont en plus comparés au pixel près à des
-captures de référence (`web/tests/e2e/visuel.spec.ts-snapshots/`). Un test casse volontairement une page pour
+captures de référence (`web/tests/e2e/visuel.spec.ts-snapshots/`), avec les polices IBM Plex fournies
+avec le site pour que le rendu soit le même sur toutes les machines. Un test casse volontairement une page pour
 vérifier que le contrôle la repère. En cas d'échec, les captures sont jointes au rapport de la CI.
 
 ## Fonctions ajoutées le 11/12/2026
