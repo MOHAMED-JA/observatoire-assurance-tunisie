@@ -1034,6 +1034,15 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   d'administration, solde financier, primes cédées, commissions reçues, solde de réassurance, résultat technique.
   Chaque ligne est contrôlée par ses identités comptables (primes acquises = émises + variation, total = somme des
   branches) ; une case vide est placée seulement si une seule position vérifie toutes les identités.
+  Mises en page reconnues (décembre 2026) : montant coupé sur deux lignes dans une case trop étroite (BH 2024),
+  libellé imprimé de part et d'autre des montants (« Charges d'acquisition et de » / montants / « gestion nettes »,
+  BH 2022), en-têtes numérotés sur plusieurs lignes en quinconce (« 1-AUTO », « 2-TRANSPORT »… CARTE), intitulé
+  de rubrique au-dessus de sa première ligne (« Primes acquises » puis « Primes émises »), ligne intitulée
+  « Primes acquises » portant en fait les primes émises (ASTREE 2024 : les égalités du compte le révèlent), tirets
+  valant zéro quand les négatifs sont entre parenthèses (GAT), colonne du total intitulée « Montant ». Une colonne
+  n'est jamais nommée par position seule si l'en-tête ne le permet pas sans ambiguïté. Restent à lire : annexes
+  en image (STAR 2022, 2023 et 2025, ASTREE 2022 et 2023, BNA 2022 à 2024, Lloyd 2022, CARTE 2023) et couche
+  texte illisible (Maghrebia 2022).
 - **Postes complémentaires du bilan et du résultat** (S18) : créances (AC6), actifs corporels d'exploitation (AC2),
   provisions d'assurance vie (PA32) et part des réassureurs (AC52), impôt sur le résultat (CHNT4, contrôlé par le
   sous-total « après impôt »), primes, charges et résultat technique vie.
