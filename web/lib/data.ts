@@ -1,5 +1,6 @@
 // Lecture des JSON publics au moment de la construction (export statique). Côté serveur uniquement.
 import "server-only";
+import { prepareBenchmark, type Benchmark } from "./benchmark";
 import type { LoisFinances } from "./lois-finances";
 import type { Maroc } from "./maroc";
 import { readFileSync } from "node:fs";
@@ -34,6 +35,12 @@ export const getMaroc = () => load<Maroc>("maroc.json");
 export const getLoisFinances = () => load<LoisFinances>("lois_finances.json");
 export const getChanges = () => load<Changes>("changes.json");
 export const getRapports = () => load<{ rapports: RapportTexte[] }>("rapports.json").rapports;
+
+/** Benchmark allégé pour la page (nombres, postes utiles, logos des sociétés). */
+export function getBenchmark(): Benchmark {
+  const logos = Object.fromEntries(getCompanies().map((c) => [c.id, c.logo ?? null]));
+  return prepareBenchmark(load<Record<string, unknown>>("benchmark.json"), logos);
+}
 
 export function getCompany(id: number): Company | undefined {
   return getCompanies().find((c) => c.id === id);
