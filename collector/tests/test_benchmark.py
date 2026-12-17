@@ -103,3 +103,23 @@ def test_couleur_secondaire_du_logo(tmp_path) -> None:  # type: ignore[no-untype
     im.paste((220, 30, 30), (98, 0, 100, 40))
     im.save(tmp_path / "3.png")
     assert "secondaire" not in co.couleurs(tmp_path, [{"id": 3, "cle": "Z", "logo": "3.png"}])["3"]
+
+
+def test_cmf_noms_des_assureurs_reconnus() -> None:
+    """DEMO-TEST : intitulés réels du filtre « société » du CMF qui n'étaient pas rattachés (CARTE, CARTE VIE,
+    AL AMANAH TAKAFUL, GAT Assurances rangé sous sa raison sociale « GROUPE DES ASSURANCES DE TUNISIE »)."""
+    from oat.sources import cmf_etats
+    companies = {"CARTE": 15, "CARTE VIE": 18, "AL BARAKA": 23, "GAT": 10, "GAT VIE": 19}
+    m = lambda n: cmf_etats.match_option(n, companies, {})  # noqa: E731
+    assert m("COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE - CARTE -") == 15
+    assert m("COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE VIE - CARTE VIE -") == 18
+    assert m("AL AMANAH TAKAFUL") == 23
+    assert m("GROUPE DES ASSURANCES DE TUNISIE - GAT -") == 10
+    html = ('<select name="field_societesape_value"><option value="All">-</option>'
+            '<option value="GROUPE DES ASSURANCES DE TUNISIE - GAT -">x</option>'
+            '<option value="GROUPE DE GROUPE DES ASSURANCES DE TUNISIE - GAT -">x</option>'
+            '<option value="FCP GAT VIE MODERE">x</option></select>')
+    assert cmf_etats.insurer_options(html) == ["GROUPE DES ASSURANCES DE TUNISIE - GAT -"]
+    doc = cmf_etats.StatementDoc(societe="x", annee=2025, periode="Etats financiers consolidés au 31/12", url="u",
+                                 date_depot=None)
+    assert not doc.annuel

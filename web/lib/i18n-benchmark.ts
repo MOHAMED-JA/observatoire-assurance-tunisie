@@ -12,7 +12,7 @@ const fr = {
   versus: "Comparer à",
   modes: { marche: "Marché", categorie: "Même catégorie", top5: "Top 5", pairs: "Concurrents choisis" } satisfies Record<Mode, string>,
   modeHelp: {
-    marche: "Toutes les sociétés d'assurance directe (le réassureur Tunis Re est à part).",
+    marche: "Toutes les sociétés d'assurance directe (le réassureur Tunis Re est exclu du benchmark).",
     categorie: "Les sociétés de la même catégorie ; pour un groupe, les autres groupes.",
     top5: "Les cinq premières sociétés par primes émises de l'exercice (FTUSA).",
     pairs: "Choisissez les sociétés et groupes à comparer.",
@@ -107,7 +107,7 @@ const ar: BenchDict = {
   versus: "المقارنة مع",
   modes: { marche: "السوق", categorie: "نفس الصنف", top5: "الخمس الأوائل", pairs: "منافسون مختارون" },
   modeHelp: {
-    marche: "كل شركات التأمين المباشر (شركة إعادة التأمين تونس رى على حدة).",
+    marche: "كل شركات التأمين المباشر (شركة إعادة التأمين تونس رى مستثناة من المقارنة).",
     categorie: "شركات نفس الصنف؛ وللمجمع: المجمعات الأخرى.",
     top5: "الشركات الخمس الأولى حسب الأقساط المصدرة للسنة (الجامعة التونسية لشركات التأمين).",
     pairs: "اختر الشركات والمجمعات للمقارنة.",

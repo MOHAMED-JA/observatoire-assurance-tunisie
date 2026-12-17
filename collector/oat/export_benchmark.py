@@ -328,8 +328,11 @@ def _exerce(kind: str, key: str) -> bool:
 
 
 def build_benchmark(store: Store) -> dict[str, Any]:
+    # Réassureurs (Tunis Re) exclus : leurs acceptations ne se comparent pas aux comptes d'un assureur direct,
+    # ni comme société ni dans les références du marché.
     companies = {int(r["id"]): dict(r) for r in store.conn.execute(
-        "SELECT id, nom, cle, type, logo FROM companies WHERE actif = 1 OR actif IS NULL")}
+        "SELECT id, nom, cle, type, logo FROM companies WHERE (actif = 1 OR actif IS NULL) "
+        "AND COALESCE(type, '') != 'reassurance'")}
     palette = couleurs(config.LOGOS_DIR, list(companies.values()))
     ef, ef_src = _ef(store)
     ax, ax_src = _annexes(store)

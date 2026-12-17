@@ -172,3 +172,10 @@ describe("effectifs (rapport annuel du CGA)", () => {
     expect(unitFormat("dt", "ar").scale).toBe(0.001);
   });
 });
+
+describe("périmètre du benchmark", () => {
+  it("exclut le réassureur Tunis Re (acceptations non comparables à un assureur direct)", () => {
+    const ents = (raw as { entites: { cle?: string; categorie: string }[] }).entites;
+    expect(ents.some((e) => e.cle === "TUNIS RE" || e.categorie === "reassurance")).toBe(false);
+  });
+});
