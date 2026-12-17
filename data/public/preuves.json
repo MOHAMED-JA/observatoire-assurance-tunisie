@@ -1096,86 +1096,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_efd311219.pdf",
    "sha256": "5f02515bf9461399592722d53dedf01b56fb528bf82528adb1faf0bb0781b432",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20230306094349/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_efd311219.pdf",
+   "archive_le": "2023-03-06T09:43:49Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_vie_efd311219.pdf",
    "sha256": "a5d6d8419ab669bf1ee8f7f15221574732ae06619fbb1d6f8f5abea7df6ad832",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250423123950/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_vie_efd311219.pdf",
+   "archive_le": "2025-04-23T12:39:50Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assmagvie_efd311219.pdf",
    "sha256": "95bfbf1fbcf106b14856d6eea777772b8180e53cfffe78098cbd0fc6486a08b3",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217120049/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assmagvie_efd311219.pdf",
+   "archive_le": "2026-12-17T12:00:49Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/comar_ef2019.pdf",
    "sha256": "c09e9f2d6c915b94045ba159e87b9b950e77bc1c18163b335db7cf1d2b583613",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217120131/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/comar_ef2019.pdf",
+   "archive_le": "2026-12-17T12:01:31Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ami_ef2018.pdf",
    "sha256": "c92594ff86b56694ce2e9b11a0d8a26e340359111ec3af7f39049860111b9f70",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217120249/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ami_ef2018.pdf",
+   "archive_le": "2026-12-17T12:02:49Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/attijari_assurances_ef_31_12_2019.pdf",
    "sha256": "4ca0b99fccfd32ff15f64e6d7e8fa356b9efc8adfd3ea8ccc53f15389e6502a1",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217160437/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/attijari_assurances_ef_31_12_2019.pdf",
+   "archive_le": "2026-12-17T16:04:37Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_ef_31_12_2019.pdf",
    "sha256": "98c47c9b2ba2e52f9795fbae16c9ca6251cf280c5df6963aea29820ccc3c4bfb",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217160528/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_ef_31_12_2019.pdf",
+   "archive_le": "2026-12-17T16:05:28Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_biat_ef2019.pdf",
    "sha256": "159f3d4ddd2784dcf0cf30db11a1198d550cf2ef68fdd1aefca08e2108945a96",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217160612/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_biat_ef2019.pdf",
+   "archive_le": "2026-12-17T16:06:12Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_ef2019.pdf",
    "sha256": "497361ff7a960139d87810d03f3022a5180acce81d204769de206fbbd887f0a5",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217160654/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_ef2019.pdf",
+   "archive_le": "2026-12-17T16:06:54Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/zitouna_takaful_ef2019.pdf",
    "sha256": "05a6d5e2f2c92e6edf94c23cf88967154a36fab2c7b697bf04f4380a82f17f34",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/hayett_ef2019.pdf",
    "sha256": "b04e82e38ad996dab1a40e542f82b3235b6445e2d1957e07490b834eae8f6cf7",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217120728/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/hayett_ef2019.pdf",
+   "archive_le": "2026-12-17T12:07:28Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_ef_2019.pdf",
    "sha256": "dc917c538d17e5cdb99e2871114bbcd0fc221faf0bdd0b9a025e199a34657516",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217120906/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_ef_2019.pdf",
+   "archive_le": "2026-12-17T12:09:06Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/bh_assurance_ef_2019.pdf",
@@ -2501,6 +2501,146 @@
    "statut": "en_attente"
   },
   {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_carte_vie_efd311225.pdf",
+   "sha256": "8041ea49c8a1d9dc415dc093cf3abfbe4219d61df2cb30211ac43f4138f59824",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_carte_fd311225.pdf",
+   "sha256": "68ae6ecc9fcb96202c1601d77c78b9c5063857dfa54285c14ffafad054321ef5",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/gat_assurances_efd311225.pdf",
+   "sha256": "d1ed558fa6742264ddd3faa43f0fd62f04096474db7dabe0c84b39cbda847825",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/al_baraka_assurances_efd311225.pdf",
+   "sha256": "eea605a63c94d0984258c5f420ab181f2b8528c0ff8bf525de063956c56109ec",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_cartes_vie_efd311224.pdf",
+   "sha256": "e066b225758277acc80c6899be048f46919d644b18853390c5cfb2ec930d07cd",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311224.pdf",
+   "sha256": "b5ae348f78358868078a07ce82b45e0fa438d95b08478ea50c1505b5b9d0e1b7",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/el_amena_takaful_efd311224.pdf",
+   "sha256": "64793ca2c0bb01ae341365cc0fb2b04ac9ccf93d845ce54f285367f1b55fa025",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_efd311224.pdf",
+   "sha256": "7fc27f144d6c44d06c6f1889dfe003d46bc0b3567623e3e2c6a547f9fdbfcb1b",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311223.pdf",
+   "sha256": "5aef44786cec16c65bc84a56247f35879c8f6ee9f6f050e284392894e5c8dd43",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_efd311223.pdf",
+   "sha256": "22d61e9b68fd74be02448ba2008534d518d880e9f206720ab4a479332879d07c",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_vie_efd311223.pdf",
+   "sha256": "b4dc8de62cbf3c27fd84d0d0fc6acf98bacb32d66491275faa120a7b2375c412",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/al_amana_takaful_efd311223.pdf",
+   "sha256": "8074aa39b9e9ef8231384921ec5976899b51d34fbaa107c42191160da3d2696d",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cartevie_efd311222.pdf",
+   "sha256": "fee270d390fa3aca6e9bfa9cdda647080fd9968362bf9739ce40b87aab50c5fa",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/al_amena_takaful_efd311222.pdf",
+   "sha256": "410a1c38d2f2eb7bf536a381abdd22ae801de476412032b8ae068a1fba1d9f81",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_efd311222.pdf",
+   "sha256": "7b4f78d9166b3927ea2afbcc45e480b416a11ae14407a7ef991ac10a6c3b6c6c",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311222.pdf",
+   "sha256": "1e4116ed0d6c8f521ddadf79e4013706ad1a2031ce8f02f238966f23c41dc61d",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/elamana_takaful_efd311221.pdf",
+   "sha256": "aadddbdd3b207893dd6e22f3c8d3585a466e6bca3bc18cce5806fe09584785fc",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cartevie_efd311221.pdf",
+   "sha256": "1edea06cd1948766a7ee36ddc6d87bfba314e6cf0e8e6b571e171c39c2db100e",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_efd311221.pdf",
+   "sha256": "2a134e214c5299bc78e79b5ef7eb14007c5f9aac211c0b92d463218e9dae766a",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311221.pdf",
+   "sha256": "8c0a90bd7382156518600a2d7362dc9648f204b55280e12978695a6896f3da45",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_assurances_efi300624.pdf",
    "sha256": "0e3b4d5f55a3c16028bcb479df60c8cea5d52067c64c2fed95b1964559ffddbf",
    "archive": null,
@@ -3196,6 +3336,41 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCEAMINA_EFI3006_2006.pdf",
    "sha256": "bba9195b7911d859e92f75c45645781310cc26faa51ad314b736873481dc1fdc",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/CARTE_EFI300607.pdf",
+   "sha256": null,
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_EFI3006_2006.pdf",
+   "sha256": null,
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/CARTE_EFI3006_2005.pdf",
+   "sha256": null,
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/CARTE_EFI3006_2004.pdf",
+   "sha256": null,
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/CARTE_EFI3006_2003.pdf",
+   "sha256": null,
    "archive": null,
    "archive_le": null,
    "statut": "en_attente"
@@ -7633,9 +7808,9 @@
   }
  ],
  "resume": {
-  "archive": 34,
-  "existant": 106,
-  "echec": 16,
-  "en_attente": 934
+  "archive": 38,
+  "existant": 113,
+  "echec": 17,
+  "en_attente": 947
  }
 }

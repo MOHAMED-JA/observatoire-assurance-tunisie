@@ -1742,6 +1742,11 @@
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_biat_efd311223.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/biat_assurance_efd311224.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/biat_assurances_efd311225.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311221.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311222.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311223.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311224.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/gat_assurances_efd311225.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/comar_efd311221.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/comar_efd311222.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/comar_efd_2023.pdf",
@@ -1752,6 +1757,11 @@
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_tunisien_efd311223.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_tunisien_efd311224.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/efd_2025_lloyd_tunisien.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_efd311221.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_efd311222.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_efd311223.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_efd311224.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_carte_fd311225.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attijari_assurance_efd311221.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attijari_assurance_efd311222.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attijari_assurance_efd311223.pdf",
@@ -1762,6 +1772,11 @@
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_hayett_efd311223.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_hayett_ef_31.12.2024.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/hayett_assurances_efd311225.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cartevie_efd311221.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cartevie_efd311222.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_vie_efd311223.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_cartes_vie_efd311224.pdf",
+  "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_carte_vie_efd311225.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_vie_efd311221.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_vie_efd311222.pdf",
   "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_vie_efd311223.pdf",
@@ -8838,6 +8853,18 @@
    "annees": {
     "2023": {
      "v": {
+      "ACE": "10402990",
+      "AI": "1348231",
+      "CA": "263760931",
+      "CAV": "4652574",
+      "CA_1": "235044305.856",
+      "CP": "105796077",
+      "CP_1": "94991391.033",
+      "CRE": "62053351",
+      "CS": "150765438",
+      "CSV": "2450735",
+      "DCT": "25923533",
+      "DISP": "6296829",
       "EFF": "219",
       "EFF_1": "224",
       "F.auto": "140632557",
@@ -8846,20 +8873,418 @@
       "F.sante": "64411310",
       "F.total": "260973578",
       "F.transport": "17597701",
-      "F.vie": "4652574"
+      "F.vie": "4652574",
+      "FG": "61264754",
+      "IS": "12207459",
+      "PA": "256783263",
+      "PAV": "4652574",
+      "PLAC": "395614951",
+      "PLAC_1": "376944055.423",
+      "PT": "312344793",
+      "RAI": "37466127",
+      "RN": "25258668",
+      "RNT": "2637463",
+      "RN_1": "24303042.301",
+      "RPLAC": "17663592",
+      "TA": "540880840.918",
+      "TREV": "289088512",
+      "auto.cag": "24578975",
+      "auto.ced": "1996984",
+      "auto.charges": "75748471",
+      "auto.chc": "1045249",
+      "auto.com": "14",
+      "auto.facq": "19438655",
+      "auto.fadm": "5140320",
+      "auto.pa": "99853478",
+      "auto.pe": "103010483",
+      "auto.rt": "10676639",
+      "auto.sf": "12102327",
+      "auto.sr": "-951721",
+      "auto.ss": "24105007",
+      "incendie.cag": "6169798",
+      "incendie.ced": "14095505",
+      "incendie.charges": "3108435",
+      "incendie.chc": "1286975",
+      "incendie.com": "3829722",
+      "incendie.facq": "5027682",
+      "incendie.fadm": "1142116",
+      "incendie.pa": "18291365",
+      "incendie.pe": "18659548",
+      "incendie.rt": "1281996",
+      "incendie.sf": "1247671",
+      "incendie.sr": "-8978808",
+      "incendie.ss": "15182931",
+      "sante.cag": "9175288",
+      "sante.ced": "1837189",
+      "sante.charges": "65803270",
+      "sante.chc": "1119260",
+      "sante.com": "142624",
+      "sante.facq": "6750305",
+      "sante.fadm": "2424983",
+      "sante.pa": "64282446",
+      "sante.pe": "64411311",
+      "sante.rt": "-11716144",
+      "sante.sf": "-444727",
+      "sante.sr": "-575305",
+      "sante.ss": "-1520824",
+      "transport.cag": "4314374",
+      "transport.ced": "11100703",
+      "transport.charges": "1584747",
+      "transport.chc": "1173895",
+      "transport.com": "1990177",
+      "transport.facq": "3381660",
+      "transport.fadm": "932714",
+      "transport.pa": "17475580",
+      "transport.pe": "17597701",
+      "transport.rt": "4307206",
+      "transport.sf": "667378",
+      "transport.sr": "-7936631",
+      "transport.ss": "15890834"
      },
      "ratios": {
+      "sp_brut.auto": "0.7586",
+      "sp_net.auto": "0.7634",
+      "rt_pa.auto": "0.1069",
+      "combine.auto": "1.0047",
+      "frais.auto": "0.2462",
+      "cession.auto": "0.0194",
       "part.auto": "0.1000",
+      "sp_brut.incendie": "0.1699",
+      "sp_net.incendie": "0.4341",
+      "rt_pa.incendie": "0.0701",
+      "combine.incendie": "0.5072",
+      "frais.incendie": "0.3373",
+      "cession.incendie": "0.7554",
       "part.incendie": "0.0976",
+      "sp_brut.transport": "0.0907",
+      "sp_net.transport": "0.0644",
+      "rt_pa.transport": "0.2465",
+      "combine.transport": "0.3376",
+      "frais.transport": "0.2469",
+      "cession.transport": "0.6308",
       "part.transport": "0.1662",
+      "sp_brut.sante": "1.0237",
+      "sp_net.sante": "1.0359",
+      "rt_pa.sante": "-0.1823",
+      "combine.sante": "1.1664",
+      "frais.sante": "0.1427",
+      "cession.sante": "0.0285",
       "part.sante": "0.1216",
       "part.nv": "0.1036",
       "part.vie": "0.0049",
       "part.total": "0.0761",
+      "sp_brut.vie": "0.5267",
+      "sp_brut.global": "0.5871",
+      "croissance": "0.1222",
+      "roe": "0.2018",
+      "ror": "0.0984",
+      "rendement_plac": "0.0457",
+      "plac_pt": "1.2666",
+      "taux_is": "0.3258",
+      "rentabilite_brute": "0.2993",
+      "creances_pe": "0.2353",
+      "immo_fp": "0.0897",
       "effectifs": "219.0000",
-      "effectifs.croissance": "-0.0223"
+      "effectifs.croissance": "-0.0223",
+      "primes_par_salarie": "1204387.8128"
      },
      "src": {
+      "AI": [
+       41,
+       2
+      ],
+      "PLAC": [
+       41,
+       2
+      ],
+      "PA": [
+       41,
+       4
+      ],
+      "CA": [
+       41,
+       4
+      ],
+      "CS": [
+       41,
+       4
+      ],
+      "FG": [
+       41,
+       4
+      ],
+      "RPLAC": [
+       41,
+       4
+      ],
+      "RNT": [
+       41,
+       6
+      ],
+      "TREV": [
+       41,
+       4
+      ],
+      "PT": [
+       41,
+       3
+      ],
+      "CP": [
+       41,
+       3
+      ],
+      "RN": [
+       41,
+       3
+      ],
+      "TA": [
+       41,
+       2
+      ],
+      "DCT": [
+       41,
+       3
+      ],
+      "DISP": [
+       41,
+       2
+      ],
+      "CRE": [
+       41,
+       2
+      ],
+      "ACE": [
+       41,
+       2
+      ],
+      "PAV": [
+       41,
+       5
+      ],
+      "CAV": [
+       41,
+       5
+      ],
+      "CSV": [
+       41,
+       5
+      ],
+      "IS": [
+       41,
+       6
+      ],
+      "RAI": [
+       41,
+       6
+      ],
+      "auto.pe": [
+       41,
+       35
+      ],
+      "auto.pa": [
+       41,
+       35
+      ],
+      "auto.charges": [
+       41,
+       35
+      ],
+      "auto.ss": [
+       41,
+       35
+      ],
+      "auto.facq": [
+       41,
+       35
+      ],
+      "auto.fadm": [
+       41,
+       35
+      ],
+      "auto.cag": [
+       41,
+       35
+      ],
+      "auto.sf": [
+       41,
+       35
+      ],
+      "auto.ced": [
+       41,
+       35
+      ],
+      "auto.com": [
+       41,
+       35
+      ],
+      "auto.sr": [
+       41,
+       35
+      ],
+      "auto.rt": [
+       41,
+       35
+      ],
+      "transport.pe": [
+       41,
+       35
+      ],
+      "transport.pa": [
+       41,
+       35
+      ],
+      "transport.charges": [
+       41,
+       35
+      ],
+      "transport.ss": [
+       41,
+       35
+      ],
+      "transport.facq": [
+       41,
+       35
+      ],
+      "transport.fadm": [
+       41,
+       35
+      ],
+      "transport.cag": [
+       41,
+       35
+      ],
+      "transport.sf": [
+       41,
+       35
+      ],
+      "transport.ced": [
+       41,
+       35
+      ],
+      "transport.com": [
+       41,
+       35
+      ],
+      "transport.sr": [
+       41,
+       35
+      ],
+      "transport.rt": [
+       41,
+       35
+      ],
+      "incendie.pe": [
+       41,
+       35
+      ],
+      "incendie.pa": [
+       41,
+       35
+      ],
+      "incendie.charges": [
+       41,
+       35
+      ],
+      "incendie.ss": [
+       41,
+       35
+      ],
+      "incendie.facq": [
+       41,
+       35
+      ],
+      "incendie.fadm": [
+       41,
+       35
+      ],
+      "incendie.cag": [
+       41,
+       35
+      ],
+      "incendie.sf": [
+       41,
+       35
+      ],
+      "incendie.ced": [
+       41,
+       35
+      ],
+      "incendie.com": [
+       41,
+       35
+      ],
+      "incendie.sr": [
+       41,
+       35
+      ],
+      "incendie.rt": [
+       41,
+       35
+      ],
+      "sante.pe": [
+       41,
+       35
+      ],
+      "sante.pa": [
+       41,
+       35
+      ],
+      "sante.charges": [
+       41,
+       35
+      ],
+      "sante.ss": [
+       41,
+       35
+      ],
+      "sante.facq": [
+       41,
+       35
+      ],
+      "sante.fadm": [
+       41,
+       35
+      ],
+      "sante.cag": [
+       41,
+       35
+      ],
+      "sante.sf": [
+       41,
+       35
+      ],
+      "sante.ced": [
+       41,
+       35
+      ],
+      "sante.com": [
+       41,
+       35
+      ],
+      "sante.sr": [
+       41,
+       35
+      ],
+      "sante.rt": [
+       41,
+       35
+      ],
+      "auto.chc": [
+       41,
+       35
+      ],
+      "incendie.chc": [
+       41,
+       35
+      ],
+      "transport.chc": [
+       41,
+       35
+      ],
+      "sante.chc": [
+       41,
+       35
+      ],
       "F.auto": [
        7,
        79
@@ -8896,6 +9321,18 @@
     },
     "2024": {
      "v": {
+      "ACE": "10924938",
+      "AI": "1636225",
+      "CA": "259771391",
+      "CAV": "2962630",
+      "CA_1": "263760931",
+      "CP": "117335711",
+      "CP_1": "105796077",
+      "CRE": "61769568",
+      "CS": "155781173",
+      "CSV": "1329716",
+      "DCT": "17127480",
+      "DISP": "8671382",
       "EFF": "223",
       "EFF_1": "219",
       "F.auto": "153615125",
@@ -8904,20 +9341,418 @@
       "F.sante": "50574988",
       "F.total": "256960889",
       "F.transport": "16000764",
-      "F.vie": "2962630"
+      "F.vie": "2962630",
+      "FG": "59783716",
+      "IS": "9475810",
+      "PA": "252041330",
+      "PAV": "2962630",
+      "PLAC": "404775799",
+      "PLAC_1": "395614951",
+      "PT": "325611270",
+      "RAI": "37274950",
+      "RN": "27799140",
+      "RNT": "29425275",
+      "RN_1": "25258668",
+      "RPLAC": "13144241",
+      "TA": "555351451",
+      "TREV": "283403751",
+      "auto.cag": "25312166",
+      "auto.ced": "2292004",
+      "auto.charges": "84334072",
+      "auto.chc": "-71323",
+      "auto.com": "177",
+      "auto.facq": "21035779",
+      "auto.fadm": "4276387",
+      "auto.pa": "108275539",
+      "auto.pe": "112362101",
+      "auto.rt": "7770874",
+      "auto.sf": "11504722",
+      "auto.sr": "-2363150",
+      "auto.ss": "23941467",
+      "incendie.cag": "5842950",
+      "incendie.ced": "13706795",
+      "incendie.charges": "4900463",
+      "incendie.chc": "3198336",
+      "incendie.com": "3269668",
+      "incendie.facq": "4894079",
+      "incendie.fadm": "948871",
+      "incendie.pa": "17718865",
+      "incendie.pe": "17794831",
+      "incendie.rt": "-595425",
+      "incendie.sf": "-332086",
+      "incendie.sr": "-7238791",
+      "incendie.ss": "12818402",
+      "sante.cag": "7765357",
+      "sante.ced": "2036492",
+      "sante.charges": "48538344",
+      "sante.chc": "1754438",
+      "sante.com": "150671",
+      "sante.facq": "5818698",
+      "sante.fadm": "1946659",
+      "sante.pa": "50504556",
+      "sante.pe": "50574988",
+      "sante.rt": "-6008220",
+      "sante.sf": "-77692",
+      "sante.sr": "-131383",
+      "sante.ss": "1966211",
+      "transport.cag": "3614604",
+      "transport.ced": "10557191",
+      "transport.charges": "3472142",
+      "transport.chc": "1707764",
+      "transport.com": "1725066",
+      "transport.facq": "2742109",
+      "transport.fadm": "872494",
+      "transport.pa": "15754561",
+      "transport.pe": "16000764",
+      "transport.rt": "1121517",
+      "transport.sf": "-421937",
+      "transport.sr": "-7124361",
+      "transport.ss": "12282418"
      },
      "ratios": {
+      "sp_brut.auto": "0.7789",
+      "sp_net.auto": "0.7964",
+      "rt_pa.auto": "0.0718",
+      "combine.auto": "1.0127",
+      "frais.auto": "0.2338",
+      "cession.auto": "0.0204",
       "part.auto": "0.1014",
+      "sp_brut.incendie": "0.2766",
+      "sp_net.incendie": "0.4243",
+      "rt_pa.incendie": "-0.0336",
+      "combine.incendie": "0.6063",
+      "frais.incendie": "0.3298",
+      "cession.incendie": "0.7703",
       "part.incendie": "0.0872",
+      "sp_brut.transport": "0.2204",
+      "sp_net.transport": "0.3395",
+      "rt_pa.transport": "0.0712",
+      "combine.transport": "0.4498",
+      "frais.transport": "0.2294",
+      "cession.transport": "0.6598",
       "part.transport": "0.1421",
+      "sp_brut.sante": "0.9611",
+      "sp_net.sante": "0.9653",
+      "rt_pa.sante": "-0.1190",
+      "combine.sante": "1.1148",
+      "frais.sante": "0.1538",
+      "cession.sante": "0.0403",
       "part.sante": "0.0871",
       "part.nv": "0.0956",
       "part.vie": "0.0026",
       "part.total": "0.0675",
+      "sp_brut.vie": "0.4488",
+      "sp_brut.global": "0.6181",
+      "croissance": "-0.0151",
+      "roe": "0.2013",
+      "ror": "0.1103",
+      "rendement_plac": "0.0328",
+      "plac_pt": "1.2431",
+      "taux_is": "0.2542",
+      "rentabilite_brute": "0.2699",
+      "creances_pe": "0.2378",
+      "immo_fp": "0.0865",
       "effectifs": "223.0000",
-      "effectifs.croissance": "0.0183"
+      "effectifs.croissance": "0.0183",
+      "primes_par_salarie": "1164894.1300"
      },
      "src": {
+      "AI": [
+       42,
+       2
+      ],
+      "PLAC": [
+       42,
+       2
+      ],
+      "PA": [
+       42,
+       4
+      ],
+      "CA": [
+       42,
+       4
+      ],
+      "CS": [
+       42,
+       4
+      ],
+      "FG": [
+       42,
+       4
+      ],
+      "RPLAC": [
+       42,
+       4
+      ],
+      "RNT": [
+       42,
+       6
+      ],
+      "TREV": [
+       42,
+       4
+      ],
+      "PT": [
+       42,
+       3
+      ],
+      "CP": [
+       42,
+       3
+      ],
+      "RN": [
+       42,
+       3
+      ],
+      "TA": [
+       42,
+       2
+      ],
+      "DCT": [
+       42,
+       3
+      ],
+      "DISP": [
+       42,
+       2
+      ],
+      "CRE": [
+       42,
+       2
+      ],
+      "ACE": [
+       42,
+       2
+      ],
+      "PAV": [
+       42,
+       5
+      ],
+      "CAV": [
+       42,
+       5
+      ],
+      "CSV": [
+       42,
+       5
+      ],
+      "IS": [
+       42,
+       6
+      ],
+      "RAI": [
+       42,
+       6
+      ],
+      "auto.pe": [
+       42,
+       34
+      ],
+      "auto.pa": [
+       42,
+       34
+      ],
+      "auto.charges": [
+       42,
+       34
+      ],
+      "auto.ss": [
+       42,
+       34
+      ],
+      "auto.facq": [
+       42,
+       34
+      ],
+      "auto.fadm": [
+       42,
+       34
+      ],
+      "auto.cag": [
+       42,
+       34
+      ],
+      "auto.sf": [
+       42,
+       34
+      ],
+      "auto.ced": [
+       42,
+       34
+      ],
+      "auto.com": [
+       42,
+       34
+      ],
+      "auto.sr": [
+       42,
+       34
+      ],
+      "auto.rt": [
+       42,
+       34
+      ],
+      "transport.pe": [
+       42,
+       34
+      ],
+      "transport.pa": [
+       42,
+       34
+      ],
+      "transport.charges": [
+       42,
+       34
+      ],
+      "transport.ss": [
+       42,
+       34
+      ],
+      "transport.facq": [
+       42,
+       34
+      ],
+      "transport.fadm": [
+       42,
+       34
+      ],
+      "transport.cag": [
+       42,
+       34
+      ],
+      "transport.sf": [
+       42,
+       34
+      ],
+      "transport.ced": [
+       42,
+       34
+      ],
+      "transport.com": [
+       42,
+       34
+      ],
+      "transport.sr": [
+       42,
+       34
+      ],
+      "transport.rt": [
+       42,
+       34
+      ],
+      "incendie.pe": [
+       42,
+       34
+      ],
+      "incendie.pa": [
+       42,
+       34
+      ],
+      "incendie.charges": [
+       42,
+       34
+      ],
+      "incendie.ss": [
+       42,
+       34
+      ],
+      "incendie.facq": [
+       42,
+       34
+      ],
+      "incendie.fadm": [
+       42,
+       34
+      ],
+      "incendie.cag": [
+       42,
+       34
+      ],
+      "incendie.sf": [
+       42,
+       34
+      ],
+      "incendie.ced": [
+       42,
+       34
+      ],
+      "incendie.com": [
+       42,
+       34
+      ],
+      "incendie.sr": [
+       42,
+       34
+      ],
+      "incendie.rt": [
+       42,
+       34
+      ],
+      "sante.pe": [
+       42,
+       34
+      ],
+      "sante.pa": [
+       42,
+       34
+      ],
+      "sante.charges": [
+       42,
+       34
+      ],
+      "sante.ss": [
+       42,
+       34
+      ],
+      "sante.facq": [
+       42,
+       34
+      ],
+      "sante.fadm": [
+       42,
+       34
+      ],
+      "sante.cag": [
+       42,
+       34
+      ],
+      "sante.sf": [
+       42,
+       34
+      ],
+      "sante.ced": [
+       42,
+       34
+      ],
+      "sante.com": [
+       42,
+       34
+      ],
+      "sante.sr": [
+       42,
+       34
+      ],
+      "sante.rt": [
+       42,
+       34
+      ],
+      "auto.chc": [
+       42,
+       34
+      ],
+      "incendie.chc": [
+       42,
+       34
+      ],
+      "transport.chc": [
+       42,
+       34
+      ],
+      "sante.chc": [
+       42,
+       34
+      ],
       "F.auto": [
        10,
        82
@@ -8954,6 +9789,18 @@
     },
     "2025": {
      "v": {
+      "ACE": "11240197",
+      "AI": "2493053",
+      "CA": "289904137",
+      "CAV": "3797616",
+      "CA_1": "259771391",
+      "CP": "131134961",
+      "CP_1": "117335711",
+      "CRE": "52325794",
+      "CS": "177099170",
+      "CSV": "2386517",
+      "DCT": "20741057",
+      "DISP": "3516158",
       "EFF_1": "223",
       "F.auto": "169453611",
       "F.incendie": "18602149",
@@ -8961,18 +9808,415 @@
       "F.sante": "61521284",
       "F.total": "285808373",
       "F.transport": "15333581",
-      "F.vie": "3797616"
+      "F.vie": "3797616",
+      "FG": "69249885",
+      "IS": "13576966",
+      "PA": "281082772",
+      "PAV": "3797616",
+      "PLAC": "432295432",
+      "PLAC_1": "404775799",
+      "PT": "326659791",
+      "RAI": "42701835",
+      "RN": "29124868",
+      "RNT": "30316868",
+      "RN_1": "27799140",
+      "RPLAC": "15797902",
+      "TA": "578009651",
+      "TREV": "312650138",
+      "auto.cag": "29409927",
+      "auto.ced": "2266714",
+      "auto.charges": "89594108",
+      "auto.chc": "195445",
+      "auto.com": "9",
+      "auto.facq": "23204827",
+      "auto.fadm": "6205100",
+      "auto.pa": "118440929",
+      "auto.pe": "123080347",
+      "auto.rt": "8704400",
+      "auto.sf": "11338766",
+      "auto.sr": "-2071260",
+      "auto.ss": "28846822",
+      "incendie.cag": "6091508",
+      "incendie.ced": "13854476",
+      "incendie.charges": "9117577",
+      "incendie.chc": "7510420",
+      "incendie.com": "3801699",
+      "incendie.facq": "4924764",
+      "incendie.fadm": "1166744",
+      "incendie.pa": "18431771",
+      "incendie.pe": "18602149",
+      "incendie.rt": "1529294",
+      "incendie.sf": "848964",
+      "incendie.sr": "-2542357",
+      "incendie.ss": "9314194",
+      "sante.cag": "9858235",
+      "sante.ced": "2253978",
+      "sante.charges": "56364058",
+      "sante.chc": "1795224",
+      "sante.com": "162115",
+      "sante.facq": "7161029",
+      "sante.fadm": "2697206",
+      "sante.pa": "61319899",
+      "sante.pe": "61521284",
+      "sante.rt": "-5836787",
+      "sante.sf": "-637755",
+      "sante.sr": "-296639",
+      "sante.ss": "4955841",
+      "transport.cag": "4194413",
+      "transport.ced": "10713427",
+      "transport.charges": "4495394",
+      "transport.chc": "2342687",
+      "transport.com": "1767015",
+      "transport.facq": "3213114",
+      "transport.fadm": "981299",
+      "transport.pa": "15435470",
+      "transport.pe": "15554159",
+      "transport.rt": "157134",
+      "transport.sf": "15196",
+      "transport.sr": "-6603725",
+      "transport.ss": "10940076"
      },
      "ratios": {
+      "sp_brut.auto": "0.7564",
+      "sp_net.auto": "0.7695",
+      "rt_pa.auto": "0.0735",
+      "combine.auto": "1.0048",
+      "frais.auto": "0.2483",
+      "cession.auto": "0.0184",
       "part.auto": "0.1022",
+      "sp_brut.incendie": "0.4947",
+      "sp_net.incendie": "0.3511",
+      "rt_pa.incendie": "0.0830",
+      "combine.incendie": "0.8252",
+      "frais.incendie": "0.3305",
+      "cession.incendie": "0.7448",
       "part.incendie": "0.0837",
+      "sp_brut.transport": "0.2912",
+      "sp_net.transport": "0.4559",
+      "rt_pa.transport": "0.0102",
+      "combine.transport": "0.5630",
+      "frais.transport": "0.2717",
+      "cession.transport": "0.6888",
       "part.transport": "0.1409",
+      "sp_brut.sante": "0.9192",
+      "sp_net.sante": "0.9239",
+      "rt_pa.sante": "-0.0952",
+      "combine.sante": "1.0799",
+      "frais.sante": "0.1608",
+      "cession.sante": "0.0366",
       "part.sante": "0.0960",
       "part.nv": "0.0977",
       "part.vie": "0.0028",
-      "part.total": "0.0677"
+      "part.total": "0.0677",
+      "sp_brut.vie": "0.6284",
+      "sp_brut.global": "0.6301",
+      "croissance": "0.1160",
+      "roe": "0.1907",
+      "ror": "0.1036",
+      "rendement_plac": "0.0377",
+      "plac_pt": "1.3234",
+      "taux_is": "0.3179",
+      "rentabilite_brute": "0.2797",
+      "creances_pe": "0.1805",
+      "immo_fp": "0.0857"
      },
      "src": {
+      "AI": [
+       43,
+       2
+      ],
+      "PLAC": [
+       43,
+       2
+      ],
+      "PA": [
+       43,
+       4
+      ],
+      "CA": [
+       43,
+       4
+      ],
+      "CS": [
+       43,
+       4
+      ],
+      "FG": [
+       43,
+       4
+      ],
+      "RPLAC": [
+       43,
+       4
+      ],
+      "RNT": [
+       43,
+       6
+      ],
+      "TREV": [
+       43,
+       4
+      ],
+      "PT": [
+       43,
+       3
+      ],
+      "CP": [
+       43,
+       3
+      ],
+      "RN": [
+       43,
+       3
+      ],
+      "TA": [
+       43,
+       2
+      ],
+      "DCT": [
+       43,
+       3
+      ],
+      "DISP": [
+       43,
+       2
+      ],
+      "CRE": [
+       43,
+       2
+      ],
+      "ACE": [
+       43,
+       2
+      ],
+      "PAV": [
+       43,
+       5
+      ],
+      "CAV": [
+       43,
+       5
+      ],
+      "CSV": [
+       43,
+       5
+      ],
+      "IS": [
+       43,
+       6
+      ],
+      "RAI": [
+       43,
+       6
+      ],
+      "auto.pe": [
+       43,
+       36
+      ],
+      "auto.pa": [
+       43,
+       36
+      ],
+      "auto.charges": [
+       43,
+       36
+      ],
+      "auto.ss": [
+       43,
+       36
+      ],
+      "auto.facq": [
+       43,
+       36
+      ],
+      "auto.fadm": [
+       43,
+       36
+      ],
+      "auto.cag": [
+       43,
+       36
+      ],
+      "auto.sf": [
+       43,
+       36
+      ],
+      "auto.ced": [
+       43,
+       36
+      ],
+      "auto.com": [
+       43,
+       36
+      ],
+      "auto.sr": [
+       43,
+       36
+      ],
+      "auto.rt": [
+       43,
+       36
+      ],
+      "transport.pe": [
+       43,
+       36
+      ],
+      "transport.pa": [
+       43,
+       36
+      ],
+      "transport.charges": [
+       43,
+       36
+      ],
+      "transport.ss": [
+       43,
+       36
+      ],
+      "transport.facq": [
+       43,
+       36
+      ],
+      "transport.fadm": [
+       43,
+       36
+      ],
+      "transport.cag": [
+       43,
+       36
+      ],
+      "transport.sf": [
+       43,
+       36
+      ],
+      "transport.ced": [
+       43,
+       36
+      ],
+      "transport.com": [
+       43,
+       36
+      ],
+      "transport.sr": [
+       43,
+       36
+      ],
+      "transport.rt": [
+       43,
+       36
+      ],
+      "incendie.pe": [
+       43,
+       36
+      ],
+      "incendie.pa": [
+       43,
+       36
+      ],
+      "incendie.charges": [
+       43,
+       36
+      ],
+      "incendie.ss": [
+       43,
+       36
+      ],
+      "incendie.facq": [
+       43,
+       36
+      ],
+      "incendie.fadm": [
+       43,
+       36
+      ],
+      "incendie.cag": [
+       43,
+       36
+      ],
+      "incendie.sf": [
+       43,
+       36
+      ],
+      "incendie.ced": [
+       43,
+       36
+      ],
+      "incendie.com": [
+       43,
+       36
+      ],
+      "incendie.sr": [
+       43,
+       36
+      ],
+      "incendie.rt": [
+       43,
+       36
+      ],
+      "sante.pe": [
+       43,
+       36
+      ],
+      "sante.pa": [
+       43,
+       36
+      ],
+      "sante.charges": [
+       43,
+       36
+      ],
+      "sante.ss": [
+       43,
+       36
+      ],
+      "sante.facq": [
+       43,
+       36
+      ],
+      "sante.fadm": [
+       43,
+       36
+      ],
+      "sante.cag": [
+       43,
+       36
+      ],
+      "sante.sf": [
+       43,
+       36
+      ],
+      "sante.ced": [
+       43,
+       36
+      ],
+      "sante.com": [
+       43,
+       36
+      ],
+      "sante.sr": [
+       43,
+       36
+      ],
+      "sante.rt": [
+       43,
+       36
+      ],
+      "auto.chc": [
+       43,
+       36
+      ],
+      "incendie.chc": [
+       43,
+       36
+      ],
+      "transport.chc": [
+       43,
+       36
+      ],
+      "sante.chc": [
+       43,
+       36
+      ],
       "F.auto": [
        13,
        82
@@ -9082,67 +10326,67 @@
      },
      "src": {
       "AI": [
-       41,
+       46,
        2
       ],
       "PLAC": [
-       41,
+       46,
        2
       ],
       "PA": [
-       41,
+       46,
        4
       ],
       "CA": [
-       41,
+       46,
        4
       ],
       "CS": [
-       41,
+       46,
        4
       ],
       "FG": [
-       41,
+       46,
        4
       ],
       "RPLAC": [
-       41,
+       46,
        4
       ],
       "RNT": [
-       41,
+       46,
        6
       ],
       "TREV": [
-       41,
+       46,
        4
       ],
       "RT": [
-       41,
+       46,
        4
       ],
       "PT": [
-       41,
+       46,
        3
       ],
       "CP": [
-       41,
+       46,
        3
       ],
       "RN": [
-       41,
+       46,
        3
       ],
       "TA": [
-       41,
+       46,
        2
       ],
       "DCT": [
-       41,
+       46,
        3
       ],
       "DISP": [
-       41,
+       46,
        2
       ],
       "F.auto": [
@@ -9238,67 +10482,67 @@
      },
      "src": {
       "AI": [
-       42,
+       47,
        2
       ],
       "PLAC": [
-       42,
+       47,
        2
       ],
       "PA": [
-       42,
+       47,
        4
       ],
       "CA": [
-       42,
+       47,
        4
       ],
       "CS": [
-       42,
+       47,
        4
       ],
       "FG": [
-       42,
+       47,
        4
       ],
       "RPLAC": [
-       42,
+       47,
        4
       ],
       "RNT": [
-       42,
+       47,
        6
       ],
       "TREV": [
-       42,
+       47,
        4
       ],
       "RT": [
-       42,
+       47,
        4
       ],
       "PT": [
-       42,
+       47,
        3
       ],
       "CP": [
-       42,
+       47,
        3
       ],
       "RN": [
-       42,
+       47,
        3
       ],
       "TA": [
-       42,
+       47,
        2
       ],
       "DCT": [
-       42,
+       47,
        3
       ],
       "DISP": [
-       42,
+       47,
        2
       ],
       "F.auto": [
@@ -9522,419 +10766,419 @@
      },
      "src": {
       "AI": [
-       43,
+       48,
        2
       ],
       "PLAC": [
-       43,
+       48,
        2
       ],
       "PA": [
-       43,
+       48,
        4
       ],
       "CA": [
-       43,
+       48,
        4
       ],
       "CS": [
-       43,
+       48,
        4
       ],
       "FG": [
-       43,
+       48,
        4
       ],
       "RPLAC": [
-       43,
+       48,
        4
       ],
       "RNT": [
-       43,
+       48,
        6
       ],
       "TREV": [
-       43,
+       48,
        4
       ],
       "RT": [
-       43,
+       48,
        4
       ],
       "PT": [
-       43,
+       48,
        3
       ],
       "CP": [
-       43,
+       48,
        3
       ],
       "RN": [
-       43,
+       48,
        3
       ],
       "TA": [
-       43,
+       48,
        2
       ],
       "DCT": [
-       43,
+       48,
        3
       ],
       "DISP": [
-       43,
+       48,
        2
       ],
       "RTV": [
-       43,
+       48,
        5
       ],
       "RTNV": [
-       43,
+       48,
        4
       ],
       "PM": [
-       43,
+       48,
        null
       ],
       "CRE": [
-       43,
+       48,
        2
       ],
       "ACE": [
-       43,
+       48,
        2
       ],
       "PAV": [
-       43,
+       48,
        5
       ],
       "CAV": [
-       43,
+       48,
        5
       ],
       "CSV": [
-       43,
+       48,
        5
       ],
       "IS": [
-       43,
+       48,
        6
       ],
       "RAI": [
-       43,
+       48,
        6
       ],
       "nv.pa": [
-       43,
+       48,
        39
       ],
       "nv.charges": [
-       43,
+       48,
        39
       ],
       "nv.ss": [
-       43,
+       48,
        39
       ],
       "nv.cag": [
-       43,
+       48,
        39
       ],
       "nv.sf": [
-       43,
+       48,
        39
       ],
       "nv.sr": [
-       43,
+       48,
        39
       ],
       "nv.rt": [
-       43,
+       48,
        39
       ],
       "nv.pe": [
-       43,
+       48,
        39
       ],
       "nv.facq": [
-       43,
+       48,
        39
       ],
       "nv.fadm": [
-       43,
+       48,
        39
       ],
       "nv.ced": [
-       43,
+       48,
        39
       ],
       "nv.com": [
-       43,
+       48,
        39
       ],
       "incendie.pe": [
-       43,
+       48,
        39
       ],
       "incendie.pa": [
-       43,
+       48,
        39
       ],
       "incendie.charges": [
-       43,
+       48,
        39
       ],
       "incendie.ss": [
-       43,
+       48,
        39
       ],
       "incendie.facq": [
-       43,
+       48,
        39
       ],
       "incendie.fadm": [
-       43,
+       48,
        39
       ],
       "incendie.cag": [
-       43,
+       48,
        39
       ],
       "incendie.sf": [
-       43,
+       48,
        39
       ],
       "incendie.ced": [
-       43,
+       48,
        39
       ],
       "incendie.com": [
-       43,
+       48,
        39
       ],
       "incendie.sr": [
-       43,
+       48,
        39
       ],
       "incendie.rt": [
-       43,
+       48,
        39
       ],
       "rds.pe": [
-       43,
+       48,
        39
       ],
       "rds.pa": [
-       43,
+       48,
        39
       ],
       "rds.charges": [
-       43,
+       48,
        39
       ],
       "rds.ss": [
-       43,
+       48,
        39
       ],
       "rds.facq": [
-       43,
+       48,
        39
       ],
       "rds.fadm": [
-       43,
+       48,
        39
       ],
       "rds.cag": [
-       43,
+       48,
        39
       ],
       "rds.sf": [
-       43,
+       48,
        39
       ],
       "rds.ced": [
-       43,
+       48,
        39
       ],
       "rds.com": [
-       43,
+       48,
        39
       ],
       "rds.sr": [
-       43,
+       48,
        39
       ],
       "rds.rt": [
-       43,
+       48,
        39
       ],
       "auto.pe": [
-       43,
+       48,
        39
       ],
       "auto.pa": [
-       43,
+       48,
        39
       ],
       "auto.charges": [
-       43,
+       48,
        39
       ],
       "auto.ss": [
-       43,
+       48,
        39
       ],
       "auto.facq": [
-       43,
+       48,
        39
       ],
       "auto.fadm": [
-       43,
+       48,
        39
       ],
       "auto.cag": [
-       43,
+       48,
        39
       ],
       "auto.sf": [
-       43,
+       48,
        39
       ],
       "auto.ced": [
-       43,
+       48,
        39
       ],
       "auto.com": [
-       43,
+       48,
        39
       ],
       "auto.sr": [
-       43,
+       48,
        39
       ],
       "auto.rt": [
-       43,
+       48,
        39
       ],
       "transport.pe": [
-       43,
+       48,
        39
       ],
       "transport.pa": [
-       43,
+       48,
        39
       ],
       "transport.charges": [
-       43,
+       48,
        39
       ],
       "transport.ss": [
-       43,
+       48,
        39
       ],
       "transport.facq": [
-       43,
+       48,
        39
       ],
       "transport.fadm": [
-       43,
+       48,
        39
       ],
       "transport.cag": [
-       43,
+       48,
        39
       ],
       "transport.sf": [
-       43,
+       48,
        39
       ],
       "transport.ced": [
-       43,
+       48,
        39
       ],
       "transport.com": [
-       43,
+       48,
        39
       ],
       "transport.sr": [
-       43,
+       48,
        39
       ],
       "transport.rt": [
-       43,
+       48,
        39
       ],
       "sante.pe": [
-       43,
+       48,
        39
       ],
       "sante.pa": [
-       43,
+       48,
        39
       ],
       "sante.charges": [
-       43,
+       48,
        39
       ],
       "sante.ss": [
-       43,
+       48,
        39
       ],
       "sante.facq": [
-       43,
+       48,
        39
       ],
       "sante.fadm": [
-       43,
+       48,
        39
       ],
       "sante.cag": [
-       43,
+       48,
        39
       ],
       "sante.sf": [
-       43,
+       48,
        39
       ],
       "sante.ced": [
-       43,
+       48,
        39
       ],
       "sante.com": [
-       43,
+       48,
        39
       ],
       "sante.sr": [
-       43,
+       48,
        39
       ],
       "sante.rt": [
-       43,
+       48,
        39
       ],
       "auto.chc": [
-       43,
+       48,
        39
       ],
       "incendie.chc": [
-       43,
+       48,
        39
       ],
       "transport.chc": [
-       43,
+       48,
        39
       ],
       "sante.chc": [
-       43,
+       48,
        39
       ],
       "rds.chc": [
-       43,
+       48,
        39
       ],
       "nv.chc": [
-       43,
+       48,
        39
       ],
       "F.auto": [
@@ -10174,399 +11418,399 @@
      },
      "src": {
       "AI": [
-       46,
+       51,
        2
       ],
       "PLAC": [
-       46,
+       51,
        2
       ],
       "PA": [
-       46,
+       51,
        4
       ],
       "CA": [
-       46,
+       51,
        4
       ],
       "CS": [
-       46,
+       51,
        4
       ],
       "FG": [
-       46,
+       51,
        4
       ],
       "RPLAC": [
-       46,
+       51,
        4
       ],
       "RNT": [
-       46,
+       51,
        6
       ],
       "TREV": [
-       46,
+       51,
        4
       ],
       "RT": [
-       46,
+       51,
        4
       ],
       "PT": [
-       46,
+       51,
        3
       ],
       "CP": [
-       46,
+       51,
        3
       ],
       "RN": [
-       46,
+       51,
        3
       ],
       "TA": [
-       46,
+       51,
        2
       ],
       "DCT": [
-       46,
+       51,
        3
       ],
       "DISP": [
-       46,
+       51,
        2
       ],
       "CRE": [
-       46,
+       51,
        null
       ],
       "ACE": [
-       46,
+       51,
        2
       ],
       "PAV": [
-       46,
+       51,
        5
       ],
       "CAV": [
-       46,
+       51,
        5
       ],
       "CSV": [
-       46,
+       51,
        5
       ],
       "nv.pa": [
-       46,
+       51,
        34
       ],
       "nv.charges": [
-       46,
+       51,
        34
       ],
       "nv.ss": [
-       46,
+       51,
        34
       ],
       "nv.cag": [
-       46,
+       51,
        34
       ],
       "nv.sf": [
-       46,
+       51,
        34
       ],
       "nv.sr": [
-       46,
+       51,
        34
       ],
       "nv.rt": [
-       46,
+       51,
        34
       ],
       "nv.pe": [
-       46,
+       51,
        34
       ],
       "nv.facq": [
-       46,
+       51,
        34
       ],
       "nv.fadm": [
-       46,
+       51,
        34
       ],
       "nv.ced": [
-       46,
+       51,
        34
       ],
       "nv.com": [
-       46,
+       51,
        34
       ],
       "rds.pe": [
-       46,
+       51,
        34
       ],
       "rds.pa": [
-       46,
+       51,
        34
       ],
       "rds.charges": [
-       46,
+       51,
        34
       ],
       "rds.ss": [
-       46,
+       51,
        34
       ],
       "rds.facq": [
-       46,
+       51,
        34
       ],
       "rds.fadm": [
-       46,
+       51,
        34
       ],
       "rds.cag": [
-       46,
+       51,
        34
       ],
       "rds.sf": [
-       46,
+       51,
        34
       ],
       "rds.ced": [
-       46,
+       51,
        34
       ],
       "rds.com": [
-       46,
+       51,
        34
       ],
       "rds.sr": [
-       46,
+       51,
        34
       ],
       "rds.rt": [
-       46,
+       51,
        34
       ],
       "auto.pe": [
-       46,
+       51,
        34
       ],
       "auto.pa": [
-       46,
+       51,
        34
       ],
       "auto.charges": [
-       46,
+       51,
        34
       ],
       "auto.ss": [
-       46,
+       51,
        34
       ],
       "auto.facq": [
-       46,
+       51,
        34
       ],
       "auto.fadm": [
-       46,
+       51,
        34
       ],
       "auto.cag": [
-       46,
+       51,
        34
       ],
       "auto.sf": [
-       46,
+       51,
        34
       ],
       "auto.ced": [
-       46,
+       51,
        34
       ],
       "auto.com": [
-       46,
+       51,
        34
       ],
       "auto.sr": [
-       46,
+       51,
        34
       ],
       "auto.rt": [
-       46,
+       51,
        34
       ],
       "incendie.pe": [
-       46,
+       51,
        34
       ],
       "incendie.pa": [
-       46,
+       51,
        34
       ],
       "incendie.charges": [
-       46,
+       51,
        34
       ],
       "incendie.ss": [
-       46,
+       51,
        34
       ],
       "incendie.facq": [
-       46,
+       51,
        34
       ],
       "incendie.fadm": [
-       46,
+       51,
        34
       ],
       "incendie.cag": [
-       46,
+       51,
        34
       ],
       "incendie.sf": [
-       46,
+       51,
        34
       ],
       "incendie.ced": [
-       46,
+       51,
        34
       ],
       "incendie.com": [
-       46,
+       51,
        34
       ],
       "incendie.sr": [
-       46,
+       51,
        34
       ],
       "incendie.rt": [
-       46,
+       51,
        34
       ],
       "transport.pe": [
-       46,
+       51,
        34
       ],
       "transport.pa": [
-       46,
+       51,
        34
       ],
       "transport.charges": [
-       46,
+       51,
        34
       ],
       "transport.ss": [
-       46,
+       51,
        34
       ],
       "transport.facq": [
-       46,
+       51,
        34
       ],
       "transport.fadm": [
-       46,
+       51,
        34
       ],
       "transport.cag": [
-       46,
+       51,
        34
       ],
       "transport.sf": [
-       46,
+       51,
        34
       ],
       "transport.ced": [
-       46,
+       51,
        34
       ],
       "transport.com": [
-       46,
+       51,
        34
       ],
       "transport.sr": [
-       46,
+       51,
        34
       ],
       "transport.rt": [
-       46,
+       51,
        34
       ],
       "sante.pe": [
-       46,
+       51,
        34
       ],
       "sante.pa": [
-       46,
+       51,
        34
       ],
       "sante.charges": [
-       46,
+       51,
        34
       ],
       "sante.ss": [
-       46,
+       51,
        34
       ],
       "sante.facq": [
-       46,
+       51,
        34
       ],
       "sante.fadm": [
-       46,
+       51,
        34
       ],
       "sante.cag": [
-       46,
+       51,
        34
       ],
       "sante.sf": [
-       46,
+       51,
        34
       ],
       "sante.ced": [
-       46,
+       51,
        34
       ],
       "sante.com": [
-       46,
+       51,
        34
       ],
       "sante.sr": [
-       46,
+       51,
        34
       ],
       "sante.rt": [
-       46,
+       51,
        34
       ],
       "auto.chc": [
-       46,
+       51,
        34
       ],
       "incendie.chc": [
-       46,
+       51,
        34
       ],
       "transport.chc": [
-       46,
+       51,
        34
       ],
       "sante.chc": [
-       46,
+       51,
        34
       ],
       "rds.chc": [
-       46,
+       51,
        34
       ],
       "nv.chc": [
-       46,
+       51,
        34
       ],
       "F.auto": [
@@ -10656,67 +11900,67 @@
      },
      "src": {
       "AI": [
-       47,
+       52,
        2
       ],
       "PLAC": [
-       47,
+       52,
        2
       ],
       "PA": [
-       47,
+       52,
        4
       ],
       "CA": [
-       47,
+       52,
        4
       ],
       "CS": [
-       47,
+       52,
        4
       ],
       "FG": [
-       47,
+       52,
        4
       ],
       "RPLAC": [
-       47,
+       52,
        4
       ],
       "RNT": [
-       47,
+       52,
        6
       ],
       "TREV": [
-       47,
+       52,
        4
       ],
       "RT": [
-       47,
+       52,
        4
       ],
       "PT": [
-       47,
+       52,
        3
       ],
       "CP": [
-       47,
+       52,
        3
       ],
       "RN": [
-       47,
+       52,
        3
       ],
       "TA": [
-       47,
+       52,
        2
       ],
       "DCT": [
-       47,
+       52,
        3
       ],
       "DISP": [
-       47,
+       52,
        2
       ],
       "F.auto": [
@@ -10802,67 +12046,67 @@
      },
      "src": {
       "AI": [
-       48,
+       53,
        2
       ],
       "PLAC": [
-       48,
+       53,
        2
       ],
       "PA": [
-       48,
+       53,
        4
       ],
       "CA": [
-       48,
+       53,
        4
       ],
       "CS": [
-       48,
+       53,
        4
       ],
       "FG": [
-       48,
+       53,
        4
       ],
       "RPLAC": [
-       48,
+       53,
        4
       ],
       "RNT": [
-       48,
+       53,
        6
       ],
       "TREV": [
-       48,
+       53,
        4
       ],
       "RT": [
-       48,
+       53,
        4
       ],
       "PT": [
-       48,
+       53,
        3
       ],
       "CP": [
-       48,
+       53,
        3
       ],
       "RN": [
-       48,
+       53,
        3
       ],
       "TA": [
-       48,
+       53,
        2
       ],
       "DCT": [
-       48,
+       53,
        3
       ],
       "DISP": [
-       48,
+       53,
        2
       ],
       "F.auto": [
@@ -11303,8 +12547,18 @@
    "annees": {
     "2023": {
      "v": {
+      "ACE": "2296878",
+      "AI": "383507",
+      "CA": "159654080",
       "CAV": "0",
+      "CA_1": "146242276.215",
+      "CP": "143212742",
+      "CP_1": "136514879.038",
+      "CRE": "52038027",
+      "CS": "152775805",
       "CSV": "0",
+      "DCT": "55407199",
+      "DISP": "8181145",
       "EFF": "178",
       "EFF_1": "183",
       "F.auto": "40464909",
@@ -11314,7 +12568,22 @@
       "F.total": "157194840",
       "F.transport": "10800139",
       "F.vie": "0",
-      "PAV": "0"
+      "FG": "25411849",
+      "IS": "1302492",
+      "PA": "157700103",
+      "PAV": "0",
+      "PLAC": "272722825",
+      "PLAC_1": "259650266.366",
+      "PT": "225908435",
+      "RAI": "10280074",
+      "RN": "8679870",
+      "RNT": "-2369653",
+      "RN_1": "10007762.904",
+      "RPLAC": "4010701",
+      "RT": "7385392",
+      "RTNV": "7385392",
+      "TA": "454563417",
+      "TREV": "174955602"
      },
      "ratios": {
       "part.auto": "0.0288",
@@ -11324,10 +12593,106 @@
       "part.nv": "0.0635",
       "part.vie": "0.0000",
       "part.total": "0.0458",
+      "sp_brut.global": "0.9688",
+      "croissance": "0.0917",
+      "roe": "0.0582",
+      "ror": "0.0550",
+      "rendement_plac": "0.0151",
+      "plac_pt": "1.2072",
+      "taux_is": "0.1267",
+      "rentabilite_brute": "0.0689",
+      "rt_pa.global": "0.0468",
+      "creances_pe": "0.3259",
+      "immo_fp": "0.0176",
       "effectifs": "178.0000",
-      "effectifs.croissance": "-0.0273"
+      "effectifs.croissance": "-0.0273",
+      "primes_par_salarie": "896933.0337"
      },
      "src": {
+      "AI": [
+       56,
+       2
+      ],
+      "PLAC": [
+       56,
+       2
+      ],
+      "PA": [
+       56,
+       4
+      ],
+      "CA": [
+       56,
+       4
+      ],
+      "CS": [
+       56,
+       4
+      ],
+      "FG": [
+       56,
+       4
+      ],
+      "RPLAC": [
+       56,
+       4
+      ],
+      "RNT": [
+       56,
+       5
+      ],
+      "TREV": [
+       56,
+       4
+      ],
+      "RT": [
+       56,
+       4
+      ],
+      "PT": [
+       56,
+       3
+      ],
+      "CP": [
+       56,
+       3
+      ],
+      "RN": [
+       56,
+       3
+      ],
+      "TA": [
+       56,
+       2
+      ],
+      "DCT": [
+       56,
+       3
+      ],
+      "DISP": [
+       56,
+       2
+      ],
+      "RTNV": [
+       56,
+       4
+      ],
+      "CRE": [
+       56,
+       2
+      ],
+      "ACE": [
+       56,
+       2
+      ],
+      "IS": [
+       56,
+       5
+      ],
+      "RAI": [
+       56,
+       5
+      ],
       "F.auto": [
        7,
        79
@@ -11364,8 +12729,18 @@
     },
     "2024": {
      "v": {
+      "ACE": "2404056.735",
+      "AI": "221226.789",
+      "CA": "173703726.596",
       "CAV": "0",
+      "CA_1": "159654080",
+      "CP": "147540013.111",
+      "CP_1": "143212742",
+      "CRE": "49467055.596",
+      "CS": "67395042.917",
       "CSV": "0",
+      "DCT": "65186964.173",
+      "DISP": "7457738.677",
       "EFF": "164",
       "EFF_1": "178",
       "F.auto": "49826274",
@@ -11373,7 +12748,22 @@
       "F.sante": "46942040",
       "F.total": "169830283",
       "F.transport": "13910881",
-      "PAV": "0"
+      "FG": "31330591.705",
+      "IS": "2219628.000",
+      "PA": "173027482.051",
+      "PAV": "0",
+      "PLAC": "307598063.246",
+      "PLAC_1": "272722825",
+      "PT": "183511946.515",
+      "RAI": "10529760.448",
+      "RN": "7866206.802",
+      "RNT": "-6656159.971",
+      "RN_1": "8679870",
+      "RPLAC": "5127919.699",
+      "RT": "11286643.921",
+      "RTNV": "11286643.921",
+      "TA": "436149978.241",
+      "TREV": "191477154.557"
      },
      "ratios": {
       "part.auto": "0.0329",
@@ -11381,10 +12771,106 @@
       "part.transport": "0.1235",
       "part.sante": "0.0808",
       "part.total": "0.0446",
+      "sp_brut.global": "0.3895",
+      "croissance": "0.0880",
+      "roe": "0.0512",
+      "ror": "0.0455",
+      "rendement_plac": "0.0177",
+      "plac_pt": "1.6762",
+      "taux_is": "0.2108",
+      "rentabilite_brute": "0.0685",
+      "rt_pa.global": "0.0652",
+      "creances_pe": "0.2848",
+      "immo_fp": "0.0169",
       "effectifs": "164.0000",
-      "effectifs.croissance": "-0.0787"
+      "effectifs.croissance": "-0.0787",
+      "primes_par_salarie": "1059169.0646"
      },
      "src": {
+      "AI": [
+       57,
+       2
+      ],
+      "PLAC": [
+       57,
+       2
+      ],
+      "PA": [
+       57,
+       4
+      ],
+      "CA": [
+       57,
+       4
+      ],
+      "CS": [
+       57,
+       4
+      ],
+      "FG": [
+       57,
+       4
+      ],
+      "RPLAC": [
+       57,
+       4
+      ],
+      "RNT": [
+       57,
+       5
+      ],
+      "TREV": [
+       57,
+       4
+      ],
+      "RT": [
+       57,
+       4
+      ],
+      "PT": [
+       57,
+       3
+      ],
+      "CP": [
+       57,
+       3
+      ],
+      "RN": [
+       57,
+       3
+      ],
+      "TA": [
+       57,
+       2
+      ],
+      "DCT": [
+       57,
+       3
+      ],
+      "DISP": [
+       57,
+       2
+      ],
+      "RTNV": [
+       57,
+       4
+      ],
+      "CRE": [
+       57,
+       2
+      ],
+      "ACE": [
+       57,
+       2
+      ],
+      "IS": [
+       57,
+       5
+      ],
+      "RAI": [
+       57,
+       5
+      ],
       "F.auto": [
        10,
        82
@@ -11413,8 +12899,18 @@
     },
     "2025": {
      "v": {
+      "ACE": "2783113.881",
+      "AI": "443388.463",
+      "CA": "190616100.721",
       "CAV": "0",
+      "CA_1": "173703726.596",
+      "CP": "151079305.540",
+      "CP_1": "147540013.111",
+      "CRE": "55450563.992",
+      "CS": "86764198.755",
       "CSV": "0",
+      "DCT": "78564015.653",
+      "DISP": "10981287.474",
       "EFF_1": "164",
       "F.auto": "54677500",
       "F.incendie": "28334543",
@@ -11423,7 +12919,22 @@
       "F.total": "187867546",
       "F.transport": "16565029",
       "F.vie": "0",
-      "PAV": "0"
+      "FG": "51461813.017",
+      "IS": "4561157.600",
+      "PA": "184212671.557",
+      "PAV": "0",
+      "PLAC": "320291774.282",
+      "PLAC_1": "307598063.246",
+      "PT": "172739926.706",
+      "RAI": "17893585.392",
+      "RN": "12391689.013",
+      "RNT": "-15506360.998",
+      "RN_1": "7866206.802",
+      "RPLAC": "10795598.648",
+      "RT": "9741328.814",
+      "RTNV": "9741328.814",
+      "TA": "449986453.881",
+      "TREV": "226351546.037"
      },
      "ratios": {
       "part.auto": "0.0330",
@@ -11432,9 +12943,104 @@
       "part.sante": "0.0816",
       "part.nv": "0.0651",
       "part.vie": "0.0000",
-      "part.total": "0.0445"
+      "part.total": "0.0445",
+      "sp_brut.global": "0.4710",
+      "croissance": "0.0974",
+      "roe": "0.0777",
+      "ror": "0.0673",
+      "rendement_plac": "0.0344",
+      "plac_pt": "1.8542",
+      "taux_is": "0.2549",
+      "rentabilite_brute": "0.1122",
+      "rt_pa.global": "0.0529",
+      "creances_pe": "0.2909",
+      "immo_fp": "0.0197"
      },
      "src": {
+      "AI": [
+       58,
+       2
+      ],
+      "PLAC": [
+       58,
+       2
+      ],
+      "PA": [
+       58,
+       4
+      ],
+      "CA": [
+       58,
+       4
+      ],
+      "CS": [
+       58,
+       4
+      ],
+      "FG": [
+       58,
+       4
+      ],
+      "RPLAC": [
+       58,
+       4
+      ],
+      "RNT": [
+       58,
+       5
+      ],
+      "TREV": [
+       58,
+       4
+      ],
+      "RT": [
+       58,
+       4
+      ],
+      "PT": [
+       58,
+       3
+      ],
+      "CP": [
+       58,
+       3
+      ],
+      "RN": [
+       58,
+       3
+      ],
+      "TA": [
+       58,
+       2
+      ],
+      "DCT": [
+       58,
+       3
+      ],
+      "DISP": [
+       58,
+       2
+      ],
+      "RTNV": [
+       58,
+       4
+      ],
+      "CRE": [
+       58,
+       2
+      ],
+      "ACE": [
+       58,
+       2
+      ],
+      "IS": [
+       58,
+       5
+      ],
+      "RAI": [
+       58,
+       5
+      ],
       "F.auto": [
        13,
        82
@@ -11552,107 +13158,107 @@
      },
      "src": {
       "AI": [
-       51,
+       61,
        2
       ],
       "PLAC": [
-       51,
+       61,
        2
       ],
       "PA": [
-       51,
+       61,
        4
       ],
       "CA": [
-       51,
+       61,
        4
       ],
       "CS": [
-       51,
+       61,
        4
       ],
       "FG": [
-       51,
+       61,
        4
       ],
       "RPLAC": [
-       51,
+       61,
        4
       ],
       "RNT": [
-       51,
+       61,
        5
       ],
       "TREV": [
-       51,
+       61,
        4
       ],
       "RT": [
-       51,
+       61,
        4
       ],
       "PT": [
-       51,
+       61,
        3
       ],
       "CP": [
-       51,
+       61,
        3
       ],
       "RN": [
-       51,
+       61,
        3
       ],
       "TA": [
-       51,
+       61,
        3
       ],
       "DCT": [
-       51,
+       61,
        3
       ],
       "DISP": [
-       51,
+       61,
        2
       ],
       "RTV": [
-       51,
+       61,
        4
       ],
       "PM": [
-       51,
+       61,
        null
       ],
       "CRE": [
-       51,
+       61,
        2
       ],
       "PMC": [
-       51,
+       61,
        null
       ],
       "ACE": [
-       51,
+       61,
        2
       ],
       "PAV": [
-       51,
+       61,
        4
       ],
       "CAV": [
-       51,
+       61,
        4
       ],
       "CSV": [
-       51,
+       61,
        4
       ],
       "IS": [
-       51,
+       61,
        5
       ],
       "RAI": [
-       51,
+       61,
        5
       ],
       "F.vie": [
@@ -11739,107 +13345,107 @@
      },
      "src": {
       "AI": [
-       52,
+       62,
        2
       ],
       "PLAC": [
-       52,
+       62,
        2
       ],
       "PA": [
-       52,
+       62,
        4
       ],
       "CA": [
-       52,
+       62,
        4
       ],
       "CS": [
-       52,
+       62,
        4
       ],
       "FG": [
-       52,
+       62,
        4
       ],
       "RPLAC": [
-       52,
+       62,
        4
       ],
       "RNT": [
-       52,
+       62,
        5
       ],
       "TREV": [
-       52,
+       62,
        4
       ],
       "RT": [
-       52,
+       62,
        4
       ],
       "PT": [
-       52,
+       62,
        3
       ],
       "CP": [
-       52,
+       62,
        3
       ],
       "RN": [
-       52,
+       62,
        3
       ],
       "TA": [
-       52,
+       62,
        3
       ],
       "DCT": [
-       52,
+       62,
        3
       ],
       "DISP": [
-       52,
+       62,
        2
       ],
       "RTV": [
-       52,
+       62,
        4
       ],
       "PM": [
-       52,
+       62,
        null
       ],
       "CRE": [
-       52,
+       62,
        2
       ],
       "PMC": [
-       52,
+       62,
        null
       ],
       "ACE": [
-       52,
+       62,
        2
       ],
       "PAV": [
-       52,
+       62,
        4
       ],
       "CAV": [
-       52,
+       62,
        4
       ],
       "CSV": [
-       52,
+       62,
        4
       ],
       "IS": [
-       52,
+       62,
        5
       ],
       "RAI": [
-       52,
+       62,
        5
       ],
       "F.vie": [
@@ -11922,107 +13528,107 @@
      },
      "src": {
       "AI": [
-       53,
+       63,
        2
       ],
       "PLAC": [
-       53,
+       63,
        2
       ],
       "PA": [
-       53,
+       63,
        4
       ],
       "CA": [
-       53,
+       63,
        4
       ],
       "CS": [
-       53,
+       63,
        4
       ],
       "FG": [
-       53,
+       63,
        4
       ],
       "RPLAC": [
-       53,
+       63,
        4
       ],
       "RNT": [
-       53,
+       63,
        5
       ],
       "TREV": [
-       53,
+       63,
        4
       ],
       "RT": [
-       53,
+       63,
        4
       ],
       "PT": [
-       53,
+       63,
        3
       ],
       "CP": [
-       53,
+       63,
        3
       ],
       "RN": [
-       53,
+       63,
        3
       ],
       "TA": [
-       53,
+       63,
        3
       ],
       "DCT": [
-       53,
+       63,
        3
       ],
       "DISP": [
-       53,
+       63,
        2
       ],
       "RTV": [
-       53,
+       63,
        4
       ],
       "PM": [
-       53,
+       63,
        null
       ],
       "CRE": [
-       53,
+       63,
        2
       ],
       "PMC": [
-       53,
+       63,
        null
       ],
       "ACE": [
-       53,
+       63,
        2
       ],
       "PAV": [
-       53,
+       63,
        4
       ],
       "CAV": [
-       53,
+       63,
        4
       ],
       "CSV": [
-       53,
+       63,
        4
       ],
       "IS": [
-       53,
+       63,
        5
       ],
       "RAI": [
-       53,
+       63,
        5
       ],
       "F.vie": [
@@ -12128,103 +13734,103 @@
      },
      "src": {
       "AI": [
-       56,
+       66,
        2
       ],
       "PLAC": [
-       56,
+       66,
        2
       ],
       "PA": [
-       56,
+       66,
        4
       ],
       "CA": [
-       56,
+       66,
        4
       ],
       "CS": [
-       56,
+       66,
        4
       ],
       "FG": [
-       56,
+       66,
        4
       ],
       "RPLAC": [
-       56,
+       66,
        4
       ],
       "RNT": [
-       56,
+       66,
        5
       ],
       "TREV": [
-       56,
+       66,
        4
       ],
       "RT": [
-       56,
+       66,
        4
       ],
       "PT": [
-       56,
+       66,
        3
       ],
       "CP": [
-       56,
+       66,
        3
       ],
       "RN": [
-       56,
+       66,
        3
       ],
       "TA": [
-       56,
+       66,
        2
       ],
       "DCT": [
-       56,
+       66,
        3
       ],
       "DISP": [
-       56,
+       66,
        2
       ],
       "RTV": [
-       56,
+       66,
        4
       ],
       "PM": [
-       56,
+       66,
        null
       ],
       "CRE": [
-       56,
+       66,
        2
       ],
       "ACE": [
-       56,
+       66,
        2
       ],
       "PAV": [
-       56,
+       66,
        4
       ],
       "CAV": [
-       56,
+       66,
        4
       ],
       "CSV": [
-       56,
+       66,
        4
       ],
       "IS": [
-       56,
+       66,
        5
       ],
       "RAI": [
-       56,
+       66,
        5
       ],
       "F.vie": [
@@ -12293,67 +13899,67 @@
      },
      "src": {
       "AI": [
-       57,
+       67,
        2
       ],
       "PLAC": [
-       57,
+       67,
        2
       ],
       "PA": [
-       57,
+       67,
        4
       ],
       "CA": [
-       57,
+       67,
        4
       ],
       "CS": [
-       57,
+       67,
        4
       ],
       "FG": [
-       57,
+       67,
        4
       ],
       "RPLAC": [
-       57,
+       67,
        4
       ],
       "RNT": [
-       57,
+       67,
        5
       ],
       "TREV": [
-       57,
+       67,
        4
       ],
       "RT": [
-       57,
+       67,
        4
       ],
       "PT": [
-       57,
+       67,
        3
       ],
       "CP": [
-       57,
+       67,
        3
       ],
       "RN": [
-       57,
+       67,
        3
       ],
       "TA": [
-       57,
+       67,
        3
       ],
       "DCT": [
-       57,
+       67,
        3
       ],
       "DISP": [
-       57,
+       67,
        2
       ],
       "F.vie": [
@@ -12415,67 +14021,67 @@
      },
      "src": {
       "AI": [
-       58,
+       68,
        2
       ],
       "PLAC": [
-       58,
+       68,
        2
       ],
       "PA": [
-       58,
+       68,
        4
       ],
       "CA": [
-       58,
+       68,
        4
       ],
       "CS": [
-       58,
+       68,
        4
       ],
       "FG": [
-       58,
+       68,
        4
       ],
       "RPLAC": [
-       58,
+       68,
        4
       ],
       "RNT": [
-       58,
+       68,
        5
       ],
       "TREV": [
-       58,
+       68,
        4
       ],
       "RT": [
-       58,
+       68,
        4
       ],
       "PT": [
-       58,
+       68,
        3
       ],
       "CP": [
-       58,
+       68,
        3
       ],
       "RN": [
-       58,
+       68,
        3
       ],
       "TA": [
-       58,
+       68,
        3
       ],
       "DCT": [
-       58,
+       68,
        3
       ],
       "DISP": [
-       58,
+       68,
        2
       ],
       "F.vie": [
@@ -12518,20 +14124,165 @@
    "annees": {
     "2023": {
      "v": {
+      "ACE": "267890.567",
+      "AI": "5811747.786",
+      "CA": "90815718.236",
+      "CAV": "90815718.236",
+      "CA_1": "100617881.282",
+      "CP": "62956564.210",
+      "CP_1": "56551878.800",
+      "CRE": "10205397.367",
+      "CS": "71382095.518",
+      "CSV": "71382095.518",
+      "DCT": "8985869.741",
+      "DISP": "10111173.110",
       "EFF": "32",
       "EFF_1": "36",
       "F.nv": "0",
       "F.total": "90815718",
-      "F.vie": "90815718"
+      "F.vie": "90815718",
+      "FG": "21660263.237",
+      "IS": "3465414.437",
+      "PA": "90815718.236",
+      "PAV": "90815718.236",
+      "PLAC": "368094865.708",
+      "PLAC_1": "325574302.968",
+      "PM": "282998286.055",
+      "PT": "318719559.309",
+      "RAI": "14447276.139",
+      "RN": "10165014.013",
+      "RNT": "816847.689",
+      "RN_1": "10495383.302",
+      "RPLAC": "17615356.449",
+      "RT": "8963454.208",
+      "RTV": "8963454.208",
+      "SOL.C": "57144816.424",
+      "SOL.E": "11319931.44220",
+      "TA": "404618848.853",
+      "TREV": "121160491.571"
      },
      "ratios": {
       "part.nv": "0.0000",
       "part.vie": "0.0951",
       "part.total": "0.0265",
+      "sp_brut.vie": "0.7860",
+      "sp_brut.global": "0.7860",
+      "croissance": "-0.0974",
+      "roe": "0.1450",
+      "ror": "0.1119",
+      "rendement_plac": "0.0508",
+      "plac_pt": "1.1549",
+      "taux_is": "0.2399",
+      "rentabilite_brute": "0.2061",
+      "rt_pa.global": "0.0987",
+      "creances_pe": "0.1124",
+      "immo_fp": "0.0831",
       "effectifs": "32.0000",
-      "effectifs.croissance": "-0.1111"
+      "effectifs.croissance": "-0.1111",
+      "primes_par_salarie": "2837991.1949",
+      "solvabilite": "5.0482"
      },
      "src": {
+      "AI": [
+       71,
+       2
+      ],
+      "PLAC": [
+       71,
+       2
+      ],
+      "PA": [
+       71,
+       4
+      ],
+      "CA": [
+       71,
+       4
+      ],
+      "CS": [
+       71,
+       4
+      ],
+      "FG": [
+       71,
+       4
+      ],
+      "RPLAC": [
+       71,
+       4
+      ],
+      "RNT": [
+       71,
+       5
+      ],
+      "TREV": [
+       71,
+       4
+      ],
+      "RT": [
+       71,
+       4
+      ],
+      "PT": [
+       71,
+       3
+      ],
+      "CP": [
+       71,
+       3
+      ],
+      "RN": [
+       71,
+       3
+      ],
+      "TA": [
+       71,
+       2
+      ],
+      "DCT": [
+       71,
+       3
+      ],
+      "DISP": [
+       71,
+       2
+      ],
+      "RTV": [
+       71,
+       4
+      ],
+      "PM": [
+       71,
+       null
+      ],
+      "CRE": [
+       71,
+       2
+      ],
+      "ACE": [
+       71,
+       2
+      ],
+      "PAV": [
+       71,
+       4
+      ],
+      "CAV": [
+       71,
+       4
+      ],
+      "CSV": [
+       71,
+       4
+      ],
+      "IS": [
+       71,
+       5
+      ],
+      "RAI": [
+       71,
+       5
+      ],
       "F.vie": [
        7,
        79
@@ -12548,24 +14299,172 @@
        8,
        43
       ]
+     },
+     "solvabilite": {
+      "vie": "11319931"
      }
     },
     "2024": {
      "v": {
+      "ACE": "485760.395",
+      "AI": "4998300.433",
+      "CA": "92326570.904",
+      "CAV": "92326570.904",
+      "CA_1": "90815718.236",
+      "CP": "67830894.260",
+      "CP_1": "62956564.210",
+      "CRE": "8976488.393",
+      "CS": "81176316.123",
+      "CSV": "81176316.123",
+      "DCT": "6174171.475",
+      "DISP": "7249600.828",
       "EFF": "35",
       "EFF_1": "32",
       "F.nv": "0",
       "F.total": "92326571",
-      "F.vie": "92326571"
+      "F.vie": "92326571",
+      "FG": "18721970.874",
+      "IS": "3662990.375",
+      "PA": "92326570.904",
+      "PAV": "92326570.904",
+      "PLAC": "434714606.302",
+      "PLAC_1": "368094865.708",
+      "PM": "327857591.613",
+      "PT": "370950054.688",
+      "RAI": "15537127.993",
+      "RN": "11118645.853",
+      "RNT": "755491.765",
+      "RN_1": "10165014.013",
+      "RPLAC": "24560332.097",
+      "RT": "10437895.208",
+      "RTV": "10437895.208",
+      "SOL.C": "62832593.827",
+      "SOL.E": "13114303.66452",
+      "TA": "471318758.667",
+      "TREV": "130804219.433"
      },
      "ratios": {
       "part.nv": "0.0000",
       "part.vie": "0.0804",
       "part.total": "0.0243",
+      "sp_brut.vie": "0.8792",
+      "sp_brut.global": "0.8792",
+      "croissance": "0.0166",
+      "roe": "0.1462",
+      "ror": "0.1204",
+      "rendement_plac": "0.0612",
+      "plac_pt": "1.1719",
+      "taux_is": "0.2358",
+      "rentabilite_brute": "0.2043",
+      "rt_pa.global": "0.1131",
+      "creances_pe": "0.0972",
+      "immo_fp": "0.0695",
       "effectifs": "35.0000",
-      "effectifs.croissance": "0.0938"
+      "effectifs.croissance": "0.0938",
+      "primes_par_salarie": "2637902.0258",
+      "solvabilite": "4.7911"
      },
      "src": {
+      "AI": [
+       72,
+       2
+      ],
+      "PLAC": [
+       72,
+       2
+      ],
+      "PA": [
+       72,
+       4
+      ],
+      "CA": [
+       72,
+       4
+      ],
+      "CS": [
+       72,
+       4
+      ],
+      "FG": [
+       72,
+       4
+      ],
+      "RPLAC": [
+       72,
+       4
+      ],
+      "RNT": [
+       72,
+       5
+      ],
+      "TREV": [
+       72,
+       4
+      ],
+      "RT": [
+       72,
+       4
+      ],
+      "PT": [
+       72,
+       3
+      ],
+      "CP": [
+       72,
+       3
+      ],
+      "RN": [
+       72,
+       3
+      ],
+      "TA": [
+       72,
+       2
+      ],
+      "DCT": [
+       72,
+       3
+      ],
+      "DISP": [
+       72,
+       2
+      ],
+      "RTV": [
+       72,
+       4
+      ],
+      "PM": [
+       72,
+       null
+      ],
+      "CRE": [
+       72,
+       2
+      ],
+      "ACE": [
+       72,
+       2
+      ],
+      "PAV": [
+       72,
+       4
+      ],
+      "CAV": [
+       72,
+       4
+      ],
+      "CSV": [
+       72,
+       4
+      ],
+      "IS": [
+       72,
+       5
+      ],
+      "RAI": [
+       72,
+       5
+      ],
       "F.vie": [
        10,
        82
@@ -12582,21 +14481,160 @@
        11,
        41
       ]
+     },
+     "solvabilite": {
+      "vie": "13114304"
      }
     },
     "2025": {
      "v": {
+      "ACE": "547152.043",
+      "AI": "4176383.062",
+      "CA": "101619682.155",
+      "CAV": "101619682.155",
+      "CA_1": "92326570.904",
+      "CP": "72000033.543",
+      "CP_1": "67830894.260",
+      "CRE": "13877201.373",
+      "CS": "90863977.823",
+      "CSV": "90863977.823",
+      "DCT": "7324417.093",
+      "DISP": "10522047.399",
       "EFF_1": "35",
       "F.nv": "0",
       "F.total": "101619682",
-      "F.vie": "101619682"
+      "F.vie": "101619682",
+      "FG": "19088006.612",
+      "IS": "3739335.886",
+      "PA": "101619682.155",
+      "PAV": "101619682.155",
+      "PLAC": "499448713.133",
+      "PLAC_1": "434714606.302",
+      "PT": "377156771.544",
+      "RAI": "15991504.760",
+      "RN": "11480930.848",
+      "RNT": "802673.160",
+      "RN_1": "11118645.853",
+      "RPLAC": "24702884.771",
+      "RT": "11540434.526",
+      "RTV": "11540434.526",
+      "TA": "547081220.121",
+      "TREV": "145903208.857"
      },
      "ratios": {
       "part.nv": "0.0000",
       "part.vie": "0.0760",
-      "part.total": "0.0241"
+      "part.total": "0.0241",
+      "sp_brut.vie": "0.8942",
+      "sp_brut.global": "0.8942",
+      "croissance": "0.1007",
+      "roe": "0.1414",
+      "ror": "0.1130",
+      "rendement_plac": "0.0529",
+      "plac_pt": "1.3242",
+      "taux_is": "0.2338",
+      "rentabilite_brute": "0.1969",
+      "rt_pa.global": "0.1136",
+      "creances_pe": "0.1366",
+      "immo_fp": "0.0566"
      },
      "src": {
+      "AI": [
+       73,
+       2
+      ],
+      "PLAC": [
+       73,
+       2
+      ],
+      "PA": [
+       73,
+       4
+      ],
+      "CA": [
+       73,
+       4
+      ],
+      "CS": [
+       73,
+       4
+      ],
+      "FG": [
+       73,
+       4
+      ],
+      "RPLAC": [
+       73,
+       4
+      ],
+      "RNT": [
+       73,
+       5
+      ],
+      "TREV": [
+       73,
+       4
+      ],
+      "RT": [
+       73,
+       4
+      ],
+      "PT": [
+       73,
+       3
+      ],
+      "CP": [
+       73,
+       3
+      ],
+      "RN": [
+       73,
+       3
+      ],
+      "TA": [
+       73,
+       2
+      ],
+      "DCT": [
+       73,
+       3
+      ],
+      "DISP": [
+       73,
+       2
+      ],
+      "RTV": [
+       73,
+       4
+      ],
+      "CRE": [
+       73,
+       2
+      ],
+      "ACE": [
+       73,
+       2
+      ],
+      "PAV": [
+       73,
+       4
+      ],
+      "CAV": [
+       73,
+       4
+      ],
+      "CSV": [
+       73,
+       4
+      ],
+      "IS": [
+       73,
+       5
+      ],
+      "RAI": [
+       73,
+       5
+      ],
       "F.vie": [
        13,
        82
@@ -12660,23 +14698,23 @@
      },
      "src": {
       "PT": [
-       61,
+       76,
        3
       ],
       "CP": [
-       61,
+       76,
        3
       ],
       "RN": [
-       61,
+       76,
        3
       ],
       "TA": [
-       61,
+       76,
        2
       ],
       "DCT": [
-       61,
+       76,
        3
       ],
       "F.vie": [
@@ -12722,23 +14760,23 @@
      },
      "src": {
       "PT": [
-       62,
+       77,
        3
       ],
       "CP": [
-       62,
+       77,
        3
       ],
       "RN": [
-       62,
+       77,
        3
       ],
       "TA": [
-       62,
+       77,
        2
       ],
       "DCT": [
-       62,
+       77,
        3
       ],
       "F.vie": [
@@ -12813,103 +14851,103 @@
      },
      "src": {
       "AI": [
-       63,
+       78,
        2
       ],
       "PLAC": [
-       63,
+       78,
        2
       ],
       "PA": [
-       63,
+       78,
        4
       ],
       "CA": [
-       63,
+       78,
        4
       ],
       "CS": [
-       63,
+       78,
        4
       ],
       "FG": [
-       63,
+       78,
        4
       ],
       "RPLAC": [
-       63,
+       78,
        4
       ],
       "RNT": [
-       63,
+       78,
        5
       ],
       "TREV": [
-       63,
+       78,
        4
       ],
       "RT": [
-       63,
+       78,
        4
       ],
       "PT": [
-       63,
+       78,
        3
       ],
       "CP": [
-       63,
+       78,
        3
       ],
       "RN": [
-       63,
+       78,
        3
       ],
       "TA": [
-       63,
+       78,
        2
       ],
       "DCT": [
-       63,
+       78,
        3
       ],
       "DISP": [
-       63,
+       78,
        2
       ],
       "PM": [
-       63,
+       78,
        null
       ],
       "CRE": [
-       63,
+       78,
        2
       ],
       "PMC": [
-       63,
+       78,
        null
       ],
       "ACE": [
-       63,
+       78,
        2
       ],
       "PAV": [
-       63,
+       78,
        4
       ],
       "CAV": [
-       63,
+       78,
        4
       ],
       "CSV": [
-       63,
+       78,
        4
       ],
       "IS": [
-       63,
+       78,
        5
       ],
       "RAI": [
-       63,
+       78,
        5
       ],
       "F.vie": [
@@ -13042,95 +15080,95 @@
      },
      "src": {
       "AI": [
-       66,
+       81,
        2
       ],
       "PLAC": [
-       66,
+       81,
        2
       ],
       "PA": [
-       66,
+       81,
        4
       ],
       "CA": [
-       66,
+       81,
        4
       ],
       "CS": [
-       66,
+       81,
        4
       ],
       "FG": [
-       66,
+       81,
        4
       ],
       "RPLAC": [
-       66,
+       81,
        4
       ],
       "RNT": [
-       66,
+       81,
        5
       ],
       "TREV": [
-       66,
+       81,
        4
       ],
       "RT": [
-       66,
+       81,
        4
       ],
       "PT": [
-       66,
+       81,
        3
       ],
       "CP": [
-       66,
+       81,
        3
       ],
       "RN": [
-       66,
+       81,
        3
       ],
       "TA": [
-       66,
+       81,
        2
       ],
       "DCT": [
-       66,
+       81,
        3
       ],
       "DISP": [
-       66,
+       81,
        2
       ],
       "PM": [
-       66,
+       81,
        null
       ],
       "CRE": [
-       66,
+       81,
        2
       ],
       "PMC": [
-       66,
+       81,
        null
       ],
       "ACE": [
-       66,
+       81,
        2
       ],
       "PAV": [
-       66,
+       81,
        4
       ],
       "CAV": [
-       66,
+       81,
        4
       ],
       "CSV": [
-       66,
+       81,
        4
       ],
       "F.vie": [
@@ -13208,95 +15246,95 @@
      },
      "src": {
       "AI": [
-       67,
+       82,
        2
       ],
       "PLAC": [
-       67,
+       82,
        2
       ],
       "PA": [
-       67,
+       82,
        4
       ],
       "CA": [
-       67,
+       82,
        4
       ],
       "CS": [
-       67,
+       82,
        4
       ],
       "FG": [
-       67,
+       82,
        4
       ],
       "RPLAC": [
-       67,
+       82,
        4
       ],
       "RNT": [
-       67,
+       82,
        5
       ],
       "TREV": [
-       67,
+       82,
        4
       ],
       "RT": [
-       67,
+       82,
        4
       ],
       "PT": [
-       67,
+       82,
        3
       ],
       "CP": [
-       67,
+       82,
        3
       ],
       "RN": [
-       67,
+       82,
        3
       ],
       "TA": [
-       67,
+       82,
        2
       ],
       "DCT": [
-       67,
+       82,
        3
       ],
       "DISP": [
-       67,
+       82,
        2
       ],
       "PM": [
-       67,
+       82,
        null
       ],
       "CRE": [
-       67,
+       82,
        2
       ],
       "PMC": [
-       67,
+       82,
        null
       ],
       "ACE": [
-       67,
+       82,
        2
       ],
       "PAV": [
-       67,
+       82,
        4
       ],
       "CAV": [
-       67,
+       82,
        4
       ],
       "CSV": [
-       67,
+       82,
        4
       ],
       "F.vie": [
@@ -13477,35 +15515,35 @@
      },
      "src": {
       "AI": [
-       71,
+       86,
        2
       ],
       "PLAC": [
-       71,
+       86,
        2
       ],
       "PT": [
-       71,
+       86,
        3
       ],
       "CP": [
-       71,
+       86,
        3
       ],
       "RN": [
-       71,
+       86,
        3
       ],
       "TA": [
-       71,
+       86,
        2
       ],
       "DCT": [
-       71,
+       86,
        3
       ],
       "DISP": [
-       71,
+       86,
        2
       ],
       "F.auto": [
@@ -13579,31 +15617,31 @@
      },
      "src": {
       "AI": [
-       72,
+       87,
        2
       ],
       "PLAC": [
-       72,
+       87,
        2
       ],
       "PT": [
-       72,
+       87,
        3
       ],
       "CP": [
-       72,
+       87,
        3
       ],
       "RN": [
-       72,
+       87,
        3
       ],
       "TA": [
-       72,
+       87,
        2
       ],
       "DISP": [
-       72,
+       87,
        2
       ],
       "F.auto": [
@@ -13675,35 +15713,35 @@
      },
      "src": {
       "AI": [
-       73,
+       88,
        2
       ],
       "PLAC": [
-       73,
+       88,
        2
       ],
       "PT": [
-       73,
+       88,
        3
       ],
       "CP": [
-       73,
+       88,
        3
       ],
       "RN": [
-       73,
+       88,
        3
       ],
       "TA": [
-       73,
+       88,
        2
       ],
       "DCT": [
-       73,
+       88,
        3
       ],
       "DISP": [
-       73,
+       88,
        2
       ],
       "F.auto": [
@@ -13982,27 +16020,27 @@
      },
      "src": {
       "AI": [
-       76,
+       91,
        2
       ],
       "PLAC": [
-       76,
+       91,
        2
       ],
       "PT": [
-       76,
+       91,
        3
       ],
       "CP": [
-       76,
+       91,
        3
       ],
       "RN": [
-       76,
+       91,
        3
       ],
       "TA": [
-       76,
+       91,
        2
       ],
       "F.auto": [
@@ -14076,31 +16114,31 @@
      },
      "src": {
       "AI": [
-       77,
+       92,
        2
       ],
       "PLAC": [
-       77,
+       92,
        2
       ],
       "PT": [
-       77,
+       92,
        3
       ],
       "CP": [
-       77,
+       92,
        3
       ],
       "RN": [
-       77,
+       92,
        3
       ],
       "TA": [
-       77,
+       92,
        2
       ],
       "DISP": [
-       77,
+       92,
        2
       ],
       "F.auto": [
@@ -14171,31 +16209,31 @@
      },
      "src": {
       "AI": [
-       78,
+       93,
        2
       ],
       "PLAC": [
-       78,
+       93,
        2
       ],
       "PT": [
-       78,
+       93,
        3
       ],
       "CP": [
-       78,
+       93,
        3
       ],
       "RN": [
-       78,
+       93,
        3
       ],
       "TA": [
-       78,
+       93,
        2
       ],
       "DISP": [
-       78,
+       93,
        2
       ],
       "F.auto": [
@@ -14390,61 +16428,61 @@
      "src": {
       "AI": [
        [
-        41,
+        46,
         2
        ],
        [
-        56,
+        66,
         2
        ]
       ],
       "CA": [
        [
-        41,
+        46,
         4
        ],
        [
-        56,
+        66,
         4
        ]
       ],
       "CP": [
        [
-        41,
+        46,
         3
        ],
        [
-        56,
+        66,
         3
        ]
       ],
       "CS": [
        [
-        41,
+        46,
         4
        ],
        [
-        56,
+        66,
         4
        ]
       ],
       "DCT": [
        [
-        41,
+        46,
         3
        ],
        [
-        56,
+        66,
         3
        ]
       ],
       "DISP": [
        [
-        41,
+        46,
         2
        ],
        [
-        56,
+        66,
         2
        ]
       ],
@@ -14490,101 +16528,101 @@
       ],
       "FG": [
        [
-        41,
+        46,
         4
        ],
        [
-        56,
+        66,
         4
        ]
       ],
       "PA": [
        [
-        41,
+        46,
         4
        ],
        [
-        56,
+        66,
         4
        ]
       ],
       "PLAC": [
        [
-        41,
+        46,
         2
        ],
        [
-        56,
+        66,
         2
        ]
       ],
       "PT": [
        [
-        41,
+        46,
         3
        ],
        [
-        56,
+        66,
         3
        ]
       ],
       "RN": [
        [
-        41,
+        46,
         3
        ],
        [
-        56,
+        66,
         3
        ]
       ],
       "RNT": [
        [
-        41,
+        46,
         6
        ],
        [
-        56,
+        66,
         5
        ]
       ],
       "RPLAC": [
        [
-        41,
+        46,
         4
        ],
        [
-        56,
+        66,
         4
        ]
       ],
       "RT": [
        [
-        41,
+        46,
         4
        ],
        [
-        56,
+        66,
         4
        ]
       ],
       "TA": [
        [
-        41,
+        46,
         2
        ],
        [
-        56,
+        66,
         2
        ]
       ],
       "TREV": [
        [
-        41,
+        46,
         4
        ],
        [
-        56,
+        66,
         4
        ]
       ]
@@ -14636,61 +16674,61 @@
      "src": {
       "AI": [
        [
-        42,
+        47,
         2
        ],
        [
-        57,
+        67,
         2
        ]
       ],
       "CA": [
        [
-        42,
+        47,
         4
        ],
        [
-        57,
+        67,
         4
        ]
       ],
       "CP": [
        [
-        42,
+        47,
         3
        ],
        [
-        57,
+        67,
         3
        ]
       ],
       "CS": [
        [
-        42,
+        47,
         4
        ],
        [
-        57,
+        67,
         4
        ]
       ],
       "DCT": [
        [
-        42,
+        47,
         3
        ],
        [
-        57,
+        67,
         3
        ]
       ],
       "DISP": [
        [
-        42,
+        47,
         2
        ],
        [
-        57,
+        67,
         2
        ]
       ],
@@ -14736,101 +16774,101 @@
       ],
       "FG": [
        [
-        42,
+        47,
         4
        ],
        [
-        57,
+        67,
         4
        ]
       ],
       "PA": [
        [
-        42,
+        47,
         4
        ],
        [
-        57,
+        67,
         4
        ]
       ],
       "PLAC": [
        [
-        42,
+        47,
         2
        ],
        [
-        57,
+        67,
         2
        ]
       ],
       "PT": [
        [
-        42,
+        47,
         3
        ],
        [
-        57,
+        67,
         3
        ]
       ],
       "RN": [
        [
-        42,
+        47,
         3
        ],
        [
-        57,
+        67,
         3
        ]
       ],
       "RNT": [
        [
-        42,
+        47,
         6
        ],
        [
-        57,
+        67,
         5
        ]
       ],
       "RPLAC": [
        [
-        42,
+        47,
         4
        ],
        [
-        57,
+        67,
         4
        ]
       ],
       "RT": [
        [
-        42,
+        47,
         4
        ],
        [
-        57,
+        67,
         4
        ]
       ],
       "TA": [
        [
-        42,
+        47,
         2
        ],
        [
-        57,
+        67,
         3
        ]
       ],
       "TREV": [
        [
-        42,
+        47,
         4
        ],
        [
-        57,
+        67,
         4
        ]
       ]
@@ -14992,11 +17030,1835 @@
      "src": {
       "AI": [
        [
+        48,
+        2
+       ],
+       [
+        68,
+        2
+       ]
+      ],
+      "CA": [
+       [
+        48,
+        4
+       ],
+       [
+        68,
+        4
+       ]
+      ],
+      "CP": [
+       [
+        48,
+        3
+       ],
+       [
+        68,
+        3
+       ]
+      ],
+      "CS": [
+       [
+        48,
+        4
+       ],
+       [
+        68,
+        4
+       ]
+      ],
+      "DCT": [
+       [
+        48,
+        3
+       ],
+       [
+        68,
+        3
+       ]
+      ],
+      "DISP": [
+       [
+        48,
+        2
+       ],
+       [
+        68,
+        2
+       ]
+      ],
+      "F.nv": [
+       [
+        13,
+        82
+       ],
+       [
+        13,
+        82
+       ]
+      ],
+      "F.total": [
+       [
+        13,
+        82
+       ],
+       [
+        13,
+        82
+       ]
+      ],
+      "F.vie": [
+       [
+        13,
+        82
+       ],
+       [
+        13,
+        82
+       ]
+      ],
+      "FG": [
+       [
+        48,
+        4
+       ],
+       [
+        68,
+        4
+       ]
+      ],
+      "PA": [
+       [
+        48,
+        4
+       ],
+       [
+        68,
+        4
+       ]
+      ],
+      "PLAC": [
+       [
+        48,
+        2
+       ],
+       [
+        68,
+        2
+       ]
+      ],
+      "PT": [
+       [
+        48,
+        3
+       ],
+       [
+        68,
+        3
+       ]
+      ],
+      "RN": [
+       [
+        48,
+        3
+       ],
+       [
+        68,
+        3
+       ]
+      ],
+      "RNT": [
+       [
+        48,
+        6
+       ],
+       [
+        68,
+        5
+       ]
+      ],
+      "RPLAC": [
+       [
+        48,
+        4
+       ],
+       [
+        68,
+        4
+       ]
+      ],
+      "RT": [
+       [
+        48,
+        4
+       ],
+       [
+        68,
+        4
+       ]
+      ],
+      "TA": [
+       [
+        48,
+        2
+       ],
+       [
+        68,
+        3
+       ]
+      ],
+      "TREV": [
+       [
+        48,
+        4
+       ],
+       [
+        68,
+        4
+       ]
+      ],
+      "auto.cag": [
+       [
+        48,
+        39
+       ]
+      ],
+      "auto.ced": [
+       [
+        48,
+        39
+       ]
+      ],
+      "auto.charges": [
+       [
+        48,
+        39
+       ]
+      ],
+      "auto.chc": [
+       [
+        48,
+        39
+       ]
+      ],
+      "auto.com": [
+       [
+        48,
+        39
+       ]
+      ],
+      "auto.facq": [
+       [
+        48,
+        39
+       ]
+      ],
+      "auto.fadm": [
+       [
+        48,
+        39
+       ]
+      ],
+      "auto.pa": [
+       [
+        48,
+        39
+       ]
+      ],
+      "auto.pe": [
+       [
+        48,
+        39
+       ]
+      ],
+      "auto.rt": [
+       [
+        48,
+        39
+       ]
+      ],
+      "auto.sf": [
+       [
+        48,
+        39
+       ]
+      ],
+      "auto.sr": [
+       [
+        48,
+        39
+       ]
+      ],
+      "auto.ss": [
+       [
+        48,
+        39
+       ]
+      ],
+      "incendie.cag": [
+       [
+        48,
+        39
+       ]
+      ],
+      "incendie.ced": [
+       [
+        48,
+        39
+       ]
+      ],
+      "incendie.charges": [
+       [
+        48,
+        39
+       ]
+      ],
+      "incendie.chc": [
+       [
+        48,
+        39
+       ]
+      ],
+      "incendie.com": [
+       [
+        48,
+        39
+       ]
+      ],
+      "incendie.facq": [
+       [
+        48,
+        39
+       ]
+      ],
+      "incendie.fadm": [
+       [
+        48,
+        39
+       ]
+      ],
+      "incendie.pa": [
+       [
+        48,
+        39
+       ]
+      ],
+      "incendie.pe": [
+       [
+        48,
+        39
+       ]
+      ],
+      "incendie.rt": [
+       [
+        48,
+        39
+       ]
+      ],
+      "incendie.sf": [
+       [
+        48,
+        39
+       ]
+      ],
+      "incendie.sr": [
+       [
+        48,
+        39
+       ]
+      ],
+      "incendie.ss": [
+       [
+        48,
+        39
+       ]
+      ],
+      "nv.cag": [
+       [
+        48,
+        39
+       ]
+      ],
+      "nv.ced": [
+       [
+        48,
+        39
+       ]
+      ],
+      "nv.charges": [
+       [
+        48,
+        39
+       ]
+      ],
+      "nv.chc": [
+       [
+        48,
+        39
+       ]
+      ],
+      "nv.com": [
+       [
+        48,
+        39
+       ]
+      ],
+      "nv.facq": [
+       [
+        48,
+        39
+       ]
+      ],
+      "nv.fadm": [
+       [
+        48,
+        39
+       ]
+      ],
+      "nv.pa": [
+       [
+        48,
+        39
+       ]
+      ],
+      "nv.pe": [
+       [
+        48,
+        39
+       ]
+      ],
+      "nv.rt": [
+       [
+        48,
+        39
+       ]
+      ],
+      "nv.sf": [
+       [
+        48,
+        39
+       ]
+      ],
+      "nv.sr": [
+       [
+        48,
+        39
+       ]
+      ],
+      "nv.ss": [
+       [
+        48,
+        39
+       ]
+      ],
+      "rds.cag": [
+       [
+        48,
+        39
+       ]
+      ],
+      "rds.ced": [
+       [
+        48,
+        39
+       ]
+      ],
+      "rds.charges": [
+       [
+        48,
+        39
+       ]
+      ],
+      "rds.chc": [
+       [
+        48,
+        39
+       ]
+      ],
+      "rds.com": [
+       [
+        48,
+        39
+       ]
+      ],
+      "rds.facq": [
+       [
+        48,
+        39
+       ]
+      ],
+      "rds.fadm": [
+       [
+        48,
+        39
+       ]
+      ],
+      "rds.pa": [
+       [
+        48,
+        39
+       ]
+      ],
+      "rds.pe": [
+       [
+        48,
+        39
+       ]
+      ],
+      "rds.rt": [
+       [
+        48,
+        39
+       ]
+      ],
+      "rds.sf": [
+       [
+        48,
+        39
+       ]
+      ],
+      "rds.sr": [
+       [
+        48,
+        39
+       ]
+      ],
+      "rds.ss": [
+       [
+        48,
+        39
+       ]
+      ],
+      "sante.cag": [
+       [
+        48,
+        39
+       ]
+      ],
+      "sante.ced": [
+       [
+        48,
+        39
+       ]
+      ],
+      "sante.charges": [
+       [
+        48,
+        39
+       ]
+      ],
+      "sante.chc": [
+       [
+        48,
+        39
+       ]
+      ],
+      "sante.com": [
+       [
+        48,
+        39
+       ]
+      ],
+      "sante.facq": [
+       [
+        48,
+        39
+       ]
+      ],
+      "sante.fadm": [
+       [
+        48,
+        39
+       ]
+      ],
+      "sante.pa": [
+       [
+        48,
+        39
+       ]
+      ],
+      "sante.pe": [
+       [
+        48,
+        39
+       ]
+      ],
+      "sante.rt": [
+       [
+        48,
+        39
+       ]
+      ],
+      "sante.sf": [
+       [
+        48,
+        39
+       ]
+      ],
+      "sante.sr": [
+       [
+        48,
+        39
+       ]
+      ],
+      "sante.ss": [
+       [
+        48,
+        39
+       ]
+      ],
+      "transport.cag": [
+       [
+        48,
+        39
+       ]
+      ],
+      "transport.ced": [
+       [
+        48,
+        39
+       ]
+      ],
+      "transport.charges": [
+       [
+        48,
+        39
+       ]
+      ],
+      "transport.chc": [
+       [
+        48,
+        39
+       ]
+      ],
+      "transport.com": [
+       [
+        48,
+        39
+       ]
+      ],
+      "transport.facq": [
+       [
+        48,
+        39
+       ]
+      ],
+      "transport.fadm": [
+       [
+        48,
+        39
+       ]
+      ],
+      "transport.pa": [
+       [
+        48,
+        39
+       ]
+      ],
+      "transport.pe": [
+       [
+        48,
+        39
+       ]
+      ],
+      "transport.rt": [
+       [
+        48,
+        39
+       ]
+      ],
+      "transport.sf": [
+       [
+        48,
+        39
+       ]
+      ],
+      "transport.sr": [
+       [
+        48,
+        39
+       ]
+      ],
+      "transport.ss": [
+       [
+        48,
+        39
+       ]
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "g-gat",
+   "type": "groupe",
+   "categorie": "groupe",
+   "nom": "Groupe GAT (GAT + GAT Vie)",
+   "nom_ar": "مجمع GAT (GAT + GAT حياة)",
+   "membres": [
+    10,
+    19
+   ],
+   "couleur": {
+    "logo": "#771469",
+    "sombre": "#DA26C1",
+    "clair": "#771469",
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#E51B13",
+     "sombre": "#ED2C25",
+     "clair": "#E51B13"
+    }
+   },
+   "annees": {
+    "2023": {
+     "v": {
+      "CP": "123784470",
+      "CP_1": "110343183.033",
+      "DCT": "29982756",
+      "EFF": "237",
+      "EFF_1": "243",
+      "F.nv": "256321004",
+      "F.total": "319677172",
+      "F.vie": "63356168",
+      "PT": "564041355",
+      "RN": "29642217",
+      "RN_1": "28475278.301",
+      "TA": "834043298.918",
+      "auto.cag": "24578975",
+      "auto.ced": "1996984",
+      "auto.charges": "75748471",
+      "auto.chc": "1045249",
+      "auto.com": "14",
+      "auto.facq": "19438655",
+      "auto.fadm": "5140320",
+      "auto.pa": "99853478",
+      "auto.pe": "103010483",
+      "auto.rt": "10676639",
+      "auto.sf": "12102327",
+      "auto.sr": "-951721",
+      "auto.ss": "24105007",
+      "incendie.cag": "6169798",
+      "incendie.ced": "14095505",
+      "incendie.charges": "3108435",
+      "incendie.chc": "1286975",
+      "incendie.com": "3829722",
+      "incendie.facq": "5027682",
+      "incendie.fadm": "1142116",
+      "incendie.pa": "18291365",
+      "incendie.pe": "18659548",
+      "incendie.rt": "1281996",
+      "incendie.sf": "1247671",
+      "incendie.sr": "-8978808",
+      "incendie.ss": "15182931",
+      "sante.cag": "9175288",
+      "sante.ced": "1837189",
+      "sante.charges": "65803270",
+      "sante.chc": "1119260",
+      "sante.com": "142624",
+      "sante.facq": "6750305",
+      "sante.fadm": "2424983",
+      "sante.pa": "64282446",
+      "sante.pe": "64411311",
+      "sante.rt": "-11716144",
+      "sante.sf": "-444727",
+      "sante.sr": "-575305",
+      "sante.ss": "-1520824",
+      "transport.cag": "4314374",
+      "transport.ced": "11100703",
+      "transport.charges": "1584747",
+      "transport.chc": "1173895",
+      "transport.com": "1990177",
+      "transport.facq": "3381660",
+      "transport.fadm": "932714",
+      "transport.pa": "17475580",
+      "transport.pe": "17597701",
+      "transport.rt": "4307206",
+      "transport.sf": "667378",
+      "transport.sr": "-7936631",
+      "transport.ss": "15890834"
+     },
+     "ratios": {
+      "sp_brut.auto": "0.7586",
+      "sp_net.auto": "0.7634",
+      "rt_pa.auto": "0.1069",
+      "combine.auto": "1.0047",
+      "frais.auto": "0.2462",
+      "cession.auto": "0.0194",
+      "sp_brut.incendie": "0.1699",
+      "sp_net.incendie": "0.4341",
+      "rt_pa.incendie": "0.0701",
+      "combine.incendie": "0.5072",
+      "frais.incendie": "0.3373",
+      "cession.incendie": "0.7554",
+      "sp_brut.transport": "0.0907",
+      "sp_net.transport": "0.0644",
+      "rt_pa.transport": "0.2465",
+      "combine.transport": "0.3376",
+      "frais.transport": "0.2469",
+      "cession.transport": "0.6308",
+      "sp_brut.sante": "1.0237",
+      "sp_net.sante": "1.0359",
+      "rt_pa.sante": "-0.1823",
+      "combine.sante": "1.1664",
+      "frais.sante": "0.1427",
+      "cession.sante": "0.0285",
+      "part.nv": "0.1036",
+      "part.vie": "0.0663",
+      "part.total": "0.0932",
+      "roe": "0.2029",
+      "effectifs": "237.0000",
+      "effectifs.croissance": "-0.0247"
+     },
+     "src": {
+      "CP": [
+       [
+        41,
+        3
+       ],
+       [
+        76,
+        3
+       ]
+      ],
+      "DCT": [
+       [
+        41,
+        3
+       ],
+       [
+        76,
+        3
+       ]
+      ],
+      "EFF": [
+       [
+        8,
+        43
+       ],
+       [
+        8,
+        43
+       ]
+      ],
+      "F.nv": [
+       [
+        7,
+        79
+       ],
+       [
+        7,
+        79
+       ]
+      ],
+      "F.total": [
+       [
+        7,
+        79
+       ],
+       [
+        7,
+        79
+       ]
+      ],
+      "F.vie": [
+       [
+        7,
+        79
+       ],
+       [
+        7,
+        79
+       ]
+      ],
+      "PT": [
+       [
+        41,
+        3
+       ],
+       [
+        76,
+        3
+       ]
+      ],
+      "RN": [
+       [
+        41,
+        3
+       ],
+       [
+        76,
+        3
+       ]
+      ],
+      "TA": [
+       [
+        41,
+        2
+       ],
+       [
+        76,
+        2
+       ]
+      ],
+      "auto.cag": [
+       [
+        41,
+        35
+       ]
+      ],
+      "auto.ced": [
+       [
+        41,
+        35
+       ]
+      ],
+      "auto.charges": [
+       [
+        41,
+        35
+       ]
+      ],
+      "auto.chc": [
+       [
+        41,
+        35
+       ]
+      ],
+      "auto.com": [
+       [
+        41,
+        35
+       ]
+      ],
+      "auto.facq": [
+       [
+        41,
+        35
+       ]
+      ],
+      "auto.fadm": [
+       [
+        41,
+        35
+       ]
+      ],
+      "auto.pa": [
+       [
+        41,
+        35
+       ]
+      ],
+      "auto.pe": [
+       [
+        41,
+        35
+       ]
+      ],
+      "auto.rt": [
+       [
+        41,
+        35
+       ]
+      ],
+      "auto.sf": [
+       [
+        41,
+        35
+       ]
+      ],
+      "auto.sr": [
+       [
+        41,
+        35
+       ]
+      ],
+      "auto.ss": [
+       [
+        41,
+        35
+       ]
+      ],
+      "incendie.cag": [
+       [
+        41,
+        35
+       ]
+      ],
+      "incendie.ced": [
+       [
+        41,
+        35
+       ]
+      ],
+      "incendie.charges": [
+       [
+        41,
+        35
+       ]
+      ],
+      "incendie.chc": [
+       [
+        41,
+        35
+       ]
+      ],
+      "incendie.com": [
+       [
+        41,
+        35
+       ]
+      ],
+      "incendie.facq": [
+       [
+        41,
+        35
+       ]
+      ],
+      "incendie.fadm": [
+       [
+        41,
+        35
+       ]
+      ],
+      "incendie.pa": [
+       [
+        41,
+        35
+       ]
+      ],
+      "incendie.pe": [
+       [
+        41,
+        35
+       ]
+      ],
+      "incendie.rt": [
+       [
+        41,
+        35
+       ]
+      ],
+      "incendie.sf": [
+       [
+        41,
+        35
+       ]
+      ],
+      "incendie.sr": [
+       [
+        41,
+        35
+       ]
+      ],
+      "incendie.ss": [
+       [
+        41,
+        35
+       ]
+      ],
+      "sante.cag": [
+       [
+        41,
+        35
+       ]
+      ],
+      "sante.ced": [
+       [
+        41,
+        35
+       ]
+      ],
+      "sante.charges": [
+       [
+        41,
+        35
+       ]
+      ],
+      "sante.chc": [
+       [
+        41,
+        35
+       ]
+      ],
+      "sante.com": [
+       [
+        41,
+        35
+       ]
+      ],
+      "sante.facq": [
+       [
+        41,
+        35
+       ]
+      ],
+      "sante.fadm": [
+       [
+        41,
+        35
+       ]
+      ],
+      "sante.pa": [
+       [
+        41,
+        35
+       ]
+      ],
+      "sante.pe": [
+       [
+        41,
+        35
+       ]
+      ],
+      "sante.rt": [
+       [
+        41,
+        35
+       ]
+      ],
+      "sante.sf": [
+       [
+        41,
+        35
+       ]
+      ],
+      "sante.sr": [
+       [
+        41,
+        35
+       ]
+      ],
+      "sante.ss": [
+       [
+        41,
+        35
+       ]
+      ],
+      "transport.cag": [
+       [
+        41,
+        35
+       ]
+      ],
+      "transport.ced": [
+       [
+        41,
+        35
+       ]
+      ],
+      "transport.charges": [
+       [
+        41,
+        35
+       ]
+      ],
+      "transport.chc": [
+       [
+        41,
+        35
+       ]
+      ],
+      "transport.com": [
+       [
+        41,
+        35
+       ]
+      ],
+      "transport.facq": [
+       [
+        41,
+        35
+       ]
+      ],
+      "transport.fadm": [
+       [
+        41,
+        35
+       ]
+      ],
+      "transport.pa": [
+       [
+        41,
+        35
+       ]
+      ],
+      "transport.pe": [
+       [
+        41,
+        35
+       ]
+      ],
+      "transport.rt": [
+       [
+        41,
+        35
+       ]
+      ],
+      "transport.sf": [
+       [
+        41,
+        35
+       ]
+      ],
+      "transport.sr": [
+       [
+        41,
+        35
+       ]
+      ],
+      "transport.ss": [
+       [
+        41,
+        35
+       ]
+      ]
+     }
+    },
+    "2024": {
+     "v": {
+      "CP": "137946334",
+      "CP_1": "123784470",
+      "DCT": "19964459",
+      "EFF": "243",
+      "EFF_1": "237",
+      "F.nv": "253998259",
+      "F.total": "329315538",
+      "F.vie": "75317279",
+      "PT": "636544682",
+      "RN": "32924720",
+      "RN_1": "29642217",
+      "TA": "911355238",
+      "auto.cag": "25312166",
+      "auto.ced": "2292004",
+      "auto.charges": "84334072",
+      "auto.chc": "-71323",
+      "auto.com": "177",
+      "auto.facq": "21035779",
+      "auto.fadm": "4276387",
+      "auto.pa": "108275539",
+      "auto.pe": "112362101",
+      "auto.rt": "7770874",
+      "auto.sf": "11504722",
+      "auto.sr": "-2363150",
+      "auto.ss": "23941467",
+      "incendie.cag": "5842950",
+      "incendie.ced": "13706795",
+      "incendie.charges": "4900463",
+      "incendie.chc": "3198336",
+      "incendie.com": "3269668",
+      "incendie.facq": "4894079",
+      "incendie.fadm": "948871",
+      "incendie.pa": "17718865",
+      "incendie.pe": "17794831",
+      "incendie.rt": "-595425",
+      "incendie.sf": "-332086",
+      "incendie.sr": "-7238791",
+      "incendie.ss": "12818402",
+      "sante.cag": "7765357",
+      "sante.ced": "2036492",
+      "sante.charges": "48538344",
+      "sante.chc": "1754438",
+      "sante.com": "150671",
+      "sante.facq": "5818698",
+      "sante.fadm": "1946659",
+      "sante.pa": "50504556",
+      "sante.pe": "50574988",
+      "sante.rt": "-6008220",
+      "sante.sf": "-77692",
+      "sante.sr": "-131383",
+      "sante.ss": "1966211",
+      "transport.cag": "3614604",
+      "transport.ced": "10557191",
+      "transport.charges": "3472142",
+      "transport.chc": "1707764",
+      "transport.com": "1725066",
+      "transport.facq": "2742109",
+      "transport.fadm": "872494",
+      "transport.pa": "15754561",
+      "transport.pe": "16000764",
+      "transport.rt": "1121517",
+      "transport.sf": "-421937",
+      "transport.sr": "-7124361",
+      "transport.ss": "12282418"
+     },
+     "ratios": {
+      "sp_brut.auto": "0.7789",
+      "sp_net.auto": "0.7964",
+      "rt_pa.auto": "0.0718",
+      "combine.auto": "1.0127",
+      "frais.auto": "0.2338",
+      "cession.auto": "0.0204",
+      "sp_brut.incendie": "0.2766",
+      "sp_net.incendie": "0.4243",
+      "rt_pa.incendie": "-0.0336",
+      "combine.incendie": "0.6063",
+      "frais.incendie": "0.3298",
+      "cession.incendie": "0.7703",
+      "sp_brut.transport": "0.2204",
+      "sp_net.transport": "0.3395",
+      "rt_pa.transport": "0.0712",
+      "combine.transport": "0.4498",
+      "frais.transport": "0.2294",
+      "cession.transport": "0.6598",
+      "sp_brut.sante": "0.9611",
+      "sp_net.sante": "0.9653",
+      "rt_pa.sante": "-0.1190",
+      "combine.sante": "1.1148",
+      "frais.sante": "0.1538",
+      "cession.sante": "0.0403",
+      "part.nv": "0.0956",
+      "part.vie": "0.0656",
+      "part.total": "0.0866",
+      "roe": "0.2031",
+      "effectifs": "243.0000",
+      "effectifs.croissance": "0.0253"
+     },
+     "src": {
+      "CP": [
+       [
+        42,
+        3
+       ],
+       [
+        77,
+        3
+       ]
+      ],
+      "DCT": [
+       [
+        42,
+        3
+       ],
+       [
+        77,
+        3
+       ]
+      ],
+      "EFF": [
+       [
+        11,
+        41
+       ],
+       [
+        11,
+        41
+       ]
+      ],
+      "F.nv": [
+       [
+        10,
+        82
+       ],
+       [
+        10,
+        82
+       ]
+      ],
+      "F.total": [
+       [
+        10,
+        82
+       ],
+       [
+        10,
+        82
+       ]
+      ],
+      "F.vie": [
+       [
+        10,
+        82
+       ],
+       [
+        10,
+        82
+       ]
+      ],
+      "PT": [
+       [
+        42,
+        3
+       ],
+       [
+        77,
+        3
+       ]
+      ],
+      "RN": [
+       [
+        42,
+        3
+       ],
+       [
+        77,
+        3
+       ]
+      ],
+      "TA": [
+       [
+        42,
+        2
+       ],
+       [
+        77,
+        2
+       ]
+      ],
+      "auto.cag": [
+       [
+        42,
+        34
+       ]
+      ],
+      "auto.ced": [
+       [
+        42,
+        34
+       ]
+      ],
+      "auto.charges": [
+       [
+        42,
+        34
+       ]
+      ],
+      "auto.chc": [
+       [
+        42,
+        34
+       ]
+      ],
+      "auto.com": [
+       [
+        42,
+        34
+       ]
+      ],
+      "auto.facq": [
+       [
+        42,
+        34
+       ]
+      ],
+      "auto.fadm": [
+       [
+        42,
+        34
+       ]
+      ],
+      "auto.pa": [
+       [
+        42,
+        34
+       ]
+      ],
+      "auto.pe": [
+       [
+        42,
+        34
+       ]
+      ],
+      "auto.rt": [
+       [
+        42,
+        34
+       ]
+      ],
+      "auto.sf": [
+       [
+        42,
+        34
+       ]
+      ],
+      "auto.sr": [
+       [
+        42,
+        34
+       ]
+      ],
+      "auto.ss": [
+       [
+        42,
+        34
+       ]
+      ],
+      "incendie.cag": [
+       [
+        42,
+        34
+       ]
+      ],
+      "incendie.ced": [
+       [
+        42,
+        34
+       ]
+      ],
+      "incendie.charges": [
+       [
+        42,
+        34
+       ]
+      ],
+      "incendie.chc": [
+       [
+        42,
+        34
+       ]
+      ],
+      "incendie.com": [
+       [
+        42,
+        34
+       ]
+      ],
+      "incendie.facq": [
+       [
+        42,
+        34
+       ]
+      ],
+      "incendie.fadm": [
+       [
+        42,
+        34
+       ]
+      ],
+      "incendie.pa": [
+       [
+        42,
+        34
+       ]
+      ],
+      "incendie.pe": [
+       [
+        42,
+        34
+       ]
+      ],
+      "incendie.rt": [
+       [
+        42,
+        34
+       ]
+      ],
+      "incendie.sf": [
+       [
+        42,
+        34
+       ]
+      ],
+      "incendie.sr": [
+       [
+        42,
+        34
+       ]
+      ],
+      "incendie.ss": [
+       [
+        42,
+        34
+       ]
+      ],
+      "sante.cag": [
+       [
+        42,
+        34
+       ]
+      ],
+      "sante.ced": [
+       [
+        42,
+        34
+       ]
+      ],
+      "sante.charges": [
+       [
+        42,
+        34
+       ]
+      ],
+      "sante.chc": [
+       [
+        42,
+        34
+       ]
+      ],
+      "sante.com": [
+       [
+        42,
+        34
+       ]
+      ],
+      "sante.facq": [
+       [
+        42,
+        34
+       ]
+      ],
+      "sante.fadm": [
+       [
+        42,
+        34
+       ]
+      ],
+      "sante.pa": [
+       [
+        42,
+        34
+       ]
+      ],
+      "sante.pe": [
+       [
+        42,
+        34
+       ]
+      ],
+      "sante.rt": [
+       [
+        42,
+        34
+       ]
+      ],
+      "sante.sf": [
+       [
+        42,
+        34
+       ]
+      ],
+      "sante.sr": [
+       [
+        42,
+        34
+       ]
+      ],
+      "sante.ss": [
+       [
+        42,
+        34
+       ]
+      ],
+      "transport.cag": [
+       [
+        42,
+        34
+       ]
+      ],
+      "transport.ced": [
+       [
+        42,
+        34
+       ]
+      ],
+      "transport.charges": [
+       [
+        42,
+        34
+       ]
+      ],
+      "transport.chc": [
+       [
+        42,
+        34
+       ]
+      ],
+      "transport.com": [
+       [
+        42,
+        34
+       ]
+      ],
+      "transport.facq": [
+       [
+        42,
+        34
+       ]
+      ],
+      "transport.fadm": [
+       [
+        42,
+        34
+       ]
+      ],
+      "transport.pa": [
+       [
+        42,
+        34
+       ]
+      ],
+      "transport.pe": [
+       [
+        42,
+        34
+       ]
+      ],
+      "transport.rt": [
+       [
+        42,
+        34
+       ]
+      ],
+      "transport.sf": [
+       [
+        42,
+        34
+       ]
+      ],
+      "transport.sr": [
+       [
+        42,
+        34
+       ]
+      ],
+      "transport.ss": [
+       [
+        42,
+        34
+       ]
+      ]
+     }
+    },
+    "2025": {
+     "v": {
+      "ACE": "11534582",
+      "AI": "2622265",
+      "CA": "379553362",
+      "CAV": "93446841",
+      "CP": "154798231",
+      "CP_1": "137946334",
+      "CRE": "74235252",
+      "CS": "283105043",
+      "CSV": "108392390",
+      "DCT": "27837006",
+      "DISP": "10760434",
+      "EFF_1": "243",
+      "F.nv": "282010757",
+      "F.total": "375457598",
+      "F.vie": "93446841",
+      "FG": "78306476",
+      "IS": "15221514",
+      "PA": "370731997",
+      "PAV": "93446841",
+      "PLAC": "804732470",
+      "PT": "699474647",
+      "RAI": "51974348",
+      "RN": "36423923",
+      "RNT": "30707917",
+      "RN_1": "32924720",
+      "RPLAC": "50363221",
+      "TA": "1001597180",
+      "TREV": "437709748",
+      "auto.cag": "29409927",
+      "auto.ced": "2266714",
+      "auto.charges": "89594108",
+      "auto.chc": "195445",
+      "auto.com": "9",
+      "auto.facq": "23204827",
+      "auto.fadm": "6205100",
+      "auto.pa": "118440929",
+      "auto.pe": "123080347",
+      "auto.rt": "8704400",
+      "auto.sf": "11338766",
+      "auto.sr": "-2071260",
+      "auto.ss": "28846822",
+      "incendie.cag": "6091508",
+      "incendie.ced": "13854476",
+      "incendie.charges": "9117577",
+      "incendie.chc": "7510420",
+      "incendie.com": "3801699",
+      "incendie.facq": "4924764",
+      "incendie.fadm": "1166744",
+      "incendie.pa": "18431771",
+      "incendie.pe": "18602149",
+      "incendie.rt": "1529294",
+      "incendie.sf": "848964",
+      "incendie.sr": "-2542357",
+      "incendie.ss": "9314194",
+      "sante.cag": "9858235",
+      "sante.ced": "2253978",
+      "sante.charges": "56364058",
+      "sante.chc": "1795224",
+      "sante.com": "162115",
+      "sante.facq": "7161029",
+      "sante.fadm": "2697206",
+      "sante.pa": "61319899",
+      "sante.pe": "61521284",
+      "sante.rt": "-5836787",
+      "sante.sf": "-637755",
+      "sante.sr": "-296639",
+      "sante.ss": "4955841",
+      "transport.cag": "4194413",
+      "transport.ced": "10713427",
+      "transport.charges": "4495394",
+      "transport.chc": "2342687",
+      "transport.com": "1767015",
+      "transport.facq": "3213114",
+      "transport.fadm": "981299",
+      "transport.pa": "15435470",
+      "transport.pe": "15554159",
+      "transport.rt": "157134",
+      "transport.sf": "15196",
+      "transport.sr": "-6603725",
+      "transport.ss": "10940076"
+     },
+     "ratios": {
+      "sp_brut.auto": "0.7564",
+      "sp_net.auto": "0.7695",
+      "rt_pa.auto": "0.0735",
+      "combine.auto": "1.0048",
+      "frais.auto": "0.2483",
+      "cession.auto": "0.0184",
+      "sp_brut.incendie": "0.4947",
+      "sp_net.incendie": "0.3511",
+      "rt_pa.incendie": "0.0830",
+      "combine.incendie": "0.8252",
+      "frais.incendie": "0.3305",
+      "cession.incendie": "0.7448",
+      "sp_brut.transport": "0.2912",
+      "sp_net.transport": "0.4559",
+      "rt_pa.transport": "0.0102",
+      "combine.transport": "0.5630",
+      "frais.transport": "0.2717",
+      "cession.transport": "0.6888",
+      "sp_brut.sante": "0.9192",
+      "sp_net.sante": "0.9239",
+      "rt_pa.sante": "-0.0952",
+      "combine.sante": "1.0799",
+      "frais.sante": "0.1608",
+      "cession.sante": "0.0366",
+      "part.nv": "0.0977",
+      "part.vie": "0.0699",
+      "part.total": "0.0889",
+      "sp_brut.vie": "1.1599",
+      "sp_brut.global": "0.7636",
+      "roe": "0.2012",
+      "ror": "0.0982",
+      "plac_pt": "1.1505",
+      "taux_is": "0.2929",
+      "rentabilite_brute": "0.2871",
+      "creances_pe": "0.1956",
+      "immo_fp": "0.0740"
+     },
+     "src": {
+      "ACE": [
+       [
         43,
         2
        ],
        [
-        58,
+        78,
+        2
+       ]
+      ],
+      "AI": [
+       [
+        43,
+        2
+       ],
+       [
+        78,
         2
        ]
       ],
@@ -15006,7 +18868,17 @@
         4
        ],
        [
-        58,
+        78,
+        4
+       ]
+      ],
+      "CAV": [
+       [
+        43,
+        5
+       ],
+       [
+        78,
         4
        ]
       ],
@@ -15016,8 +18888,18 @@
         3
        ],
        [
-        58,
+        78,
         3
+       ]
+      ],
+      "CRE": [
+       [
+        43,
+        2
+       ],
+       [
+        78,
+        2
        ]
       ],
       "CS": [
@@ -15026,7 +18908,17 @@
         4
        ],
        [
-        58,
+        78,
+        4
+       ]
+      ],
+      "CSV": [
+       [
+        43,
+        5
+       ],
+       [
+        78,
         4
        ]
       ],
@@ -15036,7 +18928,7 @@
         3
        ],
        [
-        58,
+        78,
         3
        ]
       ],
@@ -15046,7 +18938,7 @@
         2
        ],
        [
-        58,
+        78,
         2
        ]
       ],
@@ -15086,8 +18978,18 @@
         4
        ],
        [
-        58,
+        78,
         4
+       ]
+      ],
+      "IS": [
+       [
+        43,
+        6
+       ],
+       [
+        78,
+        5
        ]
       ],
       "PA": [
@@ -15096,7 +18998,17 @@
         4
        ],
        [
-        58,
+        78,
+        4
+       ]
+      ],
+      "PAV": [
+       [
+        43,
+        5
+       ],
+       [
+        78,
         4
        ]
       ],
@@ -15106,7 +19018,7 @@
         2
        ],
        [
-        58,
+        78,
         2
        ]
       ],
@@ -15116,8 +19028,18 @@
         3
        ],
        [
-        58,
+        78,
         3
+       ]
+      ],
+      "RAI": [
+       [
+        43,
+        6
+       ],
+       [
+        78,
+        5
        ]
       ],
       "RN": [
@@ -15126,7 +19048,7 @@
         3
        ],
        [
-        58,
+        78,
         3
        ]
       ],
@@ -15136,7 +19058,7 @@
         6
        ],
        [
-        58,
+        78,
         5
        ]
       ],
@@ -15146,17 +19068,7 @@
         4
        ],
        [
-        58,
-        4
-       ]
-      ],
-      "RT": [
-       [
-        43,
-        4
-       ],
-       [
-        58,
+        78,
         4
        ]
       ],
@@ -15166,8 +19078,8 @@
         2
        ],
        [
-        58,
-        3
+        78,
+        2
        ]
       ],
       "TREV": [
@@ -15176,661 +19088,320 @@
         4
        ],
        [
-        58,
+        78,
         4
        ]
       ],
       "auto.cag": [
        [
         43,
-        39
+        36
        ]
       ],
       "auto.ced": [
        [
         43,
-        39
+        36
        ]
       ],
       "auto.charges": [
        [
         43,
-        39
+        36
        ]
       ],
       "auto.chc": [
        [
         43,
-        39
+        36
        ]
       ],
       "auto.com": [
        [
         43,
-        39
+        36
        ]
       ],
       "auto.facq": [
        [
         43,
-        39
+        36
        ]
       ],
       "auto.fadm": [
        [
         43,
-        39
+        36
        ]
       ],
       "auto.pa": [
        [
         43,
-        39
+        36
        ]
       ],
       "auto.pe": [
        [
         43,
-        39
+        36
        ]
       ],
       "auto.rt": [
        [
         43,
-        39
+        36
        ]
       ],
       "auto.sf": [
        [
         43,
-        39
+        36
        ]
       ],
       "auto.sr": [
        [
         43,
-        39
+        36
        ]
       ],
       "auto.ss": [
        [
         43,
-        39
+        36
        ]
       ],
       "incendie.cag": [
        [
         43,
-        39
+        36
        ]
       ],
       "incendie.ced": [
        [
         43,
-        39
+        36
        ]
       ],
       "incendie.charges": [
        [
         43,
-        39
+        36
        ]
       ],
       "incendie.chc": [
        [
         43,
-        39
+        36
        ]
       ],
       "incendie.com": [
        [
         43,
-        39
+        36
        ]
       ],
       "incendie.facq": [
        [
         43,
-        39
+        36
        ]
       ],
       "incendie.fadm": [
        [
         43,
-        39
+        36
        ]
       ],
       "incendie.pa": [
        [
         43,
-        39
+        36
        ]
       ],
       "incendie.pe": [
        [
         43,
-        39
+        36
        ]
       ],
       "incendie.rt": [
        [
         43,
-        39
+        36
        ]
       ],
       "incendie.sf": [
        [
         43,
-        39
+        36
        ]
       ],
       "incendie.sr": [
        [
         43,
-        39
+        36
        ]
       ],
       "incendie.ss": [
        [
         43,
-        39
-       ]
-      ],
-      "nv.cag": [
-       [
-        43,
-        39
-       ]
-      ],
-      "nv.ced": [
-       [
-        43,
-        39
-       ]
-      ],
-      "nv.charges": [
-       [
-        43,
-        39
-       ]
-      ],
-      "nv.chc": [
-       [
-        43,
-        39
-       ]
-      ],
-      "nv.com": [
-       [
-        43,
-        39
-       ]
-      ],
-      "nv.facq": [
-       [
-        43,
-        39
-       ]
-      ],
-      "nv.fadm": [
-       [
-        43,
-        39
-       ]
-      ],
-      "nv.pa": [
-       [
-        43,
-        39
-       ]
-      ],
-      "nv.pe": [
-       [
-        43,
-        39
-       ]
-      ],
-      "nv.rt": [
-       [
-        43,
-        39
-       ]
-      ],
-      "nv.sf": [
-       [
-        43,
-        39
-       ]
-      ],
-      "nv.sr": [
-       [
-        43,
-        39
-       ]
-      ],
-      "nv.ss": [
-       [
-        43,
-        39
-       ]
-      ],
-      "rds.cag": [
-       [
-        43,
-        39
-       ]
-      ],
-      "rds.ced": [
-       [
-        43,
-        39
-       ]
-      ],
-      "rds.charges": [
-       [
-        43,
-        39
-       ]
-      ],
-      "rds.chc": [
-       [
-        43,
-        39
-       ]
-      ],
-      "rds.com": [
-       [
-        43,
-        39
-       ]
-      ],
-      "rds.facq": [
-       [
-        43,
-        39
-       ]
-      ],
-      "rds.fadm": [
-       [
-        43,
-        39
-       ]
-      ],
-      "rds.pa": [
-       [
-        43,
-        39
-       ]
-      ],
-      "rds.pe": [
-       [
-        43,
-        39
-       ]
-      ],
-      "rds.rt": [
-       [
-        43,
-        39
-       ]
-      ],
-      "rds.sf": [
-       [
-        43,
-        39
-       ]
-      ],
-      "rds.sr": [
-       [
-        43,
-        39
-       ]
-      ],
-      "rds.ss": [
-       [
-        43,
-        39
+        36
        ]
       ],
       "sante.cag": [
        [
         43,
-        39
+        36
        ]
       ],
       "sante.ced": [
        [
         43,
-        39
+        36
        ]
       ],
       "sante.charges": [
        [
         43,
-        39
+        36
        ]
       ],
       "sante.chc": [
        [
         43,
-        39
+        36
        ]
       ],
       "sante.com": [
        [
         43,
-        39
+        36
        ]
       ],
       "sante.facq": [
        [
         43,
-        39
+        36
        ]
       ],
       "sante.fadm": [
        [
         43,
-        39
+        36
        ]
       ],
       "sante.pa": [
        [
         43,
-        39
+        36
        ]
       ],
       "sante.pe": [
        [
         43,
-        39
+        36
        ]
       ],
       "sante.rt": [
        [
         43,
-        39
+        36
        ]
       ],
       "sante.sf": [
        [
         43,
-        39
+        36
        ]
       ],
       "sante.sr": [
        [
         43,
-        39
+        36
        ]
       ],
       "sante.ss": [
        [
         43,
-        39
+        36
        ]
       ],
       "transport.cag": [
        [
         43,
-        39
+        36
        ]
       ],
       "transport.ced": [
        [
         43,
-        39
+        36
        ]
       ],
       "transport.charges": [
        [
         43,
-        39
+        36
        ]
       ],
       "transport.chc": [
        [
         43,
-        39
+        36
        ]
       ],
       "transport.com": [
        [
         43,
-        39
+        36
        ]
       ],
       "transport.facq": [
        [
         43,
-        39
+        36
        ]
       ],
       "transport.fadm": [
        [
         43,
-        39
+        36
        ]
       ],
       "transport.pa": [
        [
         43,
-        39
+        36
        ]
       ],
       "transport.pe": [
        [
         43,
-        39
+        36
        ]
       ],
       "transport.rt": [
        [
         43,
-        39
+        36
        ]
       ],
       "transport.sf": [
        [
         43,
-        39
+        36
        ]
       ],
       "transport.sr": [
        [
         43,
-        39
+        36
        ]
       ],
       "transport.ss": [
        [
         43,
-        39
-       ]
-      ]
-     }
-    }
-   }
-  },
-  {
-   "id": "g-gat",
-   "type": "groupe",
-   "categorie": "groupe",
-   "nom": "Groupe GAT (GAT + GAT Vie)",
-   "nom_ar": "مجمع GAT (GAT + GAT حياة)",
-   "membres": [
-    10,
-    19
-   ],
-   "couleur": {
-    "logo": "#771469",
-    "sombre": "#DA26C1",
-    "clair": "#771469",
-    "methode": "logo",
-    "secondaire": {
-     "logo": "#E51B13",
-     "sombre": "#ED2C25",
-     "clair": "#E51B13"
-    }
-   },
-   "annees": {
-    "2023": {
-     "v": {
-      "EFF": "237",
-      "EFF_1": "243",
-      "F.nv": "256321004",
-      "F.total": "319677172",
-      "F.vie": "63356168"
-     },
-     "ratios": {
-      "part.nv": "0.1036",
-      "part.vie": "0.0663",
-      "part.total": "0.0932",
-      "effectifs": "237.0000",
-      "effectifs.croissance": "-0.0247"
-     },
-     "src": {
-      "EFF": [
-       [
-        8,
-        43
-       ],
-       [
-        8,
-        43
-       ]
-      ],
-      "F.nv": [
-       [
-        7,
-        79
-       ],
-       [
-        7,
-        79
-       ]
-      ],
-      "F.total": [
-       [
-        7,
-        79
-       ],
-       [
-        7,
-        79
-       ]
-      ],
-      "F.vie": [
-       [
-        7,
-        79
-       ],
-       [
-        7,
-        79
-       ]
-      ]
-     }
-    },
-    "2024": {
-     "v": {
-      "EFF": "243",
-      "EFF_1": "237",
-      "F.nv": "253998259",
-      "F.total": "329315538",
-      "F.vie": "75317279"
-     },
-     "ratios": {
-      "part.nv": "0.0956",
-      "part.vie": "0.0656",
-      "part.total": "0.0866",
-      "effectifs": "243.0000",
-      "effectifs.croissance": "0.0253"
-     },
-     "src": {
-      "EFF": [
-       [
-        11,
-        41
-       ],
-       [
-        11,
-        41
-       ]
-      ],
-      "F.nv": [
-       [
-        10,
-        82
-       ],
-       [
-        10,
-        82
-       ]
-      ],
-      "F.total": [
-       [
-        10,
-        82
-       ],
-       [
-        10,
-        82
-       ]
-      ],
-      "F.vie": [
-       [
-        10,
-        82
-       ],
-       [
-        10,
-        82
-       ]
-      ]
-     }
-    },
-    "2025": {
-     "v": {
-      "EFF_1": "243",
-      "F.nv": "282010757",
-      "F.total": "375457598",
-      "F.vie": "93446841"
-     },
-     "ratios": {
-      "part.nv": "0.0977",
-      "part.vie": "0.0699",
-      "part.total": "0.0889"
-     },
-     "src": {
-      "F.nv": [
-       [
-        13,
-        82
-       ],
-       [
-        13,
-        82
-       ]
-      ],
-      "F.total": [
-       [
-        13,
-        82
-       ],
-       [
-        13,
-        82
-       ]
-      ],
-      "F.vie": [
-       [
-        13,
-        82
-       ],
-       [
-        13,
-        82
+        36
        ]
       ]
      }
@@ -15861,20 +19432,154 @@
    "annees": {
     "2023": {
      "v": {
+      "ACE": "2564768.567",
+      "AI": "6195254.786",
+      "CA": "250469798.236",
+      "CAV": "90815718.236",
+      "CA_1": "246860157.497",
+      "CP": "206169306.210",
+      "CP_1": "193066757.838",
+      "CRE": "62243424.367",
+      "CS": "224157900.518",
+      "CSV": "71382095.518",
+      "DCT": "64393068.741",
+      "DISP": "18292318.110",
       "EFF": "210",
       "EFF_1": "219",
       "F.nv": "157194840",
       "F.total": "248010558",
-      "F.vie": "90815718"
+      "F.vie": "90815718",
+      "FG": "47072112.237",
+      "IS": "4767906.437",
+      "PA": "248515821.236",
+      "PAV": "90815718.236",
+      "PLAC": "640817690.708",
+      "PLAC_1": "585224569.334",
+      "PM": "282998286.055",
+      "PT": "544627994.309",
+      "RAI": "24727350.139",
+      "RN": "18844884.013",
+      "RNT": "-1552805.311",
+      "RN_1": "20503146.206",
+      "RPLAC": "21626057.449",
+      "RT": "16348846.208",
+      "RTV": "8963454.208",
+      "TA": "859182265.853",
+      "TREV": "296116093.571"
      },
      "ratios": {
       "part.nv": "0.0635",
       "part.vie": "0.0951",
       "part.total": "0.0723",
+      "sp_brut.vie": "0.7860",
+      "sp_brut.global": "0.9020",
+      "croissance": "0.0146",
+      "roe": "0.0859",
+      "ror": "0.0758",
+      "rendement_plac": "0.0353",
+      "plac_pt": "1.1766",
+      "taux_is": "0.1928",
+      "rentabilite_brute": "0.1128",
+      "rt_pa.global": "0.0658",
+      "creances_pe": "0.2485",
+      "immo_fp": "0.0389",
       "effectifs": "210.0000",
-      "effectifs.croissance": "-0.0411"
+      "effectifs.croissance": "-0.0411",
+      "primes_par_salarie": "1192713.3249"
      },
      "src": {
+      "ACE": [
+       [
+        56,
+        2
+       ],
+       [
+        71,
+        2
+       ]
+      ],
+      "AI": [
+       [
+        56,
+        2
+       ],
+       [
+        71,
+        2
+       ]
+      ],
+      "CA": [
+       [
+        56,
+        4
+       ],
+       [
+        71,
+        4
+       ]
+      ],
+      "CAV": [
+       [
+        71,
+        4
+       ]
+      ],
+      "CP": [
+       [
+        56,
+        3
+       ],
+       [
+        71,
+        3
+       ]
+      ],
+      "CRE": [
+       [
+        56,
+        2
+       ],
+       [
+        71,
+        2
+       ]
+      ],
+      "CS": [
+       [
+        56,
+        4
+       ],
+       [
+        71,
+        4
+       ]
+      ],
+      "CSV": [
+       [
+        71,
+        4
+       ]
+      ],
+      "DCT": [
+       [
+        56,
+        3
+       ],
+       [
+        71,
+        3
+       ]
+      ],
+      "DISP": [
+       [
+        56,
+        2
+       ],
+       [
+        71,
+        2
+       ]
+      ],
       "EFF": [
        [
         8,
@@ -15913,24 +19618,296 @@
        [
         7,
         79
+       ]
+      ],
+      "FG": [
+       [
+        56,
+        4
+       ],
+       [
+        71,
+        4
+       ]
+      ],
+      "IS": [
+       [
+        56,
+        5
+       ],
+       [
+        71,
+        5
+       ]
+      ],
+      "PA": [
+       [
+        56,
+        4
+       ],
+       [
+        71,
+        4
+       ]
+      ],
+      "PAV": [
+       [
+        71,
+        4
+       ]
+      ],
+      "PLAC": [
+       [
+        56,
+        2
+       ],
+       [
+        71,
+        2
+       ]
+      ],
+      "PM": [
+       [
+        71,
+        null
+       ]
+      ],
+      "PT": [
+       [
+        56,
+        3
+       ],
+       [
+        71,
+        3
+       ]
+      ],
+      "RAI": [
+       [
+        56,
+        5
+       ],
+       [
+        71,
+        5
+       ]
+      ],
+      "RN": [
+       [
+        56,
+        3
+       ],
+       [
+        71,
+        3
+       ]
+      ],
+      "RNT": [
+       [
+        56,
+        5
+       ],
+       [
+        71,
+        5
+       ]
+      ],
+      "RPLAC": [
+       [
+        56,
+        4
+       ],
+       [
+        71,
+        4
+       ]
+      ],
+      "RT": [
+       [
+        56,
+        4
+       ],
+       [
+        71,
+        4
+       ]
+      ],
+      "RTV": [
+       [
+        71,
+        4
+       ]
+      ],
+      "TA": [
+       [
+        56,
+        2
+       ],
+       [
+        71,
+        2
+       ]
+      ],
+      "TREV": [
+       [
+        56,
+        4
+       ],
+       [
+        71,
+        4
        ]
       ]
      }
     },
     "2024": {
      "v": {
+      "ACE": "2889817.130",
+      "AI": "5219527.222",
+      "CA": "266030297.500",
+      "CAV": "92326570.904",
+      "CA_1": "250469798.236",
+      "CP": "215370907.371",
+      "CP_1": "206169306.210",
+      "CRE": "58443543.989",
+      "CS": "148571359.040",
+      "CSV": "81176316.123",
+      "DCT": "71361135.648",
+      "DISP": "14707339.505",
       "EFF": "199",
       "EFF_1": "210",
       "F.total": "262156854",
-      "F.vie": "92326571"
+      "F.vie": "92326571",
+      "FG": "50052562.579",
+      "IS": "5882618.375",
+      "PA": "265354052.955",
+      "PAV": "92326570.904",
+      "PLAC": "742312669.548",
+      "PLAC_1": "640817690.708",
+      "PM": "327857591.613",
+      "PT": "554462001.203",
+      "RAI": "26066888.441",
+      "RN": "18984852.655",
+      "RNT": "-5900668.206",
+      "RN_1": "18844884.013",
+      "RPLAC": "29688251.796",
+      "RT": "21724539.129",
+      "RTV": "10437895.208",
+      "TA": "907468736.908",
+      "TREV": "322281373.990"
      },
      "ratios": {
       "part.vie": "0.0804",
       "part.total": "0.0689",
+      "sp_brut.vie": "0.8792",
+      "sp_brut.global": "0.5599",
+      "croissance": "0.0621",
+      "roe": "0.0827",
+      "ror": "0.0715",
+      "rendement_plac": "0.0429",
+      "plac_pt": "1.3388",
+      "taux_is": "0.2257",
+      "rentabilite_brute": "0.1135",
+      "rt_pa.global": "0.0819",
+      "creances_pe": "0.2197",
+      "immo_fp": "0.0346",
       "effectifs": "199.0000",
-      "effectifs.croissance": "-0.0524"
+      "effectifs.croissance": "-0.0524",
+      "primes_par_salarie": "1336835.6658"
      },
      "src": {
+      "ACE": [
+       [
+        57,
+        2
+       ],
+       [
+        72,
+        2
+       ]
+      ],
+      "AI": [
+       [
+        57,
+        2
+       ],
+       [
+        72,
+        2
+       ]
+      ],
+      "CA": [
+       [
+        57,
+        4
+       ],
+       [
+        72,
+        4
+       ]
+      ],
+      "CAV": [
+       [
+        72,
+        4
+       ]
+      ],
+      "CP": [
+       [
+        57,
+        3
+       ],
+       [
+        72,
+        3
+       ]
+      ],
+      "CRE": [
+       [
+        57,
+        2
+       ],
+       [
+        72,
+        2
+       ]
+      ],
+      "CS": [
+       [
+        57,
+        4
+       ],
+       [
+        72,
+        4
+       ]
+      ],
+      "CSV": [
+       [
+        72,
+        4
+       ]
+      ],
+      "DCT": [
+       [
+        57,
+        3
+       ],
+       [
+        72,
+        3
+       ]
+      ],
+      "DISP": [
+       [
+        57,
+        2
+       ],
+       [
+        72,
+        2
+       ]
+      ],
       "EFF": [
        [
         11,
@@ -15956,22 +19933,292 @@
         10,
         82
        ]
+      ],
+      "FG": [
+       [
+        57,
+        4
+       ],
+       [
+        72,
+        4
+       ]
+      ],
+      "IS": [
+       [
+        57,
+        5
+       ],
+       [
+        72,
+        5
+       ]
+      ],
+      "PA": [
+       [
+        57,
+        4
+       ],
+       [
+        72,
+        4
+       ]
+      ],
+      "PAV": [
+       [
+        72,
+        4
+       ]
+      ],
+      "PLAC": [
+       [
+        57,
+        2
+       ],
+       [
+        72,
+        2
+       ]
+      ],
+      "PM": [
+       [
+        72,
+        null
+       ]
+      ],
+      "PT": [
+       [
+        57,
+        3
+       ],
+       [
+        72,
+        3
+       ]
+      ],
+      "RAI": [
+       [
+        57,
+        5
+       ],
+       [
+        72,
+        5
+       ]
+      ],
+      "RN": [
+       [
+        57,
+        3
+       ],
+       [
+        72,
+        3
+       ]
+      ],
+      "RNT": [
+       [
+        57,
+        5
+       ],
+       [
+        72,
+        5
+       ]
+      ],
+      "RPLAC": [
+       [
+        57,
+        4
+       ],
+       [
+        72,
+        4
+       ]
+      ],
+      "RT": [
+       [
+        57,
+        4
+       ],
+       [
+        72,
+        4
+       ]
+      ],
+      "RTV": [
+       [
+        72,
+        4
+       ]
+      ],
+      "TA": [
+       [
+        57,
+        2
+       ],
+       [
+        72,
+        2
+       ]
+      ],
+      "TREV": [
+       [
+        57,
+        4
+       ],
+       [
+        72,
+        4
+       ]
       ]
      }
     },
     "2025": {
      "v": {
+      "ACE": "3330265.924",
+      "AI": "4619771.525",
+      "CA": "292235782.876",
+      "CAV": "101619682.155",
+      "CA_1": "266030297.500",
+      "CP": "223079339.083",
+      "CP_1": "215370907.371",
+      "CRE": "69327765.365",
+      "CS": "177628176.578",
+      "CSV": "90863977.823",
+      "DCT": "85888432.746",
+      "DISP": "21503334.873",
       "EFF_1": "199",
       "F.nv": "187867546",
       "F.total": "289487228",
-      "F.vie": "101619682"
+      "F.vie": "101619682",
+      "FG": "70549819.629",
+      "IS": "8300493.486",
+      "PA": "285832353.712",
+      "PAV": "101619682.155",
+      "PLAC": "819740487.415",
+      "PLAC_1": "742312669.548",
+      "PT": "549896698.250",
+      "RAI": "33885090.152",
+      "RN": "23872619.861",
+      "RNT": "-14703687.838",
+      "RN_1": "18984852.655",
+      "RPLAC": "35498483.419",
+      "RT": "21281763.340",
+      "RTV": "11540434.526",
+      "TA": "997067674.002",
+      "TREV": "372254754.894"
      },
      "ratios": {
       "part.nv": "0.0651",
       "part.vie": "0.0760",
-      "part.total": "0.0685"
+      "part.total": "0.0685",
+      "sp_brut.vie": "0.8942",
+      "sp_brut.global": "0.6214",
+      "croissance": "0.0985",
+      "roe": "0.0992",
+      "ror": "0.0835",
+      "rendement_plac": "0.0455",
+      "plac_pt": "1.4907",
+      "taux_is": "0.2450",
+      "rentabilite_brute": "0.1408",
+      "rt_pa.global": "0.0745",
+      "creances_pe": "0.2372",
+      "immo_fp": "0.0322"
      },
      "src": {
+      "ACE": [
+       [
+        58,
+        2
+       ],
+       [
+        73,
+        2
+       ]
+      ],
+      "AI": [
+       [
+        58,
+        2
+       ],
+       [
+        73,
+        2
+       ]
+      ],
+      "CA": [
+       [
+        58,
+        4
+       ],
+       [
+        73,
+        4
+       ]
+      ],
+      "CAV": [
+       [
+        73,
+        4
+       ]
+      ],
+      "CP": [
+       [
+        58,
+        3
+       ],
+       [
+        73,
+        3
+       ]
+      ],
+      "CRE": [
+       [
+        58,
+        2
+       ],
+       [
+        73,
+        2
+       ]
+      ],
+      "CS": [
+       [
+        58,
+        4
+       ],
+       [
+        73,
+        4
+       ]
+      ],
+      "CSV": [
+       [
+        73,
+        4
+       ]
+      ],
+      "DCT": [
+       [
+        58,
+        3
+       ],
+       [
+        73,
+        3
+       ]
+      ],
+      "DISP": [
+       [
+        58,
+        2
+       ],
+       [
+        73,
+        2
+       ]
+      ],
       "F.nv": [
        [
         13,
@@ -16000,6 +20247,138 @@
        [
         13,
         82
+       ]
+      ],
+      "FG": [
+       [
+        58,
+        4
+       ],
+       [
+        73,
+        4
+       ]
+      ],
+      "IS": [
+       [
+        58,
+        5
+       ],
+       [
+        73,
+        5
+       ]
+      ],
+      "PA": [
+       [
+        58,
+        4
+       ],
+       [
+        73,
+        4
+       ]
+      ],
+      "PAV": [
+       [
+        73,
+        4
+       ]
+      ],
+      "PLAC": [
+       [
+        58,
+        2
+       ],
+       [
+        73,
+        2
+       ]
+      ],
+      "PT": [
+       [
+        58,
+        3
+       ],
+       [
+        73,
+        3
+       ]
+      ],
+      "RAI": [
+       [
+        58,
+        5
+       ],
+       [
+        73,
+        5
+       ]
+      ],
+      "RN": [
+       [
+        58,
+        3
+       ],
+       [
+        73,
+        3
+       ]
+      ],
+      "RNT": [
+       [
+        58,
+        5
+       ],
+       [
+        73,
+        5
+       ]
+      ],
+      "RPLAC": [
+       [
+        58,
+        4
+       ],
+       [
+        73,
+        4
+       ]
+      ],
+      "RT": [
+       [
+        58,
+        4
+       ],
+       [
+        73,
+        4
+       ]
+      ],
+      "RTV": [
+       [
+        73,
+        4
+       ]
+      ],
+      "TA": [
+       [
+        58,
+        2
+       ],
+       [
+        73,
+        2
+       ]
+      ],
+      "TREV": [
+       [
+        58,
+        4
+       ],
+       [
+        73,
+        4
        ]
       ]
      }
@@ -18025,469 +22404,469 @@
       ],
       "auto.cag": [
        [
-        46,
+        51,
         34
        ]
       ],
       "auto.ced": [
        [
-        46,
+        51,
         34
        ]
       ],
       "auto.charges": [
        [
-        46,
+        51,
         34
        ]
       ],
       "auto.chc": [
        [
-        46,
+        51,
         34
        ]
       ],
       "auto.com": [
        [
-        46,
+        51,
         34
        ]
       ],
       "auto.facq": [
        [
-        46,
+        51,
         34
        ]
       ],
       "auto.fadm": [
        [
-        46,
+        51,
         34
        ]
       ],
       "auto.pa": [
        [
-        46,
+        51,
         34
        ]
       ],
       "auto.pe": [
        [
-        46,
+        51,
         34
        ]
       ],
       "auto.rt": [
        [
-        46,
+        51,
         34
        ]
       ],
       "auto.sf": [
        [
-        46,
+        51,
         34
        ]
       ],
       "auto.sr": [
        [
-        46,
+        51,
         34
        ]
       ],
       "auto.ss": [
        [
-        46,
+        51,
         34
        ]
       ],
       "incendie.cag": [
        [
-        46,
+        51,
         34
        ]
       ],
       "incendie.ced": [
        [
-        46,
+        51,
         34
        ]
       ],
       "incendie.charges": [
        [
-        46,
+        51,
         34
        ]
       ],
       "incendie.chc": [
        [
-        46,
+        51,
         34
        ]
       ],
       "incendie.com": [
        [
-        46,
+        51,
         34
        ]
       ],
       "incendie.facq": [
        [
-        46,
+        51,
         34
        ]
       ],
       "incendie.fadm": [
        [
-        46,
+        51,
         34
        ]
       ],
       "incendie.pa": [
        [
-        46,
+        51,
         34
        ]
       ],
       "incendie.pe": [
        [
-        46,
+        51,
         34
        ]
       ],
       "incendie.rt": [
        [
-        46,
+        51,
         34
        ]
       ],
       "incendie.sf": [
        [
-        46,
+        51,
         34
        ]
       ],
       "incendie.sr": [
        [
-        46,
+        51,
         34
        ]
       ],
       "incendie.ss": [
        [
-        46,
+        51,
         34
        ]
       ],
       "nv.cag": [
        [
-        46,
+        51,
         34
        ]
       ],
       "nv.ced": [
        [
-        46,
+        51,
         34
        ]
       ],
       "nv.charges": [
        [
-        46,
+        51,
         34
        ]
       ],
       "nv.chc": [
        [
-        46,
+        51,
         34
        ]
       ],
       "nv.com": [
        [
-        46,
+        51,
         34
        ]
       ],
       "nv.facq": [
        [
-        46,
+        51,
         34
        ]
       ],
       "nv.fadm": [
        [
-        46,
+        51,
         34
        ]
       ],
       "nv.pa": [
        [
-        46,
+        51,
         34
        ]
       ],
       "nv.pe": [
        [
-        46,
+        51,
         34
        ]
       ],
       "nv.rt": [
        [
-        46,
+        51,
         34
        ]
       ],
       "nv.sf": [
        [
-        46,
+        51,
         34
        ]
       ],
       "nv.sr": [
        [
-        46,
+        51,
         34
        ]
       ],
       "nv.ss": [
        [
-        46,
+        51,
         34
        ]
       ],
       "rds.cag": [
        [
-        46,
+        51,
         34
        ]
       ],
       "rds.ced": [
        [
-        46,
+        51,
         34
        ]
       ],
       "rds.charges": [
        [
-        46,
+        51,
         34
        ]
       ],
       "rds.chc": [
        [
-        46,
+        51,
         34
        ]
       ],
       "rds.com": [
        [
-        46,
+        51,
         34
        ]
       ],
       "rds.facq": [
        [
-        46,
+        51,
         34
        ]
       ],
       "rds.fadm": [
        [
-        46,
+        51,
         34
        ]
       ],
       "rds.pa": [
        [
-        46,
+        51,
         34
        ]
       ],
       "rds.pe": [
        [
-        46,
+        51,
         34
        ]
       ],
       "rds.rt": [
        [
-        46,
+        51,
         34
        ]
       ],
       "rds.sf": [
        [
-        46,
+        51,
         34
        ]
       ],
       "rds.sr": [
        [
-        46,
+        51,
         34
        ]
       ],
       "rds.ss": [
        [
-        46,
+        51,
         34
        ]
       ],
       "sante.cag": [
        [
-        46,
+        51,
         34
        ]
       ],
       "sante.ced": [
        [
-        46,
+        51,
         34
        ]
       ],
       "sante.charges": [
        [
-        46,
+        51,
         34
        ]
       ],
       "sante.chc": [
        [
-        46,
+        51,
         34
        ]
       ],
       "sante.com": [
        [
-        46,
+        51,
         34
        ]
       ],
       "sante.facq": [
        [
-        46,
+        51,
         34
        ]
       ],
       "sante.fadm": [
        [
-        46,
+        51,
         34
        ]
       ],
       "sante.pa": [
        [
-        46,
+        51,
         34
        ]
       ],
       "sante.pe": [
        [
-        46,
+        51,
         34
        ]
       ],
       "sante.rt": [
        [
-        46,
+        51,
         34
        ]
       ],
       "sante.sf": [
        [
-        46,
+        51,
         34
        ]
       ],
       "sante.sr": [
        [
-        46,
+        51,
         34
        ]
       ],
       "sante.ss": [
        [
-        46,
+        51,
         34
        ]
       ],
       "transport.cag": [
        [
-        46,
+        51,
         34
        ]
       ],
       "transport.ced": [
        [
-        46,
+        51,
         34
        ]
       ],
       "transport.charges": [
        [
-        46,
+        51,
         34
        ]
       ],
       "transport.chc": [
        [
-        46,
+        51,
         34
        ]
       ],
       "transport.com": [
        [
-        46,
+        51,
         34
        ]
       ],
       "transport.facq": [
        [
-        46,
+        51,
         34
        ]
       ],
       "transport.fadm": [
        [
-        46,
+        51,
         34
        ]
       ],
       "transport.pa": [
        [
-        46,
+        51,
         34
        ]
       ],
       "transport.pe": [
        [
-        46,
+        51,
         34
        ]
       ],
       "transport.rt": [
        [
-        46,
+        51,
         34
        ]
       ],
       "transport.sf": [
        [
-        46,
+        51,
         34
        ]
       ],
       "transport.sr": [
        [
-        46,
+        51,
         34
        ]
       ],
       "transport.ss": [
        [
-        46,
+        51,
         34
        ]
       ]
@@ -18532,61 +22911,61 @@
      "src": {
       "AI": [
        [
-        47,
+        52,
         2
        ],
        [
-        66,
+        81,
         2
        ]
       ],
       "CA": [
        [
-        47,
+        52,
         4
        ],
        [
-        66,
+        81,
         4
        ]
       ],
       "CP": [
        [
-        47,
+        52,
         3
        ],
        [
-        66,
+        81,
         3
        ]
       ],
       "CS": [
        [
-        47,
+        52,
         4
        ],
        [
-        66,
+        81,
         4
        ]
       ],
       "DCT": [
        [
-        47,
+        52,
         3
        ],
        [
-        66,
+        81,
         3
        ]
       ],
       "DISP": [
        [
-        47,
+        52,
         2
        ],
        [
-        66,
+        81,
         2
        ]
       ],
@@ -18632,101 +23011,101 @@
       ],
       "FG": [
        [
-        47,
+        52,
         4
        ],
        [
-        66,
+        81,
         4
        ]
       ],
       "PA": [
        [
-        47,
+        52,
         4
        ],
        [
-        66,
+        81,
         4
        ]
       ],
       "PLAC": [
        [
-        47,
+        52,
         2
        ],
        [
-        66,
+        81,
         2
        ]
       ],
       "PT": [
        [
-        47,
+        52,
         3
        ],
        [
-        66,
+        81,
         3
        ]
       ],
       "RN": [
        [
-        47,
+        52,
         3
        ],
        [
-        66,
+        81,
         3
        ]
       ],
       "RNT": [
        [
-        47,
+        52,
         6
        ],
        [
-        66,
+        81,
         5
        ]
       ],
       "RPLAC": [
        [
-        47,
+        52,
         4
        ],
        [
-        66,
+        81,
         4
        ]
       ],
       "RT": [
        [
-        47,
+        52,
         4
        ],
        [
-        66,
+        81,
         4
        ]
       ],
       "TA": [
        [
-        47,
+        52,
         2
        ],
        [
-        66,
+        81,
         2
        ]
       ],
       "TREV": [
        [
-        47,
+        52,
         4
        ],
        [
-        66,
+        81,
         4
        ]
       ]
@@ -18774,61 +23153,61 @@
      "src": {
       "AI": [
        [
-        48,
+        53,
         2
        ],
        [
-        67,
+        82,
         2
        ]
       ],
       "CA": [
        [
-        48,
+        53,
         4
        ],
        [
-        67,
+        82,
         4
        ]
       ],
       "CP": [
        [
-        48,
+        53,
         3
        ],
        [
-        67,
+        82,
         3
        ]
       ],
       "CS": [
        [
-        48,
+        53,
         4
        ],
        [
-        67,
+        82,
         4
        ]
       ],
       "DCT": [
        [
-        48,
+        53,
         3
        ],
        [
-        67,
+        82,
         3
        ]
       ],
       "DISP": [
        [
-        48,
+        53,
         2
        ],
        [
-        67,
+        82,
         2
        ]
       ],
@@ -18864,101 +23243,101 @@
       ],
       "FG": [
        [
-        48,
+        53,
         4
        ],
        [
-        67,
+        82,
         4
        ]
       ],
       "PA": [
        [
-        48,
+        53,
         4
        ],
        [
-        67,
+        82,
         4
        ]
       ],
       "PLAC": [
        [
-        48,
+        53,
         2
        ],
        [
-        67,
+        82,
         2
        ]
       ],
       "PT": [
        [
-        48,
+        53,
         3
        ],
        [
-        67,
+        82,
         3
        ]
       ],
       "RN": [
        [
-        48,
+        53,
         3
        ],
        [
-        67,
+        82,
         3
        ]
       ],
       "RNT": [
        [
-        48,
+        53,
         6
        ],
        [
-        67,
+        82,
         5
        ]
       ],
       "RPLAC": [
        [
-        48,
+        53,
         4
        ],
        [
-        67,
+        82,
         4
        ]
       ],
       "RT": [
        [
-        48,
+        53,
         4
        ],
        [
-        67,
+        82,
         4
        ]
       ],
       "TA": [
        [
-        48,
+        53,
         2
        ],
        [
-        67,
+        82,
         2
        ]
       ],
       "TREV": [
        [
-        48,
+        53,
         4
        ],
        [
-        67,
+        82,
         4
        ]
       ]

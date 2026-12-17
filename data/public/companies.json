@@ -252,6 +252,7 @@
   "logo_verifie_le": "2026-12-07",
   "sources": [
    "cga_stats",
+   "cmf_etats",
    "cmf_indic_trim"
   ]
  },
@@ -273,7 +274,8 @@
   "logo_url": "https://www.ftusanet.org/wp-content/uploads/2015/09/Logo-Carte-Vie.jpg",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  },
  {
@@ -359,7 +361,8 @@
   "logo_url": "https://www.gat.com.tn/_next/static/media/gat-logo.0nox-vdyisnj4.png",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  },
  {
