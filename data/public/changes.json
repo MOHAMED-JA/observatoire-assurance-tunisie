@@ -2063,7 +2063,7 @@
    "annee": 2022,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_efd311222.pdf",
    "date": "2023-06-08",
-   "date_collecte": "2026-12-12T18:12:47Z",
+   "date_collecte": "2026-12-17T22:38:57Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -2089,6 +2089,16 @@
   },
   {
    "type": "etats",
+   "company_id": 23,
+   "annee": 2022,
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/al_amena_takaful_efd311222.pdf",
+   "date": "2023-05-16",
+   "date_collecte": "2026-12-17T22:39:24Z",
+   "source_id": "cmf_etats",
+   "lu": true
+  },
+  {
+   "type": "etats",
    "company_id": 16,
    "annee": 2022,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attijari_assurance_efd311222.pdf",
@@ -2096,16 +2106,6 @@
    "date_collecte": "2026-12-17T21:05:37Z",
    "source_id": "cmf_etats",
    "lu": true
-  },
-  {
-   "type": "etats",
-   "company_id": 23,
-   "annee": 2022,
-   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/al_amena_takaful_efd311222.pdf",
-   "date": "2023-05-16",
-   "date_collecte": "2026-12-17T16:00:22Z",
-   "source_id": "cmf_etats",
-   "lu": false
   },
   {
    "type": "etats",
@@ -2270,7 +2270,7 @@
    "annee": 2022,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efd311222.pdf",
    "date": "2023-04-17",
-   "date_collecte": "2026-12-12T18:13:47Z",
+   "date_collecte": "2026-12-17T22:39:26Z",
    "source_id": "cmf_etats",
    "lu": true
   },
@@ -2619,7 +2619,7 @@
    "annee": 2021,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efd311221.pdf",
    "date": "2022-06-06",
-   "date_collecte": "2026-12-12T18:14:30Z",
+   "date_collecte": "2026-12-17T22:39:54Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -2655,21 +2655,21 @@
   },
   {
    "type": "etats",
-   "company_id": 16,
+   "company_id": 3,
    "annee": 2021,
-   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attijari_assurance_efd311221.pdf",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efd311221.pdf",
    "date": "2022-05-18",
-   "date_collecte": "2026-12-17T21:05:42Z",
+   "date_collecte": "2026-12-17T22:39:56Z",
    "source_id": "cmf_etats",
    "lu": true
   },
   {
    "type": "etats",
-   "company_id": 3,
+   "company_id": 16,
    "annee": 2021,
-   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efd311221.pdf",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attijari_assurance_efd311221.pdf",
    "date": "2022-05-18",
-   "date_collecte": "2026-12-12T18:14:52Z",
+   "date_collecte": "2026-12-17T21:05:42Z",
    "source_id": "cmf_etats",
    "lu": true
   },
@@ -3180,7 +3180,7 @@
    "annee": 2020,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efd311220.pdf",
    "date": "2021-07-16",
-   "date_collecte": "2026-12-12T18:16:54Z",
+   "date_collecte": "2026-12-17T22:40:21Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -3200,7 +3200,7 @@
    "annee": 2020,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_ef31-12-2020.pdf",
    "date": "2021-05-24",
-   "date_collecte": "2026-12-12T18:16:56Z",
+   "date_collecte": "2026-12-17T22:40:26Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -3210,7 +3210,17 @@
    "annee": 2020,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/astree_ef31-12-2020.pdf",
    "date": "2021-05-21",
-   "date_collecte": "2026-12-12T18:17:08Z",
+   "date_collecte": "2026-12-17T22:40:33Z",
+   "source_id": "cmf_etats",
+   "lu": true
+  },
+  {
+   "type": "etats",
+   "company_id": 23,
+   "annee": 2020,
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/alamana_takaful_efd31122020.pdf",
+   "date": "2021-05-11",
+   "date_collecte": "2026-12-17T22:40:43Z",
    "source_id": "cmf_etats",
    "lu": true
   },
@@ -3220,7 +3230,7 @@
    "annee": 2020,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/uib_assurances_ef31-12_-2020.pdf",
    "date": "2021-05-05",
-   "date_collecte": "2026-12-12T18:17:26Z",
+   "date_collecte": "2026-12-17T22:41:03Z",
    "source_id": "cmf_etats",
    "lu": true
   },
@@ -3230,7 +3240,7 @@
    "annee": 2020,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/maghrebia_vie_ef31-12-2020.pdf",
    "date": "2021-05-05",
-   "date_collecte": "2026-12-12T18:17:18Z",
+   "date_collecte": "2026-12-17T22:40:53Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -3302,7 +3312,7 @@
    "annee": 2020,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efd_31-12-2020_annule_et_remplace.pdf",
    "date": "2021-04-21",
-   "date_collecte": "2026-12-12T18:17:48Z",
+   "date_collecte": "2026-12-17T22:41:13Z",
    "source_id": "cmf_etats",
    "lu": true
   },
@@ -3323,7 +3333,7 @@
    "annee": 2020,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/zitouna_takaful_ef31-12-2020.pdf",
    "date": "2021-04-20",
-   "date_collecte": "2026-12-12T18:17:59Z",
+   "date_collecte": "2026-12-17T22:41:25Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -3385,7 +3395,7 @@
    "annee": 2020,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_ef31-12-2020.pdf",
    "date": "2021-03-22",
-   "date_collecte": "2026-12-12T18:18:20Z",
+   "date_collecte": "2026-12-17T22:41:39Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -3395,7 +3405,7 @@
    "annee": 2019,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ef_attakafulia31-12-2019.pdf",
    "date": "2021-03-02",
-   "date_collecte": "2026-12-12T18:18:28Z",
+   "date_collecte": "2026-12-17T22:41:43Z",
    "source_id": "cmf_etats",
    "lu": true
   },
@@ -3460,7 +3470,7 @@
    "annee": 2019,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efd311219.pdf",
    "date": "2020-12-04",
-   "date_collecte": "2026-12-12T18:18:58Z",
+   "date_collecte": "2026-12-17T22:42:09Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -3608,7 +3618,7 @@
    "annee": 2019,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_efd311219.pdf",
    "date": "2020-07-01",
-   "date_collecte": "2026-12-12T18:19:50Z",
+   "date_collecte": "2026-12-17T22:42:41Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -3644,11 +3654,21 @@
   },
   {
    "type": "etats",
+   "company_id": 23,
+   "annee": 2019,
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/el_amena_takaful_ef2019.pdf",
+   "date": "2020-05-29",
+   "date_collecte": "2026-12-17T22:42:43Z",
+   "source_id": "cmf_etats",
+   "lu": false
+  },
+  {
+   "type": "etats",
    "company_id": 11,
    "annee": 2019,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/comar_ef2019.pdf",
    "date": "2020-05-15",
-   "date_collecte": "2026-12-12T18:20:12Z",
+   "date_collecte": "2026-12-17T22:42:54Z",
    "source_id": "cmf_etats",
    "lu": true
   },
@@ -3658,7 +3678,7 @@
    "annee": 2018,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ami_ef2018.pdf",
    "date": "2020-05-07",
-   "date_collecte": "2026-12-12T18:20:26Z",
+   "date_collecte": "2026-12-17T22:43:05Z",
    "source_id": "cmf_etats",
    "lu": false
   },
@@ -4160,28 +4180,6 @@
    "date": "2019-04-02",
    "date_collecte": "2026-12-17T21:05:47Z",
    "source_id": "cmf_etats",
-   "lu": true
-  },
-  {
-   "type": "indicateurs",
-   "company_id": 5,
-   "annee": 2018,
-   "trimestre": 4,
-   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim18_star.pdf",
-   "date": "2019-01-22",
-   "date_collecte": "2026-12-09T19:09:19Z",
-   "source_id": "cmf_indic_trim",
-   "lu": true
-  },
-  {
-   "type": "indicateurs",
-   "company_id": 4,
-   "annee": 2018,
-   "trimestre": 4,
-   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim18_assurances_salim.pdf",
-   "date": "2019-01-21",
-   "date_collecte": "2026-12-09T19:09:09Z",
-   "source_id": "cmf_indic_trim",
    "lu": true
   }
  ],

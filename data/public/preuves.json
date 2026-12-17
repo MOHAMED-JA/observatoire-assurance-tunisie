@@ -1600,86 +1600,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COTINACE_EFD311215.pdf",
    "sha256": "4a39d4f72d2b051d8a63c080fec126f1fd474301412ed6f0a789ee895e9ecbdf",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217224455/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COTINACE_EFD311215.pdf",
+   "archive_le": "2026-12-17T22:44:55Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/GAT_VIE_EFD311215.pdf",
    "sha256": "b583036bdfccbe90f42f9676b35397f2292c97d3d733065125ea9673392b3a95",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250423105458/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/GAT_VIE_EFD311215.pdf",
+   "archive_le": "2025-04-23T10:54:58Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311215.pdf",
    "sha256": "56c94c5c35fd349c2d5a9706290ebdcfef8ba13a10e50797a4bcef2f372fc398",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217224554/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311215.pdf",
+   "archive_le": "2026-12-17T22:45:54Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ATTIJARI_ASSURANCE_EFD311215.pdf",
    "sha256": "b1595a515cfea42b0f2e921532964684aeaea8f35807090cf00a2c33ef70a880",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217224639/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ATTIJARI_ASSURANCE_EFD311215.pdf",
+   "archive_le": "2026-12-17T22:46:39Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMI_ASSURANCES_EFD311214.pdf",
    "sha256": "20c3a0f8f6f2167bdc318ddca1712fa652c77a4bbe397eb523a426642e961b33",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217224720/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMI_ASSURANCES_EFD311214.pdf",
+   "archive_le": "2026-12-17T22:47:20Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Assurances_BIAT_EFD311214.pdf",
    "sha256": "06fc92e22edb9dde947f0028be6ee5ce66bce312d6f507d1ba93de8c27ad06ab",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ATTIJARI_ASSURANCE_EFD311214.pdf",
    "sha256": "053951a5c16cabc9a86313dc948493c5d0123ce127157dc5d0b08194f5d4785e",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311214.pdf",
    "sha256": "e1bcda5c334c4bf4e196fb1312858793bf5b190579f567c4bfca9c03c26b5210",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/HAYETT_EFD311214.pdf",
    "sha256": "b15d2f10df0351bce1544232c26f2ebd0fff2e5e46dfae01d7bba1a8775a375b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217225225/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/HAYETT_EFD311214.pdf",
+   "archive_le": "2026-12-17T22:52:25Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD311214.pdf",
    "sha256": "8fa152727cc3d8bf31bf529ffe57d24fca8c4e8b286f48f4a1a2430a1b97c903",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217225307/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD311214.pdf",
+   "archive_le": "2026-12-17T22:53:07Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COTUNACE_EFD311214.pdf",
    "sha256": "1bcacee14228cb627a90c5c98342e9b11dc72a2c23b95308c9a4602dffe164b9",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217225350/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COTUNACE_EFD311214.pdf",
+   "archive_le": "2026-12-17T22:53:50Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/GAT_VIE_EFD311214.pdf",
    "sha256": "d579297e8e25766858c98e6d0d19f764cbf0a093816670e2f964f3363c8785d1",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250423113001/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/GAT_VIE_EFD311214.pdf",
+   "archive_le": "2025-04-23T11:30:01Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Assurances_Maghrebia_EFD311214.pdf",
@@ -2636,6 +2636,20 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311221.pdf",
    "sha256": "8c0a90bd7382156518600a2d7362dc9648f204b55280e12978695a6896f3da45",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/alamana_takaful_efd31122020.pdf",
+   "sha256": "1efb41c056f573bfdc35af4cee664b2443d4673a19c621c21fadd1dff4fd6607",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/el_amena_takaful_ef2019.pdf",
+   "sha256": "d5ebcc1a93fea6ab718bbd32b2561e226a1fca50aa56d34428ec2dd49f74bf1d",
    "archive": null,
    "archive_le": null,
    "statut": "en_attente"
@@ -7808,9 +7822,9 @@
   }
  ],
  "resume": {
-  "archive": 74,
-  "existant": 127,
-  "echec": 27,
-  "en_attente": 887
+  "archive": 81,
+  "existant": 129,
+  "echec": 30,
+  "en_attente": 877
  }
 }

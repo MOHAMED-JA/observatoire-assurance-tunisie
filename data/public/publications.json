@@ -1633,7 +1633,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_efd311222.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:12:47Z"
+   "date_collecte": "2026-12-17T22:38:57Z"
   },
   {
    "company_id": 1,
@@ -1679,9 +1679,14 @@
    "periode": "31/12",
    "date_publication": "2023-05-16",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/al_amena_takaful_efd311222.pdf",
-   "statut": "non_lu",
-   "chiffres": {},
-   "date_collecte": "2026-12-17T16:00:22Z"
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "18562671",
+    "resultat_net": "2642566",
+    "total_bilan": "138788175",
+    "primes_emises": "47158841"
+   },
+   "date_collecte": "2026-12-17T22:39:24Z"
   },
   {
    "company_id": 16,
@@ -1850,7 +1855,7 @@
     "total_bilan": "943617999",
     "resultat_technique": "13656155"
    },
-   "date_collecte": "2026-12-12T18:13:47Z"
+   "date_collecte": "2026-12-17T22:39:26Z"
   },
   {
    "company_id": 24,
@@ -2058,7 +2063,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efd311221.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:14:30Z"
+   "date_collecte": "2026-12-17T22:39:54Z"
   },
   {
    "company_id": 1,
@@ -2145,7 +2150,7 @@
     "total_bilan": "912364073",
     "resultat_technique": "7142041"
    },
-   "date_collecte": "2026-12-12T18:14:52Z"
+   "date_collecte": "2026-12-17T22:39:56Z"
   },
   {
    "company_id": 22,
@@ -2585,7 +2590,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efd311220.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:16:54Z"
+   "date_collecte": "2026-12-17T22:40:21Z"
   },
   {
    "company_id": 12,
@@ -2615,7 +2620,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_ef31-12-2020.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:16:56Z"
+   "date_collecte": "2026-12-17T22:40:26Z"
   },
   {
    "company_id": 1,
@@ -2633,7 +2638,24 @@
     "primes_emises": "174279439",
     "resultat_technique": "36397099"
    },
-   "date_collecte": "2026-12-12T18:17:08Z"
+   "date_collecte": "2026-12-17T22:40:33Z"
+  },
+  {
+   "company_id": 23,
+   "societe": "AL AMANAH TAKAFUL",
+   "annee": 2020,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2021-05-11",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/alamana_takaful_efd31122020.pdf",
+   "statut": "partiel",
+   "chiffres": {
+    "fonds_propres": "14344951",
+    "resultat_net": "1903934",
+    "total_bilan": "91229632",
+    "primes_emises": "33466790"
+   },
+   "date_collecte": "2026-12-17T22:40:43Z"
   },
   {
    "company_id": 21,
@@ -2647,7 +2669,7 @@
    "chiffres": {
     "total_bilan": "14802547"
    },
-   "date_collecte": "2026-12-12T18:17:26Z"
+   "date_collecte": "2026-12-17T22:41:03Z"
   },
   {
    "company_id": 7,
@@ -2659,7 +2681,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/maghrebia_vie_ef31-12-2020.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:17:18Z"
+   "date_collecte": "2026-12-17T22:40:53Z"
   },
   {
    "company_id": 3,
@@ -2748,7 +2770,7 @@
     "primes_emises": "361394103",
     "resultat_technique": "5875448"
    },
-   "date_collecte": "2026-12-12T18:17:48Z"
+   "date_collecte": "2026-12-17T22:41:13Z"
   },
   {
    "company_id": 22,
@@ -2760,7 +2782,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/zitouna_takaful_ef31-12-2020.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:17:59Z"
+   "date_collecte": "2026-12-17T22:41:25Z"
   },
   {
    "company_id": 19,
@@ -2824,7 +2846,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_ef31-12-2020.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:18:20Z"
+   "date_collecte": "2026-12-17T22:41:39Z"
   },
   {
    "company_id": 4,
@@ -2905,7 +2927,7 @@
     "resultat_net": "334356",
     "total_bilan": "76547136"
    },
-   "date_collecte": "2026-12-12T18:18:28Z"
+   "date_collecte": "2026-12-17T22:41:43Z"
   },
   {
    "company_id": 8,
@@ -2917,7 +2939,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efd311219.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:18:58Z"
+   "date_collecte": "2026-12-17T22:42:09Z"
   },
   {
    "company_id": 12,
@@ -2947,7 +2969,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_efd311219.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:19:50Z"
+   "date_collecte": "2026-12-17T22:42:41Z"
   },
   {
    "company_id": 19,
@@ -2991,6 +3013,18 @@
    "date_collecte": "2026-12-09T19:19:22Z"
   },
   {
+   "company_id": 23,
+   "societe": "AL AMANAH TAKAFUL",
+   "annee": 2019,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2020-05-29",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/el_amena_takaful_ef2019.pdf",
+   "statut": "non_lu",
+   "chiffres": {},
+   "date_collecte": "2026-12-17T22:42:43Z"
+  },
+  {
    "company_id": 11,
    "societe": "COMPAGNIE MEDITERRANEENNE D'ASSURANCES ET DE REASSURANCES - COMAR -",
    "annee": 2019,
@@ -3006,7 +3040,7 @@
     "primes_emises": "212157036",
     "resultat_technique": "19100050"
    },
-   "date_collecte": "2026-12-12T18:20:12Z"
+   "date_collecte": "2026-12-17T22:42:54Z"
   },
   {
    "company_id": 16,
@@ -3213,7 +3247,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ami_ef2018.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-12T18:20:26Z"
+   "date_collecte": "2026-12-17T22:43:05Z"
   },
   {
    "company_id": 13,

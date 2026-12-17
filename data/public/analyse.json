@@ -3253,6 +3253,14 @@
        "valeur": "36397099",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "25863627",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "10533472",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "26378703",
        "page": 4
@@ -3268,6 +3276,54 @@
       "DCT": {
        "valeur": "49804369",
        "page": 3
+      },
+      "CRE": {
+       "valeur": "63127865",
+       "page": null
+      },
+      "ACE": {
+       "valeur": "1528759",
+       "page": null
+      },
+      "IS": {
+       "valeur": "13699298",
+       "page": 6
+      },
+      "PM": {
+       "valeur": "196062217",
+       "page": null
+      },
+      "PAV": {
+       "valeur": "39828898",
+       "page": 5
+      },
+      "CAV": {
+       "valeur": "39828898",
+       "page": 5
+      },
+      "CSV": {
+       "valeur": "37544499",
+       "page": 5
+      },
+      "PAVN": {
+       "valeur": "39291009",
+       "page": 5
+      },
+      "CSVN": {
+       "valeur": "37208705",
+       "page": 5
+      },
+      "PANN": {
+       "valeur": "96850891",
+       "page": 4
+      },
+      "CSNN": {
+       "valeur": "65434080",
+       "page": 4
+      },
+      "RAI": {
+       "valeur": "40620454",
+       "page": 6
       },
       "TREV": {
        "valeur": "216214855",
@@ -3304,8 +3360,8 @@
       "taux_primes": "0.4498",
       "pt_primes": "2.2230",
       "pt_cp": "3.0312",
-      "taux_is": null,
-      "creances_pe": null,
+      "taux_is": "0.3373",
+      "creances_pe": "0.3622",
       "immo_fp": null
      },
      "controles": {
@@ -7240,6 +7296,22 @@
       "DCT": {
        "valeur": "79112303",
        "page": 3
+      },
+      "CRE": {
+       "valeur": "143065425",
+       "page": 2
+      },
+      "ACE": {
+       "valeur": "1335796",
+       "page": 2
+      },
+      "AIB": {
+       "valeur": "6202556",
+       "page": 2
+      },
+      "ACEB": {
+       "valeur": "2858804",
+       "page": 2
       }
      },
      "ratios": {
@@ -7270,7 +7342,7 @@
       "pt_cp": "2.0019",
       "taux_is": null,
       "creances_pe": null,
-      "immo_fp": null
+      "immo_fp": "0.0267"
      },
      "controles": {
       "bilan": {
@@ -7338,6 +7410,22 @@
       "DCT": {
        "valeur": "114282020",
        "page": 3
+      },
+      "CRE": {
+       "valeur": "150078217",
+       "page": 2
+      },
+      "ACE": {
+       "valeur": "1692671",
+       "page": 2
+      },
+      "AIB": {
+       "valeur": "6845947",
+       "page": 2
+      },
+      "ACEB": {
+       "valeur": "3544054",
+       "page": 2
       }
      },
      "ratios": {
@@ -7368,7 +7456,7 @@
       "pt_cp": "1.9865",
       "taux_is": null,
       "creances_pe": null,
-      "immo_fp": null
+      "immo_fp": "0.0287"
      },
      "controles": {
       "bilan": {
@@ -11050,6 +11138,14 @@
        "valeur": "5875448",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "-8425231",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "14300678",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "40145182",
        "page": 4
@@ -11065,6 +11161,62 @@
       "DCT": {
        "valeur": "63252974",
        "page": 3
+      },
+      "CRE": {
+       "valeur": "210396818",
+       "page": 2
+      },
+      "ACE": {
+       "valeur": "6334700",
+       "page": 2
+      },
+      "AIB": {
+       "valeur": "15578163",
+       "page": 2
+      },
+      "ACEB": {
+       "valeur": "22031404",
+       "page": 2
+      },
+      "IS": {
+       "valeur": "805747",
+       "page": 6
+      },
+      "PM": {
+       "valeur": "58979200",
+       "page": null
+      },
+      "PAV": {
+       "valeur": "32266680",
+       "page": 5
+      },
+      "CAV": {
+       "valeur": "32266680",
+       "page": 5
+      },
+      "CSV": {
+       "valeur": "15803865",
+       "page": 5
+      },
+      "PAVN": {
+       "valeur": "30668960",
+       "page": 5
+      },
+      "CSVN": {
+       "valeur": "14485327",
+       "page": 5
+      },
+      "PANN": {
+       "valeur": "295577371",
+       "page": 4
+      },
+      "CSNN": {
+       "valeur": "264546333",
+       "page": 4
+      },
+      "RAI": {
+       "valeur": "17558266",
+       "page": 6
       },
       "TREV": {
        "valeur": "479033691",
@@ -11101,9 +11253,9 @@
       "taux_primes": "0.4387",
       "pt_primes": "2.2797",
       "pt_cp": "2.3605",
-      "taux_is": null,
-      "creances_pe": null,
-      "immo_fp": null
+      "taux_is": "0.0459",
+      "creances_pe": "0.5822",
+      "immo_fp": "0.0343"
      },
      "controles": {
       "bilan": {
@@ -19230,6 +19382,14 @@
        "valeur": "19100050",
        "page": 4
       },
+      "RTNV": {
+       "valeur": "17251909",
+       "page": 4
+      },
+      "RTV": {
+       "valeur": "1848141",
+       "page": 5
+      },
       "RPLAC": {
        "valeur": "19887277",
        "page": 4
@@ -19245,6 +19405,62 @@
       "DCT": {
        "valeur": "37614365",
        "page": 3
+      },
+      "CRE": {
+       "valeur": "77920210",
+       "page": 2
+      },
+      "ACE": {
+       "valeur": "4423541",
+       "page": 2
+      },
+      "AIB": {
+       "valeur": "16280338",
+       "page": 2
+      },
+      "ACEB": {
+       "valeur": "21328946",
+       "page": 2
+      },
+      "IS": {
+       "valeur": "1954310",
+       "page": 6
+      },
+      "PM": {
+       "valeur": "2952486",
+       "page": null
+      },
+      "PAV": {
+       "valeur": "4811727",
+       "page": 5
+      },
+      "CAV": {
+       "valeur": "4811727",
+       "page": 5
+      },
+      "CSV": {
+       "valeur": "2842175",
+       "page": 5
+      },
+      "PAVN": {
+       "valeur": "4430085",
+       "page": 5
+      },
+      "CSVN": {
+       "valeur": "2472328",
+       "page": 5
+      },
+      "PANN": {
+       "valeur": "174014759",
+       "page": 4
+      },
+      "CSNN": {
+       "valeur": "115410369",
+       "page": 4
+      },
+      "RAI": {
+       "valeur": "27788378",
+       "page": 6
       },
       "TREV": {
        "valeur": "258603473",
@@ -19277,9 +19493,9 @@
       "taux_primes": "0.4686",
       "pt_primes": "2.1342",
       "pt_cp": "2.1487",
-      "taux_is": null,
-      "creances_pe": null,
-      "immo_fp": null
+      "taux_is": "0.0703",
+      "creances_pe": "0.3673",
+      "immo_fp": "0.0397"
      },
      "controles": {
       "bilan": {
@@ -31337,6 +31553,14 @@
       "DISP": {
        "valeur": "14679170",
        "page": 2
+      },
+      "ACE": {
+       "valeur": "25897",
+       "page": 2
+      },
+      "ACEB": {
+       "valeur": "27938",
+       "page": 2
       }
      },
      "ratios": {
@@ -33036,6 +33260,144 @@
    "cotee": false,
    "exercices": [
     {
+     "annee": 2020,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/alamana_takaful_efd31122020.pdf",
+     "date_publication": "2021-05-11",
+     "date_collecte": "2026-12-17T22:40:43Z",
+     "postes": {
+      "TA": {
+       "valeur": "91229632",
+       "page": 2
+      },
+      "AI": {
+       "valeur": "290891",
+       "page": 2
+      },
+      "PLAC": {
+       "valeur": "52739872",
+       "page": 2
+      },
+      "CP": {
+       "valeur": "14344951",
+       "page": 3
+      },
+      "RN": {
+       "valeur": "1903934",
+       "page": 3
+      },
+      "PT": {
+       "valeur": "59182758",
+       "page": 3
+      },
+      "CA": {
+       "valeur": "33466790",
+       "page": 4
+      },
+      "PA": {
+       "valeur": "31840417",
+       "page": 4
+      },
+      "CS": {
+       "valeur": "18949712",
+       "page": 4
+      },
+      "DISP": {
+       "valeur": "546477",
+       "page": 2
+      },
+      "DCT": {
+       "valeur": "5477339",
+       "page": 3
+      },
+      "ACE": {
+       "valeur": "395694",
+       "page": 2
+      },
+      "PM": {
+       "valeur": "21956225",
+       "page": 3
+      },
+      "PMC": {
+       "valeur": "7333921",
+       "page": 2
+      },
+      "PAV": {
+       "valeur": "4766358",
+       "page": 4
+      },
+      "CAV": {
+       "valeur": "4766358",
+       "page": 4
+      },
+      "CSV": {
+       "valeur": "3743360",
+       "page": 4
+      },
+      "PAVN": {
+       "valeur": "3500164",
+       "page": 4
+      },
+      "CSVN": {
+       "valeur": "2858542",
+       "page": 4
+      },
+      "PANN": {
+       "valeur": "23664616",
+       "page": 5
+      },
+      "CSNN": {
+       "valeur": "15846449",
+       "page": 5
+      }
+     },
+     "ratios": {
+      "roe": "0.1327",
+      "taux_profit": "0.0598",
+      "rotation_cp": "2.2196",
+      "trt": null,
+      "sp": "0.5951",
+      "frais": null,
+      "combine": null,
+      "trp": null,
+      "rendement_plac": null,
+      "levier_plac": "1.6564",
+      "trnt": null,
+      "roa": "0.0209",
+      "marge": null,
+      "productivite": null,
+      "levier_fin": "2.7260",
+      "tms": "2.0997",
+      "couverture": "0.8911",
+      "autonomie": "0.1781",
+      "liquidite": "0.0998",
+      "part_disp": "0.0060",
+      "croissance": null,
+      "taux_marge": "0.4049",
+      "taux_primes": "0.5655",
+      "pt_primes": "1.7684",
+      "pt_cp": "4.1257",
+      "taux_is": null,
+      "creances_pe": null,
+      "immo_fp": "0.0423"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "-0.0486"
+      }
+     }
+    },
+    {
      "annee": 2021,
      "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/elamana_takaful_efd311221.pdf",
      "date_publication": "2022-05-23",
@@ -33124,6 +33486,10 @@
       "CSNN": {
        "valeur": "17831392",
        "page": 5
+      },
+      "CA_1": {
+       "valeur": "33466790",
+       "page": null
       }
      },
      "ratios": {
@@ -33147,7 +33513,7 @@
       "autonomie": "0.1594",
       "liquidite": "0.8585",
       "part_disp": "0.0959",
-      "croissance": null,
+      "croissance": "0.3036",
       "taux_marge": "0.3057",
       "taux_primes": "0.6211",
       "pt_primes": "1.6099",
@@ -33170,6 +33536,172 @@
       "primes": {
        "statut": "ok",
        "mesure": "-0.0205"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.2761"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1868"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0002"
+      }
+     }
+    },
+    {
+     "annee": 2022,
+     "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/al_amena_takaful_efd311222.pdf",
+     "date_publication": "2023-05-16",
+     "date_collecte": "2026-12-17T22:39:24Z",
+     "postes": {
+      "TA": {
+       "valeur": "138788175",
+       "page": 2
+      },
+      "AI": {
+       "valeur": "43223",
+       "page": 2
+      },
+      "PLAC": {
+       "valeur": "76508122",
+       "page": 2
+      },
+      "CP": {
+       "valeur": "18562671",
+       "page": 3
+      },
+      "RN": {
+       "valeur": "2642566",
+       "page": 3
+      },
+      "PT": {
+       "valeur": "83472017",
+       "page": 3
+      },
+      "CA": {
+       "valeur": "47158841",
+       "page": 4
+      },
+      "PA": {
+       "valeur": "47525537",
+       "page": 4
+      },
+      "CS": {
+       "valeur": "35416736",
+       "page": 4
+      },
+      "DCT": {
+       "valeur": "13817835",
+       "page": 3
+      },
+      "CRE": {
+       "valeur": "24572328",
+       "page": 2
+      },
+      "ACE": {
+       "valeur": "582304",
+       "page": 2
+      },
+      "PM": {
+       "valeur": "35504110",
+       "page": 3
+      },
+      "PMC": {
+       "valeur": "12438346",
+       "page": 2
+      },
+      "PAV": {
+       "valeur": "8738711",
+       "page": 4
+      },
+      "CAV": {
+       "valeur": "8738711",
+       "page": 4
+      },
+      "CSV": {
+       "valeur": "8909188",
+       "page": 4
+      },
+      "PAVN": {
+       "valeur": "5909035",
+       "page": 4
+      },
+      "CSVN": {
+       "valeur": "5843769",
+       "page": 4
+      },
+      "PANN": {
+       "valeur": "35263668",
+       "page": 5
+      },
+      "CSNN": {
+       "valeur": "24976136",
+       "page": 5
+      },
+      "CA_1": {
+       "valeur": "43627511",
+       "page": null
+      }
+     },
+     "ratios": {
+      "roe": "0.1424",
+      "taux_profit": "0.0556",
+      "rotation_cp": "2.5603",
+      "trt": null,
+      "sp": "0.7452",
+      "frais": null,
+      "combine": null,
+      "trp": null,
+      "rendement_plac": null,
+      "levier_plac": "1.6098",
+      "trnt": null,
+      "roa": "0.0190",
+      "marge": null,
+      "productivite": null,
+      "levier_fin": "2.9430",
+      "tms": "1.9635",
+      "couverture": "0.9166",
+      "autonomie": "0.1528",
+      "liquidite": null,
+      "part_disp": null,
+      "croissance": "0.0809",
+      "taux_marge": "0.2548",
+      "taux_primes": "0.5650",
+      "pt_primes": "1.7700",
+      "pt_cp": "4.4968",
+      "taux_is": null,
+      "creances_pe": "0.5211",
+      "immo_fp": "0.0295"
+     },
+     "controles": {
+      "bilan": {
+       "statut": "ok",
+       "postes": [
+        "PT",
+        "PLAC",
+        "AI",
+        "CP+RN"
+       ],
+       "depassement": []
+      },
+      "primes": {
+       "statut": "ok",
+       "mesure": "0.0078"
+      },
+      "continuite_bilan": {
+       "statut": "ok",
+       "mesure": "0.1921"
+      },
+      "continuite_pt": {
+       "statut": "ok",
+       "mesure": "0.1884"
+      },
+      "continuite_cp": {
+       "statut": "ok",
+       "mesure": "0.0000"
       }
      }
     }
@@ -33397,6 +33929,26 @@
       "DISP": {
        "valeur": "7943223",
        "page": 2
+      },
+      "DCT": {
+       "valeur": "3043170",
+       "page": 3
+      },
+      "CRE": {
+       "valeur": "12020988",
+       "page": 2
+      },
+      "ACE": {
+       "valeur": "250772",
+       "page": 2
+      },
+      "PM": {
+       "valeur": "8046999",
+       "page": 3
+      },
+      "PMC": {
+       "valeur": "1187784",
+       "page": 2
       }
      },
      "ratios": {
@@ -33418,7 +33970,7 @@
       "tms": null,
       "couverture": "0.5987",
       "autonomie": "0.1372",
-      "liquidite": null,
+      "liquidite": "2.6102",
       "part_disp": "0.1038",
       "croissance": null,
       "taux_marge": null,
@@ -33427,7 +33979,7 @@
       "pt_cp": "4.1383",
       "taux_is": null,
       "creances_pe": null,
-      "immo_fp": null
+      "immo_fp": "0.1154"
      },
      "controles": {
       "bilan": {
@@ -45367,7 +45919,7 @@
      ]
     },
     "liquidite": {
-     "valeur": "0.2797",
+     "valeur": "0.3207",
      "societes": [
       1,
       4,
@@ -45375,7 +45927,8 @@
       11,
       12,
       19,
-      22
+      22,
+      24
      ]
     },
     "part_disp": {
@@ -45451,17 +46004,23 @@
     },
     "taux_is": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      11
+     ]
     },
     "creances_pe": {
      "valeur": null,
      "societes": [
+      11,
       19
      ]
     },
     "immo_fp": {
      "valeur": null,
-     "societes": []
+     "societes": [
+      11,
+      24
+     ]
     }
    },
    "cotees": {
@@ -45827,7 +46386,7 @@
      ]
     },
     "DCT": {
-     "valeur": "169621027",
+     "valeur": "172664197",
      "societes": [
       1,
       4,
@@ -45835,7 +46394,32 @@
       11,
       12,
       19,
-      22
+      22,
+      24
+     ]
+    },
+    "CRE": {
+     "valeur": "96077081",
+     "societes": [
+      11,
+      19,
+      24
+     ]
+    },
+    "ACE": {
+     "valeur": "4788162",
+     "societes": [
+      11,
+      19,
+      24
+     ]
+    },
+    "PM": {
+     "valeur": "170469632",
+     "societes": [
+      11,
+      19,
+      24
      ]
     },
     "TREV": {
@@ -45866,11 +46450,12 @@
       17,
       19,
       20,
+      23,
       24
      ]
     },
     "taux_profit": {
-     "valeur": "0.0887",
+     "valeur": "0.0881",
      "societes": [
       1,
       2,
@@ -45881,11 +46466,12 @@
       13,
       16,
       17,
+      23,
       24
      ]
     },
     "rotation_cp": {
-     "valeur": "1.4372",
+     "valeur": "1.4486",
      "societes": [
       1,
       2,
@@ -45895,6 +46481,7 @@
       12,
       16,
       17,
+      23,
       24
      ]
     },
@@ -45913,7 +46500,7 @@
      ]
     },
     "sp": {
-     "valeur": "0.7523",
+     "valeur": "0.7490",
      "societes": [
       1,
       2,
@@ -45924,6 +46511,7 @@
       13,
       16,
       17,
+      23,
       24
      ]
     },
@@ -45983,7 +46571,7 @@
      ]
     },
     "levier_plac": {
-     "valeur": "2.6134",
+     "valeur": "2.5909",
      "societes": [
       2,
       5,
@@ -45993,6 +46581,7 @@
       13,
       16,
       17,
+      23,
       24
      ]
     },
@@ -46011,7 +46600,7 @@
      ]
     },
     "roa": {
-     "valeur": "0.0238",
+     "valeur": "0.0237",
      "societes": [
       1,
       2,
@@ -46024,6 +46613,7 @@
       17,
       19,
       20,
+      23,
       24
      ]
     },
@@ -46056,7 +46646,7 @@
      ]
     },
     "levier_fin": {
-     "valeur": "3.5985",
+     "valeur": "3.5796",
      "societes": [
       1,
       2,
@@ -46067,11 +46657,12 @@
       13,
       16,
       17,
+      23,
       24
      ]
     },
     "tms": {
-     "valeur": "2.9274",
+     "valeur": "2.9072",
      "societes": [
       2,
       5,
@@ -46081,11 +46672,12 @@
       13,
       16,
       17,
+      23,
       24
      ]
     },
     "couverture": {
-     "valeur": "1.0894",
+     "valeur": "1.0858",
      "societes": [
       2,
       5,
@@ -46096,11 +46688,12 @@
       16,
       17,
       20,
+      23,
       24
      ]
     },
     "autonomie": {
-     "valeur": "0.1900",
+     "valeur": "0.1898",
      "societes": [
       1,
       2,
@@ -46113,11 +46706,12 @@
       17,
       19,
       20,
+      23,
       24
      ]
     },
     "liquidite": {
-     "valeur": "0.4706",
+     "valeur": "0.4644",
      "societes": [
       1,
       2,
@@ -46128,11 +46722,12 @@
       13,
       16,
       17,
-      20
+      20,
+      23
      ]
     },
     "part_disp": {
-     "valeur": "0.0316",
+     "valeur": "0.0311",
      "societes": [
       1,
       2,
@@ -46145,6 +46740,7 @@
       17,
       20,
       21,
+      23,
       24
      ]
     },
@@ -46159,7 +46755,7 @@
      ]
     },
     "taux_marge": {
-     "valeur": "0.2477",
+     "valeur": "0.2510",
      "societes": [
       1,
       2,
@@ -46170,11 +46766,12 @@
       13,
       16,
       17,
+      23,
       24
      ]
     },
     "taux_primes": {
-     "valeur": "0.4240",
+     "valeur": "0.4263",
      "societes": [
       1,
       2,
@@ -46185,11 +46782,12 @@
       13,
       16,
       17,
+      23,
       24
      ]
     },
     "pt_primes": {
-     "valeur": "2.3586",
+     "valeur": "2.3458",
      "societes": [
       1,
       2,
@@ -46200,11 +46798,12 @@
       13,
       16,
       17,
+      23,
       24
      ]
     },
     "pt_cp": {
-     "valeur": "3.5707",
+     "valeur": "3.5787",
      "societes": [
       1,
       2,
@@ -46216,13 +46815,16 @@
       17,
       19,
       20,
+      23,
       24
      ]
     },
     "taux_is": {
-     "valeur": "0.2015",
+     "valeur": "0.2181",
      "societes": [
+      1,
       2,
+      5,
       9,
       11,
       13,
@@ -46231,9 +46833,11 @@
      ]
     },
     "creances_pe": {
-     "valeur": "0.3568",
+     "valeur": "0.4164",
      "societes": [
+      1,
       2,
+      5,
       9,
       11,
       13,
@@ -46243,15 +46847,17 @@
      ]
     },
     "immo_fp": {
-     "valeur": "0.0397",
+     "valeur": "0.0377",
      "societes": [
       2,
+      5,
       9,
       11,
       12,
       16,
       17,
       20,
+      23,
       24
      ]
     }
@@ -46460,28 +47066,33 @@
      ]
     },
     "taux_is": {
-     "valeur": null,
+     "valeur": "0.2389",
      "societes": [
-      2
+      1,
+      2,
+      5
      ]
     },
     "creances_pe": {
-     "valeur": null,
+     "valeur": "0.4362",
      "societes": [
-      2
+      1,
+      2,
+      5
      ]
     },
     "immo_fp": {
-     "valeur": null,
+     "valeur": "0.0275",
      "societes": [
       2,
-      3
+      3,
+      5
      ]
     }
    },
    "postes_secteur": {
     "TA": {
-     "valeur": "5699992415",
+     "valeur": "5791222047",
      "societes": [
       1,
       2,
@@ -46495,11 +47106,12 @@
       19,
       20,
       21,
+      23,
       24
      ]
     },
     "AI": {
-     "valeur": "19100167",
+     "valeur": "19391058",
      "societes": [
       2,
       5,
@@ -46511,11 +47123,12 @@
       17,
       20,
       21,
+      23,
       24
      ]
     },
     "PLAC": {
-     "valeur": "3471830464",
+     "valeur": "3524570336",
      "societes": [
       2,
       5,
@@ -46527,11 +47140,12 @@
       17,
       20,
       21,
+      23,
       24
      ]
     },
     "CP": {
-     "valeur": "945103167",
+     "valeur": "959448118",
      "societes": [
       1,
       2,
@@ -46544,11 +47158,12 @@
       17,
       19,
       20,
+      23,
       24
      ]
     },
     "RN": {
-     "valeur": "135040917",
+     "valeur": "136944851",
      "societes": [
       1,
       2,
@@ -46561,11 +47176,12 @@
       17,
       19,
       20,
+      23,
       24
      ]
     },
     "PT": {
-     "valeur": "3773121069",
+     "valeur": "3832303827",
      "societes": [
       1,
       2,
@@ -46578,11 +47194,12 @@
       17,
       19,
       20,
+      23,
       24
      ]
     },
     "CA": {
-     "valeur": "1513195878",
+     "valeur": "1546662668",
      "societes": [
       1,
       2,
@@ -46593,11 +47210,12 @@
       13,
       16,
       17,
+      23,
       24
      ]
     },
     "PA": {
-     "valeur": "1499927806",
+     "valeur": "1531768223",
      "societes": [
       1,
       2,
@@ -46608,11 +47226,12 @@
       13,
       16,
       17,
+      23,
       24
      ]
     },
     "CS": {
-     "valeur": "1128370158",
+     "valeur": "1147319870",
      "societes": [
       1,
       2,
@@ -46623,6 +47242,7 @@
       13,
       16,
       17,
+      23,
       24
      ]
     },
@@ -46656,17 +47276,21 @@
      ]
     },
     "RTNV": {
-     "valeur": "77546131",
+     "valeur": "94984527",
      "societes": [
+      1,
       2,
+      5,
       9,
       11,
       13
      ]
     },
     "RTV": {
-     "valeur": "33813247",
+     "valeur": "58647397",
      "societes": [
+      1,
+      5,
       9,
       11,
       13,
@@ -46703,7 +47327,7 @@
      ]
     },
     "DISP": {
-     "valeur": "172652710",
+     "valeur": "173199187",
      "societes": [
       1,
       2,
@@ -46716,11 +47340,12 @@
       17,
       20,
       21,
+      23,
       24
      ]
     },
     "DCT": {
-     "valeur": "323413695",
+     "valeur": "328891034",
      "societes": [
       1,
       2,
@@ -46732,13 +47357,16 @@
       16,
       17,
       19,
-      20
+      20,
+      23
      ]
     },
     "CRE": {
-     "valeur": "311823964",
+     "valeur": "585348647",
      "societes": [
+      1,
       2,
+      5,
       9,
       11,
       13,
@@ -46750,9 +47378,11 @@
      ]
     },
     "ACE": {
-     "valeur": "12747081",
+     "valeur": "21032131",
      "societes": [
+      1,
       2,
+      5,
       9,
       11,
       12,
@@ -46760,13 +47390,16 @@
       16,
       17,
       20,
+      21,
+      23,
       24
      ]
     },
     "AIB": {
-     "valeur": "40367933",
+     "valeur": "55946096",
      "societes": [
       2,
+      5,
       9,
       11,
       12,
@@ -46777,22 +47410,26 @@
      ]
     },
     "ACEB": {
-     "valeur": "57647833",
+     "valeur": "79707175",
      "societes": [
       2,
+      5,
       9,
       11,
       12,
       13,
       16,
       17,
-      20
+      20,
+      21
      ]
     },
     "IS": {
-     "valeur": "22010737",
+     "valeur": "36515782",
      "societes": [
+      1,
       2,
+      5,
       9,
       11,
       13,
@@ -46801,113 +47438,140 @@
      ]
     },
     "PM": {
-     "valeur": "1064887231",
+     "valeur": "1341884873",
      "societes": [
+      1,
+      5,
       9,
       11,
       12,
       13,
       16,
       17,
-      20
+      20,
+      23
      ]
     },
     "PMC": {
-     "valeur": "24200526",
+     "valeur": "31534447",
      "societes": [
       9,
       12,
       16,
       19,
+      23,
       24
      ]
     },
     "PAV": {
-     "valeur": "253903275",
+     "valeur": "330765211",
      "societes": [
+      1,
+      5,
       9,
       11,
       12,
       13,
       16,
       17,
+      23,
       24
      ]
     },
     "CAV": {
-     "valeur": "253903275",
+     "valeur": "330765211",
      "societes": [
+      1,
+      5,
       9,
       11,
       12,
       13,
       16,
       17,
+      23,
       24
      ]
     },
     "CSV": {
-     "valeur": "256950696",
+     "valeur": "314042420",
      "societes": [
+      1,
+      5,
       9,
       11,
       12,
       13,
       16,
       17,
+      23,
       24
      ]
     },
     "PAVN": {
-     "valeur": "244814758",
+     "valeur": "318274891",
      "societes": [
+      1,
+      5,
       9,
       11,
       12,
       13,
       16,
       17,
+      23,
       24
      ]
     },
     "CSVN": {
-     "valeur": "255906112",
+     "valeur": "310458686",
      "societes": [
+      1,
+      5,
       9,
       11,
       12,
       13,
       16,
       17,
+      23,
       24
      ]
     },
     "PANN": {
-     "valeur": "514410899",
+     "valeur": "930503777",
      "societes": [
+      1,
       2,
+      5,
       9,
       11,
       12,
       13,
+      23,
       24
      ]
     },
     "CSNN": {
-     "valeur": "318617064",
+     "valeur": "664443926",
      "societes": [
+      1,
       2,
+      5,
       9,
       11,
       12,
       13,
+      23,
       24
      ]
     },
     "RAI": {
-     "valeur": "109257393",
+     "valeur": "167436113",
      "societes": [
+      1,
       2,
+      5,
       9,
       11,
       13,
@@ -47333,7 +47997,7 @@
      ]
     },
     "croissance": {
-     "valeur": "0.1022",
+     "valeur": "0.1073",
      "societes": [
       1,
       2,
@@ -47342,6 +48006,7 @@
       11,
       12,
       17,
+      23,
       24
      ]
     },
@@ -47756,9 +48421,10 @@
      ]
     },
     "immo_fp": {
-     "valeur": "0.0254",
+     "valeur": "0.0257",
      "societes": [
       2,
+      3,
       4,
       5,
       7
@@ -48424,11 +49090,12 @@
       19,
       20,
       22,
+      23,
       24
      ]
     },
     "taux_profit": {
-     "valeur": "0.0929",
+     "valeur": "0.0922",
      "societes": [
       1,
       2,
@@ -48445,11 +49112,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "rotation_cp": {
-     "valeur": "1.5607",
+     "valeur": "1.5720",
      "societes": [
       1,
       2,
@@ -48466,6 +49134,7 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
@@ -48488,7 +49157,7 @@
      ]
     },
     "sp": {
-     "valeur": "0.7649",
+     "valeur": "0.7645",
      "societes": [
       1,
       2,
@@ -48505,6 +49174,7 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
@@ -48584,7 +49254,7 @@
      ]
     },
     "levier_plac": {
-     "valeur": "2.5501",
+     "valeur": "2.5310",
      "societes": [
       2,
       4,
@@ -48600,6 +49270,7 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
@@ -48623,7 +49294,7 @@
      ]
     },
     "roa": {
-     "valeur": "0.0265",
+     "valeur": "0.0264",
      "societes": [
       1,
       2,
@@ -48641,6 +49312,7 @@
       19,
       20,
       22,
+      23,
       24
      ]
     },
@@ -48683,7 +49355,7 @@
      ]
     },
     "levier_fin": {
-     "valeur": "3.4336",
+     "valeur": "3.4247",
      "societes": [
       1,
       2,
@@ -48700,11 +49372,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "tms": {
-     "valeur": "3.1261",
+     "valeur": "3.1029",
      "societes": [
       2,
       4,
@@ -48720,11 +49393,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "couverture": {
-     "valeur": "1.1251",
+     "valeur": "1.1218",
      "societes": [
       2,
       4,
@@ -48740,11 +49414,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "autonomie": {
-     "valeur": "0.2080",
+     "valeur": "0.2072",
      "societes": [
       1,
       2,
@@ -48762,6 +49437,7 @@
       19,
       20,
       22,
+      23,
       24
      ]
     },
@@ -48807,7 +49483,7 @@
      ]
     },
     "croissance": {
-     "valeur": "0.1263",
+     "valeur": "0.1254",
      "societes": [
       1,
       2,
@@ -48823,11 +49499,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "taux_marge": {
-     "valeur": "0.2351",
+     "valeur": "0.2355",
      "societes": [
       1,
       2,
@@ -48844,11 +49521,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "taux_primes": {
-     "valeur": "0.4462",
+     "valeur": "0.4479",
      "societes": [
       1,
       2,
@@ -48865,11 +49543,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "pt_primes": {
-     "valeur": "2.2409",
+     "valeur": "2.2324",
      "societes": [
       1,
       2,
@@ -48886,11 +49565,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "pt_cp": {
-     "valeur": "3.6257",
+     "valeur": "3.6355",
      "societes": [
       1,
       2,
@@ -48908,6 +49588,7 @@
       19,
       20,
       22,
+      23,
       24
      ]
     },
@@ -48927,7 +49608,7 @@
      ]
     },
     "creances_pe": {
-     "valeur": "0.3993",
+     "valeur": "0.4017",
      "societes": [
       1,
       2,
@@ -48943,11 +49624,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "immo_fp": {
-     "valeur": "0.0378",
+     "valeur": "0.0377",
      "societes": [
       2,
       4,
@@ -48962,6 +49644,7 @@
       18,
       20,
       22,
+      23,
       24
      ]
     }
@@ -49241,9 +49924,10 @@
      ]
     },
     "immo_fp": {
-     "valeur": "0.0259",
+     "valeur": "0.0266",
      "societes": [
       2,
+      3,
       4,
       5,
       7
@@ -49252,7 +49936,7 @@
    },
    "postes_secteur": {
     "TA": {
-     "valeur": "9002810734.742",
+     "valeur": "9141598909.742",
      "societes": [
       1,
       2,
@@ -49270,11 +49954,12 @@
       19,
       20,
       22,
+      23,
       24
      ]
     },
     "AI": {
-     "valeur": "30050838.889",
+     "valeur": "30094061.889",
      "societes": [
       2,
       4,
@@ -49290,11 +49975,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "PLAC": {
-     "valeur": "5845197882.757",
+     "valeur": "5921706004.757",
      "societes": [
       2,
       4,
@@ -49310,11 +49996,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "CP": {
-     "valeur": "1633982694.871",
+     "valeur": "1652545365.871",
      "societes": [
       1,
       2,
@@ -49332,11 +50019,12 @@
       19,
       20,
       22,
+      23,
       24
      ]
     },
     "RN": {
-     "valeur": "238759821.507",
+     "valeur": "241402387.507",
      "societes": [
       1,
       2,
@@ -49354,11 +50042,12 @@
       19,
       20,
       22,
+      23,
       24
      ]
     },
     "PT": {
-     "valeur": "5924280628.593",
+     "valeur": "6007752645.593",
      "societes": [
       1,
       2,
@@ -49376,11 +50065,12 @@
       19,
       20,
       22,
+      23,
       24
      ]
     },
     "CA": {
-     "valeur": "2551656440.353",
+     "valeur": "2598815281.353",
      "societes": [
       1,
       2,
@@ -49397,11 +50087,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "PA": {
-     "valeur": "2526126466.632",
+     "valeur": "2573652003.632",
      "societes": [
       1,
       2,
@@ -49418,11 +50109,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "CS": {
-     "valeur": "1932174724.594",
+     "valeur": "1967591460.594",
      "societes": [
       1,
       2,
@@ -49439,6 +50131,7 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
@@ -49563,7 +50256,7 @@
      ]
     },
     "DCT": {
-     "valeur": "549260688.956",
+     "valeur": "563078523.956",
      "societes": [
       1,
       2,
@@ -49580,11 +50273,12 @@
       18,
       19,
       20,
-      22
+      22,
+      23
      ]
     },
     "CRE": {
-     "valeur": "946459556.174",
+     "valeur": "971031884.174",
      "societes": [
       1,
       2,
@@ -49601,11 +50295,12 @@
       19,
       20,
       22,
+      23,
       24
      ]
     },
     "ACE": {
-     "valeur": "33413212.372",
+     "valeur": "33995516.372",
      "societes": [
       1,
       2,
@@ -49621,6 +50316,7 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
@@ -49674,7 +50370,7 @@
      ]
     },
     "PM": {
-     "valeur": "2276360516.550",
+     "valeur": "2311864626.550",
      "societes": [
       1,
       4,
@@ -49686,11 +50382,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "PMC": {
-     "valeur": "86556308",
+     "valeur": "98994654",
      "societes": [
       4,
       7,
@@ -49698,11 +50395,12 @@
       19,
       20,
       22,
+      23,
       24
      ]
     },
     "PAV": {
-     "valeur": "646645423.856",
+     "valeur": "655384134.856",
      "societes": [
       1,
       4,
@@ -49716,11 +50414,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "CAV": {
-     "valeur": "646645423.856",
+     "valeur": "655384134.856",
      "societes": [
       1,
       4,
@@ -49734,11 +50433,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "CSV": {
-     "valeur": "609148818.646",
+     "valeur": "618058006.646",
      "societes": [
       1,
       4,
@@ -49752,11 +50452,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "PAVN": {
-     "valeur": "486220703.199",
+     "valeur": "492129738.199",
      "societes": [
       1,
       4,
@@ -49769,11 +50470,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "CSVN": {
-     "valeur": "448654327.196",
+     "valeur": "454498096.196",
      "societes": [
       1,
       4,
@@ -49786,11 +50488,12 @@
       18,
       20,
       22,
+      23,
       24
      ]
     },
     "PANN": {
-     "valeur": "1274840006.157",
+     "valeur": "1310103674.157",
      "societes": [
       1,
       2,
@@ -49801,11 +50504,12 @@
       12,
       15,
       22,
+      23,
       24
      ]
     },
     "CSNN": {
-     "valeur": "1009998235.776",
+     "valeur": "1034974371.776",
      "societes": [
       1,
       2,
@@ -49816,6 +50520,7 @@
       12,
       15,
       22,
+      23,
       24
      ]
     },
