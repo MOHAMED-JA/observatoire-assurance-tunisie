@@ -21,6 +21,7 @@ from oat import config
 from oat.annexes import LIBELLES_PUBLIES
 from oat.couleurs import couleurs
 from oat.db import Store
+from oat.effectifs import effectifs_cga
 from oat.etats_financiers import POSTES
 
 DEPUIS = 2023            # premier exercice publié dans le benchmark
@@ -124,6 +125,14 @@ def _indicateurs() -> list[Indicateur]:
         Indicateur("immo_fp", "Actifs incorporels et corporels d'exploitation / fonds propres",
                    "الأصول غير المادية والمادية للاستغلال / الأموال الذاتية", "immobilisations", ("AI", "ACE"),
                    ("CP", "RN"), sens="down"),
+        Indicateur("effectifs", "Effectif (nombre d'employés)", "عدد الأعوان", "salaries", ("EFF",), (),
+                   unite="nb", note="Rapport annuel du Comité général des assurances, annexe « Principaux "
+                   "indicateurs du secteur d'assurance par compagnie »."),
+        Indicateur("effectifs.croissance", "Évolution des effectifs", "تطور عدد الأعوان", "salaries", ("EFF",),
+                   ("EFF_1",), moins=("EFF_1",)),
+        Indicateur("primes_par_salarie", "Primes émises par employé", "الأقساط المصدرة لكل عون", "salaries",
+                   ("CA",), ("EFF",), sens="up", unite="dt",
+                   note="Primes émises (états financiers) / effectif publié par le CGA pour le même exercice."),
         Indicateur("solvabilite", "Taux de couverture de la marge de solvabilité (estimation)",
                    "نسبة تغطية هامش الملاءة (تقدير)", "solvabilite", ("SOL.C",), ("SOL.E",), sens="up",
                    estimation=True, unite="%",
@@ -140,6 +149,8 @@ def evaluer(ind: Indicateur, v: dict[str, Decimal]) -> Decimal | None:
     if any(k not in v for k in (*ind.num, *ind.den, *ind.moins, *ind.den_moins)):
         return None
     num = sum((v[k] for k in ind.num), Decimal(0)) - sum((v[k] for k in ind.moins), Decimal(0))
+    if not ind.den:                    # valeur brute (effectif), pas un ratio
+        return num
     den = (sum((v[k] for k in ind.den), Decimal(0)) - sum((v[k] for k in ind.den_moins), Decimal(0))) * ind.coef
     return num / den if den > 0 else None
 
@@ -286,6 +297,24 @@ def _ftusa(store: Store) -> tuple[dict[int, dict[int, dict[str, Decimal]]], dict
     return per, tot, src
 
 
+def _effectifs(companies: dict[int, dict[str, Any]]) \
+        -> tuple[dict[int, dict[int, dict[str, Decimal]]], dict[int, dict[str, Decimal]], dict[int, tuple[str, int]]]:
+    """Effectifs du rapport annuel du CGA (texte déjà archivé), contrôlés par le total publié."""
+    par_cle = {c["cle"]: cid for cid, c in companies.items()}
+    per: dict[int, dict[int, dict[str, Decimal]]] = defaultdict(dict)
+    tot: dict[int, dict[str, Decimal]] = {}
+    src: dict[int, tuple[str, int]] = {}
+    for y, lec in effectifs_cga(config.RAPPORTS_DIR).items():
+        if y < LECTURE_DEPUIS or not lec.effectifs or lec.total is None:
+            continue
+        for cle, n in lec.effectifs.items():
+            if cle in par_cle:
+                per[par_cle[cle]][y] = {"EFF": Decimal(n)}
+        tot[y] = {"M.EFF": Decimal(lec.total)}
+        src[y] = (lec.url, lec.page or 0)
+    return per, tot, src
+
+
 # --------------------------------------------------------------------------- construction
 
 
@@ -305,6 +334,7 @@ def build_benchmark(store: Store) -> dict[str, Any]:
     ef, ef_src = _ef(store)
     ax, ax_src = _annexes(store)
     ft, ft_tot, ft_src = _ftusa(store)
+    eff, eff_tot, eff_src = _effectifs(companies)
 
     docs: list[str] = []
     doc_index: dict[str, int] = {}
@@ -320,7 +350,7 @@ def build_benchmark(store: Store) -> dict[str, Any]:
     sources: dict[int, dict[int, dict[str, list[Any]]]] = {}
     for cid, c in companies.items():
         kind = c["type"]
-        years = set(ef.get(cid, {})) | set(ax.get(cid, {})) | set(ft.get(cid, {}))
+        years = set(ef.get(cid, {})) | set(ax.get(cid, {})) | set(ft.get(cid, {})) | set(eff.get(cid, {}))
         s: dict[int, dict[str, Decimal]] = {}
         sr: dict[int, dict[str, list[Any]]] = {}
         for y in sorted(years):
@@ -338,6 +368,10 @@ def build_benchmark(store: Store) -> dict[str, Any]:
                 v[k] = x
                 u, p = ft_src[y]
                 so[k] = [doc(u), p]
+            for k, x in eff.get(cid, {}).get(y, {}).items():
+                v[k] = x
+                u, p = eff_src[y]
+                so[k] = [doc(u), p]
             # société sans activité vie : postes vie nuls (et inversement pour les branches non-vie)
             if kind in ("non_vie", "reassurance"):
                 for k in ("PAV", "CAV", "CSV"):
@@ -353,11 +387,13 @@ def build_benchmark(store: Store) -> dict[str, Any]:
     def complete(eid: str, kind: str, s: dict[int, dict[str, Decimal]], credit: bool) -> None:
         for y, v in s.items():
             prev = s.get(y - 1, {})
-            for k in ("CA", "CP", "RN", "PLAC"):
+            for k in ("CA", "CP", "RN", "PLAC", "EFF"):
                 if k in prev:
                     v[f"{k}_1"] = prev[k]
             if ft_tot.get(y):
                 v.update(ft_tot[y])
+            if eff_tot.get(y):
+                v.update(eff_tot[y])
             sol = _solvabilite(kind, v, s, y, credit)
             if sol is not None:
                 v.update(sol[0])
@@ -407,11 +443,13 @@ def build_benchmark(store: Store) -> dict[str, Any]:
                 solva_info[(gid, y)] = {"societes": [f"c{m}" for m in members]}
         for y, v in gs.items():
             prev = gs.get(y - 1, {})
-            for k in ("CA", "CP", "RN", "PLAC"):
+            for k in ("CA", "CP", "RN", "PLAC", "EFF"):
                 if k in prev:
                     v[f"{k}_1"] = prev[k]
             if ft_tot.get(y):
                 v.update(ft_tot[y])
+            if eff_tot.get(y):
+                v.update(eff_tot[y])
 
     def export_series(eid: str, s: dict[int, dict[str, Decimal]], src: dict[int, dict[str, list[Any]]]) \
             -> dict[str, Any]:
@@ -442,7 +480,8 @@ def build_benchmark(store: Store) -> dict[str, Any]:
                         "annees": export_series(gid, group_series[gid], group_sources[gid])})
 
     annees = sorted({int(y) for e in entites for y in e["annees"]})
-    marche = {str(y): {k: str(x) for k, x in ft_tot[y].items()} for y in sorted(ft_tot) if y >= DEPUIS}
+    marche = {str(y): {k: str(x) for k, x in {**ft_tot.get(y, {}), **eff_tot.get(y, {})}.items()}
+              for y in sorted(set(ft_tot) | set(eff_tot)) if y >= DEPUIS}
     libelles = {k: {"fr": fr, "ar": ar} for k, (fr, ar, _) in POSTES.items()}
     for b, bfr, bar, _ in BRANCHES:
         for el, (fr, ar) in LIBELLES_PUBLIES.items():
@@ -451,6 +490,7 @@ def build_benchmark(store: Store) -> dict[str, Any]:
         libelles[f"F.{b}"] = {"fr": f"Primes FTUSA — {bfr}", "ar": f"أقساط FTUSA — {bar}"}
     libelles["F.vie"] = {"fr": "Primes FTUSA — Vie", "ar": "أقساط FTUSA — الحياة"}
     libelles["F.total"] = {"fr": "Primes FTUSA — Total", "ar": "أقساط FTUSA — المجموع"}
+    libelles["EFF"] = {"fr": "Effectif (CGA)", "ar": "عدد الأعوان (الهيئة العامة للتأمين)"}
     libelles["SOL.C"] = {"fr": "Marge de solvabilité constituée (estimation)", "ar": "هامش الملاءة المكوَّن (تقدير)"}
     libelles["SOL.E"] = {"fr": "Marge de solvabilité minimale (estimation)", "ar": "هامش الملاءة الأدنى (تقدير)"}
     return {
