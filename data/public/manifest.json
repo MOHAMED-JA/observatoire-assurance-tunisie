@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-17T23:21:14Z",
+ "genere_le": "2026-12-17T23:49:26Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -15,8 +15,8 @@
   },
   {
    "nom": "analyse.json",
-   "octets": 965042,
-   "sha256": "46f6b6528dde4c470be1fbc498aaef957602fdbd639273d7d1c81f9d621aee0f"
+   "octets": 965300,
+   "sha256": "e7be8d393d75a57d33c49276f0cfcba710981c7eb4a593693efd9a9bca4494ff"
   },
   {
    "nom": "benchmark.json",
@@ -36,7 +36,7 @@
   {
    "nom": "lois_finances.json",
    "octets": 326759,
-   "sha256": "f2fa2d295db7e105713692decad65d005bc09246210352a9395cd62afe5e5be9"
+   "sha256": "5a24baee7c5379c4a4c8dceface99451096e0f2eb675579fe89a9f9f88d80788"
   },
   {
    "nom": "market.json",
@@ -51,7 +51,7 @@
   {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "efd93c1089fd12e24f424b3d0411fb90e49cf2e9777713599c33b3effe16a1fc"
+   "sha256": "b3d069e83e19e75d38c17f84daef018028189a5e66e8b24ed33b4bdb1a55a5ec"
   },
   {
    "nom": "news.json",
@@ -60,13 +60,13 @@
   },
   {
    "nom": "preuves.json",
-   "octets": 342679,
-   "sha256": "0070c61871588894524457a1d40038a4d45e795fa38d2194e1fcc25510780429"
+   "octets": 343965,
+   "sha256": "b96492bad0368f8bb0ea00a1a32032936e3c8cd1d7b281703d8f9c4f1258b80a"
   },
   {
    "nom": "publications.json",
    "octets": 381031,
-   "sha256": "f32505af1fcddc0245add95b8ee1333317afde6f433eea8fbc0009e3607b78e9"
+   "sha256": "852d26facc916f6fc06b1ac73dcc3bc296504a1de796ef69da66d90e8448a30d"
   },
   {
    "nom": "rapports.json",
@@ -81,12 +81,12 @@
   {
    "nom": "reglementation.json",
    "octets": 300806,
-   "sha256": "7b445526137e9fd22db365ff1644b134e779a139771999f36c44ac15431e45b8"
+   "sha256": "bdf182ee45bef7d93062b0d7b63014f3a5cfca2892a7ac586abe2d8d827e1507"
   },
   {
    "nom": "sources.json",
-   "octets": 35341,
-   "sha256": "d0d485860e793de07f1d12040760c3f4cfd3cd9d91a374c518ea554056ac7749"
+   "octets": 35351,
+   "sha256": "7e939db24a0f70ed1bf778e3e82705b3d39b964f4afa007a843c9ac05427518c"
   }
  ]
 }
