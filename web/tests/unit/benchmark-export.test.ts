@@ -1,0 +1,130 @@
+import JSZip from "jszip";
+import { describe, expect, it } from "vitest";
+import { inkOn, marketMembers, peerSet, prepareBenchmark, valueOf, type Benchmark } from "@/lib/benchmark";
+import {
+  buildBenchPptx, buildBenchXlsx, buildPlan, consolidated, exportDict, fileName, fit, fmtCell, heat, palette, techTable, usedDocuments,
+} from "@/lib/benchmark-export";
+import { MIME } from "@/lib/selection-export";
+import { load } from "./load";
+
+// Vrais chiffres exportés par le collecteur (benchmark.json) : aucune donnée inventée.
+const b: Benchmark = prepareBenchmark(load<Record<string, unknown>>("benchmark.json"));
+const bh = b.entites.find((e) => e.id === "c4")!;
+const year = 2025;
+const unzip = async (x: Blob) => JSZip.loadAsync(await x.arrayBuffer());
+const input = (locale: "fr" | "ar", theme: "sombre" | "clair") => ({
+  b, focus: bh, year, mode: "marche", members: marketMembers(b), peerOf: (y: number) => peerSet(b, bh, "marche", y), locale, theme,
+  site: "https://example.org/fr/benchmark/",
+});
+
+describe("plan des exports", () => {
+  it("vision consolidée : groupes à la place de leurs sociétés, dix premières, compagnie choisie incluse", () => {
+    const cols = consolidated(b, year, bh);
+    expect(cols.some((e) => e.id === "c4")).toBe(true);
+    expect(cols.some((e) => e.id === "c11")).toBe(false); // COMAR est dans le groupe COMAR
+    expect(cols.some((e) => e.id === "g-comar")).toBe(true);
+    expect(cols.some((e) => e.categorie === "reassurance")).toBe(false);
+    const comar = b.entites.find((e) => e.id === "c11")!;
+    expect(consolidated(b, year, comar).at(-1)!.id).toBe("c11");
+  });
+
+  it("comptes techniques : montants en MDT, ratios recalculés", () => {
+    const t = techTable(b, consolidated(b, year, bh), bh, year, "auto", "fr");
+    const col = t.focusCol!;
+    const pe = t.rows[0]!.cells[col]!, rt = t.rows.find((r) => r.label.startsWith("Résultat technique") && !r.ratio)!.cells[col]!;
+    expect(pe).toBeCloseTo(bh.annees["2025"]!.v["auto.pe"]! / 1e6, 6);
+    expect(t.rows.at(-1)!.cells[col]).toBeCloseTo(rt / pe, 6);
+    const g = techTable(b, consolidated(b, year, bh), bh, year, "global", "ar");
+    expect(g.rows[0]!.cells[g.focusCol!]).toBeCloseTo(bh.annees["2025"]!.v.CA! / 1e6, 6);
+    expect(g.head[0]).toBe("كل الفروع");
+  });
+
+  it("tableaux d'évolution : une ligne par société et la référence ; valeurs du collecteur", () => {
+    const plan = buildPlan(b, bh, year, "marche", (y) => peerSet(b, bh, "marche", y), "fr");
+    expect(plan.tables).toHaveLength(18);
+    const sp = plan.tables.find((t) => t.id === "sp_brut")!;
+    expect(sp.groups).toHaveLength(8);
+    expect(sp.head).toHaveLength(1 + 8 * b.annees.length);
+    const row = sp.rows.find((r) => r.focus)!;
+    expect(row.cells[b.annees.indexOf(2025)]).toBe(valueOf(bh, "sp_brut.auto", 2025));
+    expect(sp.rows.at(-1)!.reference).toBe(true);
+    expect(plan.tables.find((t) => t.id === "sal")!.na).toBe(true);
+    expect(Object.values(plan.sheetOf).every((k) => k >= 1 && k <= 12)).toBe(true);
+  });
+});
+
+describe("couleurs et formats", () => {
+  it("palette : couleur de la compagnie adaptée au fond, encre lisible", () => {
+    expect(palette(bh, "sombre").brand).toBe(bh.couleur.sombre.slice(1).toUpperCase());
+    expect(palette(bh, "clair").brand).toBe(bh.couleur.clair.slice(1).toUpperCase());
+    expect(inkOn("#FFFFFF")).toBe("#0b1630");
+    expect(inkOn("#072343")).toBe("#ffffff");
+  });
+  it("palette : deuxième couleur du logo (bleu et rouge de BH), sinon la première", () => {
+    expect(bh.couleur.secondaire).toBeDefined();
+    expect(palette(bh, "sombre").brand2).toBe(bh.couleur.secondaire!.sombre.slice(1).toUpperCase());
+    expect(palette(bh, "clair").brand2).toBe(bh.couleur.secondaire!.clair.slice(1).toUpperCase());
+    expect(palette(bh, "clair").brand2).not.toBe(palette(bh, "clair").brand);
+    const mono = { ...bh, couleur: { ...bh.couleur, secondaire: undefined } };
+    expect(palette(mono, "clair").brand2).toBe(palette(mono, "clair").brand);
+  });
+  it("échelle de couleur : meilleur en vert selon le sens, rien sans sens ni avec moins de trois valeurs", () => {
+    const p = palette(bh, "clair");
+    expect(heat([0.5, 0.7, 0.9], 0, "down", p)).toBe(p.good);
+    expect(heat([0.5, 0.7, 0.9], 0, "up", p)).toBe(p.bad);
+    expect(heat([0.5, 0.7, 0.9], 0, null, p)).toBeNull();
+    expect(heat([0.5, null], 0, "up", p)).toBeNull();
+    expect(heat([0.5, 0.5, 0.5], 0, "up", p)).toBeNull();
+  });
+  it("logo placé sans déformation, centré dans sa boîte", () => {
+    expect(fit(2, { x: 0, y: 0, w: 2, h: 2 })).toEqual({ x: 0, y: 0.5, w: 2, h: 1 });
+    expect(fit(0.5, { x: 0, y: 0, w: 2, h: 2 })).toEqual({ x: 0.5, y: 0, w: 1, h: 2 });
+  });
+  it("formats et nom de fichier", () => {
+    expect(fmtCell(null, "pct", "fr")).toBe("ND");
+    expect(fmtCell(null, "pct", "ar")).toBe(exportDict("ar").na);
+    expect(fmtCell(0.256, "pct", "fr", 1)).toMatch(/^25,6\s%$/);
+    expect(fmtCell(1.5, "x", "fr")).toMatch(/^1,50 x$/);
+    expect(fmtCell(208.711, "mdt", "fr")).toMatch(/^208,71$/);
+    expect(fmtCell(3, "rank", "fr")).toBe("3");
+    expect(fileName("pptx", bh, 2025, "ar", "clair")).toBe(`benchmark-${bh.cle.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-2025-ar-clair.pptx`);
+    expect(usedDocuments(b, [bh], 2025).every((u) => u.startsWith("https://"))).toBe(true);
+  });
+});
+
+describe("fichiers", () => {
+  it("classeur : feuilles au plan du fichier de référence, thème et langue", async () => {
+    for (const [locale, theme] of [["fr", "sombre"], ["ar", "clair"]] as const) {
+      const book = await buildBenchXlsx(input(locale, theme));
+      expect(book.type).toBe(MIME.xlsx);
+      const z = await unzip(book);
+      const wb = await z.file("xl/workbook.xml")!.async("string");
+      const names = [...wb.matchAll(/<sheet [^>]*?name="([^"]*)"/g)].map((m) => m[1]!.replace(/&amp;/g, "&").replace(/&apos;|&#39;/g, "'"));
+      expect(names).toEqual(exportDict(locale).sheets.map((s) => s.slice(0, 31)));
+      const strings = await z.file("xl/sharedStrings.xml")!.async("string");
+      expect(strings).toContain(bh.nom);
+      const styles = await z.file("xl/styles.xml")!.async("string");
+      expect(styles).toContain(palette(bh, theme).brand);
+      expect(styles).toContain(palette(bh, theme).brand2);
+      if (locale === "ar") expect(await z.file("xl/worksheets/sheet1.xml")!.async("string")).toContain('rightToLeft="1"');
+    }
+  }, 30000);
+
+  it("présentation : 22 diapositives, couleur de la compagnie, points d'attention", async () => {
+    for (const [locale, theme] of [["fr", "sombre"], ["ar", "clair"]] as const) {
+      const deck = await buildBenchPptx({ ...input(locale, theme), logoUrl: null });
+      expect(deck.type).toBe(MIME.pptx);
+      const z = await unzip(deck);
+      const slides = Object.keys(z.files).filter((f) => /^ppt\/slides\/slide\d+\.xml$/.test(f));
+      expect(slides).toHaveLength(22);
+      const s3 = await z.file("ppt/slides/slide3.xml")!.async("string");
+      expect(s3).toContain(palette(bh, theme).brand);
+      expect(s3).toContain(palette(bh, theme).brand2);
+      expect(await z.file("ppt/slides/slide1.xml")!.async("string")).toContain(palette(bh, theme).brand2);
+      const s21 = await z.file("ppt/slides/slide21.xml")!.async("string");
+      expect(s21).toContain(exportDict(locale).strengths);
+      const charts = Object.keys(z.files).filter((f) => /^ppt\/charts\/chart\d+\.xml$/.test(f));
+      expect(charts.length).toBeGreaterThan(3);
+    }
+  }, 30000);
+});
