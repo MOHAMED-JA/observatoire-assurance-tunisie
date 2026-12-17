@@ -143,3 +143,12 @@ def test_personnel_et_actifs_bruts() -> None:
     assert bm.evaluer(_ind("part_personnel"), v) == D("0.4")
     assert bm.evaluer(_ind("immo_brut_fp"), v) == D("0.1")
     assert bm.evaluer(_ind("cout_moyen_salarie"), {"PERS": D(1)}) is None  # effectif non publié
+
+
+def test_sp_net_vie_et_global() -> None:
+    v = {"PAVN": D(200), "CSVN": D(170), "PANN": D(800), "CSNN": D(560)}          # DEMO-TEST
+    assert bm.evaluer(_ind("sp_net.vie"), v) == D("0.85")
+    assert bm.evaluer(_ind("sp_net.global"), v) == D("0.73")
+    # spécialiste vie : pas d'activité non-vie, ses montants nets non-vie valent zéro, pas « non disponible »
+    assert not bm._exerce("vie", "PANN") and bm._exerce("mixte", "PANN") and bm._exerce("vie", "PAVN")
+    assert bm.evaluer(_ind("sp_net.global"), {"PAVN": D(200), "CSVN": D(170)}) is None

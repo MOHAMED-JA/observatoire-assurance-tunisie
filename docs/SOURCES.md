@@ -1046,6 +1046,14 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
 - **Postes complémentaires du bilan et du résultat** (S18) : créances (AC6), actifs corporels d'exploitation (AC2),
   provisions d'assurance vie (PA32) et part des réassureurs (AC52), impôt sur le résultat (CHNT4, contrôlé par le
   sous-total « après impôt »), primes, charges et résultat technique vie.
+- **S/P net de réassurance vie et global** (S18, lecteur v12) : colonne « opérations nettes » des états de résultat
+  technique non-vie et vie (primes acquises PRNV1 / PRV1, charge de sinistres CHNV1 + CHNV2 / CHV1 + CHV2), retenue
+  pour chaque poste seulement si brut ± cessions = net. S/P net vie = charge nette vie / primes acquises nettes vie ;
+  S/P net global = (charges nettes non-vie + vie) / (primes nettes non-vie + vie), une activité non exercée comptant
+  pour zéro. Le lecteur v12 lit aussi les négatifs imprimés entre chevrons « <164 990 319> » (ASTREE, UIB, GAT Vie)
+  et prend la somme des sous-postes quand un en-tête est imprimé « 0 » au-dessus d'eux (STAR 2022, BH 2024) : la
+  relecture corrige ainsi des valeurs publiées à tort (charge de sinistres vie ASTREE 2015 et 2024, STAR 2022 ;
+  résultat de GAT Vie 2010 et 2011, déficitaires ; créances BH 2024).
 - **Parts de marché par branche** : rapport annuel de la FTUSA (S27).
 - **Marge de solvabilité (estimation, toujours signalée)** : Code des assurances, articles 58 et 58 bis
   (texte archivé depuis le site du CGA, S20). Marge constituée = capitaux propres avant résultat − actifs

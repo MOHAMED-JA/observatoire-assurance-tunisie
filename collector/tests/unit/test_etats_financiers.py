@@ -61,9 +61,36 @@ def test_takaful_technical_statements_not_read() -> None:
     assert "états de résultat technique non lisibles" in e.notes
 
 
-def test_inconsistent_equity_is_a_problem() -> None:
-    e = extract(read("uib_assurances_fd311225"))
-    assert e.problems and "capitaux propres" in e.problems[0]
+def test_angle_bracket_negatives() -> None:
+    # UIB 2025 imprime les négatifs entre chevrons « <5 504 008> » : perte de l'exercice, capitaux propres cohérents
+    text = read("uib_assurances_fd311225")
+    e = extract(text)
+    assert e.problems == []
+    assert e.values["RN"] == Decimal("-5504008") and e.values["CP"] == Decimal("24162006")
+    # DEMO-TEST : chevrons effacés, les pertes deviennent des gains et les capitaux propres ne se recoupent plus
+    bad = extract(text.replace("<", "").replace(">", ""))
+    assert bad.problems and "capitaux propres" in bad.problems[0]
+
+
+def test_net_of_reinsurance_premiums_and_claims() -> None:
+    # colonne « opérations nettes » : retenue seulement si brut ± cessions = net
+    v = extract(read("bh_assurance_efd311225")).values
+    assert (v["PANN"], v["CSNN"]) == (Decimal("92950314"), Decimal("80422924"))
+    assert (v["PAVN"], v["CSVN"]) == (Decimal("62912194"), Decimal("58828879"))
+    assert v["PAVN"] < v["PAV"] and v["CSVN"] < v["CSV"]
+    # spécialiste vie : rien de net en non-vie (pas d'état technique non-vie)
+    v = extract(read("hayett_assurances_efd311225")).values
+    assert "PANN" not in v and v["PAVN"] == Decimal("133080536")
+
+
+def test_zero_header_takes_sum_of_sub_items() -> None:
+    # DEMO-TEST : en-tête « CHV1 » imprimé « 0 » au-dessus de sous-postes chiffrés (cas réel : STAR 2022)
+    lines = split_lines(
+        "CHV1  Charge de sinistres                    0\n"
+        "CHV11 Montants payés              14 234 412    -1 780 037    12 454 375    12 585 371\n"
+        "CHV12 Variation des provisions     2 330 161    -1 354 798       975 362     6 287 211\n")
+    b = Block("vie", lines, [t.end for t in lines[1].tokens])  # colonnes : brut, cessions, net N, net N-1
+    assert b.value("CHV1", 0) == Decimal("16564573") and b.value("CHV1", 2) == Decimal("13429737")
 
 
 def test_ratios_from_biat_2025() -> None:
@@ -232,8 +259,8 @@ def test_complementary_items_are_dropped_not_quarantined() -> None:
 def test_complete_ignores_complementary_items() -> None:
     base = {k: Decimal(1) for k in POSTES_BASE}
     assert complete(base) and not complete({k: v for k, v in base.items() if k != "TA"})
-    assert {"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "AIB", "ACEB", "IS", "RAI", "PM", "PMC", "PAV", "CAV", "CSV"} \
-        == POSTES_COMPLEMENTAIRES and not POSTES_COMPLEMENTAIRES & POSTES_BASE
+    assert {"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "AIB", "ACEB", "IS", "RAI", "PM", "PMC", "PAV", "CAV", "CSV",
+            "PAVN", "CSVN", "PANN", "CSNN"} == POSTES_COMPLEMENTAIRES and not POSTES_COMPLEMENTAIRES & POSTES_BASE
 
 
 def test_technical_result_split_life_non_life() -> None:

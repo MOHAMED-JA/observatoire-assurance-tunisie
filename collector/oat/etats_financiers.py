@@ -86,6 +86,8 @@ def split_lines(text: str) -> list[Line]:
         for raw in page.splitlines():
             # signe moins typographique (trait d'union conditionnel U+00AD ou U+2010, tirets, moins U+2212)
             raw = re.sub(r"[\u00ad\u2010\u2011\u2012\u2013\u2212](?=\d)", "-", raw)
+            # négatif entre chevrons « <164 990 319> » (ASTREE, UIB, GAT Vie) : lu comme « (164 990 319) »
+            raw = re.sub(r"<\s?(\d[\d .\u00a0\u202f]*(?:,\d+)?)\s?>", lambda m: f"({m.group(1).strip()})", raw)
             if re.fullmatch(r"\s*[.]?[+/][-+/. ]*", raw):
                 continue                    # marque de signe seule (« .+ », « /- ») d'un libellé sur trois lignes
             m = _CODE.match(raw)
@@ -228,6 +230,12 @@ class Block:
             vals0 = [self.value(k, col) for k in kids]
             return None if not kids else _total(vals0)
         ln = self.lines[i]
+        # en-tête dont les seuls chiffres sont des zéros égarés (« CHV1 Charge de sinistres   0 », STAR 2022)
+        # alors que ses sous-postes sont chiffrés : la somme des sous-postes fait foi
+        if ln.tokens and all(t.value == 0 for t in ln.tokens) and (kids := self._children(code)):
+            total = _total([self.value(k, col) for k in kids])
+            if total is not None:
+                return total
         if ln.tokens:
             hit = [t.value for t in ln.tokens if t.col == col]
             if len(hit) == 1:
@@ -441,6 +449,18 @@ def _col_first(b: Block) -> int | None:
     return 0 if len(b.columns) >= 2 else None
 
 
+def _net(b: Block, code: str) -> Decimal | None:
+    """Montant net de réassurance d'un poste d'un état technique (colonnes brut, cessions, net) : retenu seulement
+    si brut ± cessions = net (signe des cessions imprimé selon la société)."""
+    if len(b.columns) < 4 or not b.has(code):
+        return None
+    brut, ces, net = b.value(code, 0), b.value(code, 1), b.value(code, 2)
+    if brut is None or net is None:
+        return None
+    ces = ces or Decimal(0)
+    return net if any(_ok(brut + x, net) for x in (ces, -ces)) else None
+
+
 def _cols_technique(b: Block) -> tuple[int | None, int | None]:
     return (0, 2) if len(b.columns) >= 4 else (None, None)
 
@@ -527,6 +547,14 @@ POSTES: dict[str, tuple[str, str, str]] = {
     "CAV": ("Primes émises vie", "الأقساط المصدرة للتأمين على الحياة", "PRV11, état technique vie, brut."),
     "CSV": ("Charge de sinistres vie", "عبء الحوادث للتأمين على الحياة",
             "CHV1 + CHV2, état technique vie, brut (prestations et variation des provisions d'assurance vie)."),
+    "PAVN": ("Primes acquises vie nettes de réassurance", "الأقساط المكتسبة للتأمين على الحياة الصافية",
+             "PRV1, état technique vie, colonne « opérations nettes » (brut − cessions)."),
+    "CSVN": ("Charge de sinistres vie nette de réassurance", "عبء الحوادث للتأمين على الحياة الصافي",
+             "CHV1 + CHV2, état technique vie, colonne « opérations nettes »."),
+    "PANN": ("Primes acquises non vie nettes de réassurance", "الأقساط المكتسبة لغير الحياة الصافية",
+             "PRNV1, état technique non vie, colonne « opérations nettes »."),
+    "CSNN": ("Charge de sinistres non vie nette de réassurance", "عبء الحوادث لغير الحياة الصافي",
+             "CHNV1 + CHNV2, état technique non vie, colonne « opérations nettes »."),
     "RAI": ("Résultat des activités ordinaires avant impôt", "نتيجة الأنشطة العادية قبل الضريبة",
             "Sous-total imprimé de l'état de résultat avant le poste CHNT4 ; retenu avec l'impôt sur le résultat."),
     "TREV": ("Total des revenus", "مجموع الإيرادات",
@@ -547,7 +575,7 @@ class Extraction:
 
 # RTNV ou RTV manque si la catégorie (non-vie ou vie) n'est pas exercée
 POSTES_COMPLEMENTAIRES = frozenset({"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "AIB", "ACEB", "IS", "RAI", "PM",
-                                    "PMC", "PAV", "CAV", "CSV"})
+                                    "PMC", "PAV", "CAV", "CSV", "PAVN", "CSVN", "PANN", "CSNN"})
 POSTES_BASE = frozenset(POSTES) - POSTES_COMPLEMENTAIRES
 
 
@@ -766,6 +794,18 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
                     put("RNT", r["PRNT2"] - r["CHNT3"] + r["PRNT4"] - r["CHNT5"], res.pages[0])  # type: ignore[operator]
                     put("TREV", vals["PA"] + r["PRNT1"] + g_v["PRV2"] + g_v["PRV3"] + g_nv["PRNV2"]  # type: ignore[operator]
                         + g_v["PRV4"] + r["PRNT2"] + r["PRNT4"], page)
+            # primes et sinistres nets de réassurance (colonne « opérations nettes »), retenus seulement si
+            # brut ± cessions = net pour chaque poste
+            for blk, (pa_c, cs_c), (k_pa, k_cs) in ((nv, ("PRNV1", ("CHNV1", "CHNV2")), ("PANN", "CSNN")),
+                                                    (vie, ("PRV1", ("CHV1", "CHV2")), ("PAVN", "CSVN"))):
+                if blk is None:
+                    continue
+                pa_n = _net(blk, pa_c)
+                cs_parts = [_net(blk, c) if blk.has(c) else Decimal(0) for c in cs_c]
+                if pa_n is not None and all(v is not None for v in cs_parts):
+                    cs_n = sum((v for v in cs_parts if v is not None), Decimal(0))
+                    put(k_pa, pa_n, blk.pages[0])
+                    put(k_cs, -cs_n if blk.charges_negatives else cs_n, blk.pages[0])
         else:
             notes.append("colonnes des états techniques non identifiées")
         rt = None

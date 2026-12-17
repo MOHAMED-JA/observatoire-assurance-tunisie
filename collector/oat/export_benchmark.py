@@ -51,7 +51,8 @@ FTUSA_VIE = "vie"
 FTUSA_TOTAL = "total_directes"
 
 # postes des états financiers exercés seulement en vie (nuls pour une société non-vie) ou en non-vie
-_POSTES_VIE = {"PAV", "CAV", "CSV", "PM", "PMC", "RTV"}
+_POSTES_VIE = {"PAV", "CAV", "CSV", "PM", "PMC", "RTV", "PAVN", "CSVN"}
+_POSTES_NON_VIE = {"PANN", "CSNN"}
 
 
 def _q(v: Decimal, places: str = "0.0001") -> str:
@@ -104,6 +105,13 @@ def _indicateurs() -> list[Indicateur]:
                    note="Prestations et variation des provisions d'assurance vie (CHV1 + CHV2) / primes acquises vie."),
         Indicateur("sp_brut.global", "S/P brut — Global", "نسبة الحوادث الخام — الإجمالي", "sp_brut", ("CS",),
                    ("PA",), sens="down"),
+        Indicateur("sp_net.vie", "S/P net de réassurance — Vie", "نسبة الحوادث الصافية — الحياة", "sp_net",
+                   ("CSVN",), ("PAVN",), sens="down",
+                   note="État technique vie, colonne « opérations nettes » : (CHV1 + CHV2) / PRV1, chaque montant "
+                   "contrôlé par brut ± cessions = net."),
+        Indicateur("sp_net.global", "S/P net de réassurance — Global", "نسبة الحوادث الصافية — الإجمالي", "sp_net",
+                   ("CSNN", "CSVN"), ("PANN", "PAVN"), sens="down",
+                   note="Non-vie et vie, colonnes « opérations nettes » des états techniques."),
         Indicateur("croissance", "Croissance des primes émises", "نمو الأقساط المصدرة", "rentabilite", ("CA",),
                    ("CA_1",), moins=("CA_1",), sens="up"),
         Indicateur("roe", "ROE (résultat net / capitaux propres moyens N, N-1)", "مردودية الأموال الذاتية",
@@ -347,6 +355,8 @@ def _exerce(kind: str, key: str) -> bool:
         return kind != "vie"
     if key in _POSTES_VIE or key == "F.vie":
         return kind not in ("non_vie", "reassurance")
+    if key in _POSTES_NON_VIE:
+        return kind != "vie"
     return True
 
 
@@ -425,6 +435,10 @@ def build_benchmark(store: Store) -> dict[str, Any]:
                 if k in prev:
                     v[f"{k}_1"] = prev[k]
             _cp_avant_affectation(v)
+            # activité non exercée : ses primes et sinistres nets valent zéro (S/P net global)
+            for k in ("PAVN", "CSVN", "PANN", "CSNN"):
+                if not _exerce(kind, k) and k not in v:
+                    v[k] = Decimal(0)
             if ft_tot.get(y):
                 v.update(ft_tot[y])
             if eff_tot.get(y):

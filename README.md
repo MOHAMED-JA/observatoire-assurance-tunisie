@@ -75,7 +75,7 @@ navigateur du visiteur.
 Rubrique « Benchmark » (FR/AR) : on choisit une compagnie ou un groupe (vision consolidée sans élimination) et
 l'exercice (depuis 2022), assureurs directs seulement (le réassureur Tunis Re est exclu) ; chaque indicateur est comparé au marché, à la même catégorie, au top 5 ou à des
 concurrents choisis : valeur, référence pondérée, écart, rang, bande de positionnement et lien vers la page du
-document source. Rubriques au plan du benchmark de référence : S/P brut et net par branche, rendement des
+document source. Rubriques au plan du benchmark de référence : S/P brut et net par branche (et net vie et global), rendement des
 placements, rentabilité comparée (ROE, ROR, croissance), taux d'IS, résultat technique par branche, créances / PE,
 actifs corporels et incorporels / fonds propres, effectifs, croissance des effectifs, masse salariale, coût moyen par salarié, part du personnel dans les charges et primes par salarié (notes des états financiers, effectif du CGA en repli), actifs immobilisés bruts / fonds propres avant affectation, puis ratio combiné, taux de cession,
 parts de marché par branche et marge de solvabilité (estimation, formule réglementaire affichée). Points

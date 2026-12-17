@@ -269,7 +269,7 @@ export function buildPlan(b: Benchmark, focus: Entite, year: number, mode: strin
     ...["global", "auto", "incendie", "sante", "vie", "transport", "rds"].map((x) => techTable(b, cols, focus, year, x, locale)),
     rankingTable(b, cols, focus, year, locale),
     ev("sp_brut", t.spBrut, [...br.map((x) => `sp_brut.${x}`), "sp_brut.vie", "sp_brut.global"]),
-    ev("sp_net", t.spNet, br.map((x) => `sp_net.${x}`)),
+    ev("sp_net", t.spNet, [...br.map((x) => `sp_net.${x}`), "sp_net.vie", "sp_net.global"]),
     ev("plac", t.plac, ["rendement_plac", "plac_pt"]),
     ev("renta", t.renta, ["roe", "ror", "croissance"]),
     ev("is", t.is, ["taux_is", "rentabilite_brute"]),
