@@ -165,6 +165,92 @@ def layout_pages(content: bytes, pages: list[int], dpi: int = DPI) -> dict[int, 
     return out
 
 
+_BORDER = "|[]!{}"
+
+
+def _grouped(txt: str) -> str:
+    """Montant reconnu (« 106336582 », « -2.287.832 ») réécrit par groupes de trois chiffres ; « # » si les
+    chiffres ne forment pas un montant (« -763969% », « 57/1373 ») : case illisible, jamais un zéro."""
+    m = re.fullmatch(r"([(\-]?)(\d{1,3}(?:[.,]\d{3})+|\d+)(\)?)", txt)
+    if m is None:
+        return "#"
+    d = re.sub(r"\D", "", m.group(2)).lstrip("0") or "0"
+    groups: list[str] = []
+    while len(d) > 3:
+        groups.insert(0, d[-3:])
+        d = d[:-3]
+    return m.group(1) + " ".join([d, *groups]) + m.group(3)
+
+
+def table_layout_from_tsv(tsv: str, char_width: float) -> str:
+    """Comme `layout_from_tsv`, pour les tableaux d'annexes insérés en image : les bords du tableau lus comme
+    caractères (« | », « ] ») sont retirés, les morceaux d'un même montant (« -97 » « 152357 ») réunis quelle que
+    soit la taille des groupes, chaque montant réécrit par groupes de trois chiffres, et un mot à chiffres qui
+    n'est pas un montant remplacé par « # »."""
+    rows = list(csv.DictReader(io.StringIO(tsv), delimiter="\t", quoting=csv.QUOTE_NONE))
+    lines: dict[tuple[int, int, int], list[tuple[int, int, int, str]]] = {}
+    for r in rows:
+        txt = (r.get("text") or "").strip().strip(_BORDER)
+        if r.get("level") != "5" or not txt:
+            continue
+        key = (int(r["block_num"]), int(r["par_num"]), int(r["line_num"]))
+        lines.setdefault(key, []).append((int(r["left"]), int(r["width"]), int(r["top"]), txt))
+    out: list[str] = []
+    for key in sorted(lines, key=lambda k: min(w[2] for w in lines[k])):
+        words: list[tuple[int, int, str, bool]] = []          # gauche, largeur, texte, montant
+        for left, width, _, txt in sorted(lines[key]):
+            num = bool(re.fullmatch(r"[(\-]?[\d.,]+\)?", txt))
+            if num and words and words[-1][3] and not words[-1][2].endswith(")") and not txt.startswith(("-", "(")) \
+                    and left - (words[-1][0] + words[-1][1]) < 1.6 * char_width:
+                pl, _, ptxt, _ = words[-1]
+                words[-1] = (pl, left + width - pl, ptxt + txt, True)
+            else:
+                junk = not num and bool(re.search(r"\d", txt)) and not re.search(r"[A-Za-zÀ-ÿ]{3}", txt)
+                words.append((left, width, "#" if junk else txt, num))
+        s = ""
+        for left, width, txt, num in words:
+            floor = len(s) + 1 if s else 0
+            if num:
+                txt = _grouped(txt)
+                start = max(round((left + width) / char_width) - len(txt), floor)
+            else:
+                start = max(round(left / char_width), floor)
+            s = s.ljust(start) + txt
+        out.append(s)
+    return "\n".join(out)
+
+
+def table_pages(content: bytes, pages: list[int], dpi: int = DPI) -> dict[int, str]:
+    """Texte en colonnes des pages demandées (tableaux d'annexes en image), reconnu en français."""
+    out: dict[int, str] = {}
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d)
+        pdf = tmp / "doc.pdf"
+        pdf.write_bytes(content)
+        for p in pages:
+            png = _render(pdf, p, tmp, dpi)
+            if png is None:
+                continue
+            try:
+                tsv = _tesseract(_upscale(png), "fra", "tsv")
+            except subprocess.TimeoutExpired:
+                continue
+            out[p] = table_layout_from_tsv(tsv, dpi / 300 * 32)
+    return out
+
+
+def annex_candidates(text: str, limit: int = 8, min_chars: int = 150) -> list[int]:
+    """Pages presque vides de la seconde moitié du document (annexes insérées en image), les plus proches
+    d'une page qui cite une annexe 11 à 16 d'abord."""
+    pages = text.split("\f")
+    n = len(pages)
+    low = [i + 1 for i, p in enumerate(pages) if len(p.strip()) < min_chars and i + 1 > n // 2 and i + 1 < n]
+    marks = [i + 1 for i, p in enumerate(pages) if re.search(r"(?i)annexe\W{0,4}(?:n\W{0,3})?1[1-6]\b", p)]
+    if marks:
+        low.sort(key=lambda q: (min(abs(q - m) for m in marks), q))
+    return sorted(low[:limit])
+
+
 def low_text_pages(text: str, max_pages: int = 15, min_chars: int = 150) -> list[int]:
     """Pages (1 = première) presque vides dans le texte extrait : titre seul, tableau inséré en image."""
     pages = text.split("\f")

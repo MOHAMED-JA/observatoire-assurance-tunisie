@@ -143,7 +143,8 @@ class BranchExtraction:
 
 
 def _despaced(s: str) -> str:
-    return re.sub(r"[\s'’_]", "", _plain(s))
+    # traits d'union typographiques (« Non‐Vie », U+2010) ramenés au tiret simple
+    return re.sub(r"[\s'’_]", "", re.sub(r"[\u2010-\u2015\u2212]", "-", _plain(s)))
 
 
 def find_sections(text: str) -> list[tuple[int, list[str]]]:
@@ -511,8 +512,10 @@ def _assign(row: Row, ends: list[int], n: int, dash_zero: bool = False) -> dict[
 # --------------------------------------------------------------------------- contrôle d'une colonne
 
 
-def _check(col: dict[str, Decimal]) -> dict[str, Decimal] | None:
-    """Éléments contrôlés d'une colonne, charges en positif ; None si les égalités du compte ne tombent pas."""
+def _check(col: dict[str, Decimal], ocr: bool = False) -> dict[str, Decimal] | None:
+    """Éléments contrôlés d'une colonne, charges en positif ; None si les égalités du compte ne tombent pas.
+    Lecture par OCR : seuls les éléments recoupés par une égalité sont gardés (frais d'acquisition et de gestion
+    si leur somme donne les charges d'acquisition et de gestion ; ni cessions ni commissions)."""
     g = col.get
     pa = g("pa")
     pe0, vpna0 = g("pe"), g("vpna")
@@ -557,6 +560,11 @@ def _check(col: dict[str, Decimal]) -> dict[str, Decimal] | None:
     pe = g("pe")
     if pe is not None and (g("vpna") is None or _ok(pa, pe + g("vpna"))):  # type: ignore[operator]
         out["pe"] = pe
+    if ocr:
+        fa, fd = g("facq"), g("fadm")
+        if fa is not None and fd is not None and _ok(abs(fa) + abs(fd), abs(cag_pos)):
+            out["facq"], out["fadm"] = abs(fa), abs(fd)
+        return out
     for k in ("facq", "fadm"):
         v = g(k)
         if v is not None and abs(v) <= abs(cag_pos) + 3:
@@ -568,13 +576,13 @@ def _check(col: dict[str, Decimal]) -> dict[str, Decimal] | None:
     return out
 
 
-def _check_col(col: dict[str, Decimal]) -> dict[str, Decimal] | None:
+def _check_col(col: dict[str, Decimal], ocr: bool = False) -> dict[str, Decimal] | None:
     """Comme `_check` ; si la ligne intitulée « Primes acquises » porte en fait les primes émises (ASTREE 2024 :
     solde de souscription = cette ligne + variation des primes non acquises − charges), seconde lecture où les
     primes acquises sont recalculées. Les égalités du compte tranchent."""
-    res = _check(col)
+    res = _check(col, ocr)
     if res is None and "pa" in col and "vpna" in col and "pe" not in col and col["vpna"] != 0:
-        res = _check({**col, "pe": col["pa"], "pa": col["pa"] + col["vpna"]})
+        res = _check({**col, "pe": col["pa"], "pa": col["pa"] + col["vpna"]}, ocr)
     return res
 
 
@@ -588,7 +596,7 @@ _EGALITES: dict[str, tuple[str, tuple[str, ...]]] = {
 }
 
 
-def _read_section(lines: list[str], page: int, exercice: int | None) -> BranchExtraction | None:
+def _read_section(lines: list[str], page: int, exercice: int | None, ocr: bool = False) -> BranchExtraction | None:
     header, rows = parse_rows(lines, page, exercice)
     if not any(r.key == "rt" for r in rows):
         return None
@@ -638,9 +646,11 @@ def _read_section(lines: list[str], page: int, exercice: int | None) -> BranchEx
             got = _assign(r, ends, n, dash_zero)
             if got is None:
                 continue
-            # case vide sur une ligne lue : montant nul (les égalités du compte le vérifient)
+            # case vide sur une ligne lue : montant nul (les égalités du compte le vérifient) ; par OCR, une case
+            # sans montant est illisible (« # ») et reste non disponible
             for k in range(n):
-                cols[k][r.key] = got.get(k, Decimal(0))
+                if k in got or not ocr:
+                    cols[k][r.key] = got.get(k, Decimal(0))
         names = _header_numbered(header, n) or _header_columns(header, ends)
         if any(not nm for nm in names):
             # une colonne sans en-tête : les libellés sont décalés ; lecture dans l'ordre si elle donne autant
@@ -650,7 +660,7 @@ def _read_section(lines: list[str], page: int, exercice: int | None) -> BranchEx
     ex = BranchExtraction(columns=names, page=page)
     checked: dict[int, dict[str, Decimal]] = {}
     for k in range(n):
-        c = _check_col(cols[k])
+        c = _check_col(cols[k], ocr)
         if c is not None:
             checked[k] = c
     if not checked:
@@ -674,13 +684,14 @@ def _read_section(lines: list[str], page: int, exercice: int | None) -> BranchEx
     return ex
 
 
-def extract(text: str, exercice: int | None, rtnv: Decimal | None = None) -> BranchExtraction:
-    """Lit l'annexe 13. `rtnv` : résultat technique non-vie de l'état de résultat (en dinars), pour contrôle."""
+def extract(text: str, exercice: int | None, rtnv: Decimal | None = None, ocr: bool = False) -> BranchExtraction:
+    """Lit l'annexe 13. `rtnv` : résultat technique non-vie de l'état de résultat (en dinars), pour contrôle.
+    `ocr` : texte reconnu par OCR (`ocr.table_pages`), lu avec les règles prudentes de `_check`."""
     unit = detect_unit(text) or 1
     best: BranchExtraction | None = None
-    for attempt in (text, respaced(text)):
+    for attempt in (text,) if ocr else (text, respaced(text)):
         for page, lines in find_sections(attempt):
-            ex = _read_section(lines, page, exercice)
+            ex = _read_section(lines, page, exercice, ocr)
             if ex is None:
                 continue
             if best is None or len(ex.values) > len(best.values):
@@ -692,6 +703,8 @@ def extract(text: str, exercice: int | None, rtnv: Decimal | None = None) -> Bra
         return BranchExtraction(notes=["annexe 13 non trouvée ou non lisible"])
     if unit != 1:
         best.values = {c: {k: v * unit for k, v in vals.items()} for c, vals in best.values.items()}
+    if ocr:
+        best.notes.append("annexe insérée en image, lue par OCR (éléments non recoupés par une égalité écartés)")
     _aggregate(best, rtnv)
     return best
 

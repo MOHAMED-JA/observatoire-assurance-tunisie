@@ -160,3 +160,27 @@ def test_ligne_primes_acquises_portant_les_primes_emises() -> None:
 def test_colonne_total_intitulee_montant() -> None:
     assert annexes.branche("Montant") is None
     assert annexes.branche("ASSURANCE DE GR") == "sante"
+
+
+def test_titre_non_vie_au_trait_d_union_typographique() -> None:
+    # « Non‐Vie » écrit avec U+2010 (STAR 2022) : l'annexe n'est pas prise pour une annexe vie
+    texte = _table(DEMO).replace("NON-VIE", "Non\u2010Vie")
+    assert annexes.extract(texte, 2025).branches["auto"]["rt"] == Decimal(_comptes(DEMO["AUTO"])["rt"])
+
+
+def test_lecture_ocr_prudente() -> None:
+    # DEMO-TEST : case illisible « # » (OCR) dans la colonne INCENDIE sur la ligne des frais d'acquisition
+    lignes = _table(DEMO).split("\n")
+    i = _ligne("\n".join(lignes), "Frais d'acquisition")
+    lignes[i] = lignes[i].replace(_fmt(DEMO["INCENDIE"]["facq"]).rjust(16), "#".rjust(16))
+    texte = "\n".join(lignes)
+    # lecture ordinaire : la case vide vaut zéro (borne seulement) ; par OCR elle reste non disponible
+    assert annexes.extract(texte, 2025).branches["incendie"]["facq"] == Decimal(0)
+    ex = annexes.extract(texte, 2025, ocr=True)
+    inc = ex.branches["incendie"]
+    assert "facq" not in inc and "fadm" not in inc and inc["cag"] == Decimal(2_500_000)
+    # éléments recoupés gardés ; cessions et commissions jamais publiées par OCR
+    auto = ex.branches["auto"]
+    assert (auto["facq"], auto["fadm"]) == (Decimal(4_000_000), Decimal(6_000_000))
+    assert "com" not in auto and "ced" not in auto
+    assert any("OCR" in n for n in ex.notes)

@@ -67,8 +67,10 @@ EF_PARSER_VERSION = 12  # 5 : capitaux propres hors modèle, codes coupés, colo
 #                             entre chevrons « <…> » (ASTREE, UIB, GAT Vie) ; en-têtes imprimés « 0 » au-dessus de
 #                             sous-postes chiffrés (somme des sous-postes)
 EF_COMPLEMENT_VERSION = 12  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
-ANNEXE_VERSION = 3  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation ;
+ANNEXE_VERSION = 4  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation ;
 # 3 : montants coupés sur deux lignes, libellés autour des montants, en-têtes numérotés (CARTE), tirets-zéros
+# 4 : titre « Non‐Vie » au trait d'union typographique (STAR 2022) ; annexe en image lue par OCR (STAR 2023)
+ANNEXE_OCR_PAR_PASSAGE = 10  # annexes en image lues par OCR par passage (quelques secondes par page, 8 pages au plus)
 ANNEXE_DEPUIS = 2021  # exercices dont l'annexe 13 est lue (benchmark dès 2023 : N-1 et charge moyenne sur 3 ans)
 
 
@@ -1226,7 +1228,7 @@ class PeriodicCollector(Collector):
             problems.append("exercice introuvable")
         if annee is not None and annee >= ANNEXE_DEPUIS and not any("exercice" in p for p in problems):
             self._ef_branches(cid, doc.url, annee, text, res.sha256,
-                              None if problems else ext.values.get("RTNV"))
+                              None if problems else ext.values.get("RTNV"), res.content)
         # notes (effectif, charges de personnel) : contrôlées à part, publiées même si les états ne sont pas lisibles
         notes_codes: set[str] = set()
         if annee is not None and not any("exercice" in p for p in problems):
@@ -1296,9 +1298,11 @@ class PeriodicCollector(Collector):
         return codes
 
     def _ef_branches(self, cid: int, url: str, annee: int, text: str, sha256: str | None,
-                     rtnv: Decimal | None) -> None:
+                     rtnv: Decimal | None, content: bytes | None = None) -> bool:
         """Lit l'annexe 13 (résultat technique non-vie par catégorie). Le total est contrôlé contre le résultat
-        technique non-vie de l'état de résultat (lu dans ce document, sinon la valeur publiée de l'exercice)."""
+        technique non-vie de l'état de résultat (lu dans ce document, sinon la valeur publiée de l'exercice).
+        Annexe insérée en image (aucune lecture dans la couche texte) : pages presque vides des annexes lues par
+        OCR, avec des contrôles plus stricts (`annexes._check`)."""
         store = self.store
         if rtnv is None:
             row = store.conn.execute(
@@ -1307,6 +1311,16 @@ class PeriodicCollector(Collector):
                      AND i.code='ef.RTNV'""", (cid, str(annee))).fetchone()
             rtnv = Decimal(str(row["valeur"])) if row else None
         ex = annexes.extract(text, annee, rtnv)
+        kind = store.conn.execute("SELECT type FROM companies WHERE id=?", (cid,)).fetchone()
+        if not any(ex.branches.values()) and content is not None and self.ocr_enabled \
+                and kind is not None and kind["type"] in ("mixte", "non_vie") \
+                and (pages := ocr.annex_candidates(text)):
+            if self.__dict__.get("_annexes_ocr", 0) >= ANNEXE_OCR_PAR_PASSAGE:
+                return False                   # quota du passage atteint : relu au prochain passage
+            self.__dict__["_annexes_ocr"] = self.__dict__.get("_annexes_ocr", 0) + 1
+            lu = annexes.extract(ocr.merge_pages(text, ocr.table_pages(content, pages)), annee, rtnv, ocr=True)
+            if any(lu.branches.values()):
+                ex = lu
         values = {b: v for b, v in ex.branches.items() if v}
         if values and rtnv is None and "total" in values:
             ex.notes.append("résultat technique non-vie de l'état de résultat non disponible : total non contrôlé")
@@ -1317,10 +1331,13 @@ class PeriodicCollector(Collector):
                                  message="; ".join(ex.notes)[:500] or None, colonnes=colonnes, page=ex.page,
                                  values=values, version=ANNEXE_VERSION)
         log.info("Annexe 13 %s %s : %s (%d branches)", cid, annee, statut, len(values))
+        return True
 
     def cmf_annexes_relecture(self) -> SourceOutcome:
         """Lit l'annexe 13 des états financiers annuels déjà archivés (sans téléchargement) quand elle ne l'a pas
-        été par la version actuelle du lecteur. Les autres documents sont lus au prochain balayage du CMF."""
+        été par la version actuelle du lecteur, y compris dans les documents dont les états principaux sont
+        illisibles (l'annexe, contrôlée par ses propres égalités, peut l'être ; son total n'est alors pas recoupé).
+        Les autres documents sont lus au prochain balayage du CMF."""
         sid = "cmf_etats"
         store = self.store
 
@@ -1328,7 +1345,7 @@ class PeriodicCollector(Collector):
             rows = store.conn.execute(
                 """SELECT e.url, e.company_id, e.annee, e.sha256 FROM ef_documents e
                    LEFT JOIN ef_branches_documents b ON b.url = e.url
-                   WHERE e.statut IN ('ok', 'partiel') AND e.annee >= ? AND e.company_id IS NOT NULL
+                   WHERE e.statut IN ('ok', 'partiel', 'echec') AND e.annee >= ? AND e.company_id IS NOT NULL
                      AND e.sha256 IS NOT NULL AND (b.version IS NULL OR b.version < ?)
                    ORDER BY e.annee DESC, e.url""", (ANNEXE_DEPUIS, ANNEXE_VERSION)).fetchall()
             lus = 0
@@ -1340,8 +1357,9 @@ class PeriodicCollector(Collector):
                     text = cmf.pdf_to_text(content)
                 except StructureChanged:
                     continue
-                self._ef_branches(int(r["company_id"]), r["url"], int(r["annee"]), text, r["sha256"], None)
-                lus += 1
+                if self._ef_branches(int(r["company_id"]), r["url"], int(r["annee"]), text, r["sha256"], None,
+                                     content):
+                    lus += 1
             n = store.conn.execute("SELECT COUNT(*) FROM ef_branches_documents WHERE statut != 'absent'").fetchone()[0]
             if lus:
                 self.alerts.add("info", sid, f"annexe 13 (résultat technique par catégorie) lue dans {lus} état(s) "

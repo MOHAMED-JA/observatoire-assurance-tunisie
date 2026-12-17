@@ -34,6 +34,28 @@ def test_layout_right_aligns_numbers_and_merges_digit_groups() -> None:
     assert lines[0].rstrip().endswith("189") and len(lines[0].rstrip()) == len(lines[1].rstrip()) == round(1780 / cw)
 
 
+def test_table_layout_joins_fragments_and_marks_unreadable_cells() -> None:
+    # DEMO-TEST : bords de tableau « | », montant coupé en groupes irréguliers, case mal reconnue « -763969% »
+    tsv = _tsv([
+        (1, 0, 10, 220, "Primes"), (1, 240, 10, 220, "émises"),
+        (1, 900, 10, 20, "|"), (1, 1000, 10, 96, "-97"), (1, 1110, 10, 190, "152357"),
+        (1, 1500, 10, 250, "-763969%"),
+        (1, 1900, 10, 96, "1.234.567"),
+    ])
+    line = ocr.table_layout_from_tsv(tsv, 32)
+    assert "-97 152 357" in line and "#" in line and "1 234 567" in line and "|" not in line
+    assert line.index("-97 152 357") < line.index("#") < line.index("1 234 567")
+
+
+def test_annex_candidates_near_annex_titles() -> None:
+    pages = ["Bilan " * 60] * 30 + [""] + ["Annexe 12 : résultat vie " * 10] + [""] + ["Annexe 14 " * 30] \
+        + ["note " * 60] * 4 + ["", "fin " * 60]
+    text = "\f".join(pages)
+    # pages presque vides de la seconde moitié (31, 33, 39), les plus proches des annexes d'abord
+    assert ocr.annex_candidates(text) == [31, 33, 39]
+    assert ocr.annex_candidates(text, limit=2) == [31, 33]
+
+
 def test_low_text_pages_and_merge() -> None:
     text = "BILAN\f" + "x" * 400 + "\fETAT DE RESULTAT\fnotes"
     assert ocr.low_text_pages(text) == [1, 3]

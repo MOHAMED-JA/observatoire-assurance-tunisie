@@ -1040,9 +1040,17 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   de rubrique au-dessus de sa première ligne (« Primes acquises » puis « Primes émises »), ligne intitulée
   « Primes acquises » portant en fait les primes émises (ASTREE 2024 : les égalités du compte le révèlent), tirets
   valant zéro quand les négatifs sont entre parenthèses (GAT), colonne du total intitulée « Montant ». Une colonne
-  n'est jamais nommée par position seule si l'en-tête ne le permet pas sans ambiguïté. Restent à lire : annexes
-  en image (STAR 2022, 2023 et 2025, ASTREE 2022 et 2023, BNA 2022 à 2024, Lloyd 2022, CARTE 2023) et couche
-  texte illisible (Maghrebia 2022).
+  n'est jamais nommée par position seule si l'en-tête ne le permet pas sans ambiguïté. Titre « Non‐Vie » écrit
+  avec un trait d'union typographique (STAR 2022) reconnu. **Annexes insérées en image** (lecteur v4) : quand la
+  couche texte ne donne rien, les pages presque vides de la seconde moitié du document (au plus 8, les plus proches
+  d'une annexe 11 à 16) sont lues par OCR (Tesseract, gratuit), sociétés non-vie et mixtes seulement, 10 documents
+  par passage au plus. Règles prudentes : une case mal reconnue reste non disponible (jamais zéro), frais
+  d'acquisition et de gestion publiés seulement si leur somme donne les charges d'acquisition et de gestion, primes
+  cédées et commissions jamais publiées par OCR ; toutes les égalités du compte doivent tomber juste. Lu ainsi :
+  STAR 2023 (les primes émises transport, mal reconnues, restent non disponibles). Une annexe peut être lue même
+  quand les états principaux sont illisibles (son total n'est alors pas recoupé avec l'état de résultat). Restent
+  illisibles, même par OCR (scans trop pâles ou trop serrés, contrôles en échec) : STAR 2025, ASTREE 2022 et 2023,
+  BNA 2022 à 2024, Lloyd 2022, CARTE 2023 ; couche texte illisible : Maghrebia 2022.
 - **Postes complémentaires du bilan et du résultat** (S18) : créances (AC6), actifs corporels d'exploitation (AC2),
   provisions d'assurance vie (PA32) et part des réassureurs (AC52), impôt sur le résultat (CHNT4, contrôlé par le
   sous-total « après impôt »), primes, charges et résultat technique vie.

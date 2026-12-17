@@ -179,6 +179,8 @@ et Excel (15 feuilles), thème sombre ou clair, français ou arabe. Mise à jour
   texte. Les textes réglementaires scannés du CGA deviennent lisibles et cherchables (badge « lu par OCR »).
   Pour les états financiers, l'OCR n'est qu'un dernier recours, avec un contrôle strict des totaux ; il n'a rien
   ajouté, car les états du CMF ont déjà une couche texte.
+  Les annexes « comptes techniques par branche » insérées en image (STAR 2023) sont lues par OCR avec des
+  règles prudentes : seuls les montants recoupés par une égalité sont gardés, une case illisible reste vide.
 - **Recherche par le sens** (`/fr/recherche/`) : on pose une question en français ou en arabe, et les passages
   les plus proches des rapports CGA / FTUSA et des textes réglementaires sont proposés, même sans mot commun.
   Le modèle libre multilingual-e5-small (licence MIT) tourne dans le navigateur du visiteur ; il est téléchargé
