@@ -77,3 +77,29 @@ def test_couleur_ajustee_lisible_sur_les_deux_fonds(tmp_path) -> None:  # type: 
     # logo sans couleur franche : gris neutre signalé
     Image.new("RGB", (60, 30), (90, 90, 90)).save(tmp_path / "2.png")
     assert co.couleurs(tmp_path, [{"id": 2, "cle": "Y", "logo": "2.png"}])["2"]["methode"] == "neutre"
+
+
+def test_couleur_secondaire_du_logo(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    from PIL import Image
+
+    from oat import couleurs as co
+    # DEMO-TEST : logo bleu (75 %) et rouge (25 %), comme BH Assurance
+    im = Image.new("RGB", (80, 40), (255, 255, 255))
+    im.paste((15, 40, 120), (0, 0, 60, 40))
+    im.paste((220, 30, 30), (60, 0, 80, 40))
+    im.save(tmp_path / "1.png")
+    out = co.couleurs(tmp_path, [{"id": 1, "cle": "X", "logo": "1.png"}])["1"]
+    assert out["logo"] == "#0F2878"
+    assert out["secondaire"]["logo"] == "#DC1E1E"
+    assert co.contraste(co.hex_rgb(out["secondaire"]["sombre"]), co.FOND_SOMBRE) >= 4.5
+    assert co.contraste(co.hex_rgb(out["secondaire"]["clair"]), co.FOND_CLAIR) >= 4.5
+    # une seule teinte, ou une teinte voisine : pas de couleur secondaire
+    im = Image.new("RGB", (80, 40), (15, 40, 120))
+    im.paste((30, 80, 160), (60, 0, 80, 40))
+    im.save(tmp_path / "2.png")
+    assert "secondaire" not in co.couleurs(tmp_path, [{"id": 2, "cle": "Y", "logo": "2.png"}])["2"]
+    # trop peu de pixels de l'autre teinte (moins de 6 %) : ignorée
+    im = Image.new("RGB", (100, 40), (15, 40, 120))
+    im.paste((220, 30, 30), (98, 0, 100, 40))
+    im.save(tmp_path / "3.png")
+    assert "secondaire" not in co.couleurs(tmp_path, [{"id": 3, "cle": "Z", "logo": "3.png"}])["3"]

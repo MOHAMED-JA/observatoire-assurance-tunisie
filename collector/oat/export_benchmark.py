@@ -466,8 +466,10 @@ def build_benchmark(store: Store) -> dict[str, Any]:
         "documents": docs,
         "marche": marche,
         "entites": entites,
-        "couleurs_methode": "Couleur dominante du logo officiel (pixels colorés, hors blanc, noir et gris), ajustée "
-                            "pour un contraste d'au moins 4,5:1 sur le fond sombre et sur le fond clair du site.",
+        "couleurs_methode": "Couleur dominante du logo officiel (pixels colorés, hors blanc, noir et gris) et, quand "
+                            "le logo en porte une, couleur secondaire de teinte nettement différente (au moins 45° "
+                            "d'écart, au moins 6 % des pixels colorés) ; chacune ajustée pour un contraste d'au moins "
+                            "4,5:1 sur le fond sombre et sur le fond clair du site.",
         "note": "Groupes : vision consolidée sans élimination (somme des comptes publiés des sociétés). Un poste "
                 "manquant chez une société du groupe rend le poste du groupe non disponible.",
     }

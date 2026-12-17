@@ -1,9 +1,12 @@
-"""Couleur principale de chaque compagnie, tirée de son logo officiel (déjà archivé pour le site).
+"""Couleurs (principale et secondaire) de chaque compagnie, tirées de son logo officiel (déjà archivé pour le site).
 
 Méthode : pixels opaques et colorés (on écarte le blanc, le noir et les gris), regroupés par teinte ; la teinte la
-plus représentée donne la couleur de marque. Elle est ensuite ajustée pour rester lisible : une version pour fond
-sombre et une pour fond clair, chacune avec un contraste d'au moins 4,5:1 (WCAG AA) sur le fond du site. Une
-couleur peut être fixée à la main (`CORRECTIONS`) quand le logo trompe la mesure ; c'est alors signalé."""
+plus représentée donne la couleur de marque. Une couleur secondaire est retenue quand le logo en porte une
+deuxième, de teinte nettement différente (au moins 45° sur le cercle chromatique) et couvrant au moins 6 % des
+pixels colorés (par exemple le rouge de BH Assurance à côté de son bleu). Chaque couleur est ensuite ajustée
+pour rester lisible : une version pour fond sombre et une pour fond clair, chacune avec un contraste d'au moins
+4,5:1 (WCAG AA) sur le fond du site. Une couleur peut être fixée à la main (`CORRECTIONS`) quand le logo trompe
+la mesure ; c'est alors signalé."""
 
 from __future__ import annotations
 
@@ -46,8 +49,8 @@ def rgb_hex(rgb: tuple[float, float, float]) -> str:
     return "#" + "".join(f"{max(0, min(255, round(c))):02X}" for c in rgb)
 
 
-def dominante(path: Path) -> tuple[int, int, int] | None:
-    """Couleur de marque du logo, ou None s'il n'a pas de couleur franche (logo noir, gris ou blanc)."""
+def _groupes(path: Path) -> tuple[int, dict[int, list[tuple[float, float, float, float]]]]:
+    """Pixels opaques et colorés du logo regroupés par teinte (24 secteurs de 15°)."""
     with Image.open(path) as src:
         im = src.convert("RGBA")
     im.thumbnail((160, 160))
@@ -60,17 +63,47 @@ def dominante(path: Path) -> tuple[int, int, int] | None:
         if s < 0.25 or lum < 0.12 or lum > 0.92:
             continue                                   # blanc, noir, gris
         buckets.setdefault(int(h * 24) % 24, []).append((r, g, b, s))
-    if not buckets:
-        return None
-    total = sum(len(v) for v in buckets.values())
-    best = max(buckets.values(), key=len)
-    if len(best) < 0.02 * len(px) and total < 0.03 * len(px):
-        return None                                    # quelques pixels colorés seulement (anticrénelage)
-    # couleur la plus saturée du groupe dominant (évite les bords anticrénelés plus pâles)
-    best.sort(key=lambda p: p[3], reverse=True)
-    top = best[: max(1, len(best) // 3)]
+    return len(px), buckets
+
+
+def _moyenne(groupe: list[tuple[float, float, float, float]]) -> tuple[int, int, int]:
+    # couleur la plus saturée du groupe (évite les bords anticrénelés plus pâles)
+    top = sorted(groupe, key=lambda p: p[3], reverse=True)[: max(1, len(groupe) // 3)]
     return (round(sum(p[0] for p in top) / len(top)), round(sum(p[1] for p in top) / len(top)),
             round(sum(p[2] for p in top) / len(top)))
+
+
+ECART_TEINTE = 3        # secteurs de 15° : 45° au moins entre couleur principale et secondaire
+PART_SECONDAIRE = 0.06  # part minimale des pixels colorés
+
+
+def palette_logo(path: Path) -> tuple[tuple[int, int, int] | None, tuple[int, int, int] | None]:
+    """(couleur principale, couleur secondaire) du logo ; None quand il n'y en a pas."""
+    n, buckets = _groupes(path)
+    if not buckets:
+        return None, None
+    total = sum(len(v) for v in buckets.values())
+    ordre = sorted(buckets, key=lambda k: (-len(buckets[k]), k))
+    best = ordre[0]
+    if len(buckets[best]) < 0.02 * n and total < 0.03 * n:
+        return None, None                              # quelques pixels colorés seulement (anticrénelage)
+    sec = None
+    for k in ordre[1:]:
+        ecart = min((k - best) % 24, (best - k) % 24)
+        if ecart >= ECART_TEINTE and len(buckets[k]) >= PART_SECONDAIRE * total:
+            sec = _moyenne(buckets[k])
+            break
+    return _moyenne(buckets[best]), sec
+
+
+def dominante(path: Path) -> tuple[int, int, int] | None:
+    """Couleur de marque du logo, ou None s'il n'a pas de couleur franche (logo noir, gris ou blanc)."""
+    return palette_logo(path)[0]
+
+
+def secondaire(path: Path) -> tuple[int, int, int] | None:
+    """Deuxième couleur du logo (teinte nettement différente), ou None."""
+    return palette_logo(path)[1]
 
 
 def ajuster(rgb: tuple[float, float, float], fond: tuple[int, int, int]) -> tuple[int, int, int]:
@@ -91,12 +124,13 @@ def couleurs(logos_dir: Path, companies: list[dict[str, Any]]) -> dict[str, dict
     for c in companies:
         cle, logo = c["cle"], c.get("logo")
         motif: str | None
+        sec: tuple[int, int, int] | None = None
         if cle in CORRECTIONS:
             base, motif = hex_rgb(CORRECTIONS[cle][0]), CORRECTIONS[cle][1]
             methode = "manuelle"
         else:
             p = logos_dir / Path(logo).name if logo else None
-            dom = dominante(p) if p and p.exists() else None
+            dom, sec = palette_logo(p) if p and p.exists() else (None, None)
             base, motif, methode = (dom, None, "logo") if dom else (hex_rgb(_NEUTRE), "logo sans couleur franche",
                                                                     "neutre")
         out[str(c["id"])] = {
@@ -105,5 +139,7 @@ def couleurs(logos_dir: Path, companies: list[dict[str, Any]]) -> dict[str, dict
             "clair": rgb_hex(ajuster(base, FOND_CLAIR)),
             "methode": methode,
             **({"motif": motif} if motif else {}),
+            **({"secondaire": {"logo": rgb_hex(sec), "sombre": rgb_hex(ajuster(sec, FOND_SOMBRE)),
+                               "clair": rgb_hex(ajuster(sec, FOND_CLAIR))}} if sec else {}),
         }
     return out

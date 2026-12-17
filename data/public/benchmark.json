@@ -2808,7 +2808,12 @@
     "logo": "#FD951E",
     "sombre": "#FD951E",
     "clair": "#B36002",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#004B90",
+     "sombre": "#007BEC",
+     "clair": "#004B90"
+    }
    },
    "annees": {
     "2023": {
@@ -3936,7 +3941,12 @@
     "logo": "#235CA9",
     "sombre": "#387BD6",
     "clair": "#235CA9",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#EC6C3B",
+     "sombre": "#EC6C3B",
+     "clair": "#D04814"
+    }
    },
    "annees": {
     "2023": {
@@ -4178,7 +4188,12 @@
     "logo": "#072343",
     "sombre": "#1A7AE7",
     "clair": "#072343",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#E9291D",
+     "sombre": "#EA3226",
+     "clair": "#E52316"
+    }
    },
    "annees": {
     "2023": {
@@ -5379,7 +5394,12 @@
     "logo": "#3C6657",
     "sombre": "#4F8672",
     "clair": "#3C6657",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#C8D448",
+     "sombre": "#C8D448",
+     "clair": "#737B1D"
+    }
    },
    "annees": {
     "2023": {
@@ -6118,7 +6138,12 @@
     "logo": "#FD951E",
     "sombre": "#FD951E",
     "clair": "#B36002",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#004B90",
+     "sombre": "#007BEC",
+     "clair": "#004B90"
+    }
    },
    "annees": {
     "2023": {
@@ -6671,7 +6696,12 @@
     "logo": "#134291",
     "sombre": "#3979E5",
     "clair": "#134291",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#209D79",
+     "sombre": "#209D79",
+     "clair": "#1B8465"
+    }
    },
    "annees": {
     "2023": {
@@ -6924,7 +6954,12 @@
     "logo": "#153B11",
     "sombre": "#338E29",
     "clair": "#153B11",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#A1CC12",
+     "sombre": "#A1CC12",
+     "clair": "#627C0B"
+    }
    },
    "annees": {
     "2023": {
@@ -8848,7 +8883,12 @@
     "logo": "#771469",
     "sombre": "#DA26C1",
     "clair": "#771469",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#E51B13",
+     "sombre": "#ED2C25",
+     "clair": "#E51B13"
+    }
    },
    "annees": {
     "2023": {
@@ -9017,7 +9057,12 @@
     "logo": "#0E3B6F",
     "sombre": "#1F7AE3",
     "clair": "#0E3B6F",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#D3392A",
+     "sombre": "#D94C3E",
+     "clair": "#D3392A"
+    }
    },
    "annees": {
     "2023": {
@@ -9966,7 +10011,12 @@
     "logo": "#1C2545",
     "sombre": "#6377C0",
     "clair": "#1C2545",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#ED1D29",
+     "sombre": "#EE2632",
+     "clair": "#E8121F"
+    }
    },
    "annees": {
     "2023": {
@@ -10861,7 +10911,12 @@
     "logo": "#4875B4",
     "sombre": "#527DBA",
     "clair": "#4875B4",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#F95826",
+     "sombre": "#F95826",
+     "clair": "#DC3906"
+    }
    },
    "annees": {
     "2023": {
@@ -11030,7 +11085,12 @@
     "logo": "#188350",
     "sombre": "#1A9058",
     "clair": "#188350",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#96C01F",
+     "sombre": "#96C01F",
+     "clair": "#637E14"
+    }
    },
    "annees": {
     "2023": {
@@ -11199,7 +11259,12 @@
     "logo": "#212253",
     "sombre": "#7375C7",
     "clair": "#212253",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#61BAB5",
+     "sombre": "#61BAB5",
+     "clair": "#39827D"
+    }
    },
    "annees": {
     "2023": {
@@ -11365,7 +11430,12 @@
     "logo": "#FDC017",
     "sombre": "#FDC017",
     "clair": "#936D01",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#5CB22F",
+     "sombre": "#5CB22F",
+     "clair": "#438222"
+    }
    },
    "annees": {
     "2023": {
@@ -11918,7 +11988,12 @@
     "logo": "#1170BA",
     "sombre": "#137ED1",
     "clair": "#1170BA",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#ED3F43",
+     "sombre": "#ED3F43",
+     "clair": "#EA1A1E"
+    }
    },
    "annees": {
     "2023": {
@@ -12344,7 +12419,12 @@
     "logo": "#000889",
     "sombre": "#6069FF",
     "clair": "#000889",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#5FD9CA",
+     "sombre": "#5FD9CA",
+     "clair": "#1F8578"
+    }
    },
    "annees": {
     "2023": {
@@ -12441,7 +12521,12 @@
     "logo": "#EA2B23",
     "sombre": "#EA2F28",
     "clair": "#E81F16",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#692568",
+     "sombre": "#C04DBF",
+     "clair": "#692568"
+    }
    },
    "annees": {
     "2023": {
@@ -12737,7 +12822,12 @@
     "logo": "#F6AB98",
     "sombre": "#F6AB98",
     "clair": "#D83B13",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#242542",
+     "sombre": "#7477B3",
+     "clair": "#242542"
+    }
    },
    "annees": {
     "2023": {
@@ -13497,7 +13587,12 @@
     "logo": "#D70028",
     "sombre": "#F6002E",
     "clair": "#D70028",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#293F49",
+     "sombre": "#558397",
+     "clair": "#293F49"
+    }
    },
    "annees": {
     "2023": {
@@ -13950,7 +14045,12 @@
     "logo": "#023090",
     "sombre": "#3475FC",
     "clair": "#023090",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#ECA986",
+     "sombre": "#ECA986",
+     "clair": "#C0561E"
+    }
    },
    "annees": {
     "2023": {
@@ -14020,7 +14120,12 @@
     "logo": "#0E3B6F",
     "sombre": "#1F7AE3",
     "clair": "#0E3B6F",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#D3392A",
+     "sombre": "#D94C3E",
+     "clair": "#D3392A"
+    }
    },
    "annees": {
     "2023": {
@@ -15314,7 +15419,12 @@
     "logo": "#771469",
     "sombre": "#DA26C1",
     "clair": "#771469",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#E51B13",
+     "sombre": "#ED2C25",
+     "clair": "#E51B13"
+    }
    },
    "annees": {
     "2023": {
@@ -15465,7 +15575,12 @@
     "logo": "#212253",
     "sombre": "#7375C7",
     "clair": "#212253",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#61BAB5",
+     "sombre": "#61BAB5",
+     "clair": "#39827D"
+    }
    },
    "annees": {
     "2023": {
@@ -15600,7 +15715,12 @@
     "logo": "#FD951E",
     "sombre": "#FD951E",
     "clair": "#B36002",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#004B90",
+     "sombre": "#007BEC",
+     "clair": "#004B90"
+    }
    },
    "annees": {
     "2023": {
@@ -17386,7 +17506,12 @@
     "logo": "#1C2545",
     "sombre": "#6377C0",
     "clair": "#1C2545",
-    "methode": "logo"
+    "methode": "logo",
+    "secondaire": {
+     "logo": "#ED1D29",
+     "sombre": "#EE2632",
+     "clair": "#E8121F"
+    }
    },
    "annees": {
     "2023": {
@@ -18476,6 +18601,6 @@
    }
   }
  ],
- "couleurs_methode": "Couleur dominante du logo officiel (pixels colorés, hors blanc, noir et gris), ajustée pour un contraste d'au moins 4,5:1 sur le fond sombre et sur le fond clair du site.",
+ "couleurs_methode": "Couleur dominante du logo officiel (pixels colorés, hors blanc, noir et gris) et, quand le logo en porte une, couleur secondaire de teinte nettement différente (au moins 45° d'écart, au moins 6 % des pixels colorés) ; chacune ajustée pour un contraste d'au moins 4,5:1 sur le fond sombre et sur le fond clair du site.",
  "note": "Groupes : vision consolidée sans élimination (somme des comptes publiés des sociétés). Un poste manquant chez une société du groupe rend le poste du groupe non disponible."
 }
