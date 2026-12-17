@@ -1432,86 +1432,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_biat_efd311216.pdf",
    "sha256": "1d943bde5f71f6458538c2ccef86244a302e65e2390007d21b1e025b77b698b6",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20170617202833/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_biat_efd311216.pdf",
+   "archive_le": "2017-06-17T20:28:33Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/maghrebia_efd311216.pdf",
    "sha256": "aaa786777398988da604ef4c8baa7036adda27bc59e61459eb51c32d2e61f84e",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217210853/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/maghrebia_efd311216.pdf",
+   "archive_le": "2026-12-17T21:08:53Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/maghrebia_vie_efd311216.pdf",
    "sha256": "cfccf65dfd83751f5f15f2d5272a3ec0bf90a6ff747a8b6d41e463ebecd429a5",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217210934/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/maghrebia_vie_efd311216.pdf",
+   "archive_le": "2026-12-17T21:09:34Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/comar_efd311216.pdf",
    "sha256": "07a4dc599c7a787dfdcd5c6d94aef95f3d86993e34108c9aa92463b179b459de",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20170518202647/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/comar_efd311216.pdf",
+   "archive_le": "2017-05-18T20:26:47Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_efd311216.pdf",
    "sha256": "22ebe7001649b4f45ec7d413952443aee61094077596667eb9f0e36810acb91a",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20170518202724/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_efd311216.pdf",
+   "archive_le": "2017-05-18T20:27:24Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_efd311216.pdf",
    "sha256": "743848b13f668c7c3a6ecb42ced4f2e1e3df9a00cdec3df225f10d3de675e409",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20170518202642/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_efd311216.pdf",
+   "archive_le": "2017-05-18T20:26:42Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/hayett_efd311216.pdf",
    "sha256": "342b72fa5faa6a5d73470c286e25a9a81f6e4afe30a25611d27ee0c630ee4d4a",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217211104/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/hayett_efd311216.pdf",
+   "archive_le": "2026-12-17T21:11:04Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/cotunace_efd311216.pdf",
    "sha256": "7e338054b024e30731509e926acc6dce4de456c97a6810bcf35886ab36b37af3",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efd311216.pdf",
    "sha256": "e3a0dc6edb1db78794e53912530f0b8489190ee84ea385617cc04e7463f4959a",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217211314/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efd311216.pdf",
+   "archive_le": "2026-12-17T21:13:14Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/gat_vie_efd311216.pdf",
    "sha256": "9924404f873cb3867eb4945d73ec9ac1aacd43d8a7721879eecd148aa8b0a2ce",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250423110129/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/gat_vie_efd311216.pdf",
+   "archive_le": "2025-04-23T11:01:29Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_salim_efd311216.pdf",
    "sha256": "833946c830cb374b282bbbfa7d91d206b23a73c610b246284b7d2ec981995e5a",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217211411/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_salim_efd311216.pdf",
+   "archive_le": "2026-12-17T21:14:11Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/attijari_assurance_efd311216.pdf",
    "sha256": "ef89ca89bbc93b089f3ce30f6e86dbf838fd24b133d6249ccca7d410b9ee4e65",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20170329060033/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/attijari_assurance_efd311216.pdf",
+   "archive_le": "2017-03-29T06:00:33Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/lloyd_tunisien_efd311215.pdf",
@@ -7808,9 +7808,9 @@
   }
  ],
  "resume": {
-  "archive": 63,
-  "existant": 119,
-  "echec": 22,
-  "en_attente": 911
+  "archive": 68,
+  "existant": 125,
+  "echec": 23,
+  "en_attente": 899
  }
 }
