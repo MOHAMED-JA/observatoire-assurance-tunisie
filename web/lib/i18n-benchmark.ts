@@ -4,7 +4,7 @@ import type { Mode, Section } from "./benchmark";
 
 const fr = {
   title: "Benchmark",
-  intro: "Choisissez une compagnie ou un groupe : chaque indicateur est comparé au marché, à la même catégorie, au top 5 ou aux concurrents de votre choix. Comptes publiés au CMF (états financiers et annexe 13) et primes de la FTUSA, depuis 2023.",
+  intro: "Choisissez une compagnie ou un groupe : chaque indicateur est comparé au marché, à la même catégorie, au top 5 ou aux concurrents de votre choix. Comptes publiés au CMF (états financiers et annexe 13) et primes de la FTUSA, depuis 2022.",
   entity: "Compagnie ou groupe",
   companies: "Compagnies",
   groups: "Groupes (sans élimination)",
@@ -43,11 +43,11 @@ const fr = {
   sections: {
     synthese: "Indicateurs clés", sp_brut: "S/P brut par branche", sp_net: "S/P net de réassurance par branche",
     placements: "Rendement des placements", rentabilite: "Rentabilité comparée", impot: "Impôt et rentabilité avant impôt",
-    rt_pa: "Résultat technique", combine: "Ratio combiné et frais", salaries: "Évolution des effectifs",
+    rt_pa: "Résultat technique", combine: "Ratio combiné et frais", salaries: "Effectifs et charges de personnel",
     creances: "Créances", immobilisations: "Actifs corporels et incorporels", cession: "Réassurance (taux de cession)",
     parts: "Parts de marché par branche", solvabilite: "Marge de solvabilité (estimation)",
   } satisfies Record<Section, string>,
-  salariesNa: "Effectifs : rapport annuel du Comité général des assurances (tableau des principaux indicateurs par compagnie), disponible jusqu'au dernier rapport publié. Le coût moyen par salarié n'est pas calculable : les frais de personnel ne sont pas publiés dans les états financiers (non disponible).",
+  salariesNa: "Effectif et charges de personnel : notes des états financiers de la société (effectif de la note de présentation ou du tableau par catégorie, note « Ventilation des charges de personnel », tableau des charges par nature). Quand la société ne publie pas son effectif : rapport annuel du Comité général des assurances. Une société qui ne publie pas ses charges de personnel reste « non disponible ».",
   evolution: "Évolution",
   positioning: "Position dans l'ensemble",
   positioningHelp: "Chaque point est une société de l'ensemble ; le grand point est la compagnie choisie, le trait la référence pondérée.",
@@ -99,7 +99,7 @@ type BenchDict = typeof fr;
 
 const ar: BenchDict = {
   title: "المقارنة المرجعية",
-  intro: "اختر شركة أو مجمعا: تُقارن كل مؤشرة بالسوق أو بنفس الصنف أو بالخمس الأوائل أو بالمنافسين الذين تختارهم. الحسابات المنشورة لدى هيئة السوق المالية (القوائم المالية والملحق 13) وأقساط الجامعة التونسية لشركات التأمين، منذ 2023.",
+  intro: "اختر شركة أو مجمعا: تُقارن كل مؤشرة بالسوق أو بنفس الصنف أو بالخمس الأوائل أو بالمنافسين الذين تختارهم. الحسابات المنشورة لدى هيئة السوق المالية (القوائم المالية والملحق 13) وأقساط الجامعة التونسية لشركات التأمين، منذ 2022.",
   entity: "الشركة أو المجمع",
   companies: "الشركات",
   groups: "المجمعات (دون حذف)",
@@ -138,11 +138,11 @@ const ar: BenchDict = {
   sections: {
     synthese: "المؤشرات الرئيسية", sp_brut: "نسبة الحوادث الخام حسب الفرع", sp_net: "نسبة الحوادث الصافية حسب الفرع",
     placements: "مردود التوظيفات", rentabilite: "المردودية المقارنة", impot: "الضريبة والمردودية قبل الضريبة",
-    rt_pa: "النتيجة الفنية", combine: "النسبة المجمعة والمصاريف", salaries: "تطور عدد الأعوان",
+    rt_pa: "النتيجة الفنية", combine: "النسبة المجمعة والمصاريف", salaries: "عدد الأعوان وأعباء الأعوان",
     creances: "المستحقات", immobilisations: "الأصول المادية وغير المادية", cession: "إعادة التأمين (نسبة الإسناد)",
     parts: "الحصص السوقية حسب الفرع", solvabilite: "هامش الملاءة (تقدير)",
   },
-  salariesNa: "عدد الأعوان: التقرير السنوي للهيئة العامة للتأمين (جدول المؤشرات الرئيسية حسب الشركة) إلى غاية آخر تقرير منشور. متوسط الكلفة لكل عون غير قابل للاحتساب لأن أعباء الأعوان غير منشورة في القوائم المالية (غير متوفر).",
+  salariesNa: "عدد الأعوان وأعباء الأعوان: إيضاحات القوائم المالية للشركة (عدد الأعوان في إيضاح التقديم أو في الجدول حسب الصنف، إيضاح توزيع أعباء الأعوان، جدول الأعباء حسب الطبيعة). إذا لم تنشر الشركة عدد أعوانها: التقرير السنوي للهيئة العامة للتأمين. الشركة التي لا تنشر أعباء أعوانها تبقى «غير متوفر».",
   evolution: "التطور",
   positioning: "الموقع داخل المجموعة",
   positioningHelp: "كل نقطة شركة من المجموعة؛ النقطة الكبيرة هي الشركة المختارة والخط هو المرجع المرجّح.",

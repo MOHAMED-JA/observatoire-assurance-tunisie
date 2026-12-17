@@ -123,3 +123,23 @@ def test_cmf_noms_des_assureurs_reconnus() -> None:
     doc = cmf_etats.StatementDoc(societe="x", annee=2025, periode="Etats financiers consolidés au 31/12", url="u",
                                  date_depot=None)
     assert not doc.annuel
+
+
+def test_capitaux_propres_avant_affectation() -> None:
+    v = {"CP": D(100), "RN": D(15)}           # DEMO-TEST
+    bm._cp_avant_affectation(v)
+    assert v["CPA"] == D(115)
+    w = {"CP": D(100)}
+    bm._cp_avant_affectation(w)
+    assert "CPA" not in w                      # résultat manquant : non disponible
+
+
+def test_personnel_et_actifs_bruts() -> None:
+    v = {"PERS": D(20_000_000), "EFF": D(250), "CPN": D(50_000_000),
+         "AIB": D(30), "ACEB": D(70), "CP": D(900), "RN": D(100)}          # DEMO-TEST
+    bm._cp_avant_affectation(v)
+    assert bm.evaluer(_ind("masse_salariale"), v) == D(20_000_000)
+    assert bm.evaluer(_ind("cout_moyen_salarie"), v) == D(80_000)
+    assert bm.evaluer(_ind("part_personnel"), v) == D("0.4")
+    assert bm.evaluer(_ind("immo_brut_fp"), v) == D("0.1")
+    assert bm.evaluer(_ind("cout_moyen_salarie"), {"PERS": D(1)}) is None  # effectif non publié

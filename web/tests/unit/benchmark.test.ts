@@ -149,7 +149,7 @@ describe("points d'attention et sources", () => {
   });
 });
 
-describe("effectifs (rapport annuel du CGA)", () => {
+describe("effectifs (notes des états financiers, CGA en repli)", () => {
   const eff = b.indicateurs.find((i) => i.code === "effectifs")!;
   it("valeur brute : la référence est la moyenne par entité, pas la somme", () => {
     const peers = marketMembers(b).filter((e) => valueOf(e, "effectifs", 2024) !== null);
@@ -164,7 +164,9 @@ describe("effectifs (rapport annuel du CGA)", () => {
     const v = bh.annees["2024"]!.v;
     expect(valueOf(bh, "effectifs.croissance", 2024)).toBeCloseTo((v.EFF! - v.EFF_1!) / v.EFF_1!, 4);
     expect(valueOf(bh, "primes_par_salarie", 2024)).toBeCloseTo(v.CA! / v.EFF!, 2);
-    expect(valueOf(bh, "effectifs", 2025)).toBeNull(); // rapport CGA 2025 pas encore publié : non disponible
+    const v25 = bh.annees["2025"]?.v;
+    // effectif publié dans les notes 2025, sinon non disponible (rapport CGA 2025 pas encore publié)
+    expect(valueOf(bh, "effectifs", 2025)).toBe(v25?.EFF ?? null);
   });
   it("formats : nombre entier, milliers de dinars", () => {
     expect(unitFormat("nb", "fr")).toEqual({ scale: 1, digits: 0, suffix: "" });

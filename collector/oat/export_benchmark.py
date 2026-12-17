@@ -24,8 +24,8 @@ from oat.db import Store
 from oat.effectifs import effectifs_cga
 from oat.etats_financiers import POSTES
 
-DEPUIS = 2023            # premier exercice publié dans le benchmark
-LECTURE_DEPUIS = 2021    # exercices lus pour les comparaisons à N-1 et la charge moyenne de sinistres sur 3 ans
+DEPUIS = 2022            # premier exercice publié dans le benchmark (comme le classeur de référence)
+LECTURE_DEPUIS = 2021    # exercices lus pour les comparaisons à N-1
 
 # Groupes : société non-vie (ou mixte) et sa filiale vie. Vision consolidée sans élimination : simple somme des
 # comptes publiés, sans retraitement des opérations entre les deux sociétés.
@@ -124,15 +124,30 @@ def _indicateurs() -> list[Indicateur]:
                    ("CA",), sens="down"),
         Indicateur("immo_fp", "Actifs incorporels et corporels d'exploitation / fonds propres",
                    "الأصول غير المادية والمادية للاستغلال / الأموال الذاتية", "immobilisations", ("AI", "ACE"),
-                   ("CP", "RN"), sens="down"),
+                   ("CP", "RN"), sens="down", note="Valeurs nettes (après amortissements et provisions)."),
+        Indicateur("immo_brut_fp", "Actifs incorporels et corporels d'exploitation (valeur brute) / fonds propres",
+                   "الأصول غير المادية والمادية للاستغلال (القيمة الخام) / الأموال الذاتية", "immobilisations",
+                   ("AIB", "ACEB"), ("CP", "RN"), sens="down",
+                   note="Valeurs brutes (colonne « Brut » de l'actif) ; fonds propres avant affectation."),
         Indicateur("effectifs", "Effectif (nombre d'employés)", "عدد الأعوان", "salaries", ("EFF",), (),
-                   unite="nb", note="Rapport annuel du Comité général des assurances, annexe « Principaux "
-                   "indicateurs du secteur d'assurance par compagnie »."),
+                   unite="nb", note="Effectif publié par la société dans les notes de ses états financiers ; à "
+                   "défaut, rapport annuel du Comité général des assurances (annexe « Principaux indicateurs du "
+                   "secteur d'assurance par compagnie »)."),
         Indicateur("effectifs.croissance", "Évolution des effectifs", "تطور عدد الأعوان", "salaries", ("EFF",),
                    ("EFF_1",), moins=("EFF_1",)),
+        Indicateur("masse_salariale", "Masse salariale (charges de personnel)", "كتلة الأجور (أعباء الأعوان)",
+                   "salaries", ("PERS",), (), unite="dt",
+                   note="Charges de personnel de l'exercice, notes des états financiers (note « Ventilation des "
+                   "charges de personnel » ou charges par nature)."),
+        Indicateur("cout_moyen_salarie", "Coût moyen par salarié", "متوسط الكلفة لكل عون", "salaries",
+                   ("PERS",), ("EFF",), unite="dt", note="Charges de personnel / effectif de l'exercice."),
+        Indicateur("part_personnel", "Charges de personnel / total des charges par nature",
+                   "أعباء الأعوان / مجموع الأعباء حسب الطبيعة", "salaries", ("PERS",), ("CPN",),
+                   note="Total des charges par nature imprimé dans les notes (tableau de passage aux charges par "
+                   "destination) ; non disponible quand la société ne l'imprime pas."),
         Indicateur("primes_par_salarie", "Primes émises par employé", "الأقساط المصدرة لكل عون", "salaries",
                    ("CA",), ("EFF",), sens="up", unite="dt",
-                   note="Primes émises (états financiers) / effectif publié par le CGA pour le même exercice."),
+                   note="Primes émises (états financiers) / effectif du même exercice."),
         Indicateur("solvabilite", "Taux de couverture de la marge de solvabilité (estimation)",
                    "نسبة تغطية هامش الملاءة (تقدير)", "solvabilite", ("SOL.C",), ("SOL.E",), sens="up",
                    estimation=True, unite="%",
@@ -235,10 +250,12 @@ def _ef(store: Store) -> tuple[dict[int, dict[int, dict[str, Decimal]]], dict[tu
     rows = store.conn.execute(
         """SELECT o.company_id, o.periode, o.valeur, o.url_document, o.page_document, i.code
            FROM observations o JOIN indicators i ON i.id = o.indicator_id
-           WHERE o.est_courante = 1 AND i.code LIKE 'ef.%' AND o.company_id IS NOT NULL
+           WHERE o.est_courante = 1 AND (i.code LIKE 'ef.%' OR i.code LIKE 'efn.%') AND o.company_id IS NOT NULL
              AND length(o.periode) = 4 AND CAST(o.periode AS INTEGER) >= ?""", (LECTURE_DEPUIS,)).fetchall()
     for r in rows:
-        cid, y, k = int(r["company_id"]), int(r["periode"]), r["code"][3:]
+        # notes des états financiers (effectif, charges de personnel) : clés préfixées « N. »
+        code = r["code"]
+        cid, y, k = int(r["company_id"]), int(r["periode"]), ("N." + code[4:] if code.startswith("efn.") else code[3:])
         vals[cid][y][k] = Decimal(r["valeur"])
         src[(cid, y)][k] = (r["url_document"], r["page_document"])
     return vals, src
@@ -315,6 +332,12 @@ def _effectifs(companies: dict[int, dict[str, Any]]) \
     return per, tot, src
 
 
+def _cp_avant_affectation(v: dict[str, Decimal]) -> None:
+    """Capitaux propres avant affectation : capitaux propres avant résultat + résultat de l'exercice."""
+    if "CP" in v and "RN" in v:
+        v["CPA"] = v["CP"] + v["RN"]
+
+
 # --------------------------------------------------------------------------- construction
 
 
@@ -375,6 +398,14 @@ def build_benchmark(store: Store) -> dict[str, Any]:
                 v[k] = x
                 u, p = eff_src[y]
                 so[k] = [doc(u), p]
+            # effectif publié par la société dans ses états financiers : prioritaire sur celui du CGA (gardé à part)
+            if "N.EFF" in v:
+                if "EFF" in v:
+                    v["EFF.CGA"], so["EFF.CGA"] = v["EFF"], so["EFF"]
+                v["EFF"], so["EFF"] = v.pop("N.EFF"), so.pop("N.EFF")
+            for k in ("PERS", "CPN"):
+                if f"N.{k}" in v:
+                    v[k], so[k] = v.pop(f"N.{k}"), so.pop(f"N.{k}")
             # société sans activité vie : postes vie nuls (et inversement pour les branches non-vie)
             if kind in ("non_vie", "reassurance"):
                 for k in ("PAV", "CAV", "CSV"):
@@ -393,6 +424,7 @@ def build_benchmark(store: Store) -> dict[str, Any]:
             for k in ("CA", "CP", "RN", "PLAC", "EFF"):
                 if k in prev:
                     v[f"{k}_1"] = prev[k]
+            _cp_avant_affectation(v)
             if ft_tot.get(y):
                 v.update(ft_tot[y])
             if eff_tot.get(y):
@@ -415,7 +447,8 @@ def build_benchmark(store: Store) -> dict[str, Any]:
         gsrc: dict[int, dict[str, list[Any]]] = {}
         for y in years:
             keys = set().union(*(series[m].get(y, {}).keys() for m in members))
-            keys = {k for k in keys if not k.startswith("M.") and not k.endswith("_1") and not k.startswith("SOL.")}
+            keys = {k for k in keys if not k.startswith("M.") and not k.endswith("_1") and not k.startswith("SOL.")
+                    and k != "CPA"}
             gv: dict[str, Decimal] = {}
             gso: dict[str, list[Any]] = {}
             for k in sorted(keys):
@@ -449,6 +482,7 @@ def build_benchmark(store: Store) -> dict[str, Any]:
             for k in ("CA", "CP", "RN", "PLAC", "EFF"):
                 if k in prev:
                     v[f"{k}_1"] = prev[k]
+            _cp_avant_affectation(v)
             if ft_tot.get(y):
                 v.update(ft_tot[y])
             if eff_tot.get(y):
@@ -493,7 +527,13 @@ def build_benchmark(store: Store) -> dict[str, Any]:
         libelles[f"F.{b}"] = {"fr": f"Primes FTUSA — {bfr}", "ar": f"أقساط FTUSA — {bar}"}
     libelles["F.vie"] = {"fr": "Primes FTUSA — Vie", "ar": "أقساط FTUSA — الحياة"}
     libelles["F.total"] = {"fr": "Primes FTUSA — Total", "ar": "أقساط FTUSA — المجموع"}
-    libelles["EFF"] = {"fr": "Effectif (CGA)", "ar": "عدد الأعوان (الهيئة العامة للتأمين)"}
+    libelles["EFF"] = {"fr": "Effectif (publié par la société, sinon CGA)",
+                       "ar": "عدد الأعوان (المنشور من الشركة، وإلا الهيئة العامة للتأمين)"}
+    libelles["EFF.CGA"] = {"fr": "Effectif selon le CGA", "ar": "عدد الأعوان حسب الهيئة العامة للتأمين"}
+    libelles["PERS"] = {"fr": "Charges de personnel", "ar": "أعباء الأعوان"}
+    libelles["CPN"] = {"fr": "Total des charges par nature", "ar": "مجموع الأعباء حسب الطبيعة"}
+    libelles["CPA"] = {"fr": "Capitaux propres avant affectation (avant résultat + résultat de l'exercice)",
+                       "ar": "الأموال الذاتية قبل التخصيص"}
     libelles["SOL.C"] = {"fr": "Marge de solvabilité constituée (estimation)", "ar": "هامش الملاءة المكوَّن (تقدير)"}
     libelles["SOL.E"] = {"fr": "Marge de solvabilité minimale (estimation)", "ar": "هامش الملاءة الأدنى (تقدير)"}
     return {
