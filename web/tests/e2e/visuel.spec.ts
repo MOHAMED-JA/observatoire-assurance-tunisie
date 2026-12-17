@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
 // Tests visuels automatiques (N12).
 // 1. Règles de mise en page vérifiées sur toutes les pages, en français et en arabe, en clair et en sombre,
@@ -12,7 +14,7 @@ const PAGES = [
   "", "marche/", "compagnies/", "compagnies/1/", "comparateur/", "benchmark/", "analyse/", "tableaux-de-bord/",
   "veille/", "nouveautes/", "agents/", "bourse/", "taux/", "maroc/", "reglementation/", "recherche/", "assistant/",
   "graphiques/", "simulateur/", "sql/", "donnees-ouvertes/", "preuves/", "sources/", "methodologie/", "recit/",
-  "rapport-mensuel/", "mon-tableau/", "presentation/", "mentions-legales/",
+  "rapport-mensuel/", "mon-tableau/", "presentation/", "mentions-legales/", "apprendre/",
 ];
 const LANGS = ["fr", "ar"] as const;
 const THEMES = ["light", "dark"] as const;
@@ -119,10 +121,40 @@ for (const lang of LANGS) {
   }
 }
 
+/** Le texte courant du site utilise la police du système, qui change d'une machine à l'autre (la CI n'a pas celle
+ *  du poste de travail). Pour la comparaison au pixel seulement, on impose les polices IBM Plex fournies avec le site :
+ *  le rendu devient identique partout, et c'est bien la mise en page et les couleurs qui sont comparées. */
+async function fixedFonts(page: Page) {
+  const dir = join(process.cwd(), "node_modules", "@fontsource");
+  const files: Record<string, string> = {
+    "latin-400": join(dir, "ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2"),
+    "latin-500": join(dir, "ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2"),
+    "latin-600": join(dir, "ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2"),
+    "arabic-400": join(dir, "ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2"),
+    "arabic-600": join(dir, "ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2"),
+  };
+  await page.route("**/__police-test/*", (r) => {
+    const k = r.request().url().split("/").pop()!.replace(".woff2", "");
+    return r.fulfill({ contentType: "font/woff2", body: readFileSync(files[k]!) });
+  });
+  const faces = Object.keys(files).map((k) => {
+    const [script, weight] = k.split("-");
+    return `@font-face{font-family:"Test ${script}";font-weight:${weight};src:url(/__police-test/${k}.woff2) format("woff2")}`;
+  }).join("");
+  await page.addInitScript((css) => {
+    document.addEventListener("DOMContentLoaded", () => {
+      const st = document.createElement("style");
+      st.textContent = css;
+      document.head.append(st);
+    });
+  }, `${faces}:where(body *):not(.font-display){font-family:"Test latin","Test arabic",sans-serif!important}`);
+}
+
 for (const lang of LANGS) {
   for (const theme of THEMES) {
     test(`en-tête identique à la référence (${lang}, ${theme})`, async ({ page }, info) => {
       await prepare(page, theme);
+      await fixedFonts(page);
       await page.goto(`/${lang}/methodologie/`);
       await settle(page);
       await expect(page.locator("header").first()).toHaveScreenshot(`entete-${lang}-${theme}.png`, { maxDiffPixelRatio: 0.01 });
