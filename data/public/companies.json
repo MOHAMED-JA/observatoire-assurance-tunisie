@@ -318,7 +318,8 @@
   "logo_url": "https://www.ftusanet.org/wp-content/uploads/2015/09/Logo-COTUNACE-1-scaled.jpg",
   "logo_verifie_le": "2026-12-07",
   "sources": [
-   "cga_stats"
+   "cga_stats",
+   "cmf_etats"
   ]
  },
  {

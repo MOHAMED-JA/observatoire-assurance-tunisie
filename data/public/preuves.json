@@ -1180,86 +1180,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/bh_assurance_ef_2019.pdf",
    "sha256": "a46a889d0c887b692ef323e775136e10e2f518fa4ec1939af0414a85f0f80b64",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217170029/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/bh_assurance_ef_2019.pdf",
+   "archive_le": "2026-12-17T17:00:29Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ctama_ef2018.pdf",
    "sha256": "790fb57414e48588145d0486f03def170c8372d8f73b876f00759264ef8896e0",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217170115/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ctama_ef2018.pdf",
+   "archive_le": "2026-12-17T17:01:15Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/at-takafulia_efd300618.pdf",
    "sha256": "82b77f943c2893357041c9e0c4ba39e078b412e93d2d66353172d3b3d0f6242d",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20191115125029/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/at-takafulia_efd300618.pdf",
+   "archive_le": "2019-11-15T12:50:29Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/lloyd_tunisien_efd311218.pdf",
    "sha256": "38ad7442eef07a5223ca20c52045ddf4ef442a7d2881e8553b7819d75a854483",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217170211/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/lloyd_tunisien_efd311218.pdf",
+   "archive_le": "2026-12-17T17:02:11Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_biat_efd311218.pdf",
    "sha256": "f06e4da3fba4ba9ec46157b0e9db672f1cff57ebf70611a00f6bde0502fa975f",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217170300/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_biat_efd311218.pdf",
+   "archive_le": "2026-12-17T17:03:00Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/maghrebia_vie_efd311218.pdf",
    "sha256": "0ba6fc35db8ad015b35a5c0b4a495d3db523f2ea9cd62f88ab1dd7821a057179",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/attijari_assurance_efd311218.pdf",
    "sha256": "026f279d834b4de4d321beaaadfe51934d038c78507de6e3f7021e6526d36d34",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217170610/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/attijari_assurance_efd311218.pdf",
+   "archive_le": "2026-12-17T17:06:10Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_maghrebia_ef_2018.pdf",
    "sha256": "4edda6e1d608bd48922e9712c3c2d23c6c726796f2ab2ec727f5d72f925eea18",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217170710/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_maghrebia_ef_2018.pdf",
+   "archive_le": "2026-12-17T17:07:10Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/comar_ef_2018.pdf",
    "sha256": "9ad7dff6925bdbea3b3123ebea9a88f0af499e850ebabf0290cec3384a1e1598",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217170757/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/comar_ef_2018.pdf",
+   "archive_le": "2026-12-17T17:07:57Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_efd311218.pdf",
    "sha256": "f449be7ca9708e8694f8bb48a740196edd40d99feeabc830fd6bb83070940e8b",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/hayett_efd311218.pdf",
    "sha256": "1c6f84fa3fda42362f15fd057afc8125636c42476f1b8ed2dc17de09bdd119ee",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/zitouna_takaful_efd311218.pdf",
    "sha256": "62bb4077c0d42110ccdc0f50b23378c4daba9dc38829181db904178f28c8d471",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217171401/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/zitouna_takaful_efd311218.pdf",
+   "archive_le": "2026-12-17T17:14:01Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/cotunace_efd311218.pdf",
@@ -7808,9 +7808,9 @@
   }
  ],
  "resume": {
-  "archive": 38,
-  "existant": 113,
-  "echec": 17,
-  "en_attente": 947
+  "archive": 46,
+  "existant": 114,
+  "echec": 20,
+  "en_attente": 935
  }
 }
