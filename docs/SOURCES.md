@@ -1026,7 +1026,7 @@ Statuts :
 
 ## Benchmark : annexe 13, FTUSA, Code des assurances et couleurs des logos ✅ (17/12/2026)
 
-Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert `benchmark.json`, depuis l'exercice 2023.
+Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert `benchmark.json`, depuis l'exercice 2022.
 
 - **Comptes techniques par branche** : annexe 13 « résultat technique non-vie par catégorie » des états financiers
   déposés au CMF (S18), lue par `collector/oat/annexes.py` dans les PDF archivés (relecture hors ligne, chaque jour).
@@ -1062,15 +1062,31 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   sociétés sont rattachées depuis décembre 2026 ; leur historique est lu par les collectes suivantes.
 - **Groupes** : vision consolidée sans élimination (somme des sociétés) ; un poste manquant chez une société rend le
   poste du groupe non disponible.
-- **Effectifs (nombre de salariés)** : rapport annuel du CGA, annexe « Principaux indicateurs du secteur des
+- **Effectifs, charges de personnel et actifs bruts (notes des états financiers, S18)** : lus par
+  `collector/oat/personnel.py` dans le texte des états financiers déposés au CMF.
+  - **Effectif publié par la société** (`efn.EFF`) : phrase de la note (« l'effectif … s'établit à 282 »), ligne
+    « Effectif : 528 » en tête des états, ou tableau « effectif par catégorie » dont le total doit égaler exactement
+    la somme des catégories. Un titre daté d'un autre exercice est rejeté ; deux lectures différentes sont rejetées.
+    Ce chiffre a priorité sur celui du rapport du CGA (gardé en repli, voir ci-dessous).
+  - **Charges de personnel** (`efn.PERS`) : phrase de la note (« les charges de personnel s'élèvent à … »), ligne
+    « Charges de personnel » ou tableau « Ventilation des charges de personnel » dont le total doit égaler la somme
+    des lignes (à 1 dinar près par ligne, arrondis). Une colonne d'un autre exercice est écartée par l'en-tête des
+    années ; plage plausible 100 000 à 500 000 000 dinars ; montants arrondis au dinar.
+  - **Total des charges par nature** (`efn.CPN`) : quand la note le publie ; rejeté s'il est inférieur aux charges
+    de personnel.
+  - Indicateurs : masse salariale, coût moyen par salarié (charges / effectif), part du personnel dans les charges
+    par nature. Sociétés qui ne publient pas ces notes sous une forme contrôlable (BIAT, Attijari, Lloyd, GAT Vie,
+    CARTE Vie, Lloyd Vie, At-Takafulia, Cotunace, Al Baraka à ce jour) : « non disponible ».
+  - **Actifs incorporels et corporels d'exploitation bruts** (AIB, ACEB) : colonne « Brut » du bilan, acceptée
+    seulement si brut − amortissements = net (amortissements écrits en négatif acceptés). Indicateur : actifs
+    immobilisés bruts / capitaux propres avant affectation.
+  - **Capitaux propres avant affectation** (CPA) = capitaux propres avant résultat + résultat net de l'exercice.
+- **Effectifs du rapport du CGA (repli)** : rapport annuel du CGA, annexe « Principaux indicateurs du secteur des
   assurances par compagnie », colonne « nombre d'employés » (texte intégral déjà extrait, `web/public/rapports/cga-AAAA.json`,
   lien Google Drive publié par le CGA ; `collector/oat/effectifs.py`). Contrôle : la somme des compagnies doit égaler la
-  ligne TOTAL du tableau, sinon l'année est rejetée. Lus et contrôlés : 2014 à 2017 et 2021 à 2024 (utilisés par le
-  benchmark depuis 2021) ; rejetés faute d'égalité avec le total : 2013, 2018, 2019, 2020 ; tableau absent : 2006, 2008,
-  2012. Variante d'écriture « ATTAKAFULIA » rapprochée de « AT TAKAFULIA ». Indicateurs : effectifs, croissance des
-  effectifs, primes par salarié (chiffre d'affaires / effectifs). L'exercice 2025 reste « non disponible » jusqu'à la
-  publication du rapport CGA 2025 (lu automatiquement à la collecte suivante). Le **coût par salarié** reste « non
-  disponible » : les charges de personnel ne sont publiées par société ni par le CGA ni par le CMF.
+  ligne TOTAL du tableau, sinon l'année est rejetée. Lus et contrôlés : 2014 à 2017 et 2021 à 2024 ; rejetés faute
+  d'égalité avec le total : 2013, 2018, 2019, 2020 ; tableau absent : 2006, 2008, 2012. Variante d'écriture
+  « ATTAKAFULIA » rapprochée de « AT TAKAFULIA ». Utilisé seulement quand la société ne publie pas son effectif.
 - **Couleurs de chaque compagnie** : dominante du logo officiel (S16), pixels colorés seulement (hors blanc, noir et
   gris) ; plus une **couleur secondaire** quand le logo en porte une deuxième, de teinte écartée d'au moins 45° et
   couvrant au moins 6 % des pixels colorés (ex. bleu + rouge pour BH Assurance et COMAR, violet + rouge pour GAT,
