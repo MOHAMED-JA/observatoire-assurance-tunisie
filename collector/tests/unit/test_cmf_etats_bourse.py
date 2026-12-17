@@ -22,7 +22,9 @@ def test_cmf_listing_home() -> None:
     assert not docs[1].annuel                                    # états intermédiaires au 30/09
     options = cmf_etats.insurer_options(page)
     assert "Sté. TUNISIENNE D'ASSURANCES ET DE REASSURANCES - STAR -" in options
-    assert not any("SICAV" in o or "GROUPE" in o for o in options)
+    # seule exception « GROUPE » : la raison sociale de GAT Assurances (comptes individuels)
+    assert not any("SICAV" in o or ("GROUPE" in o and not o.startswith("GROUPE DES ASSURANCES DE TUNISIE"))
+                   for o in options)
 
 
 def test_cmf_listing_star_history() -> None:

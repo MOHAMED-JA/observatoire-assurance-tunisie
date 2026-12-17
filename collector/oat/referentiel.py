@@ -129,6 +129,14 @@ FORMER_NAMES: dict[str, str] = {
     "SALIM": "BH",
     # albaraka-assurances.com : le site se présente comme « Assurances El Amana Takaful ».
     "EL AMANA TAKAFUL": "AL BARAKA",
+    # Filtre « société » du CMF : les états financiers d'Al Baraka Assurances (ex-El Amana Takaful) y sont rangés
+    # sous « AL AMANAH TAKAFUL » (fichiers al_amana_takaful_efd…, el_amena_takaful_efd…, al_baraka_assurances_efd…).
+    "AL AMANAH TAKAFUL": "AL BARAKA",
+    "AL AMANA TAKAFUL": "AL BARAKA",
+    "EL AMENA TAKAFUL": "AL BARAKA",
+    # Filtre « société » du CMF : les états financiers individuels de GAT Assurances sont rangés sous sa raison
+    # sociale « GROUPE DES ASSURANCES DE TUNISIE - GAT - » (fichiers gat_assurances_efd…).
+    "GROUPE DES ASSURANCES DE TUNISIE GAT": "GAT",
     # Nom court du filtre « société » du CMF ; les rapports rangés sous ce nom sont ceux du Lloyd Tunisien.
     "LLOYD": "LLOYD TUNISIEN",
     # Rapport annuel consolidé du groupe GAT Assurances (CMF, 2015).

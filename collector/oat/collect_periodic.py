@@ -1065,10 +1065,17 @@ class PeriodicCollector(Collector):
             companies, aliases = store.company_index()
             options = cmf_etats.insurer_options(home)
             docs = cmf_etats.parse_listing(home)
-            if sweep:
-                for opt in options:
-                    if cmf_etats.match_option(opt, companies, aliases) is None:
-                        continue
+            # sans balayage complet, on parcourt quand même la liste des assureurs reconnus dont l'historique récent
+            # est incomplet (nom nouvellement rattaché, ex. CARTE ou GAT Assurances) : un exercice manquant entre
+            # ANNEXE_DEPUIS et N-2 suffit
+            attendus = date.today().year - 1 - ANNEXE_DEPUIS   # exercices ANNEXE_DEPUIS à N-2 (N-1 peut manquer)
+            complets = {int(r[0]) for r in store.conn.execute(
+                """SELECT company_id FROM ef_documents WHERE company_id IS NOT NULL AND annee >= ?
+                   GROUP BY company_id HAVING COUNT(DISTINCT annee) >= ?""", (ANNEXE_DEPUIS, attendus))}
+            a_lister = [o for o in options if (c := cmf_etats.match_option(o, companies, aliases)) is not None
+                        and (sweep or c not in complets)]
+            if a_lister:
+                for opt in a_lister:
                     for page in range(SWEEP_MAX_PAGES):  # liste paginée quand une société a beaucoup de dépôts
                         html = self._fetch(sid, cmf_etats.filter_url(opt, page), conditional=False).text()
                         docs += cmf_etats.parse_listing(html)

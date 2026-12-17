@@ -27,6 +27,9 @@ FILTER = "field_societesape_value"
 _MONTHS = {"jan": 1, "fév": 2, "fev": 2, "mar": 3, "avr": 4, "mai": 5, "jui": 6, "juin": 6, "juil": 7,
            "aoû": 8, "aou": 8, "sep": 9, "oct": 10, "nov": 11, "déc": 12, "dec": 12}
 _NOT_COMPANY = re.compile(r"\b(GROUPE|IFRS|FCP|FCPR|SICAV|FCC|FONDS)\b", re.I)
+# Exception : « GROUPE DES ASSURANCES DE TUNISIE - GAT - » est la raison sociale de GAT Assurances et ses dépôts
+# sont des comptes individuels (les comptes consolidés sont sous « GROUPE DE GROUPE DES ASSURANCES… »).
+_SOCIETE_GROUPE = re.compile(r"^GROUPE DES ASSURANCES DE TUNISIE\b", re.I)
 
 
 @dataclass(frozen=True)
@@ -39,7 +42,8 @@ class StatementDoc:
 
     @property
     def annuel(self) -> bool:
-        return "31/12" in self.periode and "interm" not in self.periode.lower()
+        p = self.periode.lower()
+        return "31/12" in p and "interm" not in p and "consolid" not in p
 
     @property
     def semestriel(self) -> bool:
@@ -63,13 +67,16 @@ def insurer_options(html: str) -> list[str]:
     out = []
     for o in sel.find_all("option"):
         value = str(o.get("value") or "")
-        if value and value != "All" and not _NOT_COMPANY.search(value) \
+        if value and value != "All" and (_SOCIETE_GROUPE.search(value) or not _NOT_COMPANY.search(value)) \
                 and (is_insurance_name(value) or re.search(r"\bVIE\b", value, re.I)):
             out.append(value)
     return out
 
 
 _ACRONYM = re.compile(r"-\s*([^-][^()]*?)\s*-\s*$")
+# Sigle final sans trait d'union intérieur : « …TUNISO-EUROPEENNE - CARTE - » → « CARTE » (la forme ci-dessus
+# s'arrête au premier trait d'union et donne « EUROPEENNE - CARTE »).
+_LAST_ACRONYM = re.compile(r"-\s*([^-()]+?)\s*-\s*$")
 
 
 def match_option(name: str, companies: dict[str, int], aliases: dict[int, set[str]]) -> int | None:
@@ -79,12 +86,13 @@ def match_option(name: str, companies: dict[str, int], aliases: dict[int, set[st
     cid = match_company(name, companies, aliases)
     if cid is not None:
         return cid
-    if not (is_insurance_name(name) or re.search(r"\bVIE\b", name, re.I)):
+    if not (is_insurance_name(name) or re.search(r"\bVIE\b|TAKAFUL", name, re.I)):
         return None
     candidates = []
-    m = _ACRONYM.search(name)
-    if m:
-        candidates.append(m.group(1))
+    for rx in (_ACRONYM, _LAST_ACRONYM):
+        m = rx.search(name)
+        if m:
+            candidates.append(m.group(1))
     candidates.append(re.sub(r"^Sté\.?\s*", "", name, flags=re.I))
     for cand in candidates:
         cid = companies.get(company_key(cand))
