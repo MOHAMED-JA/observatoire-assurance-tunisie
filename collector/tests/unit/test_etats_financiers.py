@@ -55,12 +55,6 @@ def test_life_insurer_six_column_balance_sheet() -> None:
     assert e.values["PA"] == e.values["CA"] == Decimal("168582816")
 
 
-def test_takaful_technical_statements_not_read() -> None:
-    e = extract(read("zitouna_takaful_efd311225"))
-    assert "PA" not in e.values and e.values["TA"] == Decimal("487208108")
-    assert "états de résultat technique non lisibles" in e.notes
-
-
 def test_angle_bracket_negatives() -> None:
     # UIB 2025 imprime les négatifs entre chevrons « <5 504 008> » : perte de l'exercice, capitaux propres cohérents
     text = read("uib_assurances_fd311225")
@@ -279,3 +273,47 @@ def test_split_results_are_complementary() -> None:
     # une société vie seule n'a pas de RTNV : sa lecture reste complète
     e = extract(read("hayett_assurances_efd311225"))
     assert complete(e.values)
+
+
+def test_takaful_surplus_statements() -> None:
+    # états de surplus ou déficit des fonds des adhérents (Zitouna Takaful 2025) : PRG/CHG (général) et
+    # PRF/CHF (familial) donnent primes et sinistres ; le surplus du fonds n'est pas un résultat technique
+    v = extract(read("zitouna_takaful_efd311225")).values
+    assert (v["PA"], v["CA"], v["CS"]) == (Decimal("154713197"), Decimal("157187631"), Decimal("116983242"))
+    assert (v["PANN"], v["CSNN"]) == (Decimal("81792917"), Decimal("49122255"))
+    assert (v["PAV"], v["CSV"], v["PAVN"]) == (Decimal("61694762"), Decimal("65982853"), Decimal("59894881"))
+    assert "RT" not in v and "RTNV" not in v and v["TA"] == Decimal("487208108")
+
+
+def test_takaful_rejected_when_net_does_not_reconcile() -> None:
+    # DEMO-TEST : cessions imprimées mais net égal au brut (cas réel : At-Takafulia 2023) → rien de retenu
+    text = ("Etat de surplus ou déficit du fonds Takaful Général\n"
+            "PRG1  Primes acquises                     1 000 000      100 000       900 000      800 000\n"
+            "PRG11 Primes émises et acceptées          1 000 000      100 000       900 000      800 000\n"
+            "CHG1  Charge de sinistres                  -600 000      -60 000      -540 000     -500 000\n"
+            "CHG11 Montants payés                       -600 000      -60 000      -540 000     -500 000\n"
+            "\f"
+            "Etat de surplus ou déficit du fonds Takaful Familial\n"
+            "PRF1  Primes                              5 000 000      200 000     4 800 000    4 000 000\n"
+            "PRF11 Primes émises et acceptées          5 000 000      200 000     4 800 000    4 000 000\n"
+            "PRF2  Produits de placements                300 000            0       300 000      250 000\n"
+            "CHF1  Charge de sinistres                -1 335 941      166 125    -1 335 941     -440 856\n"
+            "CHF11 Montants payés                       -749 932      166 125      -749 932     -215 589\n"
+            "CHF5  Autres charges techniques             -61 674            0       -61 674      -66 569\n")
+    e = extract(text)
+    assert "PA" not in e.values and "CS" not in e.values
+    assert any("CHF1" in n for n in e.notes)
+
+
+def test_amounts_between_the_two_halves_of_a_split_label() -> None:
+    # DEMO-TEST : libellé coupé, montants imprimés entre ses deux moitiés (cas réel : At-Takafulia 2024)
+    lines = split_lines(
+        "PRG1  Primes acquises                                       -            -            -            -\n"
+        "PRG11 Primes émises et acceptées        40 397 795   -6 253 614   34 144 181   33 494 742\n"
+        "PRG12 Variation de la provision pour primes\n"
+        "                                        -1 076 145       82 211     -993 934     -632 244\n"
+        "non acquises\n"
+        "PRG2  Produits de placements                     -            -            -            -\n")
+    b = Block("takaful_general", lines, [t.end for t in lines[1].tokens])
+    assert b.value("PRG12", 0) == Decimal("-1076145")
+    assert b.value("PRG1", 0) == Decimal("39321650")

@@ -181,6 +181,10 @@ et Excel (15 feuilles), thème sombre ou clair, français ou arabe. Mise à jour
   ajouté, car les états du CMF ont déjà une couche texte.
   Les annexes « comptes techniques par branche » insérées en image (STAR 2023) sont lues par OCR avec des
   règles prudentes : seuls les montants recoupés par une égalité sont gardés, une case illisible reste vide.
+- **États takaful et états en arabe** : les états de surplus ou déficit des fonds takaful (général PRG/CHG,
+  familial PRF/CHF) donnent primes et sinistres de Zitouna Takaful et At-Takafulia ; les états d'Al Baraka
+  publiés en arabe (2021, 2022) sont lus d'après leurs codes arabes, avec les mêmes contrôles comptables.
+  Al Baraka 2023 à 2025 (images) restent « non disponibles » : l'OCR ne se vérifiait pas assez.
 - **Recherche par le sens** (`/fr/recherche/`) : on pose une question en français ou en arabe, et les passages
   les plus proches des rapports CGA / FTUSA et des textes réglementaires sont proposés, même sans mot commun.
   Le modèle libre multilingual-e5-small (licence MIT) tourne dans le navigateur du visiteur ; il est téléchargé

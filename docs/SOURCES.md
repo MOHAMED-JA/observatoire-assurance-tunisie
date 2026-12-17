@@ -261,6 +261,22 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   Constat sur les deux derniers exercices de chaque assureur (43 documents) : 28 lus avec leurs états techniques,
   UIB Assurances 2025 en quarantaine, bilans seuls pour Zitouna Takaful, At-Takafulia, Tunis Re (colonnes des
   états techniques non standard) et GAT 2024, rien pour COTUNACE, Al Baraka, AMI 2023, BNA 2024 et UIB 2024 (scannés ou en arabe).
+- **États takaful (version 13 de l'extraction, décembre 2026)** : les états de surplus ou déficit des fonds des
+  adhérents (NCT 41 à 43) sont lus. Fonds général (codes PRG/CHG, assimilé au non-vie) et fonds familial (PRF/CHF,
+  assimilé à la vie) : contributions acquises et émises, charge de sinistres (sinistres + variation des autres
+  provisions techniques), bruts et nets. Les deux états doivent être lus, et le net de chaque ligne doit égaler
+  brut + cessions ; sinon rien n'est retenu (cas réel : At-Takafulia 2023, cessions imprimées mais net = brut). Le
+  surplus ou déficit d'un fonds n'est pas un résultat technique : « non disponible ». Exercices ajoutés : Zitouna
+  Takaful 2021 à 2025, At-Takafulia 2021, 2022, 2024 et 2025.
+- **États publiés en arabe (Al Baraka Assurances)** : 2021 et 2022 ont une couche texte arabe (parfois aux glyphes
+  décalés : « خصى » pour « خصم »). Chaque ligne est réécrite d'après son code arabe (أصل = AC, خصم = PA,
+  مال ذاتي = CP, أرعو = PRG, أععو = CHG, أرع = PRF, أعع = CHF), colonnes remises dans l'ordre français, puis lue
+  avec tous les contrôles ci-dessus (2022 : total du bilan 138 788 175 DT, résultat net 2 642 566 DT ; les colonnes
+  N-1 de 2022 redonnent les chiffres lus dans 2021). **2023 à 2025** sont des images : l'essai d'OCR arabe + chiffres
+  ne vérifiait pas environ un quart des lignes (identité adhérents + opérateur = combiné) ; ces exercices restent
+  « non disponibles » plutôt que publiés sur une lecture non contrôlée.
+- **Libellés coupés** : les montants imprimés entre les deux moitiés d'un libellé sur deux lignes (« PRG12 Variation
+  de la provision pour primes », chiffres, « non acquises ») sont rattachés au poste codé.
 - **Reprise de l'historique (7 décembre 2026)** : 286 documents de 18 sociétés, exercices 2002 à 2025 ; 100 lus sans
   réserve, 69 partiels (bilan seul ou une section écartée), 42 en quarantaine (contrôle en écart), 75 non lus (scannés,
   en arabe, sans unité ou présentation non standard). Les valeurs qu'un document ne donne plus après relecture sont

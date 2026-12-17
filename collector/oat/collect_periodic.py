@@ -24,6 +24,7 @@ from oat import (
     rapports_texte,
     secteur,
     secteur_branches,
+    takaful_ar,
     textes,
 )
 from oat.collect import Collector, SourceOutcome
@@ -53,7 +54,7 @@ log = logging.getLogger("oat")
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
-EF_PARSER_VERSION = 12  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
+EF_PARSER_VERSION = 13  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
 #                        6 : disponibilités (AC71) et autres dettes (PA6), ratio de liquidité ; documents relus
 #                            depuis la copie archivée, sans nouveau téléchargement
 #                        7 : résultats techniques non-vie (RTNV) et vie (RTV) publiés séparément
@@ -66,7 +67,10 @@ EF_PARSER_VERSION = 12  # 5 : capitaux propres hors modèle, codes coupés, colo
 #                             (colonne « opérations nettes », contrôlée par brut ± cessions = net) ; négatifs
 #                             entre chevrons « <…> » (ASTREE, UIB, GAT Vie) ; en-têtes imprimés « 0 » au-dessus de
 #                             sous-postes chiffrés (somme des sous-postes)
-EF_COMPLEMENT_VERSION = 12  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
+#                        13 : états de surplus ou déficit takaful (PRG/CHG général, PRF/CHF familial :
+#                             contributions et sinistres, bruts et nets) ; montants imprimés entre les deux moitiés
+#                             d'un libellé coupé (« PRG12 … primes », chiffres, « non acquises »)
+EF_COMPLEMENT_VERSION = 13  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
 ANNEXE_VERSION = 4  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation ;
 # 3 : montants coupés sur deux lignes, libellés autour des montants, en-têtes numérotés (CARTE), tirets-zéros
 # 4 : titre « Non‐Vie » au trait d'union typographique (STAR 2022) ; annexe en image lue par OCR (STAR 2023)
@@ -1209,6 +1213,14 @@ class PeriodicCollector(Collector):
             record("echec", doc.annee, exc.detail, 0)
             return 0, 0
         ocr_note = None
+        if not ext.values and takaful_ar.is_arabic_statement(text):
+            # états takaful publiés en arabe seulement : lignes réécrites au modèle codé (أصل = AC, خصوم = PA…),
+            # retenues seulement si tous les contrôles comptables réussissent
+            alt = etats_financiers.extract(takaful_ar.convert(text))
+            if alt.values and not alt.problems:
+                alt.notes.append("états publiés en arabe : postes lus d'après leurs codes (أصل, خصوم, أرعو…), "
+                                 "contrôles comptables réussis")
+                ext = alt
         if (ext.problems or not etats_financiers.complete(ext.values)) and self.ocr_enabled:
             # pages presque vides (tableaux insérés en image) : lecture par OCR, retenue seulement si tous les
             # contrôles comptables renforcés réussissent et si elle apporte plus de postes

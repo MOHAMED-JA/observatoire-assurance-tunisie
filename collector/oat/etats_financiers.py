@@ -21,12 +21,15 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
 
-# Préfixes de codes NCT 26 ; l'ordre compte (PRNV avant PRV, etc.).
+# Préfixes de codes NCT 26 ; l'ordre compte (PRNV avant PRV, etc.). Takaful (NCT 41 à 43) : PRG/CHG/RTG
+# (fonds des adhérents, takaful général) et PRF/CHF/RTF (takaful familial).
 # Le code peut être imprimé avec des espaces (« AC 1 », « PRV 2 1 ») : on les retire.
-_CODE = re.compile(r"^\s{0,24}(AC|CP|PA|PRNV|CHNV|RTNV|PRNT|CHNT|RTNT|PRV|CHV|RTV)((?: ?\d){0,4})(?=[\s\-–.:]|$)")
+_CODE = re.compile(r"^\s{0,24}(AC|CP|PA|PRNV|CHNV|RTNV|PRNT|CHNT|RTNT|PRV|CHV|RTV|PRG|CHG|RTG|PRF|CHF|RTF)"
+                   r"((?: ?\d){0,4})(?=[\s\-–.:]|$)")
 _NUM = re.compile(r"(?<![\w.,/])(\(?-?\d{1,3}(?:([ .\u00a0\u202f])\d{3}(?:\2\d{3})*)?(?:,\d{1,3})?\)?)(?![\w,/]|\.\d)")
 _TOL = Decimal("0.005")       # écart relatif admis entre deux totaux qui doivent être égaux (arrondis)
 
@@ -97,7 +100,7 @@ def split_lines(text: str) -> list[Line]:
                 if joined != raw and (m2 := _CODE.match(joined)):
                     raw, m = joined, m2
             code = (m.group(1) + m.group(2).replace(" ", "")) if m else None
-            if code and re.fullmatch(r"(RTNV|RTV)\d+", code):
+            if code and re.fullmatch(r"(RTNV|RTV|RTG|RTF)\d+", code):
                 code = re.sub(r"\d+$", "", code)          # « RTNV6 » : coquille fréquente du sous-total
             # code coupé en deux lignes (« CHNV1 » puis « 1 » seul en dessous) : le chiffre complète le code de
             # la ligne codée juste au-dessus, si ce code est déjà apparu plus haut sur la page comme en-tête
@@ -151,6 +154,10 @@ def _family(code: str) -> str:
         return "non_vie"
     if code.startswith(("PRV", "CHV", "RTV")):
         return "vie"
+    if code.startswith(("PRG", "CHG", "RTG")):
+        return "takaful_general"
+    if code.startswith(("PRF", "CHF", "RTF")):
+        return "takaful_familial"
     return "resultat"
 
 
@@ -270,6 +277,9 @@ class Block:
                     # sous-total du groupe : la première ligne de chiffres est celle du sous-poste
                     label = label or (j == i + 1 and self._is_sub(code) and self._numbers_only(j)
                                       and self._numbers_only(j + 1))
+                    # montants entre les deux moitiés du libellé (« PRG12 Variation de la provision pour primes »,
+                    # chiffres, « non acquises ») : un sous-total ne serait pas suivi de la fin du libellé
+                    label = label or (j == i + 1 and self._numbers_only(j) and self._label_tail(j + 1))
                 if self.lines[j].tokens and (label or (j > i and not self._is_sub(code))
                                              or (j < i and not self._after_subitems(j))):
                     hit = [t.value for t in self.lines[j].tokens if t.col == col]
@@ -283,6 +293,14 @@ class Block:
             return False
         ln = self.lines[j]
         return not ln.code and bool(ln.tokens) and not re.search(r"[a-z]", _plain(ln.text))
+
+    def _label_tail(self, j: int) -> bool:
+        """Fin d'un libellé coupé : ligne sans code ni montant, en minuscules (« non acquises », « familial »)."""
+        if not 0 <= j < len(self.lines):
+            return False
+        ln = self.lines[j]
+        txt = ln.text.strip()
+        return not ln.code and not ln.tokens and bool(re.fullmatch(r"[a-zà-ÿ'’ ]{3,}", txt)) and "total" not in txt
 
     def labelled(self, pattern: str, col: int) -> Decimal | None:
         """Montant d'une ligne de total sans code (« Total de l'actif »…), lu sur la ligne ou ses voisines
@@ -370,7 +388,7 @@ class Block:
     def charges_negatives(self) -> bool:
         """Vrai si l'état imprime les charges en négatif : sinistres payés (CHNV11, CHV11) ou charges de
         placements (CHNT1x) de signe négatif dans la première colonne."""
-        for code in ("CHNV11", "CHV11", "CHNT11", "CHNT1"):
+        for code in ("CHNV11", "CHV11", "CHG11", "CHF11", "CHNT11", "CHNT1"):
             v = self.value(code, 0) if code in self.first else None
             if v is not None and v != 0:
                 return v < 0
@@ -637,6 +655,54 @@ def _ok(a: Decimal, b: Decimal) -> bool:
 MAX_PLAUSIBLE = Decimal(100_000_000_000)
 
 
+def _takaful(tg: Block | None, tf: Block | None, put: Callable[[str, Decimal | None, int | None], None],
+             notes: list[str]) -> None:
+    """États de surplus ou déficit des fonds des adhérents (takaful général PRG/CHG, familial PRF/CHF) :
+    contributions et sinistres, bruts et nets. Chaque poste n'est retenu que si brut ± cessions = net ; le
+    surplus ou déficit du fonds n'est pas un résultat technique d'assureur classique et n'est pas repris."""
+    got: dict[str, tuple[Decimal, Decimal | None, Decimal, Decimal, Decimal, int]] = {}
+    for blk, k in ((tg, "G"), (tf, "F")):
+        if blk is None:
+            continue
+        brut, _ = _cols_technique(blk)
+        if brut is None or not blk.has(f"PR{k}1") or not blk.has(f"CH{k}1"):
+            notes.append(f"état takaful {'général' if k == 'G' else 'familial'} : colonnes ou postes non identifiés")
+            return
+        flip = blk.charges_negatives
+        p1, p11 = blk.value(f"PR{k}1", brut), (blk.value(f"PR{k}11", brut) if blk.has(f"PR{k}11") else None)
+        pn = _net(blk, f"PR{k}1")
+        cs, csn = Decimal(0), Decimal(0)
+        for c in (f"CH{k}1", f"CH{k}2"):
+            if not blk.has(c):
+                continue
+            v, vn = blk.value(c, brut), _net(blk, c)
+            if v is None or vn is None:
+                notes.append(f"{c} : brut, cessions et net ne raccordent pas, état takaful non retenu")
+                return
+            cs, csn = cs + (-v if flip else v), csn + (-vn if flip else vn)
+        if p1 is None or pn is None or p1 <= 0:
+            notes.append(f"PR{k}1 : brut, cessions et net ne raccordent pas, état takaful non retenu")
+            return
+        got[k] = (p1, p11, cs, pn, csn, blk.pages[0])
+    page = min(v[5] for v in got.values())
+    put("PA", sum((v[0] for v in got.values()), Decimal(0)), page)
+    if all(v[1] is not None for v in got.values()):
+        put("CA", sum((v[1] for v in got.values() if v[1] is not None), Decimal(0)), page)
+    put("CS", sum((v[2] for v in got.values()), Decimal(0)), page)
+    if "G" in got:
+        put("PANN", got["G"][3], got["G"][5])
+        put("CSNN", got["G"][4], got["G"][5])
+    if "F" in got:
+        f = got["F"]
+        put("PAV", f[0], f[5])
+        put("CAV", f[1], f[5])
+        put("CSV", f[2], f[5])
+        put("PAVN", f[3], f[5])
+        put("CSVN", f[4], f[5])
+    notes.append("états takaful : contributions et sinistres des fonds des adhérents (général PRG, familial PRF) ; "
+                 "surplus ou déficit des fonds non repris comme résultat technique")
+
+
 def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
     """Lit les états financiers arrêtés au `fin` (31/12 : exercice ; 30/06 : premier semestre). Les états
     semestriels suivent le même modèle, la première colonne de chiffres étant celle du semestre.
@@ -766,7 +832,13 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
         rt_code = "RTNV" if b.name == "non_vie" else "RTV"
         return out, (b.value(rt_code, net) if rt_code in b.first else None)
 
-    if nv is None and vie is None:
+    tg, tf = bl.get("takaful_general"), bl.get("takaful_familial")
+    if nv is None and vie is None and tg is not None and tf is not None:
+        _takaful(tg, tf, put, notes)
+    elif nv is None and vie is None and (tg is not None or tf is not None):
+        # un seul des deux états des fonds lu : les primes de la société seraient sous-estimées
+        notes.append("un seul état takaful lu (général ou familial) : primes et sinistres non retenus")
+    elif nv is None and vie is None:
         notes.append("états de résultat technique non lisibles")
     else:
         g_nv, rt_nv = tech(nv, ["PRNV1", "PRNV11", "PRNV2", "PRNT3", "CHNV1", "CHNV2", "CHNV3", "CHNV4",
