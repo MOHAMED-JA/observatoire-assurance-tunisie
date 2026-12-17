@@ -1023,3 +1023,39 @@ Statuts :
 ### Hôte non joignable
 - catalog.data.gov.tn n'a pas répondu. Le portail data.gov.tn, déjà autorisé, reste la voie pour chercher un jeu de
   données ONSR ou INM publié en données ouvertes.
+
+## Benchmark : annexe 13, FTUSA, Code des assurances et couleurs des logos ✅ (17/12/2026)
+
+Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert `benchmark.json`, depuis l'exercice 2023.
+
+- **Comptes techniques par branche** : annexe 13 « résultat technique non-vie par catégorie » des états financiers
+  déposés au CMF (S18), lue par `collector/oat/annexes.py` dans les PDF archivés (relecture hors ligne, chaque jour).
+  Postes : primes émises et acquises, charge de sinistres, solde de souscription, frais d'acquisition et
+  d'administration, solde financier, primes cédées, commissions reçues, solde de réassurance, résultat technique.
+  Chaque ligne est contrôlée par ses identités comptables (primes acquises = émises + variation, total = somme des
+  branches) ; une case vide est placée seulement si une seule position vérifie toutes les identités.
+- **Postes complémentaires du bilan et du résultat** (S18) : créances (AC6), actifs corporels d'exploitation (AC2),
+  provisions d'assurance vie (PA32) et part des réassureurs (AC52), impôt sur le résultat (CHNT4, contrôlé par le
+  sous-total « après impôt »), primes, charges et résultat technique vie.
+- **Parts de marché par branche** : rapport annuel de la FTUSA (S27).
+- **Marge de solvabilité (estimation, toujours signalée)** : Code des assurances, articles 58 et 58 bis
+  (texte archivé depuis le site du CGA, S20). Marge constituée = capitaux propres avant résultat − actifs
+  incorporels ; exigence non-vie = méthode des primes et, si trois exercices sont lus, méthode des sinistres ;
+  exigence vie = 4 % des provisions mathématiques × max(85 %, taux de rétention) ; la part de 3 ‰ des capitaux sous
+  risque n'est pas publiée (exigence vie sous-estimée d'autant, dit sur la page).
+- **Groupes** : vision consolidée sans élimination (somme des sociétés) ; un poste manquant chez une société rend le
+  poste du groupe non disponible.
+- **Effectifs** : non publiés (ni CMF ni FTUSA) : « non disponible ».
+- **Couleurs de chaque compagnie** : dominante du logo officiel (S16), pixels colorés seulement (hors blanc, noir et
+  gris) ; plus une **couleur secondaire** quand le logo en porte une deuxième, de teinte écartée d'au moins 45° et
+  couvrant au moins 6 % des pixels colorés (ex. bleu + rouge pour BH Assurance et COMAR, violet + rouge pour GAT,
+  orange + bleu pour Maghrebia). Chaque couleur est ajustée pour un contraste d'au moins 4,5:1 sur le fond sombre
+  et sur le fond clair ; la secondaire ne sert qu'aux accents (bandeau, catégorie, couverture des exports), jamais
+  à coder une donnée. Correction manuelle possible (`collector/oat/couleurs.py`, `CORRECTIONS`).
+- **Référence** : ratio agrégé de l'ensemble choisi (marché, même catégorie, top 5 par primes, concurrents choisis),
+  c'est-à-dire sommes des postes des sociétés qui publient tous les postes (moyenne pondérée). Le site recalcule les
+  ratios du collecteur et un test vérifie qu'ils sont identiques.
+- **Exports** PowerPoint et Excel fabriqués dans le navigateur, au plan du benchmark de référence, aux couleurs de la
+  compagnie, en thème sombre ou clair, en français ou en arabe. Le classeur de référence fourni n'est ni publié ni
+  copié dans le dépôt ; les écarts constatés avec lui sont consignés dans un rapport privé.
+

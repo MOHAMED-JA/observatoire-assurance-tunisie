@@ -70,6 +70,19 @@ navigateur du visiteur.
 - **Phrase de tendance sous chaque graphique dans le temps** (FR/AR) : écrite automatiquement à partir des seuls points tracés — première et dernière valeur, variation (en points pour un taux, en écart absolu si la valeur de départ est négative), croissance annuelle moyenne, plus haut et plus bas, dernière variation, années sans donnée ; total et part principale pour les barres empilées ; plus forte hausse et plus forte baisse quand plusieurs séries sont comparées. Les estimations ne sont jamais prises en compte (`lib/trend.ts`).
 - **Mon tableau de bord** (FR/AR) : épinglez une société (depuis sa page ou la liste) ou n'importe quelle vue avec ses filtres (bouton « Épingler cette vue » sous chaque titre) ; la page « Mon tableau de bord » les réunit avec primes, part, rang, évolution, ROE, ratio combiné et courbe sur 12 ans (FTUSA, CMF). Ordre modifiable, export et import d'un fichier JSON ; tout reste dans le navigateur (`localStorage`), rien n'est envoyé.
 
+## Benchmark (17/12/2026)
+
+Rubrique « Benchmark » (FR/AR) : on choisit une compagnie ou un groupe (vision consolidée sans élimination) et
+l'exercice (depuis 2023) ; chaque indicateur est comparé au marché, à la même catégorie, au top 5 ou à des
+concurrents choisis : valeur, référence pondérée, écart, rang, bande de positionnement et lien vers la page du
+document source. Rubriques au plan du benchmark de référence : S/P brut et net par branche, rendement des
+placements, rentabilité comparée (ROE, ROR, croissance), taux d'IS, résultat technique par branche, créances / PE,
+actifs corporels et incorporels / fonds propres, effectifs (non disponibles), puis ratio combiné, taux de cession,
+parts de marché par branche et marge de solvabilité (estimation, formule réglementaire affichée). Points
+d'attention générés automatiquement. Couleurs tirées du logo de la compagnie (principale et, s'il y en a une, secondaire : bleu et rouge pour BH
+Assurance). Exports PowerPoint (22 diapositives)
+et Excel (15 feuilles), thème sombre ou clair, français ou arabe. Mise à jour automatique avec la collecte.
+
 ## Fonctions ajoutées le 11/12/2026
 
 - **Tableau de bord du 1er semestre plus complet** : le lecteur des états financiers (v5) lit désormais les
