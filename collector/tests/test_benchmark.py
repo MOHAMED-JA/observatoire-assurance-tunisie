@@ -1,0 +1,79 @@
+"""Benchmark : formules des indicateurs et estimation de la marge de solvabilité (valeurs DEMO-TEST)."""
+from decimal import Decimal as D
+
+from oat import export_benchmark as bm
+
+
+def _ind(code: str) -> bm.Indicateur:
+    return next(i for i in bm.INDICATEURS if i.code == code)
+
+
+def test_sp_net_deduit_les_charges_cedees() -> None:
+    # DEMO-TEST : charges 70, primes acquises 100, primes cédées 20, charges cédées 10
+    v = {"auto.charges": D(70), "auto.pa": D(100), "auto.ced": D(20), "auto.chc": D(10)}
+    assert bm.evaluer(_ind("sp_brut.auto"), v) == D("0.7")
+    assert bm.evaluer(_ind("sp_net.auto"), v) == D(60) / D(80)
+
+
+def test_roe_sur_capitaux_propres_moyens_avant_affectation() -> None:
+    v = {"RN": D(20), "CP": D(100), "CP_1": D(80), "RN_1": D(20)}
+    assert bm.evaluer(_ind("roe"), v) == D(20) / D(110)          # (120 + 100) / 2
+
+
+def test_indicateur_non_disponible() -> None:
+    assert bm.evaluer(_ind("roe"), {"RN": D(1), "CP": D(10)}) is None          # N-1 manquant
+    assert bm.evaluer(_ind("ror"), {"RN": D(1), "PA": D(0)}) is None            # dénominateur nul
+
+
+def test_solvabilite_non_vie_methode_des_primes() -> None:
+    cur = {"CP": D(100), "AI": D(10), "nv.pe": D(200), "nv.ced": D(150)}
+    v, info = bm._solvabilite("non_vie", cur, {2025: cur}, 2025, False)  # type: ignore[misc]
+    # rétention 25 % < 50 % : plancher 50 % → 20 % × 200 × 0,5 = 20
+    assert v == {"SOL.C": D(90), "SOL.E": D(20)}
+    assert info["nv_sinistres"] is None
+
+
+def test_solvabilite_non_vie_methode_des_sinistres_sur_trois_ans() -> None:
+    years = {y: {"nv.charges": D(400), "nv.chc": D(40)} for y in (2023, 2024)}
+    cur = {"CP": D(500), "AI": D(0), "nv.pe": D(500), "nv.ced": D(50), "nv.charges": D(400), "nv.chc": D(40)}
+    years[2025] = cur
+    v, info = bm._solvabilite("non_vie", cur, years, 2025, False)  # type: ignore[misc]
+    # primes : 0,2 × 500 × 0,9 = 90 ; sinistres : 0,25 × 400 × 0,9 = 90 → 90
+    assert v["SOL.E"] == D(90)
+    assert info["nv_primes"] == "90" and info["nv_sinistres"] == "90"
+
+
+def test_solvabilite_vie_plancher_85_pourcent_et_mixte() -> None:
+    cur = {"CP": D(100), "AI": D(0), "PM": D(1000), "PMC": D(500), "nv.pe": D(100), "nv.ced": D(0)}
+    v, _info = bm._solvabilite("mixte", cur, {2025: cur}, 2025, False)  # type: ignore[misc]
+    # vie : 4 % × 1000 × 85 % = 34 ; non-vie : 20 % × 100 = 20
+    assert v["SOL.E"] == D(54)
+    assert bm._solvabilite("vie", {"CP": D(1), "AI": D(0)}, {}, 2025, False) is None   # PM manquante
+
+
+def test_postes_exerces_dans_un_groupe() -> None:
+    assert bm._exerce("vie", "auto.pe") is False
+    assert bm._exerce("non_vie", "PAV") is False
+    assert bm._exerce("mixte", "PAV") is True
+    assert bm._exerce("vie", "RN") is True
+
+
+def test_export_vide(store) -> None:  # type: ignore[no-untyped-def]
+    out = bm.build_benchmark(store)
+    assert out["entites"][-1]["type"] == "groupe"
+    assert {i["code"] for i in out["indicateurs"]} >= {"sp_net.nv", "roe", "solvabilite", "part.total"}
+
+
+def test_couleur_ajustee_lisible_sur_les_deux_fonds(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    from PIL import Image
+
+    from oat import couleurs as co
+    # DEMO-TEST : logo bleu marine sur fond blanc
+    Image.new("RGB", (60, 30), (20, 40, 110)).save(tmp_path / "1.png")
+    out = co.couleurs(tmp_path, [{"id": 1, "cle": "X", "logo": "logos/1.png"}])["1"]
+    assert out["logo"] == "#14286E" and out["methode"] == "logo"
+    assert co.contraste(co.hex_rgb(out["sombre"]), co.FOND_SOMBRE) >= 4.5
+    assert co.contraste(co.hex_rgb(out["clair"]), co.FOND_CLAIR) >= 4.5
+    # logo sans couleur franche : gris neutre signalé
+    Image.new("RGB", (60, 30), (90, 90, 90)).save(tmp_path / "2.png")
+    assert co.couleurs(tmp_path, [{"id": 2, "cle": "Y", "logo": "2.png"}])["2"]["methode"] == "neutre"

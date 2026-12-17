@@ -494,6 +494,25 @@ POSTES: dict[str, tuple[str, str, str]] = {
             "Poste PA6 : dettes nées d'opérations d'assurance directe et de réassurance, autres dettes (dépôts "
             "reçus, personnel, État et organismes sociaux, créditeurs divers). Retenu s'il est positif et égal à la "
             "somme de ses rubriques quand elles sont imprimées."),
+    "CRE": ("Créances", "المستحقات",
+            "Poste AC6 : créances nées d'opérations d'assurance directe et de réassurance, autres créances. Retenu "
+            "s'il est positif et égal à la somme de ses rubriques quand elles sont imprimées."),
+    "ACE": ("Actifs corporels d'exploitation", "الأصول المادية للاستغلال",
+            "Poste AC2, valeur nette (installations techniques, machines, autres actifs corporels)."),
+    "IS": ("Impôt sur le résultat", "الضريبة على النتيجة",
+           "Poste CHNT4 de l'état de résultat. Retenu seulement si le résultat des activités ordinaires avant impôt, "
+           "moins cet impôt, égale le résultat des activités ordinaires après impôt (sous-totaux imprimés)."),
+    "PM": ("Provisions d'assurance vie (provisions mathématiques)", "مدخرات التأمين على الحياة (المدخرات الحسابية)",
+           "Poste PA32 du passif, brut de réassurance. Retenu s'il est positif et cohérent avec le poste PA3."),
+    "PMC": ("Part des réassureurs dans les provisions d'assurance vie",
+            "حصة معيدي التأمين من مدخرات التأمين على الحياة",
+            "Poste AC52 de l'actif. Retenu s'il est positif et cohérent avec le poste AC5."),
+    "PAV": ("Primes acquises vie", "الأقساط المكتسبة للتأمين على الحياة", "PRV1, état technique vie, brut."),
+    "CAV": ("Primes émises vie", "الأقساط المصدرة للتأمين على الحياة", "PRV11, état technique vie, brut."),
+    "CSV": ("Charge de sinistres vie", "عبء الحوادث للتأمين على الحياة",
+            "CHV1 + CHV2, état technique vie, brut (prestations et variation des provisions d'assurance vie)."),
+    "RAI": ("Résultat des activités ordinaires avant impôt", "نتيجة الأنشطة العادية قبل الضريبة",
+            "Sous-total imprimé de l'état de résultat avant le poste CHNT4 ; retenu avec l'impôt sur le résultat."),
     "TREV": ("Total des revenus", "مجموع الإيرادات",
              "Primes acquises, produits des placements (PRNT1, PRV2, PRV3) et autres produits "
              "(PRNV2, PRV4, PRNT2, PRNT4)."),
@@ -511,7 +530,8 @@ class Extraction:
 
 
 # RTNV ou RTV manque si la catégorie (non-vie ou vie) n'est pas exercée
-POSTES_COMPLEMENTAIRES = frozenset({"DISP", "DCT", "RTNV", "RTV"})
+POSTES_COMPLEMENTAIRES = frozenset({"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "IS", "RAI", "PM", "PMC", "PAV", "CAV",
+                                    "CSV"})
 POSTES_BASE = frozenset(POSTES) - POSTES_COMPLEMENTAIRES
 
 
@@ -624,6 +644,8 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
                     problems.append(f"capitaux propres avant résultat : CP1 à CP5 = {vals['CP']}, total = {total}")
         put("RN", passif.value("CP6", c) if "CP6" in passif.first else None, passif.page_of("CP6"))
         put("PT", passif.value("PA3", c) if "PA3" in passif.first else None, passif.page_of("PA3"))
+        put("PM", _checked_item(passif, "PA32", "PA3", c, notes, "provisions d'assurance vie (PA32)"),
+            passif.page_of("PA32"))
         put("DCT", _checked_item(passif, "PA6", None, c, notes, "autres dettes (PA6)"),
             passif.page_of("PA6") or passif.page_of("PA61"))
         ta_passif = passif.labelled(r"^total.{0,30}c ?apitaux propres et (du |de |des )?passifs?$", c)
@@ -641,6 +663,11 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
         put("AI", actif.value("AC1", c) if "AC1" in actif.first else None, actif.page_of("AC1"))
         put("PLAC", actif.value("AC3", c) if "AC3" in actif.first else None, actif.page_of("AC3"))
         put("DISP", _checked_item(actif, "AC71", "AC7", c, notes, "disponibilités (AC71)"), actif.page_of("AC71"))
+        put("CRE", _checked_item(actif, "AC6", None, c, notes, "créances (AC6)"), actif.page_of("AC6"))
+        put("PMC", _checked_item(actif, "AC52", "AC5", c, notes, "part des réassureurs, assurance vie (AC52)"),
+            actif.page_of("AC52"))
+        put("ACE", _checked_item(actif, "AC2", None, c, notes, "actifs corporels d'exploitation (AC2)"),
+            actif.page_of("AC2"))
         ta_actif = actif.labelled(_TOTAL_ACTIF, c)
         if ta_actif is None:
             ta_actif = actif.labelled(r"^total( general)?$", c)
@@ -704,6 +731,11 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
             put("CA", g_nv["PRNV11"] + g_v["PRV11"], page)
             put("CS", g_nv["CHNV1"] + g_nv["CHNV2"] + g_v["CHV1"] + g_v["CHV2"], page)
             put("FG", g_nv["CHNV4"] + g_nv["CHNV5"] - g_nv["PRNV2"] + g_v["CHV4"] + g_v["CHV5"] - g_v["PRV4"], page)
+            if vie is not None:
+                # assurance vie seule (activité vie exercée) : primes et sinistres bruts de l'état technique vie
+                put("PAV", g_v["PRV1"], vie.pages[0])
+                put("CAV", g_v["PRV11"], vie.pages[0])
+                put("CSV", g_v["CHV1"] + g_v["CHV2"], vie.pages[0])
             put("RPLAC", g_nv["PRNT3"] + g_v["PRV2"] + g_v["PRV3"] - g_v["CHV9"] - g_v["CHV10"]
                 - g_nv["CHNV3"] - g_v["CHV3"], page)
             if res is not None and (c := _col_first(res)) is not None:
@@ -744,6 +776,22 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
             problems.append("OCR : résultat net de l'état de résultat non lu")
     elif strict:
         problems.append("OCR : résultat net non contrôlable")
+
+    # ---- impôt sur le résultat : signe imprimé variable, retenu seulement s'il raccorde le résultat des activités
+    # ordinaires avant et après impôt (lignes de sous-total imprimées de part et d'autre de CHNT4)
+    if res is not None and res.has("CHNT4") and (c := _col_first(res)) is not None:
+        imp = res.value("CHNT4", c)
+        avant = res.labelled(r"activites ordinaires( avant imp\w*)?$", c)
+        apres = res.labelled(r"activites ordinaires apres imp", c)
+        if imp is not None and avant is not None and apres is not None:
+            for cand in (abs(imp), -abs(imp)):
+                if _ok(avant - cand, apres):
+                    put("IS", cand, res.page_of("CHNT4"))
+                    put("RAI", avant, res.page_of("CHNT4"))
+                    break
+            else:
+                notes.append(f"impôt sur le résultat ({imp}) : ne raccorde pas les résultats avant et après impôt, "
+                             "non retenu")
 
     # une couche texte aux montants tronqués (« 453,798) » pour « (77 617 453,798) ») donne une charge de
     # sinistres sans rapport avec les primes
@@ -848,6 +896,13 @@ RATIOS: list[Ratio] = [
           None, "structure"),
     Ratio("pt_cp", "Provisions techniques / capitaux propres (risque de provisionnement)",
           "المدخرات الفنية / الأموال الذاتية (خطر التدبير)", ("PT",), ("CP",), "< 3 x", "structure"),
+    # benchmark sectoriel : fiscalité, poids des créances et des immobilisations d'exploitation
+    Ratio("taux_is", "Taux effectif d'impôt (impôt / résultat avant impôt)", "النسبة الفعلية للضريبة",
+          ("IS",), ("RAI",), None, "roe"),
+    Ratio("creances_pe", "Créances / primes émises", "المستحقات / الأقساط المصدرة", ("CRE",), ("CA",), None,
+          "structure"),
+    Ratio("immo_fp", "Actifs immobilisés d'exploitation / fonds propres", "الأصول الثابتة للاستغلال / الأموال الذاتية",
+          ("AI", "ACE"), ("CP", "RN"), None, "structure"),
 ]
 
 # postes calculés par l'export (pas lus dans les états) : libellé et définition

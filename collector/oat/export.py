@@ -12,6 +12,7 @@ from oat import __version__, config
 from oat.db import Store, now_iso
 from oat.export_agents import build_agents
 from oat.export_analyse import build_analysis
+from oat.export_benchmark import build_benchmark
 from oat.export_changes import build_changes
 from oat.export_lois_finances import build_lois_finances
 from oat.export_maroc import build_maroc
@@ -125,6 +126,7 @@ def export_public(store: Store, target: Path, now: datetime | None = None,
         "changes.json": build_changes(store),
         "preuves.json": build_preuves(store),
         "maroc.json": build_maroc(store),
+        "benchmark.json": build_benchmark(store),
     }
     written = []
     for name, payload in files.items():

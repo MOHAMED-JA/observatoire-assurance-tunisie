@@ -25,6 +25,15 @@ export const POSTE_PLAIN: Record<string, Text> = {
   DISP: { fr: "Argent disponible tout de suite (banque, caisse)", ar: "أموال متاحة فورًا (بنك، خزينة)" },
   DCT: { fr: "Sommes à payer bientôt (assurés, réassureurs, État, fournisseurs)", ar: "مبالغ تُدفع قريبًا (مؤمَّن لهم، معيدو تأمين، الدولة، مزودون)" },
   CA_1: { fr: "Primes facturées l'année précédente", ar: "الأقساط المفوترة في السنة السابقة" },
+  CRE: { fr: "Sommes que l'on doit à la société (assurés, intermédiaires, réassureurs)", ar: "مبالغ مستحقة للشركة (مؤمَّن لهم، وسطاء، معيدو تأمين)" },
+  ACE: { fr: "Bureaux équipés, matériel, véhicules", ar: "تجهيزات المكاتب، المعدات، العربات" },
+  IS: { fr: "Impôt payé sur le bénéfice", ar: "الضريبة المدفوعة على الربح" },
+  RAI: { fr: "Bénéfice avant impôt", ar: "الربح قبل الضريبة" },
+  PAV: { fr: "Primes de l'année en assurance vie", ar: "أقساط السنة في التأمين على الحياة" },
+  CAV: { fr: "Primes facturées en assurance vie", ar: "الأقساط المفوترة في التأمين على الحياة" },
+  CSV: { fr: "Sommes versées et mises en réserve pour les contrats vie", ar: "المبالغ المدفوعة والمرصودة لعقود الحياة" },
+  PM: { fr: "Épargne et engagements des contrats vie", ar: "ادخار والتزامات عقود الحياة" },
+  PMC: { fr: "Part de l'épargne vie confiée aux réassureurs", ar: "نصيب ادخار الحياة المسند لمعيدي التأمين" },
 };
 
 /** Pour chaque ratio : la question à laquelle il répond et comment lire la valeur. */
@@ -124,6 +133,18 @@ export const RATIO_PLAIN: Record<string, { q: Text; read: Text }> = {
   pt_primes: {
     q: { fr: "Combien d'années de primes la société garde-t-elle en réserve pour les assurés ?", ar: "كم سنة من الأقساط تحتفظ بها الشركة احتياطيًا للمؤمَّن لهم؟" },
     read: { fr: "Donne une idée de la durée des engagements : faible en santé (quelques mois), plusieurs années en automobile, en responsabilité ou en vie.", ar: "يعطي فكرة عن مدة الالتزامات: قصيرة في الصحة (بضعة أشهر)، وعدة سنوات في السيارات والمسؤولية والحياة." },
+  },
+  taux_is: {
+    q: { fr: "Quelle part du bénéfice avant impôt part en impôt ?", ar: "ما نصيب الضريبة من الربح قبل الضريبة؟" },
+    read: { fr: "À comparer au taux légal de l'impôt sur les sociétés applicable aux assureurs : un écart vient des produits exonérés, des charges non déductibles ou des contributions exceptionnelles.", ar: "يُقارن بالنسبة القانونية للضريبة على الشركات المطبقة على شركات التأمين: الفارق يأتي من المداخيل المعفاة أو الأعباء غير القابلة للطرح أو المساهمات الاستثنائية." },
+  },
+  creances_pe: {
+    q: { fr: "Quelle part des primes de l'année reste à encaisser ?", ar: "ما نصيب أقساط السنة الذي لم يُستخلص بعد؟" },
+    read: { fr: "Plus il est bas, mieux la société encaisse ses primes : des créances élevées pèsent sur la trésorerie et peuvent cacher des impayés.", ar: "كلما انخفض كان استخلاص الأقساط أفضل: المستحقات المرتفعة تثقل الخزينة وقد تخفي ديونًا غير مدفوعة." },
+  },
+  immo_fp: {
+    q: { fr: "Quelle part des fonds propres est immobilisée dans l'outil d'exploitation ?", ar: "ما نصيب الأموال الذاتية المجمد في أدوات الاستغلال؟" },
+    read: { fr: "Logiciels, fonds de commerce et matériel ne couvrent pas les engagements envers les assurés : plus ce ratio est bas, plus les fonds propres restent disponibles.", ar: "البرمجيات والأصل التجاري والمعدات لا تغطي الالتزامات تجاه المؤمَّن لهم: كلما انخفضت النسبة بقيت الأموال الذاتية متاحة أكثر." },
   },
   pt_cp: {
     q: { fr: "Combien de dinars dus aux assurés pour 1 dinar de fonds propres ?", ar: "كم دينارًا مستحقًا للمؤمَّن لهم مقابل دينار واحد من الأموال الذاتية؟" },

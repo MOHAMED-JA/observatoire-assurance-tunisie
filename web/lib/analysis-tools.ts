@@ -42,6 +42,7 @@ export function regression(points: { x: number; y: number }[]): Regression | nul
 /** Sens favorable d'un ratio : déduit de l'objectif du cours, sinon du sens économique indiqué par le cours. */
 const SENS: Record<string, "up" | "down"> = {
   trt: "up", trp: "up", croissance: "up", taux_marge: "up", taux_primes: "up", marge: "up", productivite: "up",
+  creances_pe: "down", immo_fp: "down",
 };
 export function sens(code: string, cible: string | null | undefined): "up" | "down" | null {
   return direction(cible ?? null) ?? SENS[code] ?? null;

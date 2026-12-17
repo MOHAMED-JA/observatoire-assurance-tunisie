@@ -52,13 +52,16 @@ log = logging.getLogger("oat")
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
-EF_PARSER_VERSION = 7  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
+EF_PARSER_VERSION = 10  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
 #                        6 : disponibilités (AC71) et autres dettes (PA6), ratio de liquidité ; documents relus
 #                            depuis la copie archivée, sans nouveau téléchargement
 #                        7 : résultats techniques non-vie (RTNV) et vie (RTV) publiés séparément
-EF_COMPLEMENT_VERSION = 7  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
-ANNEXE_VERSION = 1  # lecteur de l'annexe 13 (résultat technique non-vie par catégorie)
-ANNEXE_DEPUIS = 2022  # exercices dont l'annexe 13 est lue (benchmark à partir de 2023, comparaison à N-1)
+#                        8 : créances (AC6), actifs corporels d'exploitation (AC2), impôt sur le résultat (CHNT4)
+#                        9 : provisions d'assurance vie (PA32) et part des réassureurs (AC52)
+#                        10 : primes et sinistres de l'assurance vie (PRV1, PRV11, CHV1 + CHV2)
+EF_COMPLEMENT_VERSION = 10  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
+ANNEXE_VERSION = 2  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation
+ANNEXE_DEPUIS = 2021  # exercices dont l'annexe 13 est lue (benchmark dès 2023 : N-1 et charge moyenne sur 3 ans)
 
 
 def _with_respaced(text: str, ext: etats_financiers.Extraction, fin: str = "31/12") -> etats_financiers.Extraction:

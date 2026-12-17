@@ -460,6 +460,13 @@ def _check(col: dict[str, Decimal]) -> dict[str, Decimal] | None:
 # --------------------------------------------------------------------------- lecture
 
 
+# égalités du compte servant à placer une case vide : élément → (total, composantes)
+_EGALITES: dict[str, tuple[str, tuple[str, ...]]] = {
+    "pe": ("pa", ("pe", "vpna")),
+    "vpna": ("pa", ("pe", "vpna")),
+}
+
+
 def _read_section(lines: list[str], page: int, exercice: int | None) -> BranchExtraction | None:
     header, rows = parse_rows(lines, page, exercice)
     if not any(r.key == "rt" for r in rows):
@@ -477,11 +484,30 @@ def _read_section(lines: list[str], page: int, exercice: int | None) -> BranchEx
         if names is None:
             return None
         cols = {k: {} for k in range(n)}
+        full = [r for r in rows if len(r.toks) == n and all(t.value is not None for t in r.toks)]
+        for r in full:
+            for k, t in enumerate(r.toks):
+                cols[k][r.key] = t.value  # type: ignore[assignment]
+        # ligne à une case vide : la case manquante est placée là où l'égalité du compte tombe juste dans toutes
+        # les autres colonnes, et seulement si une seule place convient ; la colonne de la case vide reste sans
+        # valeur pour cet élément (non disponible)
         for r in rows:
-            nums = [t for t in r.toks if t.value is not None]
-            if len(nums) == n and all(t.value is not None for t in r.toks):
-                for k, t in enumerate(nums):
-                    cols[k][r.key] = t.value  # type: ignore[assignment]
+            nums = [t.value for t in r.toks if t.value is not None]
+            if r in full or len(nums) != n - 1 or len(nums) != len(r.toks) or r.key not in _EGALITES:
+                continue
+            tot, comp = _EGALITES[r.key]
+            fits: list[tuple[int, list[Decimal]]] = []
+            for pos in range(n):
+                vec = [*nums[:pos], Decimal(0), *nums[pos:]]
+                if all(k == pos or (tot in cols[k] and all(q in cols[k] for q in comp if q != r.key) and _ok(
+                        cols[k][tot], sum((vec[k] if q == r.key else cols[k][q] for q in comp), Decimal(0))))
+                       for k in range(n)):
+                    fits.append((pos, vec))
+            if len(fits) == 1:
+                pos, vec = fits[0]
+                for k in range(n):
+                    if k != pos:
+                        cols[k][r.key] = vec[k]
     else:
         n = len(ends)
         cols = {k: {} for k in range(n)}
