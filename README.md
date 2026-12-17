@@ -83,6 +83,16 @@ d'attention générés automatiquement. Couleurs tirées du logo de la compagnie
 Assurance). Exports PowerPoint (22 diapositives)
 et Excel (15 feuilles), thème sombre ou clair, français ou arabe. Mise à jour automatique avec la collecte.
 
+## Tests visuels automatiques (18/12/2026)
+
+À chaque contrôle et à chaque publication, les 29 rubriques sont ouvertes en français et en arabe, en thème clair
+et sombre, sur ordinateur et sur mobile (232 affichages). La publication échoue si une page défile à l'horizontale,
+si un élément sort de l'écran, si une image est cassée, si deux liens ou boutons se recouvrent ou si une erreur
+JavaScript survient. Ces règles ne dépendent pas des chiffres et restent valables quand les données changent.
+L'en-tête et la barre d'onglets mobile, qui ne dépendent pas des données, sont en plus comparés au pixel près à des
+captures de référence (`web/tests/e2e/visuel.spec.ts-snapshots/`). Un test casse volontairement une page pour
+vérifier que le contrôle la repère. En cas d'échec, les captures sont jointes au rapport de la CI.
+
 ## Fonctions ajoutées le 11/12/2026
 
 - **Tableau de bord du 1er semestre plus complet** : le lecteur des états financiers (v5) lit désormais les
@@ -294,7 +304,7 @@ web/              site Next.js (export statique) : FR sous /fr/, AR (RTL) sous /
                   veille, méthodologie, sources, mentions légales
   components/     graphiques ECharts (+ vue tableau), tableaux exportables, source de chaque valeur
   lib/            lecture des JSON, formats FR/AR, séries, dictionnaires
-  tests/          Vitest (couverture > 80 %) · Playwright (parcours FR/AR, axe WCAG AA)
+  tests/          Vitest (couverture > 80 %) · Playwright (parcours FR/AR, axe WCAG AA, tests visuels)
 docs/             SOURCES.md (vérification des sources), RUNBOOK.md (exploitation)
 .github/workflows ci.yml (collecteur + site : lint, typage, tests, build, e2e) · deploy.yml (publication GitHub Pages) · collect.yml (05:07 et 17:37 UTC + manuel)
 ```
@@ -328,6 +338,7 @@ npm test               # tests unitaires + couverture
 npm run build          # site statique dans web/out/, à partir de data/public/
 npm run serve          # http://localhost:4321/fr/
 npm run e2e            # parcours Playwright sur le site construit
+npx playwright test tests/e2e/visuel.spec.ts --update-snapshots   # après un changement voulu de l'en-tête : nouvelles captures de référence
 ```
 
 ## Principes
