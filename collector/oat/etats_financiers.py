@@ -422,6 +422,18 @@ def _col_actif(b: Block) -> int | None:
     return 2 if n >= 3 else (0 if n == 2 else None)
 
 
+def _brut(b: Block, code: str, c: int) -> Decimal | None:
+    """Valeur brute d'un poste de l'actif (colonnes brut, amortissements et provisions, net) : retenue seulement
+    si brut − amortissements = net."""
+    if c < 2 or code not in b.first:
+        return None
+    net, brut, amort = b.value(code, c), b.value(code, c - 2), b.value(code, c - 1)
+    if net is None or brut is None or brut <= 0 or brut < net:
+        return None
+    # amortissements imprimés en négatif « (8 384 533) » chez certaines sociétés
+    return brut if _ok(brut - abs(amort or Decimal(0)), net) else None
+
+
 def _col_first(b: Block) -> int | None:
     # takaful : adhérents, actionnaires, combiné pour N puis N-1 → colonne « combiné » de N
     if len(b.columns) == 6:
@@ -499,6 +511,10 @@ POSTES: dict[str, tuple[str, str, str]] = {
             "s'il est positif et égal à la somme de ses rubriques quand elles sont imprimées."),
     "ACE": ("Actifs corporels d'exploitation", "الأصول المادية للاستغلال",
             "Poste AC2, valeur nette (installations techniques, machines, autres actifs corporels)."),
+    "AIB": ("Actifs incorporels (valeur brute)", "الأصول غير المادية (القيمة الخام)",
+            "Poste AC1, colonne brute de l'actif. Retenu si brut − amortissements et provisions = net."),
+    "ACEB": ("Actifs corporels d'exploitation (valeur brute)", "الأصول المادية للاستغلال (القيمة الخام)",
+             "Poste AC2, colonne brute de l'actif. Retenu si brut − amortissements et provisions = net."),
     "IS": ("Impôt sur le résultat", "الضريبة على النتيجة",
            "Poste CHNT4 de l'état de résultat. Retenu seulement si le résultat des activités ordinaires avant impôt, "
            "moins cet impôt, égale le résultat des activités ordinaires après impôt (sous-totaux imprimés)."),
@@ -530,8 +546,8 @@ class Extraction:
 
 
 # RTNV ou RTV manque si la catégorie (non-vie ou vie) n'est pas exercée
-POSTES_COMPLEMENTAIRES = frozenset({"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "IS", "RAI", "PM", "PMC", "PAV", "CAV",
-                                    "CSV"})
+POSTES_COMPLEMENTAIRES = frozenset({"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "AIB", "ACEB", "IS", "RAI", "PM",
+                                    "PMC", "PAV", "CAV", "CSV"})
 POSTES_BASE = frozenset(POSTES) - POSTES_COMPLEMENTAIRES
 
 
@@ -668,6 +684,10 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
             actif.page_of("AC52"))
         put("ACE", _checked_item(actif, "AC2", None, c, notes, "actifs corporels d'exploitation (AC2)"),
             actif.page_of("AC2"))
+        if "AI" in vals:
+            put("AIB", _brut(actif, "AC1", c), actif.page_of("AC1"))
+        if "ACE" in vals:
+            put("ACEB", _brut(actif, "AC2", c), actif.page_of("AC2"))
         ta_actif = actif.labelled(_TOTAL_ACTIF, c)
         if ta_actif is None:
             ta_actif = actif.labelled(r"^total( general)?$", c)

@@ -89,6 +89,29 @@ def ef_indicator_def(poste: str) -> IndicatorDef:
                         definition + " États financiers annuels individuels publiés au CMF.")
 
 
+# Informations des notes des états financiers annuels (voir `oat.personnel`) : (libellé FR, libellé AR, unité,
+# définition)
+EF_NOTES: dict[str, tuple[str, str, str, str]] = {
+    "EFF": ("Effectif publié par la société", "عدد الأعوان المنشور من الشركة", "nombre",
+            "Effectif de l'exercice publié dans les notes des états financiers (en-tête de la note de présentation, "
+            "tableau de répartition par catégorie ou phrase de la note). Un tableau avec une ligne « Total » n'est "
+            "retenu que si la somme des catégories lui est égale."),
+    "PERS": ("Charges de personnel", "أعباء الأعوان", "TND",
+             "Charges (frais) de personnel de l'exercice : montant de la note « Ventilation des charges de "
+             "personnel » ou ligne des charges par nature, contrôlés (total égal à la somme des rubriques)."),
+    "CPN": ("Total des charges par nature", "مجموع الأعباء حسب الطبيعة", "TND",
+            "Total des charges par nature (tableau de passage des charges par nature aux charges par destination), "
+            "imprimé dans les notes des états financiers."),
+}
+
+
+def ef_note_indicator_def(poste: str) -> IndicatorDef:
+    """Information lue dans les notes des états financiers annuels, cf. `EF_NOTES`."""
+    fr, ar, unite, definition = EF_NOTES[poste]
+    return IndicatorDef(f"efn.{poste}", fr, ar, unite, "annuelle", "etats_financiers", "total",
+                        definition + " États financiers annuels individuels publiés au CMF.")
+
+
 # Chiffres clés et ratios des fiches de la Bourse de Tunis : (libellé FR, libellé AR, unité, définition)
 BOURSE_ITEMS: dict[str, tuple[str, str, str, str]] = {
     "capitaux_propres": ("Capitaux propres (Bourse de Tunis)", "الأموال الذاتية (بورصة تونس)", "TND",

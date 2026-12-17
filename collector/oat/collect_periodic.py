@@ -20,6 +20,7 @@ from oat import (
     etats_financiers,
     lois_finances,
     ocr,
+    personnel,
     rapports_texte,
     secteur,
     secteur_branches,
@@ -27,7 +28,7 @@ from oat import (
 )
 from oat.collect import Collector, SourceOutcome
 from oat.http import FetchError, FetchResult
-from oat.referentiel import bourse_indicator_def, company_key, ef_indicator_def
+from oat.referentiel import bourse_indicator_def, company_key, ef_indicator_def, ef_note_indicator_def
 from oat.sources import (
     StructureChanged,
     bourse_tunis,
@@ -52,14 +53,16 @@ log = logging.getLogger("oat")
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
-EF_PARSER_VERSION = 10  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
+EF_PARSER_VERSION = 11  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
 #                        6 : disponibilités (AC71) et autres dettes (PA6), ratio de liquidité ; documents relus
 #                            depuis la copie archivée, sans nouveau téléchargement
 #                        7 : résultats techniques non-vie (RTNV) et vie (RTV) publiés séparément
 #                        8 : créances (AC6), actifs corporels d'exploitation (AC2), impôt sur le résultat (CHNT4)
 #                        9 : provisions d'assurance vie (PA32) et part des réassureurs (AC52)
 #                        10 : primes et sinistres de l'assurance vie (PRV1, PRV11, CHV1 + CHV2)
-EF_COMPLEMENT_VERSION = 10  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
+#                        11 : valeurs brutes des actifs incorporels et corporels (AC1, AC2) ; notes : effectif,
+#                             charges de personnel, total des charges par nature (`oat.personnel`)
+EF_COMPLEMENT_VERSION = 11  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
 ANNEXE_VERSION = 2  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation
 ANNEXE_DEPUIS = 2021  # exercices dont l'annexe 13 est lue (benchmark dès 2023 : N-1 et charge moyenne sur 3 ans)
 
@@ -1123,44 +1126,57 @@ class PeriodicCollector(Collector):
         return self._run(sid, job)
 
     def cmf_etats_relecture(self) -> SourceOutcome:
-        """Relit, depuis leur copie archivée et sans téléchargement, les états financiers annuels déjà publiés
-        (« ok ») par une version du lecteur antérieure aux postes complémentaires (disponibilités, autres dettes).
+        """Relit, depuis leur copie archivée et sans téléchargement, les états financiers annuels lus par une version
+        du lecteur antérieure aux postes complémentaires (valeurs brutes de l'actif, notes sur le personnel).
         Une relecture moins complète ne remplace rien (voir `_ef_document`)."""
         sid = "cmf_etats"
         store = self.store
 
         def job(run_id: int) -> tuple[int, int, str | None]:
+            # tous les documents lus par une version antérieure (y compris en échec : leurs notes peuvent être
+            # lisibles même quand les états ne le sont pas), depuis leur copie archivée
             rows = store.conn.execute(
-                """SELECT url, societe, company_id, annee, date_publication, sha256 FROM ef_documents
-                   WHERE statut = 'ok' AND parser_version < ? AND company_id IS NOT NULL AND sha256 IS NOT NULL
+                """SELECT url, societe, company_id, annee, date_publication, sha256, methode FROM ef_documents
+                   WHERE parser_version < ? AND company_id IS NOT NULL AND sha256 IS NOT NULL
                    ORDER BY annee DESC, url""", (EF_COMPLEMENT_VERSION,)).fetchall()
+            # deux dépôts pour un même exercice (états provisoires « EFP » puis définitifs « EFD ») : les
+            # définitifs sont relus en dernier, leurs chiffres font foi
+            rows = sorted(rows, key=lambda r: (-(r["annee"] or 0), r["company_id"], "efd" in r["url"].lower(),
+                                               r["url"]))
             added = quarantined = relus = 0
+            ocr_enabled = self.ocr_enabled
             for r in rows:
                 if store.raw_content(r["sha256"]) is None:
                     continue           # pas de copie archivée : relu au prochain balayage de la liste du CMF
                 doc = StatementDoc(societe=r["societe"], annee=r["annee"], periode="31/12", url=r["url"],
                                    date_depot=date.fromisoformat(r["date_publication"][:10])
                                    if r["date_publication"] else None)
-                a, q = self._ef_document(int(r["company_id"]), doc, run_id)
+                # l'OCR, long, ne sert qu'aux documents déjà lus par OCR (même texte qu'à la lecture précédente)
+                self.ocr_enabled = ocr_enabled and r["methode"] == "ocr"
+                try:
+                    a, q = self._ef_document(int(r["company_id"]), doc, run_id, quiet=True)
+                finally:
+                    self.ocr_enabled = ocr_enabled
                 added += a
                 quarantined += q
                 relus += 1
             if relus:
                 self.alerts.add("info", sid, f"{relus} état(s) financier(s) relu(s) depuis leur copie archivée : "
-                                f"{added} valeur(s) ajoutée(s) (postes complémentaires)")
+                                f"{added} valeur(s) ajoutée(s) (postes complémentaires, notes sur le personnel)")
             return added, quarantined, None
 
         return self._run(sid, job)
 
-    def _ef_document(self, cid: int, doc: StatementDoc, run_id: int) -> tuple[int, int]:
+    def _ef_document(self, cid: int, doc: StatementDoc, run_id: int, quiet: bool = False) -> tuple[int, int]:
+        """Lit un état financier annuel. `quiet` (relecture d'une copie archivée) : pas d'alerte par document, la
+        relecture est résumée en une seule alerte."""
         sid = "cmf_etats"
         store = self.store
         label = f"{doc.societe} {doc.annee or ''}".strip()
         known = store.ef_document(doc.url)
         # document déjà lu sans écart : relu depuis la copie archivée (même empreinte), pour les postes ajoutés
         relire = known is not None and known["statut"] == "ok"
-        archived = store.raw_content(known["sha256"]) if known is not None and known["statut"] in ("ok", "partiel") \
-            and known["sha256"] else None
+        archived = store.raw_content(known["sha256"]) if known is not None and known["sha256"] else None
         if archived is not None:
             res = FetchResult(url=doc.url, status=200, content=archived, content_type="application/pdf",
                               fetched_at=datetime.now(UTC))
@@ -1206,10 +1222,15 @@ class PeriodicCollector(Collector):
         if annee is not None and annee >= ANNEXE_DEPUIS and not any("exercice" in p for p in problems):
             self._ef_branches(cid, doc.url, annee, text, res.sha256,
                               None if problems else ext.values.get("RTNV"))
+        # notes (effectif, charges de personnel) : contrôlées à part, publiées même si les états ne sont pas lisibles
+        notes_codes: set[str] = set()
+        if annee is not None and not any("exercice" in p for p in problems):
+            notes_codes = self._ef_notes(cid, doc.url, annee, text, res.sha256, raw_id, pub, run_id)
         if relire and (problems or not etats_financiers.complete(ext.values)):
             # une relecture moins bonne que la lecture publiée (OCR indisponible, par exemple) ne remplace rien :
             # les chiffres déjà contrôlés restent, le document n'est plus relu
             store.set_ef_parser_version(doc.url, EF_PARSER_VERSION)
+            store.commit()
             log.info("États financiers %s : relecture moins complète, lecture précédente conservée", label)
             return 0, 0
         if problems:
@@ -1217,14 +1238,15 @@ class PeriodicCollector(Collector):
                                           "valeurs": {k: str(v) for k, v in ext.values.items()}}
             new = store.add_quarantine("observations", payload, "controle_etats_financiers",
                                        {"problemes": problems}, sid, run_id)
-            store.retire_document_values(sid, doc.url, set())
+            store.retire_document_values(sid, doc.url, notes_codes)
             record("quarantaine", annee, "; ".join(problems)[:500], 0)
-            if new:
+            if new and not quiet:
                 self.alerts.add("anomalie", sid, f"{label} : états financiers en quarantaine ({problems[0]})")
             return 0, 1 if new else 0
         if not ext.values:
             # PDF sans texte (états scannés) ou modèle non reconnu : rien n'est publié pour ce document
-            store.retire_document_values(sid, doc.url, set())
+            store.retire_document_values(sid, doc.url, notes_codes)
+            store.commit()
             record("echec", annee, "; ".join(ext.notes) or "aucun poste lisible", 0)
             return 0, 0
         assert annee is not None
@@ -1237,16 +1259,36 @@ class PeriodicCollector(Collector):
                 raw_document_id=raw_id, page=ext.pages.get(poste), date_publication=pub, run_id=run_id)
             if outcome in ("inserted", "revised"):
                 added += 1
-        store.retire_document_values(sid, doc.url, {ef_indicator_def(p).code for p in ext.values})
+        store.retire_document_values(sid, doc.url, {ef_indicator_def(p).code for p in ext.values} | notes_codes)
         store.commit()
         complete = etats_financiers.complete(ext.values)
         record("ok" if complete else "partiel", annee, "; ".join(([ocr_note] if ocr_note else []) + ext.notes) or None,
                len(ext.values), "ocr" if ocr_note else "texte")
-        if added and not relire:  # une relecture est résumée en une seule alerte (cmf_etats_relecture)
+        if added and not relire and not quiet:  # une relecture est résumée en une seule alerte (cmf_etats_relecture)
             self.alerts.add("info", sid, f"{label} : {len(ext.values)} postes des états financiers lus"
                             + (" par OCR" if ocr_note else ""))
         log.info("États financiers %s : %d postes, %d nouveaux", label, len(ext.values), added)
         return added, 0
+
+    def _ef_notes(self, cid: int, url: str, annee: int, text: str, sha256: str, raw_id: int | None,
+                  pub: str | None, run_id: int) -> set[str]:
+        """Effectif, charges de personnel et total des charges par nature imprimés dans les notes (voir
+        `oat.personnel`). Renvoie les codes publiés pour ce document (les autres cessent d'être courants)."""
+        store = self.store
+        lec = personnel.extract(text, annee)
+        codes: set[str] = set()
+        for poste, x in (("EFF", lec.effectif), ("PERS", lec.charges), ("CPN", lec.charges_nature)):
+            if x is None:
+                continue
+            ind = store.ensure_indicator_def(ef_note_indicator_def(poste))
+            store.upsert_observation(
+                indicator_id=ind, company_id=cid, periode=str(annee), debut=date(annee, 1, 1),
+                fin=date(annee, 12, 31), valeur=x.valeur, source_id="cmf_etats", url_document=url, hash_brut=sha256,
+                raw_document_id=raw_id, page=x.page, date_publication=pub, run_id=run_id)
+            codes.add(ef_note_indicator_def(poste).code)
+        if lec.notes:
+            log.info("Notes %s %s : %s", cid, annee, "; ".join(lec.notes))
+        return codes
 
     def _ef_branches(self, cid: int, url: str, annee: int, text: str, sha256: str | None,
                      rtnv: Decimal | None) -> None:

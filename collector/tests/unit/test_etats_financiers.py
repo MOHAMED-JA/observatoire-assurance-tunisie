@@ -232,7 +232,7 @@ def test_complementary_items_are_dropped_not_quarantined() -> None:
 def test_complete_ignores_complementary_items() -> None:
     base = {k: Decimal(1) for k in POSTES_BASE}
     assert complete(base) and not complete({k: v for k, v in base.items() if k != "TA"})
-    assert {"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "IS", "RAI", "PM", "PMC", "PAV", "CAV", "CSV"} \
+    assert {"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "AIB", "ACEB", "IS", "RAI", "PM", "PMC", "PAV", "CAV", "CSV"} \
         == POSTES_COMPLEMENTAIRES and not POSTES_COMPLEMENTAIRES & POSTES_BASE
 
 
