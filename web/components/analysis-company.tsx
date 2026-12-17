@@ -420,7 +420,7 @@ export function Coherence({ locale, data, ex }: CompanyViewProps) {
       ) : (
         <>
           <p className="text-sm font-medium" data-testid="ctrl-summary">{t(c.summary, { ok: rows.length - warn, warn })}</p>
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <Table className="min-w-[40rem]" data-testid="ctrl-table">
               <caption className="sr-only">{c.title} {ex.annee}</caption>
               <THead>

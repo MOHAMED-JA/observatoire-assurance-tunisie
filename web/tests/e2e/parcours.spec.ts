@@ -1728,7 +1728,7 @@ test("benchmark : choix d'une compagnie, valeurs du collecteur, sources, ND, ara
     else expect(Number(await row.getAttribute("data-value"))).toBeCloseTo(Number(r), 4);
   }
   await expect(page.getByTestId("bm-source").first()).toHaveAttribute("href", /^https:\/\/(www\.)?(cmf\.tn|ftusanet\.org)\//);
-  await expect(page.getByTestId("bm-section-salaries")).toContainText("non disponible");
+  await expect(page.getByTestId("bm-section-salaries")).toContainText("non disponible"); // coût moyen par salarié
   // les deux couleurs du logo (bleu et rouge pour BH Assurance) : bandeau en dégradé
   expect(e.couleur.secondaire).toBeDefined();
   const band = await page.getByTestId("bm-band").evaluate((el) => getComputedStyle(el).backgroundImage);
@@ -1742,8 +1742,25 @@ test("benchmark : choix d'une compagnie, valeurs du collecteur, sources, ND, ara
   await expect(page).toHaveURL(/e=g-comar/);
   await expect(page).toHaveURL(/m=top5/);
   await axe(page);
+  // effectifs du rapport annuel du CGA : BH Assurance, 115 employés en 2024 (source : CGA)
+  await page.goto("/fr/benchmark/?e=c4&y=2024");
+  const effRow = page.getByTestId("bm-row-effectifs").first();
+  await expect(effRow).toHaveAttribute("data-value", String(Number(e.annees["2024"]!.ratios["effectifs"])));
+  await expect(effRow).toContainText("115");
+  await expect(page.getByTestId("bm-section-salaries").getByTestId("bm-source").first()).toContainText("CGA");
   await page.goto("/ar/benchmark/?e=c4");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByTestId("bm-hero")).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("mobile : la barre d'onglets du bas reste alignée (aucune page plus large que l'écran)", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 658 });
+  for (const url of ["/fr/benchmark/?e=c4&y=2024", "/ar/benchmark/?e=c4&y=2024", "/fr/maroc/", "/ar/maroc/"]) {
+    await page.goto(url);
+    await page.waitForLoadState("networkidle");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), url).toBeLessThanOrEqual(0);
+    const nav = await page.locator("nav.fixed.bottom-0").boundingBox();
+    if (nav) expect(Math.round(nav.x + nav.width), url).toBeLessThanOrEqual(320);
+  }
 });

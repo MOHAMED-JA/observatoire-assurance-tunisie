@@ -110,7 +110,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
       </div>
       {c.growth && <p className="mt-2 text-xs text-ink-2">{t.kpiGrowthNote}</p>}
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <PairChart locale={locale} id="penetration" title={t.penTitle} sub={t.penSub} data={c.penetration} unit="%" digits={2} sector={sector} maroc={maroc} code="penetration" />
         <PairChart locale={locale} id="vie" title={t.vieTitle} sub={t.vieSub} data={c.vie} unit="%" digits={1} sector={sector} maroc={maroc} code="primes_vie">
           {c.vieNonControlees.length > 0 && <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{fill(t.vieGap, { years: c.vieNonControlees.join(", ") })}</p>}
@@ -140,14 +140,14 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
         </Card>
       )}
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <PairChart locale={locale} id="takaful" title={t.takTitle} sub={t.takSub} data={c.takaful} unit="%" digits={2} sector={sector} maroc={maroc} code="takaful">
           <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.takNote}</p>
         </PairChart>
         {conc && (
           <Card data-testid="maroc-concentration">
             <CardHeader><div><CardTitle>{fill(t.concTitle, { y: conc.annee })}</CardTitle><CardDescription>{t.concSub}</CardDescription></div></CardHeader>
-            <div className="overflow-x-auto">
+            <div className="relative overflow-x-auto">
               <table className="w-full text-sm">
                 <thead><tr className="border-b border-line text-start text-ink-2"><th className="py-2 text-start font-normal" /><th className="py-2 text-end font-medium">{t.tn}</th><th className="py-2 text-end font-medium">{t.ma}</th></tr></thead>
                 <tbody className="tabular">
@@ -170,7 +170,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
       <section className="mt-10" aria-labelledby="maroc-fin" data-testid="maroc-finance">
         <h2 id="maroc-fin" className="font-display text-xl font-medium">{t.finTitle}</h2>
         <p className="mt-1 max-w-[80ch] text-sm text-ink-2">{t.finIntro}</p>
-        <div className="mt-4 grid gap-6 lg:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {f.roe.years.length > 0 && (
             <PairChart locale={locale} id="roe" title={t.roeTitle} sub={t.roeSub} data={f.roe} unit="%" digits={1} sector={sector} maroc={maroc} code="roe">
               {roeLast !== undefined && <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{fill(t.roeNote, { n: f.roeN.get(roeLast) ?? 0, y: roeLast })}</p>}
@@ -185,6 +185,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
           {f.distribution.agents && (
             <Card data-testid="maroc-distribution">
               <CardHeader><div><CardTitle>{t.distTitle}</CardTitle><CardDescription>{t.distSub}</CardDescription></div></CardHeader>
+              <div className="relative overflow-x-auto">
               <table className="w-full text-sm">
                 <thead><tr className="border-b border-line text-ink-2"><th className="py-2 text-start font-normal" /><th className="py-2 text-end font-medium">{t.tn}</th><th className="py-2 text-end font-medium">{t.ma}</th></tr></thead>
                 <tbody className="tabular">
@@ -201,6 +202,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                   })}
                 </tbody>
               </table>
+              </div>
               <p className="mt-2 text-xs text-ink-2">{t.distTn}</p>
               {f.agentsTn && <SourceNote locale={locale} sourceId="cga_agents" />}
               {maroc.sources.distribution_agents && <SourceNote locale={locale} sourceId="acaps_maroc" url={pageUrl(maroc.sources.distribution_agents.url, maroc.sources.distribution_agents.page)} page={maroc.sources.distribution_agents.page} />}

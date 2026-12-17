@@ -306,7 +306,7 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear, me
 
       <details className="group rounded-2xl border border-line bg-surface shadow-panel">
         <summary className="cursor-pointer list-none p-5 font-semibold">{a.tableTitle}</summary>
-        <div className="overflow-x-auto px-2 pb-4" data-testid="agents-table" tabIndex={0} role="region" aria-label={a.tableTitle}>
+        <div className="relative overflow-x-auto px-2 pb-4" data-testid="agents-table" tabIndex={0} role="region" aria-label={a.tableTitle}>
           <table className="tbl tabular w-full min-w-[1100px] border-collapse text-sm">
             <caption className="sr-only">{t(a.tableCaption, { year: String(data.annee) })}</caption>
             <thead>
