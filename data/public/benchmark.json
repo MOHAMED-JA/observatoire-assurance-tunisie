@@ -7987,13 +7987,101 @@
       "RTNV": "-9155574",
       "RTV": "13996459",
       "TA": "1428605264",
-      "TREV": "511756734"
+      "TREV": "511756734",
+      "auto.cag": "51022241",
+      "auto.charges": "193775759",
+      "auto.com": "3440944",
+      "auto.facq": "34518012",
+      "auto.fadm": "16504229",
+      "auto.pa": "197949287",
+      "auto.pe": "197135158",
+      "auto.rt": "53490",
+      "auto.sf": "48517530",
+      "auto.sr": "-1615327",
+      "auto.ss": "4173528",
+      "incendie.cag": "5367318",
+      "incendie.charges": "238440",
+      "incendie.com": "1455678",
+      "incendie.facq": "2948296",
+      "incendie.fadm": "2419022",
+      "incendie.pa": "13556409",
+      "incendie.pe": "14743041",
+      "incendie.rt": "348667",
+      "incendie.sf": "1464205",
+      "incendie.sr": "-9066189",
+      "incendie.ss": "13317969",
+      "nv.cag": "84155323",
+      "nv.charges": "298889873",
+      "nv.com": "6441585",
+      "nv.facq": "50999962",
+      "nv.fadm": "33155361",
+      "nv.pa": "342864068",
+      "nv.pe": "347526012",
+      "nv.rt": "-9155572",
+      "nv.sf": "57091910",
+      "nv.sr": "-26066354",
+      "nv.ss": "43974195",
+      "rds.cag": "8167993",
+      "rds.charges": "5659234",
+      "rds.com": "960343",
+      "rds.pa": "21004336",
+      "rds.pe": "21986315",
+      "rds.rt": "2688516",
+      "rds.sf": "5455868",
+      "rds.sr": "-9944461",
+      "rds.ss": "15345102",
+      "sante.cag": "17457247",
+      "sante.charges": "93954354",
+      "sante.com": "0",
+      "sante.facq": "9190800",
+      "sante.fadm": "8266447",
+      "sante.pa": "97858980",
+      "sante.pe": "97497037",
+      "sante.rt": "-15139392",
+      "sante.sf": "-1586771",
+      "sante.sr": "0",
+      "sante.ss": "3904626",
+      "transport.cag": "2140524",
+      "transport.charges": "5262086",
+      "transport.com": "584620",
+      "transport.facq": "1325979",
+      "transport.fadm": "814545",
+      "transport.pa": "12495056",
+      "transport.pe": "16164461",
+      "transport.rt": "2893147",
+      "transport.sf": "3241078",
+      "transport.sr": "-5440377",
+      "transport.ss": "7232970"
      },
      "ratios": {
+      "sp_brut.auto": "0.9789",
+      "rt_pa.auto": "0.0003",
+      "combine.auto": "1.2367",
+      "frais.auto": "0.2578",
       "part.auto": "0.1532",
+      "sp_brut.incendie": "0.0176",
+      "rt_pa.incendie": "0.0257",
+      "combine.incendie": "0.4135",
+      "frais.incendie": "0.3959",
       "part.incendie": "0.0850",
+      "sp_brut.transport": "0.4211",
+      "rt_pa.transport": "0.2315",
+      "combine.transport": "0.5924",
+      "frais.transport": "0.1713",
       "part.transport": "0.1590",
+      "sp_brut.sante": "0.9601",
+      "rt_pa.sante": "-0.1547",
+      "combine.sante": "1.1385",
+      "frais.sante": "0.1784",
       "part.sante": "0.2096",
+      "sp_brut.rds": "0.2694",
+      "rt_pa.rds": "0.1280",
+      "combine.rds": "0.6583",
+      "frais.rds": "0.3889",
+      "sp_brut.nv": "0.8717",
+      "rt_pa.nv": "-0.0267",
+      "combine.nv": "1.1172",
+      "frais.nv": "0.2454",
       "part.nv": "0.1524",
       "part.vie": "0.0429",
       "part.total": "0.1212",
@@ -8147,6 +8235,262 @@
       "CSVN": [
        25,
        5
+      ],
+      "nv.pa": [
+       25,
+       39
+      ],
+      "nv.charges": [
+       25,
+       39
+      ],
+      "nv.ss": [
+       25,
+       39
+      ],
+      "nv.cag": [
+       25,
+       39
+      ],
+      "nv.sf": [
+       25,
+       39
+      ],
+      "nv.sr": [
+       25,
+       39
+      ],
+      "nv.rt": [
+       25,
+       39
+      ],
+      "nv.pe": [
+       25,
+       39
+      ],
+      "nv.facq": [
+       25,
+       39
+      ],
+      "nv.fadm": [
+       25,
+       39
+      ],
+      "nv.com": [
+       25,
+       39
+      ],
+      "sante.pe": [
+       25,
+       39
+      ],
+      "sante.pa": [
+       25,
+       39
+      ],
+      "sante.charges": [
+       25,
+       39
+      ],
+      "sante.ss": [
+       25,
+       39
+      ],
+      "sante.facq": [
+       25,
+       39
+      ],
+      "sante.fadm": [
+       25,
+       39
+      ],
+      "sante.cag": [
+       25,
+       39
+      ],
+      "sante.sf": [
+       25,
+       39
+      ],
+      "sante.com": [
+       25,
+       39
+      ],
+      "sante.sr": [
+       25,
+       39
+      ],
+      "sante.rt": [
+       25,
+       39
+      ],
+      "rds.pe": [
+       25,
+       39
+      ],
+      "rds.pa": [
+       25,
+       39
+      ],
+      "rds.charges": [
+       25,
+       39
+      ],
+      "rds.ss": [
+       25,
+       39
+      ],
+      "rds.cag": [
+       25,
+       39
+      ],
+      "rds.sf": [
+       25,
+       39
+      ],
+      "rds.com": [
+       25,
+       39
+      ],
+      "rds.sr": [
+       25,
+       39
+      ],
+      "rds.rt": [
+       25,
+       39
+      ],
+      "incendie.pe": [
+       25,
+       39
+      ],
+      "incendie.pa": [
+       25,
+       39
+      ],
+      "incendie.charges": [
+       25,
+       39
+      ],
+      "incendie.ss": [
+       25,
+       39
+      ],
+      "incendie.facq": [
+       25,
+       39
+      ],
+      "incendie.fadm": [
+       25,
+       39
+      ],
+      "incendie.cag": [
+       25,
+       39
+      ],
+      "incendie.sf": [
+       25,
+       39
+      ],
+      "incendie.com": [
+       25,
+       39
+      ],
+      "incendie.sr": [
+       25,
+       39
+      ],
+      "incendie.rt": [
+       25,
+       39
+      ],
+      "transport.pe": [
+       25,
+       39
+      ],
+      "transport.pa": [
+       25,
+       39
+      ],
+      "transport.charges": [
+       25,
+       39
+      ],
+      "transport.ss": [
+       25,
+       39
+      ],
+      "transport.facq": [
+       25,
+       39
+      ],
+      "transport.fadm": [
+       25,
+       39
+      ],
+      "transport.cag": [
+       25,
+       39
+      ],
+      "transport.sf": [
+       25,
+       39
+      ],
+      "transport.com": [
+       25,
+       39
+      ],
+      "transport.sr": [
+       25,
+       39
+      ],
+      "transport.rt": [
+       25,
+       39
+      ],
+      "auto.pe": [
+       25,
+       39
+      ],
+      "auto.pa": [
+       25,
+       39
+      ],
+      "auto.charges": [
+       25,
+       39
+      ],
+      "auto.ss": [
+       25,
+       39
+      ],
+      "auto.facq": [
+       25,
+       39
+      ],
+      "auto.fadm": [
+       25,
+       39
+      ],
+      "auto.cag": [
+       25,
+       39
+      ],
+      "auto.sf": [
+       25,
+       39
+      ],
+      "auto.com": [
+       25,
+       39
+      ],
+      "auto.sr": [
+       25,
+       39
+      ],
+      "auto.rt": [
+       25,
+       39
       ],
       "F.auto": [
        4,

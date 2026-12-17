@@ -1348,86 +1348,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_efd311217.pdf",
    "sha256": "37e9fb03edbd9dbdbe06108b3fd5764e999555bee1571a1e27a4417b29d33aea",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217175953/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_efd311217.pdf",
+   "archive_le": "2026-12-17T17:59:53Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_biat_efd311217.pdf",
    "sha256": "d298f6043740752b00fa18ea55c6e5c1e8521c1c8d70ce986aec5367247daaf2",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217180032/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_biat_efd311217.pdf",
+   "archive_le": "2026-12-17T18:00:32Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/hayett_efd311217.pdf",
    "sha256": "3ebfcea43f5c93ebdaf75d2e37c917d7bf069d9ba81432de29979ece357f394f",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217180115/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/hayett_efd311217.pdf",
+   "archive_le": "2026-12-17T18:01:15Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/zitouna_takaful_efd311217.pdf",
    "sha256": "0b1d79a407780ae74774643481c016ebbae1c93140d2aeb41d5a9b87e7e37332",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217180157/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/zitouna_takaful_efd311217.pdf",
+   "archive_le": "2026-12-17T18:01:57Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/cotunace_efd311217.pdf",
    "sha256": "4e046763a56e725b36b075b8f308025da3f1d4d282aba530c4356557addde27d",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/gat_vie_efd311217.pdf",
    "sha256": "6f17c1473d8eb801e97388c7500fb87df8ffc6ccbf9a6f7b0c737b0d6314eb8b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250423123742/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/gat_vie_efd311217.pdf",
+   "archive_le": "2025-04-23T12:37:42Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_salim_efd311217.pdf",
    "sha256": "dfb8457e5a6afadecdffa651876e1b8d4af94bdefaab2d74cdc3e085a92f13bf",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250708104105/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_salim_efd311217.pdf",
+   "archive_le": "2025-07-08T10:41:05Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/attijari_assurance_efd311217.pdf",
    "sha256": "2d50f15aa3b662fc4442930d28153360a07bcd5daa460b4d12999257d64956bf",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/lloyd_efd311216.pdf",
    "sha256": "4544cfb011bf0a1813328c6133d4106cd715e3472ec0774740104f68de05502b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217180811/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/lloyd_efd311216.pdf",
+   "archive_le": "2026-12-17T18:08:11Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/attakafulia_efd311216.pdf",
    "sha256": "056cfc13eab75837d2a9d656ffdf692ccd8f52ab300df54099d298cb6ceb96c9",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217180855/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/attakafulia_efd311216.pdf",
+   "archive_le": "2026-12-17T18:08:55Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ami_assurances_efd311216.pdf",
    "sha256": "4cc419a8af923fb681159576a0a775ae9e1543be299145d7425bd9975a8e749b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217180934/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ami_assurances_efd311216.pdf",
+   "archive_le": "2026-12-17T18:09:34Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/zitouna_takaful_efd311216.pdf",
    "sha256": "ad02110e8e0607df2ddddf9723fc574e55c4b22ce5c750544b43dde509297442",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261217181050/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/zitouna_takaful_efd311216.pdf",
+   "archive_le": "2026-12-17T18:10:50Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_biat_efd311216.pdf",
@@ -7808,9 +7808,9 @@
   }
  ],
  "resume": {
-  "archive": 55,
-  "existant": 117,
-  "echec": 20,
-  "en_attente": 923
+  "archive": 63,
+  "existant": 119,
+  "echec": 22,
+  "en_attente": 911
  }
 }
