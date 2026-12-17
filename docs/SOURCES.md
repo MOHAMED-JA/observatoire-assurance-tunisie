@@ -1043,6 +1043,23 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   incorporels ; exigence non-vie = méthode des primes et, si trois exercices sont lus, méthode des sinistres ;
   exigence vie = 4 % des provisions mathématiques × max(85 %, taux de rétention) ; la part de 3 ‰ des capitaux sous
   risque n'est pas publiée (exigence vie sous-estimée d'autant, dit sur la page).
+- **Périmètre** : assureurs directs seulement. Le réassureur **Tunis Re** est exclu du benchmark (ses primes sont des
+  acceptations : ni comparable à un assureur direct, ni compté dans les références du marché).
+- **Où se trouve chaque information (vérifié dans les états financiers publiés au CMF)** :
+  - comptes principaux (bilan, états de résultat technique non-vie et vie, état de résultat) : lus ;
+  - **résultat technique par branche** : annexe « Résultat technique par catégorie d'assurance » (annexe 13 pour le
+    non-vie, annexe 12 pour le vie ; numéro variable selon la société). Elle est parfois une **page scannée** (image
+    sans texte : STAR 2025 page 45, ASTREE 2022 pages 37 à 40), ce qui demande une reconnaissance de caractères ;
+  - **effectif** : en tête des états (« Effectif : 528 », STAR) ou dans la note « Ventilation des charges de
+    personnel » (ASTREE, Maghrebia) ; ce chiffre de la société peut différer de celui du rapport du CGA ;
+  - **masse salariale** : note « Charges de personnel » / « Ventilation des charges de personnel » (salaires,
+    charges sociales, etc.) ;
+  - actifs incorporels et corporels **bruts** : colonne « Brut » du bilan (actif).
+- **Noms au CMF** (filtre « société » de la liste des états financiers) : CARTE et CARTE VIE sont rangées sous leur
+  raison sociale « COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE (VIE) - CARTE (VIE) - », Al Baraka
+  Assurances sous « AL AMANAH TAKAFUL », et les comptes individuels de GAT Assurances sous « GROUPE DES ASSURANCES DE
+  TUNISIE - GAT - » (les comptes consolidés, sous « GROUPE DE GROUPE DES ASSURANCES… », ne sont pas lus). Ces
+  sociétés sont rattachées depuis décembre 2026 ; leur historique est lu par les collectes suivantes.
 - **Groupes** : vision consolidée sans élimination (somme des sociétés) ; un poste manquant chez une société rend le
   poste du groupe non disponible.
 - **Effectifs (nombre de salariés)** : rapport annuel du CGA, annexe « Principaux indicateurs du secteur des
