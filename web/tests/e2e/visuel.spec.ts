@@ -147,7 +147,7 @@ async function fixedFonts(page: Page) {
       st.textContent = css;
       document.head.append(st);
     });
-  }, `${faces}:where(body *):not(.font-display){font-family:"Test latin","Test arabic",sans-serif!important}`);
+  }, `${faces}:where(body *){font-family:"Test latin","Test arabic",sans-serif!important}`);
 }
 
 for (const lang of LANGS) {
