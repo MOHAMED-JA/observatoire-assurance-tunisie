@@ -157,6 +157,10 @@ for (const lang of LANGS) {
       await fixedFonts(page);
       await page.goto(`/${lang}/methodologie/`);
       await settle(page);
+      // toutes les polices chargées avant la capture (une police peu utilisée, comme l'arabe sur une page française,
+      // peut sinon arriver après la photo)
+      await page.evaluate(async () => { await Promise.all([...document.fonts].map((f) => f.load().catch(() => null))); await document.fonts.ready; });
+      await page.waitForTimeout(200);
       await expect(page.locator("header").first()).toHaveScreenshot(`entete-${lang}-${theme}.png`, { maxDiffPixelRatio: 0.01 });
       if (info.project.name === "mobile") {
         await expect(page.getByTestId("tab-bar")).toHaveScreenshot(`onglets-${lang}-${theme}.png`, { maxDiffPixelRatio: 0.01 });
