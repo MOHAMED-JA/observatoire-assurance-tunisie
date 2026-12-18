@@ -1212,6 +1212,31 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   (acceptations comprises au Maroc, non en Algérie) et la variation des provisions n'y est pas : c'est un ordre de
   grandeur, pas un ratio sinistres à primes comptable. Chaque pays garde sa monnaie ; seul le rapport est comparé.
 
+## Sociétés d'assurances algériennes (CNA, « L'assurance algérienne en chiffres »)
+
+- **Source** : Conseil National des Assurances, rapport annuel « L'assurance algérienne en chiffres », éditions 2019 à
+  2024 listées sur https://cna.dz/chiffres/analyse-de-marche/ (PDF). Pages « Classement des sociétés d'assurances de
+  dommages » et « … de personnes » : production de chaque société (primes émises + primes acceptées, millions de DA),
+  en fiches (2023 et 2024) ou en tableau (2019-2022), puis le graphique « Parts de marché des sociétés ».
+  Les notes de conjoncture trimestrielles ne donnent que la production par nature de capital (public, privé, mixte).
+- **Lecture** : chaque production est rattachée au nom de société le plus proche de sa fiche (appariement optimal, une
+  valeur par société, liste fermée de noms ; les coquilles du rapport, « L'AKGERIENNE VIE », « DMTF », sont admises),
+  et chaque part publiée du graphique à l'étiquette de société la plus proche.
+- **Contrôle** : chaque part recalculée (production / total de la section) doit retrouver à 0,1 point près la part
+  publiée par le CNA. Une production sans nom, une part absente du graphique ou un seul écart, et la section de
+  l'édition est écartée avec son motif (affiché sur le site) ; rien n'est corrigé à la main. Gardés : dommages 2021 et
+  2022 (14 sociétés), personnes 2023 et 2024 (9 sociétés). Écartés : 2019 et 2020 (productions sans nom lisible, part
+  d'AXA Dommage absente du graphique 2020), personnes 2021 et 2022 (le graphique qui suit ne donne pas la part de
+  L'Algérienne Vie), dommages 2023 (part de GIG Algeria absente du graphique), dommages 2024 (incohérence de l'édition
+  elle-même : CIAR 13 540 M DA, soit 8,6 % du total, mais 6,8 % publiés, et toutes les autres parts en sont décalées).
+- **Calculs de l'observatoire** : parts, HHI (somme des carrés des parts en %) et part des trois premières sociétés.
+  « GAM » est repris tel que publié (les éditions 2023 et 2024 précisent qu'il comprend GAM Takaful).
+- **Stockage** : `data/reference/algerie_societes.json` (édition, adresse, pages des productions et du graphique, part
+  publiée de chaque société ; sections écartées et motif), contrôlé de nouveau à chaque export.
+- **Mise à jour** : `python -m oat.cli algerie` (une édition par an).
+- **Usage** : `maroc.json` → `algerie_societes` ; carte « Algérie : parts de marché des sociétés » de la page Tunisie
+  et Maroc.
+
 ## PIB nominal de l'Algérie (ONS, comptes économiques)
 
 - **Source** : Office National des Statistiques (www.ons.dz), comptes économiques en base 2001 :

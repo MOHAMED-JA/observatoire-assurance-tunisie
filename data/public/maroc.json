@@ -1347,5 +1347,395 @@
    }
   ],
   "pib_source": "Office National des Statistiques (Algérie), comptes économiques, base 2001"
+ },
+ "algerie_societes": {
+  "source": "Conseil National des Assurances (Algérie), « L'assurance algérienne en chiffres »",
+  "unite": "millions de dinars algériens (M DA)",
+  "methode": "Classement des sociétés d'assurances de dommages et de personnes par production (primes émises + primes acceptées). Chaque production est rattachée au nom de société le plus proche dans sa fiche ; les parts recalculées doivent retrouver à 0,1 point près les parts du graphique publié par le CNA, sinon la section de l'édition est écartée avec son motif. Parts, HHI et part des trois premiers : calculés par l'observatoire.",
+  "verifie_le": "2026-12-18",
+  "annees": [
+   {
+    "annee": 2021,
+    "url": "https://cna.dz/wp-content/uploads/2023/09/Lassurance-algerienne-en-chiffres-2021.pdf",
+    "dommages": {
+     "page": 24,
+     "page_parts": 25,
+     "total_mda": 133925,
+     "nb": 14,
+     "hhi": 1308,
+     "cr3": 52.6,
+     "societes": [
+      {
+       "nom": "SAA",
+       "production_mda": 28803,
+       "part": 21.51,
+       "part_publiee": 21.5
+      },
+      {
+       "nom": "CAAT",
+       "production_mda": 25404,
+       "part": 18.97,
+       "part_publiee": 19.0
+      },
+      {
+       "nom": "CAAR",
+       "production_mda": 16257,
+       "part": 12.14,
+       "part_publiee": 12.1
+      },
+      {
+       "nom": "CASH",
+       "production_mda": 16096,
+       "part": 12.02,
+       "part_publiee": 12.0
+      },
+      {
+       "nom": "CNMA",
+       "production_mda": 12906,
+       "part": 9.64,
+       "part_publiee": 9.6
+      },
+      {
+       "nom": "CIAR",
+       "production_mda": 8652,
+       "part": 6.46,
+       "part_publiee": 6.5
+      },
+      {
+       "nom": "Trust Algeria",
+       "production_mda": 6014,
+       "part": 4.49,
+       "part_publiee": 4.5
+      },
+      {
+       "nom": "Alliance Assurances",
+       "production_mda": 4823,
+       "part": 3.6,
+       "part_publiee": 3.6
+      },
+      {
+       "nom": "Salama Assurances",
+       "production_mda": 4322,
+       "part": 3.23,
+       "part_publiee": 3.2
+      },
+      {
+       "nom": "GIG Algeria",
+       "production_mda": 3448,
+       "part": 2.57,
+       "part_publiee": 2.6
+      },
+      {
+       "nom": "GAM",
+       "production_mda": 3163,
+       "part": 2.36,
+       "part_publiee": 2.4
+      },
+      {
+       "nom": "AXA Dommage Algérie",
+       "production_mda": 1633,
+       "part": 1.22,
+       "part_publiee": 1.2
+      },
+      {
+       "nom": "CAGEX",
+       "production_mda": 1245,
+       "part": 0.93,
+       "part_publiee": 0.9
+      },
+      {
+       "nom": "SGCI",
+       "production_mda": 1159,
+       "part": 0.87,
+       "part_publiee": 0.9
+      }
+     ]
+    }
+   },
+   {
+    "annee": 2022,
+    "url": "https://cna.dz/wp-content/uploads/2024/07/Lassurance-algerienne-en-chiffres-2022.pdf",
+    "dommages": {
+     "page": 22,
+     "page_parts": 23,
+     "total_mda": 142383,
+     "nb": 14,
+     "hhi": 1287,
+     "cr3": 52.8,
+     "societes": [
+      {
+       "nom": "SAA",
+       "production_mda": 29517,
+       "part": 20.73,
+       "part_publiee": 20.7
+      },
+      {
+       "nom": "CAAT",
+       "production_mda": 26727,
+       "part": 18.77,
+       "part_publiee": 18.8
+      },
+      {
+       "nom": "CASH",
+       "production_mda": 18892,
+       "part": 13.27,
+       "part_publiee": 13.3
+      },
+      {
+       "nom": "CAAR",
+       "production_mda": 16958,
+       "part": 11.91,
+       "part_publiee": 11.9
+      },
+      {
+       "nom": "CNMA",
+       "production_mda": 13285,
+       "part": 9.33,
+       "part_publiee": 9.3
+      },
+      {
+       "nom": "CIAR",
+       "production_mda": 8877,
+       "part": 6.23,
+       "part_publiee": 6.2
+      },
+      {
+       "nom": "Trust Algeria",
+       "production_mda": 6620,
+       "part": 4.65,
+       "part_publiee": 4.7
+      },
+      {
+       "nom": "Alliance Assurances",
+       "production_mda": 5449,
+       "part": 3.83,
+       "part_publiee": 3.8
+      },
+      {
+       "nom": "Salama Assurances",
+       "production_mda": 4284,
+       "part": 3.01,
+       "part_publiee": 3.0
+      },
+      {
+       "nom": "GIG Algeria",
+       "production_mda": 3922,
+       "part": 2.75,
+       "part_publiee": 2.8
+      },
+      {
+       "nom": "GAM",
+       "production_mda": 3105,
+       "part": 2.18,
+       "part_publiee": 2.2
+      },
+      {
+       "nom": "AXA Dommage Algérie",
+       "production_mda": 1951,
+       "part": 1.37,
+       "part_publiee": 1.4
+      },
+      {
+       "nom": "CAGEX",
+       "production_mda": 1484,
+       "part": 1.04,
+       "part_publiee": 1.0
+      },
+      {
+       "nom": "SGCI",
+       "production_mda": 1312,
+       "part": 0.92,
+       "part_publiee": 0.9
+      }
+     ]
+    }
+   },
+   {
+    "annee": 2023,
+    "url": "https://cna.dz/wp-content/uploads/2025/05/Lassurance-algerienne-en-chiffres-2023.pdf",
+    "personnes": {
+     "page": 30,
+     "page_parts": 30,
+     "total_mda": 18844,
+     "nb": 9,
+     "hhi": 1544,
+     "cr3": 56.7,
+     "societes": [
+      {
+       "nom": "L'Algérienne Vie",
+       "production_mda": 4109,
+       "part": 21.81,
+       "part_publiee": 21.9
+      },
+      {
+       "nom": "Cardif El Djazaïr",
+       "production_mda": 3809,
+       "part": 20.21,
+       "part_publiee": 20.3
+      },
+      {
+       "nom": "AXA Vie Algérie",
+       "production_mda": 2766,
+       "part": 14.68,
+       "part_publiee": 14.7
+      },
+      {
+       "nom": "Amana",
+       "production_mda": 2314,
+       "part": 12.28,
+       "part_publiee": 12.3
+      },
+      {
+       "nom": "Caarama",
+       "production_mda": 2121,
+       "part": 11.26,
+       "part_publiee": 11.3
+      },
+      {
+       "nom": "Tala",
+       "production_mda": 1971,
+       "part": 10.46,
+       "part_publiee": 10.5
+      },
+      {
+       "nom": "Macir Vie",
+       "production_mda": 1395,
+       "part": 7.4,
+       "part_publiee": 7.4
+      },
+      {
+       "nom": "Le Mutualiste",
+       "production_mda": 274,
+       "part": 1.45,
+       "part_publiee": 1.5
+      },
+      {
+       "nom": "El Djazaïr El Moutahida Family Takaful",
+       "production_mda": 85,
+       "part": 0.45,
+       "part_publiee": 0.5
+      }
+     ]
+    }
+   },
+   {
+    "annee": 2024,
+    "url": "https://cna.dz/wp-content/uploads/2026/07/Lassurance-algerienne-en-chiffres-2024.pdf",
+    "personnes": {
+     "page": 27,
+     "page_parts": 28,
+     "total_mda": 21578,
+     "nb": 9,
+     "hhi": 1522,
+     "cr3": 54.7,
+     "societes": [
+      {
+       "nom": "L'Algérienne Vie",
+       "production_mda": 5195,
+       "part": 24.08,
+       "part_publiee": 24.1
+      },
+      {
+       "nom": "Cardif El Djazaïr",
+       "production_mda": 3984,
+       "part": 18.46,
+       "part_publiee": 18.5
+      },
+      {
+       "nom": "Amana",
+       "production_mda": 2625,
+       "part": 12.17,
+       "part_publiee": 12.2
+      },
+      {
+       "nom": "Caarama",
+       "production_mda": 2530,
+       "part": 11.72,
+       "part_publiee": 11.7
+      },
+      {
+       "nom": "Tala",
+       "production_mda": 2529,
+       "part": 11.72,
+       "part_publiee": 11.7
+      },
+      {
+       "nom": "AXA Vie Algérie",
+       "production_mda": 2194,
+       "part": 10.17,
+       "part_publiee": 10.2
+      },
+      {
+       "nom": "Macir Vie",
+       "production_mda": 1805,
+       "part": 8.37,
+       "part_publiee": 8.4
+      },
+      {
+       "nom": "El Djazaïr El Moutahida Family Takaful",
+       "production_mda": 386,
+       "part": 1.79,
+       "part_publiee": 1.8
+      },
+      {
+       "nom": "Le Mutualiste",
+       "production_mda": 330,
+       "part": 1.53,
+       "part_publiee": 1.5
+      }
+     ]
+    }
+   }
+  ],
+  "ecartes": [
+   {
+    "annee": 2019,
+    "url": "https://cna.dz/wp-content/uploads/2021/11/Notestatistique-Lassurancealgerienneenchiffres2019-1.pdf",
+    "section": "dommages",
+    "motif": "dommages : 1 production(s) sans nom"
+   },
+   {
+    "annee": 2019,
+    "url": "https://cna.dz/wp-content/uploads/2021/11/Notestatistique-Lassurancealgerienneenchiffres2019-1.pdf",
+    "section": "personnes",
+    "motif": "personnes : 2 production(s) sans nom"
+   },
+   {
+    "annee": 2020,
+    "url": "https://cna.dz/wp-content/uploads/2022/06/Lassurance-algerienne-en-chiffres-2020.pdf",
+    "section": "dommages",
+    "motif": "part publiée introuvable pour AXA Dommage Algérie"
+   },
+   {
+    "annee": 2020,
+    "url": "https://cna.dz/wp-content/uploads/2022/06/Lassurance-algerienne-en-chiffres-2020.pdf",
+    "section": "personnes",
+    "motif": "personnes : 1 production(s) sans nom"
+   },
+   {
+    "annee": 2021,
+    "url": "https://cna.dz/wp-content/uploads/2023/09/Lassurance-algerienne-en-chiffres-2021.pdf",
+    "section": "personnes",
+    "motif": "part publiée introuvable pour L'Algérienne Vie"
+   },
+   {
+    "annee": 2022,
+    "url": "https://cna.dz/wp-content/uploads/2024/07/Lassurance-algerienne-en-chiffres-2022.pdf",
+    "section": "personnes",
+    "motif": "part publiée introuvable pour L'Algérienne Vie"
+   },
+   {
+    "annee": 2023,
+    "url": "https://cna.dz/wp-content/uploads/2025/05/Lassurance-algerienne-en-chiffres-2023.pdf",
+    "section": "dommages",
+    "motif": "part publiée introuvable pour GIG Algeria"
+   },
+   {
+    "annee": 2024,
+    "url": "https://cna.dz/wp-content/uploads/2026/07/Lassurance-algerienne-en-chiffres-2024.pdf",
+    "section": "dommages",
+    "motif": "parts publiées incompatibles avec les productions (SAA : 33140 M DA, soit 21.1 %, part publiée 21.5 % ; CAAT : 30078 M DA, soit 19.1 %, part publiée 19.5 % ; CASH : 20924 M DA, soit 13.3 %, part publiée 13.6 % ; CAAR : 15595 M DA, soit 9.9 %, part publiée 10.1 % ; CNMA : 13647 M DA, soit 8.7 %, part publiée 9.0 % ; CIAR : 13540 M DA, soit 8.6 %, part publiée 6.8 % ; Alliance Assurances : 6258 M DA, soit 4.0 %, part publiée 4.1 % ; Salama Assurances : 4862 M DA, soit 3.1 %, part publiée 3.2 %)"
+   }
+  ]
  }
 }

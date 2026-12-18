@@ -17,6 +17,7 @@ export interface Maroc {
   concentration: Record<string, MarocConcentration>;
   sources: Record<string, { url: string; page: number | null; unite: string }>;
   algerie?: Algerie | null;
+  algerie_societes?: AlgerieSocietes | null;
 }
 
 /** Marché algérien d'après le CNA (notes de conjoncture du 4e trimestre), montants en dinars algériens. */
@@ -36,6 +37,49 @@ export interface AlgerieAnnee {
 export const DZ_BRANCHES = ["automobile", "ird", "agricole", "transport", "credit"] as const;
 export type DzBranche = (typeof DZ_BRANCHES)[number];
 export interface Algerie { source: string; unite: string; methode: string; verifie_le: string; annees: AlgerieAnnee[]; pib_source?: string }
+
+/** Production des sociétés algériennes (CNA, « L'assurance algérienne en chiffres »), millions de DA. */
+export const DZ_SECTIONS = ["dommages", "personnes"] as const;
+export type DzSection = (typeof DZ_SECTIONS)[number];
+export interface DzSocietesSection {
+  page: number; page_parts: number; total_mda: number; nb: number; hhi: number; cr3: number;
+  societes: { nom: string; production_mda: number; part: number; part_publiee: number }[];
+}
+export interface AlgerieSocietes {
+  source: string; unite: string; methode: string; verifie_le: string;
+  annees: ({ annee: number; url: string } & Partial<Record<DzSection, DzSocietesSection>>)[];
+  ecartes: { annee: number; url: string; section: DzSection | null; motif: string }[];
+}
+
+/** Par section : exercices lus et contrôlés (du plus ancien au plus récent) ; sections écartées avec leur motif. */
+export function dzSocietes(m: Maroc) {
+  const a = m.algerie_societes;
+  if (!a || a.annees.length === 0) return null;
+  const sections = DZ_SECTIONS.map((s) => ({
+    section: s,
+    rows: a.annees.filter((r) => r[s]).map((r) => ({ annee: r.annee, url: r.url, ...r[s]! })),
+  })).filter((x) => x.rows.length > 0);
+  if (sections.length === 0) return null;
+  const ecartes = [...a.ecartes].sort((x, y) => y.annee - x.annee || String(x.section).localeCompare(String(y.section)));
+  return { sections, ecartes, verifie: a.verifie_le };
+}
+
+/** Motif de rejet du collecteur (en français) ramené à un type traduisible, avec ses écarts chiffrés. */
+export type DzMotif =
+  | { kind: "sansNom" } | { kind: "sansPart"; k: string } | { kind: "document" }
+  | { kind: "incompatible"; ecarts: { k: string; v: number; c: number; p: number }[] } | { kind: "autre"; m: string };
+export function dzMotif(motif: string): DzMotif {
+  if (/production\(s\) sans nom/.test(motif)) return { kind: "sansNom" };
+  const sp = /^part publiée introuvable pour (.+)$/.exec(motif);
+  if (sp?.[1]) return { kind: "sansPart", k: sp[1] };
+  if (/^document (inaccessible|illisible)/.test(motif)) return { kind: "document" };
+  if (motif.startsWith("parts publiées incompatibles")) {
+    const ecarts = [...motif.matchAll(/(?:productions \(| ; )([^;]+?) : (\d+) M DA, soit ([\d.]+) %, part publiée ([\d.]+) %/g)]
+      .map((x) => ({ k: x[1] ?? "", v: Number(x[2]), c: Number(x[3]), p: Number(x[4]) }));
+    return { kind: "incompatible", ecarts };
+  }
+  return { kind: "autre", m: motif };
+}
 
 /** Sociétés takaful du tableau de la FTUSA (Al Baraka : ex-El Amana Takaful). */
 export const TN_TAKAFUL = ["ZITOUNA TAKAFUL", "AL BARAKA", "AT TAKAFULIA"];

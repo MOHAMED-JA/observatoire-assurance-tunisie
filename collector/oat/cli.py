@@ -62,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{y} {v['valeur_md']} MD ({v['statut']}) — {v['edition']}, page {v['page']}")
         return 0
     if args.cmd == "algerie":  # fichier de référence, n'utilise pas la base
-        from oat import pib_ons
+        from oat import algerie_societes, pib_ons
         from oat.algerie_cna import refresh as refresh_dz
         cache = Path(args.cache_dir) if args.cache_dir else None
         client = PoliteClient()
@@ -70,6 +70,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             ref = refresh_dz(client, cache_dir=cache)
             pib = pib_ons.refresh(ons, cache_dir=cache)
+            soc = algerie_societes.refresh(client, cache_dir=cache)
         finally:
             client.close()
             ons.close()
@@ -77,6 +78,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{y} total {v['valeurs_da']['total']} DA — note T4 {v['note']}, page {v['page']}")
         for y, v in pib["valeurs"].items():
             print(f"{y} PIB {v['valeur_md']} MDA — {v['edition']}, page {v['page']}")
+        for y, ex in soc["exercices"].items():
+            for s in algerie_societes.SECTIONS:
+                if s in ex:
+                    print(f"{y} sociétés {s} : {len(ex[s]['societes'])} — page {ex[s]['page']}")
+        for e in soc["ecartes"]:
+            print(f"{e['annee']} sociétés {e['section']} écartée : {e['motif']}")
         return 0
     if args.cmd == "carte":  # n'utilise pas la base
         from oat.carte import write_map

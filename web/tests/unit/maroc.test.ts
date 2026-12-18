@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cagr, compareAlgerie, compareFinance, compareMaroc, compareSinistres, dzStructure, indexPair, maStructure, type Maroc } from "@/lib/maroc";
+import { cagr, compareAlgerie, compareFinance, compareMaroc, compareSinistres, dzMotif, dzSocietes, dzStructure, indexPair, maStructure, type Maroc } from "@/lib/maroc";
 import type { Market } from "@/lib/types";
 import { load } from "./load";
 
@@ -170,5 +170,38 @@ describe("comparaison Tunisie-Maroc", () => {
     expect(f.distribution.agents).toEqual({ annee: 2025, valeur: 1625 });
     expect(f.distribution.banques).toBeNull();
     expect(f.agentsTn).toEqual({ annee: 2024, valeur: 1163 });
+  });
+  it("Algérie, sociétés : sections lues, motifs de rejet traduisibles", () => {
+    // DEMO-TEST
+    const sec = { page: 20, page_parts: 21, total_mda: 100, nb: 2, hhi: 5000, cr3: 100, societes: [{ nom: "A", production_mda: 50, part: 50, part_publiee: 50 }] };
+    const m = { algerie_societes: { source: "", unite: "", methode: "", verifie_le: "2026-01-01",
+      annees: [{ annee: 2021, url: "u", dommages: sec }, { annee: 2023, url: "u", personnes: sec }],
+      ecartes: [{ annee: 2020, url: "u", section: "dommages", motif: "x" }, { annee: 2024, url: "u", section: null, motif: "document inaccessible" }] } } as unknown as Maroc;
+    const s = dzSocietes(m)!;
+    expect(s.sections.map((x) => [x.section, x.rows.map((r) => r.annee)])).toEqual([["dommages", [2021]], ["personnes", [2023]]]);
+    expect(s.ecartes.map((e) => e.annee)).toEqual([2024, 2020]);
+    expect(dzSocietes({} as Maroc)).toBeNull();
+    expect(dzMotif("personnes : 1 production(s) sans nom")).toEqual({ kind: "sansNom" });
+    expect(dzMotif("part publiée introuvable pour GIG Algeria")).toEqual({ kind: "sansPart", k: "GIG Algeria" });
+    expect(dzMotif("document illisible (pas un PDF)")).toEqual({ kind: "document" });
+    expect(dzMotif("autre chose")).toEqual({ kind: "autre", m: "autre chose" });
+    expect(dzMotif("parts publiées incompatibles avec les productions (SAA : 10 M DA, soit 1.0 %, part publiée 1.2 % ; GAM (avec GAM Takaful) : 5 M DA, soit 0.5 %, part publiée 0.7 %)"))
+      .toEqual({ kind: "incompatible", ecarts: [{ k: "SAA", v: 10, c: 1, p: 1.2 }, { k: "GAM (avec GAM Takaful)", v: 5, c: 0.5, p: 0.7 }] });
+  });
+
+  it("Algérie, sociétés, données réelles : parts recalculées = parts publiées du CNA", () => {
+    const m = load<Maroc>("maroc.json");
+    const s = dzSocietes(m)!;
+    expect(s.sections.length).toBeGreaterThan(0);
+    for (const { rows } of s.sections) for (const r of rows) {
+      expect(r.societes.length).toBe(r.nb);
+      expect(r.societes.reduce((a, x) => a + x.production_mda, 0)).toBe(r.total_mda);
+      for (const x of r.societes) expect(Math.abs(x.part - x.part_publiee)).toBeLessThanOrEqual(0.1);
+      expect(r.url.startsWith("https://cna.dz/")).toBe(true);
+    }
+    // incohérence publiée par le CNA en 2024 (CIAR) : la section est écartée, jamais corrigée
+    const ciar = s.ecartes.find((e) => e.annee === 2024 && e.section === "dommages");
+    const motif = ciar && dzMotif(ciar.motif);
+    expect(motif?.kind).toBe("incompatible");
   });
 });

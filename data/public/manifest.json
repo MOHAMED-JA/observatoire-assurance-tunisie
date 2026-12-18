@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-18T07:17:16Z",
+ "genere_le": "2026-12-18T07:43:16Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -36,7 +36,7 @@
   {
    "nom": "lois_finances.json",
    "octets": 326759,
-   "sha256": "fb46af75fd35be099df0d1a4ded019aac4f3d7169942e9077f5d72787abfcad7"
+   "sha256": "819e03be729e12adaf6faafcb7fc7754e4d3e978dac517489946d06d26138ce3"
   },
   {
    "nom": "market.json",
@@ -45,13 +45,13 @@
   },
   {
    "nom": "maroc.json",
-   "octets": 31700,
-   "sha256": "bd6b90178362e82969fc58fc141f020772e93b9f4c0aefeeaba5ece8e3281521"
+   "octets": 41560,
+   "sha256": "68340e883821f7bb386f1bcdd62db5d8084b10c8d4e62bec4e7bebfdb8ab1bac"
   },
   {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "00898a0762c3b22a2ce75fefeecb50ae1c16f644dd16e1f9f10ff9f945e53f6d"
+   "sha256": "586ddbdf3a284621470929f2e099d0975c3a23a21b094fb28266212072b7620a"
   },
   {
    "nom": "millesimes.json",
@@ -86,7 +86,7 @@
   {
    "nom": "reglementation.json",
    "octets": 300806,
-   "sha256": "743269711ad97f192b7d4c14fb886a2c043ed859c78833c58f76b87eadf93af8"
+   "sha256": "795220a92612a8df9afd9603ec0a7bf7469431bfeb130098fb6a82d8da4e8722"
   },
   {
    "nom": "sources.json",

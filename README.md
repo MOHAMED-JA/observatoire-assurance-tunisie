@@ -117,7 +117,10 @@ dommages du tableau 1) et une structure comparée des trois marchés en quatre g
 personnes = vie + santé, autres dommages), et, depuis 2015, les sinistres réglés (indemnisations) avec leur rapport
 aux primes directes ; les chiffres que le CNA signale estimés ou incomplets sont marqués. Une carte compare enfin les
 trois marchés sur les prestations réglées non-vie rapportées aux primes non-vie (CGA, ACAPS, CNA ; méthode dans
-`docs/SOURCES.md`).
+`docs/SOURCES.md`). Une dernière carte donne les parts de marché des sociétés algériennes (production de chaque
+société lue dans le rapport annuel « L'assurance algérienne en chiffres » du CNA), avec HHI et part des trois
+premières : une section n'est gardée que si chaque part recalculée retrouve à 0,1 point la part publiée par le CNA
+(dommages 2021-2022, personnes 2023-2024) ; les autres sont listées avec leur motif.
 Chaque exercice garde la note et la page d'où il vient ; un exercice repris révisé par la note suivante prend la valeur
 révisée. Les sommes sont contrôlées à la lecture (marché direct = dommages + personnes + Takaful ; total = direct +
 acceptations + Ré-Takaful). Montants en dinars algériens, jamais convertis : la comparaison avec la Tunisie et le Maroc

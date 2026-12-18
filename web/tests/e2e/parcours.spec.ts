@@ -1566,6 +1566,17 @@ test("Tunisie et Maroc : chiffres de l'ACAPS repris tels quels, sources et docum
       await expect(cmp.locator('a[href*="acaps.ma"]').first()).toBeVisible();
       await expect(cmp.locator('a[href*="cna.dz"]').first()).toBeVisible();
     }
+    const socs = load<{ algerie_societes?: { annees: unknown[]; ecartes: unknown[] } | null }>("maroc.json").algerie_societes;
+    if (socs?.annees.length) {
+      const soc = page.getByTestId("algerie-societes");
+      await expect(soc).toBeVisible();
+      await expect(soc.locator('a[href*="cna.dz"]').first()).toBeVisible();
+      if (socs.ecartes.length) {
+        const ec = soc.getByTestId("algerie-societes-ecartes");
+        await ec.locator("summary").click();
+        await expect(ec.locator("li").first()).toBeVisible();
+      }
+    }
   }
   await axe(page);
   await page.goto("/ar/maroc/");

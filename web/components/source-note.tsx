@@ -31,6 +31,7 @@ export const SOURCE_LABELS: Record<string, { fr: string; ar: string }> = {
   acaps_maroc: { fr: "ACAPS (Maroc)", ar: "هيئة مراقبة التأمينات والاحتياط الاجتماعي (المغرب)" },
   ons_algerie: { fr: "ONS (Algérie), comptes économiques", ar: "الديوان الوطني للإحصائيات (الجزائر)، الحسابات الاقتصادية" },
   cna_algerie: { fr: "CNA (Algérie), note de conjoncture", ar: "المجلس الوطني للتأمينات (الجزائر)، مذكرة الظرف" },
+  cna_chiffres: { fr: "CNA (Algérie), « L'assurance algérienne en chiffres »", ar: "المجلس الوطني للتأمينات (الجزائر)، «التأمين الجزائري بالأرقام»" },
   sites_rapports: { fr: "Site de la société", ar: "موقع الشركة" },
 };
 

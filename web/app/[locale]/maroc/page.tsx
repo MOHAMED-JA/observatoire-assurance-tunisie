@@ -12,7 +12,7 @@ import { fmtNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getMarocDict } from "@/lib/i18n-maroc";
 import { fill } from "@/lib/i18n-plus";
-import { compareAlgerie, compareFinance, compareMaroc, compareSinistres, DZ_BRANCHES, GROUPS, STRUCT4, type Maroc, type Pair } from "@/lib/maroc";
+import { compareAlgerie, compareFinance, compareMaroc, compareSinistres, DZ_BRANCHES, dzMotif, dzSocietes, GROUPS, STRUCT4, type Maroc, type Pair } from "@/lib/maroc";
 import type { Sector } from "@/lib/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -81,6 +81,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
   const market = getMarket();
   const sector = market.secteur;
   const cmp = compareSinistres(market, maroc);
+  const soc = dzSocietes(maroc);
   const c = maroc.series.penetration ? compareMaroc(sector, maroc) : null;
   const f = compareFinance(sector, getAnalysis(), getAgents(), maroc);
   const dz = compareAlgerie(sector, maroc);
@@ -404,6 +405,81 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                 </Card>
               );
             })()}
+
+            {soc && (
+              <Card data-testid="algerie-societes">
+                <CardHeader><div><CardTitle>{t.dz.socTitle}</CardTitle><CardDescription>{t.dz.socSub}</CardDescription></div></CardHeader>
+                {soc.sections.map(({ section, rows }) => {
+                  const last = rows.at(-1)!;
+                  const nom = t.dz.socSections[section];
+                  const chartTitle = fill(t.dz.socChart, { s: nom, y: last.annee });
+                  return (
+                    <div key={section} className="mt-4 border-t border-line pt-4 first:mt-0 first:border-0 first:pt-0" data-testid={`algerie-societes-${section}`}>
+                      <h3 className="text-base font-medium">{nom}</h3>
+                      <Chart kind="hbar" locale={locale} categories={last.societes.map((r) => r.nom)} unit="%" digits={1} height={Math.max(240, 26 * last.societes.length + 60)} ariaLabel={chartTitle}
+                        series={[{ name: chartTitle, data: last.societes.map((r) => Math.round(r.part * 10) / 10), slot: 2 }]} />
+                      <ChartTable summary={d.showTable} caption={chartTitle} exportLabel={d.exportLabel} filename={`algerie-societes-${section}-${last.annee}`}
+                        columns={[{ label: nom }, { label: t.dz.socCols.prod, numeric: true }, { label: t.dz.socCols.part, numeric: true }]}
+                        rows={last.societes.map((r) => [{ raw: r.nom, text: r.nom }, { raw: r.production_mda, text: fmtNumber(r.production_mda, locale, 0) ?? t.na }, { raw: Math.round(r.part * 100) / 100, text: pct(r.part) }])} />
+                      <div className="mt-3 overflow-x-auto">
+                        <table className="w-full min-w-[620px] text-sm">
+                          <thead className="text-ink-2">
+                            <tr className="border-b border-line">
+                              <th className="py-2 text-start font-normal">{t.dz.socCols.annee}</th>
+                              <th className="py-2 ps-3 text-end font-normal">{t.dz.socCols.nb}</th>
+                              <th className="py-2 ps-3 text-end font-normal">{t.dz.socCols.total}</th>
+                              <th className="py-2 ps-3 text-end font-normal">{t.dz.socCols.hhi}</th>
+                              <th className="py-2 ps-3 text-end font-normal">{t.dz.socCols.cr3}</th>
+                              <th className="py-2 ps-3 text-start font-normal">{t.dz.socCols.premier}</th>
+                              <th className="py-2 ps-3 text-start font-normal">{t.dz.socCols.source}</th>
+                            </tr>
+                          </thead>
+                          <tbody className="tabular">
+                            {[...rows].reverse().map((r) => (
+                              <tr key={r.annee} className="border-b border-line/60" data-testid={`algerie-soc-${section}-${r.annee}`}>
+                                <th className="py-2 text-start font-normal">{r.annee}</th>
+                                <td className="whitespace-nowrap ps-3 text-end">{r.nb}</td>
+                                <td className="whitespace-nowrap ps-3 text-end">{pct(r.total_mda / 1000)}</td>
+                                <td className="whitespace-nowrap ps-3 text-end" data-value={r.hhi}>{fmtNumber(r.hhi, locale, 0)}</td>
+                                <td className="whitespace-nowrap ps-3 text-end">{pct(r.cr3)}</td>
+                                <td className="whitespace-nowrap ps-3 text-start">{r.societes[0] ? `${r.societes[0].nom} (${pct(r.societes[0].part)} %)` : t.na}</td>
+                                <td className="whitespace-nowrap ps-3 text-start text-xs">
+                                  <a href={pageUrl(r.url, r.page)} target="_blank" rel="noopener" className="text-accent hover:underline">{fill(t.dz.socPage, { y: r.annee, p: r.page })}</a>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      <SourceNote locale={locale} sourceId="cna_chiffres" url={pageUrl(last.url, last.page)} page={last.page} />
+                    </div>
+                  );
+                })}
+                <p className="mt-3 max-w-[90ch] text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.socNote}</p>
+                {soc.ecartes.length > 0 && (
+                  <details className="mt-3 text-xs text-ink-2" data-testid="algerie-societes-ecartes">
+                    <summary className="cursor-pointer">{fill(t.dz.socEcartes, { n: soc.ecartes.length })}</summary>
+                    <ul className="mt-2 space-y-1.5">
+                      {soc.ecartes.map((e) => {
+                        const m = dzMotif(e.motif);
+                        const label = m.kind === "sansPart" ? fill(t.dz.socMotifs.sansPart, { k: m.k }) : m.kind === "autre" ? m.m : t.dz.socMotifs[m.kind];
+                        return (
+                          <li key={`${e.annee}-${e.section}`} data-testid={`algerie-soc-ecart-${e.annee}-${e.section ?? "edition"}`}>
+                            <a href={e.url} target="_blank" rel="noopener" className="text-accent underline">{e.annee}</a>
+                            {" — "}{e.section ? t.dz.socSections[e.section] : t.dz.socEdition}{" : "}{label}
+                            {m.kind === "incompatible" && m.ecarts.length > 0 && (
+                              <ul className="ms-4 mt-1 list-disc ps-3">
+                                {m.ecarts.map((x) => <li key={x.k}>{fill(t.dz.socEcart, { k: x.k, v: fmtNumber(x.v, locale, 0) ?? "", c: pct(x.c), p: pct(x.p) })}</li>)}
+                              </ul>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </details>
+                )}
+              </Card>
+            )}
 
             <Card data-testid="algerie-tableau">
               <CardHeader><div><CardTitle>{t.dz.tableTitle}</CardTitle><CardDescription>{t.dz.tableSub}</CardDescription></div></CardHeader>
