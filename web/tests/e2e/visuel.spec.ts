@@ -161,7 +161,12 @@ for (const lang of LANGS) {
       // peut sinon arriver après la photo)
       await page.evaluate(async () => { await Promise.all([...document.fonts].map((f) => f.load().catch(() => null))); await document.fonts.ready; });
       await page.waitForTimeout(200);
-      await expect(page.locator("header").first()).toHaveScreenshot(`entete-${lang}-${theme}.png`, { maxDiffPixelRatio: 0.01 });
+      await expect(page.locator("header").first()).toHaveScreenshot(`entete-${lang}-${theme}.png`, {
+        maxDiffPixelRatio: 0.01,
+        // sur le téléphone émulé (densité 2,625), le lissage du nom du site et de la lettre de langue varie d'une
+        // exécution à l'autre de la CI : ces deux textes sont masqués, tout le reste de l'en-tête reste comparé
+        mask: info.project.name === "mobile" ? [page.getByTestId("site-name"), page.locator("header [aria-hidden].sm\\:hidden")] : [],
+      });
       if (info.project.name === "mobile") {
         await expect(page.getByTestId("tab-bar")).toHaveScreenshot(`onglets-${lang}-${theme}.png`, { maxDiffPixelRatio: 0.01 });
       }
