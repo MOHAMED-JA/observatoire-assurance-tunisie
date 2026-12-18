@@ -105,6 +105,19 @@ def build_market(store: Store) -> dict[str, Any]:
     }
 
 
+def _pib(primes_md: list[dict[str, Any]]) -> dict[str, Any]:
+    """PIB nominal de l'INS (fichier de référence) et pénétration recalculée : primes FTUSA / PIB INS."""
+    from oat import pib_ins
+    ref = pib_ins.load()
+    if not ref:
+        return {"pib_ins": None, "penetration_ins": []}
+    return {
+        "pib_ins": {k: ref[k] for k in ("source", "unite", "methode", "verifie_le")}
+        | {"valeurs": [{"annee": int(y), **v} for y, v in ref["valeurs"].items()]},
+        "penetration_ins": pib_ins.penetration(primes_md, ref),
+    }
+
+
 def build_sector(store: Store) -> dict[str, Any]:
     """Pénétration, prime par habitant et parts de marché de long terme (rapports annuels de la FTUSA)."""
     rows = store.conn.execute(
@@ -151,6 +164,7 @@ def build_sector(store: Store) -> dict[str, Any]:
         "penetration": series["penetration"],
         "primes_par_habitant": series["primes_par_habitant"],
         "primes_totales_md": series["primes_totales_md"],
+        **_pib(series["primes_totales_md"]),
         "parts": parts,
         "annees_non_controlees": missing,
         "rapports": reports,

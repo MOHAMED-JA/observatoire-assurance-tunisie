@@ -39,6 +39,8 @@ def main(argv: list[str] | None = None) -> int:
     se.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (<slug>.pdf, ex. ftusa-2024.pdf)")
     ma = sub.add_parser("maroc", help="marché marocain d'après l'ACAPS (comparaison Tunisie-Maroc)")
     ma.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
+    pi = sub.add_parser("pib", help="PIB nominal de l'INS (comptes de la Nation, base 2015) : fichier de référence")
+    pi.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
     sub.add_parser("logos", help="sites officiels (liste de la CGA) et logos des sociétés")
     sub.add_parser("carte", help="régénérer le fond de carte des gouvernorats (web/lib/tunisia-map.json)")
     ar = sub.add_parser("archiver", help="archiver les documents sources sur la Wayback Machine (gratuit, sans compte)")
@@ -47,6 +49,16 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("status", help="afficher le statut des sources")
     args = parser.parse_args(argv)
 
+    if args.cmd == "pib":  # fichier de référence, n'utilise pas la base
+        from oat.pib_ins import refresh
+        client = PoliteClient()
+        try:
+            ref = refresh(client, cache_dir=Path(args.cache_dir) if args.cache_dir else None)
+        finally:
+            client.close()
+        for y, v in ref["valeurs"].items():
+            print(f"{y} {v['valeur_md']} MD ({v['statut']}) — {v['edition']}, page {v['page']}")
+        return 0
     if args.cmd == "carte":  # n'utilise pas la base
         from oat.carte import write_map
         print(write_map())

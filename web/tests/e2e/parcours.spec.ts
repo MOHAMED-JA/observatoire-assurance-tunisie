@@ -1839,3 +1839,14 @@ test("données à une date : valeur publiée à la date, correction et document 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("المعطيات في تاريخ معيّن");
   await expect(page.getByTestId("ml-table")).toBeVisible();
 });
+
+test("marché : pénétration recalculée avec le PIB de l'INS, sources INS et FTUSA", async ({ page }) => {
+  await page.goto("/fr/marche/");
+  const card = page.getByTestId("penetration-ins");
+  await expect(card).toContainText("Pénétration recalculée avec le PIB de l'INS");
+  await card.getByText("Voir le tableau").click();
+  // 2024 : 3 819,6 MDT de primes (FTUSA) / 159 760,6 MDT de PIB (INS, provisoire) = 2,39 %
+  await expect(card.locator("tr", { hasText: "2024" })).toContainText("2,39");
+  await expect(card.locator("tr", { hasText: "2024" })).toContainText("provisoire");
+  await expect(card.getByRole("link", { name: /INS, comptes de la Nation/ })).toHaveAttribute("href", /ins\.tn.*#page=24$/);
+});

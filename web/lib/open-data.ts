@@ -16,7 +16,7 @@ export const OPEN_FILES: OpenFile[] = [
     cles: ["genere_le", "derniere_collecte_reussie"], sources: [] },
   { fichier: "sources.json", fr: "État de chaque source (dernier succès, dernière donnée publiée) et ses 20 dernières exécutions.",
     ar: "حالة كل مصدر (آخر نجاح، آخر معطى منشور) وآخر 20 عملية جمع.", cles: ["id", "statut", "couleur", "historique"], sources: [] },
-  { fichier: "market.json", fr: "Marché : séries du CGA (primes, indemnisations, branches), parts de marché et HHI, et séries longues de la FTUSA (pénétration, prime par habitant, primes par société depuis 2003).",
+  { fichier: "market.json", fr: "Marché : séries du CGA (primes, indemnisations, branches), parts de marché et HHI, et séries longues de la FTUSA (pénétration, prime par habitant, primes par société depuis 2003), PIB nominal de l'INS et pénétration recalculée (primes FTUSA / PIB INS).",
     ar: "السوق: سلاسل الهيئة العامة للتأمين، الحصص ومؤشر التركيز، والسلاسل الطويلة للجامعة التونسية لشركات التأمين.",
     cles: ["series", "concentration", "secteur"], sources: ["cga_stats", "ftusa_secteur"] },
   { fichier: "maroc.json", fr: "Marché marocain d'après l'ACAPS (pénétration, densité, primes par branche, Takaful, micro-assurance, concentration) pour la comparaison Tunisie-Maroc ; montants en dirhams.",

@@ -776,6 +776,21 @@ Calcul de l'observatoire, **non officiel**, affiché dans Tableaux de bord › S
 - Flux Atom statiques générés à la construction du site : `/flux/fr.xml`, `/flux/ar.xml` et un flux par société
   (`/flux/fr-<id>.xml`) ; gratuits, sans compte ni envoi de courriel par le site.
 
+## PIB nominal (INS, comptes de la Nation)
+
+- **Source** : Institut National de la Statistique, « Les comptes de la Nation » (base 2015), tableau « Les emplois
+  du PIB nominal (aux prix courants) », ligne « Produit Intérieur Brut (p.m) », en millions de dinars.
+  Éditions lues : comptes nationaux 2015-2020, 2017-2021 (édition 2023), 2019-2023 et 2020-2024 (édition 2025), sur
+  www.ins.tn. Pour un exercice, l'édition la plus récente l'emporte ; le statut de l'INS est gardé (une étoile :
+  semi-définitif, deux étoiles : provisoire). Les éditions en base 1997 ne sont pas mélangées à la base 2015.
+- **Stockage** : fichier de référence vérifié `data/reference/pib_ins.json` (édition, adresse et page de chaque valeur),
+  relu à chaque export et contrôlé (montant plausible, adresse officielle).
+- **Mise à jour** : une édition par an ; `python -m oat.cli pib` (10 s entre deux téléchargements). Ajouter la
+  nouvelle édition à `EDITIONS` dans `collector/oat/pib_ins.py`.
+- **Usage** : `market.json` → `secteur.pib_ins` et `secteur.penetration_ins` (primes émises citées par la FTUSA / PIB de
+  l'INS, calculé par l'observatoire). Le taux cité par la FTUSA reste affiché tel quel, à côté : les deux ne coïncident
+  pas (la FTUSA ne précise pas le PIB qu'elle utilise).
+
 ## Données telles que publiées à une date (dérivé)
 
 - `data/public/millesimes.json`, calculé à chaque export à partir de la table `observations` (aucune nouvelle collecte) :

@@ -74,6 +74,37 @@ function SeriesCard({ locale, title, sub, list, unit, digits, log, id }: {
   );
 }
 
+/** Pénétration recalculée (primes FTUSA / PIB INS), à côté du taux cité par la FTUSA. */
+function PenetrationIns({ locale, sector }: { locale: Locale; sector: Sector }) {
+  const d = getDict(locale);
+  const p = getPlusDict(locale).sector;
+  const rows = sector.penetration_ins ?? [];
+  if (!rows.length) return null;
+  const years = rows.map((r) => r.annee);
+  const ftusa = (y: number) => toNumber(sector.penetration.find((v) => v.annee === y)?.valeur ?? null);
+  const n = (v: number | string | null, dg: number) => fmtNumber(v, locale, dg) ?? d.na;
+  const last = rows.at(-1)!;
+  return (
+    <Card data-testid="penetration-ins">
+      <CardHeader><div><CardTitle>{p.penIns}</CardTitle><CardDescription>{p.penInsSub}</CardDescription></div></CardHeader>
+      <Chart kind="line" locale={locale} categories={years.map(String)} unit="%" digits={2} ariaLabel={p.penIns}
+        series={[
+          { name: p.penInsSeries, data: rows.map((r) => toNumber(r.valeur)), slot: 0 },
+          { name: p.penFtusaSeries, data: years.map(ftusa), slot: 1 },
+        ]} />
+      <ChartTable summary={d.showTable} caption={p.penIns} exportLabel={d.exportLabel} filename="penetration-pib-ins"
+        columns={[{ label: d.year }, { label: p.primesMd, numeric: true }, { label: p.pibMd, numeric: true }, { label: p.pibStatut },
+          { label: `${p.penInsSeries} (%)`, numeric: true }, { label: `${p.penFtusaSeries} (%)`, numeric: true }]}
+        rows={rows.map((r) => [{ raw: r.annee, text: String(r.annee) }, { raw: toNumber(r.primes_md), text: n(r.primes_md, 1) },
+          { raw: toNumber(r.pib_md), text: n(r.pib_md, 1) }, { raw: r.pib_statut, text: p.statuts[r.pib_statut] ?? r.pib_statut },
+          { raw: toNumber(r.valeur), text: n(r.valeur, 2) }, { raw: ftusa(r.annee), text: n(ftusa(r.annee), 2) }])} />
+      <p className="mt-2 text-xs text-ink-2">{p.penInsNote}</p>
+      <SourceLink locale={locale} sourceId="ins_pib" url={pageUrl(last.pib_url, last.pib_page)} page={last.pib_page} />
+      <SourceLink locale={locale} sourceId="ftusa_secteur" url={pageUrl(last.primes_url, last.primes_page)} page={last.primes_page} calculated />
+    </Card>
+  );
+}
+
 export function SectorLongRun({ locale, sector, names }: { locale: Locale; sector: Sector; names: Record<number, string> }) {
   const d = getDict(locale);
   const p = getPlusDict(locale).sector;
@@ -124,6 +155,7 @@ export function SectorLongRun({ locale, sector, names }: { locale: Locale; secto
       <div className="grid gap-6 lg:grid-cols-2">
         <SeriesCard locale={locale} id="primes" title={p.premiums} sub={p.premiumsSub} list={sector.primes_totales_md} unit={d.unitMDT} digits={1} log />
         <SeriesCard locale={locale} id="penetration" title={p.penetration} sub={p.penetrationSub} list={sector.penetration} unit="%" digits={2} log={false} />
+        <PenetrationIns locale={locale} sector={sector} />
         <SeriesCard locale={locale} id="densite" title={p.density} sub={p.densitySub} list={sector.primes_par_habitant} unit="DT" digits={1} log />
         {conc.length > 0 && (
           <Card>

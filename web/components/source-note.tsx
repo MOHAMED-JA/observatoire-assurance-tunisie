@@ -10,6 +10,7 @@ export const SOURCE_LABELS: Record<string, { fr: string; ar: string }> = {
   bct_tmm: { fr: "BCT", ar: "البنك المركزي التونسي" },
   bct_taux_directeur: { fr: "BCT", ar: "البنك المركزي التونسي" },
   ins_ipc: { fr: "INS", ar: "المعهد الوطني للإحصاء" },
+  ins_pib: { fr: "INS, comptes de la Nation", ar: "المعهد الوطني للإحصاء، الحسابات القومية" },
   bvmt: { fr: "Bourse de Tunis", ar: "بورصة تونس" },
   cmf_indic_trim: { fr: "CMF", ar: "هيئة السوق المالية" },
   cmf_rapports: { fr: "CMF", ar: "هيئة السوق المالية" },

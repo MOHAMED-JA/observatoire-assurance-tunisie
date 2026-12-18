@@ -96,6 +96,14 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Plus ») :
   n'est retenue que si chacun de ses postes a sa valeur et son document source, cité sous la question avec sa page.
   Correction à 0,5 point près, explication du calcul, score, « Nouvelle série ».
 
+## Assurance et PIB (18/12/2026)
+
+Sur la page Marché, la carte « Pénétration recalculée avec le PIB de l'INS » divise les primes émises (FTUSA) par le
+PIB nominal aux prix courants publié par l'INS (comptes de la Nation, base 2015, 2015-2024), à côté du taux cité par la
+FTUSA. Les deux taux diffèrent (par exemple 2,15 % contre 2,50 % en 2021) : la FTUSA ne précise pas le PIB qu'elle
+utilise, la carte le dit. Chaque PIB garde son édition, sa page et son statut (définitif, semi-définitif, provisoire).
+Mise à jour annuelle : `python -m oat.cli pib`.
+
 ## Données à une date (18/12/2026)
 
 La rubrique « Données à une date » (`/fr/millesimes/`, `/ar/millesimes/`) montre chaque chiffre tel qu'il était publié

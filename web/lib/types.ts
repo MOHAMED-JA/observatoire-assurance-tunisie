@@ -100,6 +100,12 @@ export interface Sector {
   penetration: SectorValue[];
   primes_par_habitant: SectorValue[];
   primes_totales_md: SectorValue[];
+  /** PIB nominal de l'INS (comptes de la Nation, base 2015), en millions de dinars. */
+  pib_ins?: { source: string; unite: string; methode: string; verifie_le: string;
+    valeurs: { annee: number; valeur_md: string; statut: string; edition: string; url: string; page: number }[] } | null;
+  /** Pénétration recalculée par l'observatoire : primes FTUSA / PIB INS. */
+  penetration_ins?: { annee: number; valeur: string; primes_md: string; primes_url: string; primes_page: number | null;
+    pib_md: string; pib_statut: string; pib_url: string; pib_page: number }[];
   parts: SectorShareYear[];
   annees_non_controlees: number[];
   rapports: { url: string; rapport_annee: number; annees_parts: number[]; message: string | null }[];
