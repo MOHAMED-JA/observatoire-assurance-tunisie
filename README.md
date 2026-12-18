@@ -221,6 +221,10 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   tracées : une année absente coupe la courbe et affiche « non disponible ». Les textes de la rubrique Réglementation
   s'allument année après année (frise en points, liste des textes de l'année avec liens). Année gardée dans `?annee=`,
   tableau de l'année téléchargeable, source et page du rapport sous chaque courbe.
+- **Thème « Cosmos »** (menu Apparence de l'en-tête) : un mode sombre plus profond avec un ciel étoilé fixe qui dérive
+  lentement, deux nébuleuses et des cartes à halo lumineux. Le contenu reste opaque ; tous les textes dépassent 7:1 de
+  contraste. Le choix est mémorisé sur l'appareil ; les étoiles s'immobilisent si l'appareil demande moins de mouvement
+  et disparaissent en contraste élevé. Les graphiques gardent la palette validée du mode sombre.
 
 - **SQL dans le navigateur** (`/sql/`) : DuckDB-WASM (MIT) servi par le site lui-même, tables `valeurs`,
   `mesures`, `entites`, `taux` ; résultat téléchargeable en CSV ou en Parquet (écrit en JavaScript, sans serveur).

@@ -1,26 +1,28 @@
 "use client";
 
-import { BookOpenText, Check, Contrast, Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
+import { BookOpenText, Check, Contrast, Monitor, Moon, Sparkles, Sun, type LucideIcon } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/format";
 import type { Dict } from "@/lib/i18n";
 import { getLot4Dict } from "@/lib/i18n-lot4";
 import { cn } from "@/lib/utils";
 
-type Mode = "auto" | "light" | "dark";
-const ICONS: Record<Mode, LucideIcon> = { auto: Monitor, light: Sun, dark: Moon };
+type Mode = "auto" | "light" | "dark" | "cosmos";
+const ICONS: Record<Mode, LucideIcon> = { auto: Monitor, light: Sun, dark: Moon, cosmos: Sparkles };
 
 function readMode(): Mode {
   try {
     const t = localStorage.getItem("theme");
-    return t === "light" || t === "dark" ? t : "auto";
+    return t === "light" || t === "dark" || t === "cosmos" ? t : "auto";
   } catch { return "auto"; }
 }
 
-/** Applique le mode : « auto » suit le réglage du système (par défaut), « clair » et « sombre » le forcent. */
+/** Applique le mode : « auto » suit le réglage du système (par défaut), « clair » et « sombre » le forcent.
+ * « Cosmos » est un thème sombre (data-theme="dark", donc graphiques et contrastes du mode sombre) avec un ciel étoilé. */
 function applyMode(m: Mode) {
   const root = document.documentElement;
-  if (m === "auto") delete root.dataset.theme; else root.dataset.theme = m;
+  if (m === "auto") delete root.dataset.theme; else root.dataset.theme = m === "cosmos" ? "dark" : m;
+  if (m === "cosmos") root.dataset.cosmos = "1"; else delete root.dataset.cosmos;
 }
 
 type Pref = "contrast" | "simple";
@@ -66,7 +68,7 @@ export function ThemeMenu({ d, locale }: { d: Dict["theme"]; locale: string }) {
     ref.current?.querySelector("button")?.focus();
   };
   const Icon = ICONS[mode];
-  const label = { auto: d.auto, light: d.light, dark: d.dark };
+  const label = { auto: d.auto, light: d.light, dark: d.dark, cosmos: d.cosmos };
   return (
     <div ref={ref} className="relative">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="menu-theme"
@@ -78,7 +80,7 @@ export function ThemeMenu({ d, locale }: { d: Dict["theme"]; locale: string }) {
         <div id="menu-theme" role="group" aria-label={d.toggle}
           className="pop-in absolute end-0 top-full z-50 mt-2 w-72 rounded-[14px] border border-line bg-surface p-1.5 shadow-panel">
           <p className="px-3 pb-1 pt-1.5 text-xs font-medium text-ink-2">{d.toggle}</p>
-          {(["auto", "light", "dark"] as const).map((m) => {
+          {(["auto", "light", "dark", "cosmos"] as const).map((m) => {
             const I = ICONS[m];
             return (
               <button key={m} type="button" onClick={() => choose(m)} aria-pressed={mode === m} data-testid={`theme-${m}`}

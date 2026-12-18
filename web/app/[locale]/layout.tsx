@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 // Par défaut l'apparence suit le système ; un choix « Clair » ou « Sombre » mémorisé est appliqué avant l'affichage.
-const themeScript = `try{var r=document.documentElement,t=localStorage.getItem("theme");if(t==="dark"||t==="light")r.dataset.theme=t;if(localStorage.getItem("contrast")==="high")r.dataset.contrast="high";if(localStorage.getItem("simple")==="1")r.dataset.simple="1"}catch(e){}`;
+const themeScript = `try{var r=document.documentElement,t=localStorage.getItem("theme");if(t==="dark"||t==="light")r.dataset.theme=t;if(t==="cosmos"){r.dataset.theme="dark";r.dataset.cosmos="1"}if(localStorage.getItem("contrast")==="high")r.dataset.contrast="high";if(localStorage.getItem("simple")==="1")r.dataset.simple="1"}catch(e){}`;
 
 export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;

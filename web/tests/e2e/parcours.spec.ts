@@ -484,6 +484,32 @@ for (const scheme of ["dark", "light"] as const) {
   });
 }
 
+test("thème Cosmos : sombre étoilé, mémorisé, accessible, ciel retiré en contraste élevé", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/marche/");
+  await page.getByTestId("theme-menu").click();
+  await page.getByTestId("theme-cosmos").click();
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect(html).toHaveAttribute("data-cosmos", "1");
+  await expect(page.getByTestId("theme-menu")).toHaveAccessibleName(/Apparence : Cosmos/);
+  const sky = () => page.evaluate(() => getComputedStyle(document.body, "::after").display);
+  expect(await sky()).not.toBe("none");
+  await axe(page);
+  await page.reload();
+  await expect(html).toHaveAttribute("data-cosmos", "1");
+  await page.goto("/ar/");
+  await expect(html).toHaveAttribute("data-cosmos", "1");
+  await page.getByTestId("theme-menu").click();
+  await page.getByTestId("a11y-contrast").click();
+  expect(await sky()).toBe("none");
+  await page.getByTestId("a11y-contrast").click();
+  await page.getByTestId("theme-light").click();
+  await expect(html).not.toHaveAttribute("data-cosmos", /.+/);
+  await expect(html).toHaveAttribute("data-theme", "light");
+  expect(errors).toEqual([]);
+});
+
 test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thème, accessibilité, Échap, arabe", async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) < 1280, "grand menu réservé au grand écran");
   await page.goto("/fr/");

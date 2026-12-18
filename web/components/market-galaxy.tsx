@@ -217,7 +217,7 @@ export function MarketGalaxy({ locale, years, missing }: { locale: Locale; years
       <div className="space-y-4 p-5">
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" onClick={() => { if (!playing && idx >= last) setYearParam(String(years[0]!.annee)); setPlaying(!playing); }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-white hover:opacity-90" data-testid="galaxy-play">
+            className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink hover:opacity-90" data-testid="galaxy-play">
             {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}{playing ? t.pause : t.play}
           </button>
           <label className="flex min-w-56 flex-1 items-center gap-3 text-sm">

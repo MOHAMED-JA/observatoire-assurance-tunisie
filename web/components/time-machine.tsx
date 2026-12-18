@@ -119,7 +119,7 @@ export function TimeMachine({ locale, series, leaders, events, from, to }:
           <div className="min-w-64 flex-1 space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" onClick={() => { if (!playing && year >= to) setYear(from); setPlaying(!playing); }} data-testid="tm-play"
-                className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-white hover:opacity-90">
+                className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink hover:opacity-90">
                 {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}{playing ? t.pause : t.play}
               </button>
               <button type="button" onClick={() => { setPlaying(false); setYear(year - 1); }} disabled={year <= from} aria-label={t.prev}

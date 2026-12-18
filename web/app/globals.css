@@ -62,6 +62,16 @@
   --segment: #2a3d66;
 }
 
+/* Thème « Cosmos » (menu Apparence) : le mode sombre, plus profond, avec un ciel étoilé fixe derrière le contenu.
+   Le contenu reste opaque (cartes pleines) : lisibilité et contrastes identiques ou meilleurs que le mode sombre. */
+:root[data-theme="dark"][data-cosmos="1"] {
+  --page: #03061a; --surface: #0a1233; --surface-2: #131d4a; --ink: #eef2ff; --ink-2: #a9b6d9;
+  --grid: #1b2756; --axis: #34447a; --line: rgba(160, 180, 255, 0.16); --accent: #8fb0ff; --accent-ink: #03061a;
+  --accent-soft: rgba(143, 176, 255, 0.16); --night: #02040f; --night-2: #0a1233;
+  --glass: rgba(10, 18, 51, 0.82); --segment: #26336b;
+  --shadow: 0 0 0 1px rgba(143, 176, 255, 0.06), 0 10px 30px -12px rgba(0, 0, 0, 0.7), 0 0 40px -18px rgba(110, 140, 255, 0.45);
+}
+
 @theme inline {
   --color-page: var(--page);
   --color-surface: var(--surface);
@@ -241,3 +251,31 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 [dir="rtl"] .bm-grow { transform-origin: right; }
 .bm-pulse { animation: bm-pulse 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .bm-rise, .bm-grow, .bm-pulse { animation: none; } }
+
+/* Ciel du thème Cosmos : deux couches d'étoiles qui dérivent lentement et deux nébuleuses (bleu, rouge du drapeau).
+   Fixe, derrière tout, sans clic ; immobile si l'appareil demande moins de mouvement ; absent en contraste élevé. */
+:root[data-cosmos="1"] body { position: relative; isolation: isolate; }
+:root[data-cosmos="1"] body::before, :root[data-cosmos="1"] body::after {
+  content: ""; position: fixed; inset: -50% -10%; z-index: -1; pointer-events: none;
+}
+:root[data-cosmos="1"] body::before {
+  background:
+    radial-gradient(40% 30% at 15% 10%, rgba(70, 110, 255, 0.22), transparent 70%),
+    radial-gradient(35% 28% at 85% 35%, rgba(231, 0, 19, 0.12), transparent 70%),
+    radial-gradient(45% 35% at 50% 95%, rgba(120, 80, 255, 0.14), transparent 70%);
+  inset: 0;
+}
+:root[data-cosmos="1"] body::after {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent 60%), radial-gradient(1px 1px at 130px 80px, #cfe0ff, transparent 60%),
+    radial-gradient(1.5px 1.5px at 70px 160px, #fff, transparent 60%), radial-gradient(1px 1px at 200px 120px, #ffd6da, transparent 60%),
+    radial-gradient(1px 1px at 260px 210px, #fff, transparent 60%), radial-gradient(2px 2px at 160px 250px, rgba(200, 220, 255, 0.9), transparent 60%);
+  background-size: 300px 300px; opacity: 0.55; animation: cosmos-drift 180s linear infinite;
+}
+@keyframes cosmos-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-300px, 300px, 0); } }
+@media (prefers-reduced-motion: reduce) { :root[data-cosmos="1"] body::after { animation: none; } }
+:root[data-cosmos="1"][data-contrast="high"] body::before, :root[data-cosmos="1"][data-contrast="high"] body::after { display: none; }
+/* Titres de page en dégradé lumineux (deux tons clairs, contraste > 12:1 sur le fond) */
+:root[data-cosmos="1"]:not([data-contrast="high"]) main h1 {
+  background: linear-gradient(100deg, #ffffff 0%, #c9d8ff 55%, #9fb9ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
