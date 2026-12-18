@@ -1,0 +1,66 @@
+// Textes de la page « Galaxie du marché », en français et en arabe.
+import type { Locale } from "./format";
+
+const fr = {
+  title: "La galaxie du marché",
+  intro: "Chaque compagnie devient une planète qui tourne autour du secteur. Sa taille suit sa part des primes émises, son orbite suit son rang (les plus grandes tournent près du centre) et sa couleur suit la croissance de ses primes sur un an. Faites défiler les années de {a} à {b}, ou lancez l'animation.",
+  canvas: "Galaxie du marché {y} : {n} compagnies, primes du secteur {t}. Le détail est dans le tableau sous la galaxie.",
+  year: "Année",
+  play: "Lancer l'animation",
+  pause: "Mettre en pause",
+  spin: "Rotation",
+  sector: "Secteur",
+  primes: "Primes émises",
+  part: "Part de marché",
+  rang: "Rang",
+  croissance: "Croissance sur un an",
+  nc: "non calculable",
+  ncNote: "année précédente non publiée",
+  legendSize: "Taille : part des primes émises",
+  legendOrbit: "Orbite : rang (1er au centre)",
+  legendUp: "primes en hausse",
+  legendDown: "primes en baisse",
+  legendNone: "croissance non calculable",
+  missing: "Années absentes : {y}. Les rapports de la FTUSA de ces années ne donnent pas les primes par société sous une forme lisible.",
+  table: "Voir le tableau de l'année",
+  tableCaption: "Compagnies en {y}",
+  societe: "Compagnie",
+  mdt: "MDT",
+  calc: "La croissance est calculée par l'observatoire à partir des primes publiées deux années de suite ; elle n'est pas affichée si l'une des deux manque.",
+  reduced: "Animation désactivée : votre appareil demande moins de mouvement.",
+  hint: "Survolez ou touchez une planète pour voir ses chiffres.",
+};
+
+const ar: typeof fr = {
+  title: "مجرّة السوق",
+  intro: "تصبح كل شركة كوكبًا يدور حول القطاع. يتبع حجمه حصّته من الأقساط الصادرة، ويتبع مداره ترتيبه (الأكبر تدور قرب المركز)، ويتبع لونه نموّ أقساطه خلال سنة. مرّر السنوات من {a} إلى {b} أو شغّل الحركة.",
+  canvas: "مجرّة السوق {y}: {n} شركة، أقساط القطاع {t}. التفاصيل في الجدول تحت المجرّة.",
+  year: "السنة",
+  play: "تشغيل الحركة",
+  pause: "إيقاف مؤقت",
+  spin: "الدوران",
+  sector: "القطاع",
+  primes: "الأقساط الصادرة",
+  part: "الحصة في السوق",
+  rang: "الترتيب",
+  croissance: "النمو خلال سنة",
+  nc: "غير قابل للحساب",
+  ncNote: "السنة السابقة غير منشورة",
+  legendSize: "الحجم: الحصة من الأقساط الصادرة",
+  legendOrbit: "المدار: الترتيب (الأول في المركز)",
+  legendUp: "أقساط في ارتفاع",
+  legendDown: "أقساط في انخفاض",
+  legendNone: "نمو غير قابل للحساب",
+  missing: "سنوات غائبة: {y}. تقارير الجامعة التونسية لشركات التأمين لهذه السنوات لا تقدّم الأقساط حسب الشركة في شكل مقروء.",
+  table: "عرض جدول السنة",
+  tableCaption: "الشركات في {y}",
+  societe: "الشركة",
+  mdt: "م.د",
+  calc: "يحسب المرصد النمو انطلاقًا من الأقساط المنشورة لسنتين متتاليتين؛ ولا يُعرض إذا غابت إحداهما.",
+  reduced: "الحركة متوقفة: جهازك يطلب حركة أقل.",
+  hint: "مرّر المؤشر على كوكب أو المسه لرؤية أرقامه.",
+};
+
+export function getGalaxyDict(locale: Locale) {
+  return locale === "ar" ? ar : fr;
+}

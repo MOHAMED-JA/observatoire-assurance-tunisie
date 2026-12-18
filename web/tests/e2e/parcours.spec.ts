@@ -493,7 +493,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(23);
+  await expect(menu.getByRole("link")).toHaveCount(24);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Réseau d'agents par gouvernorat");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -515,7 +515,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(23 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(24 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -1482,6 +1482,44 @@ test("récit : étapes défilantes, graphique fixe sur grand écran", async ({ p
   await page.getByTestId("story-step-concentration").scrollIntoViewIfNeeded();
   await expect(page.getByTestId("story-sticky-title")).toHaveText("Concentration du marché");
   await expect(page.getByTestId("story-deck")).toHaveAttribute("href", /\/fr\/presentation\//);
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("galaxie du marché : planètes sur canvas, année, tableau, survol, arabe", async ({ page }) => {
+  const errors = collectErrors(page);
+  const market = load<{ secteur: { parts: { annee: number; societes: { primes_dt: string; part_pct: string }[] }[] } }>("market.json");
+  const years = market.secteur.parts.map((y) => y.annee).sort((a, b) => a - b);
+  const first = years[0]!, last = years[years.length - 1]!;
+  await page.goto("/fr/galaxie/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("La galaxie du marché");
+  const canvas = page.getByTestId("galaxy-canvas");
+  await expect(canvas).toBeVisible();
+  await expect(canvas).toHaveAttribute("aria-label", new RegExp(`Galaxie du marché ${last}`));
+  const slider = page.getByTestId("galaxy-year");
+  await slider.fill("0");
+  await expect(canvas).toHaveAttribute("aria-label", new RegExp(`Galaxie du marché ${first}`));
+  await expect(page).toHaveURL(new RegExp(`annee=${first}`));
+  const y0 = market.secteur.parts.find((y) => y.annee === first)!;
+  const n = y0.societes.filter((s) => s.primes_dt !== "" && s.part_pct !== "").length;
+  await page.getByTestId("galaxy").getByText("Voir le tableau de l'année").click();
+  await expect(page.getByTestId("galaxy").locator("tbody tr")).toHaveCount(n);
+  await expect(page.getByTestId("galaxy").getByRole("link", { name: /FTUSA/ }).first()).toBeVisible();
+  // le premier de l'année tourne près du centre : on le cherche autour du soleil
+  const box = (await canvas.boundingBox())!;
+  let found = false;
+  for (let r = 0.04; r < 0.2 && !found; r += 0.01)
+    for (let a = 0; a < 6.28 && !found; a += 0.2) {
+      await page.mouse.move(box.x + box.width / 2 + Math.cos(a) * box.width * r, box.y + box.height / 2 + Math.sin(a) * box.height * r);
+      found = await page.getByTestId("galaxy-tip").isVisible();
+    }
+  expect(found).toBe(true);
+  await expect(page.getByTestId("galaxy-tip")).toContainText("Rang");
+  await page.mouse.move(box.x + 4, box.y + 4);
+  await axe(page);
+  await page.goto("/ar/galaxie/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("مجرّة السوق");
+  await expect(page.getByTestId("galaxy-canvas")).toBeVisible();
   await axe(page);
   expect(errors).toEqual([]);
 });
