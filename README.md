@@ -215,6 +215,12 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   le lien `?annee=`), animation 2003→2025, survol ou toucher pour les chiffres, tableau de l'année téléchargeable et lien
   vers la page du rapport. Les années absentes (aujourd'hui 2012, 2016 et 2018) sont nommées sur la page, pas comblées. Le mouvement
   s'arrête si l'appareil demande moins d'animation.
+- **Machine à remonter le temps** (`/temps/`, FR/AR) : un seul curseur (ou la lecture automatique) fait avancer six
+  courbes du secteur depuis 2003 : primes émises, pénétration, primes par habitant (FTUSA, S10), part des 3 premières,
+  HHI (calculés) et nombre de compagnies classées, avec le premier du marché de l'année. Seules les valeurs publiées sont
+  tracées : une année absente coupe la courbe et affiche « non disponible ». Les textes de la rubrique Réglementation
+  s'allument année après année (frise en points, liste des textes de l'année avec liens). Année gardée dans `?annee=`,
+  tableau de l'année téléchargeable, source et page du rapport sous chaque courbe.
 
 - **SQL dans le navigateur** (`/sql/`) : DuckDB-WASM (MIT) servi par le site lui-même, tables `valeurs`,
   `mesures`, `entites`, `taux` ; résultat téléchargeable en CSV ou en Parquet (écrit en JavaScript, sans serveur).

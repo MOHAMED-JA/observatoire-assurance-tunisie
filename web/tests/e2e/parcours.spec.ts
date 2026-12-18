@@ -493,7 +493,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(24);
+  await expect(menu.getByRole("link")).toHaveCount(25);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Réseau d'agents par gouvernorat");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -515,7 +515,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(24 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(25 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -1520,6 +1520,33 @@ test("galaxie du marché : planètes sur canvas, année, tableau, survol, arabe"
   await page.goto("/ar/galaxie/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("مجرّة السوق");
   await expect(page.getByTestId("galaxy-canvas")).toBeVisible();
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("machine à remonter le temps : un curseur pour toutes les courbes, textes de l'année, arabe", async ({ page }) => {
+  const errors = collectErrors(page);
+  const market = load<{ secteur: { primes_totales_md: { annee: number; valeur: string }[] } }>("market.json");
+  const pts = market.secteur.primes_totales_md.filter((p) => p.valeur !== "").sort((a, b) => a.annee - b.annee);
+  const last = pts[pts.length - 1]!;
+  await page.goto("/fr/temps/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("La machine à remonter le temps");
+  await expect(page.getByTestId("tm-year")).toHaveText(String(last.annee));
+  await expect(page.getByTestId("tm-primes-value")).toHaveText(/^[\d\s\u202f]+ MDT$/);
+  await page.getByTestId("tm-prev").click();
+  await expect(page.getByTestId("tm-year")).toHaveText(String(last.annee - 1));
+  await expect(page).toHaveURL(new RegExp(`annee=${last.annee - 1}`));
+  await page.getByTestId("tm-slider").fill(String(pts[0]!.annee));
+  await expect(page.getByTestId("tm-year")).toHaveText(String(pts[0]!.annee));
+  await expect(page.getByTestId("tm-texts").getByRole("heading")).toHaveText(`Textes de ${pts[0]!.annee}`);
+  await page.getByTestId("tm-play").click();
+  await expect(page.getByTestId("tm-year")).toHaveText(String(pts[0]!.annee + 1), { timeout: 4000 });
+  await page.getByTestId("tm-play").click();
+  await page.getByText("Voir le tableau de l'année").click();
+  await expect(page.getByTestId("time-machine").locator("tbody tr")).toHaveCount(6);
+  await axe(page);
+  await page.goto("/ar/temps/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("آلة السفر عبر الزمن");
   await axe(page);
   expect(errors).toEqual([]);
 });
