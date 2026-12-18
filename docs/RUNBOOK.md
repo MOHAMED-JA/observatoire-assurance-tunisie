@@ -86,6 +86,12 @@ restent ceux de la dernière liste valide. Ouvrir le PDF archivé dans `data/raw
 ### 🔵 « BVMT accessible »
 Bonne nouvelle : la page est archivée dans `data/raw/bvmt/`. On peut écrire le parseur de cotations à partir de ce fichier.
 
+### 🔵 « PDF absent du site du CMF (HTTP 404) » / 🔴 « PDF illisible » (CMF)
+Le lien d'un dépôt figure dans la liste du CMF, mais le fichier n'y est pas (404 ou 410 : souvent un ancien dépôt,
+2005-2010, dont le lien est cassé). Ce n'est pas une panne de la collecte : simple information, rien n'est enregistré
+et le document est retenté au passage suivant (balayage du 1er du mois pour l'historique). Aucune action requise.
+Toute autre cause (délai dépassé, erreur 5xx, blocage) reste une erreur 🔴 : vérifier que le site du CMF répond.
+
 ### 🟠 « document non reconnu » (CMF)
 Un PDF trimestriel n'a pas pu être lu (mise en page nouvelle, unité absente, PDF scanné). Il est noté `echec`
 dans la table `cmf_documents`, avec le motif ; aucune de ses valeurs n'est publiée.

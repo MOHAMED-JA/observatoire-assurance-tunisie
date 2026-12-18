@@ -170,6 +170,16 @@ class PeriodicCollector(Collector):
 
         return self._run(sid, job)
 
+    def _pdf_illisible(self, sid: str, label: str, exc: FetchError) -> None:
+        """Un PDF du CMF n'a pas pu être téléchargé. Un fichier absent du site (HTTP 404 ou 410, souvent un ancien
+        dépôt dont le lien est cassé) n'est pas une panne de la collecte : simple information, pour que les vraies
+        erreurs restent visibles. Dans les deux cas, nouvel essai au prochain passage."""
+        if exc.reason in ("HTTP 404", "HTTP 410"):
+            self.alerts.add("info", sid, f"{label} : PDF absent du site du CMF ({exc.reason}), nouvel essai au "
+                                         "prochain passage")
+        else:
+            self.alerts.add("erreur", sid, f"{label} : PDF illisible ({exc.reason}), nouvel essai au prochain passage")
+
     def _cmf_document(self, pub: Publication, run_id: int) -> tuple[int, int]:
         sid = "cmf_indic_trim"
         store = self.store
@@ -177,7 +187,7 @@ class PeriodicCollector(Collector):
         try:
             res = self._fetch(sid, pub.url_pdf, conditional=False)
         except FetchError as exc:
-            self.alerts.add("erreur", sid, f"{label} : PDF illisible ({exc.reason}), nouvel essai au prochain passage")
+            self._pdf_illisible(sid, label, exc)
             return 0, 0
         raw_id = store.store_raw(sid, res, pub.date_publication.isoformat())
         company_id = store.ensure_company(pub.societe)
@@ -1202,8 +1212,7 @@ class PeriodicCollector(Collector):
             try:
                 res = self._fetch(sid, doc.url, conditional=False)
             except FetchError as exc:
-                self.alerts.add("erreur", sid,
-                                f"{label} : PDF illisible ({exc.reason}), nouvel essai au prochain passage")
+                self._pdf_illisible(sid, label, exc)
                 return 0, 0
         pub = doc.date_depot.isoformat() if doc.date_depot else None
         raw_id = store.store_raw(sid, res, pub)
@@ -1396,7 +1405,7 @@ class PeriodicCollector(Collector):
         try:
             res = self._fetch(sid, doc.url, conditional=False)
         except FetchError as exc:
-            self.alerts.add("erreur", sid, f"{label} : PDF illisible ({exc.reason}), nouvel essai au prochain passage")
+            self._pdf_illisible(sid, label, exc)
             return 0, 0
         store.store_raw(sid, res, doc.date_depot.isoformat() if doc.date_depot else None)
 

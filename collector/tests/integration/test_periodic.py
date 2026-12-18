@@ -76,7 +76,9 @@ def test_cmf_missing_pdf_and_structure_change(store: Store, make_client) -> None
         "SELECT * FROM cmf_documents WHERE annee=2026 AND trimestre=3")}
     assert rows["STAR"]["statut"] == "echec" and rows["STAR"]["parser_version"] == CMF_PARSER_VERSION
     text = alerts.render()
-    assert "PDF illisible" in text and "document non reconnu" in text
+    assert "PDF absent du site du CMF (HTTP 404)" in text and "document non reconnu" in text
+    # un fichier absent du site n'est pas une panne de la collecte : information, pas erreur
+    assert all(lv == "info" for lv, _, m in alerts.items if "PDF absent" in m)
     # Les PDF en 404 ne sont pas enregistrés : ils seront retentés au prochain passage
     assert store.conn.execute("SELECT COUNT(*) FROM cmf_documents WHERE trimestre=2").fetchone()[0] == 0
 
@@ -248,7 +250,8 @@ def test_etats_financiers_and_bourse_to_analysis(store: Store, make_client, tmp_
     store.conn.execute("UPDATE ef_documents SET statut=?", (doc["statut"],))
     store.conn.commit()
     again = pc.cmf_etats(sweep=True, max_docs=1)            # déjà lu : on passe au suivant (STAR 2024)…
-    assert again.added == 0 and "PDF illisible" in alerts.render()   # … absent du faux réseau : réessayé plus tard
+    # … absent du faux réseau (HTTP 404) : réessayé plus tard
+    assert again.added == 0 and "PDF absent du site du CMF" in alerts.render()
     assert store.conn.execute("SELECT COUNT(*) FROM ef_documents").fetchone()[0] == 1
     # états intermédiaires (30/06) de la liste de STAR : recensés pour la veille, sans être lus
     interim = store.conn.execute("SELECT * FROM ef_interim_documents").fetchall()
