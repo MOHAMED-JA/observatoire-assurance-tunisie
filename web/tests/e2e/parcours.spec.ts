@@ -519,7 +519,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(26);
+  await expect(menu.getByRole("link")).toHaveCount(27);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Réseau d'agents par gouvernorat");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -541,7 +541,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(26 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(27 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -1598,6 +1598,54 @@ test("salle de contrôle : indicateurs qui défilent, alertes, bandeau, plein é
   await axe(page);
   await page.goto("/ar/salle-de-controle/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("غرفة المراقبة");
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("graphe de connaissances : clic sur un nœud, voisins, recherche, filtres, zoom, liste, arabe", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/graphe/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Graphe de connaissances");
+  const svg = page.getByTestId("kg-svg");
+  await expect(svg.locator("[data-node]")).not.toHaveCount(0);
+  // un clic sur COMAR (id 11) : panneau, lien vers sa fiche, groupe et documents parmi les voisins, adresse partageable
+  const box = (await svg.locator('[data-node="c11"]').boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.getByTestId("kg-selected")).toHaveText("COMAR");
+  await expect(page).toHaveURL(/[?&]n=c11/);
+  const panel = page.getByTestId("kg-panel");
+  await expect(panel.getByTestId("kg-open")).toHaveAttribute("href", "/fr/compagnies/11/");
+  await expect(panel.getByRole("button", { name: /Groupe COMAR.*membre du groupe/ })).toBeVisible();
+  await expect(panel.getByRole("button", { name: /États financiers annuels \(CMF\).*\d+ documents/ })).toBeVisible();
+  // passer au groupe depuis le panneau
+  await panel.getByRole("button", { name: /Groupe COMAR/ }).click();
+  await expect(page.getByTestId("kg-selected")).toHaveText(/^Groupe COMAR/);
+  // recherche d'un nœud
+  await page.getByTestId("kg-search").fill("code des assurances");
+  await page.getByRole("button", { name: /Code des assurances/ }).first().click();
+  await expect(page.getByTestId("kg-selected")).toContainText("Code des assurances");
+  // filtres : masquer les textes retire leurs nœuds
+  const texts = await svg.locator('[data-node^="r:"]').count();
+  expect(texts).toBeGreaterThan(0);
+  await page.getByTestId("kg-kind-text").click();
+  await expect(page.getByTestId("kg-kind-text")).toHaveAttribute("aria-pressed", "false");
+  await expect(svg.locator('[data-node^="r:"]')).toHaveCount(0);
+  await page.getByTestId("kg-kind-text").click();
+  await expect(svg.locator('[data-node^="r:"]')).toHaveCount(texts);
+  // zoom avec les boutons, puis recentrage
+  const g = svg.locator("> g");
+  await page.getByTestId("kg-zoom-in").click();
+  await expect(g).toHaveAttribute("transform", /scale\(1\.3\)/);
+  await page.getByTestId("kg-reset").click();
+  await expect(g).toHaveAttribute("transform", "translate(0 0) scale(1)");
+  // la liste donne les mêmes liens en texte
+  await page.getByTestId("kg-list").locator("summary").click();
+  await expect(page.getByTestId("kg-list").getByRole("link", { name: "COMAR", exact: true })).toBeVisible();
+  await axe(page);
+  await page.goto("/ar/graphe/?n=c11");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("شبكة المعارف");
+  await expect(page.getByTestId("kg-selected")).toHaveText("COMAR");
+  await expect(page.getByTestId("kg-panel")).toContainText("عضو في المجموعة");
   await axe(page);
   expect(errors).toEqual([]);
 });

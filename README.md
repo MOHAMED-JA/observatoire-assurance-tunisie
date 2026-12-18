@@ -232,6 +232,15 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   des alertes qui ne sont que des constats : taux directeur ou taux mensuel modifié depuis moins de 45 jours, valeurs
   révisées par les sociétés, collecte en retard de plus de 36 heures. Le défilement se met en pause (bouton, survol,
   clavier) et le bandeau reste immobile si l'appareil demande moins de mouvement.
+- **Graphe de connaissances** (`/graphe/`, FR/AR) : un réseau de 89 nœuds qui relie le CGA, les 24 compagnies (taille
+  = part de marché), les 5 groupes, les catégories (vie, non-vie, mixte, réassurance, cotées en bourse), les documents
+  publiés par chaque société (états financiers annuels et semestriels, indicateurs trimestriels au CMF, rapports
+  annuels, avec leur nombre), les thèmes de la rubrique Réglementation et les textes qui en citent d'autres présents dans
+  la rubrique (lien « renvoie à », lu dans les textes modificatifs). Aucun lien n'est inventé : un texte cité absent de la
+  rubrique n'est pas dessiné. Disposition calculée au moment de la construction par une simulation de forces
+  déterministe (`lib/knowledge-graph.ts`, sans bibliothèque). Clic sur un nœud : ses voisins s'allument et un panneau
+  liste ses liens avec un lien vers la fiche ou le texte ; recherche, filtres par sorte de nœud, glisser pour déplacer,
+  molette ou boutons pour zoomer, adresse partageable (`?n=`), et la liste complète des liens en texte.
 
 - **SQL dans le navigateur** (`/sql/`) : DuckDB-WASM (MIT) servi par le site lui-même, tables `valeurs`,
   `mesures`, `entites`, `taux` ; résultat téléchargeable en CSV ou en Parquet (écrit en JavaScript, sans serveur).

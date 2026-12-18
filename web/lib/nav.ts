@@ -1,7 +1,7 @@
-export const NAV = ["home", "market", "companies", "compare", "analysis", "benchmark", "dashboards", "pins", "agents", "regulation", "news", "updates", "assistant", "builder", "sql", "simulator", "report", "presentation", "control", "story", "galaxy", "time", "learn", "vintage", "morocco", "stock", "rates"] as const;
+export const NAV = ["home", "market", "companies", "compare", "analysis", "benchmark", "dashboards", "pins", "agents", "regulation", "news", "updates", "assistant", "builder", "sql", "simulator", "report", "presentation", "control", "story", "galaxy", "time", "graph", "learn", "vintage", "morocco", "stock", "rates"] as const;
 /** Rubriques regroupées sous « Plus » dans la barre du grand écran (toutes restent dans le menu mobile).
  *  L'accueil ouvre la barre, en plus du nom du site à gauche qui y mène aussi. */
-export const NAV_MORE: readonly (typeof NAV)[number][] = ["pins", "agents", "updates", "assistant", "builder", "sql", "simulator", "report", "presentation", "control", "story", "galaxy", "time", "learn", "vintage", "morocco", "stock", "rates"];
+export const NAV_MORE: readonly (typeof NAV)[number][] = ["pins", "agents", "updates", "assistant", "builder", "sql", "simulator", "report", "presentation", "control", "story", "galaxy", "time", "graph", "learn", "vintage", "morocco", "stock", "rates"];
 export const NAV_BAR: readonly (typeof NAV)[number][] = NAV.filter((k) => !NAV_MORE.includes(k));
 /** Rubriques de la barre qui ne s'y affichent qu'à partir de 1536 px ; en dessous, elles passent dans « Plus »
  *  (la largeur des polices du système varie : Windows, macOS, Linux). */
@@ -12,7 +12,7 @@ export const NAV_GROUPS = [
   { id: "data", keys: ["market", "companies", "compare", "analysis", "benchmark", "agents", "stock", "rates", "morocco"] },
   { id: "follow", keys: ["dashboards", "pins", "news", "updates", "regulation", "report"] },
   { id: "tools", keys: ["assistant", "builder", "sql", "simulator", "presentation", "control", "vintage"] },
-  { id: "learn", keys: ["story", "galaxy", "time", "learn"] },
+  { id: "learn", keys: ["story", "galaxy", "time", "graph", "learn"] },
 ] as const satisfies readonly { id: string; keys: readonly (typeof NAV)[number][] }[];
 export type NavGroupId = (typeof NAV_GROUPS)[number]["id"];
 /** Pages « à propos des données » (pied de page). */
@@ -20,7 +20,7 @@ export const NAV_ABOUT = ["search", "api", "proofs", "method", "sources", "legal
 export type NavKey = (typeof NAV)[number] | "method" | "sources" | "legal" | "search" | "api" | "proofs";
 export const PATHS: Record<NavKey, string> = {
   home: "", market: "marche/", companies: "compagnies/", compare: "comparateur/", analysis: "analyse/", benchmark: "benchmark/", agents: "agents/", regulation: "reglementation/", stock: "bourse/", rates: "taux/",
-  news: "veille/", updates: "nouveautes/", dashboards: "tableaux-de-bord/", pins: "mon-tableau/", assistant: "assistant/", builder: "graphiques/", sql: "sql/", simulator: "simulateur/", report: "rapport-mensuel/", presentation: "presentation/", control: "salle-de-controle/", story: "recit/", galaxy: "galaxie/", time: "temps/", learn: "apprendre/", vintage: "millesimes/", morocco: "maroc/", method: "methodologie/", sources: "sources/", legal: "mentions-legales/", search: "recherche/", api: "donnees-ouvertes/", proofs: "preuves/",
+  news: "veille/", updates: "nouveautes/", dashboards: "tableaux-de-bord/", pins: "mon-tableau/", assistant: "assistant/", builder: "graphiques/", sql: "sql/", simulator: "simulateur/", report: "rapport-mensuel/", presentation: "presentation/", control: "salle-de-controle/", story: "recit/", galaxy: "galaxie/", time: "temps/", graph: "graphe/", learn: "apprendre/", vintage: "millesimes/", morocco: "maroc/", method: "methodologie/", sources: "sources/", legal: "mentions-legales/", search: "recherche/", api: "donnees-ouvertes/", proofs: "preuves/",
 };
 
 /** Texte sans accents ni casse, pour une recherche tolérante (« astree » trouve « ASTRÉE »). */
