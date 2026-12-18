@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Languages, LayoutGrid, Search } from "lucide-react";
+import { ChevronDown, Languages, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BrandMark } from "./brand";
 import { CommandPalette, type PaletteCompany } from "./command-palette";
@@ -60,7 +60,7 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
             <span aria-hidden className="text-[10px] font-semibold uppercase leading-[13px] tracking-[0.2em] text-ink-2 rtl:tracking-normal sm:text-[11px]">{d.siteCountry}</span>
           </span>
         </Link>
-        <nav aria-label={d.menu} className="ms-5 hidden items-center gap-0.5 xl:flex">
+        <nav aria-label={d.menu} className="ms-3 hidden items-center gap-0.5 xl:flex">
           {NAV_BAR.map((k) => link(k, false, NAV_WIDE_ONLY.includes(k) ? "hidden 2xl:inline-block" : undefined))}
           <MegaMenu label={d.navGroups.all} active={[...NAV_MORE, ...NAV_WIDE_ONLY].some(isActive)} key={pathname}>
             {NAV_GROUPS.map((g) => (
@@ -138,9 +138,9 @@ function MegaMenu({ label, active, children }: { label: string; active: boolean;
   return (
     <div ref={ref}>
       <button type="button" aria-expanded={open} aria-controls="menu-plus" onClick={() => setOpen((v) => !v)} data-testid="nav-more"
-        className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm transition-colors cursor-pointer",
+        className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm transition-colors cursor-pointer",
           active || open ? "bg-accent-soft font-medium text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink")}>
-        <LayoutGrid size={14} aria-hidden />{label}<ChevronDown size={14} aria-hidden className={cn("transition-transform", open && "rotate-180")} />
+        {label}<ChevronDown size={14} aria-hidden className={cn("transition-transform", open && "rotate-180")} />
       </button>
       {open && (
         <div id="menu-plus" data-testid="mega-menu"
