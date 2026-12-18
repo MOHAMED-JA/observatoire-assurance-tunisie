@@ -15,6 +15,8 @@ from typing import Any
 
 from oat import (
     acaps,
+    algerie_cna,
+    algerie_societes,
     annexes,
     config,
     etats_financiers,
@@ -1648,6 +1650,34 @@ class PeriodicCollector(Collector):
         log.info("ACAPS %s %d : %d valeur(s), %d série(s) non lue(s)", kind, annee, len(rows), len(problems))
         return n
 
+    def algerie(self, cache_dir: Path | None = None) -> SourceOutcome:
+        """Marché algérien (CNA) : la page des notes de conjoncture et la page « Analyse du marché » sont relues ; les
+        fichiers de référence ne sont refaits (toutes les notes, ou toutes les éditions du rapport annuel) que si un
+        document nouveau y paraît. Le PIB de l'ONS, aux éditions fixées dans le code, n'est pas relu ici."""
+        sid = "cna_algerie"
+
+        def job(_run_id: int) -> tuple[int, int, str | None]:
+            notes = algerie_cna.t4_notes(self._fetch(sid, algerie_cna.CNA_NOTES, conditional=False).text())
+            if not notes:
+                raise StructureChanged(sid, "aucune note du 4e trimestre sur la page des notes de conjoncture")
+            eds = algerie_societes.editions(self._fetch(sid, algerie_societes.ANALYSE, conditional=False).text())
+            if not eds:
+                raise StructureChanged(sid, "aucune édition de « L'assurance algérienne en chiffres » listée")
+            added = 0
+            if algerie_cna.a_relire(notes, algerie_cna.load()):
+                ref = algerie_cna.refresh(self.client, cache_dir=cache_dir)
+                added += len(ref["valeurs"])
+                self.alerts.add("info", sid, f"notes de conjoncture relues : exercices {min(ref['valeurs'])} "
+                                             f"à {max(ref['valeurs'])}")
+            if algerie_societes.a_relire(eds, algerie_societes.load()):
+                soc = algerie_societes.refresh(self.client, cache_dir=cache_dir)
+                added += len(soc["exercices"])
+                self.alerts.add("info", sid, f"« L'assurance algérienne en chiffres » relu : {len(soc['exercices'])} "
+                                             f"exercice(s) gardé(s), {len(soc['ecartes'])} section(s) écartée(s)")
+            return added, 0, None
+
+        return self._run(sid, job)
+
     def run_daily(self) -> list[SourceOutcome]:
         super().run_daily()
         self.bourse()
@@ -1663,6 +1693,8 @@ class PeriodicCollector(Collector):
         self.rapports_texte()
         self.secteur()
         self.maroc()
+        if date.today().weekday() == 3:  # Algérie (CNA) : une note par trimestre, un rapport par an ; le jeudi
+            self.algerie()
         if date.today().weekday() == 0:  # textes réglementaires : une fois par semaine (le lundi)
             self.reglementation(max_docs=25)
         else:  # loi de finances de l'année suivante : cherchée chaque jour sur le site du ministère des Finances

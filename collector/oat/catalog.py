@@ -61,6 +61,13 @@ SOURCES: list[SourceDef] = [
               "contrôle somme = total, pénétration, densité lue sur le graphique et recoupée avec le texte, Takaful "
               "gardé si vie + non-vie = total, micro-assurance) et rapport sectoriel annuel (tableau 2 : primes par "
               "entreprise, gardé si la somme égale le total). Montants en dirhams, jamais convertis."),
+    SourceDef("cna_algerie", "CNA (Algérie) : marché algérien des assurances, pour la comparaison à trois pays",
+              "https://cna.dz/notes-de-conjoncture/", "pdf", "trimestrielle",
+              "Notes de conjoncture du 4e trimestre (tableau 1 : production du marché, sommes contrôlées ; production "
+              "des dommages par branche ; sinistres réglés) et rapport annuel « L'assurance algérienne en chiffres » "
+              "(production par société, gardée si chaque part recalculée retrouve la part publiée à 0,1 point). "
+              "Listes relues chaque jeudi ; documents relus seulement si un nouveau paraît. Montants en dinars "
+              "algériens, jamais convertis."),
     SourceDef("cga_agents", "CGA : rapport annuel, distribution géographique des agents d'assurance",
               "https://www.cga.gov.tn/index.php?id=96&L=0", "pdf", "annuelle",
               "Annexe du rapport annuel : agents de chaque société par gouvernorat, d'après le plus récent rapport "

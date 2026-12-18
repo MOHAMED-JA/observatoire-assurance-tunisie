@@ -1197,7 +1197,10 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   les années). Un exercice publié dans deux notes prend la valeur de la plus récente (révisée).
 - **Stockage** : fichier de référence `data/reference/algerie_cna.json` (note, adresse et page de chaque exercice),
   relu à chaque export.
-- **Mise à jour** : une note T4 par an ; `python -m oat.cli algerie` (10 s entre deux téléchargements).
+- **Mise à jour** : une note T4 par an. La collecte automatique (source `cna_algerie`) relit chaque jeudi la
+  page des notes de conjoncture et ne retélécharge les notes que si une note T4 plus récente paraît ou si l'adresse
+  de la note du dernier exercice change (note révisée) ; à la main : `python -m oat.cli algerie` (10 s entre deux
+  téléchargements).
 - **Usage** : `maroc.json` → bloc `algerie`. Le site calcule l'indice base 100 des primes (première année commune avec
   la Tunisie et le Maroc), l'évolution annuelle, et les parts des assurances de personnes, des acceptations et du
   Takaful, et la pénétration (total / PIB de l'ONS, ci-dessous) ; la structure par branche en % des affaires directes
@@ -1233,7 +1236,9 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   « GAM » est repris tel que publié (les éditions 2023 et 2024 précisent qu'il comprend GAM Takaful).
 - **Stockage** : `data/reference/algerie_societes.json` (édition, adresse, pages des productions et du graphique, part
   publiée de chaque société ; sections écartées et motif), contrôlé de nouveau à chaque export.
-- **Mise à jour** : `python -m oat.cli algerie` (une édition par an).
+- **Mise à jour** : une édition par an. La collecte automatique (source `cna_algerie`) relit chaque jeudi la page
+  « Analyse du marché » et ne relit les éditions que si une adresse nouvelle ou changée y paraît ; à la main :
+  `python -m oat.cli algerie`.
 - **Usage** : `maroc.json` → `algerie_societes` ; carte « Algérie : parts de marché des sociétés » de la page Tunisie
   et Maroc.
 

@@ -290,3 +290,14 @@ def test_branches_et_sinistres_rattaches_a_l_exercice(tmp_path):
     p.write_text(json.dumps(ref), "utf-8")
     with pytest.raises(ValueError, match="branches"):
         load(p)
+
+
+def test_a_relire_note_nouvelle_ou_revisee() -> None:
+    from oat.algerie_cna import a_relire
+    # DEMO-TEST
+    ref = {"valeurs": {"2024": {"url": "https://cna.dz/NC-T4-2024.pdf"}, "2025": {"url": "https://cna.dz/NC-T4-2025.pdf"}}}
+    assert a_relire({2024: "https://cna.dz/NC-T4-2024.pdf", 2025: "https://cna.dz/NC-T4-2025.pdf"}, ref) is False
+    assert a_relire({2026: "https://cna.dz/NC-T4-2026.pdf"}, ref) is True
+    assert a_relire({2025: "https://cna.dz/NC-T4-2025-1.pdf"}, ref) is True
+    assert a_relire({}, ref) is False
+    assert a_relire({2025: "u"}, None) is True

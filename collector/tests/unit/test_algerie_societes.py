@@ -114,3 +114,13 @@ def test_load_controle(tmp_path) -> None:
     p.write_text(json.dumps(autre), "utf-8")
     with pytest.raises(ValueError, match="source CNA"):
         load(p)
+
+
+def test_a_relire_edition_nouvelle_ou_changee() -> None:
+    from oat.algerie_societes import a_relire
+    ref = _ref()  # DEMO-TEST : 2022 lu, 2024 écarté
+    assert a_relire({2022: "https://cna.dz/x.pdf", 2024: "https://cna.dz/x.pdf"}, ref) is False
+    assert a_relire({2022: "https://cna.dz/x.pdf", 2025: "https://cna.dz/y.pdf"}, ref) is True
+    assert a_relire({2022: "https://cna.dz/autre.pdf"}, ref) is True
+    assert a_relire({}, ref) is False
+    assert a_relire({2022: "u"}, None) is True

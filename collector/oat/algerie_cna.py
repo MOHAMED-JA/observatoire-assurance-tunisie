@@ -409,6 +409,18 @@ def _old_note(content: bytes) -> tuple[Exercice, Exercice]:
         return prev_ex, cur_ex
 
 
+def a_relire(notes: dict[int, str], ref: dict[str, Any] | None) -> bool:
+    """Vrai si la page des notes de conjoncture montre une note du 4e trimestre que le fichier de référence n'a pas
+    lue : exercice plus récent, ou nouvelle version (autre adresse) de la note du dernier exercice."""
+    if not notes:
+        return False
+    if not ref or not ref.get("valeurs"):
+        return True
+    dernier = max(int(y) for y in ref["valeurs"])
+    recente = max(notes)
+    return recente > dernier or (recente == dernier and notes[recente] != ref["valeurs"][str(dernier)]["url"])
+
+
 def refresh(client: PoliteClient, path: Path = REFERENCE_PATH, cache_dir: Path | None = None,
             depuis: int = ANCIENNES) -> dict[str, Any]:
     notes_page = client.fetch(CNA_NOTES).text()

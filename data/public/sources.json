@@ -1609,6 +1609,19 @@
   ]
  },
  {
+  "id": "cna_algerie",
+  "nom": "CNA (Algérie) : marché algérien des assurances, pour la comparaison à trois pays",
+  "url": "https://cna.dz/notes-de-conjoncture/",
+  "frequence": "trimestrielle",
+  "statut": "inconnu",
+  "couleur": "gris",
+  "derniere_verification": null,
+  "dernier_succes": null,
+  "derniere_publication": null,
+  "message": null,
+  "historique": []
+ },
+ {
   "id": "finances_lois",
   "nom": "Ministère des Finances : lois de finances",
   "url": "https://www.finances.gov.tn/fr/loi_finance",

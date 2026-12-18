@@ -235,6 +235,18 @@ def parse_edition(content: bytes) -> tuple[dict[str, Section], dict[str, str]]:
     return ok, rejet
 
 
+def a_relire(eds: dict[int, str], ref: dict[str, Any] | None) -> bool:
+    """Vrai si la page « Analyse du marché » liste une édition que le fichier de référence n'a ni lue ni écartée,
+    ou une autre adresse pour une édition déjà vue."""
+    if not eds:
+        return False
+    if not ref:
+        return True
+    vues = {int(a): ex["url"] for a, ex in ref["exercices"].items()}
+    vues.update({e["annee"]: e["url"] for e in ref["ecartes"]})
+    return any(vues.get(a) != u for a, u in eds.items())
+
+
 def refresh(client: PoliteClient, path: Path = REFERENCE_PATH, cache_dir: Path | None = None) -> dict[str, Any]:
     eds = editions(client.fetch(ANALYSE).text())
     if not eds:
