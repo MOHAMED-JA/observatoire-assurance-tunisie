@@ -559,6 +559,14 @@
   "segments_non_traduits": 130,
   "segments": 711
  },
+ "textes/loi-2024-48-art3.ar.json": {
+  "fichier": "traductions/loi-2024-48-art3.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-18T11:41:33Z",
+  "segments_non_traduits": 26,
+  "segments": 633
+ },
  "textes/loi-2025-17-art1.fr.json": {
   "fichier": "traductions/loi-2025-17-art1.fr-ar.json",
   "langue": "ar",
@@ -647,6 +655,14 @@
   "segments_non_traduits": 4,
   "segments": 155
  },
+ "textes/note-commune-1-loi-2020-46.fr.json": {
+  "fichier": "traductions/note-commune-1-loi-2020-46.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-18T11:31:32Z",
+  "segments_non_traduits": 9,
+  "segments": 68
+ },
  "textes/note-commune-10-loi-2007-70.fr.json": {
   "fichier": "traductions/note-commune-10-loi-2007-70.fr-ar.json",
   "langue": "ar",
@@ -654,6 +670,14 @@
   "genere_le": "2026-12-11T15:07:25Z",
   "segments_non_traduits": 10,
   "segments": 68
+ },
+ "textes/note-commune-16-loi-2016-78.fr.json": {
+  "fichier": "traductions/note-commune-16-loi-2016-78.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-18T11:32:32Z",
+  "segments_non_traduits": 2,
+  "segments": 84
  },
  "textes/note-commune-16-loi-2017-66.fr.json": {
   "fichier": "traductions/note-commune-16-loi-2017-66.fr-ar.json",
@@ -686,6 +710,46 @@
   "genere_le": "2026-12-11T15:09:45Z",
   "segments_non_traduits": 5,
   "segments": 81
+ },
+ "textes/note-commune-2024-3.ar.json": {
+  "fichier": "traductions/note-commune-2024-3.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-18T11:32:13Z",
+  "segments_non_traduits": 0,
+  "segments": 45
+ },
+ "textes/note-commune-2024-4.ar.json": {
+  "fichier": "traductions/note-commune-2024-4.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-18T11:29:39Z",
+  "segments_non_traduits": 0,
+  "segments": 25
+ },
+ "textes/note-commune-2024-5.ar.json": {
+  "fichier": "traductions/note-commune-2024-5.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-18T11:31:02Z",
+  "segments_non_traduits": 0,
+  "segments": 34
+ },
+ "textes/note-commune-2024-6.ar.json": {
+  "fichier": "traductions/note-commune-2024-6.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-18T11:29:58Z",
+  "segments_non_traduits": 0,
+  "segments": 33
+ },
+ "textes/note-commune-2024-9.ar.json": {
+  "fichier": "traductions/note-commune-2024-9.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-18T11:30:33Z",
+  "segments_non_traduits": 0,
+  "segments": 36
  },
  "textes/note-commune-23-loi-2003-80.fr.json": {
   "fichier": "traductions/note-commune-23-loi-2003-80.fr-ar.json",
@@ -742,6 +806,14 @@
   "genere_le": "2026-12-11T15:00:43Z",
   "segments_non_traduits": 2,
   "segments": 22
+ },
+ "textes/note-commune-8-loi-2019-78.fr.json": {
+  "fichier": "traductions/note-commune-8-loi-2019-78.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-18T11:34:39Z",
+  "segments_non_traduits": 5,
+  "segments": 146
  },
  "textes/note-commune-9-loi-2024-48.fr.json": {
   "fichier": "traductions/note-commune-9-loi-2024-48.fr-ar.json",
@@ -871,6 +943,14 @@
   "segments_non_traduits": 1,
   "segments": 125
  },
+ "textes/note-commune-numero-22-avantages-fiscaux-relatifs--02bafa.fr.json": {
+  "fichier": "traductions/note-commune-numero-22-avantages-fiscaux-relatifs--02bafa.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-18T11:33:51Z",
+  "segments_non_traduits": 10,
+  "segments": 121
+ },
  "textes/note-de-precision-sur-la-mise-en-oeuvre-des-mesure-1496b4.fr.json": {
   "fichier": "traductions/note-de-precision-sur-la-mise-en-oeuvre-des-mesure-1496b4.fr-ar.json",
   "langue": "ar",
@@ -979,8 +1059,8 @@
   "fichier": "traductions/reglement-2025-3-art1.ar-fr.json",
   "langue": "fr",
   "modele": "Helsinki-NLP/opus-mt-ar-fr",
-  "genere_le": "2026-12-11T15:07:37Z",
-  "segments_non_traduits": 0,
+  "genere_le": "2026-12-18T11:30:18Z",
+  "segments_non_traduits": 2,
   "segments": 51
  },
  "textes/resume-executif-de-la-mise-a-jour-de-levaluation-n-db966e.ar.json": {
