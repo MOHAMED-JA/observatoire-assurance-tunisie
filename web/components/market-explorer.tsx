@@ -132,7 +132,7 @@ export function MarketExplorer({ locale, market, names }: { locale: Locale; mark
           <ChartTable summary={d.showTable} caption={t(d.market.shares, { y: shareYear })} exportLabel={d.exportLabel} filename={`parts-de-marche-${shareYear}`}
             columns={[{ label: d.company }, { label: `${d.bases.primes_nettes_marche} (${d.unitMDT})`, numeric: true }, { label: `${d.share} (%)`, numeric: true }]}
             rows={shares.map((r) => [{ raw: label(r.id), text: label(r.id) }, { raw: r.mdt, text: n1(r.mdt) }, { raw: r.valeur, text: n1(r.valeur, 2) }])} />
-          <p className="mt-3 text-xs text-ink-2">{market.concentration.methode}</p>
+          <p className="mt-3 text-xs text-ink-2" lang="fr">{market.concentration.methode}</p>
           <SourceLink locale={locale} sourceId="cga_stats" url={market.concentration.url_document} collected={market.concentration.date_collecte} calculated />
         </Card>
       </div>

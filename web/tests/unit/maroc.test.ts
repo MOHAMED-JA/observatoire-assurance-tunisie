@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cagr, compareAlgerie, compareFinance, compareMaroc, compareSinistres, dzMotif, dzSocietes, dzStructure, indexPair, maStructure, type Maroc } from "@/lib/maroc";
+import { cagr, compareAlgerie, compareFinance, compareMaroc, compareSinistres, dzKpi, dzMotif, dzSocietes, dzStructure, indexPair, maStructure, type Maroc } from "@/lib/maroc";
 import type { Market } from "@/lib/types";
 import { load } from "./load";
 
@@ -204,4 +204,19 @@ describe("comparaison Tunisie-Maroc", () => {
     const motif = ciar && dzMotif(ciar.motif);
     expect(motif?.kind).toBe("incompatible");
   });
+  it("Algérie, indicateurs de tête : exercice aligné, sinon le plus récent avant", () => {
+    // DEMO-TEST
+    const row = (annee: number, total: number, extra = {}) => ({ annee, dommages: total * 0.8, personnes: total * 0.1, marche_direct: total * 0.9,
+      acceptations: total * 0.1, total, note: annee + 1, url: "u", page: 4, revise: true, ...extra });
+    const m = { algerie: { source: "", unite: "DA", methode: "", verifie_le: "",
+      annees: [row(2020, 100, { penetration: 0.6 }), row(2021, 110, { penetration: 0.62, takaful: 1.1 }), row(2022, 121)] } } as unknown as Maroc;
+    const k = dzKpi(m, 2022, 2020, 2022)!;
+    expect(k.pen).toEqual({ valeur: 0.62, annee: 2021 });
+    expect(k.personnes).toEqual({ valeur: 11.1, annee: 2022 });
+    expect(k.takaful).toEqual({ valeur: 1, annee: 2021 });
+    expect(k.growth).toBe(10);
+    expect(dzKpi(m, 2019)!.pen).toBeNull();
+    expect(dzKpi({} as Maroc, 2022)).toBeNull();
+  });
+
 });

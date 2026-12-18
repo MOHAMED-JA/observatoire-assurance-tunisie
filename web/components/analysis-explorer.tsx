@@ -187,7 +187,7 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
                     <li key={k} className="flex items-start justify-between gap-3 rounded-lg bg-surface-2 px-3 py-2">
                       <span className="min-w-0">
                         <span className="block text-sm font-medium">{tr(POSTE_PLAIN[k], locale) || (locale === "ar" ? p.ar : p.fr)}</span>
-                        <span className="block text-xs text-ink-2">{locale === "ar" ? p.ar : p.fr} · {p.definition}</span>
+                        <span className="block text-xs text-ink-2">{locale === "ar" ? p.ar : p.fr} · <span lang="fr">{p.definition}</span></span>
                       </span>
                       <span className="shrink-0 text-end">
                         <span className="block text-sm tabular whitespace-nowrap">

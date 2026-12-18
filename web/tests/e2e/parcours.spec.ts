@@ -1497,11 +1497,10 @@ test("accessibilité : contraste élevé et texte simplifié, mémorisés", asyn
   expect(errors).toEqual([]);
 });
 
-test("Tunisie et Maroc : chiffres de l'ACAPS repris tels quels, sources et documents", async ({ page }) => {
+test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, sources et documents", async ({ page }) => {
   const errors = collectErrors(page);
   const maroc = load<{ series: Record<string, { valeurs: Record<string, number> }>; concentration: Record<string, { hhi: number }>; documents: unknown[] }>("maroc.json");
   await page.goto("/fr/maroc/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tunisie et Maroc");
   if (!maroc.series.penetration) {
     await expect(page.getByTestId("maroc-empty")).toBeVisible();
     return;
@@ -1509,6 +1508,8 @@ test("Tunisie et Maroc : chiffres de l'ACAPS repris tels quels, sources et docum
   const last = Object.keys(maroc.series.penetration.valeurs).sort().at(-1)!;
   await expect(page.getByTestId("maroc-kpi-pen").locator("dd").nth(1)).toHaveAttribute("data-value", String(maroc.series.penetration.valeurs[last]));
   for (const id of ["penetration", "vie", "primes", "takaful", "structure", "concentration"]) await expect(page.getByTestId(`maroc-${id}`)).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tunisie, Maroc et Algérie");
+  await expect(page.getByTestId("maroc-kpi-pen").locator("dt")).toHaveText(["Tunisie", "Maroc", "Algérie"]);
   const [cy, conc] = Object.entries(maroc.concentration).at(-1)!;
   await expect(page.getByTestId("maroc-concentration")).toContainText(cy);
   await expect(page.getByTestId("maroc-hhi-ma")).toHaveText(new Intl.NumberFormat("fr-FR").format(conc.hhi));
@@ -1580,7 +1581,7 @@ test("Tunisie et Maroc : chiffres de l'ACAPS repris tels quels, sources et docum
   }
   await axe(page);
   await page.goto("/ar/maroc/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("تونس والمغرب");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("تونس والمغرب والجزائر");
   await axe(page);
   expect(errors).toEqual([]);
 });

@@ -12,7 +12,7 @@ import { fmtNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getMarocDict } from "@/lib/i18n-maroc";
 import { fill } from "@/lib/i18n-plus";
-import { compareAlgerie, compareFinance, compareMaroc, compareSinistres, DZ_BRANCHES, dzMotif, dzSocietes, GROUPS, STRUCT4, type Maroc, type Pair } from "@/lib/maroc";
+import { compareAlgerie, compareFinance, compareMaroc, compareSinistres, DZ_BRANCHES, dzKpi, dzMotif, dzSocietes, GROUPS, STRUCT4, type Maroc, type Pair } from "@/lib/maroc";
 import type { Sector } from "@/lib/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -92,12 +92,21 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
     return (<><PageTitle locale={locale} title={t.title} intro={t.intro} /><p className="text-sm text-ink-2" data-testid="maroc-empty">{t.empty}</p></>);
   }
   const y = c.last;
-  const both = (label: string, tn: number | null, ma: number | null, testId: string, dg = 1) => (
+  const dk = dzKpi(maroc, y, c.growth?.from, c.growth?.to);
+  const cell = (pays: string, v: number | null, dg: number, annee?: number) => (
+    <div className="min-w-0">
+      <dt className="text-xs text-ink-2">{pays}</dt>
+      <dd className="tabular font-display text-[1.35rem] leading-none" data-value={v ?? "na"}>{pct(v, dg)}{v !== null && <span className="ms-0.5 text-sm text-ink-2">%</span>}</dd>
+      {annee !== undefined && annee !== y && <dd className="mt-1 text-[0.7rem] text-ink-2" title={fill(t.kpiDzYear, { y: annee })}>({annee})</dd>}
+    </div>
+  );
+  const three = (label: string, tn: number | null, ma: number | null, dzc: { valeur: number; annee: number } | null | undefined, testId: string, dg = 1, dzMark = "") => (
     <div className="rounded-2xl border border-line bg-surface p-5 shadow-panel" data-testid={testId}>
       <p className="text-sm text-ink-2">{label}</p>
-      <dl className="mt-3 grid grid-cols-2 gap-3">
-        <div><dt className="text-xs text-ink-2">{t.tn}</dt><dd className="tabular font-display text-[1.6rem] leading-none" data-value={tn ?? "na"}>{pct(tn, dg)}{tn !== null && <span className="ms-0.5 text-sm text-ink-2">%</span>}</dd></div>
-        <div><dt className="text-xs text-ink-2">{t.ma}</dt><dd className="tabular font-display text-[1.6rem] leading-none" data-value={ma ?? "na"}>{pct(ma, dg)}{ma !== null && <span className="ms-0.5 text-sm text-ink-2">%</span>}</dd></div>
+      <dl className="mt-3 grid grid-cols-3 gap-2">
+        {cell(t.tn, tn, dg)}
+        {cell(t.ma, ma, dg)}
+        {cell(t.kpiDz + dzMark, dzc?.valeur ?? null, dg, dzc?.annee)}
       </dl>
     </div>
   );
@@ -107,12 +116,14 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
     <>
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-testid="maroc-kpis">
-        {both(fill(t.kpiPen, { y }), c.kpi.penTn, c.kpi.penMa, "maroc-kpi-pen", 2)}
-        {both(fill(t.kpiVie, { y }), c.kpi.vieTn, c.kpi.vieMa, "maroc-kpi-vie")}
-        {both(fill(t.kpiTak, { y }), c.kpi.takTn, c.kpi.takMa, "maroc-kpi-tak", 2)}
-        {c.growth && <div title={t.kpiGrowthNote}>{both(fill(t.kpiGrowth, { from: c.growth.from, to: c.growth.to }), c.growth.tn, c.growth.ma, "maroc-kpi-growth")}</div>}
+        {three(fill(t.kpiPen, { y }), c.kpi.penTn, c.kpi.penMa, dk?.pen, "maroc-kpi-pen", 2)}
+        {three(fill(t.kpiVie, { y }), c.kpi.vieTn, c.kpi.vieMa, dk?.personnes, "maroc-kpi-vie", 1, "*")}
+        {three(fill(t.kpiTak, { y }), c.kpi.takTn, c.kpi.takMa, dk?.takaful, "maroc-kpi-tak", 2)}
+        {c.growth && <div title={t.kpiGrowthNote}>{three(fill(t.kpiGrowth, { from: c.growth.from, to: c.growth.to }), c.growth.tn, c.growth.ma,
+          dk?.growth == null ? null : { valeur: dk.growth, annee: y }, "maroc-kpi-growth")}</div>}
       </div>
-      {c.growth && <p className="mt-2 text-xs text-ink-2">{t.kpiGrowthNote}</p>}
+      <p className="mt-2 text-xs text-ink-2" data-testid="maroc-kpi-notes">{c.growth && <>{t.kpiGrowthNote} </>}{dk?.personnes && <>* {t.kpiDzPers}</>}
+        {dk && [dk.pen, dk.personnes, dk.takaful].some((x) => x && x.annee !== y) && <> {t.kpiDzOld}</>}</p>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <PairChart locale={locale} id="penetration" title={t.penTitle} sub={t.penSub} data={c.penetration} unit="%" digits={2} sector={sector} maroc={maroc} code="penetration" />

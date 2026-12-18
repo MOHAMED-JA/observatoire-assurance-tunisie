@@ -1,16 +1,20 @@
-// Textes de la page « Tunisie et Maroc » (comparaison avec le marché marocain, d'après l'ACAPS).
+// Textes de la page « Tunisie, Maroc et Algérie » (comparaison avec les marchés marocain, ACAPS, et algérien, CNA).
 import type { Locale } from "./format";
 
 const fr = {
-  title: "Tunisie et Maroc",
-  intro: "Le marché tunisien face au marché marocain, d'après les chiffres publiés par la FTUSA et par l'ACAPS, l'autorité marocaine de contrôle des assurances. Seules des grandeurs sans monnaie sont comparées : taux, parts, indices, concentration.",
+  title: "Tunisie, Maroc et Algérie",
+  intro: "Le marché tunisien face aux marchés marocain et algérien, d'après les chiffres publiés par la FTUSA et le CGA, par l'ACAPS, l'autorité marocaine de contrôle des assurances, et par le CNA, le Conseil National des Assurances algérien. Seules des grandeurs sans monnaie sont comparées : taux, parts, indices, concentration.",
   tn: "Tunisie",
   ma: "Maroc",
   kpiPen: "Taux de pénétration {y}",
   kpiVie: "Part de l'assurance vie {y}",
   kpiTak: "Part du Takaful {y}",
   kpiGrowth: "Croissance annuelle moyenne des primes {from}-{to}",
-  kpiGrowthNote: "En monnaie locale courante (dinar, dirham), inflation comprise.",
+  kpiGrowthNote: "En monnaie locale courante (dinar tunisien, dirham, dinar algérien), inflation comprise.",
+  kpiDz: "Algérie",
+  kpiDzYear: "Algérie : exercice {y}, le plus récent publié.",
+  kpiDzOld: "Une année entre parenthèses : dernier exercice algérien disponible.",
+  kpiDzPers: "Algérie : assurances de personnes (vie, décès, accidents, maladie, assistance), le CNA ne publiant pas la vie seule.",
   penTitle: "Taux de pénétration",
   penSub: "Primes émises rapportées au PIB, en %. Les deux autorités publient ce taux ; il est repris tel quel.",
   vieTitle: "Part de l'assurance vie dans les affaires directes",
@@ -78,7 +82,7 @@ const fr = {
   unread: "Séries non lues : {m}",
   empty: "Les publications de l'ACAPS n'ont pas encore été lues : comparaison non disponible.",
   dz: {
-    title: "Et l'Algérie ?",
+    title: "Algérie : le marché et les comparaisons à trois",
     intro: "Le marché algérien d'après le Conseil National des Assurances (CNA), qui publie chaque trimestre une note de conjoncture. Le tableau 1 de la note du quatrième trimestre donne le chiffre d'affaires de l'exercice entier ; il est lu ici depuis l'exercice 2013. Les montants restent en dinars algériens (DA).",
     name: "Algérie",
     kpiTotal: "Chiffre d'affaires {y}",
@@ -140,15 +144,19 @@ const fr = {
 type Dict = typeof fr;
 
 const ar: Dict = {
-  title: "تونس والمغرب",
-  intro: "السوق التونسية مقارنة بالسوق المغربية، وفق الأرقام التي تنشرها الجامعة التونسية لشركات التأمين وهيئة مراقبة التأمينات والاحتياط الاجتماعي بالمغرب. لا تُقارن إلا مقادير بلا عملة: نسب وحصص ومؤشرات وتركّز.",
+  title: "تونس والمغرب والجزائر",
+  intro: "السوق التونسية مقارنة بالسوقين المغربية والجزائرية، وفق الأرقام التي تنشرها الجامعة التونسية لشركات التأمين والهيئة العامة للتأمين، وهيئة مراقبة التأمينات والاحتياط الاجتماعي بالمغرب، والمجلس الوطني للتأمينات بالجزائر. لا تُقارن إلا مقادير بلا عملة: نسب وحصص ومؤشرات وتركّز.",
   tn: "تونس",
   ma: "المغرب",
   kpiPen: "نسبة الاختراق {y}",
   kpiVie: "حصة التأمين على الحياة {y}",
   kpiTak: "حصة التكافل {y}",
   kpiGrowth: "متوسط النمو السنوي للأقساط {from}-{to}",
-  kpiGrowthNote: "بالعملة المحلية الجارية (الدينار، الدرهم)، مع احتساب التضخم.",
+  kpiGrowthNote: "بالعملة المحلية الجارية (الدينار التونسي، الدرهم، الدينار الجزائري)، مع احتساب التضخم.",
+  kpiDz: "الجزائر",
+  kpiDzYear: "الجزائر: سنة {y}، آخر سنة منشورة.",
+  kpiDzOld: "السنة بين قوسين: آخر سنة جزائرية متاحة.",
+  kpiDzPers: "الجزائر: تأمينات الأشخاص (الحياة، الوفاة، الحوادث، المرض، المساعدة)، إذ لا ينشر المجلس الوطني للتأمينات الحياة وحدها.",
   penTitle: "نسبة الاختراق",
   penSub: "الأقساط الصادرة منسوبة إلى الناتج المحلي الإجمالي، بالنسبة المائوية. تنشر الهيئتان هذه النسبة وتُنقل كما هي.",
   vieTitle: "حصة التأمين على الحياة في العمليات المباشرة",
@@ -216,7 +224,7 @@ const ar: Dict = {
   unread: "سلاسل غير مقروءة: {m}",
   empty: "لم تُقرأ منشورات الهيئة المغربية بعد: المقارنة غير متوفرة.",
   dz: {
-    title: "وماذا عن الجزائر؟",
+    title: "الجزائر: السوق والمقارنات الثلاثية",
     intro: "السوق الجزائرية وفق المجلس الوطني للتأمينات الذي ينشر كل ثلاثية مذكرة ظرفية. يعطي الجدول 1 من مذكرة الثلاثية الرابعة رقم أعمال السنة كاملة؛ وهو مقروء هنا منذ السنة المالية 2013. تبقى المبالغ بالدينار الجزائري.",
     name: "الجزائر",
     kpiTotal: "رقم الأعمال {y}",

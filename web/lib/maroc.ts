@@ -283,6 +283,26 @@ export function compareMaroc(sector: Sector | undefined, m: Maroc) {
 
 /** Algérie (CNA) : évolution comparée des primes (indice base 100 la première année commune aux trois pays), parts
  *  (assurances de personnes, acceptations, Takaful), tableau des montants en milliards de DA. Aucune conversion de devise. */
+/** Indicateurs de tête pour l'Algérie, alignés sur l'exercice `y` des deux autres pays : la valeur de `y` si le CNA
+ * (et l'ONS pour la pénétration) la donne, sinon la plus récente disponible, avec son exercice. */
+export interface DzKpiCell { valeur: number; annee: number }
+export function dzKpi(m: Maroc, y: number, from?: number, to?: number) {
+  const dz = [...(m.algerie?.annees ?? [])].sort((a, b) => a.annee - b.annee);
+  if (dz.length === 0) return null;
+  const pick = (f: (r: AlgerieAnnee) => number | null): DzKpiCell | null => {
+    const ok = dz.filter((r) => f(r) !== null);
+    const r = ok.find((x) => x.annee === y) ?? ok.filter((x) => x.annee < y).at(-1) ?? null;
+    return r ? { valeur: f(r)!, annee: r.annee } : null;
+  };
+  const total: ByYear = new Map(dz.map((r) => [r.annee, r.total]));
+  return {
+    pen: pick((r) => r.penetration ?? null),
+    personnes: pick((r) => round((r.personnes / r.marche_direct) * 100, 1)),
+    takaful: pick((r) => (r.takaful === undefined ? null : round((r.takaful / r.total) * 100, 2))),
+    growth: from !== undefined && to !== undefined ? cagr(total, from, to) : null,
+  };
+}
+
 export function compareAlgerie(sector: Sector | undefined, m: Maroc) {
   const dz = m.algerie?.annees ?? [];
   if (dz.length === 0) return null;
