@@ -279,3 +279,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 :root[data-cosmos="1"]:not([data-contrast="high"]) main h1 {
   background: linear-gradient(100deg, #ffffff 0%, #c9d8ff 55%, #9fb9ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
+
+/* Bandeau défilant de la Salle de contrôle (deux copies de la liste, la seconde prend le relais) */
+@keyframes cr-marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes cr-marquee-rtl { from { transform: translateX(0); } to { transform: translateX(100%); } }

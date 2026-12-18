@@ -1,0 +1,46 @@
+// Textes de la « Salle de contrôle », en français et en arabe.
+import type { Locale } from "./format";
+
+const fr = {
+  title: "Salle de contrôle",
+  intro: "Un écran mural pour suivre le secteur : les indicateurs défilent, le bandeau annonce les dernières publications et les alertes signalent ce qui vient de changer. Passez en plein écran sur un téléviseur ou un grand moniteur.",
+  full: "Plein écran",
+  exitFull: "Quitter le plein écran",
+  pause: "Mettre en pause le défilement",
+  play: "Reprendre le défilement",
+  tunis: "Heure de Tunis",
+  live: "Données publiées",
+  page: "Écran {i} sur {n}",
+  kpis: "Indicateurs",
+  ticker: "Dernières publications",
+  alerts: "Alertes",
+  vs: "précédent : {v}",
+  rateChange: "{l} : {a} → {b} depuis le {d}",
+  revisions: "{n} valeurs révisées par {c} sociétés (dernière révision le {d})",
+  freshOk: "Collecte à jour : dernière réussite le {d}",
+  freshLate: "Collecte en retard : dernière réussite le {d}, il y a {h} heures",
+  noAlert: "Aucun changement récent des taux mensuels ou du taux directeur.",
+  note: "Une alerte n'est qu'un constat sur les fichiers publiés (taux directeur ou taux mensuel modifié depuis moins de 45 jours, valeurs révisées, collecte en retard de plus de 36 heures), sans interprétation.",
+};
+const ar: typeof fr = {
+  title: "غرفة المراقبة",
+  intro: "شاشة حائطية لمتابعة القطاع: تتعاقب المؤشرات، ويعلن الشريط عن آخر المنشورات، وتنبّه الإشارات إلى ما تغيّر للتوّ. انتقل إلى ملء الشاشة على تلفاز أو شاشة كبيرة.",
+  full: "ملء الشاشة",
+  exitFull: "الخروج من ملء الشاشة",
+  pause: "إيقاف التمرير",
+  play: "استئناف التمرير",
+  tunis: "توقيت تونس",
+  live: "معطيات منشورة",
+  page: "الشاشة {i} من {n}",
+  kpis: "المؤشرات",
+  ticker: "آخر المنشورات",
+  alerts: "تنبيهات",
+  vs: "السابق: {v}",
+  rateChange: "{l}: {a} ← {b} منذ {d}",
+  revisions: "{n} قيمة راجعتها {c} شركات (آخر مراجعة في {d})",
+  freshOk: "الجمع محيّن: آخر نجاح في {d}",
+  freshLate: "الجمع متأخر: آخر نجاح في {d}، منذ {h} ساعة",
+  noAlert: "لا يوجد تغيير حديث في النسب الشهرية أو النسبة المديرية.",
+  note: "التنبيه مجرد ملاحظة على الملفات المنشورة (نسبة مديرية أو شهرية عُدّلت منذ أقل من 45 يوما، قيم مراجعة، جمع متأخر بأكثر من 36 ساعة) دون تأويل.",
+};
+export const getSalleDict = (locale: Locale) => (locale === "ar" ? ar : fr);

@@ -225,6 +225,13 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   lentement, deux nébuleuses et des cartes à halo lumineux. Le contenu reste opaque ; tous les textes dépassent 7:1 de
   contraste. Le choix est mémorisé sur l'appareil ; les étoiles s'immobilisent si l'appareil demande moins de mouvement
   et disparaissent en contraste élevé. Les graphiques gardent la palette validée du mode sombre.
+- **Salle de contrôle** (`/salle-de-controle/`, FR/AR) : un écran mural en plein écran (bouton, API Fullscreen) avec
+  l'heure de Tunis, les indicateurs qui changent toutes les 9 secondes, quatre à la fois (primes et indemnisations du
+  marché CGA, pénétration FTUSA, HHI calculé, taux directeur, TMM, inflation, change, taux du jour), chacun avec sa
+  valeur précédente et sa source ; un bandeau défilant des dernières publications (sociétés au CMF, rapports du secteur) ;
+  des alertes qui ne sont que des constats : taux directeur ou taux mensuel modifié depuis moins de 45 jours, valeurs
+  révisées par les sociétés, collecte en retard de plus de 36 heures. Le défilement se met en pause (bouton, survol,
+  clavier) et le bandeau reste immobile si l'appareil demande moins de mouvement.
 
 - **SQL dans le navigateur** (`/sql/`) : DuckDB-WASM (MIT) servi par le site lui-même, tables `valeurs`,
   `mesures`, `entites`, `taux` ; résultat téléchargeable en CSV ou en Parquet (écrit en JavaScript, sans serveur).

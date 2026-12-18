@@ -519,7 +519,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(25);
+  await expect(menu.getByRole("link")).toHaveCount(26);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Réseau d'agents par gouvernorat");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -541,7 +541,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(25 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(26 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -1573,6 +1573,31 @@ test("machine à remonter le temps : un curseur pour toutes les courbes, textes 
   await axe(page);
   await page.goto("/ar/temps/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("آلة السفر عبر الزمن");
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("salle de contrôle : indicateurs qui défilent, alertes, bandeau, plein écran, arabe", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/salle-de-controle/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Salle de contrôle");
+  const room = page.getByTestId("control-room");
+  await expect(room.getByTestId("cr-kpi-primes_nettes_marche")).toBeVisible();
+  await expect(page.getByTestId("cr-clock")).toHaveText(/^\d{2}:\d{2}:\d{2}$/);
+  await expect(page.getByTestId("cr-page")).toHaveText(/^Écran 1 sur \d+$/);
+  await room.getByRole("button", { name: /^Écran 2 sur/ }).click();
+  await expect(page.getByTestId("cr-page")).toHaveText(/^Écran 2 sur/);
+  await page.getByTestId("cr-pause").click();
+  await expect(page.getByTestId("cr-pause")).toHaveAccessibleName("Reprendre le défilement");
+  await expect(page.getByTestId("cr-fresh")).toContainText(/Collecte (à jour|en retard)/);
+  await expect(page.getByTestId("cr-ticker").locator("ul").first().getByRole("link")).not.toHaveCount(0);
+  await page.getByTestId("cr-full").click();
+  await expect.poll(() => page.evaluate(() => document.fullscreenElement?.getAttribute("data-testid") ?? null)).toBe("control-room");
+  await page.getByTestId("cr-full").click();
+  await expect.poll(() => page.evaluate(() => document.fullscreenElement)).toBeNull();
+  await axe(page);
+  await page.goto("/ar/salle-de-controle/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("غرفة المراقبة");
   await axe(page);
   expect(errors).toEqual([]);
 });
