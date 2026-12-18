@@ -865,7 +865,14 @@
     "note": 2015,
     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2015_T4.pdf",
     "page": 1,
-    "revise": true
+    "revise": true,
+    "pib_md": 19253800.0,
+    "pib_source": {
+     "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+     "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+     "page": 12
+    },
+    "penetration": 0.66
    },
    {
     "annee": 2015,
@@ -877,7 +884,14 @@
     "note": 2016,
     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2016_T4-1.pdf",
     "page": 2,
-    "revise": true
+    "revise": true,
+    "pib_md": 18879000.0,
+    "pib_source": {
+     "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+     "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+     "page": 12
+    },
+    "penetration": 0.69
    },
    {
     "annee": 2016,
@@ -889,7 +903,14 @@
     "note": 2017,
     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2017_T4-1.pdf",
     "page": 3,
-    "revise": true
+    "revise": true,
+    "pib_md": 19783300.0,
+    "pib_source": {
+     "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+     "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+     "page": 12
+    },
+    "penetration": 0.67
    },
    {
     "annee": 2017,
@@ -901,7 +922,14 @@
     "note": 2018,
     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2018_T4-1.pdf",
     "page": 3,
-    "revise": true
+    "revise": true,
+    "pib_md": 21071700.0,
+    "pib_source": {
+     "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+     "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+     "page": 12
+    },
+    "penetration": 0.66
    },
    {
     "annee": 2018,
@@ -913,7 +941,14 @@
     "note": 2019,
     "url": "https://cna.dz/wp-content/uploads/2021/05/NC_2019_T4.pdf",
     "page": 5,
-    "revise": true
+    "revise": true,
+    "pib_md": 22683800.0,
+    "pib_source": {
+     "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+     "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+     "page": 12
+    },
+    "penetration": 0.63
    },
    {
     "annee": 2019,
@@ -925,7 +960,14 @@
     "note": 2020,
     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2020_T4.pdf",
     "page": 4,
-    "revise": true
+    "revise": true,
+    "pib_md": 23090100.0,
+    "pib_source": {
+     "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+     "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+     "page": 12
+    },
+    "penetration": 0.66
    },
    {
     "annee": 2020,
@@ -937,7 +979,14 @@
     "note": 2021,
     "url": "https://cna.dz/wp-content/uploads/2022/03/NC_2021_T4.pdf",
     "page": 4,
-    "revise": true
+    "revise": true,
+    "pib_md": 20902100.0,
+    "pib_source": {
+     "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+     "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+     "page": 12
+    },
+    "penetration": 0.69
    },
    {
     "annee": 2021,
@@ -950,7 +999,14 @@
     "note": 2022,
     "url": "https://cna.dz/wp-content/uploads/2023/03/NC-T4-2022.pdf",
     "page": 4,
-    "revise": true
+    "revise": true,
+    "pib_md": 25153206.0,
+    "pib_source": {
+     "edition": "Comptes économiques de 2021 à 2024",
+     "url": "https://www.ons.dz/IMG/pdf/comptes_econoniques__2021_2024.pdf",
+     "page": 18
+    },
+    "penetration": 0.61
    },
    {
     "annee": 2022,
@@ -964,7 +1020,14 @@
     "note": 2023,
     "url": "https://cna.dz/wp-content/uploads/2024/03/NC-T4-2023.pdf",
     "page": 4,
-    "revise": true
+    "revise": true,
+    "pib_md": 32031460.0,
+    "pib_source": {
+     "edition": "Comptes économiques de 2021 à 2024",
+     "url": "https://www.ons.dz/IMG/pdf/comptes_econoniques__2021_2024.pdf",
+     "page": 18
+    },
+    "penetration": 0.51
    },
    {
     "annee": 2023,
@@ -978,7 +1041,14 @@
     "note": 2024,
     "url": "https://cna.dz/wp-content/uploads/2025/04/NC-T4-2024.pdf",
     "page": 4,
-    "revise": true
+    "revise": true,
+    "pib_md": 33678708.0,
+    "pib_source": {
+     "edition": "Comptes économiques de 2021 à 2024",
+     "url": "https://www.ons.dz/IMG/pdf/comptes_econoniques__2021_2024.pdf",
+     "page": 18
+    },
+    "penetration": 0.52
    },
    {
     "annee": 2024,
@@ -992,7 +1062,14 @@
     "note": 2025,
     "url": "https://cna.dz/wp-content/uploads/2026/03/NC-T4-2025-1.pdf",
     "page": 6,
-    "revise": true
+    "revise": true,
+    "pib_md": 36103525.0,
+    "pib_source": {
+     "edition": "Comptes économiques de 2021 à 2024",
+     "url": "https://www.ons.dz/IMG/pdf/comptes_econoniques__2021_2024.pdf",
+     "page": 18
+    },
+    "penetration": 0.51
    },
    {
     "annee": 2025,
@@ -1008,6 +1085,7 @@
     "page": 6,
     "revise": false
    }
-  ]
+  ],
+  "pib_source": "Office National des Statistiques (Algérie), comptes économiques, base 2001"
  }
 }

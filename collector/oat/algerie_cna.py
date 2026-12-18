@@ -217,14 +217,25 @@ def load(path: Path = REFERENCE_PATH) -> dict[str, Any] | None:
     return ref
 
 
-def public(ref: dict[str, Any] | None) -> dict[str, Any] | None:
-    """Bloc « algerie » de maroc.json : montants en DA (entiers), note et page d'origine de chaque exercice."""
+def public(ref: dict[str, Any] | None, pib: dict[str, Any] | None = None) -> dict[str, Any] | None:
+    """Bloc « algerie » de maroc.json : montants en DA (entiers), note et page d'origine de chaque exercice ; avec le
+    PIB de l'ONS (fichier pib_ons.json), PIB en millions de DA, sa source, et pénétration = total / PIB en %."""
     if not ref:
         return None
-    return {
-        "source": ref["source"], "unite": ref["unite"], "methode": ref["methode"], "verifie_le": ref["verifie_le"],
-        "annees": [{"annee": int(y), **{k: int(Decimal(x)) for k, x in v["valeurs_da"].items()},
-                    "note": v["note"], "url": v["url"], "page": v["page"],
-                    "revise": v["statut"].startswith("révisé")}
-                   for y, v in ref["valeurs"].items()],
-    }
+    pibs = (pib or {}).get("valeurs", {})
+    annees = []
+    for y, v in ref["valeurs"].items():
+        row: dict[str, Any] = {"annee": int(y), **{k: int(Decimal(x)) for k, x in v["valeurs_da"].items()},
+                               "note": v["note"], "url": v["url"], "page": v["page"],
+                               "revise": v["statut"].startswith("révisé")}
+        if y in pibs:
+            md = Decimal(pibs[y]["valeur_md"])
+            row["pib_md"] = float(md)
+            row["pib_source"] = {"edition": pibs[y]["edition"], "url": pibs[y]["url"], "page": pibs[y]["page"]}
+            row["penetration"] = float(round(Decimal(row["total"]) / (md * 1_000_000) * 100, 2))
+        annees.append(row)
+    out: dict[str, Any] = {"source": ref["source"], "unite": ref["unite"], "methode": ref["methode"],
+                           "verifie_le": ref["verifie_le"], "annees": annees}
+    if pib:
+        out["pib_source"] = pib["source"]
+    return out

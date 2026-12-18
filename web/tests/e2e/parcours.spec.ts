@@ -1529,6 +1529,14 @@ test("Tunisie et Maroc : chiffres de l'ACAPS repris tels quels, sources et docum
     const mds = Math.round(r.total / 1e8) / 10;
     await expect(page.getByTestId("algerie-kpi-total").locator("[data-value]")).toHaveAttribute("data-value", String(mds));
     await expect(page.getByTestId("algerie-indice")).toBeVisible();
+    const pen = [...dz.annees].reverse().find((x) => (x as { penetration?: number }).penetration !== undefined) as { annee: number; penetration: number } | undefined;
+    if (pen) {
+      await expect(page.getByTestId("algerie-kpi-pen").locator("[data-value]")).toHaveAttribute("data-value", String(pen.penetration));
+      // une source par publication de l'ONS utilisée (série base 2001, puis comptes 2021-2024)
+      const ons = page.getByTestId("algerie-penetration").getByRole("link", { name: /ONS/ });
+      await expect(ons).toHaveCount(2);
+      for (const l of await ons.all()) await expect(l).toHaveAttribute("href", /^https:\/\/www\.ons\.dz\/.*#page=\d+$/);
+    }
     await expect(page.getByTestId("algerie-tableau").locator("tbody tr")).toHaveCount(dz.annees.length);
     await expect(page.getByTestId(`algerie-${r.annee}`).getByRole("link")).toHaveAttribute("href", `${r.url}#page=${r.page}`);
     await expect(page.getByTestId(`algerie-${r.annee}`)).toContainText(new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(mds));

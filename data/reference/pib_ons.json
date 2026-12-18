@@ -1,0 +1,152 @@
+{
+ "source": "Office National des Statistiques (Algérie), comptes économiques, base 2001",
+ "unite": "millions de DA, prix courants",
+ "methode": "PIB base 2001 du tableau « Évolution du PIB (en valeurs courantes) suivant les deux bases » (2001-2022, en milliards de DA) puis ligne « Produit Intérieur Brut » du tableau « Produit Intérieur Brut et ses emplois » des comptes 2021-2024 (en millions de DA). La publication la plus récente l'emporte.",
+ "verifie_le": "2026-12-18",
+ "valeurs": {
+  "2001": {
+   "valeur_md": "4587600",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2002": {
+   "valeur_md": "4901700",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2003": {
+   "valeur_md": "5687200",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2004": {
+   "valeur_md": "6623400",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2005": {
+   "valeur_md": "7844000",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2006": {
+   "valeur_md": "8941700",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2007": {
+   "valeur_md": "9873000",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2008": {
+   "valeur_md": "11649700",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2009": {
+   "valeur_md": "10920200",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2010": {
+   "valeur_md": "13224700",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2011": {
+   "valeur_md": "15924700",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2012": {
+   "valeur_md": "17611800",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2013": {
+   "valeur_md": "18231000",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2014": {
+   "valeur_md": "19253800",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2015": {
+   "valeur_md": "18879000",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2016": {
+   "valeur_md": "19783300",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2017": {
+   "valeur_md": "21071700",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2018": {
+   "valeur_md": "22683800",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2019": {
+   "valeur_md": "23090100",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2020": {
+   "valeur_md": "20902100",
+   "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+   "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+   "page": 12
+  },
+  "2021": {
+   "valeur_md": "25153206",
+   "edition": "Comptes économiques de 2021 à 2024",
+   "url": "https://www.ons.dz/IMG/pdf/comptes_econoniques__2021_2024.pdf",
+   "page": 18
+  },
+  "2022": {
+   "valeur_md": "32031460",
+   "edition": "Comptes économiques de 2021 à 2024",
+   "url": "https://www.ons.dz/IMG/pdf/comptes_econoniques__2021_2024.pdf",
+   "page": 18
+  },
+  "2023": {
+   "valeur_md": "33678708",
+   "edition": "Comptes économiques de 2021 à 2024",
+   "url": "https://www.ons.dz/IMG/pdf/comptes_econoniques__2021_2024.pdf",
+   "page": 18
+  },
+  "2024": {
+   "valeur_md": "36103525",
+   "edition": "Comptes économiques de 2021 à 2024",
+   "url": "https://www.ons.dz/IMG/pdf/comptes_econoniques__2021_2024.pdf",
+   "page": 18
+  }
+ }
+}

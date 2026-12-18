@@ -1181,5 +1181,20 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
 - **Mise à jour** : une note T4 par an ; `python -m oat.cli algerie` (10 s entre deux téléchargements).
 - **Usage** : `maroc.json` → bloc `algerie`. Le site calcule l'indice base 100 des primes (première année commune avec
   la Tunisie et le Maroc), l'évolution annuelle, et les parts des assurances de personnes, des acceptations et du
-  Takaful. Pas de taux de pénétration (PIB algérien non lu) ; aucune conversion de devise.
+  Takaful, et la pénétration (total / PIB de l'ONS, ci-dessous). Aucune conversion de devise.
+
+## PIB nominal de l'Algérie (ONS, comptes économiques)
+
+- **Source** : Office National des Statistiques (www.ons.dz), comptes économiques en base 2001 :
+  « Les comptes économiques, base 2001 » (tableau « Évolution du PIB (en valeurs courantes) suivant les deux bases de
+  2001 à 2022 », ligne « PIB base 2001 », en milliards de DA, page 12) et « Les comptes économiques de 2021 à 2024 »
+  (tableau « Produit Intérieur Brut et ses emplois », en millions de DA, page 18). La publication la plus récente
+  l'emporte (2021 et 2022 révisés). 2025 : pas encore publié.
+- **Accès** : le site de l'ONS n'envoie pas son certificat intermédiaire. Le certificat public « Sectigo Public Server
+  Authentication CA DV R36 » (téléchargé sur crt.sectigo.com, adresse indiquée dans le certificat du site) est fourni
+  au client (`collector/oat/certs/`) ; la chaîne reste vérifiée jusqu'à la racine du système, jamais désactivée.
+- **Stockage** : `data/reference/pib_ons.json` (publication, adresse et page de chaque valeur), relu à chaque export.
+- **Mise à jour** : `python -m oat.cli algerie` (une publication par an).
+- **Usage** : `maroc.json` → `algerie.annees[].pib_md`, `pib_source` et `penetration` (total du CNA / PIB, en %,
+  calculé par l'observatoire).
 

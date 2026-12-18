@@ -17,6 +17,14 @@ describe("comparaison Tunisie-Maroc", () => {
     expect(c.rows[0]).toMatchObject({ annee: 2019, totalMds: 100, croissance: null, personnes: 11.1, acceptations: 10, takaful: null });
     expect(c.rows[2]).toMatchObject({ croissance: 10, takaful: 1, revise: false });
     expect(c.growth).toEqual({ from: 2019, to: 2021, dz: 10 });
+    expect(c.penetration.last).toBeNull();
+    // DEMO-TEST : pénétration calculée par le collecteur, alignée sur les taux publiés des deux autres pays
+    const withPen = { ...m, series: { ...m.series, penetration: { unite: "%", valeurs: { "2021": 3.9 }, non_controles: [] } },
+      algerie: { ...m.algerie!, annees: m.algerie!.annees.map((r) => r.annee === 2021 ? { ...r, pib_md: 20000, penetration: 0.61, pib_source: { edition: "e", url: "https://www.ons.dz/x.pdf", page: 18 } } : r) } } as Maroc;
+    const sectorPen = { ...(sector as object), penetration: [{ annee: 2021, valeur: "2.5" }] } as never;
+    const cp = compareAlgerie(sectorPen, withPen)!;
+    expect(cp.penetration).toMatchObject({ years: [2021], dz: [0.61], tn: [2.5], ma: [3.9], last: { annee: 2021, valeur: 0.61, pib_md: 20000 } });
+    expect(cp.rows[2]).toMatchObject({ penetration: 0.61, pibMds: 20 });
     expect(compareAlgerie(sector, { ...m, algerie: null })).toBeNull();
   });
 
@@ -28,6 +36,7 @@ describe("comparaison Tunisie-Maroc", () => {
       expect(Math.abs(r.total - r.marche_direct - r.acceptations - (r.re_takaful ?? 0))).toBeLessThanOrEqual(5);
       expect(r.note === r.annee || r.note === r.annee + 1).toBe(true);
       expect(r.url.startsWith("https://cna.dz/")).toBe(true);
+      if (r.pib_md !== undefined) expect(r.penetration).toBeCloseTo((r.total / (r.pib_md * 1e6)) * 100, 2);
     }
     const c = compareAlgerie(load<Market>("market.json").secteur, m)!;
     expect(c.rows.at(-1)!.totalMds).toBe(Math.round(m.algerie.annees.at(-1)!.total / 1e8) / 10);

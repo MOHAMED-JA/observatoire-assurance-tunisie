@@ -111,7 +111,9 @@ lu dans le tableau 1 des notes de conjoncture du quatrième trimestre du Conseil
 Chaque exercice garde la note et la page d'où il vient ; un exercice repris révisé par la note suivante prend la valeur
 révisée. Les sommes sont contrôlées à la lecture (marché direct = dommages + personnes + Takaful ; total = direct +
 acceptations + Ré-Takaful). Montants en dinars algériens, jamais convertis : la comparaison avec la Tunisie et le Maroc
-se fait par un indice base 100. Mise à jour annuelle : `python -m oat.cli algerie`. L'Égypte et la Côte d'Ivoire ne
+se fait par un indice base 100 et par le taux de pénétration (chiffre d'affaires du CNA / PIB nominal de
+l'Office National des Statistiques, base 2001, 2014-2024 ; calculé par l'observatoire, à côté des taux publiés par la
+FTUSA et l'ACAPS). Mise à jour annuelle : `python -m oat.cli algerie` (CNA puis ONS). L'Égypte et la Côte d'Ivoire ne
 sont pas intégrées (sites officiels inaccessibles d'ici, ou chiffre récent seulement dans la presse).
 
 ## Données à une date (18/12/2026)

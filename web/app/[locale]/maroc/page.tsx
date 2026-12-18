@@ -253,14 +253,31 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
               </div>
             );
             return (
-              <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {tile(fill(t.dz.kpiTotal, { y: last.annee }), pct(last.totalMds), t.dz.mds, "algerie-kpi-total", last.totalMds)}
+                {dz.penetration.last && tile(fill(t.dz.kpiPen, { y: dz.penetration.last.annee }), pct(dz.penetration.last.valeur, 2), "%", "algerie-kpi-pen", dz.penetration.last.valeur)}
                 {tile(fill(t.dz.kpiGrowth, { from: dz.growth.from, to: dz.growth.to }), pct(dz.growth.dz), "%", "algerie-kpi-croissance", dz.growth.dz)}
                 {tile(fill(t.dz.kpiPers, { y: last.annee }), pct(last.personnes), "%", "algerie-kpi-personnes", last.personnes)}
               </div>
             );
           })()}
           <div className="mt-6 grid grid-cols-1 gap-6">
+            {dz.penetration.last && (
+              <Card data-testid="algerie-penetration">
+                <CardHeader><div><CardTitle>{t.dz.penTitle}</CardTitle><CardDescription>{t.dz.penSub}</CardDescription></div></CardHeader>
+                <Chart kind="line" locale={locale} categories={dz.penetration.years.map(String)} unit="%" digits={2} ariaLabel={t.dz.penTitle}
+                  series={[{ name: t.tn, data: dz.penetration.tn, slot: 0 }, { name: t.ma, data: dz.penetration.ma, slot: 1 }, { name: t.dz.name, data: dz.penetration.dz, slot: 2 }]} />
+                <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.penNote}</p>
+                <ChartTable summary={d.showTable} caption={t.dz.penTitle} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-penetration"
+                  columns={[{ label: d.year }, { label: `${t.tn} (%)`, numeric: true }, { label: `${t.ma} (%)`, numeric: true }, { label: `${t.dz.name} (%)`, numeric: true }]}
+                  rows={dz.penetration.years.map((yr, i) => [{ raw: yr, text: String(yr) }, ...[dz.penetration.tn, dz.penetration.ma, dz.penetration.dz].map((s) => ({ raw: s[i] ?? null, text: pct(s[i], 2) }))])} />
+                <Sources locale={locale} sector={sector} maroc={maroc} code="penetration" />
+                <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(dz.rows.at(-1)!.url, dz.rows.at(-1)!.page)} page={dz.rows.at(-1)!.page} />
+                {[...new Map(dz.rows.filter((r) => r.pibSource).map((r) => [r.pibSource!.url, r.pibSource!])).values()].map((src) => (
+                  <SourceNote key={src.url} locale={locale} sourceId="ons_algerie" url={pageUrl(src.url, src.page)} page={src.page} />
+                ))}
+              </Card>
+            )}
             {dz.index.base !== null && (
               <Card data-testid="algerie-indice">
                 <CardHeader><div><CardTitle>{fill(t.dz.indexTitle, { y: dz.index.base })}</CardTitle><CardDescription>{fill(t.dz.indexSub, { y: dz.index.base })}</CardDescription></div></CardHeader>
@@ -280,7 +297,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                   <thead>
                     <tr className="border-b border-line text-ink-2">
                       <th className="py-2 text-start font-normal">{t.dz.cols.annee}</th>
-                      {(["total", "croissance", "personnes", "acceptations", "takaful"] as const).map((k) => <th key={k} className="py-2 ps-3 text-end font-normal">{t.dz.cols[k]}</th>)}
+                      {(["total", "croissance", "pib", "pen", "personnes", "acceptations", "takaful"] as const).map((k) => <th key={k} className="py-2 ps-3 text-end font-normal">{t.dz.cols[k]}</th>)}
                       <th className="py-2 ps-3 text-start font-normal">{t.dz.cols.source}</th>
                     </tr>
                   </thead>
@@ -290,6 +307,8 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                         <th className="py-2 text-start font-normal">{r.annee}</th>
                         <td className="whitespace-nowrap ps-3 text-end" data-value={r.totalMds}>{pct(r.totalMds)}</td>
                         <td className="whitespace-nowrap ps-3 text-end">{r.croissance === null ? t.na : pct(r.croissance)}</td>
+                        <td className="whitespace-nowrap ps-3 text-end">{r.pibMds === null ? t.na : pct(r.pibMds)}</td>
+                        <td className="whitespace-nowrap ps-3 text-end" data-testid={`algerie-pen-${r.annee}`}>{r.penetration === null ? t.na : pct(r.penetration, 2)}</td>
                         <td className="whitespace-nowrap ps-3 text-end">{pct(r.personnes)}</td>
                         <td className="whitespace-nowrap ps-3 text-end">{pct(r.acceptations)}</td>
                         <td className="whitespace-nowrap ps-3 text-end">{r.takaful === null ? t.na : pct(r.takaful, 2)}</td>

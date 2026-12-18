@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
     ma.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
     pi = sub.add_parser("pib", help="PIB nominal de l'INS (comptes de la Nation, base 2015) : fichier de référence")
     pi.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
-    al = sub.add_parser("algerie", help="marché algérien (CNA, notes de conjoncture T4) : fichier de référence")
+    al = sub.add_parser("algerie", help="marché algérien (CNA) et PIB (ONS) : fichiers de référence")
     al.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
     sub.add_parser("logos", help="sites officiels (liste de la CGA) et logos des sociétés")
     sub.add_parser("carte", help="régénérer le fond de carte des gouvernorats (web/lib/tunisia-map.json)")
@@ -62,14 +62,21 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{y} {v['valeur_md']} MD ({v['statut']}) — {v['edition']}, page {v['page']}")
         return 0
     if args.cmd == "algerie":  # fichier de référence, n'utilise pas la base
+        from oat import pib_ons
         from oat.algerie_cna import refresh as refresh_dz
+        cache = Path(args.cache_dir) if args.cache_dir else None
         client = PoliteClient()
+        ons = pib_ons.client()  # site de l'ONS : certificat intermédiaire fourni
         try:
-            ref = refresh_dz(client, cache_dir=Path(args.cache_dir) if args.cache_dir else None)
+            ref = refresh_dz(client, cache_dir=cache)
+            pib = pib_ons.refresh(ons, cache_dir=cache)
         finally:
             client.close()
+            ons.close()
         for y, v in ref["valeurs"].items():
             print(f"{y} total {v['valeurs_da']['total']} DA — note T4 {v['note']}, page {v['page']}")
+        for y, v in pib["valeurs"].items():
+            print(f"{y} PIB {v['valeur_md']} MDA — {v['edition']}, page {v['page']}")
         return 0
     if args.cmd == "carte":  # n'utilise pas la base
         from oat.carte import write_map

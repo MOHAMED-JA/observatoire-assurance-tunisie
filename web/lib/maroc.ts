@@ -23,8 +23,10 @@ export interface Maroc {
 export interface AlgerieAnnee {
   annee: number; dommages: number; personnes: number; takaful?: number; marche_direct: number; acceptations: number;
   re_takaful?: number; total: number; note: number; url: string; page: number; revise: boolean;
+  /** PIB nominal de l'ONS (millions de DA) et pénétration calculée = total / PIB, en % */
+  pib_md?: number; pib_source?: { edition: string; url: string; page: number }; penetration?: number;
 }
-export interface Algerie { source: string; unite: string; methode: string; verifie_le: string; annees: AlgerieAnnee[] }
+export interface Algerie { source: string; unite: string; methode: string; verifie_le: string; annees: AlgerieAnnee[]; pib_source?: string }
 
 /** Sociétés takaful du tableau de la FTUSA (Al Baraka : ex-El Amana Takaful). */
 export const TN_TAKAFUL = ["ZITOUNA TAKAFUL", "AL BARAKA", "AT TAKAFULIA"];
@@ -246,11 +248,22 @@ export function compareAlgerie(sector: Sector | undefined, m: Maroc) {
       personnes: round((r.personnes / r.marche_direct) * 100, 1),
       acceptations: round(((r.acceptations + (r.re_takaful ?? 0)) / r.total) * 100, 1),
       takaful: r.takaful === undefined ? null : round((r.takaful / r.total) * 100, 2),
+      penetration: r.penetration ?? null,
+      pibMds: r.pib_md === undefined ? null : round(r.pib_md / 1000, 1),
+      pibSource: r.pib_source ?? null,
     };
   });
   const first = dz[0]!.annee;
   const last = dz.at(-1)!.annee;
+  // pénétration : FTUSA (Tunisie) et ACAPS (Maroc) citées ; Algérie calculée avec le PIB de l'ONS
+  const penDz = dz.filter((r) => r.penetration !== undefined);
+  const penTn = tnSerie(sector?.penetration);
+  const penMa = maSerie(m, "penetration");
+  const penLast = penDz.at(-1);
   return {
+    penetration: { years: penDz.map((r) => r.annee), dz: penDz.map((r) => r.penetration!),
+      tn: penDz.map((r) => penTn.get(r.annee) ?? null), ma: penDz.map((r) => penMa.get(r.annee) ?? null),
+      last: penLast ? { annee: penLast.annee, valeur: penLast.penetration!, pib_md: penLast.pib_md!, source: penLast.pib_source! } : null },
     index: { base, years, tn: idx(tn), ma: idx(ma), dz: idx(dzTotal) },
     rows,
     growth: { from: first, to: last, dz: cagr(dzTotal, first, last) },

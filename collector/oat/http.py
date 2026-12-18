@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import ssl
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -58,6 +59,9 @@ class PoliteClient:
     sleep: Callable[[float], None] = time.sleep
     clock: Callable[[], float] = time.monotonic
     transport: httpx.BaseTransport | None = None
+    # certificat intermédiaire public (PEM) qu'un site officiel omet d'envoyer : ajouté aux autorités du système,
+    # la chaîne reste vérifiée jusqu'à la racine (jamais de vérification désactivée)
+    extra_ca: str | None = None
     _last_hit: dict[str, float] = field(default_factory=dict)
     _client: httpx.Client | None = None
 
@@ -68,8 +72,14 @@ class PoliteClient:
                 timeout=self.timeout,
                 follow_redirects=True,
                 transport=self.transport,
+                verify=self._ssl_context() if self.extra_ca else True,
             )
         return self._client
+
+    def _ssl_context(self) -> ssl.SSLContext:
+        ctx = ssl.create_default_context()
+        ctx.load_verify_locations(cadata=self.extra_ca)
+        return ctx
 
     def close(self) -> None:
         if self._client is not None:
