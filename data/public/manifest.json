@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-18T07:43:16Z",
+ "genere_le": "2026-12-18T08:26:01Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -16,7 +16,7 @@
   {
    "nom": "analyse.json",
    "octets": 965300,
-   "sha256": "e7be8d393d75a57d33c49276f0cfcba710981c7eb4a593693efd9a9bca4494ff"
+   "sha256": "483cab67c8e07be408bbd8a82f4ac03091d348c780779eed8af118d18d03c40f"
   },
   {
    "nom": "benchmark.json",
@@ -35,8 +35,8 @@
   },
   {
    "nom": "lois_finances.json",
-   "octets": 326759,
-   "sha256": "819e03be729e12adaf6faafcb7fc7754e4d3e978dac517489946d06d26138ce3"
+   "octets": 510735,
+   "sha256": "d21ae00296d28a64f3f7327b4b6b54fb2b0801ac140411fbb16be0019516e7c1"
   },
   {
    "nom": "market.json",
@@ -51,7 +51,7 @@
   {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "586ddbdf3a284621470929f2e099d0975c3a23a21b094fb28266212072b7620a"
+   "sha256": "53a9ef572680673cbd1717301cc54849c800950a9819bfe05b5b9378a34ae562"
   },
   {
    "nom": "millesimes.json",
@@ -65,8 +65,8 @@
   },
   {
    "nom": "preuves.json",
-   "octets": 343965,
-   "sha256": "b96492bad0368f8bb0ea00a1a32032936e3c8cd1d7b281703d8f9c4f1258b80a"
+   "octets": 345650,
+   "sha256": "e2964dae766a1cfbf4d12036791f1834f948d09a053484cca8b6f02141e24a9a"
   },
   {
    "nom": "publications.json",
@@ -85,13 +85,13 @@
   },
   {
    "nom": "reglementation.json",
-   "octets": 300806,
-   "sha256": "795220a92612a8df9afd9603ec0a7bf7469431bfeb130098fb6a82d8da4e8722"
+   "octets": 310803,
+   "sha256": "7dcb132ed8292c57125d03ffc784e7983fd9b0855221a44b22415f2cdf95fc23"
   },
   {
    "nom": "sources.json",
-   "octets": 35351,
-   "sha256": "49506eae88e05efd11e81c94cbbd54b71577f060973c27155a18d514a4696556"
+   "octets": 35775,
+   "sha256": "d5f2b72b56e6d73a8f9014853ec6c280334f7e0c29933f7349c216238661eaef"
   }
  ]
 }

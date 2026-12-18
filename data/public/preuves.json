@@ -7807,6 +7807,55 @@
    "statut": "en_attente"
   },
   {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/05/مذكرة-عامة-عدد-09-1.pdf",
+   "sha256": "db0194030fdcb1124fbb75815daddffa1e90b2f1e3091ad71be2a8bfcf83a311",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/03/مذكرة-عامة-عدد-06.pdf",
+   "sha256": "04dc46e0f265e66d327e30abce09e879266bbfbb0bf5cc1435907fba95eadc07",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/02/مذكرة-عامة-عدد-5.pdf",
+   "sha256": "ec0825af37470a55db44ddfe3a9d3d5fc0922357543992f83f8f60dd0b1b3832",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/02/مذكرة-عامة-عدد-4-2.pdf",
+   "sha256": "b1689e49f2a73a51544b115bda35d79368972d252816d1d4bbf2e3b4196750ce",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/01/مذكرة-عامة-عدد-3-1.pdf",
+   "sha256": "0455dad2e57602506c2d55134c1d3c35b1e4f07beff96019f2d55a8575d947f6",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/01/مذكرة-عامة-عدد-2-5.pdf",
+   "sha256": null,
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2024/12/Loi2024_48Arabe.pdf",
+   "sha256": "044d4349d4ab83a315e052be070804ff87a9f3ef4e62c5810cd904b3fe1ff3c5",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
    "sha256": "87ef69844f9e9b1b599f252a92d00195514096a336e41ac56f343fcd58192e53",
    "archive": null,
@@ -7825,6 +7874,6 @@
   "archive": 95,
   "existant": 131,
   "echec": 38,
-  "en_attente": 853
+  "en_attente": 860
  }
 }
