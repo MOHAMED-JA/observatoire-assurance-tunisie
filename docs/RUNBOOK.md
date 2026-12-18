@@ -11,7 +11,7 @@ Version phase 2. Il sera complété en phase 5.
   3. contrôle les valeurs et met les suspectes en quarantaine ;
   4. enregistre les valeurs dans `data/oat.sqlite` ;
   5. exporte `data/public/*.json` et fait un commit.
-- Si quelque chose doit être traité, `data/alerts.md` est créé et le workflow ouvre (ou complète) un ticket GitHub portant le label `alerte-collecte`.
+- Si quelque chose doit être traité, `data/alerts.md` est créé et le workflow ouvre (ou complète) un ticket GitHub portant le label `alerte-collecte`. Après une collecte sans alerte (et sans échec du workflow), ce ticket est fermé automatiquement avec un commentaire ; le suivant s'ouvre à la prochaine alerte.
 
 ## Commandes utiles (en local)
 
