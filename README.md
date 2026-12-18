@@ -115,7 +115,9 @@ JavaScript survient. Ces règles ne dépendent pas des chiffres et restent valab
 L'en-tête et la barre d'onglets mobile, qui ne dépendent pas des données, sont en plus comparés au pixel près à des
 captures de référence (`web/tests/e2e/visuel.spec.ts-snapshots/`), avec les polices IBM Plex fournies
 avec le site pour que le rendu soit le même sur toutes les machines. Un test casse volontairement une page pour
-vérifier que le contrôle la repère. En cas d'échec, les captures sont jointes au rapport de la CI.
+vérifier que le contrôle la repère. En cas d'échec, les captures sont jointes au rapport de la CI et écrites
+dans son journal (base64). Les captures de référence sont celles produites par la CI elle-même : le lissage du texte
+varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de la CI qui fait foi.
 
 ## Fonctions ajoutées le 11/12/2026
 
