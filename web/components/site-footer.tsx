@@ -4,42 +4,69 @@ import { BrandMark } from "./brand";
 import type { Locale } from "@/lib/format";
 import { fmtDateTime } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
-import { NAV, PATHS } from "@/lib/nav";
+import { NAV_ABOUT, NAV_GROUPS, PATHS, type NavKey } from "@/lib/nav";
+import { NAV_ICONS } from "@/lib/nav-icons";
 import type { Meta } from "@/lib/types";
 
+/** Pied de page : présentation du site à gauche, puis les rubriques regroupées par thème (mêmes groupes que le grand
+ *  menu « Rubriques »), et une barre basse avec la dernière collecte réussie. */
 export function SiteFooter({ locale, meta }: { locale: Locale; meta: Meta }) {
   const d = getDict(locale);
-  const about = ["search", "api", "proofs", "method", "sources", "legal"] as const;
+  const [data, follow, tools, learn] = NAV_GROUPS;
+  const columns: { id: string; title: string; keys: readonly NavKey[] }[][] = [
+    [{ id: data.id, title: d.navGroups[data.id], keys: data.keys }],
+    [{ id: follow.id, title: d.navGroups[follow.id], keys: follow.keys }],
+    [{ id: tools.id, title: d.navGroups[tools.id], keys: tools.keys }, { id: learn.id, title: d.navGroups[learn.id], keys: learn.keys }],
+    [{ id: "about", title: d.ui.footerAbout, keys: NAV_ABOUT }],
+  ];
+  const last = fmtDateTime(meta.derniere_collecte_reussie, locale);
   return (
-    <footer className="no-print bg-night text-night-ink">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <BrandMark flagTitle={d.ui.flag} />
-            <span className="font-display text-[15px] font-medium tracking-tight">{d.site}</span>
+    <footer className="no-print relative bg-night text-night-ink">
+      {/* liseré dégradé en haut du pied de page */}
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+      <div className="mx-auto max-w-7xl px-4 pb-8 pt-12 2xl:max-w-[96rem]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,23rem)_1fr] lg:gap-14">
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <BrandMark flagTitle={d.ui.flag} />
+              <span className="font-display text-[15px] font-medium tracking-tight">{d.site}</span>
+            </div>
+            <p className="text-sm leading-6 text-night-ink-2">{d.disclaimer}</p>
+            <div className="pt-1"><AuthorCredit label={d.ui.author} linkLabel={d.ui.authorLink} /></div>
           </div>
-          <p className="max-w-md text-sm text-night-ink-2">{d.disclaimer}</p>
-          <p className="text-xs text-night-ink-2">
-            {d.lastUpdate} : {fmtDateTime(meta.derniere_collecte_reussie, locale) ?? d.na}
-          </p>
-          <div className="pt-3"><AuthorCredit label={d.ui.author} linkLabel={d.ui.authorLink} /></div>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+            {columns.map((col, i) => (
+              <div key={i} className="space-y-8">
+                {col.map((g) => (
+                  <nav key={g.id} aria-label={g.title}>
+                    <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white rtl:tracking-normal">{g.title}</p>
+                    <ul className="space-y-0.5">
+                      {g.keys.map((k) => {
+                        const Icon = NAV_ICONS[k];
+                        return (
+                          <li key={k}>
+                            <Link href={`/${locale}/${PATHS[k]}`}
+                              className="group -mx-2 flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-night-ink-2 transition-colors hover:bg-white/5 hover:text-white">
+                              <Icon size={14} aria-hidden className="shrink-0 opacity-60 transition-opacity group-hover:opacity-100" />
+                              <span>{d.nav[k]}</span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </nav>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
-        <nav aria-label={d.ui.footerExplore} className="text-sm">
-          <p className="mb-3 font-medium">{d.ui.footerExplore}</p>
-          <ul className="space-y-2 text-night-ink-2">
-            {NAV.filter((k) => k !== "home").map((k) => (
-              <li key={k}><Link href={`/${locale}/${PATHS[k]}`} className="hover:text-white hover:underline">{d.nav[k]}</Link></li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label={d.ui.footerAbout} className="text-sm">
-          <p className="mb-3 font-medium">{d.ui.footerAbout}</p>
-          <ul className="space-y-2 text-night-ink-2">
-            {about.map((k) => (
-              <li key={k}><Link href={`/${locale}/${PATHS[k]}`} className="hover:text-white hover:underline">{d.nav[k]}</Link></li>
-            ))}
-          </ul>
-        </nav>
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-night-ink-2 sm:flex-row sm:items-center sm:justify-between">
+          <p className="inline-flex items-center gap-2">
+            <span aria-hidden className={last ? "h-2 w-2 rounded-full bg-emerald-400" : "h-2 w-2 rounded-full bg-night-ink-2"} />
+            {d.lastUpdate} : {last ?? d.na}
+          </p>
+          <p>{d.site}</p>
+        </div>
       </div>
     </footer>
   );

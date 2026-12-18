@@ -6,6 +6,17 @@ export const NAV_BAR: readonly (typeof NAV)[number][] = NAV.filter((k) => !NAV_M
 /** Rubriques de la barre qui ne s'y affichent qu'à partir de 1536 px ; en dessous, elles passent dans « Plus »
  *  (la largeur des polices du système varie : Windows, macOS, Linux). */
 export const NAV_WIDE_ONLY: readonly (typeof NAV)[number][] = ["benchmark", "dashboards", "regulation"];
+/** Rubriques regroupées par thème (grand menu « Rubriques », feuille mobile et pied de page). Chaque rubrique
+ *  sauf l'accueil apparaît dans un seul groupe. */
+export const NAV_GROUPS = [
+  { id: "data", keys: ["market", "companies", "compare", "analysis", "benchmark", "agents", "stock", "rates", "morocco"] },
+  { id: "follow", keys: ["dashboards", "pins", "news", "updates", "regulation", "report"] },
+  { id: "tools", keys: ["assistant", "builder", "sql", "simulator", "presentation", "vintage"] },
+  { id: "learn", keys: ["story", "learn"] },
+] as const satisfies readonly { id: string; keys: readonly (typeof NAV)[number][] }[];
+export type NavGroupId = (typeof NAV_GROUPS)[number]["id"];
+/** Pages « à propos des données » (pied de page). */
+export const NAV_ABOUT = ["search", "api", "proofs", "method", "sources", "legal"] as const;
 export type NavKey = (typeof NAV)[number] | "method" | "sources" | "legal" | "search" | "api" | "proofs";
 export const PATHS: Record<NavKey, string> = {
   home: "", market: "marche/", companies: "compagnies/", compare: "comparateur/", analysis: "analyse/", benchmark: "benchmark/", agents: "agents/", regulation: "reglementation/", stock: "bourse/", rates: "taux/",

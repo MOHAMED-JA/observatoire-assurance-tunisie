@@ -85,7 +85,7 @@ et Excel (15 feuilles), thème sombre ou clair, français ou arabe. Mise à jour
 
 ## Apprendre l'assurance (18/12/2026)
 
-Rubrique « Apprendre l'assurance » (FR/AR, menu « Plus ») :
+Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Comprendre ») :
 - **Glossaire** de 29 termes (prime émise et acquise, S/P, ratio combiné, provisions techniques, ROE, réassurance,
   marge de solvabilité, takaful, HHI, pénétration…), avec recherche sans accents ni casse ou par sigle. Chaque terme
   donne sa formule, renvoie à la rubrique du site où il est utilisé et aux termes liés. Certains termes ont un
@@ -323,8 +323,11 @@ Chaque valeur exportée porte : source, URL du document, date de publication, da
 ## Interface (Human Interface Guidelines d'Apple)
 
 - **Téléphone et tablette** : barre d'onglets en bas (Accueil, Marché, Compagnies, Analyse, Plus) ; « Plus » ouvre une
-  feuille qui liste toutes les autres rubriques (Échap ou le bouton Fermer la referme).
-- **Grand écran** : barre de navigation en haut, sous-menu « Plus ».
+  feuille qui liste toutes les autres rubriques, regroupées par thème avec une courte description (Échap ou le
+  bouton Fermer la referme).
+- **Grand écran** : barre de navigation en haut et grand menu « Rubriques » : toutes les rubriques en quatre thèmes
+  (Marché et sociétés, Suivi et veille, Outils, Comprendre), chacune avec son icône et une courte description.
+- **Pied de page** : les mêmes thèmes en colonnes, plus « À propos des données », et la dernière collecte réussie.
 - **Apparence** : par défaut claire ou sombre selon le réglage du système ; le bouton « Apparence » de l'en-tête
   permet de choisir Automatique, Clair ou Sombre (choix mémorisé sur l'appareil).
 - **Matériau translucide** (flou) réservé à l'en-tête et à la barre d'onglets. Il devient opaque si l'utilisateur

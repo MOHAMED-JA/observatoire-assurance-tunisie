@@ -1,0 +1,13 @@
+import {
+  ArrowLeftRight, Bell, BookOpen, Braces, Building2, ChartCandlestick, ChartLine, ChartPie, ChartSpline, Database, FileText,
+  FlaskConical, Gauge, Globe2, GraduationCap, History, House, Library, MapPin, MessageCircle, Newspaper, Percent, Pin,
+  Presentation, Scale, ScrollText, Search, ShieldCheck, SlidersHorizontal, Target, type LucideIcon,
+} from "lucide-react";
+import type { NavKey } from "./nav";
+
+/** Icônes lucide (le web n'a pas accès aux SF Symbols) : un seul jeu, trait de même épaisseur. */
+export const NAV_ICONS: Record<NavKey, LucideIcon> = {
+  home: House, market: ChartPie, companies: Building2, compare: ArrowLeftRight, analysis: ChartLine, benchmark: Target, dashboards: Gauge, pins: Pin,
+  agents: MapPin, regulation: Scale, news: Newspaper, updates: Bell, assistant: MessageCircle, builder: ChartSpline, sql: Database, simulator: SlidersHorizontal, report: FileText, presentation: Presentation, story: BookOpen, learn: GraduationCap, vintage: History, morocco: Globe2, stock: ChartCandlestick, rates: Percent,
+  search: Search, api: Braces, proofs: ShieldCheck, method: FlaskConical, sources: Library, legal: ScrollText,
+};

@@ -484,6 +484,41 @@ for (const scheme of ["dark", "light"] as const) {
   });
 }
 
+test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thème, accessibilité, Échap, arabe", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 1280, "grand menu réservé au grand écran");
+  await page.goto("/fr/");
+  await page.getByTestId("nav-more").click();
+  const menu = page.getByTestId("mega-menu");
+  await expect(menu).toBeVisible();
+  for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
+    await expect(menu.getByRole("heading", { name: g })).toBeVisible();
+  // chaque rubrique sauf l'accueil, une seule fois, avec sa description
+  await expect(menu.getByRole("link")).toHaveCount(23);
+  await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Réseau d'agents par gouvernorat");
+  await axe(page);
+  await page.keyboard.press("Escape");
+  await expect(menu).toHaveCount(0);
+  await expect(page.getByTestId("nav-more")).toBeFocused();
+  await page.getByTestId("nav-more").click();
+  await menu.getByRole("link", { name: /Tunisie, Maroc et Algérie/ }).click();
+  await expect(page).toHaveURL(/\/fr\/maroc\/$/);
+  await expect(page.getByTestId("mega-menu")).toHaveCount(0);
+  await expect(page.getByTestId("nav-more")).toHaveClass(/text-accent/);
+  await page.goto("/ar/");
+  await page.getByTestId("nav-more").click();
+  await expect(page.getByTestId("mega-menu").getByRole("heading", { name: "السوق والشركات" })).toBeVisible();
+  await axe(page);
+});
+
+test("pied de page : rubriques regroupées par thème et pages sur les données", async ({ page }) => {
+  await page.goto("/fr/");
+  const footer = page.locator("footer");
+  for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
+    await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
+  await expect(footer.getByRole("link")).toHaveCount(23 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
+});
+
 test("barre d'onglets du bas (téléphone) : rubriques, feuille « Plus », Échap", async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) >= 1280, "barre d'onglets réservée aux écrans étroits");
   await page.goto("/fr/");
