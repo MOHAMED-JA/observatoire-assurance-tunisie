@@ -1559,6 +1559,12 @@ test("Tunisie et Maroc : chiffres de l'ACAPS repris tels quels, sources et docum
       await expect(row.getByRole("link")).toHaveAttribute("href", `${ls.sinistres_source!.url}#page=${ls.sinistres_source!.page}`);
       await expect(row.locator("[data-value]")).toHaveAttribute("data-value", String(Math.round(ls.sinistres_regles!.total / 1e8) / 10));
       await expect(row).toContainText(fmt1(Math.round(ls.sinistres_regles!.total / 1e8) / 10));
+      // comparaison des trois marchés : prestations réglées non-vie / primes non-vie, sources des trois autorités
+      const cmp = page.getByTestId("sinistres-3-pays");
+      await expect(cmp).toBeVisible();
+      await expect(cmp.locator('a[href*="cga.gov.tn"]').first()).toBeVisible();
+      await expect(cmp.locator('a[href*="acaps.ma"]').first()).toBeVisible();
+      await expect(cmp.locator('a[href*="cna.dz"]').first()).toBeVisible();
     }
   }
   await axe(page);

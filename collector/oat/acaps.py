@@ -27,7 +27,7 @@ from typing import Any
 
 from oat.secteur import layout_pages
 
-VERSION = 2
+VERSION = 3
 
 PUBLICATIONS_URLS = ("https://www.acaps.ma/fr/publications", "https://www.acaps.ma/fr/statistiques")
 # Rapport sectoriel publié en février 2026, lié depuis la presse et le moteur de recherche du site mais pas depuis
@@ -517,6 +517,32 @@ def parse_rendement(content: bytes, pages: list[str]) -> tuple[int, dict[int, tu
     return idx + 1, out
 
 
+def pair_totals(labels: dict[int, list[int]]) -> dict[int, tuple[int, int, int]]:
+    """Étiquettes d'un graphique à trois séries (total, plus grande part, plus petite part) -> (total, a, b) par
+    exercice, gardé si a + b = total (±2). Barres côte à côte : l'étiquette du total peut glisser sur l'exercice
+    voisin ; on la cherche alors parmi les étiquettes restées libres des voisins, et l'exercice n'est gardé que si
+    une seule combinaison s'additionne."""
+    labels = {y: sorted(v) for y, v in labels.items()}
+    out: dict[int, tuple[int, int, int]] = {}
+    for y, v in labels.items():
+        found = next(((tot, a, b) for tot in v for a in v for b in v if a != tot and b != tot and a > b
+                      and abs(a + b - tot) <= 2), None)
+        if found:
+            out[y] = found
+    libres = {y: [x for x in v if y not in out or x not in out[y]] for y, v in labels.items()}
+    for y in sorted(labels):
+        if y in out:
+            continue
+        own = sorted(libres[y], reverse=True)
+        cands = {(tot, a, b, n) for n in (y - 1, y, y + 1) for tot in libres.get(n, []) for a in own for b in own
+                 if a > b and tot not in (a, b) and abs(a + b - tot) <= 2}
+        if len(cands) == 1:
+            tot, a, b, n = cands.pop()
+            out[y] = (tot, a, b)
+            libres[n].remove(tot)
+    return dict(sorted(out.items()))
+
+
 def parse_prestations(content: bytes, pages: list[str]) -> tuple[int, dict[int, tuple[int, int, int]]]:
     """Prestations payées (millions de dirhams) : total, non-vie, vie. Gardé si vie + non-vie = total (±2) ; la plus
     grande des deux parts est la non-vie, « majoritaire sur l'ensemble de la période » selon le texte."""
@@ -526,14 +552,7 @@ def parse_prestations(content: bytes, pages: list[str]) -> tuple[int, dict[int, 
         raise StructureChanged("prestations : la phrase qui distingue vie et non-vie a changé")
     words = bbox_words(content, idx + 1)
     first, last = _years(words)
-    out: dict[int, tuple[int, int, int]] = {}
-    # barres côte à côte : étiquettes décalées par rapport à l'exercice, le contrôle de somme écarte les erreurs
-    for y, vals in chart_by_year(words, first, last, tol=0.75).items():
-        v = sorted(x for _, x in vals)
-        found = next(((tot, a, b) for tot in v for a in v for b in v if a != tot and b != tot and a > b
-                      and abs(a + b - tot) <= 2), None)
-        if found:
-            out[y] = found
+    out = pair_totals({y: [x for _, x in vals] for y, vals in chart_by_year(words, first, last, tol=0.75).items()})
     if len(out) < 3:
         raise StructureChanged("prestations : moins de trois exercices où vie + non-vie = total")
     m = re.search(rf"passées de {_MDS} de dirhams en (20\d\d)", t)
@@ -588,6 +607,7 @@ __all__ = [
     "concentration",
     "discover",
     "layout_pages",
+    "pair_totals",
     "parse_branches",
     "parse_densite",
     "parse_distribution",

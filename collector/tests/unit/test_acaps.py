@@ -177,3 +177,24 @@ def test_distribution_lue_dans_le_texte(monkeypatch: pytest.MonkeyPatch) -> None
         "1 180 bureaux de gestion directe. La bancassurance repose sur 15 banques."))
     assert acaps.parse_distribution(b"", ["x", "réseau traditionnel"]) == (
         2, 2023, {"agents": 1625, "courtiers": 530, "bgd": 1180, "banques": 15})
+
+
+def test_prestations_total_glisse_sur_l_exercice_voisin() -> None:
+    # étiquettes réelles du graphique décennal de l'ACAPS (prestations payées, MDH) : les totaux 2022 et 2023 sont
+    # posés au-dessus de l'exercice précédent ; les graduations de l'axe (10 000…40 000) ne doivent pas être prises
+    labels = {
+        2015: [40000, 30000, 19300, 20000, 11836, 10000, 7463],
+        2021: [37004, 31673, 16149, 15525],
+        2022: [42997, 19491, 17513],
+        2023: [25950, 17047],
+        2024: [41852, 22308, 19545],
+    }
+    out = acaps.pair_totals(labels)
+    assert out == {2015: (19300, 11836, 7463), 2021: (31673, 16149, 15525), 2022: (37004, 19491, 17513),
+                   2023: (42997, 25950, 17047), 2024: (41852, 22308, 19545)}
+
+
+def test_prestations_deux_totaux_possibles_exercice_ecarte() -> None:
+    # deux étiquettes libres chez les voisins vérifient la somme : ambigu, l'exercice n'est pas gardé
+    out = acaps.pair_totals({2020: [300], 2021: [200, 100], 2022: [301]})
+    assert out == {}

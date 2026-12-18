@@ -115,7 +115,9 @@ trimestre seul, les totaux de la note 2012 ne font pas la somme de leurs lignes,
 production des assurances de dommages par branche (automobile, IRD, agricole, transport, crédit ; total égal aux
 dommages du tableau 1) et une structure comparée des trois marchés en quatre groupes approchés (automobile, transport,
 personnes = vie + santé, autres dommages), et, depuis 2015, les sinistres réglés (indemnisations) avec leur rapport
-aux primes directes ; les chiffres que le CNA signale estimés ou incomplets sont marqués.
+aux primes directes ; les chiffres que le CNA signale estimés ou incomplets sont marqués. Une carte compare enfin les
+trois marchés sur les prestations réglées non-vie rapportées aux primes non-vie (CGA, ACAPS, CNA ; méthode dans
+`docs/SOURCES.md`).
 Chaque exercice garde la note et la page d'où il vient ; un exercice repris révisé par la note suivante prend la valeur
 révisée. Les sommes sont contrôlées à la lecture (marché direct = dommages + personnes + Takaful ; total = direct +
 acceptations + Ré-Takaful). Montants en dinars algériens, jamais convertis : la comparaison avec la Tunisie et le Maroc

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cagr, compareAlgerie, compareFinance, compareMaroc, dzStructure, indexPair, maStructure, type Maroc } from "@/lib/maroc";
+import { cagr, compareAlgerie, compareFinance, compareMaroc, compareSinistres, dzStructure, indexPair, maStructure, type Maroc } from "@/lib/maroc";
 import type { Market } from "@/lib/types";
 import { load } from "./load";
 
@@ -51,6 +51,43 @@ describe("comparaison Tunisie-Maroc", () => {
       source: { note: 2024, url: "https://cna.dz/n.pdf", page: 5, estime: false } }]);
     const none = compareAlgerie(sector, { ...m, algerie: { ...m.algerie!, annees: [base] } })!;
     expect([none.structure, none.branches, none.sinistres]).toEqual([null, null, null]);
+  });
+
+  it("sinistres non-vie des trois pays : rapport aux primes, exercice marocain non contrôlé écarté", () => {
+    // DEMO-TEST
+    const pt = (periode: string, valeur: string) => ({ periode, valeur, source_id: "cga_stats", url_document: "https://www.cga.gov.tn/x", date_collecte: "" });
+    const market = { series: {
+      "indemnisations_marche.non_vie": { serie: [pt("2021", "60"), pt("2022", "66")] },
+      "primes_nettes_marche.non_vie": { serie: [pt("2021", "100"), pt("2022", "110")] },
+    } } as unknown as Market;
+    const s = (valeurs: Record<string, number>, non_controles: number[] = []) => ({ unite: "MDH", valeurs, non_controles });
+    const m = { series: { prestations_non_vie: s({ "2021": 30, "2022": 40 }), primes_total: s({ "2021": 100, "2022": 120 }),
+      primes_vie: s({ "2021": 40, "2022": 50 }, [2022]) }, branches: {}, branches_non_controlees: [], takaful_kdh: {}, concentration: {},
+      sources: { prestations_non_vie: { url: "https://www.acaps.ma/a.pdf", page: 25, unite: "MDH" } },
+      algerie: { source: "", unite: "DA", methode: "", verifie_le: "", annees: [{ annee: 2022, dommages: 100e9, personnes: 10e9, marche_direct: 110e9,
+        acceptations: 0, total: 110e9, note: 2023, url: "https://cna.dz/n.pdf", page: 4, revise: true,
+        sinistres_regles: { dommages: 45e9, personnes: 5e9, total: 50e9 }, sinistres_source: { note: 2023, url: "https://cna.dz/n.pdf", page: 7, estime: true } }] } } as unknown as Maroc;
+    const c = compareSinistres(market, m)!;
+    expect(c.years).toEqual([2021, 2022]);
+    expect(c.tn).toEqual([60, 60]);
+    expect(c.ma).toEqual([50, null]);
+    expect(c.dz).toEqual([null, 45]);
+    expect(c.maEcartes).toEqual([2022]);
+    expect(c.rows[1]).toMatchObject({ annee: 2022, dzEstime: true, dz: { regles: 45e9, primes: 100e9, ratio: 45 } });
+    expect(c.sources.tn).toBe("https://www.cga.gov.tn/x");
+    expect(compareSinistres(undefined, { ...m, series: {}, algerie: null })).toBeNull();
+  });
+
+  it("sinistres non-vie, données réelles : rapports plausibles, vie + non-vie = total au Maroc", () => {
+    const m = load<Maroc>("maroc.json");
+    const market = load<Market>("market.json");
+    const c = compareSinistres(market, m);
+    if (!c) return;
+    for (const v of [...c.tn, ...c.ma, ...c.dz]) if (v !== null) expect(v).toBeGreaterThan(20), expect(v).toBeLessThan(100);
+    const p = m.series.prestations?.valeurs ?? {};
+    for (const [y, tot] of Object.entries(p)) {
+      expect(Math.abs(tot - m.series.prestations_non_vie!.valeurs[y]! - m.series.prestations_vie!.valeurs[y]!)).toBeLessThanOrEqual(2);
+    }
   });
 
   it("Algérie, données réelles : sommes contrôlées, note la plus récente", () => {

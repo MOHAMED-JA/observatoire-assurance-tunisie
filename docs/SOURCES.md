@@ -1048,8 +1048,12 @@ Statuts :
     2015 et 2025 égaux au texte ;
   - performance des placements (page 24) : produits nets / placements affectés retrouvent au dixième chaque taux
     cité (2015, 2020, 2025) ;
-  - prestations payées (page 25) : gardées quand vie + non-vie = total (±2) ; 2022 et 2023 manquent (étiquettes du
-    total trop décalées pour être attribuées sans doute) ;
+  - prestations payées (page 25) : gardées quand vie + non-vie = total (±2). Les étiquettes du total 2022 et 2023
+    sont posées au-dessus de l'exercice précédent : pour un exercice incomplet, le total est cherché parmi les
+    étiquettes restées libres des exercices voisins, et l'exercice n'est gardé que si une seule combinaison
+    s'additionne (2022 : 19 491 + 17 513 = 37 004 ; 2023 : 25 950 + 17 047 = 42 997, recul en 2024 comme dans le
+    texte). Le pic non-vie de 2023 concorde avec le rapport sectoriel 2024 de l'ACAPS (sinistralité incendie 141,3 %
+    et autres opérations non-vie 112,5 % en 2023, baisse des prestations non-vie de 5,1 % en 2024) ;
   - nombre d'entreprises d'assurances et de réassurance (page 10) : 21 en 2015, 25 en 2025, comme dans le texte ;
   - réseau de distribution fin 2025 (page 12, texte) : 1 625 agents, 530 courtiers, 1 180 bureaux de gestion
     directe, 15 banques.
@@ -1200,6 +1204,13 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   conventionnelles, la structure comparée des trois marchés en quatre groupes approchés (automobile, transport,
   personnes = vie + santé pour la Tunisie et le Maroc, autres dommages), et les sinistres réglés rapportés aux primes
   directes (pas un ratio sinistres à primes comptable). Aucune conversion de devise.
+- **Comparaison des trois marchés : prestations réglées non-vie / primes non-vie** (calcul de l'observatoire, en %) :
+  Tunisie = indemnisations réglées non-vie / primes nettes non-vie du CGA (statistiques du marché, pages id=54 et
+  id=53, 2021-2025) ; Maroc = prestations payées non-vie / (primes émises totales − vie) de l'ACAPS (document
+  décennal, pages 25 et 14 ; exercices dont les branches vie ne retrouvent pas le total, 2020-2022, non calculés) ;
+  Algérie = sinistres réglés dommages / production dommages du CNA (marché direct). Les périmètres diffèrent un peu
+  (acceptations comprises au Maroc, non en Algérie) et la variation des provisions n'y est pas : c'est un ordre de
+  grandeur, pas un ratio sinistres à primes comptable. Chaque pays garde sa monnaie ; seul le rapport est comparé.
 
 ## PIB nominal de l'Algérie (ONS, comptes économiques)
 

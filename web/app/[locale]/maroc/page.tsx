@@ -12,7 +12,7 @@ import { fmtNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getMarocDict } from "@/lib/i18n-maroc";
 import { fill } from "@/lib/i18n-plus";
-import { compareAlgerie, compareFinance, compareMaroc, DZ_BRANCHES, GROUPS, STRUCT4, type Maroc, type Pair } from "@/lib/maroc";
+import { compareAlgerie, compareFinance, compareMaroc, compareSinistres, DZ_BRANCHES, GROUPS, STRUCT4, type Maroc, type Pair } from "@/lib/maroc";
 import type { Sector } from "@/lib/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -78,7 +78,9 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
   const t = getMarocDict(locale);
   const d = getDict(locale);
   const maroc = getMaroc();
-  const sector = getMarket().secteur;
+  const market = getMarket();
+  const sector = market.secteur;
+  const cmp = compareSinistres(market, maroc);
   const c = maroc.series.penetration ? compareMaroc(sector, maroc) : null;
   const f = compareFinance(sector, getAnalysis(), getAgents(), maroc);
   const dz = compareAlgerie(sector, maroc);
@@ -366,6 +368,39 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                   </div>
                   <p className="mt-3 text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.sinNote}</p>
                   <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(last.source.url, last.source.page)} page={last.source.page} />
+                </Card>
+              );
+            })()}
+
+            {cmp && (() => {
+              const u = t.dz.cmpUnits;
+              const amt = (v: number | undefined, dg = 0) => (v === undefined ? t.na : fmtNumber(v, locale, dg) ?? t.na);
+              const tnSrc = cmp.sources.tn;
+              const maSrc = cmp.sources.ma;
+              const dzLast = [...cmp.rows].reverse().find((r) => r.dz);
+              const dzRow = dzLast ? maroc.algerie?.annees.find((a) => a.annee === dzLast.annee) : undefined;
+              const dzEst = cmp.rows.filter((r) => r.dz && r.dzEstime).map((r) => r.annee);
+              return (
+                <Card data-testid="sinistres-3-pays">
+                  <CardHeader><div><CardTitle>{t.dz.cmpTitle}</CardTitle><CardDescription>{t.dz.cmpSub}</CardDescription></div></CardHeader>
+                  <Chart kind="line" locale={locale} categories={cmp.years.map(String)} unit="%" digits={1} ariaLabel={t.dz.cmpTitle}
+                    series={[{ name: t.tn, data: cmp.tn, slot: 0 }, { name: t.ma, data: cmp.ma, slot: 1 }, { name: t.dz.name, data: cmp.dz, slot: 2 }]} />
+                  <p className="mt-2 max-w-[90ch] text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.cmpNote}
+                    {cmp.maEcartes.length > 0 && <> {fill(t.dz.cmpGap, { years: cmp.maEcartes.join(", ") })}</>}
+                    {dzEst.length > 0 && <> {fill(t.dz.cmpEst, { years: dzEst.join(", ") })}</>}</p>
+                  <ChartTable summary={d.showTable} caption={t.dz.cmpTitle} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-sinistres"
+                    columns={[{ label: d.year },
+                      ...([[t.tn, u.tn], [t.ma, u.ma], [t.dz.name, u.dz]] as const).flatMap(([pays, unite]) => [
+                        { label: `${pays} : ${t.dz.cmpCols.regles} (${unite})`, numeric: true }, { label: `${pays} : ${t.dz.cmpCols.primes} (${unite})`, numeric: true },
+                        { label: `${pays} : ${t.dz.cmpCols.ratio}`, numeric: true }])]}
+                    rows={cmp.rows.map((r) => [{ raw: r.annee, text: String(r.annee) },
+                      { raw: r.tn?.regles ?? null, text: amt(r.tn?.regles, 1) }, { raw: r.tn?.primes ?? null, text: amt(r.tn?.primes, 1) }, { raw: r.tn?.ratio ?? null, text: pct(r.tn?.ratio) },
+                      { raw: r.ma?.regles ?? null, text: amt(r.ma?.regles) }, { raw: r.ma?.primes ?? null, text: amt(r.ma?.primes) }, { raw: r.ma?.ratio ?? null, text: pct(r.ma?.ratio) },
+                      { raw: r.dz ? Math.round(r.dz.regles / 1e8) / 10 : null, text: r.dz ? pct(r.dz.regles / 1e9) : t.na },
+                      { raw: r.dz ? Math.round(r.dz.primes / 1e8) / 10 : null, text: r.dz ? pct(r.dz.primes / 1e9) : t.na }, { raw: r.dz?.ratio ?? null, text: pct(r.dz?.ratio) }])} />
+                  {tnSrc && <SourceNote locale={locale} sourceId="cga_stats" url={tnSrc} />}
+                  {maSrc && <SourceNote locale={locale} sourceId="acaps_maroc" url={pageUrl(maSrc.url, maSrc.page)} page={maSrc.page} />}
+                  {dzLast && dzRow?.sinistres_source && <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(dzRow.sinistres_source.url, dzRow.sinistres_source.page)} page={dzRow.sinistres_source.page} />}
                 </Card>
               );
             })()}

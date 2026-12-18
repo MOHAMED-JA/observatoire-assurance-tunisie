@@ -1,6 +1,6 @@
 // Comparaison Tunisie-Maroc : grandeurs sans unité monétaire seulement (taux, parts, indices, concentration).
 // Les montants restent en dinars et en dirhams : aucune conversion à un taux de change choisi ici.
-import type { Agents, Analysis, Sector } from "./types";
+import type { Agents, Analysis, Market, Sector } from "./types";
 
 export interface MarocSerie { unite: string; valeurs: Record<string, number>; non_controles: number[] }
 export interface MarocConcentration {
@@ -328,4 +328,49 @@ export function dzStructure(r: AlgerieAnnee): Record<Struct4, number> | null {
   const base = r.dommages + r.personnes;
   const pc = (v: number) => round((v / base) * 100, 1);
   return { auto: pc(b.automobile), transport: pc(b.transport), personnes: pc(r.personnes), autres: pc(b.ird + b.agricole + b.credit) };
+}
+
+/** Prestations réglées non-vie rapportées aux primes non-vie de la même année, dans les trois pays. Chaque pays garde sa
+ *  monnaie : seul le rapport (en %) est comparé. Tunisie : indemnisations réglées et primes nettes du CGA ; Maroc :
+ *  prestations payées non-vie de l'ACAPS sur primes émises non-vie (total moins vie, calcul de l'observatoire) ;
+ *  Algérie : sinistres réglés dommages sur production dommages du CNA (marché direct). */
+export interface ClaimsCell { regles: number; primes: number; ratio: number }
+export function compareSinistres(market: Market | undefined, m: Maroc) {
+  const cga = (code: string): ByYear => new Map((market?.series[code]?.serie ?? [])
+    .filter((p) => /^\d{4}$/.test(p.periode) && p.valeur !== "" && Number.isFinite(Number(p.valeur)))
+    .map((p) => [Number(p.periode), Number(p.valeur)]));
+  const cell = (regles: number | undefined, primes: number | undefined): ClaimsCell | null =>
+    regles === undefined || !primes ? null : { regles, primes, ratio: round((regles / primes) * 100, 1) };
+  const indTn = cga("indemnisations_marche.non_vie");
+  const primTn = cga("primes_nettes_marche.non_vie");
+  const prestMa = maSerie(m, "prestations_non_vie");
+  const totMa = maSerie(m, "primes_total");
+  const vieMa = maSerie(m, "primes_vie", true);
+  const dz = new Map((m.algerie?.annees ?? []).filter((r) => r.sinistres_regles).map((r) => [r.annee, r]));
+  const years = [...new Set([...indTn.keys(), ...prestMa.keys(), ...dz.keys()])].sort((a, b) => a - b);
+  const rows = years.map((y) => {
+    const r = dz.get(y);
+    const tot = totMa.get(y);
+    const vie = vieMa.get(y);
+    return {
+      annee: y,
+      tn: cell(indTn.get(y), primTn.get(y)),
+      ma: cell(prestMa.get(y), tot !== undefined && vie !== undefined ? tot - vie : undefined),
+      dz: r ? cell(r.sinistres_regles!.dommages, r.dommages) : null,
+      dzEstime: !!r?.sinistres_source?.estime,
+    };
+  }).filter((r) => r.tn || r.ma || r.dz);
+  if (rows.length === 0) return null;
+  const tnUrl = market?.series["indemnisations_marche.non_vie"]?.serie.at(-1)?.url_document ?? null;
+  const primUrl = market?.series["primes_nettes_marche.non_vie"]?.serie.at(-1)?.url_document ?? null;
+  return {
+    years: rows.map((r) => r.annee),
+    tn: rows.map((r) => r.tn?.ratio ?? null),
+    ma: rows.map((r) => r.ma?.ratio ?? null),
+    dz: rows.map((r) => r.dz?.ratio ?? null),
+    rows,
+    /** exercices marocains écartés : primes vie non contrôlées (la somme des branches ne retrouve pas le total) */
+    maEcartes: years.filter((y) => prestMa.has(y) && m.series.primes_vie?.non_controles.includes(y)),
+    sources: { tn: tnUrl, tnPrimes: primUrl, ma: m.sources.prestations_non_vie ?? null, maPrimes: m.sources.primes_total ?? null },
+  };
 }
