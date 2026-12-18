@@ -29,6 +29,7 @@ export const SOURCE_LABELS: Record<string, { fr: string; ar: string }> = {
   ftusa_rapport: { fr: "FTUSA", ar: "الجامعة التونسية لشركات التأمين" },
   ftusa_secteur: { fr: "FTUSA, rapport annuel", ar: "الجامعة التونسية لشركات التأمين، التقرير السنوي" },
   acaps_maroc: { fr: "ACAPS (Maroc)", ar: "هيئة مراقبة التأمينات والاحتياط الاجتماعي (المغرب)" },
+  cna_algerie: { fr: "CNA (Algérie), note de conjoncture", ar: "المجلس الوطني للتأمينات (الجزائر)، مذكرة الظرف" },
   sites_rapports: { fr: "Site de la société", ar: "موقع الشركة" },
 };
 

@@ -16,7 +16,15 @@ export interface Maroc {
   takaful_kdh: Record<string, { total: number; vie: number; non_vie: number }>;
   concentration: Record<string, MarocConcentration>;
   sources: Record<string, { url: string; page: number | null; unite: string }>;
+  algerie?: Algerie | null;
 }
+
+/** Marché algérien d'après le CNA (notes de conjoncture du 4e trimestre), montants en dinars algériens. */
+export interface AlgerieAnnee {
+  annee: number; dommages: number; personnes: number; takaful?: number; marche_direct: number; acceptations: number;
+  re_takaful?: number; total: number; note: number; url: string; page: number; revise: boolean;
+}
+export interface Algerie { source: string; unite: string; methode: string; verifie_le: string; annees: AlgerieAnnee[] }
 
 /** Sociétés takaful du tableau de la FTUSA (Al Baraka : ex-El Amana Takaful). */
 export const TN_TAKAFUL = ["ZITOUNA TAKAFUL", "AL BARAKA", "AT TAKAFULIA"];
@@ -215,5 +223,36 @@ export function compareMaroc(sector: Sector | undefined, m: Maroc) {
       vieTn: vieTn.get(last) ?? null, vieMa: vieMa.get(last) ?? null,
       takTn: takTn.get(last) ?? null, takMa: takMa.get(last) ?? null,
     },
+  };
+}
+
+/** Algérie (CNA) : évolution comparée des primes (indice base 100 la première année commune aux trois pays), parts
+ *  (assurances de personnes, acceptations, Takaful), tableau des montants en milliards de DA. Aucune conversion de devise. */
+export function compareAlgerie(sector: Sector | undefined, m: Maroc) {
+  const dz = m.algerie?.annees ?? [];
+  if (dz.length === 0) return null;
+  const tn = tnSerie(sector?.primes_totales_md);
+  const ma = maSerie(m, "primes_total");
+  const dzTotal: ByYear = new Map(dz.map((r) => [r.annee, r.total]));
+  const years = dz.map((r) => r.annee).filter((y) => tn.has(y) && ma.has(y)).sort((a, b) => a - b);
+  const base = years[0] ?? null;
+  const idx = (s: ByYear) => years.map((y) => round((s.get(y)! / s.get(base!)!) * 100, 1));
+  const rows = dz.map((r, i) => {
+    const prev = dz[i - 1];
+    return {
+      annee: r.annee, note: r.note, url: r.url, page: r.page, revise: r.revise,
+      totalMds: round(r.total / 1e9, 1),
+      croissance: prev && prev.annee === r.annee - 1 ? round((r.total / prev.total - 1) * 100, 1) : null,
+      personnes: round((r.personnes / r.marche_direct) * 100, 1),
+      acceptations: round(((r.acceptations + (r.re_takaful ?? 0)) / r.total) * 100, 1),
+      takaful: r.takaful === undefined ? null : round((r.takaful / r.total) * 100, 2),
+    };
+  });
+  const first = dz[0]!.annee;
+  const last = dz.at(-1)!.annee;
+  return {
+    index: { base, years, tn: idx(tn), ma: idx(ma), dz: idx(dzTotal) },
+    rows,
+    growth: { from: first, to: last, dz: cagr(dzTotal, first, last) },
   };
 }

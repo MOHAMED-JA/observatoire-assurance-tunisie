@@ -1,9 +1,38 @@
 import { describe, expect, it } from "vitest";
-import { cagr, compareFinance, compareMaroc, indexPair, maStructure, type Maroc } from "@/lib/maroc";
+import { cagr, compareAlgerie, compareFinance, compareMaroc, indexPair, maStructure, type Maroc } from "@/lib/maroc";
 import type { Market } from "@/lib/types";
 import { load } from "./load";
 
 describe("comparaison Tunisie-Maroc", () => {
+  it("Algérie : indice commun aux trois pays, parts et croissance", () => {
+    // DEMO-TEST
+    const row = (annee: number, total: number, extra = {}) => ({ annee, dommages: total * 0.8, personnes: total * 0.1,
+      marche_direct: total * 0.9, acceptations: total * 0.1, total, note: annee + 1, url: "https://cna.dz/x.pdf", page: 4, revise: true, ...extra });
+    const m = { series: { primes_total: { unite: "MDH", valeurs: { "2020": 40, "2021": 50 }, non_controles: [] } }, branches: {},
+      branches_non_controlees: [], takaful_kdh: {}, concentration: {},
+      algerie: { source: "", unite: "DA", methode: "", verifie_le: "", annees: [row(2019, 100e9), row(2020, 110e9), row(2021, 121e9, { takaful: 1.21e9, revise: false })] } } as unknown as Maroc;
+    const sector = { primes_totales_md: [{ annee: 2020, valeur: "2000" }, { annee: 2021, valeur: "2200" }] } as never;
+    const c = compareAlgerie(sector, m)!;
+    expect(c.index).toEqual({ base: 2020, years: [2020, 2021], tn: [100, 110], ma: [100, 125], dz: [100, 110] });
+    expect(c.rows[0]).toMatchObject({ annee: 2019, totalMds: 100, croissance: null, personnes: 11.1, acceptations: 10, takaful: null });
+    expect(c.rows[2]).toMatchObject({ croissance: 10, takaful: 1, revise: false });
+    expect(c.growth).toEqual({ from: 2019, to: 2021, dz: 10 });
+    expect(compareAlgerie(sector, { ...m, algerie: null })).toBeNull();
+  });
+
+  it("Algérie, données réelles : sommes contrôlées, note la plus récente", () => {
+    const m = load<Maroc>("maroc.json");
+    if (!m.algerie) return;
+    for (const r of m.algerie.annees) {
+      expect(Math.abs(r.marche_direct - r.dommages - r.personnes - (r.takaful ?? 0))).toBeLessThanOrEqual(5);
+      expect(Math.abs(r.total - r.marche_direct - r.acceptations - (r.re_takaful ?? 0))).toBeLessThanOrEqual(5);
+      expect(r.note === r.annee || r.note === r.annee + 1).toBe(true);
+      expect(r.url.startsWith("https://cna.dz/")).toBe(true);
+    }
+    const c = compareAlgerie(load<Market>("market.json").secteur, m)!;
+    expect(c.rows.at(-1)!.totalMds).toBe(Math.round(m.algerie.annees.at(-1)!.total / 1e8) / 10);
+  });
+
   it("indice base 100 la première année commune, croissance moyenne", () => {
     // DEMO-TEST
     const tn = new Map([[2014, 50], [2015, 100], [2016, 110]]);

@@ -848,5 +848,166 @@
    "page": 27,
    "unite": "KDH"
   }
+ },
+ "algerie": {
+  "source": "Conseil National des Assurances (Algérie), notes de conjoncture du quatrième trimestre",
+  "unite": "dinars algériens (DA)",
+  "methode": "Tableau 1 « Production du marché des assurances au 31/12 » de la note du 4e trimestre. Un exercice publié dans deux notes prend la valeur de la plus récente (révisée). Sommes contrôlées : marché direct = dommages + personnes + Takaful ; total = direct + acceptations internationales + Ré-Takaful.",
+  "verifie_le": "2026-12-18",
+  "annees": [
+   {
+    "annee": 2014,
+    "dommages": 117908414854,
+    "personnes": 8600658558,
+    "marche_direct": 126509073411,
+    "acceptations": 1521002692,
+    "total": 128030076103,
+    "note": 2015,
+    "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2015_T4.pdf",
+    "page": 1,
+    "revise": true
+   },
+   {
+    "annee": 2015,
+    "dommages": 118723854273,
+    "personnes": 10320078844,
+    "marche_direct": 129043933116,
+    "acceptations": 2133463250,
+    "total": 131177396367,
+    "note": 2016,
+    "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2016_T4-1.pdf",
+    "page": 2,
+    "revise": true
+   },
+   {
+    "annee": 2016,
+    "dommages": 119192182797,
+    "personnes": 11461284802,
+    "marche_direct": 130653467599,
+    "acceptations": 2883548713,
+    "total": 133537016312,
+    "note": 2017,
+    "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2017_T4-1.pdf",
+    "page": 3,
+    "revise": true
+   },
+   {
+    "annee": 2017,
+    "dommages": 122111314239,
+    "personnes": 13649093276,
+    "marche_direct": 135760407515,
+    "acceptations": 3765212527,
+    "total": 139525620042,
+    "note": 2018,
+    "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2018_T4-1.pdf",
+    "page": 3,
+    "revise": true
+   },
+   {
+    "annee": 2018,
+    "dommages": 126168975586,
+    "personnes": 12788893239,
+    "marche_direct": 138957868825,
+    "acceptations": 4376908188,
+    "total": 143334777012,
+    "note": 2019,
+    "url": "https://cna.dz/wp-content/uploads/2021/05/NC_2019_T4.pdf",
+    "page": 5,
+    "revise": true
+   },
+   {
+    "annee": 2019,
+    "dommages": 132239190311,
+    "personnes": 14101889300,
+    "marche_direct": 146341079611,
+    "acceptations": 5888465865,
+    "total": 152229545476,
+    "note": 2020,
+    "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2020_T4.pdf",
+    "page": 4,
+    "revise": true
+   },
+   {
+    "annee": 2020,
+    "dommages": 126064379055,
+    "personnes": 12761045056,
+    "marche_direct": 138825424111,
+    "acceptations": 6059254411,
+    "total": 144884678522,
+    "note": 2021,
+    "url": "https://cna.dz/wp-content/uploads/2022/03/NC_2021_T4.pdf",
+    "page": 4,
+    "revise": true
+   },
+   {
+    "annee": 2021,
+    "dommages": 133373187386,
+    "personnes": 13477663227,
+    "takaful": 0,
+    "marche_direct": 146850850613,
+    "acceptations": 6656658260,
+    "total": 153507508873,
+    "note": 2022,
+    "url": "https://cna.dz/wp-content/uploads/2023/03/NC-T4-2022.pdf",
+    "page": 4,
+    "revise": true
+   },
+   {
+    "annee": 2022,
+    "dommages": 140580702939,
+    "personnes": 16453755489,
+    "takaful": 48470434,
+    "marche_direct": 157082928862,
+    "acceptations": 6807075294,
+    "re_takaful": 0,
+    "total": 163890004156,
+    "note": 2023,
+    "url": "https://cna.dz/wp-content/uploads/2024/03/NC-T4-2023.pdf",
+    "page": 4,
+    "revise": true
+   },
+   {
+    "annee": 2023,
+    "dommages": 146225100296,
+    "personnes": 19462575445,
+    "takaful": 214812721,
+    "marche_direct": 165902488462,
+    "acceptations": 7581590579,
+    "re_takaful": 170815973,
+    "total": 173654895014,
+    "note": 2024,
+    "url": "https://cna.dz/wp-content/uploads/2025/04/NC-T4-2024.pdf",
+    "page": 4,
+    "revise": true
+   },
+   {
+    "annee": 2024,
+    "dommages": 152212249053,
+    "personnes": 21250915577,
+    "takaful": 785268926,
+    "marche_direct": 174248433557,
+    "acceptations": 10023726315,
+    "re_takaful": 0,
+    "total": 184272159871,
+    "note": 2025,
+    "url": "https://cna.dz/wp-content/uploads/2026/03/NC-T4-2025-1.pdf",
+    "page": 6,
+    "revise": true
+   },
+   {
+    "annee": 2025,
+    "dommages": 165802516190,
+    "personnes": 21987588862,
+    "takaful": 1447252762,
+    "marche_direct": 189237357814,
+    "acceptations": 11218106369,
+    "re_takaful": 0,
+    "total": 200455464182,
+    "note": 2025,
+    "url": "https://cna.dz/wp-content/uploads/2026/03/NC-T4-2025-1.pdf",
+    "page": 6,
+    "revise": false
+   }
+  ]
  }
 }

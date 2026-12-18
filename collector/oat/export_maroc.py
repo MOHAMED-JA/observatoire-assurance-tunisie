@@ -9,7 +9,7 @@ from collections import defaultdict
 from decimal import Decimal
 from typing import Any
 
-from oat import acaps
+from oat import acaps, algerie_cna
 from oat.db import Store
 
 
@@ -73,4 +73,6 @@ def build_maroc(store: Store) -> dict[str, Any]:
         "takaful_kdh": takaful,
         "concentration": concentration,
         "sources": sources,
+        # Algérie (CNA) : montants en dinars algériens, comparés par indices et parts seulement
+        "algerie": algerie_cna.public(algerie_cna.load()),
     }

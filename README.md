@@ -104,6 +104,16 @@ FTUSA. Les deux taux diffèrent (par exemple 2,15 % contre 2,50 % en 2021) : la 
 utilise, la carte le dit. Chaque PIB garde son édition, sa page et son statut (définitif, semi-définitif, provisoire).
 Mise à jour annuelle : `python -m oat.cli pib`.
 
+## Algérie (18/12/2026)
+
+La page « Tunisie et Maroc » a une section « Et l'Algérie ? » : chiffre d'affaires du marché algérien de 2014 à 2025,
+lu dans le tableau 1 des notes de conjoncture du quatrième trimestre du Conseil National des Assurances (cna.dz).
+Chaque exercice garde la note et la page d'où il vient ; un exercice repris révisé par la note suivante prend la valeur
+révisée. Les sommes sont contrôlées à la lecture (marché direct = dommages + personnes + Takaful ; total = direct +
+acceptations + Ré-Takaful). Montants en dinars algériens, jamais convertis : la comparaison avec la Tunisie et le Maroc
+se fait par un indice base 100. Mise à jour annuelle : `python -m oat.cli algerie`. L'Égypte et la Côte d'Ivoire ne
+sont pas intégrées (sites officiels inaccessibles d'ici, ou chiffre récent seulement dans la presse).
+
 ## Données à une date (18/12/2026)
 
 La rubrique « Données à une date » (`/fr/millesimes/`, `/ar/millesimes/`) montre chaque chiffre tel qu'il était publié

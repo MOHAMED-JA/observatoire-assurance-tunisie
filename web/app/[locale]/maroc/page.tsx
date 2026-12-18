@@ -12,7 +12,7 @@ import { fmtNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getMarocDict } from "@/lib/i18n-maroc";
 import { fill } from "@/lib/i18n-plus";
-import { compareFinance, compareMaroc, GROUPS, type Maroc, type Pair } from "@/lib/maroc";
+import { compareAlgerie, compareFinance, compareMaroc, GROUPS, type Maroc, type Pair } from "@/lib/maroc";
 import type { Sector } from "@/lib/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -81,6 +81,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
   const sector = getMarket().secteur;
   const c = maroc.series.penetration ? compareMaroc(sector, maroc) : null;
   const f = compareFinance(sector, getAnalysis(), getAgents(), maroc);
+  const dz = compareAlgerie(sector, maroc);
   const roeLast = [...f.roeN.keys()].sort((a, b) => a - b).at(-1);
   const prestGap = f.prestations.years.length > 0 && f.prestations.series[2]!.some((v) => v === null);
   const pct = (v: number | null | undefined, dg = 1) => fmtNumber(v ?? null, locale, dg) ?? t.na;
@@ -237,6 +238,74 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
             </div>
           </div>
         </Card>
+      )}
+
+      {dz && (
+        <section className="mt-10" aria-labelledby="algerie-titre" data-testid="algerie">
+          <h2 id="algerie-titre" className="font-display text-xl font-medium">{t.dz.title}</h2>
+          <p className="mt-1 max-w-[80ch] text-sm text-ink-2">{t.dz.intro}</p>
+          {(() => {
+            const last = dz.rows.at(-1)!;
+            const tile = (label: string, value: string, unit: string, testId: string, raw: number | null) => (
+              <div className="rounded-2xl border border-line bg-surface p-5 shadow-panel" data-testid={testId}>
+                <p className="text-sm text-ink-2">{label}</p>
+                <p className="mt-3 tabular font-display text-[1.6rem] leading-none" data-value={raw ?? "na"}>{value}{raw !== null && <span className="ms-1 text-sm text-ink-2">{unit}</span>}</p>
+              </div>
+            );
+            return (
+              <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                {tile(fill(t.dz.kpiTotal, { y: last.annee }), pct(last.totalMds), t.dz.mds, "algerie-kpi-total", last.totalMds)}
+                {tile(fill(t.dz.kpiGrowth, { from: dz.growth.from, to: dz.growth.to }), pct(dz.growth.dz), "%", "algerie-kpi-croissance", dz.growth.dz)}
+                {tile(fill(t.dz.kpiPers, { y: last.annee }), pct(last.personnes), "%", "algerie-kpi-personnes", last.personnes)}
+              </div>
+            );
+          })()}
+          <div className="mt-6 grid grid-cols-1 gap-6">
+            {dz.index.base !== null && (
+              <Card data-testid="algerie-indice">
+                <CardHeader><div><CardTitle>{fill(t.dz.indexTitle, { y: dz.index.base })}</CardTitle><CardDescription>{fill(t.dz.indexSub, { y: dz.index.base })}</CardDescription></div></CardHeader>
+                <Chart kind="line" locale={locale} categories={dz.index.years.map(String)} unit="" digits={1} ariaLabel={fill(t.dz.indexTitle, { y: dz.index.base })}
+                  series={[{ name: t.tn, data: dz.index.tn, slot: 0 }, { name: t.ma, data: dz.index.ma, slot: 1 }, { name: t.dz.name, data: dz.index.dz, slot: 2 }]} />
+                <ChartTable summary={d.showTable} caption={fill(t.dz.indexTitle, { y: dz.index.base })} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-primes"
+                  columns={[{ label: d.year }, { label: t.tn, numeric: true }, { label: t.ma, numeric: true }, { label: t.dz.name, numeric: true }]}
+                  rows={dz.index.years.map((yr, i) => [{ raw: yr, text: String(yr) }, ...[dz.index.tn, dz.index.ma, dz.index.dz].map((s) => ({ raw: s[i] ?? null, text: pct(s[i]) }))])} />
+                <Sources locale={locale} sector={sector} maroc={maroc} code="primes_total" />
+                <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(dz.rows.at(-1)!.url, dz.rows.at(-1)!.page)} page={dz.rows.at(-1)!.page} />
+              </Card>
+            )}
+            <Card data-testid="algerie-tableau">
+              <CardHeader><div><CardTitle>{t.dz.tableTitle}</CardTitle><CardDescription>{t.dz.tableSub}</CardDescription></div></CardHeader>
+              <div className="relative overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-line text-ink-2">
+                      <th className="py-2 text-start font-normal">{t.dz.cols.annee}</th>
+                      {(["total", "croissance", "personnes", "acceptations", "takaful"] as const).map((k) => <th key={k} className="py-2 ps-3 text-end font-normal">{t.dz.cols[k]}</th>)}
+                      <th className="py-2 ps-3 text-start font-normal">{t.dz.cols.source}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="tabular">
+                    {[...dz.rows].reverse().map((r) => (
+                      <tr key={r.annee} className="border-b border-line/60" data-testid={`algerie-${r.annee}`}>
+                        <th className="py-2 text-start font-normal">{r.annee}</th>
+                        <td className="whitespace-nowrap ps-3 text-end" data-value={r.totalMds}>{pct(r.totalMds)}</td>
+                        <td className="whitespace-nowrap ps-3 text-end">{r.croissance === null ? t.na : pct(r.croissance)}</td>
+                        <td className="whitespace-nowrap ps-3 text-end">{pct(r.personnes)}</td>
+                        <td className="whitespace-nowrap ps-3 text-end">{pct(r.acceptations)}</td>
+                        <td className="whitespace-nowrap ps-3 text-end">{r.takaful === null ? t.na : pct(r.takaful, 2)}</td>
+                        <td className="whitespace-nowrap ps-3 text-start text-xs">
+                          <a href={pageUrl(r.url, r.page)} target="_blank" rel="noopener" className="text-accent hover:underline">{fill(t.dz.noteLink, { n: r.note, p: r.page })}</a>
+                          <span className="ms-1 text-ink-2">({r.revise ? t.dz.revise : t.dz.provisoire})</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.note}</p>
+            </Card>
+          </div>
+        </section>
       )}
 
       <section className="mt-10 max-w-[90ch]" aria-labelledby="maroc-method">

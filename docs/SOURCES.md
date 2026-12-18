@@ -1166,3 +1166,20 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   compagnie, en thème sombre ou clair, en français ou en arabe. Le classeur de référence fourni n'est ni publié ni
   copié dans le dépôt ; les écarts constatés avec lui sont consignés dans un rapport privé.
 
+## Marché algérien (CNA, notes de conjoncture)
+
+- **Source** : Conseil National des Assurances (Algérie), « Note de conjoncture » du quatrième trimestre, listée sur
+  https://cna.dz/notes-de-conjoncture/ ; tableau 1 « Production du marché des assurances au 31/12/AAAA » (chiffre
+  d'affaires en DA de l'exercice et du précédent : assurances de dommages, de personnes, Takaful, marché direct,
+  acceptations internationales, Ré-Takaful, total). Notes T4 2015 à 2025 lues, soit les exercices 2014 à 2025. Les
+  notes plus anciennes (2006-2014) ont une autre mise en page et ne sont pas lues.
+- **Contrôles** : marché direct = dommages + personnes + Takaful ; total = direct + acceptations + Ré-Takaful, à
+  5 DA près ; sinon la note est refusée. L'ordre des deux colonnes d'exercice est lu dans l'en-tête (il change selon
+  les années). Un exercice publié dans deux notes prend la valeur de la plus récente (révisée).
+- **Stockage** : fichier de référence `data/reference/algerie_cna.json` (note, adresse et page de chaque exercice),
+  relu à chaque export.
+- **Mise à jour** : une note T4 par an ; `python -m oat.cli algerie` (10 s entre deux téléchargements).
+- **Usage** : `maroc.json` → bloc `algerie`. Le site calcule l'indice base 100 des primes (première année commune avec
+  la Tunisie et le Maroc), l'évolution annuelle, et les parts des assurances de personnes, des acceptations et du
+  Takaful. Pas de taux de pénétration (PIB algérien non lu) ; aucune conversion de devise.
+

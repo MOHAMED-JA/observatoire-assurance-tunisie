@@ -1522,6 +1522,17 @@ test("Tunisie et Maroc : chiffres de l'ACAPS repris tels quels, sources et docum
     await expect(page.getByTestId("maroc-dist-ma-agents")).toHaveText(`${new Intl.NumberFormat("fr-FR").format(agents[ay]!)} (${ay})`);
     await expect(page.getByTestId("maroc-dist-tn-courtiers")).toHaveText("non disponible");
   }
+  // Algérie (CNA) : dernier exercice repris de la note T4, lien vers la page du tableau 1
+  const dz = load<{ algerie?: { annees: { annee: number; total: number; note: number; url: string; page: number }[] } | null }>("maroc.json").algerie;
+  if (dz) {
+    const r = dz.annees.at(-1)!;
+    const mds = Math.round(r.total / 1e8) / 10;
+    await expect(page.getByTestId("algerie-kpi-total").locator("[data-value]")).toHaveAttribute("data-value", String(mds));
+    await expect(page.getByTestId("algerie-indice")).toBeVisible();
+    await expect(page.getByTestId("algerie-tableau").locator("tbody tr")).toHaveCount(dz.annees.length);
+    await expect(page.getByTestId(`algerie-${r.annee}`).getByRole("link")).toHaveAttribute("href", `${r.url}#page=${r.page}`);
+    await expect(page.getByTestId(`algerie-${r.annee}`)).toContainText(new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(mds));
+  }
   await axe(page);
   await page.goto("/ar/maroc/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("تونس والمغرب");
