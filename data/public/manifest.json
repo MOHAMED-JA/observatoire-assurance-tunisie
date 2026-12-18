@@ -40,13 +40,13 @@
   },
   {
    "nom": "market.json",
-   "octets": 287748,
-   "sha256": "bc9bf8e813de1a78409429bfa01bff8f2d5bb1398334bed9e2998a6efc879dbd"
+   "octets": 294930,
+   "sha256": "a1c029ef0c8dffffab27a292c2af1123384a6727c034b9c2b1fd21651a0fe6eb"
   },
   {
    "nom": "maroc.json",
-   "octets": 17343,
-   "sha256": "09be60ab58b540318aa6e5bd606850bd792c9f46dc347fc90878bdec56b972c5"
+   "octets": 21783,
+   "sha256": "30907bfa9e27008db21145318298989d29b380db42a81f5ebb120d07108fdac6"
   },
   {
    "nom": "meta.json",
