@@ -80,6 +80,6 @@ jobs:
       - name: Images des tests visuels en échec (journal, base64)
         if: failure()
         run: |
-          find web/test-results -name '*entete*.png' -size -200k | sort | while read -r f; do
+          find test-results -name '*entete*.png' -size -200k | sort | while read -r f; do
             echo "=== $f"; base64 -w0 "$f"; echo
           done
