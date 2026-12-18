@@ -312,7 +312,8 @@ def public(ref: dict[str, Any] | None) -> dict[str, Any] | None:
             parts = [Decimal(r["production_mda"]) * 100 / total for r in soc]
             row[s] = {
                 "page": ex[s]["page"], "page_parts": ex[s]["page_parts"], "total_mda": total, "nb": len(soc),
-                "hhi": round(sum(p * p for p in parts)), "cr3": float(round(sum(sorted(parts)[-3:]), 1)),
+                "hhi": round(sum((p * p for p in parts), Decimal(0))),
+                "cr3": float(round(sum(sorted(parts)[-3:], Decimal(0)), 1)),
                 "societes": [{"nom": r["nom"], "production_mda": r["production_mda"], "part": float(round(p, 2)),
                               "part_publiee": float(r["part_publiee"])} for r, p in zip(soc, parts, strict=True)],
             }
