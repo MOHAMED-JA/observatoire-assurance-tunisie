@@ -12,7 +12,7 @@ import { fmtNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getMarocDict } from "@/lib/i18n-maroc";
 import { fill } from "@/lib/i18n-plus";
-import { compareAlgerie, compareFinance, compareMaroc, GROUPS, type Maroc, type Pair } from "@/lib/maroc";
+import { compareAlgerie, compareFinance, compareMaroc, DZ_BRANCHES, GROUPS, STRUCT4, type Maroc, type Pair } from "@/lib/maroc";
 import type { Sector } from "@/lib/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -290,6 +290,86 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                 <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(dz.rows.at(-1)!.url, dz.rows.at(-1)!.page)} page={dz.rows.at(-1)!.page} />
               </Card>
             )}
+            {dz.structure && (() => {
+              const st = dz.structure;
+              const title = fill(t.dz.structTitle, { y: st.annee });
+              const val = (x: Record<string, number> | null, g: string) => (x ? x[g]! : null);
+              return (
+                <Card data-testid="algerie-structure">
+                  <CardHeader><div><CardTitle>{title}</CardTitle><CardDescription>{t.dz.structSub}</CardDescription></div></CardHeader>
+                  <Chart kind="hbar" locale={locale} categories={STRUCT4.map((g) => t.dz.structGroups[g])} unit="%" digits={1} height={300} ariaLabel={title}
+                    series={[{ name: t.tn, data: STRUCT4.map((g) => val(st.tn, g)), slot: 0 }, { name: t.ma, data: STRUCT4.map((g) => val(st.ma, g)), slot: 1 }, { name: t.dz.name, data: STRUCT4.map((g) => val(st.dz, g)), slot: 2 }]} />
+                  <p className="mt-2 max-w-[90ch] text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.structNote}{st.estime && <> {t.dz.estime}.</>}</p>
+                  <ChartTable summary={d.showTable} caption={title} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-structure"
+                    columns={[{ label: "" }, { label: `${t.tn} (%)`, numeric: true }, { label: `${t.ma} (%)`, numeric: true }, { label: `${t.dz.name} (%)`, numeric: true }]}
+                    rows={STRUCT4.map((g) => [{ raw: t.dz.structGroups[g], text: t.dz.structGroups[g] }, ...[st.tn, st.ma, st.dz].map((x) => ({ raw: val(x, g), text: val(x, g) === null ? t.na : pct(val(x, g)) }))])} />
+                  <Sources locale={locale} sector={sector} maroc={maroc} code="primes_branche" />
+                  <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(st.url, st.page)} page={st.page} />
+                </Card>
+              );
+            })()}
+
+            {dz.branches && (() => {
+              const br = dz.branches;
+              const names = t.dz.brNames;
+              return (
+                <Card data-testid="algerie-branches">
+                  <CardHeader><div><CardTitle>{t.dz.brTitle}</CardTitle><CardDescription>{t.dz.brSub}</CardDescription></div></CardHeader>
+                  <Chart kind="bar" locale={locale} categories={br.years.map(String)} unit="%" digits={1} height={340} ariaLabel={t.dz.brTitle} trend={false}
+                    series={br.series.map((s, i) => ({ name: names[s.key], data: s.data, slot: i, stack: "dz" }))} />
+                  <p className="mt-2 max-w-[90ch] text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.brNote}
+                    {br.estimes.length > 0 && <> {t.dz.estime} : {br.estimes.join(", ")}.</>}</p>
+                  <ChartTable summary={d.showTable} caption={t.dz.brTitle} exportLabel={d.exportLabel} filename="algerie-branches"
+                    columns={[{ label: d.year }, ...br.series.map((s) => ({ label: `${names[s.key]} (%)`, numeric: true }))]}
+                    rows={br.years.map((yr, i) => [{ raw: yr, text: String(yr) }, ...br.series.map((s) => ({ raw: s.data[i] ?? null, text: pct(s.data[i]) }))])} />
+                  <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(br.last.url, br.last.page)} page={br.last.page} />
+                </Card>
+              );
+            })()}
+
+            {dz.sinistres && (() => {
+              const sn = dz.sinistres;
+              const last = sn.at(-1)!;
+              const hasTak = sn.some((r) => r.takafulMds !== null);
+              return (
+                <Card data-testid="algerie-sinistres">
+                  <CardHeader><div><CardTitle>{t.dz.sinTitle}</CardTitle><CardDescription>{t.dz.sinSub}</CardDescription></div></CardHeader>
+                  <Chart kind="bar" locale={locale} categories={sn.map((r) => String(r.annee))} unit={t.dz.mds} digits={1} height={300} ariaLabel={t.dz.sinTitle}
+                    series={[{ name: t.dz.sinNames.dommages, data: sn.map((r) => r.dommagesMds), slot: 0, stack: "s" }, { name: t.dz.sinNames.personnes, data: sn.map((r) => r.personnesMds), slot: 1, stack: "s" },
+                      ...(hasTak ? [{ name: t.dz.sinNames.takaful, data: sn.map((r) => r.takafulMds), slot: 2, stack: "s" }] : [])]} />
+                  <div className="mt-4 overflow-x-auto">
+                    <table className="w-full min-w-[620px] text-sm">
+                      <thead className="text-ink-2">
+                        <tr className="border-b border-line">
+                          <th className="py-2 text-start font-normal">{t.dz.cols.annee}</th>
+                          {(["dommages", "personnes", "total"] as const).map((k) => <th key={k} className="py-2 ps-3 text-end font-normal">{t.dz.sinNames[k]} ({t.dz.mds})</th>)}
+                          <th className="py-2 ps-3 text-end font-normal">{t.dz.sinRatio}</th>
+                          <th className="py-2 ps-3 text-start font-normal">{t.dz.cols.source}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="tabular">
+                        {[...sn].reverse().map((r) => (
+                          <tr key={r.annee} className="border-b border-line/60" data-testid={`algerie-sin-${r.annee}`}>
+                            <th className="py-2 text-start font-normal">{r.annee}</th>
+                            <td className="whitespace-nowrap ps-3 text-end">{pct(r.dommagesMds)}</td>
+                            <td className="whitespace-nowrap ps-3 text-end">{pct(r.personnesMds)}</td>
+                            <td className="whitespace-nowrap ps-3 text-end" data-value={r.totalMds}>{pct(r.totalMds)}</td>
+                            <td className="whitespace-nowrap ps-3 text-end">{pct(r.surPrimes)}</td>
+                            <td className="whitespace-nowrap ps-3 text-start text-xs">
+                              <a href={pageUrl(r.source.url, r.source.page)} target="_blank" rel="noopener" className="text-accent hover:underline">{fill(t.dz.noteLink, { n: r.source.note, p: r.source.page })}</a>
+                              {r.source.estime && <span className="ms-1 text-ink-2">({t.dz.estMark})</span>}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.sinNote}</p>
+                  <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(last.source.url, last.source.page)} page={last.source.page} />
+                </Card>
+              );
+            })()}
+
             <Card data-testid="algerie-tableau">
               <CardHeader><div><CardTitle>{t.dz.tableTitle}</CardTitle><CardDescription>{t.dz.tableSub}</CardDescription></div></CardHeader>
               <div className="relative overflow-x-auto">
@@ -314,7 +394,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                         <td className="whitespace-nowrap ps-3 text-end">{r.takaful === null ? t.na : pct(r.takaful, 2)}</td>
                         <td className="whitespace-nowrap ps-3 text-start text-xs">
                           <a href={pageUrl(r.url, r.page)} target="_blank" rel="noopener" className="text-accent hover:underline">{fill(t.dz.noteLink, { n: r.note, p: r.page })}</a>
-                          <span className="ms-1 text-ink-2">({r.revise ? t.dz.revise : t.dz.provisoire})</span>
+                          <span className="ms-1 text-ink-2">({r.revise ? t.dz.revise : t.dz.provisoire}{r.ocr ? `, ${t.dz.ocr}` : ""})</span>
                         </td>
                       </tr>
                     ))}
@@ -322,6 +402,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                 </table>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.note}</p>
+              <p className="mt-2 text-xs leading-relaxed text-ink-2" data-testid="algerie-anciennes">{t.dz.oldNotes}</p>
             </Card>
           </div>
         </section>

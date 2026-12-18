@@ -852,9 +852,29 @@
  "algerie": {
   "source": "Conseil National des Assurances (Algérie), notes de conjoncture du quatrième trimestre",
   "unite": "dinars algériens (DA)",
-  "methode": "Tableau 1 « Production du marché des assurances au 31/12 » de la note du 4e trimestre. Un exercice publié dans deux notes prend la valeur de la plus récente (révisée). Sommes contrôlées : marché direct = dommages + personnes + Takaful ; total = direct + acceptations internationales + Ré-Takaful.",
+  "methode": "Tableau 1 « Production du marché des assurances au 31/12 » de la note du 4e trimestre. Un exercice publié dans deux notes prend la valeur de la plus récente (révisée). Sommes contrôlées : marché direct = dommages + personnes + Takaful ; total = direct + acceptations internationales + Ré-Takaful. Notes 2012 à 2014 : tableau « Production du secteur des assurances au 31/12 », en milliers de dinars convertis en DA ; la couche texte de la note 2013 étant brouillée, sa page est relue par OCR et n'est gardée que si les sommes se vérifient. Un exercice incomplet (sans les acceptations internationales) n'est pas repris. Notes depuis 2015 : production des assurances de dommages par branche (automobile, IRD, agricole, transport, crédit), gardée si les cinq branches font le total du tableau et que ce total égale les dommages du tableau 1 de la même note ; sinistres réglés (indemnisations) du marché, gardés si dommages + personnes + Takaful = total, la note la plus récente l'emportant.",
   "verifie_le": "2026-12-18",
   "annees": [
+   {
+    "annee": 2013,
+    "dommages": 105927069000,
+    "personnes": 8034115000,
+    "marche_direct": 113961184000,
+    "acceptations": 2679339000,
+    "total": 116640523000,
+    "note": 2013,
+    "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2013_T4.pdf",
+    "page": 6,
+    "revise": false,
+    "ocr": true,
+    "pib_md": 18231000.0,
+    "pib_source": {
+     "edition": "Comptes économiques, base 2001 (série 2001-2022)",
+     "url": "https://www.ons.dz/IMG/pdf/Compte_Economique_Base_2001.pdf",
+     "page": 12
+    },
+    "penetration": 0.64
+   },
    {
     "annee": 2014,
     "dommages": 117908414854,
@@ -866,6 +886,15 @@
     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2015_T4.pdf",
     "page": 1,
     "revise": true,
+    "branches": {
+     "automobile": 65384096799,
+     "ird": 41355242089,
+     "agricole": 3356373815,
+     "transport": 6780388436,
+     "credit": 1032313715
+    },
+    "branches_page": 3,
+    "branches_estime": false,
     "pib_md": 19253800.0,
     "pib_source": {
      "edition": "Comptes économiques, base 2001 (série 2001-2022)",
@@ -885,6 +914,26 @@
     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2016_T4-1.pdf",
     "page": 2,
     "revise": true,
+    "branches": {
+     "automobile": 66183522596,
+     "ird": 41910740996,
+     "agricole": 3757444326,
+     "transport": 5723550215,
+     "credit": 1148596140
+    },
+    "branches_page": 4,
+    "branches_estime": false,
+    "sinistres_regles": {
+     "dommages": 68106308974,
+     "personnes": 2707917357,
+     "total": 70814226331
+    },
+    "sinistres_source": {
+     "note": 2016,
+     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2016_T4-1.pdf",
+     "page": 14,
+     "estime": false
+    },
     "pib_md": 18879000.0,
     "pib_source": {
      "edition": "Comptes économiques, base 2001 (série 2001-2022)",
@@ -904,6 +953,26 @@
     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2017_T4-1.pdf",
     "page": 3,
     "revise": true,
+    "branches": {
+     "automobile": 65199840147,
+     "ird": 43067026291,
+     "agricole": 3376493976,
+     "transport": 6237911296,
+     "credit": 1310911087
+    },
+    "branches_page": 6,
+    "branches_estime": false,
+    "sinistres_regles": {
+     "dommages": 60774634197,
+     "personnes": 2624997204,
+     "total": 63399631400
+    },
+    "sinistres_source": {
+     "note": 2017,
+     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2017_T4-1.pdf",
+     "page": 4,
+     "estime": false
+    },
     "pib_md": 19783300.0,
     "pib_source": {
      "edition": "Comptes économiques, base 2001 (série 2001-2022)",
@@ -923,6 +992,26 @@
     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2018_T4-1.pdf",
     "page": 3,
     "revise": true,
+    "branches": {
+     "automobile": 65596692201,
+     "ird": 45866792293,
+     "agricole": 2624443490,
+     "transport": 5887381967,
+     "credit": 2136004287
+    },
+    "branches_page": 6,
+    "branches_estime": false,
+    "sinistres_regles": {
+     "dommages": 63820307799,
+     "personnes": 3098552173,
+     "total": 66918859972
+    },
+    "sinistres_source": {
+     "note": 2018,
+     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2018_T4-1.pdf",
+     "page": 4,
+     "estime": false
+    },
     "pib_md": 21071700.0,
     "pib_source": {
      "edition": "Comptes économiques, base 2001 (série 2001-2022)",
@@ -942,6 +1031,26 @@
     "url": "https://cna.dz/wp-content/uploads/2021/05/NC_2019_T4.pdf",
     "page": 5,
     "revise": true,
+    "branches": {
+     "automobile": 69033588873,
+     "ird": 46660876499,
+     "agricole": 2473975794,
+     "transport": 5847153545,
+     "credit": 2153380877
+    },
+    "branches_page": 12,
+    "branches_estime": false,
+    "sinistres_regles": {
+     "dommages": 63268987948,
+     "personnes": 3296948771,
+     "total": 66565936718
+    },
+    "sinistres_source": {
+     "note": 2019,
+     "url": "https://cna.dz/wp-content/uploads/2021/05/NC_2019_T4.pdf",
+     "page": 7,
+     "estime": true
+    },
     "pib_md": 22683800.0,
     "pib_source": {
      "edition": "Comptes économiques, base 2001 (série 2001-2022)",
@@ -961,6 +1070,26 @@
     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2020_T4.pdf",
     "page": 4,
     "revise": true,
+    "branches": {
+     "automobile": 69195082014,
+     "ird": 51698674198,
+     "agricole": 2684518677,
+     "transport": 6374762750,
+     "credit": 2286152672
+    },
+    "branches_page": 7,
+    "branches_estime": false,
+    "sinistres_regles": {
+     "dommages": 69461679855,
+     "personnes": 4480111284,
+     "total": 73941791139
+    },
+    "sinistres_source": {
+     "note": 2020,
+     "url": "https://cna.dz/wp-content/uploads/2021/06/NC_2020_T4.pdf",
+     "page": 5,
+     "estime": true
+    },
     "pib_md": 23090100.0,
     "pib_source": {
      "edition": "Comptes économiques, base 2001 (série 2001-2022)",
@@ -980,6 +1109,26 @@
     "url": "https://cna.dz/wp-content/uploads/2022/03/NC_2021_T4.pdf",
     "page": 4,
     "revise": true,
+    "branches": {
+     "automobile": 62662921454,
+     "ird": 53033173521,
+     "agricole": 2218505847,
+     "transport": 6070418358,
+     "credit": 2079359875
+    },
+    "branches_page": 8,
+    "branches_estime": false,
+    "sinistres_regles": {
+     "dommages": 59306139164,
+     "personnes": 4476116907,
+     "total": 63782256070
+    },
+    "sinistres_source": {
+     "note": 2021,
+     "url": "https://cna.dz/wp-content/uploads/2022/03/NC_2021_T4.pdf",
+     "page": 6,
+     "estime": true
+    },
     "pib_md": 20902100.0,
     "pib_source": {
      "edition": "Comptes économiques, base 2001 (série 2001-2022)",
@@ -1000,6 +1149,27 @@
     "url": "https://cna.dz/wp-content/uploads/2023/03/NC-T4-2022.pdf",
     "page": 4,
     "revise": true,
+    "branches": {
+     "automobile": 62038060104,
+     "ird": 59950029666,
+     "agricole": 2157189184,
+     "transport": 6668654022,
+     "credit": 2559254409
+    },
+    "branches_page": 7,
+    "branches_estime": true,
+    "sinistres_regles": {
+     "dommages": 61968978645,
+     "personnes": 7045677867,
+     "takaful": 0,
+     "total": 69014656512
+    },
+    "sinistres_source": {
+     "note": 2022,
+     "url": "https://cna.dz/wp-content/uploads/2023/03/NC-T4-2022.pdf",
+     "page": 5,
+     "estime": true
+    },
     "pib_md": 25153206.0,
     "pib_source": {
      "edition": "Comptes économiques de 2021 à 2024",
@@ -1021,6 +1191,27 @@
     "url": "https://cna.dz/wp-content/uploads/2024/03/NC-T4-2023.pdf",
     "page": 4,
     "revise": true,
+    "branches": {
+     "automobile": 64779867951,
+     "ird": 63257662259,
+     "agricole": 2433938632,
+     "transport": 7266855314,
+     "credit": 2842378783
+    },
+    "branches_page": 7,
+    "branches_estime": false,
+    "sinistres_regles": {
+     "dommages": 64417983528,
+     "personnes": 7801781536,
+     "takaful": 1604659,
+     "total": 72221369723
+    },
+    "sinistres_source": {
+     "note": 2023,
+     "url": "https://cna.dz/wp-content/uploads/2024/03/NC-T4-2023.pdf",
+     "page": 5,
+     "estime": true
+    },
     "pib_md": 32031460.0,
     "pib_source": {
      "edition": "Comptes économiques de 2021 à 2024",
@@ -1042,6 +1233,27 @@
     "url": "https://cna.dz/wp-content/uploads/2025/04/NC-T4-2024.pdf",
     "page": 4,
     "revise": true,
+    "branches": {
+     "automobile": 66403626579,
+     "ird": 66056885845,
+     "agricole": 2005066083,
+     "transport": 8483940297,
+     "credit": 3275581493
+    },
+    "branches_page": 8,
+    "branches_estime": false,
+    "sinistres_regles": {
+     "dommages": 69873074026,
+     "personnes": 7783187515,
+     "takaful": 31147145,
+     "total": 77687408686
+    },
+    "sinistres_source": {
+     "note": 2024,
+     "url": "https://cna.dz/wp-content/uploads/2025/04/NC-T4-2024.pdf",
+     "page": 5,
+     "estime": false
+    },
     "pib_md": 33678708.0,
     "pib_source": {
      "edition": "Comptes économiques de 2021 à 2024",
@@ -1063,6 +1275,27 @@
     "url": "https://cna.dz/wp-content/uploads/2026/03/NC-T4-2025-1.pdf",
     "page": 6,
     "revise": true,
+    "branches": {
+     "automobile": 71317950472,
+     "ird": 67597336639,
+     "agricole": 2368380488,
+     "transport": 7368361331,
+     "credit": 3560220123
+    },
+    "branches_page": 11,
+    "branches_estime": false,
+    "sinistres_regles": {
+     "dommages": 70759674535,
+     "personnes": 8467717013,
+     "takaful": 119940978,
+     "total": 79347332527
+    },
+    "sinistres_source": {
+     "note": 2025,
+     "url": "https://cna.dz/wp-content/uploads/2026/03/NC-T4-2025-1.pdf",
+     "page": 7,
+     "estime": false
+    },
     "pib_md": 36103525.0,
     "pib_source": {
      "edition": "Comptes économiques de 2021 à 2024",
@@ -1083,7 +1316,28 @@
     "note": 2025,
     "url": "https://cna.dz/wp-content/uploads/2026/03/NC-T4-2025-1.pdf",
     "page": 6,
-    "revise": false
+    "revise": false,
+    "branches": {
+     "automobile": 78892871613,
+     "ird": 72581565464,
+     "agricole": 2784494591,
+     "transport": 7725627324,
+     "credit": 3817957198
+    },
+    "branches_page": 11,
+    "branches_estime": false,
+    "sinistres_regles": {
+     "dommages": 76418392985,
+     "personnes": 8948018735,
+     "takaful": 264599685,
+     "total": 85631011405
+    },
+    "sinistres_source": {
+     "note": 2025,
+     "url": "https://cna.dz/wp-content/uploads/2026/03/NC-T4-2025-1.pdf",
+     "page": 7,
+     "estime": false
+    }
    }
   ],
   "pib_source": "Office National des Statistiques (Algérie), comptes économiques, base 2001"

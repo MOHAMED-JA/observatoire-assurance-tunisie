@@ -1171,8 +1171,23 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
 - **Source** : Conseil National des Assurances (Algérie), « Note de conjoncture » du quatrième trimestre, listée sur
   https://cna.dz/notes-de-conjoncture/ ; tableau 1 « Production du marché des assurances au 31/12/AAAA » (chiffre
   d'affaires en DA de l'exercice et du précédent : assurances de dommages, de personnes, Takaful, marché direct,
-  acceptations internationales, Ré-Takaful, total). Notes T4 2015 à 2025 lues, soit les exercices 2014 à 2025. Les
-  notes plus anciennes (2006-2014) ont une autre mise en page et ne sont pas lues.
+  acceptations internationales, Ré-Takaful, total). Notes T4 2015 à 2025 lues, soit les exercices 2014 à 2025.
+- **Notes 2012 à 2014** : tableau « Production du secteur des assurances au 31/12 », en milliers de dinars (convertis
+  en DA). Seul 2013 est repris, de la note 2013 : sa couche texte est brouillée (caractères doublés), la page du
+  tableau est relue par OCR (Tesseract, français) et gardée parce que ses sommes se vérifient (113 961 184 + 2 679 339
+  = 116 640 523 milliers de DA). Écartés, avec leur motif dans `exercices_ecartes` : 2011 et 2012 (note 2012 : le
+  total imprimé n'est pas direct + acceptations), 2013 et 2014 de la note 2014 (pas d'acceptations internationales).
+  Les notes 2006 à 2011 ne sont pas lues : leurs tableaux ne donnent que le quatrième trimestre seul, l'année entière
+  n'y figurant qu'en chiffres arrondis dans le texte ou dans un graphique.
+- **Branches des dommages** (notes depuis 2015) : tableau « Production des assurances de dommages au 31/12 (par
+  branche) » ; les cinq branches automobile, IRD, agricole, transport, crédit (premières lignes de chaque branche, avant
+  leurs sous-branches). Gardées si leur somme égale le total du tableau (à 5 DA ou un milliardième près : 11 DA
+  d'arrondi sur 131,8 milliards dans la note 2019) et si ce total égale les dommages du tableau 1 de la note retenue.
+- **Sinistres réglés** (notes depuis 2016) : bloc « Indemnisations » ou « Sinistres réglés » du tableau des sinistres
+  du marché (montants) ; dommages + personnes + Takaful = total, total supérieur à un milliard de DA (le tableau de la
+  note 2015, en milliers malgré son en-tête « En DA », est écarté). La note la plus récente l'emporte. Un exercice est
+  marqué estimé ou incomplet quand sa date porte un astérisque, ou quand un renvoi du tableau mène à une note
+  « *… estimés » ou « *… données manquantes / incomplètes ».
 - **Contrôles** : marché direct = dommages + personnes + Takaful ; total = direct + acceptations + Ré-Takaful, à
   5 DA près ; sinon la note est refusée. L'ordre des deux colonnes d'exercice est lu dans l'en-tête (il change selon
   les années). Un exercice publié dans deux notes prend la valeur de la plus récente (révisée).
@@ -1181,7 +1196,10 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
 - **Mise à jour** : une note T4 par an ; `python -m oat.cli algerie` (10 s entre deux téléchargements).
 - **Usage** : `maroc.json` → bloc `algerie`. Le site calcule l'indice base 100 des primes (première année commune avec
   la Tunisie et le Maroc), l'évolution annuelle, et les parts des assurances de personnes, des acceptations et du
-  Takaful, et la pénétration (total / PIB de l'ONS, ci-dessous). Aucune conversion de devise.
+  Takaful, et la pénétration (total / PIB de l'ONS, ci-dessous) ; la structure par branche en % des affaires directes
+  conventionnelles, la structure comparée des trois marchés en quatre groupes approchés (automobile, transport,
+  personnes = vie + santé pour la Tunisie et le Maroc, autres dommages), et les sinistres réglés rapportés aux primes
+  directes (pas un ratio sinistres à primes comptable). Aucune conversion de devise.
 
 ## PIB nominal de l'Algérie (ONS, comptes économiques)
 

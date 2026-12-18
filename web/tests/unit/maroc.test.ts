@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cagr, compareAlgerie, compareFinance, compareMaroc, indexPair, maStructure, type Maroc } from "@/lib/maroc";
+import { cagr, compareAlgerie, compareFinance, compareMaroc, dzStructure, indexPair, maStructure, type Maroc } from "@/lib/maroc";
 import type { Market } from "@/lib/types";
 import { load } from "./load";
 
@@ -28,6 +28,31 @@ describe("comparaison Tunisie-Maroc", () => {
     expect(compareAlgerie(sector, { ...m, algerie: null })).toBeNull();
   });
 
+  it("Algérie : structure, branches et sinistres réglés", () => {
+    // DEMO-TEST : 100 Mds de dommages (auto 50, IRD 30, agricole 5, transport 10, crédit 5) et 25 de personnes
+    const base = { annee: 2023, dommages: 100e9, personnes: 25e9, marche_direct: 125e9, acceptations: 5e9, total: 130e9, note: 2024,
+      url: "https://cna.dz/n.pdf", page: 4, revise: true };
+    const withB = { ...base, branches: { automobile: 50e9, ird: 30e9, agricole: 5e9, transport: 10e9, credit: 5e9 }, branches_page: 8, branches_estime: true,
+      sinistres_regles: { dommages: 60e9, personnes: 7.5e9, takaful: 0.05e9, total: 67.55e9 }, sinistres_source: { note: 2024, url: "https://cna.dz/n.pdf", page: 5, estime: false } };
+    expect(dzStructure(withB)).toEqual({ auto: 40, transport: 8, personnes: 20, autres: 32 });
+    expect(dzStructure(base)).toBeNull();
+    const m = { series: {}, branches: { automobile: { valeurs: { "2023": 30 } }, epargne_dirhams: { valeurs: { "2023": 70 } } },
+      branches_non_controlees: [], takaful_kdh: {}, concentration: {},
+      algerie: { source: "", unite: "DA", methode: "", verifie_le: "", annees: [{ ...base, annee: 2022 }, withB] } } as unknown as Maroc;
+    const sector = { branches: { annees: [{ annee: 2023, total: { total_directes: "100", vie: "20", sante: "10", auto: "40", transport: "5", incendie: "25" } }] } } as never;
+    const c = compareAlgerie(sector, m)!;
+    expect(c.structure).toMatchObject({ annee: 2023, estime: true, page: 8, dz: { auto: 40, transport: 8, personnes: 20, autres: 32 },
+      tn: { auto: 40, transport: 5, personnes: 30, autres: 25 }, ma: { auto: 30, transport: 0, personnes: 70, autres: 0 } });
+    expect(c.branches!.years).toEqual([2023]);
+    expect(c.branches!.series.find((s) => s.key === "automobile")!.data).toEqual([40]);
+    expect(c.branches!.series.find((s) => s.key === "personnes")!.data).toEqual([20]);
+    expect(c.branches!.estimes).toEqual([2023]);
+    expect(c.sinistres).toEqual([{ annee: 2023, dommagesMds: 60, personnesMds: 7.5, takafulMds: 0.05, totalMds: 67.6, surPrimes: 54,
+      source: { note: 2024, url: "https://cna.dz/n.pdf", page: 5, estime: false } }]);
+    const none = compareAlgerie(sector, { ...m, algerie: { ...m.algerie!, annees: [base] } })!;
+    expect([none.structure, none.branches, none.sinistres]).toEqual([null, null, null]);
+  });
+
   it("Algérie, données réelles : sommes contrôlées, note la plus récente", () => {
     const m = load<Maroc>("maroc.json");
     if (!m.algerie) return;
@@ -37,9 +62,22 @@ describe("comparaison Tunisie-Maroc", () => {
       expect(r.note === r.annee || r.note === r.annee + 1).toBe(true);
       expect(r.url.startsWith("https://cna.dz/")).toBe(true);
       if (r.pib_md !== undefined) expect(r.penetration).toBeCloseTo((r.total / (r.pib_md * 1e6)) * 100, 2);
+      if (r.branches) {
+        const sum = Object.values(r.branches).reduce((a, v) => a + v, 0);
+        expect(Math.abs(sum - r.dommages)).toBeLessThanOrEqual(Math.max(5, r.dommages / 1e9));
+      }
+      if (r.sinistres_regles) {
+        const s = r.sinistres_regles;
+        expect(Math.abs(s.dommages + s.personnes + (s.takaful ?? 0) - s.total)).toBeLessThanOrEqual(Math.max(5, s.total / 1e9));
+        expect(s.total).toBeGreaterThan(1e9);
+      }
     }
     const c = compareAlgerie(load<Market>("market.json").secteur, m)!;
     expect(c.rows.at(-1)!.totalMds).toBe(Math.round(m.algerie.annees.at(-1)!.total / 1e8) / 10);
+    if (c.structure) {
+      const total = Object.values(c.structure.dz).reduce((a, v) => a + v, 0);
+      expect(Math.abs(total - 100)).toBeLessThan(0.3);
+    }
   });
 
   it("indice base 100 la première année commune, croissance moyenne", () => {

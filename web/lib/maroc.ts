@@ -25,7 +25,16 @@ export interface AlgerieAnnee {
   re_takaful?: number; total: number; note: number; url: string; page: number; revise: boolean;
   /** PIB nominal de l'ONS (millions de DA) et pénétration calculée = total / PIB, en % */
   pib_md?: number; pib_source?: { edition: string; url: string; page: number }; penetration?: number;
+  /** tableau relu par OCR (note 2013, couche texte brouillée) */
+  ocr?: boolean;
+  /** production des assurances de dommages par branche (même note que le tableau 1), en DA */
+  branches?: Record<DzBranche, number>; branches_page?: number; branches_estime?: boolean;
+  /** sinistres réglés (indemnisations) du marché, en DA, et la note d'où ils viennent */
+  sinistres_regles?: { dommages: number; personnes: number; takaful?: number; total: number };
+  sinistres_source?: { note: number; url: string; page: number; estime: boolean };
 }
+export const DZ_BRANCHES = ["automobile", "ird", "agricole", "transport", "credit"] as const;
+export type DzBranche = (typeof DZ_BRANCHES)[number];
 export interface Algerie { source: string; unite: string; methode: string; verifie_le: string; annees: AlgerieAnnee[]; pib_source?: string }
 
 /** Sociétés takaful du tableau de la FTUSA (Al Baraka : ex-El Amana Takaful). */
@@ -242,7 +251,7 @@ export function compareAlgerie(sector: Sector | undefined, m: Maroc) {
   const rows = dz.map((r, i) => {
     const prev = dz[i - 1];
     return {
-      annee: r.annee, note: r.note, url: r.url, page: r.page, revise: r.revise,
+      annee: r.annee, note: r.note, url: r.url, page: r.page, revise: r.revise, ocr: !!r.ocr,
       totalMds: round(r.total / 1e9, 1),
       croissance: prev && prev.annee === r.annee - 1 ? round((r.total / prev.total - 1) * 100, 1) : null,
       personnes: round((r.personnes / r.marche_direct) * 100, 1),
@@ -255,6 +264,20 @@ export function compareAlgerie(sector: Sector | undefined, m: Maroc) {
   });
   const first = dz[0]!.annee;
   const last = dz.at(-1)!.annee;
+  // structure : quatre groupes qui se correspondent à peu près dans les trois pays (affaires directes)
+  const structYears = dz.filter((r) => r.branches && (tnStructure(sector, r.annee) || maStructure(m, r.annee))).map((r) => r.annee);
+  const both = structYears.filter((y) => tnStructure(sector, y) && maStructure(m, y));
+  const structYear = both.at(-1) ?? structYears.at(-1) ?? null;
+  const structRow = dz.find((r) => r.annee === structYear);
+  const tnS = structYear === null ? null : tnStructure(sector, structYear);
+  const maS = structYear === null ? null : maStructure(m, structYear);
+  // branches de l'Algérie année par année, en % des affaires directes conventionnelles (dommages + personnes)
+  const withBranches = dz.filter((r) => r.branches);
+  const branchShare = (r: AlgerieAnnee, k: DzBranche | "personnes") => {
+    const base = r.dommages + r.personnes;
+    return round(((k === "personnes" ? r.personnes : r.branches![k]) / base) * 100, 1);
+  };
+  const withClaims = dz.filter((r) => r.sinistres_regles);
   // pénétration : FTUSA (Tunisie) et ACAPS (Maroc) citées ; Algérie calculée avec le PIB de l'ONS
   const penDz = dz.filter((r) => r.penetration !== undefined);
   const penTn = tnSerie(sector?.penetration);
@@ -267,5 +290,42 @@ export function compareAlgerie(sector: Sector | undefined, m: Maroc) {
     index: { base, years, tn: idx(tn), ma: idx(ma), dz: idx(dzTotal) },
     rows,
     growth: { from: first, to: last, dz: cagr(dzTotal, first, last) },
+    structure: structRow ? {
+      annee: structRow.annee, estime: !!structRow.branches_estime, page: structRow.branches_page!, url: structRow.url, note: structRow.note,
+      dz: dzStructure(structRow)!, tn: tnS ? toFour(tnS) : null, ma: maS ? toFour(maS) : null,
+    } : null,
+    branches: withBranches.length === 0 ? null : {
+      years: withBranches.map((r) => r.annee),
+      series: [...DZ_BRANCHES, "personnes" as const].map((k) => ({ key: k, data: withBranches.map((r) => branchShare(r, k)) })),
+      estimes: withBranches.filter((r) => r.branches_estime).map((r) => r.annee),
+      last: { url: withBranches.at(-1)!.url, page: withBranches.at(-1)!.branches_page! },
+    },
+    sinistres: withClaims.length === 0 ? null : withClaims.map((r) => {
+      const s = r.sinistres_regles!;
+      return {
+        annee: r.annee, dommagesMds: round(s.dommages / 1e9, 1), personnesMds: round(s.personnes / 1e9, 1),
+        takafulMds: s.takaful === undefined ? null : round(s.takaful / 1e9, 2), totalMds: round(s.total / 1e9, 1),
+        /** indemnisations de l'année rapportées aux primes directes de l'année : pas une sinistralité comptable */
+        surPrimes: round((s.total / r.marche_direct) * 100, 1),
+        source: r.sinistres_source!,
+      };
+    }),
   };
+}
+
+export const STRUCT4 = ["auto", "transport", "personnes", "autres"] as const;
+export type Struct4 = (typeof STRUCT4)[number];
+
+/** Vie + santé (Tunisie, Maroc) rapprochées des « assurances de personnes » algériennes ; les autres groupes tels quels. */
+function toFour(s: Record<Group, number>): Record<Struct4, number> {
+  return { auto: s.auto, transport: s.transport, personnes: round(s.vie + s.sante, 1), autres: s.autres };
+}
+
+/** Algérie : parts en % des affaires directes conventionnelles (dommages par branche + personnes, Takaful exclu). */
+export function dzStructure(r: AlgerieAnnee): Record<Struct4, number> | null {
+  if (!r.branches) return null;
+  const b = r.branches;
+  const base = r.dommages + r.personnes;
+  const pc = (v: number) => round((v / base) * 100, 1);
+  return { auto: pc(b.automobile), transport: pc(b.transport), personnes: pc(r.personnes), autres: pc(b.ird + b.agricole + b.credit) };
 }

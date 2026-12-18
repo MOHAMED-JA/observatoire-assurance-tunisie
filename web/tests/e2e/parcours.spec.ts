@@ -1540,6 +1540,26 @@ test("Tunisie et Maroc : chiffres de l'ACAPS repris tels quels, sources et docum
     await expect(page.getByTestId("algerie-tableau").locator("tbody tr")).toHaveCount(dz.annees.length);
     await expect(page.getByTestId(`algerie-${r.annee}`).getByRole("link")).toHaveAttribute("href", `${r.url}#page=${r.page}`);
     await expect(page.getByTestId(`algerie-${r.annee}`)).toContainText(new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(mds));
+    const fmt1 = (v: number) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v);
+    // exercice relu par OCR (note 2013) : mention à côté de sa source
+    const ocr = dz.annees.find((x) => (x as { ocr?: boolean }).ocr);
+    if (ocr) await expect(page.getByTestId(`algerie-${ocr.annee}`)).toContainText("relu par OCR");
+    await expect(page.getByTestId("algerie-anciennes")).toContainText("2012");
+    // branches et sinistres réglés : cartes présentes si le CNA les donne, lien vers la page du tableau
+    type Sin = { annee: number; sinistres_regles?: { total: number }; sinistres_source?: { url: string; page: number } };
+    const sin = (dz.annees as Sin[]).filter((x) => x.sinistres_regles);
+    if ((dz.annees as { branches?: object }[]).some((x) => x.branches)) {
+      await expect(page.getByTestId("algerie-structure")).toBeVisible();
+      await expect(page.getByTestId("algerie-branches")).toBeVisible();
+    }
+    if (sin.length) {
+      const ls = sin.at(-1)!;
+      await expect(page.getByTestId("algerie-sinistres").locator("tbody tr")).toHaveCount(sin.length);
+      const row = page.getByTestId(`algerie-sin-${ls.annee}`);
+      await expect(row.getByRole("link")).toHaveAttribute("href", `${ls.sinistres_source!.url}#page=${ls.sinistres_source!.page}`);
+      await expect(row.locator("[data-value]")).toHaveAttribute("data-value", String(Math.round(ls.sinistres_regles!.total / 1e8) / 10));
+      await expect(row).toContainText(fmt1(Math.round(ls.sinistres_regles!.total / 1e8) / 10));
+    }
   }
   await axe(page);
   await page.goto("/ar/maroc/");

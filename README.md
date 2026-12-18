@@ -106,8 +106,16 @@ Mise à jour annuelle : `python -m oat.cli pib`.
 
 ## Algérie (18/12/2026)
 
-La page « Tunisie et Maroc » a une section « Et l'Algérie ? » : chiffre d'affaires du marché algérien de 2014 à 2025,
+La page « Tunisie et Maroc » a une section « Et l'Algérie ? » : chiffre d'affaires du marché algérien de 2013 à 2025,
 lu dans le tableau 1 des notes de conjoncture du quatrième trimestre du Conseil National des Assurances (cna.dz).
+2013 vient de la note 2013, dont la couche texte est brouillée : sa page est relue par OCR et gardée parce que ses
+sommes se vérifient. Avant 2013, rien n'est repris : les notes 2006-2011 ne donnent en tableau que le quatrième
+trimestre seul, les totaux de la note 2012 ne font pas la somme de leurs lignes, la note 2014 n'a pas les acceptations
+(motifs enregistrés dans `exercices_ecartes` du fichier de référence). Depuis 2014, la section montre aussi la
+production des assurances de dommages par branche (automobile, IRD, agricole, transport, crédit ; total égal aux
+dommages du tableau 1) et une structure comparée des trois marchés en quatre groupes approchés (automobile, transport,
+personnes = vie + santé, autres dommages), et, depuis 2015, les sinistres réglés (indemnisations) avec leur rapport
+aux primes directes ; les chiffres que le CNA signale estimés ou incomplets sont marqués.
 Chaque exercice garde la note et la page d'où il vient ; un exercice repris révisé par la note suivante prend la valeur
 révisée. Les sommes sont contrôlées à la lecture (marché direct = dommages + personnes + Takaful ; total = direct +
 acceptations + Ré-Takaful). Montants en dinars algériens, jamais convertis : la comparaison avec la Tunisie et le Maroc
