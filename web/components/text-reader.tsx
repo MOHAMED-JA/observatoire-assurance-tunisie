@@ -167,7 +167,7 @@ export function TextReader({ locale, doc, machine = NO_MT }: { locale: Locale; d
 
   return (
     <div className="grid gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]" data-testid="reader">
-      <aside className="order-2 lg:order-1 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto" aria-label={r.toc}>
+      <aside className="order-2 min-w-0 lg:order-1 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:self-start lg:overflow-y-auto" aria-label={r.toc}>
         <details className="group rounded-2xl border border-line bg-surface p-4 lg:open:block" open>
           <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold">
             <ListTree size={16} aria-hidden />{r.toc}
@@ -182,7 +182,7 @@ export function TextReader({ locale, doc, machine = NO_MT }: { locale: Locale; d
             <button type="submit" className="grid size-9 place-items-center rounded-lg border border-line hover:border-accent cursor-pointer" aria-label={r.goArticle}><Hash size={15} aria-hidden /></button>
           </form>
           {toc.length > 0 && (
-            <nav className="mt-3 text-sm" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
+            <nav className="mt-3 text-sm [overflow-wrap:anywhere]" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
               <ul className="space-y-0.5">
                 {toc.map((p) => (
                   <li key={p.anchor}>
@@ -263,7 +263,7 @@ export function TextReader({ locale, doc, machine = NO_MT }: { locale: Locale; d
           <p className="text-ink-2" aria-busy="true">{r.loading}</p>
         ) : (
           <div ref={textRef} dir={lang === "ar" ? "rtl" : "ltr"} lang={lang} data-testid="reader-text"
-            className={cn("space-y-4 rounded-2xl border border-line bg-surface p-5 leading-relaxed md:p-8", lang === "ar" ? "text-[17px] leading-loose" : "text-[15.5px]")}>
+            className={cn("space-y-4 rounded-2xl border border-line bg-surface p-5 leading-relaxed [overflow-wrap:anywhere] md:p-8", lang === "ar" ? "text-[17px] leading-loose" : "text-[15.5px]")}>
             {visible.map((p) => {
               const rs = ranges.get(p.i) ?? [];
               const first = firsts.get(p.i) ?? 0;

@@ -196,3 +196,18 @@ test("le contrôle repère une page cassée", async ({ page }) => {
   expect(defects.some((d) => d.includes("bloc trop large"))).toBe(true);
   expect(defects.some((d) => d.startsWith("chevauchement") && d.includes("bouton mal placé"))).toBe(true);
 });
+
+/** Textes réglementaires aux longues suites de points ou intitulés sans espace (sommaire, formulaires) : le lecteur
+ *  doit couper les mots plutôt qu'élargir la page sur mobile. */
+test("lecteur réglementaire : pas de débordement horizontal (lignes de points, intitulés longs)", async ({ page }) => {
+  const docs = (JSON.parse(readFileSync(join(process.cwd(), "..", "data", "public", "reglementation.json"), "utf8")) as { documents: { slug?: string }[] }).documents;
+  const slugs = ["reglement-2018-3", "code-assurances"].filter((s) => docs.some((d) => d.slug === s));
+  for (const lang of LANGS) {
+    for (const slug of slugs) {
+      await page.goto(`/${lang}/reglementation/${slug}/`);
+      await expect(page.getByTestId("reader")).toBeVisible();
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(over, `/${lang}/reglementation/${slug}/`).toBeLessThanOrEqual(1);
+    }
+  }
+});
