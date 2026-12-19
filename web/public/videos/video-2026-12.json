@@ -1,0 +1,44 @@
+{
+  "mois": "2026-12",
+  "libelle": "décembre 2026",
+  "titre": "L'assurance en Tunisie — décembre 2026",
+  "genere_le": "2026-12-19T02:04:32.353Z",
+  "periode": {
+    "du": "2026-12-01",
+    "au": "2026-12-19"
+  },
+  "duree_s": 59.5,
+  "taille_o": 13705907,
+  "fichier": "video-2026-12.mp4",
+  "voix": [
+    "L'assurance en Tunisie : le point de décembre 2026, d'après les chiffres officiels.",
+    "En 2025, les primes du secteur ont atteint 4243 millions de dinars, en hausse de 11,1 pour cent sur un an.",
+    "Star est en tête avec 11,4 pour cent du marché, devant Assurances Biat et Assurances Maghrebia.",
+    "L'assurance pèse 2,47 pour cent du PIB. Taux directeur : 7 pour cent. Inflation : 5,6 pour cent sur un an.",
+    "Aucune publication officielle datée de ce mois-ci. Les dernières, en octobre 2026 : 7 compagnies ont publié les indicateurs du 3e trimestre 2026.",
+    "À découvrir sur le site : Projections en éventail. Estimations et leur incertitude.",
+    "Toutes les données et leurs sources sont sur l'Observatoire Assurance Tunisie."
+  ],
+  "sources": [
+    {
+      "libelle": "FTUSA, primes du secteur 2025",
+      "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf"
+    },
+    {
+      "libelle": "FTUSA, parts de marché 2025",
+      "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf"
+    },
+    {
+      "libelle": "FTUSA, pénétration 2025",
+      "url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf"
+    },
+    {
+      "libelle": "Taux directeur (BCT)",
+      "url": "https://www.bct.gov.tn/bct/siteprod/indicateurs.jsp"
+    },
+    {
+      "libelle": "Inflation sur un an (INS)",
+      "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/R%C3%A9sultats_d%C3%A9finitifs_IPC_Base_2015_Novembre_2026.xlsx"
+    }
+  ]
+}
