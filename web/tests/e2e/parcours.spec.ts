@@ -519,7 +519,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(29);
+  await expect(menu.getByRole("link")).toHaveCount(30);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Réseau d'agents par gouvernorat");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -541,7 +541,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(29 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(30 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -1637,6 +1637,35 @@ test("projections en éventail : séries, horizon, scénarios estimés, vérific
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("إسقاطات على شكل مروحة");
   await expect(page.getByTestId("fan-s-auto")).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByTestId("fan-h-label")).toContainText("3 سنة");
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("vidéo du mois : scénario calculé, lecteur, sous-titres, texte et sources, arabe", async ({ page, request }) => {
+  const errors = collectErrors(page);
+  // scénario lu par le script de rendu : chiffres publiés, scènes dans l'ordre, voix off en français
+  const sc = await (await request.get("/video/scenario.json")).json();
+  expect(sc.scenes[0].id).toBe("intro");
+  expect(sc.scenes.at(-1).id).toBe("outro");
+  expect(sc.scenes.find((s: { id: string }) => s.id === "nouveautes").voix).toMatch(/publi/);
+  for (const s of sc.scenes) expect(s.voix.length).toBeGreaterThan(10);
+  await page.goto("/fr/video-du-mois/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Vidéo du mois");
+  if (await page.getByTestId("video-none").count()) {
+    await expect(page.getByTestId("video-none")).toContainText("1er du mois");
+  } else {
+    const v = page.getByTestId("video-player");
+    await expect(v).toHaveAttribute("preload", "none");
+    await expect(v).toHaveAttribute("poster", /\/videos\/video-\d{4}-\d{2}\.jpg$/);
+    await expect(v.locator("source")).toHaveAttribute("src", /\/videos\/video-\d{4}-\d{2}\.mp4$/);
+    const vtt = await request.get((await v.locator("track").getAttribute("src"))!);
+    expect((await vtt.text()).startsWith("WEBVTT")).toBe(true);
+    await expect(page.getByTestId("video-script").locator("p").first()).toContainText("L'assurance en Tunisie");
+    await expect(page.getByTestId("video-download")).toHaveAttribute("href", /releases\/tag\/video-\d{4}-\d{2}$/);
+  }
+  await axe(page);
+  await page.goto("/ar/video-du-mois/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("فيديو الشهر");
   await axe(page);
   expect(errors).toEqual([]);
 });

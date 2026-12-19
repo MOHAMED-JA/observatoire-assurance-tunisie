@@ -4,7 +4,7 @@ name: Publication du site
 # GitHub Pages, seulement si les tests de bout en bout passent sur les données du jour.
 on:
   workflow_run:
-    workflows: ["Collecte quotidienne", "Rapport mensuel"]
+    workflows: ["Collecte quotidienne", "Rapport mensuel", "Vidéo du mois"]
     types: [completed]
   push:
     branches: [main]
@@ -53,6 +53,14 @@ jobs:
         run: npm run e2e
       - name: Fiches PDF d'une page par société (copiées dans le site par la construction suivante)
         run: node scripts/company-sheets.mjs
+      - name: Vidéos du mois (MP4 des versions GitHub, copiés dans le site, jamais versionnés)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in $(ls public/videos/video-*.json 2>/dev/null | sort -r | head -12); do
+            tag=$(basename "$f" .json)
+            gh release download "$tag" -p "$tag.mp4" -D public/videos --clobber || echo "MP4 absent pour $tag"
+          done
       - name: Construction pour GitHub Pages
         run: |
           npm run build

@@ -25,6 +25,8 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.startsWith(`${SCOPE}duckdb/`)) return;
   // numéro de version du site : toujours lu sur le serveur (carte « Nouvelle version disponible »)
   if (url.pathname === `${SCOPE}version.json`) return;
+  // vidéos et maquettes 3D : lues par morceaux (requêtes Range) ou volumineuses, laissées au navigateur
+  if (/\.(mp4|glb)$/.test(url.pathname)) return;
 
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then((res) => {

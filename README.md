@@ -249,6 +249,16 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   premières compagnies étiquetées, puis « Poser sur mon bureau » avec la caméra du téléphone (Android : WebXR ou
   Scene Viewer ; iPhone : Quick Look, sans étiquettes). Gratuit, sans compte ni application à installer. Tableau des
   parts, export et source (page du rapport) sous la maquette.
+- **Vidéo du mois** (`/video-du-mois/`, FR/AR, vidéo en français) : chaque 1er du mois, le workflow « Vidéo du mois »
+  fabrique une vidéo 16:9 d'environ une minute. Le site calcule le scénario (`/video/scenario.json`) : primes du
+  secteur, premières compagnies, pénétration, taux directeur, inflation, publications officielles du mois (ou, s'il n'y
+  en a pas, les dernières parues, dites comme telles) et une page du site à découvrir. Le script
+  `web/scripts/monthly-video.mjs` capture de vraies pages, enregistre la voix off avec Piper (voix libre « tom »),
+  dessine chaque image sur un canevas (`web/video/studio.js`), synthétise la musique (`web/video/music.mjs`) et
+  assemble avec ffmpeg (sous-titres incrustés et fichier VTT, -14 LUFS). Le MP4 est publié dans une version GitHub
+  `video-AAAA-MM` et copié dans le site à la publication ; fiche, miniature, sous-titres et texte de la voix off sont
+  versionnés dans `web/public/videos/`. Essai local : `PIPER_MODEL=…/fr_FR-tom-medium.onnx node scripts/monthly-video.mjs`
+  après `npm run build` (`VIDEO_FPS=10` pour un brouillon rapide).
 - **Graphe de connaissances** (`/graphe/`, FR/AR) : un réseau de 89 nœuds qui relie le CGA, les 24 compagnies (taille
   = part de marché), les 5 groupes, les catégories (vie, non-vie, mixte, réassurance, cotées en bourse), les documents
   publiés par chaque société (états financiers annuels et semestriels, indicateurs trimestriels au CMF, rapports

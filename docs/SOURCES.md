@@ -1257,3 +1257,19 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
 - **Usage** : `maroc.json` → `algerie.annees[].pib_md`, `pib_source` et `penetration` (total du CNA / PIB, en %,
   calculé par l'observatoire).
 
+
+## Vidéo du mois (fabriquée à partir des sources ci-dessus) ✅ (19/12/2026)
+
+- **Chiffres** : uniquement ceux déjà publiés sur le site, lus à la construction (`web/lib/monthly-video.ts`,
+  `web/lib/monthly-video-data.ts`, servis en `/video/scenario.json`) : primes, parts et pénétration de la FTUSA (S25),
+  taux directeur de la BCT (S3), inflation de l'INS, publications des sociétés au CMF (S7, S18). Les publications « du
+  mois » sont comptées selon leur **date de publication officielle**, pas selon la date de collecte ; s'il n'y en a
+  pas, la vidéo le dit et rappelle les dernières parues, avec leur mois. Une scène sans donnée est retirée.
+- **Captures** : vraies pages du site construit, prises par Playwright au moment du rendu.
+- **Voix off** : Piper (`piper-tts`, logiciel libre, GPL-3.0) avec la voix française « tom » de
+  `rhasspy/piper-voices` sur Hugging Face (`fr/fr_FR/tom/medium`, jeu de données sous licence AGPL-3.0, carte du
+  modèle vérifiée le 19/12/2026). Le modèle est téléchargé par le workflow, jamais versionné.
+- **Musique et effets** : synthétisés par le code (`web/video/music.mjs`), aucun échantillon.
+- **Fabrication** : `web/scripts/monthly-video.mjs` (canevas `web/video/studio.js`, assemblage ffmpeg, -14 LUFS),
+  workflow `.github/workflows/video-du-mois.yml` le 1er du mois. MP4 publié dans la version GitHub `video-AAAA-MM`,
+  fiche, miniature, sous-titres (VTT) et texte de la voix off dans `web/public/videos/`. Gratuit, sans compte.

@@ -1,0 +1,97 @@
+name: Vidéo du mois
+
+# Le 1er de chaque mois : vidéo 16:9 d'environ une minute (chiffres du secteur, repères, dernières publications, une
+# page à découvrir), fabriquée à partir du site construit sur les données du jour. Voix off Piper (modèle libre
+# fr_FR-tom-medium), musique synthétisée par le code, assemblage ffmpeg : aucun service payant.
+# Fiche, miniature, sous-titres et texte : web/public/videos/ (versionnés). MP4 : version GitHub « video-AAAA-MM »,
+# copiée dans le site par le workflow de publication.
+on:
+  schedule:
+    - cron: "17 9 1 * *"   # 10:17 heure de Tunis, le 1er du mois (après le rapport mensuel)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collecte   # même file que la collecte : jamais deux enregistrements simultanés sur main
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - name: Construction du site (données du jour)
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Navigateur
+        timeout-minutes: 25
+        run: |
+          for i in 1 2 3; do
+            timeout 480 npx playwright install --with-deps chromium && exit 0
+            echo "Installation du navigateur interrompue (essai $i), nouvel essai…"; sleep 15
+          done
+          exit 1
+      - name: ffmpeg et Piper
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet "piper-tts==1.9.0"
+      - name: Modèle de voix (cache)
+        uses: actions/cache@v4
+        with:
+          path: web/.voix
+          key: piper-fr_FR-tom-medium-v1
+      - name: Téléchargement du modèle de voix (Hugging Face, rhasspy/piper-voices)
+        run: |
+          mkdir -p .voix
+          for f in fr_FR-tom-medium.onnx fr_FR-tom-medium.onnx.json; do
+            [ -s ".voix/$f" ] || curl -fsSL --retry 3 -o ".voix/$f" "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/tom/medium/$f"
+          done
+      - name: Fabrication de la vidéo
+        run: node scripts/monthly-video.mjs
+        env:
+          PIPER_MODEL: .voix/fr_FR-tom-medium.onnx
+      - name: Enregistrer la fiche, la miniature et les sous-titres
+        id: enregistrer
+        run: |
+          tag=$(ls public/videos/video-*.json | sort | tail -1 | xargs basename | sed 's/\.json$//')
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          git config user.name "observatoire-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/videos/
+          if git diff --cached --quiet; then
+            echo "Fiche déjà enregistrée."
+          else
+            git commit -m "Vidéo du mois ${tag#video-}"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep $((i * 10)); done
+          fi
+      - name: Publier le MP4 dans une version GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.enregistrer.outputs.tag }}
+        run: |
+          titre=$(node -p "require('./public/videos/$TAG.json').titre")
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "video-out/$TAG.mp4" "public/videos/$TAG.jpg" "public/videos/$TAG.vtt" --clobber
+            gh release edit "$TAG" --title "$titre" --notes-file "public/videos/$TAG.txt"
+          else
+            gh release create "$TAG" "video-out/$TAG.mp4" "public/videos/$TAG.jpg" "public/videos/$TAG.vtt" \
+              --title "$titre" --notes-file "public/videos/$TAG.txt" --target main
+          fi

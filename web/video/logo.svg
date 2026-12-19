@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <!-- Logo de l'observatoire, variante sombre (fond nuit de la vidéo) -->
+  <path d="M32 3 L57 12 V30 C57 46 46 56 32 61 C18 56 7 46 7 30 V12 Z" fill="#13285a" stroke="#a9c2ff" stroke-width="2.5"/>
+  <rect x="17" y="34" width="8" height="14" rx="2" fill="#6e9bff"/>
+  <rect x="28" y="26" width="8" height="22" rx="2" fill="#a9c2ff"/>
+  <rect x="39" y="17" width="8" height="31" rx="2" fill="#fff"/>
+  <circle cx="43" cy="12" r="4" fill="#e70013"/>
+</svg>
