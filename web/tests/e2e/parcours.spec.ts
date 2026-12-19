@@ -519,7 +519,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(27);
+  await expect(menu.getByRole("link")).toHaveCount(28);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Réseau d'agents par gouvernorat");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -541,7 +541,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(27 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(28 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -1598,6 +1598,45 @@ test("salle de contrôle : indicateurs qui défilent, alertes, bandeau, plein é
   await axe(page);
   await page.goto("/ar/salle-de-controle/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("غرفة المراقبة");
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("projections en éventail : séries, horizon, scénarios estimés, vérification sur le passé, arabe", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/projections/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projections en éventail");
+  const fan = page.getByTestId("fan-explorer");
+  for (const b of ["fan-band-95", "fan-band-80", "fan-band-50", "fan-median"]) await expect(page.getByTestId(b)).toBeAttached();
+  // toujours étiqueté « estimation », jamais présenté comme publié
+  await expect(fan.getByText("Estimation", { exact: true }).first()).toBeVisible();
+  await expect(page.getByTestId("fan-svg")).toContainText("ESTIMATION");
+  const low = Number((await page.getByTestId("fan-scen-low").locator("p").nth(1).innerText()).replace(/[^\d,]/g, "").replace(",", "."));
+  const mid = Number((await page.getByTestId("fan-scen-central").locator("p").nth(1).innerText()).replace(/[^\d,]/g, "").replace(",", "."));
+  const high = Number((await page.getByTestId("fan-scen-high").locator("p").nth(1).innerText()).replace(/[^\d,]/g, "").replace(",", "."));
+  expect(low).toBeLessThan(mid); expect(mid).toBeLessThan(high);
+  await expect(page.getByTestId("fan-check")).toContainText(/a contenu \d+ valeurs réelles sur \d+/);
+  // horizon plus court : le titre des scénarios change d'année, l'adresse garde le choix
+  const h = page.getByTestId("fan-h");
+  await h.focus(); await page.keyboard.press("Home");
+  await expect(page.getByTestId("fan-h-label")).toHaveText(/^1 an\(s\), jusqu'en \d{4}$/);
+  await expect(page).toHaveURL(/[?&]h=1/);
+  // autre série
+  await page.getByTestId("fan-s-vie").click();
+  await expect(page.getByTestId("fan-s-vie")).toHaveAttribute("aria-pressed", "true");
+  await expect(fan.getByRole("heading", { level: 2 }).first()).toContainText("Branche vie");
+  await expect(page).toHaveURL(/[?&]s=vie/);
+  // lecture au clavier d'une année estimée
+  await page.getByTestId("fan-svg").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByTestId("fan-readout")).toContainText("Central");
+  await page.getByText("Voir le tableau").click();
+  await expect(fan.getByRole("columnheader", { name: "Estimation Médiane" })).toBeVisible();
+  await axe(page);
+  await page.goto("/ar/projections/?s=auto&h=3");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("إسقاطات على شكل مروحة");
+  await expect(page.getByTestId("fan-s-auto")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByTestId("fan-h-label")).toContainText("3 سنة");
   await axe(page);
   expect(errors).toEqual([]);
 });

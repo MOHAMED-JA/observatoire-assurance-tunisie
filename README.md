@@ -232,6 +232,15 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   des alertes qui ne sont que des constats : taux directeur ou taux mensuel modifié depuis moins de 45 jours, valeurs
   révisées par les sociétés, collecte en retard de plus de 36 heures. Le défilement se met en pause (bouton, survol,
   clavier) et le bandeau reste immobile si l'appareil demande moins de mouvement.
+- **Projections en éventail** (`/projections/`, FR/AR) : pour neuf séries publiées par la FTUSA (primes du secteur,
+  pénétration, primes par habitant, branches automobile, vie, santé, incendie, risques divers, transport), 2 000
+  trajectoires simulées (`lib/fan.ts`) dessinent trois zones d'incertitude (1 chance sur 2, 8 sur 10, 95 sur 100), la
+  médiane et quelques trajectoires, jusqu'à 5 ans. Chaque trajectoire tire sa tendance (moyenne d'un rééchantillon des
+  croissances annuelles observées entre deux années publiées consécutives ; un trou n'est jamais comblé) puis un écart
+  par an parmi les écarts observés ; graine fixe, calcul au moment de la construction. Trois scénarios (prudent 10 %,
+  central, dynamique 90 %) avec leur croissance annuelle. Tout est marqué « estimation », jamais présenté comme publié.
+  La fiabilité est vérifiée sur le passé : la projection est refaite depuis chaque année avec les seules données connues
+  alors, et la page affiche la part des valeurs réelles tombées dans la zone à 80 % et l'écart moyen de la médiane.
 - **Graphe de connaissances** (`/graphe/`, FR/AR) : un réseau de 89 nœuds qui relie le CGA, les 24 compagnies (taille
   = part de marché), les 5 groupes, les catégories (vie, non-vie, mixte, réassurance, cotées en bourse), les documents
   publiés par chaque société (états financiers annuels et semestriels, indicateurs trimestriels au CMF, rapports

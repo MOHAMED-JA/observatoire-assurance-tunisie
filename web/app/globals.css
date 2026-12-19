@@ -153,6 +153,11 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 }
 
 /* Moment orchestré du chargement : les tuiles de la carte du marché apparaissent en cascade. */
+/* Projections : l'éventail s'ouvre depuis le dernier point publié */
+@keyframes fan-open {
+  from { transform: scaleX(0.02) scaleY(0.2); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
 @keyframes tile-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
 .tile-in { animation: tile-in 0.4s var(--ease-apple) both; animation-delay: calc(var(--i, 0) * 30ms); }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
