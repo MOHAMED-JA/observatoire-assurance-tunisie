@@ -319,16 +319,16 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efd311225.pdf",
    "sha256": "8a28435e3b5b8a8c7ff0840c888dca2d69bacec5c2abe18e68326ebc768ea549",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261219104408/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efd311225.pdf",
+   "archive_le": "2026-12-19T10:44:08Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/cotunace_efd311225.pdf",
    "sha256": "9965787a1e51b6c9228488298e8d8321283ff224f37ac56000cd6bbd6a3d6060",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261219104456/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/cotunace_efd311225.pdf",
+   "archive_le": "2026-12-19T10:44:56Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/biat_assurances_efd311225.pdf",
@@ -2020,72 +2020,72 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/HAYETT_EFD311209.pdf",
    "sha256": "38a00165686c8ad82ddc4e2cc8ea9f1232851420c0b6ef6c38a87583817995f6",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261219104702/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/HAYETT_EFD311209.pdf",
+   "archive_le": "2026-12-19T10:47:02Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD311209.pdf",
    "sha256": "509cb1981e990d1a48a4c0c1dc12519b89ef13ba6c4a06bc2acedb2c2b3b9e41",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261219104836/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD311209.pdf",
+   "archive_le": "2026-12-19T10:48:36Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COTUNACE_EFD311209.pdf",
    "sha256": "e8818c9e1e71aa9c96a2c5a7d8cb117f973fa15a21a2abbb8d5a933082cb3794",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261219105052/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COTUNACE_EFD311209.pdf",
+   "archive_le": "2026-12-19T10:50:52Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/MAGHREBIA_EFD311209.pdf",
    "sha256": "2084f0e0671ecbe05cabb255735464393c5a1db1761a5ee94ff4efadd1924bb4",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261219105139/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/MAGHREBIA_EFD311209.pdf",
+   "archive_le": "2026-12-19T10:51:39Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASS_SALIM_EFD311209.pdf",
    "sha256": "a18b71b5c5eeb8aaf3c55e169cba1c6f40e03cd33ef06edf15b6542bc4193662",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261219105330/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASS_SALIM_EFD311209.pdf",
+   "archive_le": "2026-12-19T10:53:30Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/MAGHREBIA_VIE_EFD311209.pdf",
    "sha256": "0f1ed688517667d0c3807734899c3396736f79c034fe98e278385caaf35a6fb2",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261219105518/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/MAGHREBIA_VIE_EFD311209.pdf",
+   "archive_le": "2026-12-19T10:55:18Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/LLOYD_EFD311209.pdf",
    "sha256": "7b2ac590c53be3c7c96ecc64bceb5342e7c362bd5cd25dbf5ee1be5c0fd76884",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMI_EFD311208.pdf",
    "sha256": "d0b809f3663c69c9e18ab873c35d546983a4d3dab16175b304981331d12fa41e",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCES_BIAT_EFD311208.pdf",
    "sha256": "364f23ffb10210dcb064371455b98f406506b711a26f5c9a475e745016b6c812",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261219110105/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCES_BIAT_EFD311208.pdf",
+   "archive_le": "2026-12-19T11:01:05Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/HAYETT_EFD311208.pdf",
    "sha256": "3ecc5a061c65e268261c76acda495087dfe1cff314cafaebcf986bca1ebc8f35",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261219110148/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/HAYETT_EFD311208.pdf",
+   "archive_le": "2026-12-19T11:01:48Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD311208.pdf",
@@ -7871,9 +7871,9 @@
   }
  ],
  "resume": {
-  "archive": 111,
+  "archive": 121,
   "existant": 131,
   "echec": 46,
-  "en_attente": 836
+  "en_attente": 826
  }
 }
