@@ -241,6 +241,14 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   central, dynamique 90 %) avec leur croissance annuelle. Tout est marqué « estimation », jamais présenté comme publié.
   La fiabilité est vérifiée sur le passé : la projection est refaite depuis chaque année avec les seules données connues
   alors, et la page affiche la part des valeurs réelles tombées dans la zone à 80 % et l'écart moyen de la médiane.
+- **Réalité augmentée** (`/realite-augmentee/`, FR/AR) : une maquette 3D du marché, une barre par compagnie, de
+  hauteur proportionnelle à sa part des primes de l'année (classement FTUSA), colorée avec la couleur de son logo. Le
+  fichier glTF binaire est écrit sans bibliothèque à la construction (`lib/ar-model.ts`, servi en
+  `/modeles/marche-AAAA.glb` pour chaque année publiée) et contrôlé par le validateur Khronos dans les tests. Affichage
+  avec `<model-viewer>` (Google, Apache-2.0, chargé seulement sur cette page) : rotation à la souris ou au doigt, les 6
+  premières compagnies étiquetées, puis « Poser sur mon bureau » avec la caméra du téléphone (Android : WebXR ou
+  Scene Viewer ; iPhone : Quick Look, sans étiquettes). Gratuit, sans compte ni application à installer. Tableau des
+  parts, export et source (page du rapport) sous la maquette.
 - **Graphe de connaissances** (`/graphe/`, FR/AR) : un réseau de 89 nœuds qui relie le CGA, les 24 compagnies (taille
   = part de marché), les 5 groupes, les catégories (vie, non-vie, mixte, réassurance, cotées en bourse), les documents
   publiés par chaque société (états financiers annuels et semestriels, indicateurs trimestriels au CMF, rapports

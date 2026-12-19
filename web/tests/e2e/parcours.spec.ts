@@ -519,7 +519,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(28);
+  await expect(menu.getByRole("link")).toHaveCount(29);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Réseau d'agents par gouvernorat");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -541,7 +541,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(28 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(29 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -1637,6 +1637,41 @@ test("projections en éventail : séries, horizon, scénarios estimés, vérific
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("إسقاطات على شكل مروحة");
   await expect(page.getByTestId("fan-s-auto")).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByTestId("fan-h-label")).toContainText("3 سنة");
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("réalité augmentée : maquette 3D GLB, année, étiquettes, tableau, arabe", async ({ page, request }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/realite-augmentee/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Le marché sur votre bureau");
+  const viewer = page.getByTestId("ar-viewer");
+  await expect(viewer).toBeAttached();
+  // React 19 passe src et ar en propriétés de l'élément model-viewer
+  const prop = (k: string) => viewer.evaluate((el, key) => (el as unknown as Record<string, unknown>)[key], k);
+  const src = String(await prop("src"));
+  expect(await prop("ar")).toBe(true);
+  expect(src).toMatch(/\/modeles\/marche-\d{4}\.glb$/);
+  await expect(viewer).toHaveAttribute("ar-modes", "webxr scene-viewer quick-look");
+  // le fichier GLB servi est bien un glTF binaire
+  const res = await request.get(src);
+  expect(res.status()).toBe(200);
+  expect(Buffer.from(await res.body()).subarray(0, 4).toString("latin1")).toBe("glTF");
+  await expect(page.getByTestId("ar-loading")).toBeHidden({ timeout: 20_000 });
+  await expect(viewer.locator('[slot="hotspot-0"]')).toContainText("%");
+  // changer d'année : la maquette suit, l'adresse garde le choix
+  const sel = page.getByTestId("ar-year");
+  const years = await sel.locator("option").allInnerTexts();
+  await sel.selectOption(years.at(-1)!);
+  await expect.poll(() => prop("src")).toMatch(new RegExp(`marche-${years.at(-1)}\\.glb$`));
+  await expect(page).toHaveURL(new RegExp(`[?&]annee=${years.at(-1)}`));
+  await expect(page.getByTestId("ar-download")).toHaveAttribute("href", new RegExp(`marche-${years.at(-1)}\\.glb$`));
+  await page.getByText("Voir les parts de l'année").click();
+  await expect(page.getByRole("columnheader", { name: "Part des primes" })).toBeVisible();
+  await axe(page);
+  await page.goto("/ar/realite-augmentee/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("السوق على مكتبك");
+  await expect(page.getByTestId("ar-loading")).toBeHidden({ timeout: 20_000 });
   await axe(page);
   expect(errors).toEqual([]);
 });
