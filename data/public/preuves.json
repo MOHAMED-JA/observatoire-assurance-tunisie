@@ -438,9 +438,9 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_vie_efd311224.pdf",
    "sha256": "508fff3645bf774da27e12eb46c0e7ca06f6d35b43ea8927714a7def7779a780",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261220104853/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_vie_efd311224.pdf",
+   "archive_le": "2026-12-20T10:48:53Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attijari_assurance_efd311224.pdf",
@@ -2174,79 +2174,79 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/LLOYD_EFD311206.pdf",
    "sha256": "03f36d880af831409059375ffff80a558f0185a6b56dd8e324123717de207679",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260716101759/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/LLOYD_EFD311206.pdf",
+   "archive_le": "2026-07-16T10:17:59Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCESBIAT_EFD3112_2005.pdf",
    "sha256": "3631d843977a9b57b10b020549f7941e51d19f3fb66033ba590120ce965a998a",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251006224345/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCESBIAT_EFD3112_2005.pdf",
+   "archive_le": "2025-10-06T22:43:45Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD3112_2005.pdf",
    "sha256": "d79d155ae919169a993fe255970800fdfe508646826657bd6751f7912585ddcd",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240612012008/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD3112_2005.pdf",
+   "archive_le": "2024-06-12T01:20:08Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCESALIM_EFD3112_2005.pdf",
    "sha256": "35947c265dfc4eca64a88391dd5d655f470eb351b102f53ec0b746c38bffc411",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260517174651/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCESALIM_EFD3112_2005.pdf",
+   "archive_le": "2026-05-17T17:46:51Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Lloyd_EFD3112_2005.pdf",
    "sha256": "628f98bdd1da93ec4b4cb749bc9ae34bb46c1d56589d19d578a276d4951f4a7f",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251006120417/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Lloyd_EFD3112_2005.pdf",
+   "archive_le": "2025-10-06T12:04:17Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD3112_2004.pdf",
    "sha256": "ace36ea785f27f3accef774ecf3e44d18d9590ede9eee0c5b6e6da363d221ab2",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250517031414/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD3112_2004.pdf",
+   "archive_le": "2025-05-17T03:14:14Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COTUNACE_EFD3112_2004.pdf",
    "sha256": "0a3ef142dd36d888ade0d272a0b76556bfe3cc8bc6549114de35b35cdddf5f33",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250514210607/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COTUNACE_EFD3112_2004.pdf",
+   "archive_le": "2025-05-14T21:06:07Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/MAGHREBIA_EFD3112_2004.pdf",
    "sha256": "cbf7af018799616aa1ece990c0100f3f530ef0107a33f7462765070a6201214d",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240330165200/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/MAGHREBIA_EFD3112_2004.pdf",
+   "archive_le": "2024-03-30T16:52:00Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/LLOYDTUNISIEN_EFD3112_2004.pdf",
    "sha256": "1f67fac5cbc8af14ee7d3c48f30543ce42303c419dc66fbefccf8b41ddcca051",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240903194345/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/LLOYDTUNISIEN_EFD3112_2004.pdf",
+   "archive_le": "2024-09-03T19:43:45Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD3112_2003.pdf",
    "sha256": "a0523f51fdca627662bdb267889cd4f5967976c3f3419e6dd6c652a4c4d49595",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260812235655/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD3112_2003.pdf",
+   "archive_le": "2026-08-12T23:56:55Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Cotunace_EFD3112_2003.pdf",
    "sha256": "1a3213d83100a28186c32f39e52a7681fd57d43ced0f22faf7b7a53ed4501b75",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240715070349/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Cotunace_EFD3112_2003.pdf",
+   "archive_le": "2024-07-15T07:03:49Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/MAGHREBIA_EFD3112_2003.pdf",
@@ -7871,9 +7871,9 @@
   }
  ],
  "resume": {
-  "archive": 127,
-  "existant": 134,
-  "echec": 49,
-  "en_attente": 814
+  "archive": 128,
+  "existant": 145,
+  "echec": 48,
+  "en_attente": 803
  }
 }
