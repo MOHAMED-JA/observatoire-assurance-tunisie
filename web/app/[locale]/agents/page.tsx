@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AgentsView } from "@/components/agents-view";
+import { IntermediariesSection } from "@/components/intermediaries-section";
 import { PageTitle } from "@/components/page-title";
 import { Card } from "@/components/ui/card";
 import { getAgents, getCompanies } from "@/lib/data";
@@ -27,6 +28,7 @@ export default async function AgentsPage({ params }: { params: Promise<{ locale:
       ) : (
         <AgentsView locale={locale} data={{ exercices: [], ...data } as Required<Agents> & { annee: number }} companies={companies} />
       )}
+      {data.intermediaires && <IntermediariesSection locale={locale} data={data.intermediaires} na={d.na} />}
     </>
   );
 }

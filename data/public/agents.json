@@ -2530,5 +2530,269 @@
     }
    ]
   }
- ]
+ ],
+ "intermediaires": {
+  "source_id": "cga_rapports",
+  "methode": "Rapport annuel du CGA : chapitre « Structure du marché » (intermédiaires, agents, bureaux de courtage, producteurs d'assurance vie, experts, commissaires d'avaries) et annexe « Distribution géographique des intermédiaires ». Une valeur imprimée différemment aux deux endroits, ou un total différent de la somme, est écartée. Aucune liste nominative des courtiers n'est publiée par le CGA.",
+  "annees": [
+   {
+    "annee": 2008,
+    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2008.pdf",
+    "total": null,
+    "agents": 659,
+    "courtiers": 56,
+    "producteurs_vie": 30,
+    "experts": null,
+    "commissaires_avaries": null,
+    "pages": {
+     "agents": 10,
+     "courtiers": 10,
+     "producteurs_vie": 10
+    },
+    "problemes": []
+   },
+   {
+    "annee": 2012,
+    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR_2012.pdf",
+    "total": null,
+    "agents": 905,
+    "courtiers": 82,
+    "producteurs_vie": 57,
+    "experts": null,
+    "commissaires_avaries": null,
+    "pages": {
+     "agents": 24,
+     "courtiers": 24,
+     "producteurs_vie": 24
+    },
+    "problemes": []
+   },
+   {
+    "annee": 2013,
+    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/rapport_annuel__FR_2013.pdf",
+    "total": 1064,
+    "agents": 918,
+    "courtiers": 82,
+    "producteurs_vie": 64,
+    "experts": 920,
+    "commissaires_avaries": 100,
+    "pages": {
+     "agents": 4,
+     "courtiers": 4,
+     "producteurs_vie": 4,
+     "experts": 4,
+     "commissaires_avaries": 4,
+     "total": 4
+    },
+    "problemes": []
+   },
+   {
+    "annee": 2014,
+    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAP_FR_ANG_2014.pdf",
+    "total": 1121,
+    "agents": 969,
+    "courtiers": 79,
+    "producteurs_vie": 73,
+    "experts": 1114,
+    "commissaires_avaries": 114,
+    "pages": {
+     "agents": 13,
+     "courtiers": 13,
+     "producteurs_vie": 13,
+     "experts": 13,
+     "commissaires_avaries": 13,
+     "total": 13
+    },
+    "problemes": []
+   },
+   {
+    "annee": 2015,
+    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAPPORT_FR-ANG2015.pdf",
+    "total": 1112,
+    "agents": 944,
+    "courtiers": 80,
+    "producteurs_vie": 88,
+    "experts": 1143,
+    "commissaires_avaries": 129,
+    "pages": {
+     "agents": 13,
+     "courtiers": 13,
+     "producteurs_vie": 13,
+     "experts": 13,
+     "commissaires_avaries": 13,
+     "total": 13
+    },
+    "problemes": []
+   },
+   {
+    "annee": 2016,
+    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/CGA_RAPPORT_FR_-ANG_2016.pdf",
+    "total": 1133,
+    "agents": 990,
+    "courtiers": 66,
+    "producteurs_vie": 77,
+    "experts": 1157,
+    "commissaires_avaries": 130,
+    "pages": {
+     "agents": 13,
+     "courtiers": 13,
+     "producteurs_vie": 13,
+     "experts": 13,
+     "commissaires_avaries": 13,
+     "total": 13
+    },
+    "problemes": []
+   },
+   {
+    "annee": 2017,
+    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/rapport_FR___ANG_2017.pdf",
+    "total": 1191,
+    "agents": 1028,
+    "courtiers": 64,
+    "producteurs_vie": 99,
+    "experts": 973,
+    "commissaires_avaries": 99,
+    "pages": {
+     "agents": 20,
+     "courtiers": 20,
+     "producteurs_vie": 20,
+     "experts": 20,
+     "commissaires_avaries": 20,
+     "total": 20
+    },
+    "problemes": []
+   },
+   {
+    "annee": 2018,
+    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_CGA_FR-ANG_-_2018_final.pdf",
+    "total": 1192,
+    "agents": 1032,
+    "courtiers": 62,
+    "producteurs_vie": 98,
+    "experts": 994,
+    "commissaires_avaries": 99,
+    "pages": {
+     "agents": 20,
+     "courtiers": 20,
+     "producteurs_vie": 20,
+     "experts": 20,
+     "commissaires_avaries": 20,
+     "total": 20
+    },
+    "problemes": []
+   },
+   {
+    "annee": 2019,
+    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Rapport_FR-ANG_-_CGA_2019_-_VF.pdf",
+    "total": 1210,
+    "agents": 1049,
+    "courtiers": 63,
+    "producteurs_vie": 98,
+    "experts": 1006,
+    "commissaires_avaries": 100,
+    "pages": {
+     "agents": 30,
+     "courtiers": 30,
+     "producteurs_vie": 30,
+     "experts": 30,
+     "commissaires_avaries": 30,
+     "total": 30
+    },
+    "problemes": []
+   },
+   {
+    "annee": 2020,
+    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAPPORT_CGA_FR_ANG_2020.pdf",
+    "total": 1236,
+    "agents": 1066,
+    "courtiers": 62,
+    "producteurs_vie": 108,
+    "experts": null,
+    "commissaires_avaries": null,
+    "pages": {
+     "agents": 34,
+     "courtiers": 34,
+     "producteurs_vie": 34,
+     "total": 34
+    },
+    "problemes": []
+   },
+   {
+    "annee": 2021,
+    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAP_CGA_FR_ANG_2021_nouvelle_version.pdf",
+    "total": 1270,
+    "agents": 1099,
+    "courtiers": 63,
+    "producteurs_vie": 108,
+    "experts": 1027,
+    "commissaires_avaries": 100,
+    "pages": {
+     "agents": 30,
+     "courtiers": 30,
+     "producteurs_vie": 30,
+     "experts": 30,
+     "commissaires_avaries": 30,
+     "total": 30
+    },
+    "problemes": []
+   },
+   {
+    "annee": 2022,
+    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/RAP_CGA_FR_ANG_2022.pdf",
+    "total": 1270,
+    "agents": 1100,
+    "courtiers": 63,
+    "producteurs_vie": 107,
+    "experts": 1089,
+    "commissaires_avaries": 98,
+    "pages": {
+     "agents": 28,
+     "courtiers": 28,
+     "producteurs_vie": 28,
+     "experts": 28,
+     "commissaires_avaries": 28,
+     "total": 28
+    },
+    "problemes": []
+   },
+   {
+    "annee": 2023,
+    "url": "https://drive.google.com/file/d/1jcF5JJ219VNz1iGbqfjBIgx2VP6-CY9S/view?usp=sharing",
+    "total": 1296,
+    "agents": 1121,
+    "courtiers": 66,
+    "producteurs_vie": 109,
+    "experts": 1133,
+    "commissaires_avaries": 100,
+    "pages": {
+     "agents": 28,
+     "courtiers": 28,
+     "producteurs_vie": 28,
+     "experts": 28,
+     "commissaires_avaries": 28,
+     "total": 28
+    },
+    "problemes": []
+   },
+   {
+    "annee": 2024,
+    "url": "https://drive.google.com/file/d/1p9lNuly9JRxA9sxxRVWWKWTK29LcbLMY/view?usp=sharing",
+    "total": 1338,
+    "agents": 1163,
+    "courtiers": 66,
+    "producteurs_vie": 109,
+    "experts": 1163,
+    "commissaires_avaries": 100,
+    "pages": {
+     "agents": 25,
+     "courtiers": 25,
+     "producteurs_vie": 25,
+     "experts": 25,
+     "commissaires_avaries": 25,
+     "total": 25
+    },
+    "problemes": []
+   }
+  ]
+ }
 }

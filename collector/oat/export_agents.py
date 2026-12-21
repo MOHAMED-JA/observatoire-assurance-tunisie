@@ -11,6 +11,7 @@ from typing import Any
 from oat import config
 from oat.db import Store
 from oat.gouvernorats import GOUVERNORATS
+from oat.intermediaires import build as build_intermediaires
 
 
 def build_agents(store: Store) -> dict[str, Any]:
@@ -27,6 +28,7 @@ def build_agents(store: Store) -> dict[str, Any]:
     historique = [{"annee": int(y), "total": int(t)} for y, t in store.conn.execute(
         "SELECT annee, MAX(total_publie) FROM agents_repartition GROUP BY annee ORDER BY annee")]
     latest = exercices[0]
+    inter = _intermediaires({int(e["annee"]): e.get("total") for e in exercices})
     return {
         **latest,
         "population": population(),
@@ -34,7 +36,22 @@ def build_agents(store: Store) -> dict[str, Any]:
         "rapports_non_lus": sorted((r for r in reports if r["annee"] > annee), key=lambda x: -x["annee"]),
         # tous les exercices lus, du plus récent au plus ancien (le premier est aussi repris à la racine)
         "exercices": exercices,
+        # effectifs d'intermédiaires et d'experts cités par le rapport annuel du CGA (tous les exercices lus)
+        "intermediaires": inter,
     }
+
+
+def _intermediaires(totaux_agents: dict[int, Any]) -> dict[str, Any]:
+    """Effectifs du rapport CGA ; contrôle croisé : le nombre d'agents doit égaler le total du tableau par
+    gouvernorat du même exercice, sinon la valeur est écartée."""
+    inter = build_intermediaires(config.RAPPORTS_DIR)
+    for a in inter["annees"]:
+        t = totaux_agents.get(a["annee"])
+        if a["agents"] is not None and t is not None and int(t) != a["agents"]:
+            a["problemes"].append(f"agents {a['agents']} différent du tableau par gouvernorat ({t})")
+            a["agents"] = None
+            a["total"] = None
+    return inter
 
 
 def _exercice(store: Store, annee: int) -> dict[str, Any]:

@@ -18,7 +18,7 @@ const fr = {
   navDesc: {
     home: "Vue d'ensemble du secteur", market: "Primes, parts de marché, concentration", companies: "La fiche de chaque assureur",
     compare: "Deux sociétés côte à côte", analysis: "États financiers et ratios", benchmark: "Indicateurs clés comparés",
-    agents: "Réseau d'agents par gouvernorat", stock: "Assureurs cotés à la Bourse de Tunis", rates: "Taux, change, inflation",
+    agents: "Agents par gouvernorat, courtiers, experts", stock: "Assureurs cotés à la Bourse de Tunis", rates: "Taux, change, inflation",
     morocco: "Comparaison des trois marchés", health: "Primes, parts de marché et S/P de la santé", dashboards: "Semestres, trimestres, signaux", pins: "Vos indicateurs épinglés",
     news: "Dépôts au CMF et rapports", updates: "Journal des changements, flux", regulation: "Codes, lois, circulaires",
     report: "Une synthèse PDF chaque mois", video: "Le point du mois en une minute", assistant: "Questions en langage courant", builder: "Vos propres graphiques",
@@ -494,7 +494,7 @@ const ar: Dict = {
   navDesc: {
     home: "نظرة عامة على القطاع", market: "الأقساط وحصص السوق والتركّز", companies: "بطاقة كل شركة تأمين",
     compare: "شركتان جنبًا إلى جنب", analysis: "القوائم المالية والنسب", benchmark: "مقارنة المؤشرات الرئيسية",
-    agents: "شبكة الوكلاء حسب الولاية", stock: "شركات التأمين المدرجة في بورصة تونس", rates: "النسب والصرف والتضخم",
+    agents: "الوكلاء حسب الولاية، السماسرة، الخبراء", stock: "شركات التأمين المدرجة في بورصة تونس", rates: "النسب والصرف والتضخم",
     morocco: "مقارنة الأسواق الثلاث", health: "أقساط الصحة وحصص السوق ونسبة الحوادث", dashboards: "السداسيات والثلاثيات والإشارات", pins: "مؤشراتك المثبّتة",
     news: "الإيداعات لدى هيئة السوق المالية والتقارير", updates: "سجل التغييرات والخلاصات", regulation: "المجلات والقوانين والمناشير",
     report: "ملخص PDF كل شهر", video: "حصيلة الشهر في دقيقة", assistant: "أسئلة بلغة يومية", builder: "رسومك البيانية الخاصة",

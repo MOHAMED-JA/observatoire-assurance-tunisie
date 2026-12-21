@@ -375,6 +375,33 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
 - **Mise à jour** : la page d'accueil de la liste est lue chaque jour (nouveaux dépôts) ; la liste filtrée de chaque
   assureur le 1er du mois. Un document déjà lu n'est relu que si le lecteur a changé de version.
 
+## S19 bis — CGA : rapport annuel, effectifs des intermédiaires et des experts ✅ (vérifié le 21/12/2026)
+
+- **Liste nominative** : le CGA n'en publie pas pour les courtiers. Sa rubrique « Structure du secteur »
+  (https://www.cga.gov.tn/index.php?id=39&L=0) ne donne que les sociétés d'assurance ; la page « Experts en
+  assurance et commissaires d'avaries » (`id=151`) renvoie aux registres de la FTUSA
+  (https://www.ftusanet.org/liste-des-experts/), tenus selon les articles 47 et 79 du code des assurances.
+  Ces registres ne sont pas repris : seuls les effectifs publiés par le CGA le sont.
+- **Document** : rapport annuel du CGA (mêmes fichiers que S19, texte intégral déjà archivé par
+  `rapports_texte`, aucune requête supplémentaire), deux endroits :
+  - chapitre « Structure du marché », par exemple rapport 2024, page 25 du PDF : « un réseau dense
+    d'intermédiaires en assurance (1338 en 2024), opérant pour la quasi-totalité en agents mandataires des
+    compagnies (1163), et ce à côté de 66 bureaux de courtage ainsi que 109 producteurs d'assurance vie » puis
+    « Près de 1163 experts et 100 commissaires d'avaries » ;
+  - annexe « Distribution géographique des intermédiaires » (2008 à 2021) : « AGENTS D'ASSURANCE : 1099 »,
+    « COURTIERS EN ASSURANCE : 63 », « PRODUCTEURS D'ASSURANCE VIE : 108 » (rapport 2021, page 44).
+- **Exercices lus** : 2008, 2012 à 2024 (2008 et 2012 : annexe seule, sans total ni experts ; 2020 : sans
+  experts). 2006 : texte français et anglais mêlés par la mise en page en deux colonnes, non repris.
+  2007, 2009 à 2011 : rapports non archivés. Ces exercices sont affichés « non disponibles ».
+- **Contrôles** : chapitre et annexe doivent donner la même valeur ; le total doit égaler agents + courtiers +
+  producteurs vie ; le nombre d'agents doit égaler le total du tableau par gouvernorat (S19) du même exercice
+  (2022 : 1 100 ; 2023 : 1 121 ; 2024 : 1 163). Toute valeur en échec est écartée et le problème est publié.
+  Au 21/12/2026, aucun écart.
+- **Limite** : le CGA écrit « près de » devant le nombre d'experts ; en 2024, ce nombre (1 163) est identique
+  à celui des agents, tel qu'imprimé.
+- **Usage** : `data/public/agents.json` → `intermediaires`, page « Agents », section « Intermédiaires et experts »
+  (effectifs, part des agents calculée, page du rapport pour chaque exercice).
+
 ## S19 — CGA : rapport annuel, distribution géographique des agents d'assurance ✅ (vérifié le 07/12/2026)
 
 - **Document** : rapport annuel du secteur des assurances, annexe « Distribution géographique des agents

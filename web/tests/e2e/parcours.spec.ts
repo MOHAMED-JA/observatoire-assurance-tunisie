@@ -520,7 +520,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
   await expect(menu.getByRole("link")).toHaveCount(31);
-  await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Réseau d'agents par gouvernorat");
+  await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Agents par gouvernorat, courtiers, experts");
   await axe(page);
   await page.keyboard.press("Escape");
   await expect(menu).toHaveCount(0);
@@ -666,6 +666,27 @@ test("recherche rapide (Ctrl + K) vers la fiche d'une société", async ({ page 
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(new RegExp(`/fr/compagnies/${star.id}/$`));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(star.nom);
+});
+
+test("intermédiaires : agents, courtiers, producteurs vie et experts du rapport CGA, sourcés, FR et AR", async ({ page }) => {
+  const errors = collectErrors(page);
+  type Y = { annee: number; url: string; total: number | null; courtiers: number | null; pages: Record<string, number> };
+  const inter = load<{ intermediaires: { annees: Y[] } }>("agents.json").intermediaires.annees;
+  const last = inter.at(-1)!;
+  await page.goto("/fr/agents/");
+  const sec = page.getByTestId("intermediaries");
+  await expect(sec).toContainText("ne publie pas de liste nominative des courtiers");
+  const t = String(last.total);
+  await expect(page.getByTestId("inter-kpi-total")).toContainText(new RegExp(`${t.slice(0, -3)}\\s?${t.slice(-3)}`));
+  await expect(page.getByTestId("inter-kpi-courtiers")).toContainText(String(last.courtiers));
+  await expect(page.getByTestId("inter-share")).toContainText(`en ${last.annee}`);
+  await expect(page.getByTestId("inter-reports").getByRole("link")).toHaveCount(inter.length);
+  await expect(page.getByTestId("inter-reports").getByRole("link").last()).toHaveAttribute("href", new RegExp(last.url.replace(/[.?*+^$()[\]{}|\\]/g, "\\$&")));
+  await expect(page.getByTestId("inter-missing")).toBeVisible();
+  await axe(page);
+  await page.goto("/ar/agents/");
+  await expect(page.getByTestId("intermediaries")).toContainText("السماسرة");
+  expect(errors).toEqual([]);
 });
 
 test("agents : carte des gouvernorats, filtre par compagnie et détail d'un gouvernorat", async ({ page }) => {

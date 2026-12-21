@@ -63,6 +63,10 @@ navigateur du visiteur.
 - **Recherche plein texte** dans les 36 rapports annuels CGA / FTUSA (onglet « Recherche dans les rapports » de
   la Veille), avec la page du PDF, et **synthèse automatique extractive** de chaque rapport.
 - **Agents** : densité pour 100 000 habitants (population INS, RGPH 2024) et lecture animée des exercices.
+- **Intermédiaires et experts** (page Agents) : agents, bureaux de courtage, producteurs d'assurance vie, experts et
+  commissaires d'avaries de 2008 à 2024, d'après le rapport annuel du CGA (page citée pour chaque exercice ;
+  contrôles : chapitre = annexe, total = somme, agents = tableau par gouvernorat). Le CGA ne publie pas de liste
+  nominative des courtiers.
   Vue « Relief 3D » : chaque gouvernorat monte en proportion de sa valeur (SVG calculé dans le navigateur,
   sans bibliothèque 3D), rotation au curseur, mêmes couleurs, sélection au clavier ; `?vue=3d` dans l'adresse.
 - **Accessibilité** (menu Apparence) : **contraste élevé** (encres plus foncées, bordures nettes, liens soulignés,
