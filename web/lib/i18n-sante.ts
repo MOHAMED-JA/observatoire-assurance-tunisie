@@ -65,6 +65,8 @@ const fr = {
 };
 
 type Dict = typeof fr;
+/** Libellés utilisés par les sections communes aux pages par branche. */
+export type BranchDict = Pick<Dict, "cga" | "shares" | "ratios" | "table" | "exportLabel">;
 
 const ar: Dict = {
   title: "فرع الصحة (المرض الجماعي)",

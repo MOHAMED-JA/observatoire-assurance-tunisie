@@ -10,6 +10,7 @@ from collections import defaultdict
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
+from oat import auto_ftusa, config
 from oat.db import Store
 
 _OBS_SQL = """
@@ -102,6 +103,7 @@ def build_market(store: Store) -> dict[str, Any]:
             "annees": concentration,
         },
         "secteur": build_sector(store),
+        "auto": auto_ftusa.build(config.RAPPORTS_DIR),
     }
 
 

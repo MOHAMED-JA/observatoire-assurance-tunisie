@@ -1,4 +1,4 @@
-/** Branche santé (groupe maladie) : séries tirées des données déjà publiées par l'observatoire.
+/** Pages par branche (santé, automobile) : séries tirées des données déjà publiées par l'observatoire.
  *  - FTUSA (annexe « chiffre d'affaires par branche et par entreprise ») : primes émises par société, depuis 2006 ;
  *  - CGA (statistiques du marché) : primes nettes, indemnisations réglées et charges techniques de la branche ;
  *  - CMF (comptes techniques par branche des états financiers, via le benchmark) : S/P, ratio combiné par société.
@@ -10,26 +10,29 @@ import type { Market, SectorBranches } from "./types";
 
 const M = 1e6;
 
-export interface HealthLong {
+/** Branches qui ont leur page. */
+export type BranchKey = "sante" | "auto";
+
+export interface BranchLong {
   years: number[];
-  /** primes santé du marché, en millions de dinars */
+  /** primes de la branche sur le marché, en millions de dinars */
   primes: (number | null)[];
-  /** part de la santé dans les affaires directes (toutes branches), en % */
+  /** part de la branche dans les affaires directes (toutes branches), en % */
   part: (number | null)[];
   missing: { annee: number; motif: string }[];
 }
 
 /** Série longue continue (une année sans annexe lisible reste vide, jamais interpolée). */
-export function healthLong(br: SectorBranches): HealthLong {
+export function branchLong(br: SectorBranches, branch: BranchKey): BranchLong {
   const by = new Map(br.annees.map((a) => [a.annee, a]));
   const ys = br.annees.map((a) => a.annee);
   if (!ys.length) return { years: [], primes: [], part: [], missing: [] };
   const years: number[] = [];
   for (let y = Math.min(...ys); y <= Math.max(...ys); y++) years.push(y);
-  const primes = years.map((y) => { const v = toNumber(by.get(y)?.total.sante ?? null); return v === null ? null : v / M; });
+  const primes = years.map((y) => { const v = toNumber(by.get(y)?.total[branch] ?? null); return v === null ? null : v / M; });
   const part = years.map((y) => {
     const a = by.get(y);
-    return a ? sharePct(toNumber(a.total.sante ?? null), toNumber(a.total.total_directes ?? null)) : null;
+    return a ? sharePct(toNumber(a.total[branch] ?? null), toNumber(a.total.total_directes ?? null)) : null;
   });
   const missing = years.filter((y) => !by.has(y)).map((y) => ({
     annee: y, motif: br.non_lus.find((n) => n.annee === y)?.motif ?? "",
@@ -37,7 +40,7 @@ export function healthLong(br: SectorBranches): HealthLong {
   return { years, primes, part, missing };
 }
 
-export interface HealthCga {
+export interface BranchCga {
   years: string[];
   primes: (number | null)[];
   indemnisations: (number | null)[];
@@ -48,11 +51,11 @@ export interface HealthCga {
 }
 
 /** Séries CGA de la branche (millions de dinars), alignées sur les exercices communs disponibles. */
-export function healthCga(market: Market): HealthCga {
+export function branchCga(market: Market, branch: BranchKey): BranchCga {
   const get = (code: string) => market.series[code]?.serie ?? [];
-  const p = get("primes_nettes_marche.sante");
-  const i = get("indemnisations_marche.sante");
-  const c = get("charges_techniques_marche.sante");
+  const p = get(`primes_nettes_marche.${branch}`);
+  const i = get(`indemnisations_marche.${branch}`);
+  const c = get(`charges_techniques_marche.${branch}`);
   const years = [...new Set([...p, ...i, ...c].map((x) => x.periode))].sort();
   const at = (s: typeof p, y: string) => toNumber(s.find((x) => x.periode === y)?.valeur ?? null);
   const primes = years.map((y) => at(p, y));
@@ -68,7 +71,7 @@ export interface ShareRow {
   cle: string;
   libelle: string;
   company_id: number | null;
-  /** primes santé, en millions de dinars */
+  /** primes de la branche, en millions de dinars */
   value: number;
   share: number | null;
   prevShare: number | null;
@@ -76,19 +79,19 @@ export interface ShareRow {
   deduite: boolean;
 }
 
-/** Parts de marché de la branche santé pour un exercice, de la plus grande à la plus petite (sociétés sans primes
- *  santé exclues), avec l'évolution depuis l'exercice publié précédent. */
-export function healthShares(br: SectorBranches, annee: number): { rows: ShareRow[]; total: number | null; prevYear: number | null; url: string | null; page: number | null } {
+/** Parts de marché de la branche pour un exercice, de la plus grande à la plus petite (sociétés sans primes
+ *  dans la branche exclues), avec l'évolution depuis l'exercice publié précédent. */
+export function branchShares(br: SectorBranches, branch: BranchKey, annee: number): { rows: ShareRow[]; total: number | null; prevYear: number | null; url: string | null; page: number | null } {
   const i = br.annees.findIndex((a) => a.annee === annee);
   const cur = br.annees[i];
   if (!cur) return { rows: [], total: null, prevYear: null, url: null, page: null };
   const prev = i > 0 ? br.annees[i - 1]! : null;
-  const total = toNumber(cur.total.sante ?? null);
-  const prevTotal = prev ? toNumber(prev.total.sante ?? null) : null;
+  const total = toNumber(cur.total[branch] ?? null);
+  const prevTotal = prev ? toNumber(prev.total[branch] ?? null) : null;
   const rows = cur.societes.flatMap((s) => {
-    const v = toNumber(s.valeurs.sante ?? null);
+    const v = toNumber(s.valeurs[branch] ?? null);
     if (v === null || v <= 0) return [];
-    const pv = prev ? toNumber(prev.societes.find((x) => x.cle === s.cle)?.valeurs.sante ?? null) : null;
+    const pv = prev ? toNumber(prev.societes.find((x) => x.cle === s.cle)?.valeurs[branch] ?? null) : null;
     return [{
       cle: s.cle, libelle: s.libelle, company_id: s.company_id, value: v / M, share: sharePct(v, total),
       prevShare: sharePct(pv, prevTotal), growth: growthPct(v, pv), deduite: s.deduite,
@@ -104,28 +107,27 @@ export function concentration(rows: ShareRow[]): { top3: number | null; hhi: num
   return { top3: s.slice(0, 3).reduce((a, b) => a + b, 0), hhi: s.reduce((a, b) => a + b * b, 0) };
 }
 
-export const HEALTH_RATIOS = ["sp_brut.sante", "sp_net.sante", "combine.sante"] as const;
-export type HealthRatio = (typeof HEALTH_RATIOS)[number];
+export const BRANCH_RATIOS = ["sp_brut", "sp_net", "combine"] as const;
+export type BranchRatio = (typeof BRANCH_RATIOS)[number];
+type Ratios = Record<BranchRatio, number | null>;
 
-export interface RatioRow { entite: Entite; values: Record<HealthRatio, number | null> }
+export interface RatioRow { entite: Entite; values: Ratios }
 
 /** Ratios techniques de la branche (comptes CMF) pour l'exercice le plus récent où au moins `min` sociétés les
  *  publient ; agrégat du marché pondéré (sociétés publiant tous les postes). */
-export function healthRatios(b: Benchmark, min = 3): { year: number | null; rows: RatioRow[]; market: Record<HealthRatio, number | null>; n: number } {
+export function branchRatios(b: Benchmark, branch: BranchKey, min = 3): { year: number | null; rows: RatioRow[]; market: Ratios; n: number } {
   const members = marketMembers(b);
+  const each = (f: (code: string) => number | null) =>
+    Object.fromEntries(BRANCH_RATIOS.map((k) => [k, f(`${k}.${branch}`)])) as Ratios;
   for (const year of [...b.annees].sort((x, y) => y - x)) {
-    const rows = members.map((e) => ({
-      entite: e,
-      values: Object.fromEntries(HEALTH_RATIOS.map((c) => [c, valueOf(e, c, year)])) as Record<HealthRatio, number | null>,
-    })).filter((r) => r.values["sp_brut.sante"] !== null);
+    const rows = members.map((e) => ({ entite: e, values: each((c) => valueOf(e, c, year)) })).filter((r) => r.values.sp_brut !== null);
     if (rows.length < min) continue;
-    const market = Object.fromEntries(HEALTH_RATIOS.map((c) => {
+    const market = each((c) => {
       const ind = b.indicateurs.find((i) => i.code === c);
-      return [c, ind ? aggregate(b, ind, members, year).value : null];
-    })) as Record<HealthRatio, number | null>;
-    const n = rows.length;
-    rows.sort((x, y) => (x.values["sp_brut.sante"] ?? 0) - (y.values["sp_brut.sante"] ?? 0));
-    return { year, rows, market, n };
+      return ind ? aggregate(b, ind, members, year).value : null;
+    });
+    rows.sort((x, y) => (x.values.sp_brut ?? 0) - (y.values.sp_brut ?? 0));
+    return { year, rows, market, n: rows.length };
   }
-  return { year: null, rows: [], market: { "sp_brut.sante": null, "sp_net.sante": null, "combine.sante": null }, n: 0 };
+  return { year: null, rows: [], market: each(() => null), n: 0 };
 }

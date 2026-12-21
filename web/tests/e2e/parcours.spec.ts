@@ -519,7 +519,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(31);
+  await expect(menu.getByRole("link")).toHaveCount(32);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Agents par gouvernorat, courtiers, experts");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -541,7 +541,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(31 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(32 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -2361,6 +2361,30 @@ test("branche santé : chiffres FTUSA, CGA et CMF sourcés, FR et AR accessibles
   await page.goto("/ar/sante/");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("الصحة");
+  await axe(page);
+  expect(errors.filter((e) => !/gc\.zgo\.at|goatcounter|ERR_/i.test(e))).toEqual([]);
+});
+
+test("branche automobile : série FTUSA depuis 2003, calculs et sources, FR et AR accessibles", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/auto/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Branche automobile");
+  for (const id of ["primes", "part", "prime", "sp", "combine", "result"])
+    await expect(page.getByTestId(`auto-kpi-${id}`).getByText(/Source/)).toBeVisible();
+  await expect(page.getByTestId("auto-kpi-primes").getByRole("link", { name: /FTUSA/ })).toHaveAttribute("href", /^https?:\/\//);
+  const table = page.getByTestId("auto-table");
+  await table.getByText("Voir les données").click();
+  // 2025 (rapport FTUSA 2025, p. 49 à 51) : prime moyenne 617,693 DT, S/P 67,84 %, S/P après frais 97,45 %
+  const row = table.locator("tr", { hasText: "2025, p." }).last();
+  for (const v of ["618", "67,8", "97,5", "257,3"]) await expect(row).toContainText(v);
+  await expect(page.getByTestId("auto-shares").locator("table")).toHaveCount(1);
+  await expect(page.getByTestId("auto-ratios").locator("table")).toHaveCount(1);
+  await expect(page.getByTestId("auto-revisions").locator("tbody tr").first()).toContainText("2005");
+  await expect(page.getByTestId("auto-benchmark-link")).toHaveAttribute("href", /\/fr\/benchmark\/$/);
+  await axe(page);
+  await page.goto("/ar/auto/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("السيارات");
   await axe(page);
   expect(errors.filter((e) => !/gc\.zgo\.at|goatcounter|ERR_/i.test(e))).toEqual([]);
 });

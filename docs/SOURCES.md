@@ -650,6 +650,23 @@ listées sous « Doublons écartés », avec leur lien et la raison.
   score z dépasse 2.
 - **Mise à jour** : chaque jour, au plus 2 rapports non encore lus ; reprise : `oat secteur --max 0`.
 
+## S25 bis — FTUSA : branche automobile depuis 2003 (dérivé de S10) ✅ (vérifié le 21/12/2026)
+
+- **Documents** : chapitre « Analyse par branche, I. L'assurance automobile » de tous les rapports annuels archivés de
+  la FTUSA (`web/public/rapports/ftusa-*.json` : 2005 à 2010, 2012 à 2016, 2018 à 2025). Aucune nouvelle requête réseau.
+- **Lecture** (`collector/oat/auto_ftusa.py`) : accidents, tués et blessés (source ONSR citée par la FTUSA), parc de
+  véhicules, primes émises, primes acquises, sinistres payés, variation de provision, charges de sinistres, frais de
+  gestion, résultat technique. Chaque édition donne trois exercices, ce qui comble 2011 et 2017.
+- **Règle** : la valeur de l'édition la plus récente est retenue, avec l'édition et la page du PDF. Une révision de plus
+  de 0,5 % par rapport à la première édition est publiée (2005, 2006, 2015, 2016 et parc 2018).
+- **Contrôles** : évolutions imprimées recalculées ; charges = payés + variation de provision (à 0,05 MDT près) ; S/P
+  imprimé = charges / primes acquises. Anomalies trouvées dans les rapports : charges 2018 (805,560 au lieu de 808,102)
+  et 2022 (961,884 au lieu de 964,713) imprimées dans certaines éditions, écartées car la somme n'est pas juste ;
+  quelques évolutions imprimées fausses (primes 2020, parc 2024). La liste est dans `market.json` → `auto.problemes`.
+- **Calculs de l'observatoire** : S/P, S/P après frais, prime moyenne (primes / parc), part dans les affaires directes,
+  accidents et tués pour 10 000 véhicules. Pour 2023 à 2025, prime moyenne, S/P et S/P après frais retrouvent les
+  valeurs imprimées dans le rapport 2025 (test `web/tests/unit/auto-branch.test.ts`).
+
 ## S27 — FTUSA : chiffre d'affaires par branche et par société (dérivé de S10) ✅ (vérifié le 11/12/2026)
 
 - **Document** : annexe « Chiffres d'affaires (ou primes émises) par branche et par entreprise » du rapport annuel

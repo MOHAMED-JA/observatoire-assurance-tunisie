@@ -11829,5 +11829,1642 @@
     }
    ]
   }
+ },
+ "auto": {
+  "source_id": "ftusa_secteur",
+  "methode": "Rapport annuel de la FTUSA, chapitre « L'assurance automobile » : chaque édition donne trois exercices, la plus récente est retenue. Les évolutions imprimées et la somme sinistres payés + variation de provision sont recalculées ; une valeur en échec est écartée. Montants en millions de dinars. Accidents, tués et blessés : chiffres de l'ONSR repris par la FTUSA.",
+  "annees": [
+   {
+    "annee": 2003,
+    "valeurs": {
+     "accidents": 11544,
+     "tues": 1656,
+     "blesses": 15698,
+     "parc": 1057643,
+     "primes_emises": 247.968,
+     "primes_acquises": 231.911,
+     "sinistres_payes": 207.09,
+     "variation_provision": 89.259,
+     "charges_sinistres": 296.349,
+     "frais_gestion": 41.834,
+     "resultat_technique": -91.117
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2005,
+      "page": 44
+     },
+     "tues": {
+      "rapport": 2005,
+      "page": 44
+     },
+     "blesses": {
+      "rapport": 2005,
+      "page": 44
+     },
+     "parc": {
+      "rapport": 2005,
+      "page": 46
+     },
+     "primes_emises": {
+      "rapport": 2005,
+      "page": 46
+     },
+     "primes_acquises": {
+      "rapport": 2005,
+      "page": 47
+     },
+     "sinistres_payes": {
+      "rapport": 2005,
+      "page": 47
+     },
+     "variation_provision": {
+      "rapport": 2005,
+      "page": 47
+     },
+     "charges_sinistres": {
+      "rapport": 2005,
+      "page": 47
+     },
+     "frais_gestion": {
+      "rapport": 2005,
+      "page": 47
+     },
+     "resultat_technique": {
+      "rapport": 2005,
+      "page": 48
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2004,
+    "valeurs": {
+     "accidents": 10880,
+     "tues": 1533,
+     "blesses": 14854,
+     "parc": 1113493,
+     "primes_emises": 275.36,
+     "primes_acquises": 265.221,
+     "sinistres_payes": 199.304,
+     "variation_provision": 103.432,
+     "charges_sinistres": 302.736,
+     "frais_gestion": 43.851,
+     "resultat_technique": -58.42
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2006,
+      "page": 49
+     },
+     "tues": {
+      "rapport": 2006,
+      "page": 49
+     },
+     "blesses": {
+      "rapport": 2006,
+      "page": 49
+     },
+     "parc": {
+      "rapport": 2006,
+      "page": 51
+     },
+     "primes_emises": {
+      "rapport": 2006,
+      "page": 51
+     },
+     "primes_acquises": {
+      "rapport": 2006,
+      "page": 52
+     },
+     "sinistres_payes": {
+      "rapport": 2006,
+      "page": 52
+     },
+     "variation_provision": {
+      "rapport": 2006,
+      "page": 52
+     },
+     "charges_sinistres": {
+      "rapport": 2006,
+      "page": 52
+     },
+     "frais_gestion": {
+      "rapport": 2006,
+      "page": 52
+     },
+     "resultat_technique": {
+      "rapport": 2006,
+      "page": 53
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2005,
+    "valeurs": {
+     "accidents": 11035,
+     "tues": 1519,
+     "blesses": 15368,
+     "parc": 1166947,
+     "primes_emises": 318.26,
+     "primes_acquises": 303.621,
+     "sinistres_payes": 226.6,
+     "variation_provision": 87.887,
+     "charges_sinistres": 314.487,
+     "frais_gestion": 54.032,
+     "resultat_technique": -36.573
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2007,
+      "page": 50
+     },
+     "tues": {
+      "rapport": 2007,
+      "page": 50
+     },
+     "blesses": {
+      "rapport": 2007,
+      "page": 50
+     },
+     "parc": {
+      "rapport": 2007,
+      "page": 52
+     },
+     "primes_emises": {
+      "rapport": 2007,
+      "page": 52
+     },
+     "primes_acquises": {
+      "rapport": 2007,
+      "page": 53
+     },
+     "sinistres_payes": {
+      "rapport": 2007,
+      "page": 53
+     },
+     "variation_provision": {
+      "rapport": 2007,
+      "page": 53
+     },
+     "charges_sinistres": {
+      "rapport": 2007,
+      "page": 53
+     },
+     "frais_gestion": {
+      "rapport": 2007,
+      "page": 53
+     },
+     "resultat_technique": {
+      "rapport": 2007,
+      "page": 54
+     }
+    },
+    "revisions": [
+     {
+      "champ": "primes_emises",
+      "rapport": 2005,
+      "page": 46,
+      "valeur": 308.654
+     },
+     {
+      "champ": "primes_acquises",
+      "rapport": 2005,
+      "page": 47,
+      "valeur": 295.083
+     },
+     {
+      "champ": "frais_gestion",
+      "rapport": 2005,
+      "page": 47,
+      "valeur": 52.632
+     },
+     {
+      "champ": "resultat_technique",
+      "rapport": 2005,
+      "page": 48,
+      "valeur": -42.607
+     }
+    ]
+   },
+   {
+    "annee": 2006,
+    "valeurs": {
+     "accidents": 10980,
+     "tues": 1516,
+     "blesses": 15147,
+     "parc": 1223284,
+     "primes_emises": 363.37,
+     "primes_acquises": 352.007,
+     "sinistres_payes": 253.974,
+     "variation_provision": 105.38,
+     "charges_sinistres": 359.354,
+     "frais_gestion": 59.042,
+     "resultat_technique": -39.977
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2008,
+      "page": 53
+     },
+     "tues": {
+      "rapport": 2008,
+      "page": 53
+     },
+     "blesses": {
+      "rapport": 2008,
+      "page": 53
+     },
+     "parc": {
+      "rapport": 2008,
+      "page": 55
+     },
+     "primes_emises": {
+      "rapport": 2008,
+      "page": 55
+     },
+     "primes_acquises": {
+      "rapport": 2008,
+      "page": 56
+     },
+     "sinistres_payes": {
+      "rapport": 2008,
+      "page": 56
+     },
+     "variation_provision": {
+      "rapport": 2008,
+      "page": 56
+     },
+     "charges_sinistres": {
+      "rapport": 2008,
+      "page": 56
+     },
+     "frais_gestion": {
+      "rapport": 2008,
+      "page": 56
+     },
+     "resultat_technique": {
+      "rapport": 2008,
+      "page": 57
+     }
+    },
+    "revisions": [
+     {
+      "champ": "primes_emises",
+      "rapport": 2006,
+      "page": 51,
+      "valeur": 343.961
+     },
+     {
+      "champ": "primes_acquises",
+      "rapport": 2006,
+      "page": 52,
+      "valeur": 333.475
+     },
+     {
+      "champ": "sinistres_payes",
+      "rapport": 2006,
+      "page": 52,
+      "valeur": 252.487
+     },
+     {
+      "champ": "variation_provision",
+      "rapport": 2006,
+      "page": 52,
+      "valeur": 104.534
+     },
+     {
+      "champ": "charges_sinistres",
+      "rapport": 2006,
+      "page": 52,
+      "valeur": 357.021
+     },
+     {
+      "champ": "frais_gestion",
+      "rapport": 2006,
+      "page": 52,
+      "valeur": 56.025
+     },
+     {
+      "champ": "resultat_technique",
+      "rapport": 2006,
+      "page": 53,
+      "valeur": -52.982
+     }
+    ]
+   },
+   {
+    "annee": 2007,
+    "valeurs": {
+     "accidents": 10681,
+     "tues": 1497,
+     "blesses": 14559,
+     "parc": 1285653,
+     "primes_emises": 392.169,
+     "primes_acquises": 380.719,
+     "sinistres_payes": 262.956,
+     "variation_provision": 67.38,
+     "charges_sinistres": 330.336,
+     "frais_gestion": 71.695,
+     "resultat_technique": 5.57
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2009,
+      "page": 55
+     },
+     "tues": {
+      "rapport": 2009,
+      "page": 55
+     },
+     "blesses": {
+      "rapport": 2009,
+      "page": 55
+     },
+     "parc": {
+      "rapport": 2009,
+      "page": 57
+     },
+     "primes_emises": {
+      "rapport": 2009,
+      "page": 57
+     },
+     "primes_acquises": {
+      "rapport": 2009,
+      "page": 58
+     },
+     "sinistres_payes": {
+      "rapport": 2009,
+      "page": 58
+     },
+     "variation_provision": {
+      "rapport": 2009,
+      "page": 58
+     },
+     "charges_sinistres": {
+      "rapport": 2009,
+      "page": 58
+     },
+     "frais_gestion": {
+      "rapport": 2009,
+      "page": 58
+     },
+     "resultat_technique": {
+      "rapport": 2009,
+      "page": 59
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2008,
+    "valeurs": {
+     "accidents": 10073,
+     "tues": 1530,
+     "blesses": 14085,
+     "parc": 1347487,
+     "primes_emises": 435.82,
+     "primes_acquises": 419.52,
+     "sinistres_payes": 265.882,
+     "variation_provision": 59.243,
+     "charges_sinistres": 325.125,
+     "frais_gestion": 76.153,
+     "resultat_technique": 57.102
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2010,
+      "page": 55
+     },
+     "tues": {
+      "rapport": 2010,
+      "page": 55
+     },
+     "blesses": {
+      "rapport": 2010,
+      "page": 55
+     },
+     "parc": {
+      "rapport": 2010,
+      "page": 57
+     },
+     "primes_emises": {
+      "rapport": 2010,
+      "page": 57
+     },
+     "primes_acquises": {
+      "rapport": 2010,
+      "page": 58
+     },
+     "sinistres_payes": {
+      "rapport": 2010,
+      "page": 58
+     },
+     "variation_provision": {
+      "rapport": 2010,
+      "page": 58
+     },
+     "charges_sinistres": {
+      "rapport": 2010,
+      "page": 58
+     },
+     "frais_gestion": {
+      "rapport": 2010,
+      "page": 58
+     },
+     "resultat_technique": {
+      "rapport": 2010,
+      "page": 59
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2009,
+    "valeurs": {
+     "accidents": 9281,
+     "tues": 1380,
+     "blesses": 13050,
+     "parc": 1422811,
+     "primes_emises": 475.336,
+     "primes_acquises": 462.611,
+     "sinistres_payes": 279.508,
+     "variation_provision": 88.608,
+     "charges_sinistres": 368.116,
+     "frais_gestion": 83.852,
+     "resultat_technique": 57.677
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2010,
+      "page": 55
+     },
+     "tues": {
+      "rapport": 2010,
+      "page": 55
+     },
+     "blesses": {
+      "rapport": 2010,
+      "page": 55
+     },
+     "parc": {
+      "rapport": 2010,
+      "page": 57
+     },
+     "primes_emises": {
+      "rapport": 2010,
+      "page": 57
+     },
+     "primes_acquises": {
+      "rapport": 2010,
+      "page": 58
+     },
+     "sinistres_payes": {
+      "rapport": 2010,
+      "page": 58
+     },
+     "variation_provision": {
+      "rapport": 2010,
+      "page": 58
+     },
+     "charges_sinistres": {
+      "rapport": 2010,
+      "page": 58
+     },
+     "frais_gestion": {
+      "rapport": 2010,
+      "page": 58
+     },
+     "resultat_technique": {
+      "rapport": 2010,
+      "page": 59
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2010,
+    "valeurs": {
+     "accidents": 8924,
+     "tues": 1208,
+     "blesses": 12495,
+     "parc": 1508439,
+     "primes_emises": 517.345,
+     "primes_acquises": 501.912,
+     "sinistres_payes": 336.513,
+     "variation_provision": 66.703,
+     "charges_sinistres": 403.216,
+     "frais_gestion": 96.759,
+     "resultat_technique": 43.213
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2012,
+      "page": 53
+     },
+     "tues": {
+      "rapport": 2012,
+      "page": 53
+     },
+     "blesses": {
+      "rapport": 2012,
+      "page": 53
+     },
+     "parc": {
+      "rapport": 2012,
+      "page": 55
+     },
+     "primes_emises": {
+      "rapport": 2012,
+      "page": 55
+     },
+     "primes_acquises": {
+      "rapport": 2012,
+      "page": 56
+     },
+     "sinistres_payes": {
+      "rapport": 2012,
+      "page": 56
+     },
+     "variation_provision": {
+      "rapport": 2012,
+      "page": 56
+     },
+     "charges_sinistres": {
+      "rapport": 2012,
+      "page": 56
+     },
+     "frais_gestion": {
+      "rapport": 2012,
+      "page": 56
+     },
+     "resultat_technique": {
+      "rapport": 2012,
+      "page": 57
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2011,
+    "valeurs": {
+     "accidents": 8509,
+     "tues": 1485,
+     "blesses": 12653,
+     "parc": 1583815,
+     "primes_emises": 538.3,
+     "primes_acquises": 526.305,
+     "sinistres_payes": 359.804,
+     "variation_provision": 110.688,
+     "charges_sinistres": 470.492,
+     "frais_gestion": 101.081,
+     "resultat_technique": -16.265
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2013,
+      "page": 52
+     },
+     "tues": {
+      "rapport": 2013,
+      "page": 52
+     },
+     "blesses": {
+      "rapport": 2013,
+      "page": 52
+     },
+     "parc": {
+      "rapport": 2013,
+      "page": 54
+     },
+     "primes_emises": {
+      "rapport": 2013,
+      "page": 54
+     },
+     "primes_acquises": {
+      "rapport": 2013,
+      "page": 55
+     },
+     "sinistres_payes": {
+      "rapport": 2013,
+      "page": 55
+     },
+     "variation_provision": {
+      "rapport": 2013,
+      "page": 55
+     },
+     "charges_sinistres": {
+      "rapport": 2013,
+      "page": 55
+     },
+     "frais_gestion": {
+      "rapport": 2013,
+      "page": 55
+     },
+     "resultat_technique": {
+      "rapport": 2013,
+      "page": 56
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2012,
+    "valeurs": {
+     "accidents": 9351,
+     "tues": 1623,
+     "blesses": 14144,
+     "parc": 1669496,
+     "primes_emises": 587.731,
+     "primes_acquises": 570.335,
+     "sinistres_payes": 375.539,
+     "variation_provision": 109.001,
+     "charges_sinistres": 484.54,
+     "frais_gestion": 120.946,
+     "resultat_technique": -2.286
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2014,
+      "page": 54
+     },
+     "tues": {
+      "rapport": 2014,
+      "page": 54
+     },
+     "blesses": {
+      "rapport": 2014,
+      "page": 54
+     },
+     "parc": {
+      "rapport": 2014,
+      "page": 56
+     },
+     "primes_emises": {
+      "rapport": 2014,
+      "page": 56
+     },
+     "primes_acquises": {
+      "rapport": 2014,
+      "page": 57
+     },
+     "sinistres_payes": {
+      "rapport": 2014,
+      "page": 57
+     },
+     "variation_provision": {
+      "rapport": 2014,
+      "page": 57
+     },
+     "charges_sinistres": {
+      "rapport": 2014,
+      "page": 57
+     },
+     "frais_gestion": {
+      "rapport": 2014,
+      "page": 57
+     },
+     "resultat_technique": {
+      "rapport": 2014,
+      "page": 58
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2013,
+    "valeurs": {
+     "accidents": 8878,
+     "tues": 1505,
+     "blesses": 13539,
+     "parc": 1735339,
+     "primes_emises": 641.486,
+     "primes_acquises": 619.959,
+     "sinistres_payes": 421.55,
+     "variation_provision": 104.921,
+     "charges_sinistres": 526.471,
+     "frais_gestion": 137.42,
+     "resultat_technique": 15.023
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2015,
+      "page": 50
+     },
+     "tues": {
+      "rapport": 2015,
+      "page": 50
+     },
+     "blesses": {
+      "rapport": 2015,
+      "page": 50
+     },
+     "parc": {
+      "rapport": 2015,
+      "page": 51
+     },
+     "primes_emises": {
+      "rapport": 2015,
+      "page": 51
+     },
+     "primes_acquises": {
+      "rapport": 2015,
+      "page": 53
+     },
+     "sinistres_payes": {
+      "rapport": 2015,
+      "page": 53
+     },
+     "variation_provision": {
+      "rapport": 2015,
+      "page": 53
+     },
+     "charges_sinistres": {
+      "rapport": 2015,
+      "page": 53
+     },
+     "frais_gestion": {
+      "rapport": 2015,
+      "page": 53
+     },
+     "resultat_technique": {
+      "rapport": 2015,
+      "page": 54
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2014,
+    "valeurs": {
+     "accidents": 7971,
+     "tues": 1565,
+     "blesses": 12354,
+     "parc": 1830123,
+     "primes_emises": 706.943,
+     "primes_acquises": 690.64,
+     "sinistres_payes": 458.448,
+     "variation_provision": 79.91,
+     "charges_sinistres": 538.358,
+     "frais_gestion": 180.733,
+     "resultat_technique": 30.545
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2016,
+      "page": 54
+     },
+     "tues": {
+      "rapport": 2016,
+      "page": 54
+     },
+     "blesses": {
+      "rapport": 2016,
+      "page": 54
+     },
+     "parc": {
+      "rapport": 2016,
+      "page": 56
+     },
+     "primes_emises": {
+      "rapport": 2016,
+      "page": 56
+     },
+     "primes_acquises": {
+      "rapport": 2016,
+      "page": 57
+     },
+     "sinistres_payes": {
+      "rapport": 2016,
+      "page": 57
+     },
+     "variation_provision": {
+      "rapport": 2016,
+      "page": 57
+     },
+     "charges_sinistres": {
+      "rapport": 2016,
+      "page": 57
+     },
+     "frais_gestion": {
+      "rapport": 2016,
+      "page": 57
+     },
+     "resultat_technique": {
+      "rapport": 2016,
+      "page": 59
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2015,
+    "valeurs": {
+     "accidents": 7225,
+     "tues": 1407,
+     "blesses": 10882,
+     "parc": 1922707,
+     "primes_emises": 765.964,
+     "primes_acquises": 742.093,
+     "sinistres_payes": 504.732,
+     "variation_provision": 60.681,
+     "charges_sinistres": 565.413,
+     "frais_gestion": 212.344,
+     "resultat_technique": 37.769
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2016,
+      "page": 54
+     },
+     "tues": {
+      "rapport": 2016,
+      "page": 54
+     },
+     "blesses": {
+      "rapport": 2016,
+      "page": 54
+     },
+     "parc": {
+      "rapport": 2016,
+      "page": 56
+     },
+     "primes_emises": {
+      "rapport": 2016,
+      "page": 56
+     },
+     "primes_acquises": {
+      "rapport": 2016,
+      "page": 57
+     },
+     "sinistres_payes": {
+      "rapport": 2016,
+      "page": 57
+     },
+     "variation_provision": {
+      "rapport": 2016,
+      "page": 57
+     },
+     "charges_sinistres": {
+      "rapport": 2016,
+      "page": 57
+     },
+     "frais_gestion": {
+      "rapport": 2016,
+      "page": 57
+     },
+     "resultat_technique": {
+      "rapport": 2016,
+      "page": 59
+     }
+    },
+    "revisions": [
+     {
+      "champ": "variation_provision",
+      "rapport": 2015,
+      "page": 53,
+      "valeur": 59.61
+     },
+     {
+      "champ": "frais_gestion",
+      "rapport": 2015,
+      "page": 53,
+      "valeur": 207.046
+     },
+     {
+      "champ": "resultat_technique",
+      "rapport": 2015,
+      "page": 54,
+      "valeur": 49.902
+     }
+    ]
+   },
+   {
+    "annee": 2016,
+    "valeurs": {
+     "accidents": 7227,
+     "tues": 1443,
+     "blesses": 11035,
+     "parc": 2019190,
+     "primes_emises": 834.208,
+     "primes_acquises": 808.093,
+     "sinistres_payes": 567.393,
+     "variation_provision": 112.312,
+     "charges_sinistres": 679.705,
+     "frais_gestion": 207.691,
+     "resultat_technique": -25.595
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2018,
+      "page": 69
+     },
+     "tues": {
+      "rapport": 2018,
+      "page": 69
+     },
+     "blesses": {
+      "rapport": 2018,
+      "page": 69
+     },
+     "parc": {
+      "rapport": 2018,
+      "page": 72
+     },
+     "primes_emises": {
+      "rapport": 2018,
+      "page": 72
+     },
+     "primes_acquises": {
+      "rapport": 2018,
+      "page": 73
+     },
+     "sinistres_payes": {
+      "rapport": 2018,
+      "page": 73
+     },
+     "variation_provision": {
+      "rapport": 2018,
+      "page": 73
+     },
+     "charges_sinistres": {
+      "rapport": 2018,
+      "page": 73
+     },
+     "frais_gestion": {
+      "rapport": 2018,
+      "page": 74
+     },
+     "resultat_technique": {
+      "rapport": 2018,
+      "page": 75
+     }
+    },
+    "revisions": [
+     {
+      "champ": "variation_provision",
+      "rapport": 2016,
+      "page": 57,
+      "valeur": 40.57
+     },
+     {
+      "champ": "charges_sinistres",
+      "rapport": 2016,
+      "page": 57,
+      "valeur": 608.231
+     },
+     {
+      "champ": "frais_gestion",
+      "rapport": 2016,
+      "page": 57,
+      "valeur": 204.624
+     },
+     {
+      "champ": "resultat_technique",
+      "rapport": 2016,
+      "page": 59,
+      "valeur": 51.083
+     }
+    ]
+   },
+   {
+    "annee": 2017,
+    "valeurs": {
+     "accidents": 6972,
+     "tues": 1369,
+     "blesses": 10415,
+     "parc": 2115053,
+     "primes_emises": 941.092,
+     "primes_acquises": 879.381,
+     "sinistres_payes": 575.739,
+     "variation_provision": 119.411,
+     "charges_sinistres": 695.15,
+     "frais_gestion": 268.627,
+     "resultat_technique": -6.58
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2019,
+      "page": 48
+     },
+     "tues": {
+      "rapport": 2019,
+      "page": 48
+     },
+     "blesses": {
+      "rapport": 2019,
+      "page": 48
+     },
+     "parc": {
+      "rapport": 2019,
+      "page": 50
+     },
+     "primes_emises": {
+      "rapport": 2019,
+      "page": 50
+     },
+     "primes_acquises": {
+      "rapport": 2019,
+      "page": 51
+     },
+     "sinistres_payes": {
+      "rapport": 2019,
+      "page": 51
+     },
+     "variation_provision": {
+      "rapport": 2019,
+      "page": 51
+     },
+     "charges_sinistres": {
+      "rapport": 2018,
+      "page": 73
+     },
+     "frais_gestion": {
+      "rapport": 2019,
+      "page": 51
+     },
+     "resultat_technique": {
+      "rapport": 2018,
+      "page": 75
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2018,
+    "valeurs": {
+     "accidents": 5884,
+     "tues": 1205,
+     "blesses": 8876,
+     "parc": 2193223,
+     "primes_emises": 978.283,
+     "primes_acquises": 962.744,
+     "sinistres_payes": 664.391,
+     "variation_provision": 143.711,
+     "charges_sinistres": 808.102,
+     "frais_gestion": 275.43,
+     "resultat_technique": -28.532
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2020,
+      "page": 47
+     },
+     "tues": {
+      "rapport": 2020,
+      "page": 47
+     },
+     "blesses": {
+      "rapport": 2020,
+      "page": 47
+     },
+     "parc": {
+      "rapport": 2020,
+      "page": 49
+     },
+     "primes_emises": {
+      "rapport": 2020,
+      "page": 49
+     },
+     "primes_acquises": {
+      "rapport": 2020,
+      "page": 50
+     },
+     "sinistres_payes": {
+      "rapport": 2020,
+      "page": 50
+     },
+     "variation_provision": {
+      "rapport": 2020,
+      "page": 50
+     },
+     "charges_sinistres": {
+      "rapport": 2020,
+      "page": 50
+     },
+     "frais_gestion": {
+      "rapport": 2020,
+      "page": 50
+     },
+     "resultat_technique": {
+      "rapport": 2020,
+      "page": 51
+     }
+    },
+    "revisions": [
+     {
+      "champ": "parc",
+      "rapport": 2018,
+      "page": 72,
+      "valeur": 2170000
+     }
+    ]
+   },
+   {
+    "annee": 2019,
+    "valeurs": {
+     "accidents": 5972,
+     "tues": 1150,
+     "blesses": 8574,
+     "parc": 2266808,
+     "primes_emises": 1067.214,
+     "primes_acquises": 1031.114,
+     "sinistres_payes": 737.152,
+     "variation_provision": 26.993,
+     "charges_sinistres": 764.145,
+     "frais_gestion": 290.928,
+     "resultat_technique": 47.2
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2021,
+      "page": 47
+     },
+     "tues": {
+      "rapport": 2021,
+      "page": 47
+     },
+     "blesses": {
+      "rapport": 2021,
+      "page": 47
+     },
+     "parc": {
+      "rapport": 2021,
+      "page": 49
+     },
+     "primes_emises": {
+      "rapport": 2021,
+      "page": 49
+     },
+     "primes_acquises": {
+      "rapport": 2021,
+      "page": 50
+     },
+     "sinistres_payes": {
+      "rapport": 2021,
+      "page": 50
+     },
+     "variation_provision": {
+      "rapport": 2021,
+      "page": 50
+     },
+     "charges_sinistres": {
+      "rapport": 2021,
+      "page": 50
+     },
+     "frais_gestion": {
+      "rapport": 2021,
+      "page": 50
+     },
+     "resultat_technique": {
+      "rapport": 2021,
+      "page": 51
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2020,
+    "valeurs": {
+     "accidents": 4774,
+     "tues": 931,
+     "blesses": 6762,
+     "parc": 2335497,
+     "primes_emises": 1107.798,
+     "primes_acquises": 1073.777,
+     "sinistres_payes": 634.499,
+     "variation_provision": 51.541,
+     "charges_sinistres": 686.04,
+     "frais_gestion": 323.435,
+     "resultat_technique": 155.051
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2022,
+      "page": 48
+     },
+     "tues": {
+      "rapport": 2022,
+      "page": 48
+     },
+     "blesses": {
+      "rapport": 2022,
+      "page": 48
+     },
+     "parc": {
+      "rapport": 2022,
+      "page": 50
+     },
+     "primes_emises": {
+      "rapport": 2022,
+      "page": 50
+     },
+     "primes_acquises": {
+      "rapport": 2022,
+      "page": 51
+     },
+     "sinistres_payes": {
+      "rapport": 2022,
+      "page": 51
+     },
+     "variation_provision": {
+      "rapport": 2022,
+      "page": 51
+     },
+     "charges_sinistres": {
+      "rapport": 2022,
+      "page": 51
+     },
+     "frais_gestion": {
+      "rapport": 2022,
+      "page": 51
+     },
+     "resultat_technique": {
+      "rapport": 2022,
+      "page": 52
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2021,
+    "valeurs": {
+     "accidents": 5089,
+     "tues": 1014,
+     "blesses": 6894,
+     "parc": 2424099,
+     "primes_emises": 1199.738,
+     "primes_acquises": 1162.326,
+     "sinistres_payes": 714.312,
+     "variation_provision": 122.773,
+     "charges_sinistres": 837.086,
+     "frais_gestion": 347.951,
+     "resultat_technique": 67.533
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2023,
+      "page": 45
+     },
+     "tues": {
+      "rapport": 2023,
+      "page": 45
+     },
+     "blesses": {
+      "rapport": 2023,
+      "page": 45
+     },
+     "parc": {
+      "rapport": 2023,
+      "page": 47
+     },
+     "primes_emises": {
+      "rapport": 2023,
+      "page": 47
+     },
+     "primes_acquises": {
+      "rapport": 2023,
+      "page": 48
+     },
+     "sinistres_payes": {
+      "rapport": 2023,
+      "page": 48
+     },
+     "variation_provision": {
+      "rapport": 2022,
+      "page": 51
+     },
+     "charges_sinistres": {
+      "rapport": 2023,
+      "page": 48
+     },
+     "frais_gestion": {
+      "rapport": 2023,
+      "page": 48
+     },
+     "resultat_technique": {
+      "rapport": 2023,
+      "page": 49
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2022,
+    "valeurs": {
+     "accidents": 5715,
+     "tues": 1057,
+     "blesses": 8184,
+     "parc": 2479554,
+     "primes_emises": 1286.798,
+     "primes_acquises": 1247.244,
+     "sinistres_payes": 803.899,
+     "variation_provision": 160.815,
+     "charges_sinistres": 964.713,
+     "frais_gestion": 372.736,
+     "resultat_technique": 39.468
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2024,
+      "page": 47
+     },
+     "tues": {
+      "rapport": 2024,
+      "page": 47
+     },
+     "blesses": {
+      "rapport": 2024,
+      "page": 47
+     },
+     "parc": {
+      "rapport": 2024,
+      "page": 49
+     },
+     "primes_emises": {
+      "rapport": 2024,
+      "page": 49
+     },
+     "primes_acquises": {
+      "rapport": 2024,
+      "page": 50
+     },
+     "sinistres_payes": {
+      "rapport": 2024,
+      "page": 50
+     },
+     "variation_provision": {
+      "rapport": 2024,
+      "page": 50
+     },
+     "charges_sinistres": {
+      "rapport": 2023,
+      "page": 48
+     },
+     "frais_gestion": {
+      "rapport": 2024,
+      "page": 50
+     },
+     "resultat_technique": {
+      "rapport": 2024,
+      "page": 51
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2023,
+    "valeurs": {
+     "accidents": 5796,
+     "tues": 1216,
+     "blesses": 7909,
+     "parc": 2535370,
+     "primes_emises": 1405.827,
+     "primes_acquises": 1362.033,
+     "sinistres_payes": 855.459,
+     "variation_provision": 177.866,
+     "charges_sinistres": 1033.324,
+     "frais_gestion": 391.218,
+     "resultat_technique": 84.901
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2025,
+      "page": 47
+     },
+     "tues": {
+      "rapport": 2025,
+      "page": 47
+     },
+     "blesses": {
+      "rapport": 2025,
+      "page": 47
+     },
+     "parc": {
+      "rapport": 2025,
+      "page": 49
+     },
+     "primes_emises": {
+      "rapport": 2025,
+      "page": 49
+     },
+     "primes_acquises": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "sinistres_payes": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "variation_provision": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "charges_sinistres": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "frais_gestion": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "resultat_technique": {
+      "rapport": 2025,
+      "page": 51
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2024,
+    "valeurs": {
+     "accidents": 5774,
+     "tues": 1172,
+     "blesses": 7876,
+     "parc": 2592507,
+     "primes_emises": 1514.267,
+     "primes_acquises": 1472.1,
+     "sinistres_payes": 906.344,
+     "variation_provision": 149.917,
+     "charges_sinistres": 1056.261,
+     "frais_gestion": 428.368,
+     "resultat_technique": 183.7
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2025,
+      "page": 47
+     },
+     "tues": {
+      "rapport": 2025,
+      "page": 47
+     },
+     "blesses": {
+      "rapport": 2025,
+      "page": 47
+     },
+     "parc": {
+      "rapport": 2025,
+      "page": 49
+     },
+     "primes_emises": {
+      "rapport": 2025,
+      "page": 49
+     },
+     "primes_acquises": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "sinistres_payes": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "variation_provision": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "charges_sinistres": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "frais_gestion": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "resultat_technique": {
+      "rapport": 2025,
+      "page": 51
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2025,
+    "valeurs": {
+     "accidents": 5424,
+     "tues": 1253,
+     "blesses": 7137,
+     "parc": 2685507,
+     "primes_emises": 1658.818,
+     "primes_acquises": 1595.343,
+     "sinistres_payes": 1034.026,
+     "variation_provision": 48.262,
+     "charges_sinistres": 1082.288,
+     "frais_gestion": 472.423,
+     "resultat_technique": 257.327
+    },
+    "sources": {
+     "accidents": {
+      "rapport": 2025,
+      "page": 47
+     },
+     "tues": {
+      "rapport": 2025,
+      "page": 47
+     },
+     "blesses": {
+      "rapport": 2025,
+      "page": 47
+     },
+     "parc": {
+      "rapport": 2025,
+      "page": 49
+     },
+     "primes_emises": {
+      "rapport": 2025,
+      "page": 49
+     },
+     "primes_acquises": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "sinistres_payes": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "variation_provision": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "charges_sinistres": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "frais_gestion": {
+      "rapport": 2025,
+      "page": 50
+     },
+     "resultat_technique": {
+      "rapport": 2025,
+      "page": 51
+     }
+    },
+    "revisions": []
+   }
+  ],
+  "rapports": {
+   "2005": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-2005.pdf",
+   "2006": "https://www.ftusanet.org/wp-content/uploads/2015/10/Rapport-2006.pdf",
+   "2007": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport2007.pdf",
+   "2008": "https://www.ftusanet.org/wp-content/uploads/2023/10/rapport2008.pdf",
+   "2009": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2009.pdf",
+   "2010": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2010-version-final.pdf",
+   "2012": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2012.pdf",
+   "2013": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUZA-RAPPORT-2013-FINI-1.pdf",
+   "2014": "https://www.ftusanet.org/wp-content/uploads/2015/12/FTUSA-RAPPORT-2014-1.pdf",
+   "2015": "https://www.ftusanet.org/wp-content/uploads/2016/11/FTUSA-RAPPORT-2015-fini.pdf",
+   "2016": "https://www.ftusanet.org/wp-content/uploads/2017/11/FTUSA-RAPPORT-2016.pdf",
+   "2018": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2018.pdf",
+   "2019": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2019.pdf",
+   "2020": "https://www.ftusanet.org/wp-content/uploads/2022/04/Rapport-FTUSA-2020.pdf",
+   "2021": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2021-DEF.pdf",
+   "2022": "https://www.ftusanet.org/wp-content/uploads/2023/09/Rapport-FTUSA-2022-1.pdf",
+   "2023": "https://www.ftusanet.org/wp-content/uploads/2026/03/Rapport-annuel-2023.pdf",
+   "2024": "https://www.ftusanet.org/wp-content/uploads/2026/01/Rapport-FTUSA2024-version-finale.pdf",
+   "2025": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf"
+  },
+  "problemes": [
+   {
+    "rapport": 2018,
+    "message": "charges_sinistres : évolution imprimée différente du calcul entre 2016 et 2018"
+   },
+   {
+    "rapport": 2018,
+    "message": "charges de sinistres 2018 : 805.56 différent de 664.391 + 143.711"
+   },
+   {
+    "rapport": 2019,
+    "message": "charges_sinistres : évolution imprimée différente du calcul entre 2017 et 2019"
+   },
+   {
+    "rapport": 2019,
+    "message": "charges de sinistres 2018 : 805.56 différent de 664.391 + 143.711"
+   },
+   {
+    "rapport": 2020,
+    "message": "primes_emises : évolution 2020 imprimée différente du calcul"
+   },
+   {
+    "rapport": 2022,
+    "message": "variation_provision : évolution imprimée différente du calcul entre 2020 et 2022"
+   },
+   {
+    "rapport": 2022,
+    "message": "charges de sinistres 2022 : 961.884 différent de 803.899 + 160.815"
+   },
+   {
+    "rapport": 2023,
+    "message": "variation_provision : évolution imprimée différente du calcul entre 2021 et 2023"
+   },
+   {
+    "rapport": 2024,
+    "message": "parc : évolution 2024 imprimée différente du calcul"
+   },
+   {
+    "rapport": 2024,
+    "message": "charges de sinistres 2022 : 961.884 différent de 803.899 + 160.815"
+   }
+  ]
  }
 }
