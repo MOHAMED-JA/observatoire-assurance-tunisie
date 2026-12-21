@@ -519,7 +519,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(33);
+  await expect(menu.getByRole("link")).toHaveCount(34);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Agents par gouvernorat, courtiers, experts");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -541,7 +541,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(33 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(34 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -2407,6 +2407,24 @@ test("assurance vie : série FTUSA depuis 2003, calculs et sources, FR et AR acc
   await page.goto("/ar/vie/");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("الحياة");
+  await axe(page);
+  expect(errors.filter((e) => !/gc\.zgo\.at|goatcounter|ERR_/i.test(e))).toEqual([]);
+});
+
+test("calendrier : échéances légales, délais par société, agenda, FR et AR accessibles", async ({ page, request }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/calendrier/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Calendrier des publications");
+  await expect(page.getByTestId("cal-next").locator("ol > li")).toHaveCount(6);
+  await expect(page.getByTestId("cal-next").getByRole("link", { name: /article 3$/ }).first()).toHaveAttribute("href", /loi_94117.*#page=2$/);
+  await expect(page.getByTestId("cal-punct-trimestre").locator("tbody tr")).toHaveCount(7);
+  await expect(page.getByTestId("cal-punct-annuel").locator("tbody tr", { hasText: "MAE" })).toContainText(/non disponible/i);
+  await axe(page);
+  const ics = await request.get("/agenda/echeances-fr.ics");
+  expect((await ics.text()).match(/BEGIN:VEVENT/g)).toHaveLength(6);
+  await page.goto("/ar/calendrier/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("رزنامة");
   await axe(page);
   expect(errors.filter((e) => !/gc\.zgo\.at|goatcounter|ERR_/i.test(e))).toEqual([]);
 });

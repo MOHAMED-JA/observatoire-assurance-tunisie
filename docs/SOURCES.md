@@ -236,6 +236,20 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
 - Sites injoignables depuis l'environnement de collecte : STAR, CARTE, COTUNACE, Tunis Re (certificat TLS
   incomplet), Hayett (protocole TLS refusé), Astrée, BNA Assurances, At-Takafulia, Carte Vie (connexion coupée).
 
+## S18 bis — Échéances légales et dates de mise en ligne (page Calendrier) ✅ (vérifié le 21/12/2026)
+
+- **Texte** : loi n° 94-117 du 14/11/1994, version consolidée du CMF (dernière modification citée : loi n° 2019-47) :
+  https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/loi_94117_141194_fr.pdf
+  Article 1er (p. 1) : les sociétés d'assurance font appel public à l'épargne. Article 3 (p. 2) : états annuels, quatre mois
+  au plus tard après la clôture. Article 21 (p. 7) : indicateurs des sociétés cotées, vingt jours après chaque trimestre.
+  Article 21 bis (p. 8) : états intermédiaires des sociétés cotées, deux mois après le premier semestre.
+  Rappel du CMF aux sociétés cotées : bulletin officiel du 29/04/2021.
+- **Dates** : colonne « date » des listes du CMF (S18 et indicateurs trimestriels), déjà collectées. C'est la mise en ligne,
+  pas le dépôt : un délai supérieur au délai légal ne prouve pas un retard de dépôt.
+- **Écarté** : dates du 31 décembre jusqu'en 2015 (posées en bloc par le CMF) ; documents sans exercice lu (états au
+  30/06/2022 de STAR) ; dépôts « intermédiaires au 31/12 ». Plusieurs versions : la première compte.
+- **Non disponible** : date de publication des rapports annuels du CGA et de la FTUSA (non indiquée par ces organismes).
+
 ## S18 — CMF : états financiers annuels des sociétés d'assurance ✅ (vérifié le 07/12/2026)
 
 - **Liste** : `https://www.cmf.tn/?q=consultation-des-tats-financier-des-soci-t-s-faisant-ape`, 30 dépôts par page,
