@@ -270,8 +270,8 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   en a pas, les dernières parues, dites comme telles) et une page du site à découvrir. Le script
   `web/scripts/monthly-video.mjs` capture de vraies pages, enregistre la voix off avec Piper (voix libre « tom »),
   dessine chaque image sur un canevas (`web/video/studio.js`), synthétise la musique (`web/video/music.mjs`) et
-  assemble avec ffmpeg (sous-titres incrustés et fichier VTT, -14 LUFS). Le MP4 est publié dans une version GitHub
-  `video-AAAA-MM` et copié dans le site à la publication ; fiche, miniature, sous-titres et texte de la voix off sont
+  assemble avec ffmpeg (sous-titres incrustés et fichier VTT, -14 LUFS). Le MP4 est rangé dans une version GitHub
+  `video-AAAA-MM` en brouillon (hors archive Zenodo) et copié dans le site à la publication ; fiche, miniature, sous-titres et texte de la voix off sont
   versionnés dans `web/public/videos/`. Essai local : `PIPER_MODEL=…/fr_FR-tom-medium.onnx node scripts/monthly-video.mjs`
   après `npm run build` (`VIDEO_FPS=10` pour un brouillon rapide).
 - **Graphe de connaissances** (`/graphe/`, FR/AR) : un réseau de 89 nœuds qui relie le CGA, les 24 compagnies (taille

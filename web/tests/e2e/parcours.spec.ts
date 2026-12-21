@@ -1767,7 +1767,7 @@ test("vidéo du mois : scénario calculé, lecteur, sous-titres, texte et source
     const vtt = await request.get((await v.locator("track").getAttribute("src"))!);
     expect((await vtt.text()).startsWith("WEBVTT")).toBe(true);
     await expect(page.getByTestId("video-script").locator("p").first()).toContainText("L'assurance en Tunisie");
-    await expect(page.getByTestId("video-download")).toHaveAttribute("href", /releases\/tag\/video-\d{4}-\d{2}$/);
+    await expect(page.getByTestId("video-download")).toHaveAttribute("href", /\/videos\/video-\d{4}-\d{2}\.mp4$/);
   }
   await axe(page);
   await page.goto("/ar/video-du-mois/");

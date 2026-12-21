@@ -53,7 +53,7 @@ jobs:
         run: npm run e2e
       - name: Fiches PDF d'une page par société (copiées dans le site par la construction suivante)
         run: node scripts/company-sheets.mjs
-      - name: Vidéos du mois (MP4 des versions GitHub, copiés dans le site, jamais versionnés)
+      - name: Vidéos du mois (MP4 des versions GitHub, brouillons compris, copiés dans le site, jamais versionnés)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

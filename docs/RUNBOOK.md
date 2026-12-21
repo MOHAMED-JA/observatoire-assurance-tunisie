@@ -128,7 +128,8 @@ ne remplace jamais la valeur courante. L'ancienne ligne reste dans la base (`est
 - Description, auteur, licence CC BY 4.0 et mots-clés sont lus dans `.zenodo.json` (prioritaire sur `CITATION.cff`).
 - Dépôt activé le 21/12/2026 ; première version archivée : `donnees-2026-12-21b` (DOI 10.5281/zenodo.25507195).
   DOI « concept » (toutes les versions), cité sur le site : 10.5281/zenodo.25507194 (`CITATION.cff`, `web/lib/citation.ts`).
-- Attention : toute release GitHub est archivée, y compris celles de la vidéo du mois (`video-AAAA-MM`).
+- Toute release GitHub **publiée** est archivée : la vidéo du mois range donc son MP4 dans une release en brouillon
+  (`video-AAAA-MM`, invisible et non archivée) ; le site le copie à la publication et le propose au téléchargement.
 
 ## Points d'attention
 

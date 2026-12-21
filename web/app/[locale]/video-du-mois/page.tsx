@@ -11,7 +11,6 @@ import { getVideoDict } from "@/lib/i18n-video";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const DIR = join(process.cwd(), "public", "videos");
-const REPO = "https://github.com/MOHAMED-JA/observatoire-assurance-tunisie";
 
 interface VideoMeta { mois: string; libelle: string; titre: string; genere_le: string; duree_s: number; fichier: string; voix: string[]; sources: { libelle: string; url: string }[] }
 
@@ -48,7 +47,7 @@ export default async function VideoPage({ params }: { params: Promise<{ locale: 
               <h2 className="me-auto font-display text-lg font-semibold" lang="fr">{v.titre}</h2>
               <span className="text-ink-2">{fill(t.duration, { d: fmtNumber(v.duree_s, locale, 0) ?? "" })}</span>
               <span className="text-ink-2">{fill(t.generated, { d: fmtDate(v.genere_le, locale) ?? "" })}</span>
-              <a href={`${REPO}/releases/tag/video-${v.mois}`} className="inline-flex items-center gap-1.5 text-accent underline underline-offset-2" data-testid="video-download"><Download size={16} aria-hidden />{t.download}</a>
+              <a href={src(v.fichier)} download className="inline-flex items-center gap-1.5 text-accent underline underline-offset-2" data-testid="video-download"><Download size={16} aria-hidden />{t.download}</a>
               <a href={src(`video-${v.mois}.vtt`)} className="text-accent underline underline-offset-2">{t.subtitles}</a>
             </div>
             {t.lang && <p className="px-4 pb-4 text-xs text-ink-2">{t.lang}</p>}
@@ -69,8 +68,8 @@ export default async function VideoPage({ params }: { params: Promise<{ locale: 
             <Card>
               <CardHeader><CardTitle>{t.archive}</CardTitle></CardHeader>
               <ul className="space-y-1 text-sm" data-testid="video-archive">
-                {list.slice(1).map((a) => (
-                  <li key={a.mois}><a href={`${REPO}/releases/tag/video-${a.mois}`} className="inline-flex items-center gap-1.5 text-accent underline underline-offset-2"><FileText size={14} aria-hidden /><span lang="fr">{a.titre}</span></a></li>
+                {list.slice(1, 12).map((a) => (
+                  <li key={a.mois}><a href={src(a.fichier)} download className="inline-flex items-center gap-1.5 text-accent underline underline-offset-2"><FileText size={14} aria-hidden /><span lang="fr">{a.titre}</span></a></li>
                 ))}
               </ul>
             </Card>

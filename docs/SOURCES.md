@@ -1314,7 +1314,7 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   modèle vérifiée le 19/12/2026). Le modèle est téléchargé par le workflow, jamais versionné.
 - **Musique et effets** : synthétisés par le code (`web/video/music.mjs`), aucun échantillon.
 - **Fabrication** : `web/scripts/monthly-video.mjs` (canevas `web/video/studio.js`, assemblage ffmpeg, -14 LUFS),
-  workflow `.github/workflows/video-du-mois.yml` le 1er du mois. MP4 publié dans la version GitHub `video-AAAA-MM`,
+  workflow `.github/workflows/video-du-mois.yml` le 1er du mois. MP4 rangé dans la version GitHub `video-AAAA-MM` (brouillon, hors Zenodo),
   fiche, miniature, sous-titres (VTT) et texte de la voix off dans `web/public/videos/`. Gratuit, sans compte.
 
 ## Usage dérivé — page « Branche santé » (`/sante/`)

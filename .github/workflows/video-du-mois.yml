@@ -3,7 +3,8 @@ name: Vidéo du mois
 # Le 1er de chaque mois : vidéo 16:9 d'environ une minute (chiffres du secteur, repères, dernières publications, une
 # page à découvrir), fabriquée à partir du site construit sur les données du jour. Voix off Piper (modèle libre
 # fr_FR-tom-medium), musique synthétisée par le code, assemblage ffmpeg : aucun service payant.
-# Fiche, miniature, sous-titres et texte : web/public/videos/ (versionnés). MP4 : version GitHub « video-AAAA-MM »,
+# Fiche, miniature, sous-titres et texte : web/public/videos/ (versionnés). MP4 : version GitHub « video-AAAA-MM » en brouillon
+# (non publiée, donc non archivée par Zenodo, réservé aux données),
 # copiée dans le site par le workflow de publication.
 on:
   schedule:
@@ -82,7 +83,7 @@ jobs:
             git commit -m "Vidéo du mois ${tag#video-}"
             for i in 1 2 3; do git pull --rebase && git push && break; sleep $((i * 10)); done
           fi
-      - name: Publier le MP4 dans une version GitHub
+      - name: Ranger le MP4 dans une version GitHub en brouillon (hors Zenodo)
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.enregistrer.outputs.tag }}
@@ -93,5 +94,5 @@ jobs:
             gh release edit "$TAG" --title "$titre" --notes-file "public/videos/$TAG.txt"
           else
             gh release create "$TAG" "video-out/$TAG.mp4" "public/videos/$TAG.jpg" "public/videos/$TAG.vtt" \
-              --title "$titre" --notes-file "public/videos/$TAG.txt" --target main
+              --title "$titre" --notes-file "public/videos/$TAG.txt" --target main --draft
           fi
