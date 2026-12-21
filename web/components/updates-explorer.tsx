@@ -184,7 +184,7 @@ export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; d
             })}
           </ul>
 
-          <AlertsGuide locale={locale} companies={withEvents.map((c) => ({ id: c.id, nom: c.nom }))} />
+          <AlertsGuide locale={locale} companies={withEvents.map((c) => ({ id: c.id, nom: c.nom }))} followed={followed} />
         </ViewPanel>
       )}
     </div>

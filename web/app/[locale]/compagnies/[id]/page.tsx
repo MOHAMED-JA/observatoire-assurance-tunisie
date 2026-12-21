@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, FileText, Globe } from "lucide-react";
+import { ArrowLeft, BellRing, FileText, Globe } from "lucide-react";
 import { CompanyLogo } from "@/components/company-logo";
 import { CompanyExplorer, type CompanyData } from "@/components/company-explorer";
 import { DataTable } from "@/components/data-table";
@@ -13,10 +13,11 @@ import { SectorBranchesView } from "@/components/sector-branches";
 import { SourceNote } from "@/components/source-note";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
-import { getActivity, getCompanies, getCompany, getMarket, getNews } from "@/lib/data";
+import { getActivity, getChanges, getCompanies, getCompany, getMarket, getNews } from "@/lib/data";
 import { fmtDate, fmtNumber, fmtPeriod, newsYear, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { getFicheDict } from "@/lib/i18n-fiche";
+import { getPlusDict } from "@/lib/i18n-plus";
 import { companyBases } from "@/lib/series";
 
 export function generateStaticParams() {
@@ -66,6 +67,9 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
   const reports = getNews().filter((n) => n.company_id === company.id && n.source_id === "cmf_rapports")
     .sort((a, b) => newsYear(b.titre) - newsYear(a.titre) || a.titre.localeCompare(b.titre, "fr"));
 
+  const hasFeed = getChanges().evenements.some((e) => e.company_id === company.id);
+  const al = getPlusDict(locale).alerts;
+
   return (
     <>
       <Link href={`/${locale}/compagnies/`} className="mb-3 inline-flex items-center gap-1 text-sm text-accent hover:underline">
@@ -83,6 +87,12 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
           <FileText size={14} aria-hidden />{getFicheDict(locale).open}
         </Link>
         <PinCompanyButton locale={locale} id={company.id} />
+        {hasFeed && (
+          <Link href={`/${locale}/nouveautes/?vue=suivi&alerte=${company.id}#alertes`} data-testid="company-alert-link" title={al.companyCtaHint}
+            className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm hover:border-accent">
+            <BellRing size={14} aria-hidden />{al.companyCta.replace("{nom}", company.nom)}
+          </Link>
+        )}
       </div>
       <PageTitle locale={locale} title={company.nom}>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">

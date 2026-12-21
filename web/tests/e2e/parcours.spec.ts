@@ -989,6 +989,39 @@ test("nouveautés : journal sourcé, chiffres corrigés, suivi d'une société e
   expect(errors).toEqual([]);
 });
 
+test("alertes par société : fiche → alerte présélectionnée, abonnements groupés des sociétés suivies (OPML)", async ({ page }) => {
+  const errors = collectErrors(page);
+  const ids = [...new Set(changes.evenements.map((e) => e.company_id).filter((x): x is number => x != null))];
+  expect(ids.length).toBeGreaterThan(1);
+  // la fiche d'une société qui a un flux propose l'alerte, qui s'ouvre présélectionnée
+  await page.goto(`/fr/compagnies/${ids[0]}/`);
+  await page.getByTestId("company-alert-link").click();
+  await expect(page).toHaveURL(new RegExp(`alerte=${ids[0]}`));
+  await expect(page.getByTestId("alerts-guide")).toBeVisible();
+  await expect(page.locator("#alert-company")).toHaveValue(String(ids[0]));
+  await expect(page.getByTestId("alert-feedly")).toHaveAttribute("href", new RegExp(`flux%2Ffr-${ids[0]}\\.xml$`));
+  await expect(page.getByTestId("alert-mine-none")).toBeVisible();
+  // deux sociétés suivies : un seul fichier d'abonnements contient leurs deux flux
+  await page.evaluate((v) => localStorage.setItem("oat.suivi", JSON.stringify(v)), ids.slice(0, 2));
+  await page.goto("/fr/nouveautes/?vue=suivi&alerte=mine#alertes");
+  await expect(page.locator("#alert-company")).toHaveValue("mine");
+  await expect(page.getByTestId("alert-mine-list").locator("li")).toHaveCount(2);
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.getByTestId("alert-opml").click()]);
+  expect(dl.suggestedFilename()).toBe("alertes-assurance-fr.opml");
+  const body = await (await import("node:fs/promises")).readFile((await dl.path())!, "utf-8");
+  expect(body).toContain('<opml version="2.0">');
+  for (const id of ids.slice(0, 2)) expect(body).toContain(`/flux/fr-${id}.xml"`);
+  expect(body.match(/<outline type="rss"/g)).toHaveLength(2);
+  await axe(page);
+  // en arabe : même parcours, libellés traduits
+  await page.goto("/ar/nouveautes/?vue=suivi&alerte=mine#alertes");
+  await expect(page.getByTestId("alert-opml")).toBeVisible();
+  // une société sans flux ne propose pas d'alerte
+  const none = companies.find((c) => !ids.includes(c.id));
+  if (none) { await page.goto(`/fr/compagnies/${none.id}/`); await expect(page.getByTestId("company-alert-link")).toHaveCount(0); }
+  expect(errors).toEqual([]);
+});
+
 test("tableaux de bord : semestre, trimestres seuls et 12 mois, signaux, notation pondérée", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/tableaux-de-bord/");

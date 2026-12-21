@@ -37,7 +37,9 @@ navigateur du visiteur.
 - **Nouveautés** (`/fr/nouveautes/`) : journal des documents officiels détectés et des chiffres corrigés par un
   document plus récent ; sociétés suivies et « nouveau depuis votre dernière visite » (gardés dans le navigateur) ;
   **flux d'alertes Atom** (`/flux/fr.xml`, un flux par société) à brancher sur un lecteur de flux ou un service
-  gratuit flux → courriel.
+  gratuit flux → courriel. **Alertes par société** : la fiche de chaque société qui a un flux propose « Être prévenu
+  des nouveaux documents » (guide présélectionné, `?alerte=<id>`) ; les sociétés suivies s'abonnent en une fois par
+  un fichier **OPML** téléchargé (Feedly, Inoreader), sans compte ni donnée envoyée au site.
 - **Tableaux de bord** (`/fr/tableaux-de-bord/`) : 1er semestre (états au 30/06, comparés au S1 N-1),
   trimestres seuls et **12 mois glissants** avec variation sur un an, **signaux inhabituels** (score z sur
   l'historique, variation sur un an, valeur négative ; chaque signal renvoie au PDF) et **notation multicritère
