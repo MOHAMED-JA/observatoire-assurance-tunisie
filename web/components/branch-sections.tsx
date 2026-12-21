@@ -23,6 +23,8 @@ export function BranchSections({ locale, branch, t, lastYear, shares, cga, ratio
   const conc = shares ? concentration(shares.rows) : { top3: null, hhi: null };
   const names = new Map(getCompanies().map((c) => [c.id, c.nom]));
   const nameOf = (r: { company_id: number | null; libelle: string }) => (r.company_id !== null ? names.get(r.company_id) : undefined) ?? r.libelle;
+  // la vie n'a pas de ratio combiné par société : la colonne n'apparaît que si elle porte des valeurs
+  const combine = ratios.rows.some((r) => r.values.combine !== null);
   return (
     <>
       {cga.years.length > 0 && (
@@ -80,16 +82,16 @@ export function BranchSections({ locale, branch, t, lastYear, shares, cga, ratio
               categories={[...ratios.rows.map((r) => r.entite.nom), fill(t.ratios.market, { n: ratios.n })]}
               series={[
                 { name: t.ratios.spBrut, data: [...ratios.rows.map((r) => pct(r.values.sp_brut)), pct(ratios.market.sp_brut)], slot: 0 },
-                { name: t.ratios.combine, data: [...ratios.rows.map((r) => pct(r.values.combine)), pct(ratios.market.combine)], slot: 2 },
+                ...(combine ? [{ name: t.ratios.combine, data: [...ratios.rows.map((r) => pct(r.values.combine)), pct(ratios.market.combine)], slot: 2 }] : []),
               ]} />
             <p className="mt-3 max-w-[90ch] text-xs text-ink-2">{t.ratios.note}</p>
             <ChartTable summary={t.table} caption={fill(t.ratios.title, { y: ratios.year })} exportLabel={t.exportLabel} filename={`${branch}-ratios-${ratios.year}`}
               columns={[{ label: t.shares.company }, { label: `${t.ratios.spBrut} (%)`, numeric: true }, { label: `${t.ratios.spNet} (%)`, numeric: true },
-                { label: `${t.ratios.combine} (%)`, numeric: true }]}
+                ...(combine ? [{ label: `${t.ratios.combine} (%)`, numeric: true }] : [])]}
               totalLast
               rows={[...ratios.rows.map((r) => ({ nom: r.entite.nom, v: r.values })), { nom: fill(t.ratios.market, { n: ratios.n }), v: ratios.market }].map((r) => [
                 { raw: r.nom, text: r.nom }, { raw: pct(r.v.sp_brut), text: n(pct(r.v.sp_brut)) },
-                { raw: pct(r.v.sp_net), text: n(pct(r.v.sp_net)) }, { raw: pct(r.v.combine), text: n(pct(r.v.combine)) }])} />
+                { raw: pct(r.v.sp_net), text: n(pct(r.v.sp_net)) }, ...(combine ? [{ raw: pct(r.v.combine), text: n(pct(r.v.combine)) }] : [])])} />
             <SourceNote locale={locale} sourceId="cmf_etats" calculated />
             <p className="mt-2 text-sm"><Link href={`/${locale}/benchmark/`} className="text-accent underline underline-offset-2" data-testid={`${branch}-benchmark-link`}>{t.ratios.more}</Link></p>
           </>

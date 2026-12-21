@@ -1,4 +1,5 @@
 import type { AutoBranch } from "./auto-branch";
+import type { LifeBranch } from "./life-branch";
 // Formes des fichiers JSON produits par le collecteur (data/public/*.json).
 
 export interface Meta {
@@ -144,6 +145,8 @@ export interface SectorBranches {
 export interface Market {
   /** Chapitre automobile des rapports annuels de la FTUSA (depuis 2003). */
   auto?: AutoBranch;
+  /** Chapitre vie des rapports annuels de la FTUSA (depuis 2003). */
+  vie?: LifeBranch;
   series: Record<string, IndicatorMeta & { serie: MarketPoint[] }>;
   /** Séries longues tirées des rapports annuels de la FTUSA (absentes tant que la collecte n'a pas tourné). */
   secteur?: Sector;

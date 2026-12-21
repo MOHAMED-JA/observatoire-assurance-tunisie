@@ -1,4 +1,4 @@
-/** Pages par branche (santé, automobile) : séries tirées des données déjà publiées par l'observatoire.
+/** Pages par branche (santé, automobile, vie) : séries tirées des données déjà publiées par l'observatoire.
  *  - FTUSA (annexe « chiffre d'affaires par branche et par entreprise ») : primes émises par société, depuis 2006 ;
  *  - CGA (statistiques du marché) : primes nettes, indemnisations réglées et charges techniques de la branche ;
  *  - CMF (comptes techniques par branche des états financiers, via le benchmark) : S/P, ratio combiné par société.
@@ -11,7 +11,7 @@ import type { Market, SectorBranches } from "./types";
 const M = 1e6;
 
 /** Branches qui ont leur page. */
-export type BranchKey = "sante" | "auto";
+export type BranchKey = "sante" | "auto" | "vie";
 
 export interface BranchLong {
   years: number[];

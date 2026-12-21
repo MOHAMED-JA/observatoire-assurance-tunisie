@@ -667,6 +667,21 @@ listées sous « Doublons écartés », avec leur lien et la raison.
   accidents et tués pour 10 000 véhicules. Pour 2023 à 2025, prime moyenne, S/P et S/P après frais retrouvent les
   valeurs imprimées dans le rapport 2025 (test `web/tests/unit/auto-branch.test.ts`).
 
+## S25 ter — FTUSA : assurance vie depuis 2003 (dérivé de S10) ✅ (vérifié le 21/12/2026)
+
+- **Documents** : chapitre « L'assurance vie » de tous les rapports annuels archivés de la FTUSA. Aucune requête réseau.
+- **Lecture** (`collector/oat/vie_ftusa.py`) : primes émises, prestations payées (sinistres et capitaux échus), variation
+  de provision, provision mathématique, frais de gestion, solde financier, résultat technique, de 2003 à 2025.
+- **Règle** : comme S25 bis, l'édition la plus récente l'emporte ; révisions publiées pour 2015 et 2016.
+- **Contrôles** : évolutions imprimées recalculées ; compte d'exploitation de chaque édition (souscription − frais + solde
+  financier + réassurance = résultat). Anomalies trouvées : frais 2018 imprimés 94,149 au compte et 95,149 dans le texte
+  (95,149 retenu : c'est la valeur qui fait tomber le compte juste) ; années mal imprimées dans une phrase du rapport 2012 ;
+  évolution des prestations 2009 fausse. Liste dans `market.json` → `vie.problemes`.
+- **Calculs de l'observatoire** : part, évolutions, frais et résultat en % des primes (ils retrouvent les pourcentages
+  imprimés par la FTUSA, test `web/tests/unit/life-branch.test.ts`).
+- **Limite** : par société, le rapport (prestations + variation des provisions) / primes comprend l'épargne des assurés ; il
+  ne se lit pas comme un S/P dommages, la page le dit.
+
 ## S27 — FTUSA : chiffre d'affaires par branche et par société (dérivé de S10) ✅ (vérifié le 11/12/2026)
 
 - **Document** : annexe « Chiffres d'affaires (ou primes émises) par branche et par entreprise » du rapport annuel

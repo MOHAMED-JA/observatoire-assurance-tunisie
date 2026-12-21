@@ -13466,5 +13466,1073 @@
     "message": "charges de sinistres 2022 : 961.884 différent de 803.899 + 160.815"
    }
   ]
+ },
+ "vie": {
+  "source_id": "ftusa_secteur",
+  "methode": "Rapport annuel de la FTUSA, chapitre « L'assurance vie » : chaque édition donne trois exercices, la plus récente est retenue. Les évolutions imprimées et le compte d'exploitation sont recalculés ; une valeur en échec est écartée. Montants en millions de dinars.",
+  "annees": [
+   {
+    "annee": 2003,
+    "valeurs": {
+     "primes_emises": 46.347,
+     "prestations_payees": 15.578,
+     "variation_provision": 9.273,
+     "provision_mathematique": 120.494,
+     "frais_gestion": 8.579,
+     "solde_financier": 6.139,
+     "resultat_technique": 9.684
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2005,
+      "page": 77
+     },
+     "prestations_payees": {
+      "rapport": 2005,
+      "page": 79
+     },
+     "variation_provision": {
+      "rapport": 2005,
+      "page": 79
+     },
+     "provision_mathematique": {
+      "rapport": 2005,
+      "page": 79
+     },
+     "frais_gestion": {
+      "rapport": 2005,
+      "page": 80
+     },
+     "solde_financier": {
+      "rapport": 2005,
+      "page": 81
+     },
+     "resultat_technique": {
+      "rapport": 2005,
+      "page": 81
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2004,
+    "valeurs": {
+     "primes_emises": 56.493,
+     "prestations_payees": 23.524,
+     "variation_provision": 19.242,
+     "provision_mathematique": 138.028,
+     "frais_gestion": 10.157,
+     "solde_financier": 5.717,
+     "resultat_technique": 8.173
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2006,
+      "page": 82
+     },
+     "prestations_payees": {
+      "rapport": 2006,
+      "page": 85
+     },
+     "variation_provision": {
+      "rapport": 2006,
+      "page": 85
+     },
+     "provision_mathematique": {
+      "rapport": 2006,
+      "page": 85
+     },
+     "frais_gestion": {
+      "rapport": 2006,
+      "page": 85
+     },
+     "solde_financier": {
+      "rapport": 2006,
+      "page": 86
+     },
+     "resultat_technique": {
+      "rapport": 2005,
+      "page": 81
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2005,
+    "valeurs": {
+     "primes_emises": 63.568,
+     "prestations_payees": 17.312,
+     "variation_provision": 27.286,
+     "provision_mathematique": 163.167,
+     "frais_gestion": 11.153,
+     "solde_financier": 7.491,
+     "resultat_technique": 9.919
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2007,
+      "page": 83
+     },
+     "prestations_payees": {
+      "rapport": 2007,
+      "page": 86
+     },
+     "variation_provision": {
+      "rapport": 2007,
+      "page": 86
+     },
+     "provision_mathematique": {
+      "rapport": 2007,
+      "page": 86
+     },
+     "frais_gestion": {
+      "rapport": 2007,
+      "page": 86
+     },
+     "solde_financier": {
+      "rapport": 2007,
+      "page": 87
+     },
+     "resultat_technique": {
+      "rapport": 2005,
+      "page": 81
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2006,
+    "valeurs": {
+     "primes_emises": 78.409,
+     "prestations_payees": 25.568,
+     "variation_provision": 35.22,
+     "provision_mathematique": 197.353,
+     "frais_gestion": 12.975,
+     "solde_financier": 9.368,
+     "resultat_technique": 11.635
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2008,
+      "page": 86
+     },
+     "prestations_payees": {
+      "rapport": 2008,
+      "page": 88
+     },
+     "variation_provision": {
+      "rapport": 2008,
+      "page": 88
+     },
+     "provision_mathematique": {
+      "rapport": 2008,
+      "page": 88
+     },
+     "frais_gestion": {
+      "rapport": 2008,
+      "page": 88
+     },
+     "solde_financier": {
+      "rapport": 2008,
+      "page": 89
+     },
+     "resultat_technique": {
+      "rapport": 2008,
+      "page": 89
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2007,
+    "valeurs": {
+     "primes_emises": 95.231,
+     "prestations_payees": 24.69,
+     "variation_provision": 44.829,
+     "provision_mathematique": 236.782,
+     "frais_gestion": 20.453,
+     "solde_financier": 11.817,
+     "resultat_technique": 13.249
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2009,
+      "page": 88
+     },
+     "prestations_payees": {
+      "rapport": 2009,
+      "page": 90
+     },
+     "variation_provision": {
+      "rapport": 2009,
+      "page": 90
+     },
+     "provision_mathematique": {
+      "rapport": 2009,
+      "page": 90
+     },
+     "frais_gestion": {
+      "rapport": 2009,
+      "page": 90
+     },
+     "solde_financier": {
+      "rapport": 2009,
+      "page": 91
+     },
+     "resultat_technique": {
+      "rapport": 2009,
+      "page": 91
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2008,
+    "valeurs": {
+     "primes_emises": 110.324,
+     "prestations_payees": 31.357,
+     "variation_provision": 50.242,
+     "provision_mathematique": 285.22,
+     "frais_gestion": 24.412,
+     "solde_financier": 13.66,
+     "resultat_technique": 13.324
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2010,
+      "page": 88
+     },
+     "prestations_payees": {
+      "rapport": 2010,
+      "page": 90
+     },
+     "variation_provision": {
+      "rapport": 2010,
+      "page": 90
+     },
+     "provision_mathematique": {
+      "rapport": 2010,
+      "page": 90
+     },
+     "frais_gestion": {
+      "rapport": 2010,
+      "page": 90
+     },
+     "solde_financier": {
+      "rapport": 2010,
+      "page": 91
+     },
+     "resultat_technique": {
+      "rapport": 2010,
+      "page": 91
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2009,
+    "valeurs": {
+     "primes_emises": 134.595,
+     "prestations_payees": 30.69,
+     "variation_provision": 81.335,
+     "provision_mathematique": 362.285,
+     "frais_gestion": 29.892,
+     "solde_financier": 20.159,
+     "resultat_technique": 8.944
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2010,
+      "page": 88
+     },
+     "prestations_payees": {
+      "rapport": 2010,
+      "page": 90
+     },
+     "variation_provision": {
+      "rapport": 2010,
+      "page": 90
+     },
+     "provision_mathematique": {
+      "rapport": 2010,
+      "page": 90
+     },
+     "frais_gestion": {
+      "rapport": 2010,
+      "page": 90
+     },
+     "solde_financier": {
+      "rapport": 2010,
+      "page": 91
+     },
+     "resultat_technique": {
+      "rapport": 2010,
+      "page": 91
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2010,
+    "valeurs": {
+     "primes_emises": 161.917,
+     "prestations_payees": 34.667,
+     "variation_provision": 100.001,
+     "provision_mathematique": 442.552,
+     "frais_gestion": 35.803,
+     "solde_financier": 21.431,
+     "resultat_technique": 12.641
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2012,
+      "page": 86
+     },
+     "prestations_payees": {
+      "rapport": 2012,
+      "page": 88
+     },
+     "variation_provision": {
+      "rapport": 2012,
+      "page": 88
+     },
+     "provision_mathematique": {
+      "rapport": 2012,
+      "page": 88
+     },
+     "frais_gestion": {
+      "rapport": 2012,
+      "page": 88
+     },
+     "solde_financier": {
+      "rapport": 2012,
+      "page": 89
+     },
+     "resultat_technique": {
+      "rapport": 2012,
+      "page": 89
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2011,
+    "valeurs": {
+     "primes_emises": 176.954,
+     "prestations_payees": 43.937,
+     "variation_provision": 93.268,
+     "provision_mathematique": 472.857,
+     "frais_gestion": 43.832,
+     "solde_financier": 20.447,
+     "resultat_technique": 22.448
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2013,
+      "page": 80
+     },
+     "prestations_payees": {
+      "rapport": 2013,
+      "page": 83
+     },
+     "variation_provision": {
+      "rapport": 2013,
+      "page": 83
+     },
+     "provision_mathematique": {
+      "rapport": 2013,
+      "page": 83
+     },
+     "frais_gestion": {
+      "rapport": 2013,
+      "page": 83
+     },
+     "solde_financier": {
+      "rapport": 2013,
+      "page": 83
+     },
+     "resultat_technique": {
+      "rapport": 2013,
+      "page": 83
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2012,
+    "valeurs": {
+     "primes_emises": 200.397,
+     "prestations_payees": 53.333,
+     "variation_provision": 104.563,
+     "provision_mathematique": 562.24,
+     "frais_gestion": 49.599,
+     "solde_financier": 25.084,
+     "resultat_technique": 18.11
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2014,
+      "page": 82
+     },
+     "prestations_payees": {
+      "rapport": 2014,
+      "page": 85
+     },
+     "variation_provision": {
+      "rapport": 2014,
+      "page": 85
+     },
+     "provision_mathematique": {
+      "rapport": 2014,
+      "page": 85
+     },
+     "frais_gestion": {
+      "rapport": 2014,
+      "page": 85
+     },
+     "solde_financier": {
+      "rapport": 2014,
+      "page": 85
+     },
+     "resultat_technique": {
+      "rapport": 2014,
+      "page": 85
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2013,
+    "valeurs": {
+     "primes_emises": 221.31,
+     "prestations_payees": 64.123,
+     "variation_provision": 110.497,
+     "provision_mathematique": 652.062,
+     "frais_gestion": 53.117,
+     "solde_financier": 26.867,
+     "resultat_technique": 24.405
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2015,
+      "page": 78
+     },
+     "prestations_payees": {
+      "rapport": 2015,
+      "page": 80
+     },
+     "variation_provision": {
+      "rapport": 2015,
+      "page": 80
+     },
+     "provision_mathematique": {
+      "rapport": 2015,
+      "page": 80
+     },
+     "frais_gestion": {
+      "rapport": 2015,
+      "page": 80
+     },
+     "solde_financier": {
+      "rapport": 2015,
+      "page": 81
+     },
+     "resultat_technique": {
+      "rapport": 2015,
+      "page": 81
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2014,
+    "valeurs": {
+     "primes_emises": 270.194,
+     "prestations_payees": 66.517,
+     "variation_provision": 155.267,
+     "provision_mathematique": 767.441,
+     "frais_gestion": 63.962,
+     "solde_financier": 41.859,
+     "resultat_technique": 27.287
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2016,
+      "page": 83
+     },
+     "prestations_payees": {
+      "rapport": 2016,
+      "page": 85
+     },
+     "variation_provision": {
+      "rapport": 2016,
+      "page": 85
+     },
+     "provision_mathematique": {
+      "rapport": 2016,
+      "page": 85
+     },
+     "frais_gestion": {
+      "rapport": 2016,
+      "page": 85
+     },
+     "solde_financier": {
+      "rapport": 2016,
+      "page": 86
+     },
+     "resultat_technique": {
+      "rapport": 2016,
+      "page": 86
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2015,
+    "valeurs": {
+     "primes_emises": 302.126,
+     "prestations_payees": 141.793,
+     "variation_provision": 101.403,
+     "provision_mathematique": 959.824,
+     "frais_gestion": 65.066,
+     "solde_financier": 50.206,
+     "resultat_technique": 40.688
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2016,
+      "page": 83
+     },
+     "prestations_payees": {
+      "rapport": 2016,
+      "page": 85
+     },
+     "variation_provision": {
+      "rapport": 2016,
+      "page": 85
+     },
+     "provision_mathematique": {
+      "rapport": 2016,
+      "page": 85
+     },
+     "frais_gestion": {
+      "rapport": 2016,
+      "page": 85
+     },
+     "solde_financier": {
+      "rapport": 2016,
+      "page": 86
+     },
+     "resultat_technique": {
+      "rapport": 2016,
+      "page": 86
+     }
+    },
+    "revisions": [
+     {
+      "champ": "variation_provision",
+      "rapport": 2015,
+      "page": 80,
+      "valeur": 89.39
+     },
+     {
+      "champ": "provision_mathematique",
+      "rapport": 2015,
+      "page": 80,
+      "valeur": 918.73
+     },
+     {
+      "champ": "frais_gestion",
+      "rapport": 2015,
+      "page": 80,
+      "valeur": 67.926
+     },
+     {
+      "champ": "solde_financier",
+      "rapport": 2015,
+      "page": 81,
+      "valeur": 51.8
+     },
+     {
+      "champ": "resultat_technique",
+      "rapport": 2015,
+      "page": 81,
+      "valeur": 51.384
+     }
+    ]
+   },
+   {
+    "annee": 2016,
+    "valeurs": {
+     "primes_emises": 374.746,
+     "prestations_payees": 121.026,
+     "variation_provision": 187.215,
+     "provision_mathematique": 1139.229,
+     "frais_gestion": 76.424,
+     "solde_financier": 55.334,
+     "resultat_technique": 41.504
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2018,
+      "page": 111
+     },
+     "prestations_payees": {
+      "rapport": 2018,
+      "page": 113
+     },
+     "variation_provision": {
+      "rapport": 2018,
+      "page": 113
+     },
+     "provision_mathematique": {
+      "rapport": 2018,
+      "page": 113
+     },
+     "frais_gestion": {
+      "rapport": 2018,
+      "page": 114
+     },
+     "solde_financier": {
+      "rapport": 2018,
+      "page": 115
+     },
+     "resultat_technique": {
+      "rapport": 2018,
+      "page": 115
+     }
+    },
+    "revisions": [
+     {
+      "champ": "resultat_technique",
+      "rapport": 2016,
+      "page": 86,
+      "valeur": 43.858
+     }
+    ]
+   },
+   {
+    "annee": 2017,
+    "valeurs": {
+     "primes_emises": 442.529,
+     "prestations_payees": 136.897,
+     "variation_provision": 225.513,
+     "provision_mathematique": 1359.182,
+     "frais_gestion": 85.745,
+     "solde_financier": 71.208,
+     "resultat_technique": 54.904
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2019,
+      "page": 77
+     },
+     "prestations_payees": {
+      "rapport": 2019,
+      "page": 79
+     },
+     "variation_provision": {
+      "rapport": 2019,
+      "page": 79
+     },
+     "provision_mathematique": {
+      "rapport": 2019,
+      "page": 79
+     },
+     "frais_gestion": {
+      "rapport": 2019,
+      "page": 79
+     },
+     "solde_financier": {
+      "rapport": 2019,
+      "page": 80
+     },
+     "resultat_technique": {
+      "rapport": 2019,
+      "page": 80
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2018,
+    "valeurs": {
+     "primes_emises": 507.468,
+     "prestations_payees": 177.173,
+     "variation_provision": 255.268,
+     "provision_mathematique": 1621.086,
+     "frais_gestion": 95.149,
+     "solde_financier": 93.041,
+     "resultat_technique": 68.306
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2020,
+      "page": 76
+     },
+     "prestations_payees": {
+      "rapport": 2020,
+      "page": 78
+     },
+     "variation_provision": {
+      "rapport": 2020,
+      "page": 78
+     },
+     "provision_mathematique": {
+      "rapport": 2020,
+      "page": 78
+     },
+     "frais_gestion": {
+      "rapport": 2020,
+      "page": 78
+     },
+     "solde_financier": {
+      "rapport": 2020,
+      "page": 79
+     },
+     "resultat_technique": {
+      "rapport": 2020,
+      "page": 79
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2019,
+    "valeurs": {
+     "primes_emises": 559.339,
+     "prestations_payees": 185.173,
+     "variation_provision": 284.935,
+     "provision_mathematique": 1903.792,
+     "frais_gestion": 100.052,
+     "solde_financier": 134.311,
+     "resultat_technique": 108.566
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2021,
+      "page": 76
+     },
+     "prestations_payees": {
+      "rapport": 2021,
+      "page": 78
+     },
+     "variation_provision": {
+      "rapport": 2021,
+      "page": 78
+     },
+     "provision_mathematique": {
+      "rapport": 2021,
+      "page": 78
+     },
+     "frais_gestion": {
+      "rapport": 2021,
+      "page": 78
+     },
+     "solde_financier": {
+      "rapport": 2021,
+      "page": 79
+     },
+     "resultat_technique": {
+      "rapport": 2021,
+      "page": 79
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2020,
+    "valeurs": {
+     "primes_emises": 623.977,
+     "prestations_payees": 210.693,
+     "variation_provision": 347.888,
+     "provision_mathematique": 2246.838,
+     "frais_gestion": 111.866,
+     "solde_financier": 154.834,
+     "resultat_technique": 91.602
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2022,
+      "page": 77
+     },
+     "prestations_payees": {
+      "rapport": 2022,
+      "page": 79
+     },
+     "variation_provision": {
+      "rapport": 2022,
+      "page": 79
+     },
+     "provision_mathematique": {
+      "rapport": 2022,
+      "page": 79
+     },
+     "frais_gestion": {
+      "rapport": 2022,
+      "page": 79
+     },
+     "solde_financier": {
+      "rapport": 2022,
+      "page": 80
+     },
+     "resultat_technique": {
+      "rapport": 2022,
+      "page": 80
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2021,
+    "valeurs": {
+     "primes_emises": 721.983,
+     "prestations_payees": 348.563,
+     "variation_provision": 353.662,
+     "provision_mathematique": 2562.95,
+     "frais_gestion": 120.848,
+     "solde_financier": 170.093,
+     "resultat_technique": 67.75
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2023,
+      "page": 74
+     },
+     "prestations_payees": {
+      "rapport": 2023,
+      "page": 76
+     },
+     "variation_provision": {
+      "rapport": 2023,
+      "page": 76
+     },
+     "provision_mathematique": {
+      "rapport": 2023,
+      "page": 76
+     },
+     "frais_gestion": {
+      "rapport": 2023,
+      "page": 76
+     },
+     "solde_financier": {
+      "rapport": 2023,
+      "page": 77
+     },
+     "resultat_technique": {
+      "rapport": 2023,
+      "page": 77
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2022,
+    "valeurs": {
+     "primes_emises": 903.185,
+     "prestations_payees": 325.63,
+     "variation_provision": 535.187,
+     "provision_mathematique": 3087.295,
+     "frais_gestion": 135.608,
+     "solde_financier": 215.773,
+     "resultat_technique": 120.778
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2024,
+      "page": 76
+     },
+     "prestations_payees": {
+      "rapport": 2024,
+      "page": 78
+     },
+     "variation_provision": {
+      "rapport": 2024,
+      "page": 78
+     },
+     "provision_mathematique": {
+      "rapport": 2024,
+      "page": 78
+     },
+     "frais_gestion": {
+      "rapport": 2024,
+      "page": 78
+     },
+     "solde_financier": {
+      "rapport": 2024,
+      "page": 79
+     },
+     "resultat_technique": {
+      "rapport": 2023,
+      "page": 77
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2023,
+    "valeurs": {
+     "primes_emises": 955.018,
+     "prestations_payees": 336.998,
+     "variation_provision": 573.532,
+     "provision_mathematique": 3647.683,
+     "frais_gestion": 158.33,
+     "solde_financier": 278.229,
+     "resultat_technique": 148.553
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2025,
+      "page": 76
+     },
+     "prestations_payees": {
+      "rapport": 2025,
+      "page": 78
+     },
+     "variation_provision": {
+      "rapport": 2025,
+      "page": 78
+     },
+     "provision_mathematique": {
+      "rapport": 2025,
+      "page": 78
+     },
+     "frais_gestion": {
+      "rapport": 2025,
+      "page": 78
+     },
+     "solde_financier": {
+      "rapport": 2025,
+      "page": 79
+     },
+     "resultat_technique": {
+      "rapport": 2025,
+      "page": 79
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2024,
+    "valeurs": {
+     "primes_emises": 1148.186,
+     "prestations_payees": 565.826,
+     "variation_provision": 573.651,
+     "provision_mathematique": 4199.404,
+     "frais_gestion": 168.983,
+     "solde_financier": 318.141,
+     "resultat_technique": 149.103
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2025,
+      "page": 76
+     },
+     "prestations_payees": {
+      "rapport": 2025,
+      "page": 78
+     },
+     "variation_provision": {
+      "rapport": 2025,
+      "page": 78
+     },
+     "provision_mathematique": {
+      "rapport": 2025,
+      "page": 78
+     },
+     "frais_gestion": {
+      "rapport": 2025,
+      "page": 78
+     },
+     "solde_financier": {
+      "rapport": 2025,
+      "page": 79
+     },
+     "resultat_technique": {
+      "rapport": 2025,
+      "page": 79
+     }
+    },
+    "revisions": []
+   },
+   {
+    "annee": 2025,
+    "valeurs": {
+     "primes_emises": 1336.459,
+     "prestations_payees": 570.855,
+     "variation_provision": 755.754,
+     "provision_mathematique": 4932.617,
+     "frais_gestion": 196.243,
+     "solde_financier": 377.722,
+     "resultat_technique": 169.932
+    },
+    "sources": {
+     "primes_emises": {
+      "rapport": 2025,
+      "page": 76
+     },
+     "prestations_payees": {
+      "rapport": 2025,
+      "page": 78
+     },
+     "variation_provision": {
+      "rapport": 2025,
+      "page": 78
+     },
+     "provision_mathematique": {
+      "rapport": 2025,
+      "page": 78
+     },
+     "frais_gestion": {
+      "rapport": 2025,
+      "page": 78
+     },
+     "solde_financier": {
+      "rapport": 2025,
+      "page": 79
+     },
+     "resultat_technique": {
+      "rapport": 2025,
+      "page": 79
+     }
+    },
+    "revisions": []
+   }
+  ],
+  "rapports": {
+   "2005": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-2005.pdf",
+   "2006": "https://www.ftusanet.org/wp-content/uploads/2015/10/Rapport-2006.pdf",
+   "2007": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport2007.pdf",
+   "2008": "https://www.ftusanet.org/wp-content/uploads/2023/10/rapport2008.pdf",
+   "2009": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2009.pdf",
+   "2010": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUSA-RAPPORT-2010-version-final.pdf",
+   "2012": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2012.pdf",
+   "2013": "https://www.ftusanet.org/wp-content/uploads/2015/10/FTUZA-RAPPORT-2013-FINI-1.pdf",
+   "2014": "https://www.ftusanet.org/wp-content/uploads/2015/12/FTUSA-RAPPORT-2014-1.pdf",
+   "2015": "https://www.ftusanet.org/wp-content/uploads/2016/11/FTUSA-RAPPORT-2015-fini.pdf",
+   "2016": "https://www.ftusanet.org/wp-content/uploads/2017/11/FTUSA-RAPPORT-2016.pdf",
+   "2018": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2018.pdf",
+   "2019": "https://www.ftusanet.org/wp-content/uploads/2021/01/LASSURANCE-TUNISIENNE-EN-2019.pdf",
+   "2020": "https://www.ftusanet.org/wp-content/uploads/2022/04/Rapport-FTUSA-2020.pdf",
+   "2021": "https://www.ftusanet.org/wp-content/uploads/2023/10/Rapport-FTUSA-2021-DEF.pdf",
+   "2022": "https://www.ftusanet.org/wp-content/uploads/2023/09/Rapport-FTUSA-2022-1.pdf",
+   "2023": "https://www.ftusanet.org/wp-content/uploads/2026/03/Rapport-annuel-2023.pdf",
+   "2024": "https://www.ftusanet.org/wp-content/uploads/2026/01/Rapport-FTUSA2024-version-finale.pdf",
+   "2025": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf"
+  },
+  "problemes": [
+   {
+    "rapport": 2009,
+    "message": "prestations_payees : évolution imprimée différente du calcul entre 2007 et 2009"
+   },
+   {
+    "rapport": 2012,
+    "message": "prestations_payees : exercices imprimés 2010 et 2010 au lieu de 2011 et 2010 (p. 88)"
+   },
+   {
+    "rapport": 2018,
+    "message": "frais de gestion 2018 : 95.149 dans le texte, 94.149 au compte (p. 116)"
+   }
+  ]
  }
 }

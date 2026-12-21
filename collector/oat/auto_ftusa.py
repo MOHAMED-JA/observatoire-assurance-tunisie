@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -164,12 +165,12 @@ def _controles(ed: Edition) -> None:
     ed.valeurs = {k: x for k, x in ed.valeurs.items() if k[0] != "_sp"}
 
 
-def editions(rapports_dir: Path) -> list[Edition]:
+def editions(rapports_dir: Path, lecteur: Callable[[list[str], int], Edition] = lire) -> list[Edition]:
     out = []
     for f in sorted(rapports_dir.glob("ftusa-*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         pages = [p if isinstance(p, str) else str(p.get("texte") or p.get("text") or "") for p in d.get("pages", [])]
-        ed = lire(pages, int(d["annee"]))
+        ed = lecteur(pages, int(d["annee"]))
         ed.url = str(d.get("url") or "")
         if ed.valeurs:
             out.append(ed)
@@ -180,10 +181,10 @@ def _arrondi(champ: str, v: float) -> int | float:
     return int(v) if champ in ("accidents", "tues", "blesses", "parc") else round(v, 3)
 
 
-def assembler(eds: list[Edition]) -> list[dict[str, Any]]:
+def assembler(eds: list[Edition], champs: tuple[str, ...] = CHAMPS) -> list[dict[str, Any]]:
     """Une ligne par exercice : dernière édition retenue, révisions de plus de 0,5 % signalées."""
     lignes: dict[int, dict[str, Any]] = {}
-    for champ in CHAMPS:
+    for champ in champs:
         lus: dict[int, list[tuple[Edition, float, int]]] = {}
         for ed in sorted(eds, key=lambda e: e.rapport_annee):
             for (c, y), (v, page) in ed.valeurs.items():
@@ -199,7 +200,7 @@ def assembler(eds: list[Edition]) -> list[dict[str, Any]]:
                 ligne["revisions"].append({"champ": champ, "rapport": premiere[0].rapport_annee, "page": premiere[2],
                                            "valeur": _arrondi(champ, premiere[1])})
     for ligne in lignes.values():
-        for champ in CHAMPS:
+        for champ in champs:
             ligne["valeurs"].setdefault(champ, None)
     return [lignes[y] for y in sorted(lignes)]
 

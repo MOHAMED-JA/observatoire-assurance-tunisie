@@ -519,7 +519,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(32);
+  await expect(menu.getByRole("link")).toHaveCount(33);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Agents par gouvernorat, courtiers, experts");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -541,7 +541,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(32 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(33 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -2385,6 +2385,28 @@ test("branche automobile : série FTUSA depuis 2003, calculs et sources, FR et A
   await page.goto("/ar/auto/");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("السيارات");
+  await axe(page);
+  expect(errors.filter((e) => !/gc\.zgo\.at|goatcounter|ERR_/i.test(e))).toEqual([]);
+});
+
+test("assurance vie : série FTUSA depuis 2003, calculs et sources, FR et AR accessibles", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/vie/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Assurance vie");
+  for (const id of ["primes", "part", "pm", "paid", "frais", "result"])
+    await expect(page.getByTestId(`vie-kpi-${id}`).getByText(/Source/)).toBeVisible();
+  const table = page.getByTestId("vie-table");
+  await table.getByText("Voir les données").click();
+  // 2025 (rapport FTUSA 2025, p. 76 à 79)
+  const row = table.locator("tr", { hasText: "2025, p." }).last();
+  for (const v of ["570,9", "377,7", "169,9", "14,7", "12,7"]) await expect(row).toContainText(v);
+  await expect(page.getByTestId("vie-shares").locator("table")).toHaveCount(1);
+  await expect(page.getByTestId("vie-ratios")).not.toContainText("Ratio combiné");
+  await expect(page.getByTestId("vie-revisions").locator("tbody tr").first()).toContainText("2015");
+  await axe(page);
+  await page.goto("/ar/vie/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("الحياة");
   await axe(page);
   expect(errors.filter((e) => !/gc\.zgo\.at|goatcounter|ERR_/i.test(e))).toEqual([]);
 });

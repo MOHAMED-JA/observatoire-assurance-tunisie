@@ -1,6 +1,7 @@
 // Données DEMO-TEST : valeurs fictives servant uniquement aux tests, jamais publiées.
 import { describe, expect, it } from "vitest";
-import { autoRows, autoSource, type AutoBranch } from "@/lib/auto-branch";
+import { autoRows, type AutoBranch } from "@/lib/auto-branch";
+import { fieldSource } from "@/lib/ftusa-branch";
 import type { Market } from "@/lib/types";
 import { load } from "./load";
 
@@ -25,8 +26,8 @@ describe("branche automobile (DEMO-TEST)", () => {
     expect(autoRows({ ...demo, annees: [] })).toEqual([]);
   });
   it("lien vers la page du rapport", () => {
-    expect(autoSource(demo, 2032, "parc")).toEqual({ url: "https://demo.test/r.pdf#page=7", page: 7, rapport: 2032 });
-    expect(autoSource(demo, 2030, "parc")).toEqual({ url: null, page: null, rapport: null });
+    expect(fieldSource(demo, 2032, "parc")).toEqual({ url: "https://demo.test/r.pdf#page=7", page: 7, rapport: 2032 });
+    expect(fieldSource(demo, 2030, "parc")).toEqual({ url: null, page: null, rapport: null });
   });
 });
 
