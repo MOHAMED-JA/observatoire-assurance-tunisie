@@ -1741,8 +1741,17 @@ test("graphe de connaissances : clic sur un nœud, voisins, recherche, filtres, 
   const svg = page.getByTestId("kg-svg");
   await expect(svg.locator("[data-node]")).not.toHaveCount(0);
   // un clic sur COMAR (id 11) : panneau, lien vers sa fiche, groupe et documents parmi les voisins, adresse partageable
-  const box = (await svg.locator('[data-node="c11"]').boundingBox())!;
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  // point visible du nœud (un voisin ou une étiquette peut en recouvrir le centre selon la disposition calculée)
+  const pt = await svg.locator('[data-node="c11"]').evaluate((g) => {
+    const r = g.getBoundingClientRect();
+    for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) {
+      const x = r.left + (r.width * (i + 0.5)) / 9.5, y = r.top + (r.height * (j + 0.5)) / 9.5;
+      if (document.elementFromPoint(x, y)?.closest("[data-node]") === g) return { x, y };
+    }
+    return null;
+  });
+  expect(pt, "nœud COMAR entièrement recouvert").not.toBeNull();
+  await page.mouse.click(pt!.x, pt!.y);
   await expect(page.getByTestId("kg-selected")).toHaveText("COMAR");
   await expect(page).toHaveURL(/[?&]n=c11/);
   const panel = page.getByTestId("kg-panel");
