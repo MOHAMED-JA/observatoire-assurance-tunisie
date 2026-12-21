@@ -191,7 +191,7 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   **Graphique intégrable** : code `<iframe>` à copier, page nue `/integrer/` (sans menu, non indexée).
 - **Mode présentation** (`/presentation/`) : les chiffres clés du dernier exercice en diapositives 16:9, plein écran,
   flèches du clavier (inversées en arabe), glissement du doigt ; le numéro de diapositive reste dans l'adresse (`?diapo=3`).
-- **Tunisie, Maroc et Algérie** (`/maroc/`) : indicateurs de tête à trois colonnes (Tunisie, Maroc, Algérie ; pour l'Algérie, part des assurances de personnes faute de vie seule, et exercice le plus récent publié entre parenthèses s'il diffère) ; pénétration, part de la vie, primes et prime par habitant en indice base 100,
+- **Tunisie, Maroc et Algérie** (`/maroc/`) : sous chaque graphique de comparaison, une mention « Comparabilité » (« Comparable », « Comparable avec réserves » ou « Ordre de grandeur seulement ») et ce qui diffère d'un pays à l'autre, à côté de la définition et des sources ; indicateurs de tête à trois colonnes (Tunisie, Maroc, Algérie ; pour l'Algérie, part des assurances de personnes faute de vie seule, et exercice le plus récent publié entre parenthèses s'il diffère) ; pénétration, part de la vie, primes et prime par habitant en indice base 100,
   structure par grande branche, Takaful, concentration (HHI, trois premières), micro-assurance, ROE, rendement des
   placements, nombre d'opérateurs, réseau de distribution et séries marocaines (solidité, placements, prestations),
   d'après l'ACAPS ;

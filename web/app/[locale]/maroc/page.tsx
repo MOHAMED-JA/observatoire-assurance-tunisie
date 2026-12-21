@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CircleCheck, Ruler, TriangleAlert } from "lucide-react";
 import { Chart } from "@/components/chart";
 import { ChartTable } from "@/components/data-table";
 import { KpiTile } from "@/components/kpi-tile";
@@ -30,9 +31,24 @@ function Sources({ locale, sector, maroc, code }: { locale: Locale; sector?: Sec
   );
 }
 
-function PairChart({ locale, id, title, sub, data, unit, digits, children, sector, maroc, code }: {
+type Level = "same" | "close" | "order";
+const LEVEL_ICON = { same: CircleCheck, close: TriangleAlert, order: Ruler } as const;
+
+/** Mention de comparabilité placée sous le graphique : niveau + ce qui diffère d'un pays à l'autre. */
+function Cmp({ locale, id, level, why }: { locale: Locale; id: string; level: Level; why: string }) {
+  const t = getMarocDict(locale).cmp;
+  const Icon = LEVEL_ICON[level];
+  return (
+    <p className="mt-3 max-w-[90ch] text-xs leading-relaxed text-ink-2" data-testid={`cmp-${id}`} data-level={level}>
+      <span className="font-medium text-ink">{t.label} :</span>{" "}
+      <Badge variant="outline"><Icon size={12} aria-hidden />{t.levels[level]}</Badge>{" "}{why}
+    </p>
+  );
+}
+
+function PairChart({ locale, id, title, sub, data, unit, digits, children, sector, maroc, code, level, why }: {
   locale: Locale; id: string; title: string; sub: string; data: Pair; unit: string; digits: number; children?: React.ReactNode;
-  sector?: Sector; maroc: Maroc; code: string;
+  sector?: Sector; maroc: Maroc; code: string; level: Level; why: string;
 }) {
   const d = getDict(locale);
   const t = getMarocDict(locale);
@@ -42,6 +58,7 @@ function PairChart({ locale, id, title, sub, data, unit, digits, children, secto
       <CardHeader><div><CardTitle>{title}</CardTitle><CardDescription>{sub}</CardDescription></div></CardHeader>
       <Chart kind="line" locale={locale} categories={data.years.map(String)} unit={unit} digits={digits} ariaLabel={title}
         series={[{ name: t.tn, data: data.tn, slot: 0 }, { name: t.ma, data: data.ma, slot: 1 }]} />
+      <Cmp locale={locale} id={id} level={level} why={why} />
       {children}
       <ChartTable summary={d.showTable} caption={title} exportLabel={d.exportLabel} filename={`tunisie-maroc-${id}`}
         columns={[{ label: d.year }, { label: `${t.tn} (${unit})`, numeric: true }, { label: `${t.ma} (${unit})`, numeric: true }]}
@@ -126,17 +143,17 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
         {dk && [dk.pen, dk.personnes, dk.takaful].some((x) => x && x.annee !== y) && <> {t.kpiDzOld}</>}</p>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <PairChart locale={locale} id="penetration" title={t.penTitle} sub={t.penSub} data={c.penetration} unit="%" digits={2} sector={sector} maroc={maroc} code="penetration" />
-        <PairChart locale={locale} id="vie" title={t.vieTitle} sub={t.vieSub} data={c.vie} unit="%" digits={1} sector={sector} maroc={maroc} code="primes_vie">
+        <PairChart locale={locale} level="same" why={t.cmp.pen} id="penetration" title={t.penTitle} sub={t.penSub} data={c.penetration} unit="%" digits={2} sector={sector} maroc={maroc} code="penetration" />
+        <PairChart locale={locale} level="same" why={t.cmp.vie} id="vie" title={t.vieTitle} sub={t.vieSub} data={c.vie} unit="%" digits={1} sector={sector} maroc={maroc} code="primes_vie">
           {c.vieNonControlees.length > 0 && <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{fill(t.vieGap, { years: c.vieNonControlees.join(", ") })}</p>}
         </PairChart>
         {c.primesIndex.base !== null && (
-          <PairChart locale={locale} id="primes" title={fill(t.primesTitle, { y: c.primesIndex.base })} sub={fill(t.primesSub, { y: c.primesIndex.base })} data={c.primesIndex} unit="" digits={1} sector={sector} maroc={maroc} code="primes_total">
+          <PairChart locale={locale} level="close" why={t.cmp.index} id="primes" title={fill(t.primesTitle, { y: c.primesIndex.base })} sub={fill(t.primesSub, { y: c.primesIndex.base })} data={c.primesIndex} unit="" digits={1} sector={sector} maroc={maroc} code="primes_total">
             <p className="mt-2 text-xs text-ink-2">{t.inflation}</p>
           </PairChart>
         )}
         {c.densiteIndex.base !== null && (
-          <PairChart locale={locale} id="densite" title={fill(t.densTitle, { y: c.densiteIndex.base })} sub={fill(t.densSub, { y: c.densiteIndex.base })} data={c.densiteIndex} unit="" digits={1} sector={sector} maroc={maroc} code="densite">
+          <PairChart locale={locale} level="close" why={t.cmp.index} id="densite" title={fill(t.densTitle, { y: c.densiteIndex.base })} sub={fill(t.densSub, { y: c.densiteIndex.base })} data={c.densiteIndex} unit="" digits={1} sector={sector} maroc={maroc} code="densite">
             <p className="mt-2 text-xs text-ink-2">{t.inflation}</p>
           </PairChart>
         )}
@@ -147,6 +164,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
           <CardHeader><div><CardTitle>{fill(t.structTitle, { y: c.structure.annee })}</CardTitle><CardDescription>{t.structSub}</CardDescription></div></CardHeader>
           <Chart kind="hbar" locale={locale} categories={GROUPS.map((g) => t.groupsShort[g])} unit="%" digits={1} height={320} ariaLabel={fill(t.structTitle, { y: c.structure.annee })}
             series={[{ name: t.tn, data: GROUPS.map((g) => c.structure!.tn[g]), slot: 0 }, { name: t.ma, data: GROUPS.map((g) => c.structure!.ma[g]), slot: 1 }]} />
+          <Cmp locale={locale} id="structure" level="close" why={t.cmp.struct} />
           <p className="mt-2 max-w-[90ch] text-xs leading-relaxed text-ink-2">{t.structNote}</p>
           <ChartTable summary={d.showTable} caption={fill(t.structTitle, { y: c.structure.annee })} exportLabel={d.exportLabel} filename="tunisie-maroc-branches"
             columns={[{ label: "" }, { label: `${t.tn} (%)`, numeric: true }, { label: `${t.ma} (%)`, numeric: true }]}
@@ -156,12 +174,13 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
       )}
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <PairChart locale={locale} id="takaful" title={t.takTitle} sub={t.takSub} data={c.takaful} unit="%" digits={2} sector={sector} maroc={maroc} code="takaful">
+        <PairChart locale={locale} level="close" why={t.cmp.tak} id="takaful" title={t.takTitle} sub={t.takSub} data={c.takaful} unit="%" digits={2} sector={sector} maroc={maroc} code="takaful">
           <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.takNote}</p>
         </PairChart>
         {conc && (
           <Card data-testid="maroc-concentration">
             <CardHeader><div><CardTitle>{fill(t.concTitle, { y: conc.annee })}</CardTitle><CardDescription>{t.concSub}</CardDescription></div></CardHeader>
+            <Cmp locale={locale} id="concentration" level="same" why={t.cmp.conc} />
             <div className="relative overflow-x-auto">
               <table className="w-full text-sm">
                 <thead><tr className="border-b border-line text-start text-ink-2"><th className="py-2 text-start font-normal" /><th className="py-2 text-end font-medium">{t.tn}</th><th className="py-2 text-end font-medium">{t.ma}</th></tr></thead>
@@ -187,19 +206,20 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
         <p className="mt-1 max-w-[80ch] text-sm text-ink-2">{t.finIntro}</p>
         <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {f.roe.years.length > 0 && (
-            <PairChart locale={locale} id="roe" title={t.roeTitle} sub={t.roeSub} data={f.roe} unit="%" digits={1} sector={sector} maroc={maroc} code="roe">
+            <PairChart locale={locale} level="close" why={t.cmp.roe} id="roe" title={t.roeTitle} sub={t.roeSub} data={f.roe} unit="%" digits={1} sector={sector} maroc={maroc} code="roe">
               {roeLast !== undefined && <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{fill(t.roeNote, { n: f.roeN.get(roeLast) ?? 0, y: roeLast })}</p>}
             </PairChart>
           )}
           {f.rendement.years.length > 0 && (
-            <PairChart locale={locale} id="rendement" title={t.rendTitle} sub={t.rendSub} data={f.rendement} unit="%" digits={1} sector={sector} maroc={maroc} code="placements_produits" />
+            <PairChart locale={locale} level="close" why={t.cmp.rend} id="rendement" title={t.rendTitle} sub={t.rendSub} data={f.rendement} unit="%" digits={1} sector={sector} maroc={maroc} code="placements_produits" />
           )}
           {f.operateurs.years.length > 0 && (
-            <PairChart locale={locale} id="operateurs" title={t.opTitle} sub={t.opSub} data={f.operateurs} unit="" digits={0} sector={sector} maroc={maroc} code="operateurs" />
+            <PairChart locale={locale} level="close" why={t.cmp.op} id="operateurs" title={t.opTitle} sub={t.opSub} data={f.operateurs} unit="" digits={0} sector={sector} maroc={maroc} code="operateurs" />
           )}
           {f.distribution.agents && (
             <Card data-testid="maroc-distribution">
               <CardHeader><div><CardTitle>{t.distTitle}</CardTitle><CardDescription>{t.distSub}</CardDescription></div></CardHeader>
+              <Cmp locale={locale} id="distribution" level="close" why={t.cmp.dist} />
               <div className="relative overflow-x-auto">
               <table className="w-full text-sm">
                 <thead><tr className="border-b border-line text-ink-2"><th className="py-2 text-start font-normal" /><th className="py-2 text-end font-medium">{t.tn}</th><th className="py-2 text-end font-medium">{t.ma}</th></tr></thead>
@@ -281,6 +301,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                 <CardHeader><div><CardTitle>{t.dz.penTitle}</CardTitle><CardDescription>{t.dz.penSub}</CardDescription></div></CardHeader>
                 <Chart kind="line" locale={locale} categories={dz.penetration.years.map(String)} unit="%" digits={2} ariaLabel={t.dz.penTitle}
                   series={[{ name: t.tn, data: dz.penetration.tn, slot: 0 }, { name: t.ma, data: dz.penetration.ma, slot: 1 }, { name: t.dz.name, data: dz.penetration.dz, slot: 2 }]} />
+                <Cmp locale={locale} id="dz-penetration" level="close" why={t.cmp.dzPen} />
                 <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.penNote}</p>
                 <ChartTable summary={d.showTable} caption={t.dz.penTitle} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-penetration"
                   columns={[{ label: d.year }, { label: `${t.tn} (%)`, numeric: true }, { label: `${t.ma} (%)`, numeric: true }, { label: `${t.dz.name} (%)`, numeric: true }]}
@@ -297,6 +318,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                 <CardHeader><div><CardTitle>{fill(t.dz.indexTitle, { y: dz.index.base })}</CardTitle><CardDescription>{fill(t.dz.indexSub, { y: dz.index.base })}</CardDescription></div></CardHeader>
                 <Chart kind="line" locale={locale} categories={dz.index.years.map(String)} unit="" digits={1} ariaLabel={fill(t.dz.indexTitle, { y: dz.index.base })}
                   series={[{ name: t.tn, data: dz.index.tn, slot: 0 }, { name: t.ma, data: dz.index.ma, slot: 1 }, { name: t.dz.name, data: dz.index.dz, slot: 2 }]} />
+                <Cmp locale={locale} id="dz-indice" level="close" why={t.cmp.index} />
                 <ChartTable summary={d.showTable} caption={fill(t.dz.indexTitle, { y: dz.index.base })} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-primes"
                   columns={[{ label: d.year }, { label: t.tn, numeric: true }, { label: t.ma, numeric: true }, { label: t.dz.name, numeric: true }]}
                   rows={dz.index.years.map((yr, i) => [{ raw: yr, text: String(yr) }, ...[dz.index.tn, dz.index.ma, dz.index.dz].map((s) => ({ raw: s[i] ?? null, text: pct(s[i]) }))])} />
@@ -313,6 +335,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                   <CardHeader><div><CardTitle>{title}</CardTitle><CardDescription>{t.dz.structSub}</CardDescription></div></CardHeader>
                   <Chart kind="hbar" locale={locale} categories={STRUCT4.map((g) => t.dz.structGroups[g])} unit="%" digits={1} height={300} ariaLabel={title}
                     series={[{ name: t.tn, data: STRUCT4.map((g) => val(st.tn, g)), slot: 0 }, { name: t.ma, data: STRUCT4.map((g) => val(st.ma, g)), slot: 1 }, { name: t.dz.name, data: STRUCT4.map((g) => val(st.dz, g)), slot: 2 }]} />
+                  <Cmp locale={locale} id="dz-structure" level="close" why={t.cmp.dzStruct} />
                   <p className="mt-2 max-w-[90ch] text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.structNote}{st.estime && <> {t.dz.estime}.</>}</p>
                   <ChartTable summary={d.showTable} caption={title} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-structure"
                     columns={[{ label: "" }, { label: `${t.tn} (%)`, numeric: true }, { label: `${t.ma} (%)`, numeric: true }, { label: `${t.dz.name} (%)`, numeric: true }]}
@@ -397,6 +420,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                   <CardHeader><div><CardTitle>{t.dz.cmpTitle}</CardTitle><CardDescription>{t.dz.cmpSub}</CardDescription></div></CardHeader>
                   <Chart kind="line" locale={locale} categories={cmp.years.map(String)} unit="%" digits={1} ariaLabel={t.dz.cmpTitle}
                     series={[{ name: t.tn, data: cmp.tn, slot: 0 }, { name: t.ma, data: cmp.ma, slot: 1 }, { name: t.dz.name, data: cmp.dz, slot: 2 }]} />
+                  <Cmp locale={locale} id="sinistres" level="order" why={t.cmp.sin} />
                   <p className="mt-2 max-w-[90ch] text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.cmpNote}
                     {cmp.maEcartes.length > 0 && <> {fill(t.dz.cmpGap, { years: cmp.maEcartes.join(", ") })}</>}
                     {dzEst.length > 0 && <> {fill(t.dz.cmpEst, { years: dzEst.join(", ") })}</>}</p>
@@ -533,7 +557,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
       <section className="mt-10 max-w-[90ch]" aria-labelledby="maroc-method">
         <h2 id="maroc-method" className="font-display text-xl font-medium">{t.method}</h2>
         <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed text-ink-2">
-          {t.methodItems.map((m) => <li key={m}>{m}</li>)}
+          {[...t.methodItems, t.cmp.legend].map((m) => <li key={m}>{m}</li>)}
         </ul>
         <h3 className="mt-6 font-medium">{t.docs}</h3>
         <ul className="mt-2 space-y-2 text-sm" data-testid="maroc-docs">

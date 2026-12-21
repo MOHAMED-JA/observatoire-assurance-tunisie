@@ -1818,6 +1818,14 @@ test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, source
   await expect(page.getByTestId("maroc-micro-tn")).toContainText("non disponible");
   await expect(page.getByTestId("maroc-docs").locator("li")).toHaveCount(maroc.documents.length);
   await expect(page.getByTestId("maroc-penetration").getByRole("link", { name: /ACAPS/ })).toHaveAttribute("href", /acaps\.ma/);
+  // Comparabilité affichée sous chaque graphique (niveau + ce qui diffère), en plus de la définition et des sources.
+  await expect(page.getByTestId("cmp-penetration")).toHaveAttribute("data-level", "same");
+  await expect(page.getByTestId("cmp-penetration")).toContainText("Comparabilité : Comparable");
+  await expect(page.getByTestId("cmp-structure")).toHaveAttribute("data-level", "close");
+  if (await page.getByTestId("sinistres-3-pays").count()) {
+    await expect(page.getByTestId("cmp-sinistres")).toHaveAttribute("data-level", "order");
+    await expect(page.getByTestId("cmp-sinistres")).toContainText("Ordre de grandeur seulement");
+  }
   if (maroc.series.roe) {
     for (const id of ["roe", "rendement", "operateurs", "distribution", "solidite", "placements", "prestations"]) await expect(page.getByTestId(`maroc-${id}`)).toBeVisible();
     const agents = maroc.series.distribution_agents!.valeurs;
