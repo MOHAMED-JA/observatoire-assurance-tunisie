@@ -22,6 +22,10 @@ const fr = {
   rank: "Rang", company: "Compagnie", share: "Part des primes",
   download: "Télécharger la maquette (GLB)",
   total: "Primes du secteur",
+  zoomIn: "Zoomer",
+  zoomOut: "Dézoomer",
+  reset: "Recentrer la vue",
+  zoomHint: "Zoom : boutons + et −, molette de la souris ou pincement à deux doigts. Faites glisser pour tourner.",
 };
 type Dict = typeof fr;
 const ar: Dict = {
@@ -45,6 +49,10 @@ const ar: Dict = {
   rank: "الترتيب", company: "الشركة", share: "حصّة الأقساط",
   download: "تنزيل المجسّم (GLB)",
   total: "أقساط القطاع",
+  zoomIn: "تكبير",
+  zoomOut: "تصغير",
+  reset: "إعادة ضبط العرض",
+  zoomHint: "التكبير: زرّا + و−، أو عجلة الفأرة، أو تقريب الإصبعين وتبعيدهما. اسحب لتدوير المجسّم.",
 };
 
 export const getRaDict = (locale: Locale): Dict => (locale === "ar" ? ar : fr);

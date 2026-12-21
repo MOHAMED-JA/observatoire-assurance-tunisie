@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Download, Smartphone } from "lucide-react";
+import { Box, Download, RotateCcw, Smartphone, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ChartTable } from "./data-table";
 import { SourceLink } from "./source-link";
@@ -14,6 +14,11 @@ import { getRaDict } from "@/lib/i18n-ra";
 import { useUrlState } from "@/lib/url-state";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+// vue de départ : plus proche sur écran large ; téléphone plus éloigné pour garder toute la maquette
+const ORBIT_WIDE = "0deg 58deg 78%";
+const ORBIT_NARROW = "0deg 58deg 100%";
+type Viewer = HTMLElement & { zoom?: (steps: number) => void; cameraOrbit?: string; fieldOfView?: string; cameraTarget?: string };
+
 export interface ArYear { annee: number; bars: ArLayout[]; url: string; page: number | null; total: number | null }
 
 export function ArMarket({ locale, years, sourceId }: { locale: Locale; years: ArYear[]; sourceId: string }) {
@@ -25,6 +30,8 @@ export function ArMarket({ locale, years, sourceId }: { locale: Locale; years: A
   const [loaded, setLoaded] = useState(false);
   const [canAr, setCanAr] = useState<boolean | null>(null);
   const ref = useRef<HTMLElement>(null);
+  const [orbit, setOrbit] = useState(ORBIT_NARROW);
+  useEffect(() => { if (window.matchMedia("(min-width: 640px)").matches) setOrbit(ORBIT_WIDE); }, []);
   const y = years.find((x) => x.annee === year) ?? years.at(-1)!;
   const top = y.bars[0]!;
   const n = (v: number | null, dg = 1) => fmtNumber(v, locale, dg) ?? d.na;
@@ -44,6 +51,16 @@ export function ArMarket({ locale, years, sourceId }: { locale: Locale; years: A
     el.addEventListener("load", onLoad);
     return () => el.removeEventListener("load", onLoad);
   }, [ready, src]);
+
+  const zoom = (steps: number) => (ref.current as Viewer | null)?.zoom?.(steps);
+  const reset = () => {
+    const el = ref.current as Viewer | null;
+    if (!el) return;
+    el.cameraOrbit = orbit;
+    el.cameraTarget = "auto auto auto";
+    el.fieldOfView = "auto";
+  };
+  const ctrl = "grid size-10 place-items-center rounded-full border border-line bg-surface/90 text-ink shadow-sm backdrop-blur hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-accent";
 
   return (
     <div className="space-y-5" data-testid="ar-market">
@@ -66,7 +83,7 @@ export function ArMarket({ locale, years, sourceId }: { locale: Locale; years: A
         {ready ? (
           <model-viewer ref={ref} key={src} dir="ltr" src={src} alt={fill(t.alt, { y: y.annee, n: y.bars.length, top: top.nom, p: n(top.part) })}
             ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor" camera-controls="" touch-action="pan-y"
-            auto-rotate="" auto-rotate-delay="1500" rotation-per-second="18deg" camera-orbit="0deg 58deg 82%" field-of-view="auto" min-camera-orbit="auto auto 0.3m"
+            auto-rotate="" auto-rotate-delay="1500" rotation-per-second="18deg" camera-orbit={orbit} field-of-view="auto" min-field-of-view="18deg" min-camera-orbit="auto auto 0.18m"
             max-camera-orbit="auto 88deg 2m" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral"
             interaction-prompt="none" data-testid="ar-viewer" class="relative block h-[440px] w-full bg-transparent sm:h-[min(70vh,560px)]"
             style={{ "--poster-color": "transparent" } as React.CSSProperties}>
@@ -85,6 +102,13 @@ export function ArMarket({ locale, years, sourceId }: { locale: Locale; years: A
             </button>
           </model-viewer>
         ) : null}
+        {ready && (
+          <div className="absolute end-3 top-3 z-10 flex flex-col gap-2" data-testid="ar-zoom">
+            <button type="button" className={ctrl} onClick={() => zoom(3)} aria-label={t.zoomIn} title={t.zoomIn} data-testid="ar-zoom-in"><ZoomIn size={18} aria-hidden /></button>
+            <button type="button" className={ctrl} onClick={() => zoom(-3)} aria-label={t.zoomOut} title={t.zoomOut} data-testid="ar-zoom-out"><ZoomOut size={18} aria-hidden /></button>
+            <button type="button" className={ctrl} onClick={reset} aria-label={t.reset} title={t.reset} data-testid="ar-reset"><RotateCcw size={18} aria-hidden /></button>
+          </div>
+        )}
         {!loaded && (
           <p className="absolute inset-0 grid place-items-center text-sm text-ink-2" data-testid="ar-loading">
             <span className="inline-flex items-center gap-2"><Box size={18} className="motion-safe:animate-spin [animation-duration:3s]" aria-hidden />{t.loading}</span>
@@ -94,7 +118,7 @@ export function ArMarket({ locale, years, sourceId }: { locale: Locale; years: A
       </Card>
       {canAr === false && <p className="rounded-lg border border-line bg-surface-2 px-4 py-3 text-sm" data-testid="ar-no-ar" role="status">{t.noAr}</p>}
 
-      <p className="text-xs text-ink-2">{fill(t.legend, { y: y.annee })}</p>
+      <p className="text-xs text-ink-2">{t.zoomHint} {fill(t.legend, { y: y.annee })}</p>
       <SourceLink locale={locale} sourceId={sourceId} url={pageUrl(y.url, y.page)} page={y.page} />
 
       <div className="grid gap-4 md:grid-cols-2">

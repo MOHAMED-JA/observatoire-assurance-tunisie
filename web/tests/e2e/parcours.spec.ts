@@ -1688,6 +1688,16 @@ test("réalité augmentée : maquette 3D GLB, année, étiquettes, tableau, arab
   expect(Buffer.from(await res.body()).subarray(0, 4).toString("latin1")).toBe("glTF");
   await expect(page.getByTestId("ar-loading")).toBeHidden({ timeout: 20_000 });
   await expect(viewer.locator('[slot="hotspot-0"]')).toContainText("%");
+  // zoom : les boutons rapprochent puis éloignent la caméra, « Recentrer » revient à la vue de départ
+  const radius = () => viewer.evaluate((el) => (el as unknown as { getCameraOrbit(): { radius: number } }).getCameraOrbit().radius);
+  const r0 = await radius();
+  await page.getByTestId("ar-zoom-in").click();
+  await expect.poll(radius).toBeLessThan(r0 - 0.01);
+  await page.getByTestId("ar-zoom-out").click();
+  await page.getByTestId("ar-zoom-out").click();
+  await expect.poll(radius).toBeGreaterThan(r0 + 0.01);
+  await page.getByTestId("ar-reset").click();
+  await expect.poll(radius).toBeCloseTo(r0, 1);
   // changer d'année : la maquette suit, l'adresse garde le choix
   const sel = page.getByTestId("ar-year");
   const years = await sel.locator("option").allInnerTexts();
