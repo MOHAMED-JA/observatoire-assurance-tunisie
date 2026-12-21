@@ -1289,3 +1289,15 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
 - **Fabrication** : `web/scripts/monthly-video.mjs` (canevas `web/video/studio.js`, assemblage ffmpeg, -14 LUFS),
   workflow `.github/workflows/video-du-mois.yml` le 1er du mois. MP4 publié dans la version GitHub `video-AAAA-MM`,
   fiche, miniature, sous-titres (VTT) et texte de la voix off dans `web/public/videos/`. Gratuit, sans compte.
+
+## Usage dérivé — page « Branche santé » (`/sante/`)
+Aucune nouvelle source : la page relit des données déjà collectées et documentées plus haut.
+- **FTUSA** (annexe « chiffre d'affaires par branche et par entreprise », `market.json` → `secteur.branches`) : primes
+  santé du marché et par société (affaires directes), part de la santé dans les affaires directes, évolution, parts de
+  marché, trois premières sociétés et HHI (somme des carrés des parts en %). Exercices sans annexe lisible : vides.
+- **CGA** (statistiques du marché, séries `primes_nettes_marche.sante`, `indemnisations_marche.sante`,
+  `charges_techniques_marche.sante`) : montants en MDT ; rapport indemnisations réglées / primes nettes calculé par
+  l'observatoire, distinct du S/P comptable.
+- **CMF** (comptes techniques par branche des états financiers, via `benchmark.json`) : S/P brut, S/P net et ratio
+  combiné de la santé par société ; exercice le plus récent où au moins trois sociétés publient ; agrégat du marché
+  pondéré, sur les sociétés publiant tous les postes.

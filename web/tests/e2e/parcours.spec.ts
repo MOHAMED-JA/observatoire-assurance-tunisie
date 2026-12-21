@@ -519,7 +519,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(30);
+  await expect(menu.getByRole("link")).toHaveCount(31);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Réseau d'agents par gouvernorat");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -541,7 +541,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(30 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(31 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -2256,4 +2256,24 @@ test("marché : pénétration recalculée avec le PIB de l'INS, sources INS et F
   await expect(card.locator("tr", { hasText: "2024" })).toContainText("2,39");
   await expect(card.locator("tr", { hasText: "2024" })).toContainText("provisoire");
   await expect(card.getByRole("link", { name: /INS, comptes de la Nation/ })).toHaveAttribute("href", /ins\.tn.*#page=24$/);
+});
+
+test("branche santé : chiffres FTUSA, CGA et CMF sourcés, FR et AR accessibles", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/sante/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Branche santé");
+  for (const id of ["sante-kpi-primes", "sante-kpi-part", "sante-kpi-growth", "sante-kpi-sp"]) {
+    await expect(page.getByTestId(id).getByText(/Source/)).toBeVisible();
+  }
+  await expect(page.getByTestId("sante-kpi-primes").getByRole("link", { name: /FTUSA/ })).toHaveAttribute("href", /^https?:\/\//);
+  await expect(page.getByTestId("sante-long")).toBeVisible();
+  await expect(page.getByTestId("sante-cga")).toBeVisible();
+  await expect(page.getByTestId("sante-shares").locator("table")).toHaveCount(1);
+  await expect(page.getByTestId("sante-benchmark-link")).toHaveAttribute("href", /\/fr\/benchmark\/$/);
+  await axe(page);
+  await page.goto("/ar/sante/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("الصحة");
+  await axe(page);
+  expect(errors.filter((e) => !/gc\.zgo\.at|goatcounter|ERR_/i.test(e))).toEqual([]);
 });

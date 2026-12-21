@@ -1,7 +1,7 @@
-export const NAV = ["home", "market", "companies", "compare", "analysis", "benchmark", "dashboards", "pins", "agents", "regulation", "news", "updates", "assistant", "builder", "sql", "simulator", "fan", "report", "video", "presentation", "control", "story", "galaxy", "time", "graph", "ar3d", "learn", "vintage", "morocco", "stock", "rates"] as const;
+export const NAV = ["home", "market", "companies", "compare", "analysis", "benchmark", "health", "dashboards", "pins", "agents", "regulation", "news", "updates", "assistant", "builder", "sql", "simulator", "fan", "report", "video", "presentation", "control", "story", "galaxy", "time", "graph", "ar3d", "learn", "vintage", "morocco", "stock", "rates"] as const;
 /** Rubriques regroupées sous « Plus » dans la barre du grand écran (toutes restent dans le menu mobile).
  *  L'accueil ouvre la barre, en plus du nom du site à gauche qui y mène aussi. */
-export const NAV_MORE: readonly (typeof NAV)[number][] = ["pins", "agents", "updates", "assistant", "builder", "sql", "simulator", "fan", "report", "video", "presentation", "control", "story", "galaxy", "time", "graph", "ar3d", "learn", "vintage", "morocco", "stock", "rates"];
+export const NAV_MORE: readonly (typeof NAV)[number][] = ["health", "pins", "agents", "updates", "assistant", "builder", "sql", "simulator", "fan", "report", "video", "presentation", "control", "story", "galaxy", "time", "graph", "ar3d", "learn", "vintage", "morocco", "stock", "rates"];
 export const NAV_BAR: readonly (typeof NAV)[number][] = NAV.filter((k) => !NAV_MORE.includes(k));
 /** Rubriques de la barre qui ne s'y affichent qu'à partir de 1536 px ; en dessous, elles passent dans « Plus »
  *  (la largeur des polices du système varie : Windows, macOS, Linux). */
@@ -9,7 +9,7 @@ export const NAV_WIDE_ONLY: readonly (typeof NAV)[number][] = ["benchmark", "das
 /** Rubriques regroupées par thème (grand menu « Rubriques », feuille mobile et pied de page). Chaque rubrique
  *  sauf l'accueil apparaît dans un seul groupe. */
 export const NAV_GROUPS = [
-  { id: "data", keys: ["market", "companies", "compare", "analysis", "benchmark", "agents", "stock", "rates", "morocco"] },
+  { id: "data", keys: ["market", "companies", "compare", "analysis", "benchmark", "health", "agents", "stock", "rates", "morocco"] },
   { id: "follow", keys: ["dashboards", "pins", "news", "updates", "regulation", "report", "video"] },
   { id: "tools", keys: ["assistant", "builder", "sql", "simulator", "fan", "presentation", "control", "vintage"] },
   { id: "learn", keys: ["story", "galaxy", "time", "graph", "ar3d", "learn"] },
@@ -19,7 +19,7 @@ export type NavGroupId = (typeof NAV_GROUPS)[number]["id"];
 export const NAV_ABOUT = ["search", "api", "proofs", "method", "sources", "legal"] as const;
 export type NavKey = (typeof NAV)[number] | "method" | "sources" | "legal" | "search" | "api" | "proofs";
 export const PATHS: Record<NavKey, string> = {
-  home: "", market: "marche/", companies: "compagnies/", compare: "comparateur/", analysis: "analyse/", benchmark: "benchmark/", agents: "agents/", regulation: "reglementation/", stock: "bourse/", rates: "taux/",
+  home: "", market: "marche/", companies: "compagnies/", compare: "comparateur/", analysis: "analyse/", benchmark: "benchmark/", health: "sante/", agents: "agents/", regulation: "reglementation/", stock: "bourse/", rates: "taux/",
   news: "veille/", updates: "nouveautes/", dashboards: "tableaux-de-bord/", pins: "mon-tableau/", assistant: "assistant/", builder: "graphiques/", sql: "sql/", simulator: "simulateur/", fan: "projections/", report: "rapport-mensuel/", video: "video-du-mois/", presentation: "presentation/", control: "salle-de-controle/", story: "recit/", galaxy: "galaxie/", time: "temps/", graph: "graphe/", ar3d: "realite-augmentee/", learn: "apprendre/", vintage: "millesimes/", morocco: "maroc/", method: "methodologie/", sources: "sources/", legal: "mentions-legales/", search: "recherche/", api: "donnees-ouvertes/", proofs: "preuves/",
 };
 
