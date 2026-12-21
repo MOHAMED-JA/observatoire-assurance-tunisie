@@ -44,7 +44,8 @@ navigateur du visiteur.
   couvert et ce qui ne l'est pas : documents d'origine, logos des sociétés, fond de carte), citations prêtes à copier
   (texte FR/AR, BibTeX, RIS ; version = date de la dernière collecte), exemple de chiffre cité avec sa source, et
   **kit presse** (présentations courte et longue FR/AR, chiffres clés sourcés, logo et image d'aperçu, contact).
-  `CITATION.cff` à la racine : GitHub affiche « Cite this repository ».
+  `CITATION.cff` à la racine : GitHub affiche « Cite this repository ». `.zenodo.json` prépare l'archivage
+  Zenodo avec DOI (procédure dans `docs/RUNBOOK.md`).
 - **Tableaux de bord** (`/fr/tableaux-de-bord/`) : 1er semestre (états au 30/06, comparés au S1 N-1),
   trimestres seuls et **12 mois glissants** avec variation sur un an, **signaux inhabituels** (score z sur
   l'historique, variation sur un an, valeur négative ; chaque signal renvoie au PDF) et **notation multicritère

@@ -1,0 +1,28 @@
+{
+  "title": "Observatoire Assurance Tunisie : données du secteur de l'assurance",
+  "upload_type": "dataset",
+  "description": "<p>Données ouvertes et sourcées du secteur tunisien de l'assurance, collectées automatiquement auprès des sources officielles (CGA, FTUSA, CMF, INS, BVMT) : primes par branche et par société, parts de marché, sinistres, états financiers, indicateurs trimestriels, agents par gouvernorat, intermédiaires et experts, textes réglementaires.</p><p>Chaque valeur renvoie à son document d'origine (page du rapport). Aucune valeur n'est estimée ni inventée : une donnée absente est indiquée « non disponible ». Les fichiers publics sont dans <code>data/public/</code> (JSON, CSV), avec leur empreinte SHA-256 dans <code>manifest.json</code>.</p><p>Site : <a href=\"https://mohamed-ja.github.io/observatoire-assurance-tunisie/\">https://mohamed-ja.github.io/observatoire-assurance-tunisie/</a></p>",
+  "creators": [
+    { "name": "Jaouadi, Mohamed Aziz" }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "fra",
+  "keywords": [
+    "assurance",
+    "Tunisie",
+    "données ouvertes",
+    "primes",
+    "parts de marché",
+    "états financiers",
+    "intermédiaires",
+    "réglementation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mohamed-ja.github.io/observatoire-assurance-tunisie/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}

@@ -118,6 +118,15 @@ ne remplace jamais la valeur courante. L'ancienne ligne reste dans la base (`est
 - Le plan du site est publié à `https://mohamed-ja.github.io/observatoire-assurance-tunisie/sitemap.xml`. Un site de projet GitHub Pages n'a pas de `robots.txt` lu par les moteurs : pour accélérer l'indexation, déclarer ce plan dans Google Search Console (gratuit, compte Google du propriétaire, propriété « préfixe d'URL » vérifiée par une balise `google-site-verification` à ajouter au gabarit).
 - Images d'aperçu des rubriques : `cd web && node scripts/og-images.mjs` (Chromium de Playwright), puis valider.
 
+## DOI Zenodo (archivage des données)
+- Gratuit. Le compte Zenodo est celui du propriétaire : se connecter sur https://zenodo.org avec « Log in with GitHub »
+  (ne jamais transmettre de mot de passe), puis « GitHub » dans le menu du compte, et activer le dépôt
+  `MOHAMED-JA/observatoire-assurance-tunisie` (« Sync now » si absent).
+- Zenodo n'archive que les versions (releases GitHub) publiées **après** l'activation. Ensuite, chaque release
+  (étiquette `donnees-AAAA-MM-JJ`) reçoit un DOI ; un DOI « concept » désigne toutes les versions.
+- Description, auteur, licence CC BY 4.0 et mots-clés sont lus dans `.zenodo.json` (prioritaire sur `CITATION.cff`).
+- Une fois le DOI attribué : l'ajouter à `CITATION.cff` (`doi:`), à `web/lib/citation.ts` et au README.
+
 ## Points d'attention
 
 - GitHub suspend les workflows planifiés après 60 jours sans activité dans le dépôt. Les commits quotidiens de données l'évitent.
