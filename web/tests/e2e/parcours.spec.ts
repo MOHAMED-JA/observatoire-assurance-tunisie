@@ -1742,7 +1742,9 @@ test("graphe de connaissances : clic sur un nœud, voisins, recherche, filtres, 
   await expect(svg.locator("[data-node]")).not.toHaveCount(0);
   // un clic sur COMAR (id 11) : panneau, lien vers sa fiche, groupe et documents parmi les voisins, adresse partageable
   // point visible du nœud (un voisin ou une étiquette peut en recouvrir le centre selon la disposition calculée)
+  await svg.locator('[data-node="c11"]').scrollIntoViewIfNeeded();
   const pt = await svg.locator('[data-node="c11"]').evaluate((g) => {
+    g.scrollIntoView({ block: "center", inline: "center" });
     const r = g.getBoundingClientRect();
     for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) {
       const x = r.left + (r.width * (i + 0.5)) / 9.5, y = r.top + (r.height * (j + 0.5)) / 9.5;
