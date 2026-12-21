@@ -1,5 +1,5 @@
 {
- "date_export": "2026-12-21T07:04:56+00:00",
+ "date_export": "2026-12-21T13:27:56+00:00",
  "themes": {
   "code_assurances": {
    "fr": "Code des assurances",
@@ -2031,9 +2031,9 @@
      "url": "https://drive.google.com/file/d/1tHvA-aGxCv4M_aiSmxGtOp4-zn6p-5Do/view?usp=sharing",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
      "lisible": false,
-     "motif": "erreur",
+     "motif": "scan",
      "ocr": false,
-     "pages": 0,
+     "pages": 26,
      "nb_articles": 0,
      "nb_caracteres": 0,
      "version": {
@@ -2042,7 +2042,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:30:16Z",
+     "date_collecte": "2026-12-21T13:11:10Z",
      "fichier": null
     },
     "fr": {
@@ -2061,7 +2061,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T07:59:12Z",
+     "date_collecte": "2026-12-21T13:03:22Z",
      "fichier": null
     }
    },
@@ -2090,14 +2090,14 @@
      "ocr": true,
      "pages": 3,
      "nb_articles": 10,
-     "nb_caracteres": 4249,
+     "nb_caracteres": 4135,
      "version": {
       "annee": 2025,
       "date": "2025-06-05",
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:27:00Z",
+     "date_collecte": "2026-12-21T13:07:04Z",
      "fichier": "textes/reglement-2025-2.ar.json"
     },
     "fr": {
@@ -2696,20 +2696,20 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/reglement_CGA_n___2023-01_2023-version-arabe.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "erreur",
-     "ocr": false,
-     "pages": 0,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
+     "pages": 9,
+     "nb_articles": 8,
+     "nb_caracteres": 7287,
      "version": {
       "annee": 2023,
       "date": "2023-09-15",
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-10T21:32:19Z",
-     "fichier": null
+     "date_collecte": "2026-12-21T13:11:34Z",
+     "fichier": "textes/reglement-2023-1.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
@@ -2864,7 +2864,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:38Z",
+     "date_collecte": "2026-12-21T13:06:24Z",
      "fichier": "textes/avenant-2022-3.ar.json"
     },
     "fr": {
@@ -2959,7 +2959,7 @@
        "numero": 47
       }
      ],
-     "date_collecte": "2026-12-10T21:36:36Z",
+     "date_collecte": "2026-12-21T13:11:59Z",
      "fichier": "textes/reglement-2022-1.ar.json"
     }
    },
@@ -2983,20 +2983,26 @@
      "source_id": "cga_reglementation",
      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Reglement_02-2022-Arabe.pdf",
      "page": "https://www.cga.gov.tn/index.php?id=33&L=1",
-     "lisible": false,
-     "motif": "erreur",
-     "ocr": false,
-     "pages": 0,
-     "nb_articles": 0,
-     "nb_caracteres": 0,
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
+     "pages": 3,
+     "nb_articles": 8,
+     "nb_caracteres": 3706,
      "version": {
-      "annee": 2022,
-      "date": "2022-06-24",
-      "base": "texte"
+      "annee": 2008,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-10T21:34:29Z",
-     "fichier": null
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      }
+     ],
+     "date_collecte": "2026-12-21T13:11:45Z",
+     "fichier": "textes/reglement-2022-2.ar.json"
     },
     "fr": {
      "source_id": "cga_reglementation",
@@ -3155,14 +3161,20 @@
      "ocr": true,
      "pages": 4,
      "nb_articles": 7,
-     "nb_caracteres": 5867,
+     "nb_caracteres": 5751,
      "version": {
-      "annee": 2021,
-      "date": "2025-06-05",
-      "base": "texte"
+      "annee": 2008,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
-     "date_collecte": "2026-12-10T21:27:15Z",
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 8
+      }
+     ],
+     "date_collecte": "2026-12-21T13:07:54Z",
      "fichier": "textes/avenant-2021-1.ar.json"
     },
     "fr": {
@@ -3210,7 +3222,7 @@
      "ocr": true,
      "pages": 4,
      "nb_articles": 8,
-     "nb_caracteres": 5343,
+     "nb_caracteres": 5186,
      "version": {
       "annee": 2008,
       "date": null,
@@ -3228,7 +3240,7 @@
        "numero": 8
       }
      ],
-     "date_collecte": "2026-12-10T21:36:48Z",
+     "date_collecte": "2026-12-21T13:12:14Z",
      "fichier": "textes/decision-2021-1.ar.json"
     },
     "fr": {
@@ -3312,7 +3324,7 @@
      "ocr": true,
      "pages": 14,
      "nb_articles": 11,
-     "nb_caracteres": 24422,
+     "nb_caracteres": 24420,
      "version": {
       "annee": 2008,
       "date": null,
@@ -3330,7 +3342,7 @@
        "numero": 8
       }
      ],
-     "date_collecte": "2026-12-10T21:26:47Z",
+     "date_collecte": "2026-12-21T13:06:12Z",
      "fichier": "textes/reglement-2021-1.fr.json"
     }
    },
@@ -3366,7 +3378,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:40Z",
+     "date_collecte": "2026-12-21T13:12:16Z",
      "fichier": "textes/avis-2020-04-06.ar.json"
     },
     "fr": {
@@ -4558,7 +4570,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:35Z",
+     "date_collecte": "2026-12-21T13:06:19Z",
      "fichier": null
     }
    },
@@ -5076,7 +5088,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:14:37Z",
+     "date_collecte": "2026-12-21T13:16:01Z",
      "fichier": null
     }
    },
@@ -5486,7 +5498,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-2007-1487-art1.fr.json"
     }
    },
@@ -5521,7 +5533,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-2007-1871-art1.fr.json"
     }
    },
@@ -5563,7 +5575,7 @@
        "numero": 86
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2006-01-17-art1.ar.json"
     },
     "fr": {
@@ -5582,7 +5594,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2006-01-17-art1.fr.json"
     }
    },
@@ -5617,7 +5629,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2006-01-17-artunique.fr.json"
     }
    },
@@ -5659,7 +5671,7 @@
        "numero": 86
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2006-04-12-art1.ar.json"
     },
     "fr": {
@@ -5678,7 +5690,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2006-04-12-art1.fr.json"
     }
    },
@@ -5713,7 +5725,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/certificat-daptitude-a-levaluation-du-dommage-corp-a2f8e2.fr.json"
     }
    },
@@ -5748,7 +5760,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-2006-1224-art1.fr.json"
     }
    },
@@ -5804,7 +5816,7 @@
        "numero": 106
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-2006-1224-art2.ar.json"
     }
    },
@@ -5845,7 +5857,7 @@
        "numero": 25
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-2006-2069-art1.fr.json"
     }
    },
@@ -5896,7 +5908,7 @@
        "numero": 106
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-2006-2069-art2.ar.json"
     }
    },
@@ -5937,7 +5949,7 @@
        "numero": 2336
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-2006-2336-art1.fr.json"
     }
    },
@@ -6018,7 +6030,7 @@
        "numero": 106
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-2006-2336-art2.ar.json"
     }
    },
@@ -6069,7 +6081,7 @@
        "numero": 367
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-2006-873-art1.fr.json"
     }
    },
@@ -6130,7 +6142,7 @@
        "numero": 106
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-2006-873-art2.ar.json"
     }
    },
@@ -6165,7 +6177,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/medecins-ayant-le-certificat-daptitude-de-levaluat-2edd5d.fr.json"
     }
    },
@@ -6200,7 +6212,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/texte-462f06.ar.json"
     }
    },
@@ -6241,7 +6253,7 @@
        "numero": 86
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/texte-f17f23.ar.json"
     }
    },
@@ -6535,7 +6547,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2003-03-07-art1.fr.json"
     }
    },
@@ -6576,7 +6588,7 @@
        "numero": 91
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2002-06-05-artunique.fr.json"
     }
    },
@@ -6628,7 +6640,7 @@
        "numero": 37
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2002-08-08-art1.ar.json"
     },
     "fr": {
@@ -6647,7 +6659,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2002-08-08-art1.fr.json"
     }
    },
@@ -6703,7 +6715,7 @@
        "numero": 37
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2002-09-02-art1.ar.json"
     }
    },
@@ -6738,7 +6750,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2002-11-02-art1.fr.json"
     }
    },
@@ -6785,7 +6797,7 @@
        "numero": 91
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-2002-543-art1.ar.json"
     },
     "fr": {
@@ -6810,7 +6822,7 @@
        "numero": 2260
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-2002-543-art1.fr.json"
     }
    },
@@ -6845,7 +6857,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:57Z",
+     "date_collecte": "2026-12-21T13:15:51Z",
      "fichier": null
     }
    },
@@ -6881,7 +6893,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2001-02-27-art1.ar.json"
     },
     "fr": {
@@ -6900,7 +6912,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2001-02-27-art1.fr.json"
     }
    },
@@ -6935,7 +6947,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2001-07-31-art1.fr.json"
     }
    },
@@ -6976,7 +6988,7 @@
        "numero": 91
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-2001-11-22-art1.ar.json"
     }
    },
@@ -7093,7 +7105,7 @@
        "numero": 2123
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/loi-2000-98-art35.ar.json"
     },
     "fr": {
@@ -7118,7 +7130,7 @@
        "numero": 2123
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/loi-2000-98-art35.fr.json"
     }
    },
@@ -7154,7 +7166,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/loi-1999-95-art1.ar.json"
     },
     "fr": {
@@ -7222,7 +7234,7 @@
        "numero": 2074
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-1998-1690-art1.fr.json"
     }
    },
@@ -7268,7 +7280,7 @@
        "numero": 2074
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-1998-1690-art2.ar.json"
     }
    },
@@ -7303,7 +7315,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/loi-1996-112-art1.ar.json"
     }
    },
@@ -7353,7 +7365,7 @@
        "numero": 1360
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-1995-415-art1.ar.json"
     },
     "fr": {
@@ -7378,7 +7390,7 @@
        "numero": 1360
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-1995-415-art1.fr.json"
     }
    },
@@ -7425,7 +7437,7 @@
        "numero": 100
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/loi-1994-9-art1.ar.json"
     },
     "fr": {
@@ -7499,7 +7511,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-1993-01-02-art1.ar.json"
     },
     "fr": {
@@ -7524,7 +7536,7 @@
        "numero": 52
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-1993-01-02-art1.fr.json"
     }
    },
@@ -7608,7 +7620,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-1992-2257-art1.fr.json"
     }
    },
@@ -7643,7 +7655,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-1992-2257-art2.ar.json"
     }
    },
@@ -7684,7 +7696,7 @@
        "numero": 512
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-1992-2258-art1.ar.json"
     }
    },
@@ -7725,7 +7737,7 @@
        "numero": 512
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-1992-2258-art2.fr.json"
     }
    },
@@ -7786,7 +7798,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-1992-2259-art1.fr.json"
     }
    },
@@ -7884,7 +7896,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/loi-1986-106-art52.ar.json"
     },
     "fr": {
@@ -7903,7 +7915,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/loi-1986-106-art52.fr.json"
     }
    },
@@ -7974,7 +7986,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/loi-1980-88-art29.ar.json"
     },
     "fr": {
@@ -8043,7 +8055,7 @@
        "numero": 2364
       }
      ],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/loi-1980-88-art30.ar.json"
     },
     "fr": {
@@ -8123,7 +8135,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-1931-03-26.fr.json"
     }
    },
@@ -8159,7 +8171,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/decret-1931-03-26-art1.ar.json"
     },
     "fr": {
@@ -8892,7 +8904,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:17Z",
+     "date_collecte": "2026-12-21T13:15:09Z",
      "fichier": null
     }
    },
@@ -8962,7 +8974,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-08T07:53:45Z",
+     "date_collecte": "2026-12-21T13:12:26Z",
      "fichier": "textes/evaluation-nationale-des-risques-de-financement-de-ed6884.ar.json"
     }
    },
@@ -9043,7 +9055,7 @@
        "numero": 419
       }
      ],
-     "date_collecte": "2026-12-08T07:53:48Z",
+     "date_collecte": "2026-12-21T13:12:37Z",
      "fichier": "textes/guide-dorientation-destine-aux-parties-concernees--5072de.ar.json"
     }
    },
@@ -9124,7 +9136,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:37Z",
+     "date_collecte": "2026-12-21T13:15:30Z",
      "fichier": null
     }
    },
@@ -9159,7 +9171,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:47Z",
+     "date_collecte": "2026-12-21T13:15:39Z",
      "fichier": null
     }
    },
@@ -9194,7 +9206,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:28Z",
+     "date_collecte": "2026-12-21T13:15:20Z",
      "fichier": null
     }
    },
@@ -9229,7 +9241,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/les-tarifs-cadres-des-frais-de-soin-des-victimes-d-57256d.fr.json"
     }
    },
@@ -9460,7 +9472,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:14:07Z",
+     "date_collecte": "2026-12-21T13:16:00Z",
      "fichier": null
     }
    },
@@ -11496,7 +11508,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:13:16Z",
+     "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/texte-7b0031.ar.json"
     }
    },

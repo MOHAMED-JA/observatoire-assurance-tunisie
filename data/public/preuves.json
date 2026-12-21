@@ -2307,86 +2307,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD311209.pdf",
    "sha256": "48f9b1c5ebf9c59635b230fc81d753f5a435d05239d21fb5613b70d46ceb10e1",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261221131810/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD311209.pdf",
+   "archive_le": "2026-12-21T13:18:10Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNIS_RE_EFD311209.pdf",
    "sha256": "8ca7eb63ec0ba978f3c3d8bef6acff73e5b3081fbb32eb07bf5d66765816ab9f",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261221131904/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNIS_RE_EFD311209.pdf",
+   "archive_le": "2026-12-21T13:19:04Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311208.pdf",
    "sha256": "224cd65082151fdec9ad993cdf31ba393002faf32b3e2f8540e48738771dc30e",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261221131947/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311208.pdf",
+   "archive_le": "2026-12-21T13:19:47Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD311208.pdf",
    "sha256": "4ec1edb733eed44c4478a322c7a4b6a776ca54746b7a85a777ec3bacc049cd00",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261221132034/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD311208.pdf",
+   "archive_le": "2026-12-21T13:20:34Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNIS_RE_EFD311208.pdf",
    "sha256": "e496b4f49df530ec79ab305facdad89d1af5f1d8ccf90fc46119e5c7528c61f3",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311207.pdf",
    "sha256": "3fae28911ed7e6162d4d818c9ca5b41b150b83778d86a4c12b2fa185a5b01ebe",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD311207.pdf",
    "sha256": "faa4a3a84a4aaa22f19a9e9870b3ae49c2fffc8b0a7db5fc69816078543a7287",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250427230630/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD311207.pdf",
+   "archive_le": "2025-04-27T23:06:30Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNIS_RE_EFD311207.pdf",
    "sha256": "e41a4787e51f97f1ce84cd7049b09a73582f7ac7a4ea13f1c2c3f5ebf8b6e416",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251006103505/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNIS_RE_EFD311207.pdf",
+   "archive_le": "2025-10-06T10:35:05Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD3112_2006.pdf",
    "sha256": "b1dc257536a16d2decf8a8ee6132fcb960db753b14ac23a3e6e33e93066d9953",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD3112_2006.pdf",
    "sha256": "a920dd708e61bf1300d8f16b8f760a2cd5ff858d232287c6b946e105b702d633",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261221132650/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD3112_2006.pdf",
+   "archive_le": "2026-12-21T13:26:50Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNISRE_EFD311206.pdf",
    "sha256": "aef903e8f399f6cbf13c8e6e4fa861c337cfd1e4f9e67c55a97c49e3ff6e4940",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240716070412/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNISRE_EFD311206.pdf",
+   "archive_le": "2024-07-16T07:04:12Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD3112_2005.pdf",
    "sha256": "4af3aa413111d106cefe973575b6891617a0e2aa50973acbdfcd26562e454743",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251006235201/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD3112_2005.pdf",
+   "archive_le": "2025-10-06T23:52:01Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD3112_2005.pdf",
@@ -7885,9 +7885,9 @@
   }
  ],
  "resume": {
-  "archive": 135,
-  "existant": 148,
-  "echec": 46,
-  "en_attente": 797
+  "archive": 140,
+  "existant": 152,
+  "echec": 49,
+  "en_attente": 785
  }
 }
