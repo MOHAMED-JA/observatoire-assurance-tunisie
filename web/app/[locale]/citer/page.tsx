@@ -5,7 +5,7 @@ import { LINKEDIN } from "@/components/author-credit";
 import { CopyBlock } from "@/components/copy-block";
 import { PageTitle } from "@/components/page-title";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
-import { LICENCE, citeBibtex, citeRis, citeText } from "@/lib/citation";
+import { DOI, LICENCE, citeBibtex, citeRis, citeText } from "@/lib/citation";
 import { getCompanies, getMarket, getMeta } from "@/lib/data";
 import { fmtNumber, type Locale } from "@/lib/format";
 import { getCiterDict } from "@/lib/i18n-citer";
@@ -29,7 +29,7 @@ export default async function CitePage({ params }: { params: Promise<{ locale: L
   const version = (meta.derniere_collecte_reussie ?? meta.genere_le).slice(0, 10);
   const url = `${SITE_URL}/${locale}/`;
   const doc = { title: t.cite.titleDoc, url, version };
-  const textAr = `الجوادي، محمد عزيز (${version.slice(0, 4)}). مرصد التأمين في تونس: معطيات قطاع التأمين. نسخة ${version}. ${SITE_URL}/ar/ — رخصة ${LICENCE.name}.`;
+  const textAr = `الجوادي، محمد عزيز (${version.slice(0, 4)}). مرصد التأمين في تونس: معطيات قطاع التأمين. نسخة ${version}. ${SITE_URL}/ar/ — DOI ${DOI.id} — رخصة ${LICENCE.name}.`;
 
   const sec = getMarket().secteur;
   const last = <T,>(a: T[] | undefined) => (a && a.length ? a[a.length - 1]! : null);
@@ -82,7 +82,11 @@ export default async function CitePage({ params }: { params: Promise<{ locale: L
 
         <Card data-testid="cite-formats">
           <CardHeader><CardTitle>{t.cite.title}</CardTitle></CardHeader>
-          <p className="mb-4 text-sm text-ink-2">{t.cite.hint}</p>
+          <p className="mb-2 text-sm text-ink-2">{t.cite.hint}</p>
+          <p className="mb-4 text-sm" data-testid="cite-doi">
+            {t.cite.doi}{" "}
+            <a href={DOI.url} target="_blank" rel="noopener" dir="ltr" className="font-medium text-accent underline underline-offset-2">{DOI.id}</a>
+          </p>
           <div className="grid gap-4 lg:grid-cols-2">
             <div lang="fr" dir="ltr"><CopyBlock label={t.cite.text} text={citeText({ ...doc, url: `${SITE_URL}/fr/` }, t.cite.version, t.cite.licence)} {...c} testId="cite-text" /></div>
             <div lang="ar" dir="rtl"><CopyBlock label={t.cite.textAr} text={textAr} {...c} testId="cite-text-ar" /></div>

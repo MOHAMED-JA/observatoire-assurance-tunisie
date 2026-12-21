@@ -1050,6 +1050,8 @@ test("citer l'observatoire : licence CC BY 4.0, citations, chiffre sourcé et ki
   await page.goto("/fr/citer/");
   await expect(page.getByTestId("licence-link")).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
   await expect(page.getByTestId("cite-text")).toContainText("Jaouadi, Mohamed Aziz");
+  await expect(page.getByTestId("cite-text")).toContainText("DOI 10.5281/zenodo.25507194");
+  await expect(page.getByTestId("cite-doi").getByRole("link")).toHaveAttribute("href", "https://doi.org/10.5281/zenodo.25507194");
   await expect(page.getByTestId("cite-bibtex")).toContainText("@misc{observatoire_assurance_tunisie_");
   await expect(page.getByTestId("cite-ris")).toContainText("TY  - DATA");
   await expect(page.getByTestId("cite-sentence")).toContainText(`en ${primes.annee}`);

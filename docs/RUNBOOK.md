@@ -123,9 +123,12 @@ ne remplace jamais la valeur courante. L'ancienne ligne reste dans la base (`est
   (ne jamais transmettre de mot de passe), puis « GitHub » dans le menu du compte, et activer le dépôt
   `MOHAMED-JA/observatoire-assurance-tunisie` (« Sync now » si absent).
 - Zenodo n'archive que les versions (releases GitHub) publiées **après** l'activation. Ensuite, chaque release
-  (étiquette `donnees-AAAA-MM-JJ`) reçoit un DOI ; un DOI « concept » désigne toutes les versions.
+  (étiquette `donnees-AAAA-MM-JJ`, créée par le propriétaire sur GitHub : Releases → Draft a new release) reçoit
+  un DOI ; un DOI « concept » désigne toutes les versions.
 - Description, auteur, licence CC BY 4.0 et mots-clés sont lus dans `.zenodo.json` (prioritaire sur `CITATION.cff`).
-- Une fois le DOI attribué : l'ajouter à `CITATION.cff` (`doi:`), à `web/lib/citation.ts` et au README.
+- Dépôt activé le 21/12/2026 ; première version archivée : `donnees-2026-12-21b` (DOI 10.5281/zenodo.25507195).
+  DOI « concept » (toutes les versions), cité sur le site : 10.5281/zenodo.25507194 (`CITATION.cff`, `web/lib/citation.ts`).
+- Attention : toute release GitHub est archivée, y compris celles de la vidéo du mois (`video-AAAA-MM`).
 
 ## Points d'attention
 

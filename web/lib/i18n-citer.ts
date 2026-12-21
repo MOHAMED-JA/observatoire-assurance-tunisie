@@ -33,6 +33,7 @@ const fr = {
     version: "Version du",
     licence: "Licence",
     titleDoc: "Observatoire Assurance Tunisie : données du secteur de l'assurance",
+    doi: "DOI permanent (archive Zenodo, toutes les versions des données) :",
   },
   figure: {
     title: "Citer un chiffre",
@@ -109,6 +110,7 @@ const ar: CiterDict = {
     version: "Version du",
     licence: "Licence",
     titleDoc: "Observatoire Assurance Tunisie : données du secteur de l'assurance",
+    doi: "المعرّف الدائم DOI (أرشيف Zenodo، جميع نسخ المعطيات):",
   },
   figure: {
     title: "الاستشهاد برقم",

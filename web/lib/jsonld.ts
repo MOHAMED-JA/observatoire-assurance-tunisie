@@ -2,7 +2,7 @@
 // Search. Rien n'y est ajouté qui ne figure pas déjà sur le site : la licence est celle de la page « Citer
 // l'observatoire » (CC BY 4.0), les conditions d'usage celles de la page « Données ouvertes ».
 import type { Locale } from "./format";
-import { LICENCE } from "./citation";
+import { DOI, LICENCE } from "./citation";
 import { getDict } from "./i18n";
 import { OPEN_FILES } from "./open-data";
 import { PATHS } from "./nav";
@@ -48,7 +48,7 @@ export function datasetLd(locale: Locale, meta: Meta, market: Market, author: { 
     keywords: locale === "ar"
       ? ["التأمين", "تونس", "الأقساط", "الحصص في السوق", "القوائم المالية", "إعادة التأمين"]
       : ["assurance", "Tunisie", "primes", "parts de marché", "états financiers", "ratios", "sinistres", "réassurance"],
-    inLanguage: ["fr", "ar"], isAccessibleForFree: true, license: LICENCE.url,
+    inLanguage: ["fr", "ar"], isAccessibleForFree: true, license: LICENCE.url, identifier: DOI.url,
     creator: { "@type": "Person", ...author },
     isBasedOn: SOURCES.map((s) => ({ "@type": "Organization", ...s })),
     spatialCoverage: { "@type": "Place", name: "Tunisie", address: { "@type": "PostalAddress", addressCountry: "TN" } },
