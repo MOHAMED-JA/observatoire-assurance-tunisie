@@ -10,15 +10,17 @@ import { PageTitle } from "@/components/page-title";
 import { OwnProfile } from "@/components/company-profiles";
 import { PinCompanyButton } from "@/components/pin-button";
 import { SectorBranchesView } from "@/components/sector-branches";
+import { UnderstandCompany } from "@/components/understand-company";
 import { SourceNote } from "@/components/source-note";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
-import { getActivity, getChanges, getCompanies, getCompany, getMarket, getNews } from "@/lib/data";
+import { getActivity, getAnalysis, getBenchmark, getChanges, getCompanies, getCompany, getMarket, getNews } from "@/lib/data";
 import { fmtDate, fmtNumber, fmtPeriod, newsYear, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { getFicheDict } from "@/lib/i18n-fiche";
 import { getPlusDict } from "@/lib/i18n-plus";
 import { companyBases } from "@/lib/series";
+import { understand } from "@/lib/understand";
 
 export function generateStaticParams() {
   return getCompanies().map((c) => ({ id: String(c.id) }));
@@ -110,6 +112,8 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
           </p>
         )}
       </PageTitle>
+
+      <UnderstandCompany locale={locale} nom={company.nom} data={understand(company, { market, analysis: getAnalysis(), benchmark: getBenchmark() })} />
 
       {data && data.bases.length > 0 ? <CompanyExplorer locale={locale} data={data} /> : (
         <p className="rounded-xl border border-line bg-surface p-4 text-sm text-ink-2" data-testid="no-quarterly">{d.companyPage.noQuarterly}</p>

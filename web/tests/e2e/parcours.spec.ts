@@ -2411,6 +2411,23 @@ test("assurance vie : série FTUSA depuis 2003, calculs et sources, FR et AR acc
   expect(errors.filter((e) => !/gc\.zgo\.at|goatcounter|ERR_/i.test(e))).toEqual([]);
 });
 
+test("comprendre une compagnie : cinq phrases sourcées, donnée absente dite, FR et AR accessibles", async ({ page }) => {
+  await page.goto("/fr/compagnies/1/");
+  const box = page.getByTestId("understand");
+  await expect(box).toContainText("Comprendre ASTREE en 5 phrases");
+  await expect(box.locator("ol > li")).toHaveCount(5);
+  await expect(box.getByRole("link", { name: /page \d+/ })).toHaveCount(5);
+  await axe(page);
+  // réassureur : pas de branche dans l'annexe FTUSA, la page le dit
+  await page.goto("/fr/compagnies/3/");
+  await expect(page.getByTestId("understand-size")).toContainText("réassureur");
+  await expect(page.getByTestId("understand-mix")).toContainText("Non disponible");
+  await page.goto("/ar/compagnies/1/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByTestId("understand")).toContainText("فهم ASTREE في 5 جمل");
+  await axe(page);
+});
+
 test("référencement : adresses FR/AR, image par rubrique, plan du site et jeu de données schema.org", async ({ page, request }) => {
   await page.goto("/ar/sante/");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/ar\/sante\/$/);
