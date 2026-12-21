@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { KnowledgeGraph } from "@/components/knowledge-graph";
 import { PageTitle } from "@/components/page-title";
 import { getBenchmark, getChanges, getCompanies, getMarket, getNews, getReglementation } from "@/lib/data";
@@ -8,7 +9,8 @@ import { fill } from "@/lib/i18n-plus";
 import { buildGraph } from "@/lib/knowledge-graph";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getGrapheDict((await params).locale).title };
+  const { locale } = await params;
+  return sectionMeta(locale, "graph", getGrapheDict(locale).title);
 }
 
 /** Le graphe ne dépend pas de la langue : calculé une fois pour les deux pages. */

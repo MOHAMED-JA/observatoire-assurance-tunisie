@@ -12,7 +12,7 @@ import { fmtDate, fmtNumber, toNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getFicheDict } from "@/lib/i18n-fiche";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
-import { SITE_URL } from "@/lib/seo";
+import {SITE_URL, sectionMeta } from "@/lib/seo";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /** PDF produits par scripts/company-sheets.mjs pendant la publication (absents en développement). */
@@ -29,7 +29,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; id: string }> }): Promise<Metadata> {
   const { locale, id } = await params;
   const c = getCompany(Number(id));
-  return { title: c ? fill(getFicheDict(locale).title, { nom: c.nom }) : "" };
+  if (!c) return {};
+  const title = fill(getFicheDict(locale).title, { nom: c.nom });
+  return sectionMeta(locale, "companies", title, fill(getDict(locale).companiesPage.shareDescription, { nom: c.nom }), `${c.id}/fiche/`);
 }
 
 const pdfName = (id: number, locale: Locale) => `fiche-${id}-${locale}.pdf`;

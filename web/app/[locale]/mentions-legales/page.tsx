@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { PageTitle } from "@/components/page-title";
 import { Prose } from "@/components/prose";
 import type { Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getDict((await params).locale).legal.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "legal", getDict(locale).legal.title);
 }
 
 function Fr() {

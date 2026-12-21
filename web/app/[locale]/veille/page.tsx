@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { CmfDocsExplorer } from "@/components/cmf-docs-explorer";
 import { EtatsPanel } from "@/components/etats-panel";
 import { NewsExplorer } from "@/components/news-explorer";
@@ -12,7 +13,8 @@ import { SECTOR_SOURCES } from "@/lib/news";
 import { getDict } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getDict((await params).locale).news.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "news", getDict(locale).news.title);
 }
 
 export default async function NewsPage({ params }: { params: Promise<{ locale: Locale }> }) {

@@ -3,13 +3,14 @@ import { PageTitle } from "@/components/page-title";
 import { PinsBoard } from "@/components/pins-board";
 import { MULTIPLES } from "@/lib/analysis";
 import type { CompanySummary, ExportContext } from "@/lib/selection-export";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, sectionMeta } from "@/lib/seo";
 import { getAnalysis, getCompanies, getMarket } from "@/lib/data";
 import { toNumber, type Locale } from "@/lib/format";
 import { getPinsDict } from "@/lib/i18n-pins";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getPinsDict((await params).locale).title };
+  const { locale } = await params;
+  return sectionMeta(locale, "pins", getPinsDict(locale).title);
 }
 
 /** Ratios repris dans l'export PowerPoint / Excel : les mêmes que la fiche d'une page. */

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Clapperboard, Download, FileText } from "lucide-react";
@@ -22,7 +23,8 @@ function videos(): VideoMeta[] {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getVideoDict((await params).locale).title };
+  const { locale } = await params;
+  return sectionMeta(locale, "video", getVideoDict(locale).title);
 }
 
 export default async function VideoPage({ params }: { params: Promise<{ locale: Locale }> }) {

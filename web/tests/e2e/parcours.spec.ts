@@ -268,7 +268,7 @@ test("analyse financière : ratios d'une société, document source et agrégats
     .toHaveText(liq ? `${nf(Number(liq) * 100, 1)} %` : "non disponible");
   await expect(page.getByTestId("ratio-part_disp")).toContainText("Quelle part du bilan est en banque et en caisse");
   // aperçu des liens partagés (LinkedIn) : image et adresse absolues
-  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/.+\/og-v2\.png$/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/.+\/og\/analysis-fr\.jpg$/);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", /\/fr\/analyse\/$/);
   await expect(page.getByTestId("analysis-market")).toBeVisible();
   await expect(page.getByTestId("analysis-history-title")).toContainText("Rentabilité des capitaux propres");
@@ -2276,4 +2276,23 @@ test("branche santé : chiffres FTUSA, CGA et CMF sourcés, FR et AR accessibles
   await expect(page.getByRole("heading", { level: 1 })).toContainText("الصحة");
   await axe(page);
   expect(errors.filter((e) => !/gc\.zgo\.at|goatcounter|ERR_/i.test(e))).toEqual([]);
+});
+
+test("référencement : adresses FR/AR, image par rubrique, plan du site et jeu de données schema.org", async ({ page, request }) => {
+  await page.goto("/ar/sante/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/ar\/sante\/$/);
+  await expect(page.locator('link[rel="alternate"][hreflang="fr"]')).toHaveAttribute("href", /\/fr\/sante\/$/);
+  await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute("href", /\/fr\/sante\/$/);
+  const og = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(og).toMatch(/\/og\/health-ar\.jpg$/);
+  expect((await request.get(`/og/health-ar.jpg`)).status()).toBe(200);
+  const sm = await (await request.get("/sitemap.xml")).text();
+  expect(sm).toContain("/fr/sante/</loc>");
+  expect(sm).toContain('hreflang="ar"');
+  await page.goto("/fr/");
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent() ?? "[]") as Record<string, unknown>[];
+  const ds = ld.find((x) => x["@type"] === "Dataset")!;
+  expect(ds.isAccessibleForFree).toBe(true);
+  expect((ds.distribution as { contentUrl: string }[]).length).toBeGreaterThan(10);
+  expect(ld.find((x) => x["@type"] === "WebSite")).toBeTruthy();
 });

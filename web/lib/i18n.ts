@@ -103,6 +103,7 @@ const fr = {
   },
   companiesPage: {
     title: "Compagnies d'assurance",
+    shareDescription: "{nom} : primes, parts de marché, états financiers, ratios et publications, chaque chiffre relié à son document officiel (CGA, CMF, FTUSA).",
     intro: "Référentiel des entreprises d'assurance et de réassurance résidentes (CGA), complété par les sociétés qui publient des indicateurs trimestriels au CMF.",
     type: "Spécialité",
     listed: "Cotée en Bourse",
@@ -578,6 +579,7 @@ const ar: Dict = {
   },
   companiesPage: {
     title: "شركات التأمين",
+    shareDescription: "{nom}: الأقساط والحصص في السوق والقوائم المالية والنسب والمنشورات، وكل رقم مرتبط بوثيقته الرسمية.",
     intro: "مرجع مؤسسات التأمين وإعادة التأمين المقيمة (الهيئة العامة للتأمين)، مع الشركات التي تنشر مؤشرات ثلاثية لدى هيئة السوق المالية.",
     type: "الاختصاص",
     listed: "مدرجة في البورصة",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CompanyLogo } from "@/components/company-logo";
 import { DataTable, type Cell } from "@/components/data-table";
@@ -10,7 +11,8 @@ import { fmtDate, fmtNumber, fmtPeriod, toNumber, type Locale } from "@/lib/form
 import { getDict, t } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getDict((await params).locale).companiesPage.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "companies", getDict(locale).companiesPage.title);
 }
 
 export default async function CompaniesPage({ params }: { params: Promise<{ locale: Locale }> }) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { BookOpen, Keyboard } from "lucide-react";
 import { PageTitle } from "@/components/page-title";
@@ -13,7 +14,8 @@ import { buildSlides } from "@/lib/slides";
 import { storyFacts } from "@/lib/story";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getLot4Dict((await params).locale).deck.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "presentation", getLot4Dict(locale).deck.title);
 }
 
 export default async function PresentationPage({ params }: { params: Promise<{ locale: Locale }> }) {

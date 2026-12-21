@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Presentation as PresentationIcon } from "lucide-react";
 import { PageTitle } from "@/components/page-title";
@@ -19,7 +20,8 @@ function facts() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const f = facts();
-  return { title: fill(getLot4Dict((await params).locale).story.title, { y: f?.annee ?? "" }) };
+  const { locale } = await params;
+  return sectionMeta(locale, "story", fill(getLot4Dict(locale).story.title, { y: f?.annee ?? "" }));
 }
 
 export default async function StoryPage({ params }: { params: Promise<{ locale: Locale }> }) {

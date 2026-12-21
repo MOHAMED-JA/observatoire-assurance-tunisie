@@ -10,12 +10,12 @@ import { getDict } from "@/lib/i18n";
 import { getLfDict } from "@/lib/i18n-lf";
 import { getPlusDict } from "@/lib/i18n-plus";
 import { PATHS } from "@/lib/nav";
-import { shareMeta } from "@/lib/seo";
+import { sectionMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const locale = (await params).locale;
   const d = getDict(locale);
-  return { title: d.regulation.title, ...shareMeta(locale, `${d.regulation.title} · ${d.site}`, d.regulation.shareDescription, "reglementation/", d.site) };
+  return sectionMeta(locale, "regulation", d.regulation.title, d.regulation.shareDescription);
 }
 
 export default async function RegulationPage({ params }: { params: Promise<{ locale: Locale }> }) {

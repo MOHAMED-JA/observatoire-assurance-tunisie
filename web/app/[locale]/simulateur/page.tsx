@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { PageTitle } from "@/components/page-title";
 import { ScenarioSimulator } from "@/components/scenario-simulator";
 import { getAnalysis, getMarket, getRates } from "@/lib/data";
@@ -7,7 +8,8 @@ import { getLot2Dict } from "@/lib/i18n-lot2";
 import { meanGrowth, type SimBase, type SimHyp } from "@/lib/simulator";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getLot2Dict((await params).locale).sim.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "simulator", getLot2Dict(locale).sim.title);
 }
 
 /** Dernier exercice où primes, sinistres, frais, produits des placements et rendement agrégés sont publiés. */

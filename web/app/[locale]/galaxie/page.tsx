@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { MarketGalaxy } from "@/components/market-galaxy";
 import { PageTitle } from "@/components/page-title";
 import { getCompanies, getMarket } from "@/lib/data";
@@ -9,7 +10,8 @@ import { getGalaxyDict } from "@/lib/i18n-galaxie";
 import { fill } from "@/lib/i18n-plus";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getGalaxyDict((await params).locale).title };
+  const { locale } = await params;
+  return sectionMeta(locale, "galaxy", getGalaxyDict(locale).title);
 }
 
 export default async function GalaxyPage({ params }: { params: Promise<{ locale: Locale }> }) {

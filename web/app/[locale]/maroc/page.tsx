@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { CircleCheck, Ruler, TriangleAlert } from "lucide-react";
 import { Chart } from "@/components/chart";
 import { ChartTable } from "@/components/data-table";
@@ -17,7 +18,8 @@ import { compareAlgerie, compareFinance, compareMaroc, compareSinistres, DZ_BRAN
 import type { Sector } from "@/lib/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getMarocDict((await params).locale).title };
+  const { locale } = await params;
+  return sectionMeta(locale, "morocco", getMarocDict(locale).title);
 }
 
 function Sources({ locale, sector, maroc, code }: { locale: Locale; sector?: Sector; maroc: Maroc; code: string }) {

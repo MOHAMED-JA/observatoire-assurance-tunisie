@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { PageTitle } from "@/components/page-title";
 import { TimeMachine } from "@/components/time-machine";
 import { getCompanies, getMarket, getReglementation } from "@/lib/data";
@@ -10,7 +11,8 @@ import { getTempsDict } from "@/lib/i18n-temps";
 import { buildSeries, leaders, yearSpan } from "@/lib/time-machine";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getTempsDict((await params).locale).title };
+  const { locale } = await params;
+  return sectionMeta(locale, "time", getTempsDict(locale).title);
 }
 
 export default async function TimeMachinePage({ params }: { params: Promise<{ locale: Locale }> }) {

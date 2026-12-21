@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { ArMarket, type ArYear } from "@/components/ar-market";
 import { PageTitle } from "@/components/page-title";
 import { arBars, arYears } from "@/lib/ar-data";
@@ -9,7 +10,8 @@ import { getDict } from "@/lib/i18n";
 import { getRaDict } from "@/lib/i18n-ra";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getRaDict((await params).locale).title };
+  const { locale } = await params;
+  return sectionMeta(locale, "ar3d", getRaDict(locale).title);
 }
 
 export default async function RealiteAugmenteePage({ params }: { params: Promise<{ locale: Locale }> }) {

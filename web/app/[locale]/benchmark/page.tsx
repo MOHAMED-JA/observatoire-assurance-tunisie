@@ -6,12 +6,12 @@ import { getBenchmark, getSources } from "@/lib/data";
 import type { Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getBenchDict } from "@/lib/i18n-benchmark";
-import { shareMeta } from "@/lib/seo";
+import { sectionMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const locale = (await params).locale;
   const t = getBenchDict(locale);
-  return { title: t.title, ...shareMeta(locale, `${t.title} · ${getDict(locale).site}`, t.intro, "benchmark/", getDict(locale).site) };
+  return sectionMeta(locale, "benchmark", t.title, t.intro);
 }
 
 export default async function BenchmarkPage({ params }: { params: Promise<{ locale: Locale }> }) {

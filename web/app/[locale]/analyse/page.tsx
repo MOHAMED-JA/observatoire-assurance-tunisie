@@ -6,12 +6,12 @@ import { getActivity, getAnalysis, getCompanies, getSources } from "@/lib/data";
 import { cessionRates } from "@/lib/analysis-tools";
 import type { Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
-import { shareMeta } from "@/lib/seo";
+import { sectionMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const locale = (await params).locale;
   const d = getDict(locale);
-  return { title: d.analysis.title, ...shareMeta(locale, `${d.analysis.title} · ${d.site}`, d.analysis.shareDescription, "analyse/", d.site) };
+  return sectionMeta(locale, "analysis", d.analysis.title, d.analysis.shareDescription);
 }
 
 export default async function AnalysisPage({ params }: { params: Promise<{ locale: Locale }> }) {

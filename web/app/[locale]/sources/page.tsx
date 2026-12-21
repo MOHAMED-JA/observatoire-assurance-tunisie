@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { ExternalLink } from "lucide-react";
 import { StatusPill } from "@/components/freshness";
 import { PageTitle } from "@/components/page-title";
@@ -10,7 +11,8 @@ import { getDict } from "@/lib/i18n";
 import type { SourceStatus } from "@/lib/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getDict((await params).locale).sourcesPage.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "sources", getDict(locale).sourcesPage.title);
 }
 
 const RUN_COLOR: Record<string, string> = { succes: "bg-good", rien_de_neuf: "bg-good/50", partiel: "bg-serious", echec: "bg-critical" };

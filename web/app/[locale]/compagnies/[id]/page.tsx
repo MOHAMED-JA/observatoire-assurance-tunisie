@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, FileText, Globe } from "lucide-react";
@@ -23,8 +24,11 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; id: string }> }): Promise<Metadata> {
-  const { id } = await params;
-  return { title: getCompany(Number(id))?.nom ?? "" };
+  const { locale, id } = await params;
+  const c = getCompany(Number(id));
+  if (!c) return {};
+  const d = getDict(locale);
+  return sectionMeta(locale, "companies", c.nom, t(d.companiesPage.shareDescription, { nom: c.nom }), `${c.id}/`);
 }
 
 export default async function CompanyPage({ params }: { params: Promise<{ locale: Locale; id: string }> }) {

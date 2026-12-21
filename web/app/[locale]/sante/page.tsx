@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Chart } from "@/components/chart";
 import { ChartTable } from "@/components/data-table";
@@ -14,7 +15,8 @@ import { fill } from "@/lib/i18n-plus";
 import { getSanteDict } from "@/lib/i18n-sante";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getSanteDict((await params).locale).title };
+  const { locale } = await params;
+  return sectionMeta(locale, "health", getSanteDict(locale).title);
 }
 
 const pct = (v: number | null) => (v === null ? null : v * 100);

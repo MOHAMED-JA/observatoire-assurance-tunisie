@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { PageTitle } from "@/components/page-title";
 import { SemanticSearch, type SemDocInfo } from "@/components/semantic-search";
@@ -10,7 +11,8 @@ import { PATHS } from "@/lib/nav";
 import { docTitle } from "@/lib/reglementation";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getPlusDict((await params).locale).semantic.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "search", getPlusDict(locale).semantic.title);
 }
 
 export default async function SemanticPage({ params }: { params: Promise<{ locale: Locale }> }) {

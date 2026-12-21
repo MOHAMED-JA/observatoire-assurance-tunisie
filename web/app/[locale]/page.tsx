@@ -11,13 +11,15 @@ import { LogoRail, type RailCompany } from "@/components/logo-rail";
 import { MarketMap } from "@/components/market-map";
 import { SourceNote, sourceLabel } from "@/components/source-note";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { getActivity, getCompanies, getMarket, getNews, getRates } from "@/lib/data";
+import { getActivity, getCompanies, getMarket, getMeta, getNews, getRates } from "@/lib/data";
 import { fmtDate, fmtNumber, fmtPeriod, newsYear, pctChange, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { ORG_LOGOS, latestNews, orgOf } from "@/lib/news";
 import type { NewsItem } from "@/lib/types";
 import { companiesAt, currentQuarter, marketSeries } from "@/lib/series";
 import { shareMeta } from "@/lib/seo";
+import { datasetLd, ldJson, websiteLd } from "@/lib/jsonld";
+import { LINKEDIN } from "@/components/author-credit";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -67,8 +69,10 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
     .map((c) => ({ id: c.id, nom: c.nom, cle: c.cle, logo: c.logo ?? null, site_web: c.site_web ?? null,
       part: share.has(c.id) ? fmtNumber(share.get(c.id) ?? null, locale, 1) : null }));
 
+  const author = { name: "Mohamed Aziz Jaouadi", url: LINKEDIN };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([websiteLd(locale, author), datasetLd(locale, getMeta(), market, author)]) }} />
       {/* Bande d'accueil bleu nuit, pleine largeur */}
       <section className="relative -mt-6 mb-10 mx-[calc(50%-50vw)] overflow-hidden bg-night text-night-ink" aria-labelledby="hero-title">
         <div className="grid-lines absolute inset-0" aria-hidden />

@@ -114,6 +114,10 @@ Elle est gérée automatiquement (un rapport CMF du trimestre N corrige souvent 
 précédent). Les documents sont traités dans l'ordre de publication, et une valeur tirée d'un document plus ancien
 ne remplace jamais la valeur courante. L'ancienne ligne reste dans la base (`est_courante=0`, `remplace_par`) et la modification est consignée dans `audit_log`. Aucune suppression n'est possible : des déclencheurs SQL l'interdisent.
 
+## Référencement (Google)
+- Le plan du site est publié à `https://mohamed-ja.github.io/observatoire-assurance-tunisie/sitemap.xml`. Un site de projet GitHub Pages n'a pas de `robots.txt` lu par les moteurs : pour accélérer l'indexation, déclarer ce plan dans Google Search Console (gratuit, compte Google du propriétaire, propriété « préfixe d'URL » vérifiée par une balise `google-site-verification` à ajouter au gabarit).
+- Images d'aperçu des rubriques : `cd web && node scripts/og-images.mjs` (Chromium de Playwright), puis valider.
+
 ## Points d'attention
 
 - GitHub suspend les workflows planifiés après 60 jours sans activité dans le dépôt. Les commits quotidiens de données l'évitent.

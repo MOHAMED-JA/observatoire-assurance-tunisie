@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { FanExplorer, type FanSeries } from "@/components/fan-explorer";
 import { PageTitle } from "@/components/page-title";
 import { getMarket } from "@/lib/data";
@@ -9,7 +10,8 @@ import { fill } from "@/lib/i18n-plus";
 import { getProjectionsDict, type FanSeriesId } from "@/lib/i18n-projections";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getProjectionsDict((await params).locale).title };
+  const { locale } = await params;
+  return sectionMeta(locale, "fan", getProjectionsDict(locale).title);
 }
 
 const H = 5;

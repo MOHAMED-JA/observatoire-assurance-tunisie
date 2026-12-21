@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { PageTitle } from "@/components/page-title";
 import { SqlConsole } from "@/components/sql-console";
 import type { Locale } from "@/lib/format";
 import { getLot2Dict } from "@/lib/i18n-lot2";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getLot2Dict((await params).locale).sql.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "sql", getLot2Dict(locale).sql.title);
 }
 
 export default async function SqlPage({ params }: { params: Promise<{ locale: Locale }> }) {

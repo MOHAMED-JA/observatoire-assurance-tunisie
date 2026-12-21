@@ -9,12 +9,12 @@ import type { Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { getLfDict } from "@/lib/i18n-lf";
 import { PATHS } from "@/lib/nav";
-import { shareMeta } from "@/lib/seo";
+import { sectionMeta } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const locale = (await params).locale;
   const L = getLfDict(locale);
-  return { title: L.title, ...shareMeta(locale, `${L.title} · ${getDict(locale).site}`, L.shareDescription, `${PATHS.regulation}lois-de-finances/`, getDict(locale).site) };
+  return sectionMeta(locale, "regulation", L.title, L.shareDescription, "lois-de-finances/");
 }
 
 export default async function LoisFinancesPage({ params }: { params: Promise<{ locale: Locale }> }) {

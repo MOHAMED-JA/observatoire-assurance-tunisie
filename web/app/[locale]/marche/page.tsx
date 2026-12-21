@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { MarketExplorer } from "@/components/market-explorer";
 import { CompanyProfiles } from "@/components/company-profiles";
 import { SectorBranchesView } from "@/components/sector-branches";
@@ -12,7 +13,8 @@ import type { Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getDict((await params).locale).market.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "market", getDict(locale).market.title);
 }
 
 export default async function MarketPage({ params }: { params: Promise<{ locale: Locale }> }) {

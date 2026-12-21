@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ExternalLink, Info } from "lucide-react";
 import { CompanyLogo } from "@/components/company-logo";
@@ -13,7 +14,8 @@ import { getDict, t } from "@/lib/i18n";
 import type { StockSheet } from "@/lib/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getDict((await params).locale).stock.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "stock", getDict(locale).stock.title);
 }
 
 const FIGURES = ["primes_emises", "resultat_technique", "resultat_net", "capitaux_propres", "dividende_action"];

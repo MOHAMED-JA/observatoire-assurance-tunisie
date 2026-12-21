@@ -4,17 +4,20 @@ import { ExternalLink } from "lucide-react";
 import { PageTitle } from "@/components/page-title";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { TBody, TD, TH, THead, TR, Table } from "@/components/ui/table";
-import { rawData } from "@/lib/data";
+import { getMarket, getMeta, rawData } from "@/lib/data";
+import { datasetLd, ldJson } from "@/lib/jsonld";
+import { LINKEDIN } from "@/components/author-credit";
 import { fmtNumber, type Locale } from "@/lib/format";
 import { getPlusDict } from "@/lib/i18n-plus";
 import { PATHS } from "@/lib/nav";
 import { OPEN_FILES } from "@/lib/open-data";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, sectionMeta } from "@/lib/seo";
 
 const REPO_DATA = "https://github.com/MOHAMED-JA/observatoire-assurance-tunisie/tree/main/data/public";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getPlusDict((await params).locale).openData.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "api", getPlusDict(locale).openData.title);
 }
 
 export default async function OpenDataPage({ params }: { params: Promise<{ locale: Locale }> }) {
@@ -29,6 +32,7 @@ export default async function OpenDataPage({ params }: { params: Promise<{ local
   ];
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(datasetLd(locale, getMeta(), getMarket(), { name: "Mohamed Aziz Jaouadi", url: LINKEDIN })) }} />
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
       <div className="space-y-6">
         <Card>

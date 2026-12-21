@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { PageTitle } from "@/components/page-title";
 import { RatesExplorer } from "@/components/rates-explorer";
 import { getRates } from "@/lib/data";
@@ -6,7 +7,8 @@ import type { Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getDict((await params).locale).rates.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "rates", getDict(locale).rates.title);
 }
 
 export default async function RatesPage({ params }: { params: Promise<{ locale: Locale }> }) {

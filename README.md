@@ -61,6 +61,7 @@ navigateur du visiteur.
 - **Accessibilité** (menu Apparence) : **contraste élevé** (encres plus foncées, bordures nettes, liens soulignés,
   focus épais ; les graphiques suivent) et **texte simplifié** (lettres plus grandes, espacement plus large, encadré
   « En clair » qui explique chaque page principale en mots simples, en français et en arabe). Réglages gardés sur l'appareil.
+- **Référencement** : chaque page déclare son adresse canonique et sa version dans l'autre langue (hreflang FR/AR), une description et une image d'aperçu propre à sa rubrique (`public/og/<rubrique>-<langue>.jpg`, 1200 × 630, sans chiffres ; à régénérer avec `node scripts/og-images.mjs` quand une rubrique est ajoutée ou renommée). Plan du site `/sitemap.xml` (toutes les pages, sociétés et textes réglementaires, FR et AR) ; données structurées schema.org (`WebSite` et `Dataset` avec les fichiers de `/donnees/`) sur l'accueil et la page « Données ouvertes », pour Google et Google Dataset Search.
 - **Partage et export** : bouton « Partager cette vue » (l'adresse garde la société, l'exercice et l'onglet),
   export **PNG** de chaque graphique (titre, légende et source inclus), CSV et Excel des tableaux.
 - **Application installable** (PWA) : ajout à l'écran d'accueil, pages déjà consultées lisibles hors connexion.

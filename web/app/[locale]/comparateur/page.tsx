@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { Comparator, type CompareData } from "@/components/comparator";
 import { PageTitle } from "@/components/page-title";
 import { getActivity, getCompanies, getMarket } from "@/lib/data";
@@ -7,7 +8,8 @@ import { getDict } from "@/lib/i18n";
 import { CMF_BASES } from "@/lib/series";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getDict((await params).locale).compare.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "compare", getDict(locale).compare.title);
 }
 
 export default async function ComparePage({ params }: { params: Promise<{ locale: Locale }> }) {

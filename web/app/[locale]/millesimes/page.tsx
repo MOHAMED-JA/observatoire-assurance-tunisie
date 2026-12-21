@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { MillesimesExplorer } from "@/components/millesimes";
 import { PageTitle } from "@/components/page-title";
 import { companyName } from "@/lib/company-name";
@@ -7,7 +8,8 @@ import type { Locale } from "@/lib/format";
 import { getMillesimesDict } from "@/lib/i18n-millesimes";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getMillesimesDict((await params).locale).title };
+  const { locale } = await params;
+  return sectionMeta(locale, "vintage", getMillesimesDict(locale).title);
 }
 
 export default async function MillesimesPage({ params }: { params: Promise<{ locale: Locale }> }) {

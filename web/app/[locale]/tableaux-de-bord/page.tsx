@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { Dashboards, type DashData } from "@/components/dashboards";
 import { PageTitle } from "@/components/page-title";
 import { getActivity, getAnalysis, getCompanies, getPublications } from "@/lib/data";
@@ -62,7 +63,8 @@ function dashData(): DashData {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getPlusDict((await params).locale).dash.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "dashboards", getPlusDict(locale).dash.title);
 }
 
 export default async function DashboardsPage({ params }: { params: Promise<{ locale: Locale }> }) {

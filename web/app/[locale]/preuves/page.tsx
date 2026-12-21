@@ -6,12 +6,13 @@ import { TBody, TD, TH, THead, TR, Table } from "@/components/ui/table";
 import { rawData } from "@/lib/data";
 import { fmtDateTime, fmtNumber, type Locale } from "@/lib/format";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, sectionMeta } from "@/lib/seo";
 
 interface Manifest { genere_le: string; fichiers: { nom: string; octets: number; sha256: string }[] }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getPlusDict((await params).locale).proofs.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "proofs", getPlusDict(locale).proofs.title);
 }
 
 export default async function ProofsPage({ params }: { params: Promise<{ locale: Locale }> }) {

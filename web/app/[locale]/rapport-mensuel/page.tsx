@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { FileText } from "lucide-react";
@@ -16,7 +17,8 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const ARCHIVE_DIR = join(process.cwd(), "public", "rapports-mensuels");
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getLot2Dict((await params).locale).report.title };
+  const { locale } = await params;
+  return sectionMeta(locale, "report", getLot2Dict(locale).report.title);
 }
 
 /** Rapports PDF archivés (produits le 1er de chaque mois par le workflow « Rapport mensuel »), du plus récent au plus ancien. */

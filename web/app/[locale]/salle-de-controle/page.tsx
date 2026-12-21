@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { ControlRoom } from "@/components/control-room";
 import { PageTitle } from "@/components/page-title";
 import { getChanges, getCompanies, getMarket, getMeta, getNews, getRates } from "@/lib/data";
@@ -8,7 +9,8 @@ import { getPlusDict } from "@/lib/i18n-plus";
 import { getSalleDict } from "@/lib/i18n-salle";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getSalleDict((await params).locale).title };
+  const { locale } = await params;
+  return sectionMeta(locale, "control", getSalleDict(locale).title);
 }
 
 /** Indicateurs de l'écran : marché (CGA), secteur (FTUSA), taux et change (BCT, INS). Seules les valeurs publiées. */

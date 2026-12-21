@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import { Exercices, Glossaire, type Exemple } from "@/components/apprendre";
 import { PageTitle } from "@/components/page-title";
 import { GLOSSAIRE, poolExercices } from "@/lib/apprendre";
@@ -11,7 +12,8 @@ import { PATHS } from "@/lib/nav";
 import type { SectorValue } from "@/lib/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  return { title: getApprendreDict((await params).locale).title };
+  const { locale } = await params;
+  return sectionMeta(locale, "learn", getApprendreDict(locale).title);
 }
 
 const last = (xs: SectorValue[]) => [...xs].sort((a, b) => b.annee - a.annee)[0];

@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
+import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, FileText, Pin } from "lucide-react";
@@ -48,7 +49,9 @@ function findDoc(slug: string): RegDocument | undefined {
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
   const doc = findDoc(slug);
-  return { title: doc ? docTitle(doc, locale) : "" };
+  if (!doc) return {};
+  const title = docTitle(doc, locale);
+  return sectionMeta(locale, "regulation", title, `${title}. ${getDict(locale).regulation.shareDescription}`, `${slug}/`);
 }
 
 function versionText(v: RegVersion, locale: Locale): string {

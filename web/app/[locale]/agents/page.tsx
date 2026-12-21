@@ -5,13 +5,13 @@ import { Card } from "@/components/ui/card";
 import { getAgents, getCompanies } from "@/lib/data";
 import type { Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
-import { shareMeta } from "@/lib/seo";
+import { sectionMeta } from "@/lib/seo";
 import type { Agents } from "@/lib/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const locale = (await params).locale;
   const d = getDict(locale);
-  return { title: d.agents.title, ...shareMeta(locale, `${d.agents.title} · ${d.site}`, d.agents.shareDescription, "agents/", d.site) };
+  return sectionMeta(locale, "agents", d.agents.title, d.agents.shareDescription);
 }
 
 export default async function AgentsPage({ params }: { params: Promise<{ locale: Locale }> }) {
