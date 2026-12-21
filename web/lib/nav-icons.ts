@@ -1,7 +1,7 @@
 import {
   ArrowLeftRight, Bell, Box, Clapperboard, BookOpen, Braces, Building2, ChartCandlestick, ChartLine, ChartPie, ChartSpline, Database, FileText,
   FlaskConical, Gauge, Globe2, HeartPulse, Hourglass, GraduationCap, History, House, Library, MapPin, MessageCircle, MonitorPlay, Network, Newspaper, Orbit, Percent, Pin,
-  Presentation, Scale, ScrollText, Search, ShieldCheck, SlidersHorizontal, Target, Telescope, type LucideIcon,
+  Presentation, Quote, Scale, ScrollText, Search, ShieldCheck, SlidersHorizontal, Target, Telescope, type LucideIcon,
 } from "lucide-react";
 import type { NavKey } from "./nav";
 
@@ -9,5 +9,5 @@ import type { NavKey } from "./nav";
 export const NAV_ICONS: Record<NavKey, LucideIcon> = {
   home: House, market: ChartPie, companies: Building2, compare: ArrowLeftRight, analysis: ChartLine, benchmark: Target, dashboards: Gauge, pins: Pin,
   agents: MapPin, regulation: Scale, news: Newspaper, updates: Bell, assistant: MessageCircle, builder: ChartSpline, sql: Database, simulator: SlidersHorizontal, fan: Telescope, report: FileText, video: Clapperboard, presentation: Presentation, control: MonitorPlay, story: BookOpen, galaxy: Orbit, time: Hourglass, graph: Network, ar3d: Box, learn: GraduationCap, vintage: History, morocco: Globe2, health: HeartPulse, stock: ChartCandlestick, rates: Percent,
-  search: Search, api: Braces, proofs: ShieldCheck, method: FlaskConical, sources: Library, legal: ScrollText,
+  search: Search, api: Braces, cite: Quote, proofs: ShieldCheck, method: FlaskConical, sources: Library, legal: ScrollText,
 };

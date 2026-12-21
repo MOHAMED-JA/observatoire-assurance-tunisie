@@ -1,0 +1,19 @@
+# Citation de l'observatoire (GitHub affiche « Cite this repository » à partir de ce fichier).
+# Les données, graphiques et textes sont sous licence CC BY 4.0 ; voir la page « Citer l'observatoire ».
+cff-version: 1.2.0
+message: "Si vous réutilisez ces données, citez l'observatoire et la source d'origine indiquée sous chaque valeur."
+type: dataset
+title: "Observatoire Assurance Tunisie : données du secteur de l'assurance"
+authors:
+  - family-names: Jaouadi
+    given-names: Mohamed Aziz
+url: "https://mohamed-ja.github.io/observatoire-assurance-tunisie/fr/citer/"
+repository-code: "https://github.com/MOHAMED-JA/observatoire-assurance-tunisie"
+license: CC-BY-4.0
+keywords:
+  - assurance
+  - Tunisie
+  - données ouvertes
+  - primes
+  - parts de marché
+  - états financiers

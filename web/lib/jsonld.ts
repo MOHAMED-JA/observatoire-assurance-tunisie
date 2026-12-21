@@ -1,7 +1,8 @@
 // Données structurées schema.org (JSON-LD) : le site et son jeu de données ouvert, pour Google et Google Dataset
-// Search. Rien n'y est ajouté qui ne figure pas déjà sur le site : pas de licence formelle tant qu'aucune n'est
-// publiée (les conditions de réutilisation sont celles de la page « Données ouvertes »).
+// Search. Rien n'y est ajouté qui ne figure pas déjà sur le site : la licence est celle de la page « Citer
+// l'observatoire » (CC BY 4.0), les conditions d'usage celles de la page « Données ouvertes ».
 import type { Locale } from "./format";
+import { LICENCE } from "./citation";
 import { getDict } from "./i18n";
 import { OPEN_FILES } from "./open-data";
 import { PATHS } from "./nav";
@@ -30,7 +31,7 @@ export function websiteLd(locale: Locale, author: { name: string; url: string })
   const d = getDict(locale);
   return {
     "@context": "https://schema.org", "@type": "WebSite", name: d.site, url: `${SITE_URL}/${locale}/`,
-    description: d.tagline, inLanguage: locale, author: { "@type": "Person", ...author },
+    description: d.tagline, inLanguage: locale, license: LICENCE.url, author: { "@type": "Person", ...author },
   };
 }
 
@@ -47,7 +48,7 @@ export function datasetLd(locale: Locale, meta: Meta, market: Market, author: { 
     keywords: locale === "ar"
       ? ["التأمين", "تونس", "الأقساط", "الحصص في السوق", "القوائم المالية", "إعادة التأمين"]
       : ["assurance", "Tunisie", "primes", "parts de marché", "états financiers", "ratios", "sinistres", "réassurance"],
-    inLanguage: ["fr", "ar"], isAccessibleForFree: true,
+    inLanguage: ["fr", "ar"], isAccessibleForFree: true, license: LICENCE.url,
     creator: { "@type": "Person", ...author },
     isBasedOn: SOURCES.map((s) => ({ "@type": "Organization", ...s })),
     spatialCoverage: { "@type": "Place", name: "Tunisie", address: { "@type": "PostalAddress", addressCountry: "TN" } },

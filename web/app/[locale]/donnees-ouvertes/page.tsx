@@ -8,6 +8,7 @@ import { getMarket, getMeta, rawData } from "@/lib/data";
 import { datasetLd, ldJson } from "@/lib/jsonld";
 import { LINKEDIN } from "@/components/author-credit";
 import { fmtNumber, type Locale } from "@/lib/format";
+import { getDict } from "@/lib/i18n";
 import { getPlusDict } from "@/lib/i18n-plus";
 import { PATHS } from "@/lib/nav";
 import { OPEN_FILES } from "@/lib/open-data";
@@ -40,6 +41,7 @@ export default async function OpenDataPage({ params }: { params: Promise<{ local
           <ul className="mt-3 space-y-1.5 text-sm">
             <li><a href={`${base}openapi.json`} className="inline-flex items-center gap-1 text-accent hover:underline" data-testid="openapi-link">openapi.json<ExternalLink size={12} aria-hidden /></a> — {t.openapi}</li>
             <li><Link href={`/${locale}/${PATHS.sources}`} className="text-accent hover:underline">{t.status}</Link></li>
+            <li><Link href={`/${locale}/${PATHS.cite}`} className="text-accent hover:underline" data-testid="cite-page-link">{getDict(locale).nav.cite}</Link></li>
             <li><Link href={`/${locale}/${PATHS.proofs}`} className="text-accent hover:underline">{t.proofs}</Link></li>
             <li><a href={REPO_DATA} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-accent hover:underline">{t.history}<ExternalLink size={12} aria-hidden /></a></li>
           </ul>

@@ -32,7 +32,7 @@ function Fr() {
       </ul>
 
       <h2>Réutilisation</h2>
-      <p>Les tableaux peuvent être téléchargés (CSV, XLSX). En cas de réutilisation, citez la source d&apos;origine indiquée à côté de chaque valeur, ainsi que l&apos;observatoire. Les indicateurs marqués « calculé » sont produits par l&apos;observatoire selon les formules de la page Méthodologie.</p>
+      <p>Les données, graphiques et textes de l&apos;observatoire sont publiés sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> ; formats de citation et kit presse : page <a href="../citer/">Citer l&apos;observatoire</a>. Les tableaux peuvent être téléchargés (CSV, XLSX). En cas de réutilisation, citez la source d&apos;origine indiquée à côté de chaque valeur, ainsi que l&apos;observatoire. Les indicateurs marqués « calculé » sont produits par l&apos;observatoire selon les formules de la page Méthodologie.</p>
 
       <h2>Logos et marques</h2>
       <p>Les logos des sociétés d&apos;assurance sont repris de leurs sites officiels (adresse donnée par la CGA) ou, à défaut, du site de la FTUSA, et restent la propriété de leurs titulaires. Ils servent uniquement à identifier chaque société ; à défaut de logo vérifié, ses initiales sont affichées. Les logos du CGA et de la FTUSA, repris de leurs sites, accompagnent leurs propres publications.</p>
@@ -68,7 +68,7 @@ function Ar() {
       <p>شعارات شركات التأمين مأخوذة من مواقعها الرسمية (العنوان المذكور لدى الهيئة العامة للتأمين) أو، عند تعذّر ذلك، من موقع الجامعة التونسية لشركات التأمين، وتبقى ملكًا لأصحابها، ولا تُستعمل إلا للتعريف بكل شركة؛ وعند غياب شعار متحقَّق منه تُعرض الأحرف الأولى من اسمها.</p>
 
       <h2>إعادة الاستعمال</h2>
-      <p>يمكن تنزيل الجداول (CSV وXLSX). عند إعادة الاستعمال، يُرجى ذكر المصدر الأصلي المبيّن بجانب كل قيمة وذكر المرصد. المؤشرات الموسومة «محسوب» ينتجها المرصد وفق الصيغ المبيّنة في صفحة المنهجية.</p>
+      <p>تُنشر معطيات المرصد ورسومه ونصوصه بالرخصة <a href="https://creativecommons.org/licenses/by/4.0/deed.ar">CC BY 4.0</a>؛ صيغ الاستشهاد والملف الصحفي في صفحة <a href="../citer/">الاستشهاد بالمرصد</a>. يمكن تنزيل الجداول (CSV وXLSX). عند إعادة الاستعمال، يُرجى ذكر المصدر الأصلي المبيّن بجانب كل قيمة وذكر المرصد. المؤشرات الموسومة «محسوب» ينتجها المرصد وفق الصيغ المبيّنة في صفحة المنهجية.</p>
 
       <h2>الإبلاغ عن خطأ</h2>
       <p>تُستبعد الحالات الشاذة التي يتم رصدها آليًا ويُنبَّه الناشر إليها. إذا لاحظت خطأ، قارن بالوثيقة المصدر (الرابط تحت كل قيمة).</p>

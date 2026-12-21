@@ -327,7 +327,7 @@ const fr = {
     status: "État des collecteurs : dernière exécution, historique et messages",
     proofs: "Preuves : empreintes SHA-256 des fichiers et archives horodatées des documents sources",
     history: "Historique de chaque fichier (versions successives) : dossier data/public du dépôt GitHub",
-    terms: "Conditions : réutilisation libre ; citez la source d'origine (CGA, FTUSA, CMF, BCT, INS) et l'observatoire. Les fichiers changent au plus deux fois par jour : inutile de les interroger plus d'une fois par heure. Les indicateurs calculés par l'observatoire (parts, HHI, ratios, estimations) sont signalés comme tels dans chaque fichier.",
+    terms: "Conditions : licence CC BY 4.0 (page « Citer l'observatoire ») ; citez la source d'origine (CGA, FTUSA, CMF, BCT, INS) et l'observatoire. Les fichiers changent au plus deux fois par jour : inutile de les interroger plus d'une fois par heure. Les indicateurs calculés par l'observatoire (parts, HHI, ratios, estimations) sont signalés comme tels dans chaque fichier.",
   },
   proofs: {
     title: "Preuves et archives",
@@ -679,7 +679,7 @@ const ar: PlusDict = {
     status: "حالة أدوات الجمع: آخر تشغيل، السجل والرسائل",
     proofs: "الإثباتات: بصمات SHA-256 للملفات ونسخ مؤرخة من الوثائق المصدر",
     history: "سجل كل ملف (الإصدارات المتتالية): مجلد data/public في مستودع GitHub",
-    terms: "الشروط: إعادة استعمال حرة مع ذكر المصدر الأصلي (الهيئة العامة للتأمين، الجامعة، هيئة السوق المالية، البنك المركزي، المعهد الوطني للإحصاء) والمرصد. تتغير الملفات مرتين يوميًا على الأكثر: لا داعي لطلبها أكثر من مرة في الساعة. المؤشرات التي يحسبها المرصد مشار إليها في كل ملف.",
+    terms: "الشروط: رخصة CC BY 4.0 (صفحة «الاستشهاد بالمرصد») مع ذكر المصدر الأصلي (الهيئة العامة للتأمين، الجامعة، هيئة السوق المالية، البنك المركزي، المعهد الوطني للإحصاء) والمرصد. تتغير الملفات مرتين يوميًا على الأكثر: لا داعي لطلبها أكثر من مرة في الساعة. المؤشرات التي يحسبها المرصد مشار إليها في كل ملف.",
   },
   proofs: {
     title: "الإثباتات والأرشيف",

@@ -541,7 +541,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(31 + 6 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(31 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -1019,6 +1019,37 @@ test("alertes par société : fiche → alerte présélectionnée, abonnements g
   // une société sans flux ne propose pas d'alerte
   const none = companies.find((c) => !ids.includes(c.id));
   if (none) { await page.goto(`/fr/compagnies/${none.id}/`); await expect(page.getByTestId("company-alert-link")).toHaveCount(0); }
+  expect(errors).toEqual([]);
+});
+
+test("citer l'observatoire : licence CC BY 4.0, citations, chiffre sourcé et kit presse, FR et AR", async ({ page }) => {
+  const errors = collectErrors(page);
+  const market = load<{ secteur: { primes_totales_md: { annee: number; url: string; page: number }[] } }>("market.json");
+  const primes = market.secteur.primes_totales_md.at(-1)!;
+  await page.goto("/fr/citer/");
+  await expect(page.getByTestId("licence-link")).toHaveAttribute("href", "https://creativecommons.org/licenses/by/4.0/");
+  await expect(page.getByTestId("cite-text")).toContainText("Jaouadi, Mohamed Aziz");
+  await expect(page.getByTestId("cite-bibtex")).toContainText("@misc{observatoire_assurance_tunisie_");
+  await expect(page.getByTestId("cite-ris")).toContainText("TY  - DATA");
+  await expect(page.getByTestId("cite-sentence")).toContainText(`en ${primes.annee}`);
+  await expect(page.getByTestId("cite-sentence")).toContainText(`p. ${primes.page}`);
+  await expect(page.getByTestId("press-premiums").getByRole("link")).toHaveAttribute("href", primes.url);
+  await expect(page.getByTestId("press-companies")).toContainText(String(companies.length));
+  await expect(page.getByTestId("press-visuals").getByRole("link")).toHaveCount(3);
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+  await page.getByTestId("cite-bibtex").getByRole("button").click();
+  await expect(page.getByTestId("cite-bibtex").getByRole("button")).toContainText("Copié");
+  await axe(page);
+  // la licence figure dans les données structurées et la page est reliée depuis les données ouvertes
+  await page.goto("/fr/donnees-ouvertes/");
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
+  expect(ld.license).toBe("https://creativecommons.org/licenses/by/4.0/");
+  await page.getByTestId("cite-page-link").click();
+  await expect(page).toHaveURL(/\/fr\/citer\/$/);
+  await page.goto("/ar/citer/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByTestId("cite-text-ar")).toContainText("الجوادي");
+  await axe(page);
   expect(errors).toEqual([]);
 });
 

@@ -40,6 +40,11 @@ navigateur du visiteur.
   gratuit flux → courriel. **Alertes par société** : la fiche de chaque société qui a un flux propose « Être prévenu
   des nouveaux documents » (guide présélectionné, `?alerte=<id>`) ; les sociétés suivies s'abonnent en une fois par
   un fichier **OPML** téléchargé (Feedly, Inoreader), sans compte ni donnée envoyée au site.
+- **Citer l'observatoire** (`/fr/citer/`) : données, graphiques et textes sous licence **CC BY 4.0** (ce qui est
+  couvert et ce qui ne l'est pas : documents d'origine, logos des sociétés, fond de carte), citations prêtes à copier
+  (texte FR/AR, BibTeX, RIS ; version = date de la dernière collecte), exemple de chiffre cité avec sa source, et
+  **kit presse** (présentations courte et longue FR/AR, chiffres clés sourcés, logo et image d'aperçu, contact).
+  `CITATION.cff` à la racine : GitHub affiche « Cite this repository ».
 - **Tableaux de bord** (`/fr/tableaux-de-bord/`) : 1er semestre (états au 30/06, comparés au S1 N-1),
   trimestres seuls et **12 mois glissants** avec variation sur un an, **signaux inhabituels** (score z sur
   l'historique, variation sur un an, valeur négative ; chaque signal renvoie au PDF) et **notation multicritère
