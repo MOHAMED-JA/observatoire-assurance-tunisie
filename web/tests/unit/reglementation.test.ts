@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  REG_NO_FILTER, blockAnchor, blockMatches, docTitle, docVersionYear, docYear, filterDocs, filtersFromQuery,
+  REG_NO_FILTER, blockAnchor, blockAnchors, blockMatches, docTitle, docVersionYear, docYear, filterDocs, filtersFromQuery,
   filtersToQuery, findRanges, fold, foldWithMap, queryTerms, refLine, splitRanges,
 } from "@/lib/reglementation";
 import type { RegDocument, RegVersion } from "@/lib/types";
@@ -80,6 +80,11 @@ describe("documents", () => {
     expect(blockAnchor({ t: "a", x: "", num: "12 bis" }, 3)).toBe("art-12-bis");
     expect(blockAnchor({ t: "h", x: "" }, 3)).toBe("titre-3");
     expect(blockAnchor({ t: "p", x: "" }, 3)).toBe("bloc-3");
+  });
+  it("ancres uniques quand un numéro d'article se répète", () => {
+    // DEMO-TEST
+    expect(blockAnchors([{ t: "a", x: "", num: "4" }, { t: "a", x: "(مكرر)", num: "4" }, { t: "p", x: "" }]))
+      .toEqual(["art-4", "art-4-1", "bloc-2"]);
   });
 });
 

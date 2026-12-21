@@ -7856,6 +7856,20 @@
    "statut": "en_attente"
   },
   {
+   "url": "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2016.pdf",
+   "sha256": "ac3ecad765f4bc70bdfd1319b34479b205005e2d55d3c845abc57261592498fa",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://www.ftusanet.org/wp-content/uploads/2016/02/ATTESTATION-DASSURANCE.pdf",
+   "sha256": "e6aa8699614a33d305a1273beb43f6f85b30c84b6558447df762c5aa8a5b9d61",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
    "sha256": "87ef69844f9e9b1b599f252a92d00195514096a336e41ac56f343fcd58192e53",
    "archive": null,
@@ -7874,6 +7888,6 @@
   "archive": 135,
   "existant": 148,
   "echec": 46,
-  "en_attente": 795
+  "en_attente": 797
  }
 }

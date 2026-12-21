@@ -1856,11 +1856,16 @@
   "frequence": "hebdomadaire",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-18T08:16:49Z",
-  "dernier_succes": "2026-12-18T08:16:49Z",
+  "derniere_verification": "2026-12-21T07:02:22Z",
+  "dernier_succes": "2026-12-21T07:02:22Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-21T07:02:22Z",
+    "succes",
+    1
+   ],
    [
     "2026-12-18T08:10:44Z",
     "rien_de_neuf",
@@ -2123,11 +2128,16 @@
   "frequence": "hebdomadaire",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-18T08:23:31Z",
-  "dernier_succes": "2026-12-18T08:23:31Z",
+  "derniere_verification": "2026-12-21T07:02:22Z",
+  "dernier_succes": "2026-12-21T07:02:22Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-21T07:01:10Z",
+    "succes",
+    1
+   ],
    [
     "2026-12-18T08:16:49Z",
     "succes",

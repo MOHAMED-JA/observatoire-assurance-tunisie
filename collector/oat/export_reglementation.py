@@ -110,6 +110,16 @@ def _rank(v: dict[str, Any]) -> tuple[int, int, int, int, int]:
             -v["nb_blocs"])
 
 
+def _disposition(d: rg.Disposition, langue: str, blocs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Article signalé : position du bloc de l'article dans le texte publié (`bloc`, None si le découpage ne l'a
+    pas trouvé : le résumé et le lien vers le PDF restent affichés)."""
+    bloc = next((i for i, b in enumerate(blocs) if b.get("t") == "a" and str(b.get("num")) == d.num
+                 and str(b.get("x", "")).lstrip().startswith(d.debut)), None)
+    return {"langue": langue, "num": d.num, "bloc": bloc, "etiquette": {"fr": d.etiquette_fr, "ar": d.etiquette_ar},
+            "resume": {"fr": d.fr, "ar": d.ar},
+            "publication": {"fr": d.publication_fr, "ar": d.publication_ar}}
+
+
 def _slug(key: str | None, titre: str, url: str, used: set[str]) -> str:
     if key and not key.startswith("url:"):
         base = _slugify(key.replace(":", "-"))
@@ -153,6 +163,7 @@ def build_reglementation(store: Store, textes_dir: Path, now: datetime | None = 
         versions: dict[str, Any] = {}
         doublons: list[dict[str, Any]] = []
         titres: dict[str, str] = {}
+        dispositions: list[dict[str, Any]] = []
         for langue, ms in sorted(by_lang.items()):
             best, *others = sorted(ms, key=_rank)
             row = best["row"]
@@ -175,6 +186,9 @@ def build_reglementation(store: Store, textes_dir: Path, now: datetime | None = 
                 "version": best["version"], "modificatifs": best["modificatifs"],
                 "date_collecte": row["date_collecte"], "fichier": fichier,
             }
+            disp = rg.DISPOSITIONS.get(best["url"])
+            if disp is not None:
+                dispositions.append(_disposition(disp, langue, best["blocs"] if best["lisible"] else []))
             for o in others:
                 doublons.append({
                     "langue": langue, "source_id": o["source_id"], "url": o["url"],
@@ -190,6 +204,7 @@ def build_reglementation(store: Store, textes_dir: Path, now: datetime | None = 
             "slug": slug, "cle": None if key.startswith("url:") else key, "type": ref.type or "autre",
             "numero": ref.numero, "annee": ref.annee, "date": ref.date, "code": ref.code, "theme": theme,
             "titres": titres, "versions": versions, "doublons": doublons,
+            **({"dispositions": dispositions} if dispositions else {}),
         })
     for f in textes_dir.glob("*.json"):
         if f.name not in written:

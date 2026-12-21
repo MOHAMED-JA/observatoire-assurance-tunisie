@@ -434,12 +434,28 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
 - Pages arabes : `/ar/الإطار-التشريعي/{code-des-assurances,les-decrets,les-arretes,les-textes-legislatifs-et-reglementaires}/`,
   `/ar/notes-communes/`, `/ar/الإتفاقيات/`, `/ar/تعريفات-التأمين/`, `/ar/نظام-المكافاة/`.
 
+- Document à adresse fixe (vérifié le 21/12/2026) : `wp-content/uploads/2016/02/ATTESTATION-DASSURANCE.pdf`, 2 pages en
+  arabe, extrait du JORT n° 3 du 08/01/2016 (pages 63-64) : arrêté du ministre des Finances du 31/12/2015 modifiant
+  l'arrêté du 12/04/2006 sur la forme et le contenu de l'attestation d'assurance. Texte numérisé, lu par OCR
+  (Tesseract, arabe). Son article 4 (مكرر, « 4 bis »), en page 64, fixe les pièces à fournir pour souscrire ou
+  renouveler une assurance automobile (certificat de visite technique, carte d'identité ou registre du commerce,
+  carte grise) : il est signalé en tête du lecteur (« Disposition à retenir »), avec un lien vers l'article.
+
 ## S22 — Ministère des Finances (jibaya.tn) : codes fiscaux et notes communes ✅ (vérifié le 07/12/2026)
 
 - API WordPress publique `https://jibaya.tn/wp-json/wp/v2/docs?search=…` (arabe : `/ar/wp-json/…`).
 - Code de l'IRPP et de l'IS : seule l'édition la plus récente est retenue (2026 en français :
   `wp-content/uploads/2026/03/Code_IRPP_IS_2026_fr.pdf` ; arabe : `wp-content/uploads/2025/07/code-IS-et-IRPP-arabe-1.pdf`).
 - Notes communes de la direction générale des impôts qui traitent de l'assurance.
+- Document à adresse fixe (vérifié le 21/12/2026) : loi n° 2015-53 du 25/12/2015 portant loi de finances pour 2016
+  (extrait du JORT n° 104 du 29/12/2015, 208 pages en français), `wp-content/uploads/2024/01/Loi-de-Finances-2016.pdf`,
+  présenté sur la fiche `https://jibaya.tn/docs/loi-de-finances-2016/` (trouvée par l'API `wp-json/wp/v2/search`). Son
+  article 56 (JORT p. 3154, « Amélioration du recouvrement des taxes de circulation ») subordonne la délivrance des
+  attestations d'assurance des véhicules à la présentation de la quittance des taxes de circulation (ajout à l'article
+  109 bis du code des droits et procédures fiscaux) et crée une amende de cinq fois les taxes non payées (article
+  84 septies) : il est signalé en tête du lecteur. Les documents à adresse fixe de jibaya.tn et de la FTUSA
+  s'ajoutent aux textes trouvés par la recherche et les rubriques (`DOCUMENTS_FIXES`, `DISPOSITIONS` dans
+  `collector/oat/sources/reglementation.py`).
 
 ## S23 — Ministère du Transport (transport.tn) : code de commerce maritime ✅ (vérifié le 08/12/2026)
 

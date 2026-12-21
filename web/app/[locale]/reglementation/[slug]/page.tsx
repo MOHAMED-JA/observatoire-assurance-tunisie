@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, FileText } from "lucide-react";
+import { ArrowLeft, ExternalLink, FileText, Pin } from "lucide-react";
 import { PageTitle } from "@/components/page-title";
 import { sourceLabel } from "@/components/source-note";
 import { TextReader } from "@/components/text-reader";
@@ -13,7 +13,7 @@ import { getReglementation } from "@/lib/data";
 import { fmtDate, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { PATHS } from "@/lib/nav";
-import { blockAnchor, docTitle, refLine } from "@/lib/reglementation";
+import { blockAnchor, blockAnchors, docTitle, refLine } from "@/lib/reglementation";
 import { getLot3Dict } from "@/lib/i18n-lot3";
 import { getSummaries, regSummary } from "@/lib/resumes";
 import type { RegBlock } from "@/lib/types";
@@ -58,6 +58,50 @@ function versionText(v: RegVersion, locale: Locale): string {
   if (base === "modificatifs" && annee) return t(r.versionModifs, { y: annee });
   if (annee) return t(r.versionText, { y: annee });
   return r.versionUnknown;
+}
+
+/** Blocs publiés d'une version (fichier textes/…json). */
+function blocksOf(file: string | null | undefined): RegBlock[] {
+  if (!file) return [];
+  const path = join(process.cwd(), "public", file);
+  return existsSync(path) ? (JSON.parse(readFileSync(path, "utf-8")) as { blocs: RegBlock[] }).blocs : [];
+}
+
+/** Articles signalés : résumé, publication et lien vers l'article dans le lecteur (repère calculé comme le lecteur). */
+function KeyProvisions({ doc, locale }: { doc: RegDocument; locale: Locale }) {
+  const list = doc.dispositions ?? [];
+  if (!list.length) return null;
+  const r = getDict(locale).regulation;
+  return (
+    <section className="mb-6 rounded-2xl border border-accent/40 bg-[color-mix(in_oklab,var(--accent)_7%,var(--surface))] p-4" aria-labelledby="reg-key" data-testid="reg-key">
+      <h2 id="reg-key" className="flex items-center gap-2 font-display text-base font-semibold">
+        <Pin size={16} className="text-accent" aria-hidden />{r.keyTitle}
+      </h2>
+      {list.map((k) => {
+        const v = doc.versions[k.langue];
+        const anchor = k.bloc !== null ? blockAnchors(blocksOf(v?.fichier))[k.bloc] : undefined;
+        return (
+          <div key={`${k.langue}-${k.num}`} className="mt-2 space-y-1.5 text-sm leading-relaxed" data-testid="reg-key-item" data-num={k.num}>
+            <p>{k.resume[locale]}</p>
+            <p className="text-ink-2"><span>{r.keyPub} : </span>{k.publication[locale]}</p>
+            <p className="flex flex-wrap gap-x-4 gap-y-1">
+              {anchor && (
+                <a href={`?langue=${k.langue}#${anchor}`} className="font-medium text-accent hover:underline" data-testid="reg-key-link">
+                  {t(r.keyRead, { n: k.etiquette[locale] })}
+                </a>
+              )}
+              {v && (
+                <a href={v.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-accent hover:underline">
+                  <FileText size={14} aria-hidden />{r.pdf}
+                </a>
+              )}
+            </p>
+          </div>
+        );
+      })}
+      <p className="mt-2 text-xs text-ink-2">{r.keyNote}</p>
+    </section>
+  );
 }
 
 /** Résumé automatique dans la langue de la page si possible, avec l'ancre de chaque passage dans le lecteur. */
@@ -123,6 +167,7 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
         })}
       </div>
 
+      <KeyProvisions doc={doc} locale={locale} />
       {(() => {
         const sm = summaryOf(doc, locale);
         if (!sm) return null;

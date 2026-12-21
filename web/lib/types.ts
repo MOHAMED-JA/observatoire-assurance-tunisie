@@ -285,6 +285,12 @@ export interface RegDocument {
   slug: string; cle: string | null; type: string; numero: number | null; annee: number | null; date: string | null;
   code: string | null; theme: string; titres: Partial<Record<"fr" | "ar", string>>;
   versions: Partial<Record<"fr" | "ar", RegVersion>>; doublons: RegDuplicate[];
+  /** Articles signalés en tête du lecteur (bloc : position de l'article dans le texte publié, null s'il n'a pas été trouvé) */
+  dispositions?: RegDisposition[];
+}
+export interface RegDisposition {
+  langue: "fr" | "ar"; num: string; bloc: number | null; etiquette: Record<"fr" | "ar", string>;
+  resume: Record<"fr" | "ar", string>; publication: Record<"fr" | "ar", string>;
 }
 export interface Reglementation {
   date_export: string;

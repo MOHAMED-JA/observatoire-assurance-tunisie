@@ -1,5 +1,5 @@
 {
- "date_export": "2026-12-20T20:58:46+00:00",
+ "date_export": "2026-12-21T07:04:56+00:00",
  "themes": {
   "code_assurances": {
    "fr": "Code des assurances",
@@ -4565,6 +4565,60 @@
    "doublons": []
   },
   {
+   "slug": "arrete-2015-12-31",
+   "cle": "arrete:2015-12-31",
+   "type": "arrete",
+   "numero": null,
+   "annee": 2015,
+   "date": "2015-12-31",
+   "code": null,
+   "theme": "textes_application",
+   "titres": {
+    "ar": "قرار من وزير المالية مؤرخ في 31 ديسمبر 2015 يتعلق بتنقيح قرار وزير المالية المؤرخ في 12 أفريل 2006 المتعلق بضبط شكل شهادة التأمين ومحتواها (الرائد الرسمي عدد 3 بتاريخ 8 جانفي 2016)"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "ftusa_reglementation",
+     "url": "https://www.ftusanet.org/wp-content/uploads/2016/02/ATTESTATION-DASSURANCE.pdf",
+     "page": "https://www.ftusanet.org/wp-content/uploads/2016/02/ATTESTATION-DASSURANCE.pdf",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 2,
+     "nb_articles": 10,
+     "nb_caracteres": 6329,
+     "version": {
+      "annee": 2015,
+      "date": "2015-12-31",
+      "base": "texte"
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-21T07:02:22Z",
+     "fichier": "textes/arrete-2015-12-31.ar.json"
+    }
+   },
+   "doublons": [],
+   "dispositions": [
+    {
+     "langue": "ar",
+     "num": "4",
+     "bloc": 32,
+     "etiquette": {
+      "fr": "4 bis",
+      "ar": "4 مكرر"
+     },
+     "resume": {
+      "fr": "Article 4 (bis) : lors de la souscription ou du renouvellement d'un contrat d'assurance des véhicules terrestres à moteur, il faut fournir une copie du certificat de visite technique en cours de validité, une copie de la carte d'identité nationale (ou du registre du commerce pour une personne morale) et une copie de la carte grise (ou d'un document équivalent pour un véhicule non immatriculé en Tunisie).",
+      "ar": "الفصل 4 (مكرر): يتعين عند اكتتاب أو تجديد عقد تأمين العربات البرية ذات محرك تقديم نسخة من شهادة الفحص الفني سارية المفعول، ونسخة من بطاقة التعريف الوطنية (أو من السجل التجاري بالنسبة للذوات المعنوية)، ونسخة من البطاقة الرمادية أو ما يعادلها بالنسبة للعربات غير المسجلة بتونس."
+     },
+     "publication": {
+      "fr": "JORT n° 3 du 8 janvier 2016, p. 64",
+      "ar": "الرائد الرسمي عدد 3 بتاريخ 8 جانفي 2016، صفحة 64"
+     }
+    }
+   ]
+  },
+  {
    "slug": "avis-par-la-ctaf-aux-banques-etablissements-financ-10d37e",
    "cle": null,
    "type": "loi",
@@ -4676,6 +4730,161 @@
     }
    },
    "doublons": []
+  },
+  {
+   "slug": "loi-2015-53",
+   "cle": "loi:2015:53",
+   "type": "loi",
+   "numero": 53,
+   "annee": 2015,
+   "date": "2015-12-25",
+   "code": null,
+   "theme": "lois_finances",
+   "titres": {
+    "fr": "Loi n° 2015-53 du 25 décembre 2015 portant loi de finances pour l'année 2016 (JORT n° 104 du 29/12/2015)"
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2016.pdf",
+     "page": "https://jibaya.tn/docs/loi-de-finances-2016/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 208,
+     "nb_articles": 99,
+     "nb_caracteres": 611248,
+     "version": {
+      "annee": 2015,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1973,
+       "numero": 81
+      },
+      {
+       "type": "loi",
+       "annee": 1974,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 1980,
+       "numero": 88
+      },
+      {
+       "type": "loi",
+       "annee": 1988,
+       "numero": 62
+      },
+      {
+       "type": "loi",
+       "annee": 1988,
+       "numero": 145
+      },
+      {
+       "type": "loi",
+       "annee": 1995,
+       "numero": 109
+      },
+      {
+       "type": "loi",
+       "annee": 1997,
+       "numero": 88
+      },
+      {
+       "type": "loi",
+       "annee": 1999,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2002,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 82
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 34
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2011,
+       "numero": 117
+      },
+      {
+       "type": "loi",
+       "annee": 2011,
+       "numero": 117
+      },
+      {
+       "type": "loi",
+       "annee": 2012,
+       "numero": 1
+      },
+      {
+       "type": "loi",
+       "annee": 2012,
+       "numero": 27
+      },
+      {
+       "type": "loi",
+       "annee": 2013,
+       "numero": 51
+      },
+      {
+       "type": "loi",
+       "annee": 2014,
+       "numero": 54
+      },
+      {
+       "type": "loi",
+       "annee": 2014,
+       "numero": 59
+      },
+      {
+       "type": "loi",
+       "annee": 2015,
+       "numero": 4
+      },
+      {
+       "type": "loi",
+       "annee": 2015,
+       "numero": 30
+      }
+     ],
+     "date_collecte": "2026-12-21T07:02:22Z",
+     "fichier": "textes/loi-2015-53.fr.json"
+    }
+   },
+   "doublons": [],
+   "dispositions": [
+    {
+     "langue": "fr",
+     "num": "56",
+     "bloc": 88,
+     "etiquette": {
+      "fr": "56",
+      "ar": "56"
+     },
+     "resume": {
+      "fr": "Article 56 : la délivrance des attestations d'assurance des véhicules par les entreprises d'assurance et les intermédiaires est subordonnée à la présentation d'une copie de la quittance de paiement des taxes de circulation échues (ajout à l'article 109 bis du code des droits et procédures fiscaux) ; amende fiscale administrative égale à cinq fois les taxes non payées (nouvel article 84 septies).",
+      "ar": "الفصل 56: يتوقف تسليم شهادات تأمين العربات من قبل مؤسسات التأمين ووسطاء التأمين على تقديم نسخة من وصل خلاص معاليم الجولان الحال أجلها (إضافة إلى الفصل 109 مكرر من مجلة الحقوق والإجراءات الجبائية)، مع خطية جبائية إدارية تساوي خمس مرات المعاليم غير المدفوعة (فصل جديد 84 سابعا)."
+     },
+     "publication": {
+      "fr": "JORT n° 104 du 29 décembre 2015, p. 3154",
+      "ar": "الرائد الرسمي عدد 104 بتاريخ 29 ديسمبر 2015، صفحة 3154"
+     }
+    }
+   ]
   },
   {
    "slug": "note-commune-2015-2",

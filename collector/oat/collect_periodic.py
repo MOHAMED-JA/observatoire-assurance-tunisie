@@ -730,12 +730,10 @@ class PeriodicCollector(Collector):
         found: list[Candidat] = []
         failures = 0
         pages = 0
-        fixed = [Candidat(s, url, theme, langue, titre, url) for s, url, langue, theme, titre in rg.DOCUMENTS_FIXES
-                 if s == sid]
+        fixed = [Candidat(s, rg.PAGES_FIXES.get(url, url), theme, langue, titre, url)
+                 for s, url, langue, theme, titre in rg.DOCUMENTS_FIXES if s == sid]
         if sid == rg.SID_JORT_LAPRESSE:
             return fixed + self._presse_lf(), 0
-        if fixed:
-            return fixed, 0
         if sid == rg.SID_JIBAYA:
             for query, theme in rg.JIBAYA_SEARCHES:
                 for langue in ("fr", "ar"):
@@ -761,9 +759,10 @@ class PeriodicCollector(Collector):
                 items = parse(res.text("utf-8"), rub)
                 found.extend(items)
                 self.store.reg_mark_absent(rub.url, {c.url for c in items})
-        if pages and failures == pages:
+        if pages and failures == pages and not fixed:
             raise FetchError(sid, "aucune page de rubrique n'a pu être lue")
-        return found, failures
+        # documents à adresse fixe en tête : prioritaires sur une même adresse trouvée dans une rubrique
+        return fixed + found, failures
 
     def _presse_lf(self) -> list[Candidat]:
         """PDF des lois de finances mis en ligne par La Presse (articles des 48 dernières heures). Une page

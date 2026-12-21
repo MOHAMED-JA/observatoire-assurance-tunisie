@@ -4,7 +4,7 @@ import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useSta
 import { Bot, ChevronDown, ChevronUp, Hash, Link2, ListTree, Search, X } from "lucide-react";
 import type { Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
-import { blockAnchor, blockMatches, findRanges, foldWithMap, queryTerms, splitRanges, type Folded } from "@/lib/reglementation";
+import { blockAnchors, blockMatches, findRanges, foldWithMap, queryTerms, splitRanges, type Folded } from "@/lib/reglementation";
 import type { MachineTranslation, RegBlock, RegDocument } from "@/lib/types";
 import { getLot3Dict } from "@/lib/i18n-lot3";
 import { cn } from "@/lib/utils";
@@ -17,13 +17,8 @@ type Lang = "fr" | "ar";
 interface Prepared { b: RegBlock; i: number; anchor: string; folded: Folded }
 
 function prepare(blocks: RegBlock[]): Prepared[] {
-  const used = new Set<string>();
-  return blocks.map((b, i) => {
-    let anchor = blockAnchor(b, i);
-    if (used.has(anchor)) anchor = `${anchor}-${i}`;
-    used.add(anchor);
-    return { b, i, anchor, folded: foldWithMap(b.x) };
-  });
+  const anchors = blockAnchors(blocks);
+  return blocks.map((b, i) => ({ b, i, anchor: anchors[i]!, folded: foldWithMap(b.x) }));
 }
 
 /** Texte d'un bloc, occurrences surlignées ; `first` = numéro global de la première occurrence du bloc. */

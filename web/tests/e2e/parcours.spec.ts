@@ -833,6 +833,25 @@ test("marché : frise des textes réglementaires sur les graphiques", async ({ p
   expect(errors).toEqual([]);
 });
 
+test("réglementation : disposition à retenir (LF 2016 art. 56, JORT du 08/01/2016 art. 4 bis)", async ({ page }) => {
+  const docs = reg.documents.filter((d) => (d as { dispositions?: unknown[] }).dispositions?.length);
+  test.skip(!docs.length, "aucune disposition signalée");
+  const errors = collectErrors(page);
+  for (const [locale, doc] of [["fr", docs[0]!], ["ar", docs[docs.length - 1]!]] as const) {
+    const k = (doc as unknown as { dispositions: { langue: string; num: string; bloc: number | null }[] }).dispositions[0]!;
+    await page.goto(`/${locale}/reglementation/${doc.slug}/`);
+    await expect(page.getByTestId("reg-key")).toBeVisible();
+    await expect(page.getByTestId("reg-key-item").first()).toHaveAttribute("data-num", k.num);
+    if (k.bloc !== null) {
+      await page.getByTestId("reg-key-link").first().click();
+      await expect(page).toHaveURL(new RegExp(`langue=${k.langue}#art-${k.num}`));
+      await expect(page.locator(`[id^="art-${k.num}"]`).first()).toBeVisible();
+    }
+    await axe(page);
+  }
+  expect(errors).toEqual([]);
+});
+
 test("réglementation : lecture d'un code et recherche par mots clés", async ({ page }) => {
   const doc = reg.documents.find((d) => d.type === "code" && d.versions.fr?.fichier && d.versions.fr.nb_articles > 50)
     ?? reg.documents.find((d) => d.versions.fr?.fichier);

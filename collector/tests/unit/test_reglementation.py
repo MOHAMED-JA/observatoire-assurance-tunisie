@@ -201,6 +201,50 @@ def test_fixed_document_is_a_candidate_without_rubric_page(store: Store, make_cl
     assert textes.detect_code(found[0].titre) == "obligations_contrats"
 
 
+def test_fixed_documents_join_rubric_discovery(store: Store, make_client,  # type: ignore[no-untyped-def]
+                                              monkeypatch: pytest.MonkeyPatch) -> None:
+    """FTUSA : le document à adresse fixe (JORT du 08/01/2016) s'ajoute aux textes trouvés dans les rubriques."""
+    monkeypatch.setattr(rg, "RUBRIQUES", [r for r in rg.RUBRIQUES if "les-decrets" in r.url])
+    calls: list[str] = []
+    pc = PeriodicCollector(store, make_client(_handler(calls)), Alerts())
+    found, failures = pc._reg_candidates(rg.SID_FTUSA)
+    assert failures == 0 and calls  # la rubrique est toujours lue
+    assert found[0].url.endswith("/2016/02/ATTESTATION-DASSURANCE.pdf") and found[0].langue == "ar"
+    assert len(found) > 1
+    assert rg.DISPOSITIONS[found[0].url].num == "4"
+
+
+def test_lf2016_fixed_on_jibaya_with_presentation_page() -> None:
+    [(sid, url, langue, theme, titre)] = [d for d in rg.DOCUMENTS_FIXES if "Loi-de-Finances-2016" in d[1]]
+    assert (sid, langue, theme) == (rg.SID_JIBAYA, "fr", "lois_finances")
+    assert textes.parse_reference(titre, langue).cle == "loi:2015:53"
+    assert rg.PAGES_FIXES[url] == "https://jibaya.tn/docs/loi-de-finances-2016/"
+    assert rg.DISPOSITIONS[url].num == "56"
+
+
+def test_export_marks_key_article(store: Store, tmp_path: Path) -> None:
+    """Article signalé : position du bloc dans le texte publié ; numéro répété distingué par le début du texte."""
+    url = "https://www.ftusanet.org/wp-content/uploads/2016/02/ATTESTATION-DASSURANCE.pdf"
+    # DEMO-TEST : texte abrégé
+    blocs = [{"t": "a", "num": "1", "x": "نص."}, {"t": "a", "num": "4", "x": "شهادة."},
+             {"t": "a", "num": "4", "x": "(مكرر) :\nيتعين تقديم الوثائق."}, {"t": "a", "num": "4", "x": "ينشر."}]
+    store.reg_upsert(url=url, source_id=rg.SID_FTUSA, page_url=url, theme="textes_application", langue="ar",
+                     titre=dict((d[1], d[4]) for d in rg.DOCUMENTS_FIXES)[url], date_source=None, pages=2,
+                     sha256="x", lisible=True, motif=None, contenu={"blocs": blocs, "modificatifs": []})
+    other = "https://www.cga.gov.tn/autre.pdf"
+    store.reg_upsert(url=other, source_id=rg.SID_CGA, page_url=other, theme="cga", langue="fr",
+                     titre="Décret n° 2002-1210 du 21 mai 2002", date_source=None, pages=1, sha256="y", lisible=True,
+                     motif=None, contenu={"blocs": blocs[:1], "modificatifs": []})
+    data = build_reglementation(store, tmp_path / "t")
+    by = {d["versions"].get("ar", d["versions"].get("fr"))["url"]: d for d in data["documents"]}
+    [disp] = by[url]["dispositions"]
+    assert (disp["langue"], disp["num"], disp["bloc"]) == ("ar", "4", 2)
+    assert disp["etiquette"] == {"fr": "4 bis", "ar": "4 مكرر"}
+    assert "8 janvier 2016" in disp["publication"]["fr"] and "p. 64" in disp["publication"]["fr"]
+    assert by[url]["cle"] == "arrete:2015-12-31"
+    assert "dispositions" not in by[other]
+
+
 def test_jort_lf2027_is_a_fixed_finance_law(store: Store, make_client) -> None:  # type: ignore[no-untyped-def]
     calls: list[str] = []
     pc = PeriodicCollector(store, make_client(_handler(calls)), Alerts())

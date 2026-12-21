@@ -106,7 +106,66 @@ DOCUMENTS_FIXES: list[tuple[str, str, str, str, str]] = [
     # ministère des Finances et jibaya.tn ne la publient pas ; seul le JORT fait foi.
     (SID_JORT_LAPRESSE, "https://www.lapresse.tn/wp-content/uploads/2026/12/Journal-Arabe-1182026.pdf", "ar",
      "lois_finances", "قانون المالية لسنة 2027 (القانون عدد 22 لسنة 2026، الرائد الرسمي عدد 118)"),
+    # Loi de finances 2016 (JORT n° 104 du 29/12/2015), extrait du JORT mis en ligne par le ministère des Finances
+    # (jibaya.tn, fiche « Loi de finances 2016 ») : son article 56 subordonne la délivrance des attestations
+    # d'assurance automobile au paiement des taxes de circulation (demandé par l'auteur du projet le 21/12/2026).
+    (SID_JIBAYA, "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2016.pdf", "fr", "lois_finances",
+     "Loi n° 2015-53 du 25 décembre 2015 portant loi de finances pour l'année 2016 (JORT n° 104 du 29/12/2015)"),
+    # Arrêté du ministre des Finances du 31/12/2015 modifiant l'arrêté du 12/04/2006 (forme et contenu de
+    # l'attestation d'assurance) : JORT n° 3 du 08/01/2016, pages 63-64, extrait mis en ligne par la FTUSA. Son
+    # article 4 (bis) fixe les pièces à fournir pour souscrire ou renouveler une assurance automobile.
+    (SID_FTUSA, "https://www.ftusanet.org/wp-content/uploads/2016/02/ATTESTATION-DASSURANCE.pdf", "ar",
+     "textes_application", "قرار من وزير المالية مؤرخ في 31 ديسمبر 2015 يتعلق بتنقيح قرار وزير المالية المؤرخ في "
+     "12 أفريل 2006 المتعلق بضبط شكل شهادة التأمين ومحتواها (الرائد الرسمي عدد 3 بتاريخ 8 جانفي 2016)"),
 ]
+
+# Page de présentation d'un document fixe (lien « source »), quand ce n'est pas le document lui-même.
+PAGES_FIXES: dict[str, str] = {
+    "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2016.pdf": "https://jibaya.tn/docs/loi-de-finances-2016/",
+}
+
+
+@dataclass(frozen=True)
+class Disposition:
+    """Article d'un texte signalé en tête du lecteur : numéro lu dans le texte (`num`, et début du texte de
+    l'article quand le numéro se répète, `debut`), numéro affiché (`etiquette_…`), résumé en français et en
+    arabe, référence de publication."""
+
+    num: str
+    debut: str
+    etiquette_fr: str
+    etiquette_ar: str
+    fr: str
+    ar: str
+    publication_fr: str
+    publication_ar: str
+
+
+# Articles signalés, par adresse du document (le résumé reprend le texte publié, sans l'interpréter).
+DISPOSITIONS: dict[str, Disposition] = {
+    "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2016.pdf": Disposition(
+        num="56", debut="", etiquette_fr="56", etiquette_ar="56",
+        fr="Article 56 : la délivrance des attestations d'assurance des véhicules par les entreprises d'assurance "
+           "et les intermédiaires est subordonnée à la présentation d'une copie de la quittance de paiement des taxes "
+           "de circulation échues (ajout à l'article 109 bis du code des droits et procédures fiscaux) ; amende "
+           "fiscale administrative égale à cinq fois les taxes non payées (nouvel article 84 septies).",
+        ar="الفصل 56: يتوقف تسليم شهادات تأمين العربات من قبل مؤسسات التأمين ووسطاء التأمين على تقديم نسخة من "
+           "وصل خلاص معاليم الجولان الحال أجلها (إضافة إلى الفصل 109 مكرر من مجلة الحقوق والإجراءات الجبائية)، "
+           "مع خطية جبائية إدارية تساوي خمس مرات المعاليم غير المدفوعة (فصل جديد 84 سابعا).",
+        publication_fr="JORT n° 104 du 29 décembre 2015, p. 3154",
+        publication_ar="الرائد الرسمي عدد 104 بتاريخ 29 ديسمبر 2015، صفحة 3154"),
+    "https://www.ftusanet.org/wp-content/uploads/2016/02/ATTESTATION-DASSURANCE.pdf": Disposition(
+        num="4", debut="(مكرر)", etiquette_fr="4 bis", etiquette_ar="4 مكرر",
+        fr="Article 4 (bis) : lors de la souscription ou du renouvellement d'un contrat d'assurance des véhicules "
+           "terrestres à moteur, il faut fournir une copie du certificat de visite technique en cours de validité, "
+           "une copie de la carte d'identité nationale (ou du registre du commerce pour une personne morale) et une "
+           "copie de la carte grise (ou d'un document équivalent pour un véhicule non immatriculé en Tunisie).",
+        ar="الفصل 4 (مكرر): يتعين عند اكتتاب أو تجديد عقد تأمين العربات البرية ذات محرك تقديم نسخة من شهادة "
+           "الفحص الفني سارية المفعول، ونسخة من بطاقة التعريف الوطنية (أو من السجل التجاري بالنسبة للذوات "
+           "المعنوية)، ونسخة من البطاقة الرمادية أو ما يعادلها بالنسبة للعربات غير المسجلة بتونس.",
+        publication_fr="JORT n° 3 du 8 janvier 2016, p. 64",
+        publication_ar="الرائد الرسمي عدد 3 بتاريخ 8 جانفي 2016، صفحة 64"),
+}
 
 # La Presse (lapresse.tn) : le plan des articles récents (« news-sitemap », 48 dernières heures, autorisé par
 # robots.txt) est lu à chaque passage. Un article dont le titre annonce une loi de finances est ouvert, et les PDF

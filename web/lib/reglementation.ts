@@ -143,6 +143,17 @@ export function blockAnchor(b: RegBlock, i: number): string {
   return `bloc-${i}`;
 }
 
+/** Repères de tous les blocs d'un texte, uniques (un numéro d'article répété reçoit le rang du bloc). */
+export function blockAnchors(blocks: RegBlock[]): string[] {
+  const used = new Set<string>();
+  return blocks.map((b, i) => {
+    let anchor = blockAnchor(b, i);
+    if (used.has(anchor)) anchor = `${anchor}-${i}`;
+    used.add(anchor);
+    return anchor;
+  });
+}
+
 /** Référence courte : « Loi n° 26 du 07/08/2015 ». */
 export function refLine(doc: RegDocument, locale: Locale): string {
   const r = getDict(locale).regulation;
