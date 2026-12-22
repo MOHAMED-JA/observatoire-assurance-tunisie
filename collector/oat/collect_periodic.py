@@ -1029,6 +1029,7 @@ class PeriodicCollector(Collector):
     # ------------------------------------------------------------------ sites officiels : rapports
     def sites_rapports(self) -> SourceOutcome:
         """Rapports annuels et états financiers publiés sur le site officiel de chaque société (liste CGA).
+        Sur un site commun à deux sociétés, un rapport va à la société vie seulement si son fichier la nomme.
         Un rapport annuel déjà connu (même société, même exercice, par exemple déposé au CMF) n'est pas répété."""
         store = self.store
         sid = "sites_rapports"
@@ -1037,9 +1038,17 @@ class PeriodicCollector(Collector):
             known = store.conn.execute("SELECT COUNT(*) FROM news WHERE source_id=?", (sid,)).fetchone()[0]
             this_year = date.today().year
             added, latest = 0, 0
-            for co in store.conn.execute("SELECT id, nom, site_web FROM companies WHERE site_web IS NOT NULL "
-                                         "ORDER BY id").fetchall():
-                for rep in self._site_reports(str(co["site_web"]), this_year):
+            sites: dict[str, list[Any]] = {}  # un site peut servir à deux sociétés (Maghrebia et Maghrebia Vie)
+            for row in store.conn.execute("SELECT id, nom, site_web, type FROM companies WHERE site_web IS NOT NULL "
+                                          "ORDER BY id").fetchall():
+                sites.setdefault(str(row["site_web"]), []).append(row)
+            for site, societes in sites.items():
+                for rep in self._site_reports(site, this_year):
+                    vie = sites_rapports.parle_de_vie(rep.url)
+                    co = next((s for s in societes if (s["type"] == "vie") == vie), societes[0])
+                    # attribution d'un passage précédent à l'autre société du même site : retirée
+                    store.conn.execute("DELETE FROM news WHERE source_id=? AND url=? AND company_id<>?",
+                                       (sid, rep.url, co["id"]))
                     prefix = f"{rep.kind} {rep.annee} –"
                     dup = store.conn.execute("SELECT 1 FROM news WHERE company_id=? AND titre LIKE ?",
                                              (co["id"], prefix + "%")).fetchone()
@@ -1070,7 +1079,7 @@ class PeriodicCollector(Collector):
             sitemap = sites_rapports.sitemap_urls(sm.text())
         except FetchError:
             pass  # pas de plan du site : on se contente des liens de la page d'accueil
-        found: dict[tuple[str, int], SiteReport] = {}
+        found: dict[tuple[str, int, bool], SiteReport] = {}
         for page in sites_rapports.candidate_pages(home.text(), home.url, sitemap):
             try:
                 res = self._fetch(sid, page, conditional=False)
@@ -1080,7 +1089,7 @@ class PeriodicCollector(Collector):
             if reps:
                 self.store.store_raw(sid, res, None)
             for r in reps:
-                found.setdefault((r.kind, r.annee), r)
+                found.setdefault((r.kind, r.annee, sites_rapports.parle_de_vie(r.url)), r)
         return list(found.values())
 
     # ------------------------------------------------------------------ CMF : états financiers annuels
@@ -1670,10 +1679,13 @@ class PeriodicCollector(Collector):
         sid = "cna_algerie"
 
         def job(_run_id: int) -> tuple[int, int, str | None]:
-            notes = algerie_cna.t4_notes(self._fetch(sid, algerie_cna.CNA_NOTES, conditional=False).text())
+            def page(url: str) -> str:
+                return self._fetch(sid, url, conditional=False).text()
+
+            notes = algerie_cna.lire_liens(page, algerie_cna.CNA_NOTES, algerie_cna.t4_notes)
             if not notes:
                 raise StructureChanged(sid, "aucune note du 4e trimestre sur la page des notes de conjoncture")
-            eds = algerie_societes.editions(self._fetch(sid, algerie_societes.ANALYSE, conditional=False).text())
+            eds = algerie_cna.lire_liens(page, algerie_societes.ANALYSE, algerie_societes.editions)
             if not eds:
                 raise StructureChanged(sid, "aucune édition de « L'assurance algérienne en chiffres » listée")
             added = 0

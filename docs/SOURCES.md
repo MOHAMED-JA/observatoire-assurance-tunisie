@@ -219,6 +219,9 @@ Vérifié en direct le **7 décembre 2026**.
 
 Vérifié en direct le **7 décembre 2026**. Les sociétés non cotées ne déposent pas leurs rapports au CMF ; quand
 elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
+- **Site commun à deux sociétés** (Maghrebia et Maghrebia Vie, Lloyd Tunisien et Lloyd Vie) : un rapport n'est donné à
+  la société vie que si le nom du fichier contient « vie ». Le 22/12/2026, deux rapports de Maghrebia (2020 et 2021)
+  avaient été donnés à Maghrebia Vie ; ils sont retirés à la lecture suivante.
 - Découverte : plan du site (`/sitemap.xml`) puis liens de la page d'accueil ; pages dont l'adresse ou le libellé
   parle de « rapport », « états financiers », « investisseurs » ou « documents utiles » (6 au plus, les pages
   explicites d'abord). Dans ces pages : PDF dont le nom ou le libellé désigne un rapport annuel ou des états
@@ -1335,6 +1338,9 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   les années). Un exercice publié dans deux notes prend la valeur de la plus récente (révisée).
 - **Stockage** : fichier de référence `data/reference/algerie_cna.json` (note, adresse et page de chaque exercice),
   relu à chaque export.
+- **Page d'accueil à la place** (constaté le 22/12/2026) : le site répond parfois, avec un statut normal, par sa page
+  d'accueil au lieu de la page demandée. Sans aucun lien reconnu, la page est redemandée, cinq fois au plus, à 10 s
+  d'intervalle.
 - **Mise à jour** : une note T4 par an. La collecte automatique (source `cna_algerie`) relit chaque semaine la
   page des notes de conjoncture et ne retélécharge les notes que si une note T4 plus récente paraît ou si l'adresse
   de la note du dernier exercice change (note révisée) ; à la main : `python -m oat.cli algerie` (10 s entre deux

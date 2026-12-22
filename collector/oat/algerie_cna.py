@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -30,6 +30,7 @@ from oat.sources import StructureChanged
 
 CNA_NOTES = "https://cna.dz/notes-de-conjoncture/"
 REFERENCE_PATH = config.DATA_DIR / "reference" / "algerie_cna.json"
+LECTURES = 5
 POSTES = ("dommages", "personnes", "takaful", "marche_direct", "acceptations", "re_takaful", "total")
 
 _T4 = re.compile(r"NC[-_](?:T4[-_](20\d{2})|(20\d{2})[-_]T4)(?:-\d+)?\.pdf$", re.I)
@@ -65,6 +66,17 @@ def t4_notes(html: str, base: str = CNA_NOTES) -> dict[int, str]:
             year = int(m.group(1) or m.group(2))
             out[year] = max(out.get(year, href), href)  # le chemin contient l'année/mois de mise en ligne
     return dict(sorted(out.items()))
+
+
+def lire_liens(fetch: Callable[[str], str], url: str, liens: Callable[[str], dict[int, str]]) -> dict[int, str]:
+    """Liens d'une page du CNA. Le site répond parfois (statut 200) par sa page d'accueil au lieu de la page demandée,
+    environ une fois sur trois le 22/12/2026 : sans aucun lien, la page est redemandée, au rythme poli du client."""
+    found: dict[int, str] = {}
+    for _ in range(LECTURES):
+        found = liens(fetch(url))
+        if found:
+            break
+    return found
 
 
 _GLUED = re.compile(r"^(.*[^\d\s])\s(\d{1,3}(?: \d{1,3})+)$")
@@ -423,11 +435,10 @@ def a_relire(notes: dict[int, str], ref: dict[str, Any] | None) -> bool:
 
 def refresh(client: PoliteClient, path: Path = REFERENCE_PATH, cache_dir: Path | None = None,
             depuis: int = ANCIENNES) -> dict[str, Any]:
-    notes_page = client.fetch(CNA_NOTES).text()
     read = []
     ecartes: list[dict[str, Any]] = []
     details: list[tuple[int, str, dict[int, Detail], dict[int, Detail]]] = []
-    notes = t4_notes(notes_page)
+    notes = lire_liens(lambda u: client.fetch(u).text(), CNA_NOTES, t4_notes)
     if not notes:
         raise StructureChanged("cna_algerie", "aucune note du 4e trimestre sur la page des notes de conjoncture")
     for year, url in notes.items():

@@ -28,6 +28,8 @@ _EXCLUDE = re.compile(r"(?<![a-z])rse(?![a-z])|extra|durab|charte|guide|constat|
                       r"conditions|tarif", re.I)
 _YEAR = re.compile(r"(?<!\d)((?:19|20)\d{2})(?!\d)")
 
+_VIE = re.compile(r"(?<![a-z])vie(?![a-z])", re.I)
+
 ANNUAL = "Rapport annuel"
 STATEMENTS = "États financiers"
 
@@ -70,10 +72,15 @@ def candidate_pages(home_html: str, base: str, sitemap: list[str], limit: int = 
     return found[:limit]
 
 
+def parle_de_vie(url: str) -> bool:
+    """Le nom du fichier désigne la société d'assurance vie (« RA-Maghrebia-Vie-2025.pdf »)."""
+    return bool(_VIE.search(unquote(urlsplit(url).path.rsplit("/", 1)[-1])))
+
+
 def report_links(page_html: str, base: str, this_year: int) -> list[SiteReport]:
-    """PDF de rapports annuels ou d'états financiers d'une page, un par (type, exercice)."""
+    """PDF de rapports annuels ou d'états financiers d'une page, un par (type, exercice, société vie ou non)."""
     soup = BeautifulSoup(page_html, "html.parser")
-    out: dict[tuple[str, int], SiteReport] = {}
+    out: dict[tuple[str, int, bool], SiteReport] = {}
     for a in soup.find_all("a", href=True):
         url = urljoin(base, htmllib.unescape(str(a["href"]).strip()))
         name = unquote(urlsplit(url).path.rsplit("/", 1)[-1])
@@ -90,5 +97,5 @@ def report_links(page_html: str, base: str, this_year: int) -> list[SiteReport]:
         years = [int(y) for y in _YEAR.findall(name) if 1990 <= int(y) <= this_year]
         if not years:
             continue
-        out.setdefault((kind, max(years)), SiteReport(kind, max(years), url))
+        out.setdefault((kind, max(years), parle_de_vie(url)), SiteReport(kind, max(years), url))
     return sorted(out.values(), key=lambda r: (-r.annee, r.kind))

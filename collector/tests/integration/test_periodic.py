@@ -231,6 +231,49 @@ def test_reports_from_official_sites(store: Store, make_client) -> None:  # type
     assert PeriodicCollector(store, make_client(handler), Alerts()).sites_rapports().added == 0
 
 
+def test_site_commun_a_deux_societes(store: Store, make_client) -> None:  # type: ignore[no-untyped-def]
+    """Un site pour Maghrebia et Maghrebia Vie : les rapports de la première ne sont pas donnés à la seconde, et une
+    mauvaise attribution passée est corrigée."""
+    import httpx
+
+    from oat.alerts import Alerts
+    from oat.collect_periodic import PeriodicCollector
+
+    page = (b'<a href="/documents/RA-Maghrebia-2021.pdf">x</a><a href="/documents/RA-Maghrebia-2020.pdf">x</a>'
+            b'<a href="/documents/RA-Maghrebia-Vie-2021.pdf">x</a>')                       # DEMO-TEST
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/sitemap.xml":
+            return httpx.Response(404)
+        body = b'<a href="/rapport-annuel.html">Rapport Annuel</a>' if request.url.path == "/" else page
+        return httpx.Response(200, content=body, headers={"content-type": "text/html"})
+
+    mag, vie = store.ensure_company("ASSURANCES MAGHREBIA"), store.ensure_company("ASSURANCES MAGHREBIA VIE")
+    store.conn.execute("UPDATE companies SET type='non_vie' WHERE id=?", (mag,))
+    store.conn.execute("UPDATE companies SET type='vie' WHERE id=?", (vie,))
+    for cid in (mag, vie):
+        store.set_company_site(cid, "https://www.maghrebia.com.tn/")
+    store.add_news(titre="Rapport annuel 2020 – ASSURANCES MAGHREBIA VIE", source_id="sites_rapports",
+                   url="https://www.maghrebia.com.tn/documents/RA-Maghrebia-2020.pdf", date_=None,
+                   categorie="publication", company_id=vie)                                 # erreur d'un passage passé
+    PeriodicCollector(store, make_client(handler), Alerts()).sites_rapports()
+    lus = {(r["company_id"], r["url"].rsplit("/", 1)[-1])
+           for r in store.conn.execute("SELECT company_id, url FROM news")}
+    assert lus == {(mag, "RA-Maghrebia-2020.pdf"), (mag, "RA-Maghrebia-2021.pdf"), (vie, "RA-Maghrebia-Vie-2021.pdf")}
+
+
+def test_cna_page_accueil_a_la_place() -> None:
+    """Le CNA répond parfois par sa page d'accueil : la page est redemandée, un nombre limité de fois."""
+    from oat import algerie_cna as cna
+
+    note = '<a href="https://cna.dz/wp-content/uploads/2026/03/NC-T4-2025-1.pdf">4</a>'    # DEMO-TEST
+    pages = iter(["<p>accueil</p>", "<p>accueil</p>", note])
+    assert list(cna.lire_liens(lambda _u: next(pages), cna.CNA_NOTES, cna.t4_notes)) == [2025]
+    vus: list[str] = []
+    assert cna.lire_liens(lambda u: vus.append(u) or "", cna.CNA_NOTES, cna.t4_notes) == {}
+    assert len(vus) == cna.LECTURES
+
+
 def test_etats_financiers_and_bourse_to_analysis(store: Store, make_client, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
     pc, alerts = collector(store, make_client)
     assert pc.cga().statut == "succes"                     # référentiel des sociétés

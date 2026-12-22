@@ -23,6 +23,7 @@ from urllib.parse import urljoin
 
 from oat import config
 from oat.acaps import bbox_words
+from oat.algerie_cna import lire_liens
 from oat.http import FetchError, PoliteClient
 from oat.secteur import layout_pages
 from oat.sources import StructureChanged
@@ -248,7 +249,7 @@ def a_relire(eds: dict[int, str], ref: dict[str, Any] | None) -> bool:
 
 
 def refresh(client: PoliteClient, path: Path = REFERENCE_PATH, cache_dir: Path | None = None) -> dict[str, Any]:
-    eds = editions(client.fetch(ANALYSE).text())
+    eds = lire_liens(lambda u: client.fetch(u).text(), ANALYSE, editions)
     if not eds:
         raise StructureChanged("cna_societes", "aucune édition de « L'assurance algérienne en chiffres » listée")
     exercices: dict[str, Any] = {}
