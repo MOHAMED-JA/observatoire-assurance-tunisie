@@ -39,7 +39,8 @@ export function LanguageMenu({ locale, rest }: { locale: SiteLocale; rest: strin
         className="inline-flex h-11 items-center gap-1 rounded-full px-2 text-sm hover:bg-surface-2 cursor-pointer sm:gap-1.5 sm:px-3 xl:h-9 xl:px-2">
         <Languages size={16} aria-hidden />
         <span className="sr-only">{l.menu}{locale === "fr" ? " : " : ": "}</span>
-        <span aria-hidden className="sm:hidden">{cur.short}</span><span className="sr-only sm:not-sr-only">{cur.name}</span>
+        {/* nom entier seulement sur tablette : la barre du grand écran, déjà pleine, garde le code court */}
+        <span aria-hidden className="sm:hidden xl:inline">{cur.short}</span><span className="sr-only sm:not-sr-only xl:sr-only">{cur.name}</span>
         <ChevronDown size={13} aria-hidden className={cn("hidden transition-transform sm:block", open && "rotate-180")} />
       </button>
       {open && (
