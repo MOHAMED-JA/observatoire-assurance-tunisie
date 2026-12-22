@@ -1,11 +1,13 @@
 // Textes de la page « Tunisie, Maroc et Algérie » (comparaison avec les marchés marocain, ACAPS, et algérien, CNA).
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
+import { en } from "./i18n-maroc-en";
 
 const fr = {
   title: "Tunisie, Maroc et Algérie",
   intro: "Le marché tunisien face aux marchés marocain et algérien, d'après les chiffres publiés par la FTUSA et le CGA, par l'ACAPS, l'autorité marocaine de contrôle des assurances, et par le CNA, le Conseil National des Assurances algérien. Seules des grandeurs sans monnaie sont comparées : taux, parts, indices, concentration.",
   tn: "Tunisie",
   ma: "Maroc",
+  mdh: "MDH",
   kpiPen: "Taux de pénétration {y}",
   kpiVie: "Part de l'assurance vie {y}",
   kpiTak: "Part du Takaful {y}",
@@ -160,12 +162,14 @@ const fr = {
 };
 
 type Dict = typeof fr;
+export type MarocDict = Dict;
 
 const ar: Dict = {
   title: "تونس والمغرب والجزائر",
   intro: "السوق التونسية مقارنة بالسوقين المغربية والجزائرية، وفق الأرقام التي تنشرها الجامعة التونسية لشركات التأمين والهيئة العامة للتأمين، وهيئة مراقبة التأمينات والاحتياط الاجتماعي بالمغرب، والمجلس الوطني للتأمينات بالجزائر. لا تُقارن إلا مقادير بلا عملة: نسب وحصص ومؤشرات وتركّز.",
   tn: "تونس",
   ma: "المغرب",
+  mdh: "MDH",
   kpiPen: "نسبة الاختراق {y}",
   kpiVie: "حصة التأمين على الحياة {y}",
   kpiTak: "حصة التكافل {y}",
@@ -319,6 +323,6 @@ const ar: Dict = {
   na: "غير متوفر",
 };
 
-export function getMarocDict(locale: Locale): Dict {
-  return locale === "ar" ? ar : fr;
+export function getMarocDict(locale: SiteLocale): Dict {
+  return locale === "ar" ? ar : locale === "en" ? en : fr;
 }

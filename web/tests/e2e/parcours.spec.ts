@@ -159,7 +159,7 @@ test("bascule en arabe : sens de lecture de droite à gauche", async ({ page }) 
   await axe(page);
 });
 
-for (const u of ["", "compagnies/", "compagnies/1/", "analyse/", "comparateur/", "auto/", "vie/", "sante/", "benchmark/", "agents/", "taux/", "bourse/", "methodologie/", "sources/", "mentions-legales/", "citer/", "donnees-ouvertes/"]) {
+for (const u of ["", "compagnies/", "compagnies/1/", "analyse/", "comparateur/", "auto/", "vie/", "sante/", "benchmark/", "agents/", "taux/", "bourse/", "maroc/", "methodologie/", "sources/", "mentions-legales/", "citer/", "donnees-ouvertes/"]) {
   test(`version anglaise /en/${u} : aucun texte resté en français`, async ({ page }) => {
     await page.goto(`/en/${u}`);
     // les titres officiels, dans leur langue, portent leur attribut lang
@@ -174,7 +174,8 @@ for (const u of ["", "compagnies/", "compagnies/1/", "analyse/", "comparateur/",
       }
       return out;
     });
-    expect(left).toEqual([]);
+    // nom propre d'une société algérienne
+    expect(left.filter((x) => x !== "Le Mutualiste")).toEqual([]);
     await axe(page);
   });
 }
@@ -188,7 +189,7 @@ test("version anglaise : pages traduites, liens vers le français signalés, ret
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Insurance market");
   await axe(page);
   // page non traduite : l'entrée « English » mène à l'accueil en anglais et le dit
-  await page.goto("/fr/maroc/");
+  await page.goto("/fr/reglementation/");
   await page.getByTestId("lang-switch").click();
   await expect(page.getByTestId("lang-en")).toContainText("ouvre l'accueil");
   await page.keyboard.press("Escape");

@@ -40,9 +40,9 @@ export function searchItems<T extends { label: string; keywords?: string }>(item
 }
 
 /** Pages traduites en anglais : accueil, marché, compagnies (liste et fiches), comparateur, analyse, branches (automobile,
- *  vie, santé), benchmark, agents, taux, bourse, méthodologie, sources, mentions légales, « Citer l'observatoire » et données ouvertes. Les textes de loi et les autres
+ *  vie, santé), benchmark, agents, taux, bourse, comparaison Tunisie-Maroc-Algérie, méthodologie, sources, mentions légales, « Citer l'observatoire » et données ouvertes. Les textes de loi et les autres
  *  rubriques restent en français et en arabe. */
-const ENGLISH = /^(?:|marche\/|analyse\/|comparateur\/|auto\/|vie\/|sante\/|benchmark\/|agents\/|taux\/|bourse\/|methodologie\/|sources\/|mentions-legales\/|citer\/|donnees-ouvertes\/|compagnies\/(?:\d+\/)?)$/;
+const ENGLISH = /^(?:|marche\/|analyse\/|comparateur\/|auto\/|vie\/|sante\/|benchmark\/|agents\/|taux\/|bourse\/|maroc\/|methodologie\/|sources\/|mentions-legales\/|citer\/|donnees-ouvertes\/|compagnies\/(?:\d+\/)?)$/;
 export const hasEnglish = (path: string) => ENGLISH.test(path.replace(/[?#].*$/, ""));
 
 /** Adresse d'une page dans la langue affichée ; depuis l'anglais, une page non traduite s'ouvre en français. */

@@ -19,7 +19,7 @@ describe("référencement", () => {
     }
     expect(languageUrls("marche/")).toHaveProperty("en");
     expect(languageUrls("sante/")).toHaveProperty("en");
-    expect(languageUrls("maroc/")).not.toHaveProperty("en");
+    expect(languageUrls("reglementation/")).not.toHaveProperty("en");
     expect(localeHref("en", "compagnies/5/")).toBe("/en/compagnies/5/");
     expect(localeHref("en", "compagnies/5/fiche/")).toBe("/fr/compagnies/5/fiche/");
     expect(localeHref("en", "reglementation/code-assurances/")).toBe("/fr/reglementation/code-assurances/");

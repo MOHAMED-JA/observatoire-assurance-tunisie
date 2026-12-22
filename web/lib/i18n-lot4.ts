@@ -228,6 +228,7 @@ const en: SiteLot4 = {
       agents: "An insurance agent sells policies for a company. The map shows how many agents work in each governorate. The darker the colour, the more agents there are.",
       benchmark: "Choose a company: the page compares each of its ratios with those of the market (or of its competitors). Green: better than the market. Orange: not as good. Each figure has a link to the official document; “not available” means that the company did not publish it.",
       compare: "Choose several companies to see their figures side by side. The same indicator is shown for all of them, for the same year.",
+      morocco: "This page compares insurance in Tunisia, Morocco and Algeria. It does not compare amounts in Tunisian dinars, dirhams and Algerian dinars: it compares percentages. For example, the “penetration rate” is the share of insurance in everything the country produces.",
       health: "Health insurance refunds part of medical costs, on top of the public scheme (CNAM). It is mostly taken out by employers for their staff. The “loss ratio” compares what the company pays for care with what it receives in premiums: above 100%, it pays more than it receives.",
     },
   },

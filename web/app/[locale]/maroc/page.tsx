@@ -10,19 +10,19 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { pageUrl } from "@/lib/analysis";
 import { getAgents, getAnalysis, getMarket, getMaroc } from "@/lib/data";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { colon, fmtNumber, pctSign, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getMarocDict } from "@/lib/i18n-maroc";
 import { fill } from "@/lib/i18n-plus";
 import { compareAlgerie, compareFinance, compareMaroc, compareSinistres, DZ_BRANCHES, dzKpi, dzMotif, dzSocietes, GROUPS, STRUCT4, type Maroc, type Pair } from "@/lib/maroc";
 import type { Sector } from "@/lib/types";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   return sectionMeta(locale, "morocco", getMarocDict(locale).title);
 }
 
-function Sources({ locale, sector, maroc, code }: { locale: Locale; sector?: Sector; maroc: Maroc; code: string }) {
+function Sources({ locale, sector, maroc, code }: { locale: SiteLocale; sector?: Sector; maroc: Maroc; code: string }) {
   const tn = sector?.rapports.at(-1);
   const ma = maroc.sources[code];
   return (
@@ -37,19 +37,19 @@ type Level = "same" | "close" | "order";
 const LEVEL_ICON = { same: CircleCheck, close: TriangleAlert, order: Ruler } as const;
 
 /** Mention de comparabilité placée sous le graphique : niveau + ce qui diffère d'un pays à l'autre. */
-function Cmp({ locale, id, level, why }: { locale: Locale; id: string; level: Level; why: string }) {
+function Cmp({ locale, id, level, why }: { locale: SiteLocale; id: string; level: Level; why: string }) {
   const t = getMarocDict(locale).cmp;
   const Icon = LEVEL_ICON[level];
   return (
     <p className="mt-3 max-w-[90ch] text-xs leading-relaxed text-ink-2" data-testid={`cmp-${id}`} data-level={level}>
-      <span className="font-medium text-ink">{t.label} :</span>{" "}
+      <span className="font-medium text-ink">{t.label}{colon(locale)}</span>{" "}
       <Badge variant="outline"><Icon size={12} aria-hidden />{t.levels[level]}</Badge>{" "}{why}
     </p>
   );
 }
 
 function PairChart({ locale, id, title, sub, data, unit, digits, children, sector, maroc, code, level, why }: {
-  locale: Locale; id: string; title: string; sub: string; data: Pair; unit: string; digits: number; children?: React.ReactNode;
+  locale: SiteLocale; id: string; title: string; sub: string; data: Pair; unit: string; digits: number; children?: React.ReactNode;
   sector?: Sector; maroc: Maroc; code: string; level: Level; why: string;
 }) {
   const d = getDict(locale);
@@ -72,7 +72,7 @@ function PairChart({ locale, id, title, sub, data, unit, digits, children, secto
 }
 
 function MaChart({ locale, id, title, sub, years, names, series, maroc, code, children }: {
-  locale: Locale; id: string; title: string; sub: string; years: number[]; names: string[]; series: (number | null)[][];
+  locale: SiteLocale; id: string; title: string; sub: string; years: number[]; names: string[]; series: (number | null)[][];
   maroc: Maroc; code: string; children?: React.ReactNode;
 }) {
   const d = getDict(locale);
@@ -81,18 +81,18 @@ function MaChart({ locale, id, title, sub, years, names, series, maroc, code, ch
   return (
     <Card data-testid={`maroc-${id}`}>
       <CardHeader><div><CardTitle>{title}</CardTitle><CardDescription>{sub}</CardDescription></div></CardHeader>
-      <Chart kind="line" locale={locale} categories={years.map(String)} unit="MDH" digits={0} ariaLabel={title}
+      <Chart kind="line" locale={locale} categories={years.map(String)} unit={getMarocDict(locale).mdh} digits={0} ariaLabel={title}
         series={names.map((name, i) => ({ name, data: series[i]!, slot: i + 2 }))} />
       {children}
       <ChartTable summary={d.showTable} caption={title} exportLabel={d.exportLabel} filename={`maroc-${id}`}
-        columns={[{ label: d.year }, ...names.map((name) => ({ label: `${name} (MDH)`, numeric: true }))]}
+        columns={[{ label: d.year }, ...names.map((name) => ({ label: `${name} (${getMarocDict(locale).mdh})`, numeric: true }))]}
         rows={years.map((y, i) => [{ raw: y, text: String(y) }, ...series.map((s) => ({ raw: s[i] ?? null, text: n(s[i] ?? null) }))])} />
       {src && <SourceNote locale={locale} sourceId="acaps_maroc" url={pageUrl(src.url, src.page)} page={src.page} />}
     </Card>
   );
 }
 
-export default async function MarocPage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function MarocPage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const t = getMarocDict(locale);
   const d = getDict(locale);
@@ -188,14 +188,14 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                 <thead><tr className="border-b border-line text-start text-ink-2"><th className="py-2 text-start font-normal" /><th className="py-2 text-end font-medium">{t.tn}</th><th className="py-2 text-end font-medium">{t.ma}</th></tr></thead>
                 <tbody className="tabular">
                   <tr className="border-b border-line/60"><th className="py-2 text-start font-normal">{t.hhi}</th><td className="whitespace-nowrap ps-3 text-end" data-testid="maroc-hhi-tn">{fmtNumber(conc.tn?.hhi ?? null, locale, 0) ?? t.na}</td><td className="whitespace-nowrap ps-3 text-end" data-testid="maroc-hhi-ma">{fmtNumber(conc.ma.hhi, locale, 0)}</td></tr>
-                  <tr className="border-b border-line/60"><th className="py-2 text-start font-normal">{t.cr3}</th><td className="whitespace-nowrap ps-3 text-end">{conc.tn ? `${pct(conc.tn.cr3)} %` : t.na}</td><td className="whitespace-nowrap ps-3 text-end">{pct(conc.ma.cr3)} %</td></tr>
+                  <tr className="border-b border-line/60"><th className="py-2 text-start font-normal">{t.cr3}</th><td className="whitespace-nowrap ps-3 text-end">{conc.tn ? `${pct(conc.tn.cr3)}${pctSign(locale)}` : t.na}</td><td className="whitespace-nowrap ps-3 text-end">{pct(conc.ma.cr3)}{pctSign(locale)}</td></tr>
                   <tr><th className="py-2 text-start font-normal">{t.nb}</th><td className="whitespace-nowrap ps-3 text-end">{conc.tn?.nb ?? t.na}</td><td className="whitespace-nowrap ps-3 text-end">{conc.ma.nb_societes}</td></tr>
                 </tbody>
               </table>
             </div>
             <p className="mt-3 text-sm font-medium">{t.topMa}</p>
             <ol className="mt-1 list-decimal ps-5 text-sm">
-              {conc.ma.societes.slice(0, 3).map((s) => <li key={s.nom}>{s.nom} <span className="tabular text-ink-2">({pct(s.part)} %)</span></li>)}
+              {conc.ma.societes.slice(0, 3).map((s) => <li key={s.nom}>{s.nom} <span className="tabular text-ink-2">({pct(s.part)}{pctSign(locale)})</span></li>)}
             </ol>
             <p className="mt-3 text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.concNote}</p>
             <Sources locale={locale} sector={sector} maroc={maroc} code="primes_societe" />
@@ -357,7 +357,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                   <Chart kind="bar" locale={locale} categories={br.years.map(String)} unit="%" digits={1} height={340} ariaLabel={t.dz.brTitle} trend={false}
                     series={br.series.map((s, i) => ({ name: names[s.key], data: s.data, slot: i, stack: "dz" }))} />
                   <p className="mt-2 max-w-[90ch] text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.brNote}
-                    {br.estimes.length > 0 && <> {t.dz.estime} : {br.estimes.join(", ")}.</>}</p>
+                    {br.estimes.length > 0 && <> {t.dz.estime}{colon(locale)} {br.estimes.join(", ")}.</>}</p>
                   <ChartTable summary={d.showTable} caption={t.dz.brTitle} exportLabel={d.exportLabel} filename="algerie-branches"
                     columns={[{ label: d.year }, ...br.series.map((s) => ({ label: `${names[s.key]} (%)`, numeric: true }))]}
                     rows={br.years.map((yr, i) => [{ raw: yr, text: String(yr) }, ...br.series.map((s) => ({ raw: s.data[i] ?? null, text: pct(s.data[i]) }))])} />
@@ -429,8 +429,8 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                   <ChartTable summary={d.showTable} caption={t.dz.cmpTitle} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-sinistres"
                     columns={[{ label: d.year },
                       ...([[t.tn, u.tn], [t.ma, u.ma], [t.dz.name, u.dz]] as const).flatMap(([pays, unite]) => [
-                        { label: `${pays} : ${t.dz.cmpCols.regles} (${unite})`, numeric: true }, { label: `${pays} : ${t.dz.cmpCols.primes} (${unite})`, numeric: true },
-                        { label: `${pays} : ${t.dz.cmpCols.ratio}`, numeric: true }])]}
+                        { label: `${pays}${colon(locale)} ${t.dz.cmpCols.regles} (${unite})`, numeric: true }, { label: `${pays}${colon(locale)} ${t.dz.cmpCols.primes} (${unite})`, numeric: true },
+                        { label: `${pays}${colon(locale)} ${t.dz.cmpCols.ratio}`, numeric: true }])]}
                     rows={cmp.rows.map((r) => [{ raw: r.annee, text: String(r.annee) },
                       { raw: r.tn?.regles ?? null, text: amt(r.tn?.regles, 1) }, { raw: r.tn?.primes ?? null, text: amt(r.tn?.primes, 1) }, { raw: r.tn?.ratio ?? null, text: pct(r.tn?.ratio) },
                       { raw: r.ma?.regles ?? null, text: amt(r.ma?.regles) }, { raw: r.ma?.primes ?? null, text: amt(r.ma?.primes) }, { raw: r.ma?.ratio ?? null, text: pct(r.ma?.ratio) },
@@ -479,7 +479,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                                 <td className="whitespace-nowrap ps-3 text-end">{pct(r.total_mda / 1000)}</td>
                                 <td className="whitespace-nowrap ps-3 text-end" data-value={r.hhi}>{fmtNumber(r.hhi, locale, 0)}</td>
                                 <td className="whitespace-nowrap ps-3 text-end">{pct(r.cr3)}</td>
-                                <td className="whitespace-nowrap ps-3 text-start">{r.societes[0] ? `${r.societes[0].nom} (${pct(r.societes[0].part)} %)` : t.na}</td>
+                                <td className="whitespace-nowrap ps-3 text-start">{r.societes[0] ? `${r.societes[0].nom} (${pct(r.societes[0].part)}${pctSign(locale)})` : t.na}</td>
                                 <td className="whitespace-nowrap ps-3 text-start text-xs">
                                   <a href={pageUrl(r.url, r.page)} target="_blank" rel="noopener" className="text-accent hover:underline">{fill(t.dz.socPage, { y: r.annee, p: r.page })}</a>
                                 </td>
@@ -503,7 +503,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                         return (
                           <li key={`${e.annee}-${e.section}`} data-testid={`algerie-soc-ecart-${e.annee}-${e.section ?? "edition"}`}>
                             <a href={e.url} target="_blank" rel="noopener" className="text-accent underline">{e.annee}</a>
-                            {" — "}{e.section ? t.dz.socSections[e.section] : t.dz.socEdition}{" : "}{label}
+                            {" — "}{e.section ? t.dz.socSections[e.section] : t.dz.socEdition}{colon(locale)}{" "}<span lang={m.kind === "autre" ? "fr" : undefined}>{label}</span>
                             {m.kind === "incompatible" && m.ecarts.length > 0 && (
                               <ul className="ms-4 mt-1 list-disc ps-3">
                                 {m.ecarts.map((x) => <li key={x.k}>{fill(t.dz.socEcart, { k: x.k, v: fmtNumber(x.v, locale, 0) ?? "", c: pct(x.c), p: pct(x.p) })}</li>)}
@@ -567,7 +567,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
             <li key={doc.url}>
               <a href={doc.url} target="_blank" rel="noopener" className="text-accent hover:underline">{t.docType[doc.type]} {doc.annee}</a>
               {doc.sha256 && <span dir="ltr" className="ms-2 inline-block break-all font-mono text-xs text-ink-2" title={t.fingerprint}>{doc.sha256.slice(0, 16)}…</span>}
-              {doc.message && <p className="text-xs text-ink-2">{fill(t.unread, { m: doc.message })}</p>}
+              {doc.message && <p className="text-xs text-ink-2">{fill(t.unread, { m: "" })}<span lang="fr">{doc.message}</span></p>}
             </li>
           ))}
         </ul>

@@ -1,4 +1,5 @@
 // Version anglaise : chaque libellé venu des données publiées a sa traduction (sinon le français s'afficherait).
+import { getMarocDict } from "@/lib/i18n-maroc";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -67,5 +68,16 @@ describe("libellés anglais des données", () => {
     const lines = src.split("\n").filter((l) => /^ {2}\w+: \{ fr:/.test(l));
     expect(lines.length).toBeGreaterThan(20);
     for (const l of lines) expect(l).toContain(" en: ");
+  });
+});
+
+describe("page Tunisie, Maroc et Algérie en anglais", () => {
+  it("mêmes nombres et mêmes variables que le français", () => {
+    const flat = (o: unknown, k = ""): [string, string][] => (typeof o === "string" ? [[k, o]] : Object.entries(o as object).flatMap(([x, v]) => flat(v, `${k}.${x}`)));
+    const vars = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
+    const nums = (s: string) => (s.replace(/(\d)[ \u00a0\u202f,](?=\d{3})/g, "$1").replace(/(\d),(\d)/g, "$1.$2").match(/\d+(?:\.\d+)?/g) ?? []).sort().join();
+    const en = new Map(flat(getMarocDict("en")));
+    const bad = flat(getMarocDict("fr")).filter(([k, s]) => vars(en.get(k) ?? "") !== vars(s) || nums(en.get(k) ?? "") !== nums(s)).map(([k]) => k);
+    expect(bad).toEqual([]);
   });
 });
