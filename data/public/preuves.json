@@ -2713,86 +2713,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi300622.pdf",
    "sha256": "31cafca6ad4adec6ecac3d346f928d54435999f6c8ecd8b3e393913fd9dfb16f",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240626221121/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi300622.pdf",
+   "archive_le": "2024-06-26T22:11:21Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_maghrebia_efi_indiv_30_06_2021.pdf",
    "sha256": "019add3d5ec81cd813d12a07650d6b68328f80f66b29b656bdac36d3cfa3b966",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261222223120/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_maghrebia_efi_indiv_30_06_2021.pdf",
+   "archive_le": "2026-12-22T22:31:20Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/bh_assurance_efi30062026.pdf",
    "sha256": "e99625a39d34ce9e3ef6e31f14923c215a86db5a5ca4a71f8bb67cbb13160d44",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261222223203/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/bh_assurance_efi30062026.pdf",
+   "archive_le": "2026-12-22T22:32:03Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300625.pdf",
    "sha256": "9f0a15842199d2646882e4cb551f15daa5b54c69f511f0039641edd47a2095cb",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251214132235/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300625.pdf",
+   "archive_le": "2025-12-14T13:22:35Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300624.pdf",
    "sha256": "cf9827de56657693a14466e8e0f4992e0c58582c01e98b71970f3442fe57629f",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300623.pdf",
    "sha256": "744c6b0f57c90d07b99413c85bb26aac4d553d767466606e2fdf1d839b42f3ad",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi_30-06-2022.pdf",
    "sha256": "4a60bbb2fd0a52846932736cc7dcbe3f4866434fc48009d442664b3f3991fade",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240626171822/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi_30-06-2022.pdf",
+   "archive_le": "2024-06-26T17:18:22Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi_30-06-2021.pdf",
    "sha256": "e93a4a3fc8b2d1ed70ebd71964975044b87f33fd4e58033fc407ffae3cdc1629",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261222223535/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi_30-06-2021.pdf",
+   "archive_le": "2026-12-22T22:35:35Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300620.pdf",
    "sha256": "cc21a07052395514649c7a41ee9bc2c5e90dec2423c6dcf6444badebd6b9cbb7",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261222223631/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300620.pdf",
+   "archive_le": "2026-12-22T22:36:31Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/bh_assurance_efi300619.pdf",
    "sha256": "d96a84aa01a47960e236620df65019ac4c0f75316aa545b801a1064548d383c1",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261222223713/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/bh_assurance_efi300619.pdf",
+   "archive_le": "2026-12-22T22:37:13Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/bna_assurances_efi30062026.pdf",
    "sha256": "bf46a874185634cec2b74cb45470141e536a27a1c7dfab5769871f4649cf3229",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261222223801/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/bna_assurances_efi30062026.pdf",
+   "archive_le": "2026-12-22T22:38:01Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bna_assurances_efi300625.pdf",
    "sha256": "e70e28bed44056efbc1a5bebfc94c9dd679783dd62f62213fa977b1ca38adbd0",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251013154402/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bna_assurances_efi300625.pdf",
+   "archive_le": "2025-10-13T15:44:02Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/efi_astree_30062026.pdf",
@@ -7920,9 +7920,9 @@
   }
  ],
  "resume": {
-  "archive": 152,
-  "existant": 184,
-  "echec": 51,
-  "en_attente": 744
+  "archive": 159,
+  "existant": 187,
+  "echec": 53,
+  "en_attente": 732
  }
 }
