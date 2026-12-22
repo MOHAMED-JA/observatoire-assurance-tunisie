@@ -13,30 +13,34 @@ import {
   type Attention, type Benchmark, type Entite, type Indicateur, type Mode, type Section,
 } from "@/lib/benchmark";
 import { pageUrl } from "@/lib/analysis";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { colon, fmtNumber, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getBenchDict, NOTES_AR, type BenchDict } from "@/lib/i18n-benchmark";
+import { NOTES_EN, SOLV_EN } from "@/lib/i18n-benchmark-en";
 import { fill } from "@/lib/i18n-plus";
 import { oneOf, useUrlState } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
 
 const MODES: Mode[] = ["marche", "categorie", "top5", "pairs"];
 
+/** Unité après le nombre : « 12,3 % », « 12.3% » en anglais. */
+const suffixed = (suffix: string, locale: SiteLocale) => (!suffix ? "" : locale === "en" && suffix === "%" ? suffix : ` ${suffix}`);
+
 /** Valeur d'un indicateur à l'écran : pourcentage à une décimale, multiple à deux, effectif entier, montant en
  *  milliers de dinars. */
-export function fmtInd(ind: Indicateur, v: number | null, locale: Locale): string | null {
+export function fmtInd(ind: Indicateur, v: number | null, locale: SiteLocale): string | null {
   if (v === null) return null;
   const f = unitFormat(ind.unite, locale);
-  return `${fmtNumber(v * f.scale, locale, f.digits)}${f.suffix ? ` ${f.suffix}` : ""}`;
+  return `${fmtNumber(v * f.scale, locale, f.digits)}${suffixed(f.suffix, locale)}`;
 }
 
 /** Écart signé : en points pour un pourcentage, dans l'unité de l'indicateur sinon. */
-export function fmtGap(ind: Indicateur, g: number | null, locale: Locale, pt: string): string | null {
+export function fmtGap(ind: Indicateur, g: number | null, locale: SiteLocale, pt: string): string | null {
   if (g === null) return null;
   const s = g > 0 ? "+" : g < 0 ? "−" : "";
   const f = unitFormat(ind.unite, locale);
   const suffix = ind.unite === "%" ? pt : f.suffix;
-  return `${s}${fmtNumber(Math.abs(g * f.scale), locale, f.digits)}${suffix ? ` ${suffix}` : ""}`;
+  return `${s}${fmtNumber(Math.abs(g * f.scale), locale, f.digits)}${suffixed(suffix, locale)}`;
 }
 
 function sourceName(url: string): string {
@@ -59,7 +63,7 @@ function Sources({ b, e, ind, year, t }: { b: Benchmark; e: Entite; ind: Indicat
   );
 }
 
-function GapBadge({ ind, g, locale, t }: { ind: Indicateur; g: number | null; locale: Locale; t: BenchDict }) {
+function GapBadge({ ind, g, locale, t }: { ind: Indicateur; g: number | null; locale: SiteLocale; t: BenchDict }) {
   const ok = favorable(ind, g);
   const text = fmtGap(ind, g, locale, t.ptsUnit);
   if (text === null) return <span className="text-ink-2">{t.na}</span>;
@@ -99,7 +103,7 @@ function Strip({ b, e, ind, members, year, refv: ref }: { b: Benchmark; e: Entit
 }
 
 function SectionCard({ b, e, s, members, year, locale, t, mode }: {
-  b: Benchmark; e: Entite; s: Section; members: Entite[]; year: number; locale: Locale; t: BenchDict; mode: Mode;
+  b: Benchmark; e: Entite; s: Section; members: Entite[]; year: number; locale: SiteLocale; t: BenchDict; mode: Mode;
 }) {
   const d = getDict(locale);
   const inds = indicatorsOf(b, s);
@@ -117,7 +121,7 @@ function SectionCard({ b, e, s, members, year, locale, t, mode }: {
     const round = (v: number | null) => (v === null ? null : Math.round(v * k * 100) / 100);
     return [
       { name: e.nom, data: b.annees.map((y) => round(valueOf(e, sel.code, y))), color: "--brand" },
-      { name: `${t.reference} : ${t.modes[mode]}`, data: b.annees.map((y) => round(aggregate(b, sel, peerSet(b, e, mode, y, members.map((m) => m.id)), y).value)), color: "--ink-2" },
+      { name: `${t.reference}${colon(locale)} ${t.modes[mode]}`, data: b.annees.map((y) => round(aggregate(b, sel, peerSet(b, e, mode, y, members.map((m) => m.id)), y).value)), color: "--ink-2" },
     ];
   }, [b, e, sel, mode, members, t, locale]);
   const uf = sel ? unitFormat(sel.unite, locale) : null;
@@ -170,7 +174,7 @@ function SectionCard({ b, e, s, members, year, locale, t, mode }: {
           <ChartTable summary={d.showTable} caption={label(sel, locale)} exportLabel={d.exportLabel} filename={`benchmark-${e.cle}-${sel.code}`}
             columns={[{ label: d.year }, ...series.map((x) => ({ label: x.name, numeric: true }))]}
             rows={b.annees.map((y, j) => [{ raw: y, text: String(y) }, ...series.map((x) => ({ raw: x.data[j] ?? null, text: fmtNumber(x.data[j] ?? null, locale, uf!.digits) ?? d.na }))])} />
-          {sel.note && <p className="mt-2 text-xs text-ink-2">{locale === "ar" ? (NOTES_AR[sel.note] ?? "") : sel.note}</p>}
+          {sel.note && <p className="mt-2 text-xs text-ink-2">{locale === "ar" ? (NOTES_AR[sel.note] ?? "") : locale === "en" ? (NOTES_EN[sel.note] ?? <span lang="fr">{sel.note}</span>) : sel.note}</p>}
           {s === "salaries" && <p className="mt-2 flex items-start gap-2 text-xs text-ink-2" data-testid="bm-salaries-note"><CircleAlert size={14} aria-hidden className="mt-0.5 shrink-0" />{t.salariesNa}</p>}
         </div>
       )}
@@ -178,7 +182,7 @@ function SectionCard({ b, e, s, members, year, locale, t, mode }: {
   );
 }
 
-function AttentionList({ items, b, locale, t, good }: { items: Attention[]; b: Benchmark; locale: Locale; t: BenchDict; good: boolean }) {
+function AttentionList({ items, b, locale, t, good }: { items: Attention[]; b: Benchmark; locale: SiteLocale; t: BenchDict; good: boolean }) {
   if (!items.length) return <p className="text-sm text-ink-2">{t.none}</p>;
   return (
     <ul className="space-y-2">
@@ -200,7 +204,7 @@ function AttentionList({ items, b, locale, t, good }: { items: Attention[]; b: B
   );
 }
 
-export function BenchmarkExplorer({ locale, data: b }: { locale: Locale; data: Benchmark }) {
+export function BenchmarkExplorer({ locale, data: b }: { locale: SiteLocale; data: Benchmark }) {
   const d = getDict(locale);
   const t = getBenchDict(locale);
   const last = Math.max(...b.annees);
@@ -278,7 +282,7 @@ export function BenchmarkExplorer({ locale, data: b }: { locale: Locale; data: B
             <p className="text-xs font-medium uppercase tracking-[0.14em] text-[var(--brand2)]">{t.categories[e.categorie] ?? e.categorie} · {year}</p>
             <h2 className="mt-1 font-display text-2xl font-semibold tracking-tight md:text-3xl" data-testid="bm-name">{e.nom}</h2>
             {e.type === "groupe" && (
-              <p className="mt-1 text-sm text-ink-2">{t.members} : {e.membres.map((m) => b.entites.find((x) => x.id === `c${m}`)?.nom ?? m).join(" + ")}</p>
+              <p className="mt-1 text-sm text-ink-2">{t.members}{colon(locale)} {e.membres.map((m) => b.entites.find((x) => x.id === `c${m}`)?.nom ?? m).join(" + ")}</p>
             )}
             <p className="mt-1 text-xs text-ink-2">{fill(t.coverage, { n: nAvail, t: b.indicateurs.length })}</p>
           </div>
@@ -308,7 +312,7 @@ export function BenchmarkExplorer({ locale, data: b }: { locale: Locale; data: B
                   <div className="h-1.5 rounded-full bg-surface-2"><div className="bm-grow h-1.5 rounded-full bg-ink-2/60" style={{ width: `${(Math.abs(ref ?? 0) / max) * 100}%`, animationDelay: "120ms" }} /></div>
                 </div>
                 {share ? (
-                  <p className="mt-2 text-xs text-ink-2">{t.rank} : <span className="tabular font-medium text-ink">{rk ? fill(t.rankOf, { r: rk.rank, n: rk.of }) : t.na}</span></p>
+                  <p className="mt-2 text-xs text-ink-2">{t.rank}{colon(locale)} <span className="tabular font-medium text-ink">{rk ? fill(t.rankOf, { r: rk.rank, n: rk.of }) : t.na}</span></p>
                 ) : (
                   <p className="mt-2 flex flex-wrap items-center justify-between gap-1 text-xs text-ink-2">
                     <span>{t.reference} {fmtInd(ind, ref, locale) ?? t.na}</span>
@@ -352,7 +356,7 @@ export function BenchmarkExplorer({ locale, data: b }: { locale: Locale; data: B
         <div className="rounded-2xl border border-line bg-surface p-5 shadow-panel" data-testid="bm-solv-method">
           <h3 className="font-display text-lg font-semibold">{t.solvTitle}</h3>
           <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed text-ink-2">
-            {b.solvabilite_methode[locale].map((x) => <li key={x}>{x}</li>)}
+            {(locale === "en" ? SOLV_EN : b.solvabilite_methode[locale]).map((x) => <li key={x}>{x}</li>)}
           </ul>
           <p className="mt-3 text-xs"><a className="inline-flex items-center gap-1 text-accent hover:underline" href={b.solvabilite_methode.source} target="_blank" rel="noopener">{t.solvArticles}<ExternalLink size={12} aria-hidden /></a></p>
         </div>
@@ -365,7 +369,7 @@ export function BenchmarkExplorer({ locale, data: b }: { locale: Locale; data: B
           <p className="mt-3 flex items-center gap-2 text-xs text-ink-2">
             <span aria-hidden className="inline-block size-3 rounded-full bg-[var(--brand)]" />
             {e.couleur.secondaire && <span aria-hidden className="-ms-1.5 inline-block size-3 rounded-full bg-[var(--brand2)]" />}
-            {t.colors} : {t.colorsMethod} ({[e.couleur.logo, e.couleur.secondaire?.logo].filter(Boolean).join(" + ")})
+            {t.colors}{colon(locale)} {t.colorsMethod} ({[e.couleur.logo, e.couleur.secondaire?.logo].filter(Boolean).join(" + ")})
           </p>
         </div>
       </section>

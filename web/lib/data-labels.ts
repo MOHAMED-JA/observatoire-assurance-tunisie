@@ -163,3 +163,38 @@ export function indicatorDefinition(code: string, definition: string, locale: Si
   const en = locale === "en" ? DEFINITION_EN[code] : undefined;
   return en ? { text: en, lang: "en" } : { text: definition, lang: "fr" };
 }
+
+/** Noms des sources collectées (page « Sources »). */
+export const SOURCES_EN: Record<string, string> = {
+  acaps_maroc: "ACAPS (Morocco): Moroccan insurance market, for the Tunisia-Morocco comparison",
+  bct_cours: "BCT: average rates of the interbank foreign exchange market",
+  bct_indicateurs: "BCT: daily monetary and financial indicators",
+  bct_taux_directeur: "BCT: key interest rate (monthly series)",
+  bct_tmm: "BCT: average monthly money market rate (TMM)",
+  bna_documents: "BNA (Banque Nationale Agricole): code of obligations and contracts",
+  bvmt: "Tunis Stock Exchange: pages of the listed companies",
+  cga_agents: "CGA: annual report, geographical distribution of insurance agents",
+  cga_rapports: "CGA: annual reports on the insurance sector",
+  cga_reglementation: "CGA: legal framework (Insurance Code, texts, circulars, regulations)",
+  cga_societes: "CGA: list of companies (official websites), logos taken from these websites",
+  cga_stats: "CGA: insurance market statistics",
+  cmf_ape: "CMF: list of companies that raise funds from the public (listing status)",
+  cmf_etats: "CMF: annual financial statements of the companies",
+  cmf_indic_trim: "CMF: quarterly activity indicators",
+  cmf_rapports: "CMF: annual reports of the companies",
+  cna_algerie: "CNA (Algeria): Algerian insurance market, for the three-country comparison",
+  finances_lois: "Ministry of Finance: finance laws",
+  ftusa_rapport: "FTUSA: annual market report",
+  ftusa_reglementation: "FTUSA: institutional framework, common notes, agreements and tariffs",
+  ftusa_secteur: "FTUSA: premiums by company, penetration rate and premium per capita",
+  ins_ipc: "INS: consumer price index",
+  jibaya_codes: "jibaya.tn (Ministry of Finance): personal and corporate income tax code, common notes",
+  jort_lapresse: "JORT: finance laws posted online by La Presse (unofficial copy)",
+  rapports_texte: "CGA and FTUSA: full text of the annual reports on the sector (search, summary)",
+  sites_rapports: "Official company websites: annual reports and financial statements",
+  transport_reglementation: "Ministry of Transport: maritime trade code",
+};
+export function sourceName(x: { id: string; nom: string }, locale: SiteLocale): { text: string; lang: "fr" | "en" } {
+  const en = locale === "en" ? SOURCES_EN[x.id] : undefined;
+  return en ? { text: en, lang: "en" } : { text: x.nom, lang: "fr" };
+}

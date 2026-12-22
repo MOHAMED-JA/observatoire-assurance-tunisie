@@ -104,7 +104,7 @@ function layoutDefects(page: Page) {
 }
 
 // Version anglaise : pages principales seulement.
-const PAGES_EN = ["", "marche/", "compagnies/", "compagnies/1/", "analyse/", "comparateur/", "auto/", "vie/", "sante/", "methodologie/"];
+const PAGES_EN = ["", "marche/", "compagnies/", "compagnies/1/", "analyse/", "comparateur/", "auto/", "vie/", "sante/", "benchmark/", "methodologie/", "sources/", "mentions-legales/"];
 
 for (const lang of [...LANGS, "en"] as const) {
   for (const path of lang === "en" ? PAGES_EN : PAGES) {

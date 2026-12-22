@@ -1,5 +1,6 @@
-// Textes de la rubrique « Benchmark » (FR/AR).
-import type { Locale } from "./format";
+// Textes de la rubrique « Benchmark » (FR/AR ; anglais : i18n-benchmark-en.ts).
+import type { SiteLocale } from "./format";
+import { benchEn } from "./i18n-benchmark-en";
 import type { Mode, Section } from "./benchmark";
 
 const fr = {
@@ -86,8 +87,15 @@ const fr = {
 
 /** Notes des indicateurs (rédigées en français par le collecteur) traduites pour la page en arabe. */
 export const NOTES_AR: Record<string, string> = {
-  "Rapport annuel du Comité général des assurances, annexe « Principaux indicateurs du secteur d'assurance par compagnie ».": "التقرير السنوي للهيئة العامة للتأمين، ملحق « المؤشرات الرئيسية لقطاع التأمين حسب الشركة ».",
-  "Primes émises (états financiers) / effectif publié par le CGA pour le même exercice.": "الأقساط المصدرة (القوائم المالية) / عدد الأعوان المنشور من الهيئة العامة للتأمين لنفس السنة.",
+  "Effectif publié par la société dans les notes de ses états financiers ; à défaut, rapport annuel du Comité général des assurances (annexe « Principaux indicateurs du secteur d'assurance par compagnie »).": "عدد الأعوان الذي تنشره الشركة في إيضاحات قوائمها المالية؛ وعند غيابه، التقرير السنوي للهيئة العامة للتأمين (ملحق « المؤشرات الرئيسية لقطاع التأمين حسب الشركة »).",
+  "Primes émises (états financiers) / effectif du même exercice.": "الأقساط المصدرة (القوائم المالية) / عدد الأعوان لنفس السنة.",
+  "Charges de personnel / effectif de l'exercice.": "أعباء الأعوان / عدد الأعوان للسنة.",
+  "Charges de personnel de l'exercice, notes des états financiers (note « Ventilation des charges de personnel » ou charges par nature).": "أعباء الأعوان للسنة، إيضاحات القوائم المالية (إيضاح توزيع أعباء الأعوان أو الأعباء حسب الطبيعة).",
+  "Total des charges par nature imprimé dans les notes (tableau de passage aux charges par destination) ; non disponible quand la société ne l'imprime pas.": "مجموع الأعباء حسب الطبيعة المنشور في الإيضاحات (جدول المرور إلى الأعباء حسب الوجهة)؛ غير متوفر إذا لم تنشره الشركة.",
+  "Valeurs brutes (colonne « Brut » de l'actif) ; fonds propres avant affectation.": "القيم الخام (عمود « الخام » من الأصول)؛ الأموال الذاتية قبل التخصيص.",
+  "Valeurs nettes (après amortissements et provisions).": "القيم الصافية (بعد الاستهلاكات والمدخرات).",
+  "Non-vie et vie, colonnes « opérations nettes » des états techniques.": "غير الحياة والحياة، أعمدة « العمليات الصافية » من القوائم الفنية.",
+  "État technique vie, colonne « opérations nettes » : (CHV1 + CHV2) / PRV1, chaque montant contrôlé par brut ± cessions = net.": "القائمة الفنية للحياة، عمود « العمليات الصافية »: (CHV1 + CHV2) / PRV1، ويُراقب كل مبلغ بالقاعدة: الخام ± الإسناد = الصافي.",
   "Charges cédées = solde de réassurance + primes cédées − commissions reçues.": "الأعباء المسندة = رصيد إعادة التأمين + الأقساط المسندة − العمولات المقبوضة.",
   "Primes du rapport annuel de la FTUSA.": "أقساط التقرير السنوي للجامعة التونسية لشركات التأمين.",
   "Capitaux propres avant affectation (y compris le résultat de l'exercice).": "الأموال الذاتية قبل التخصيص (بما فيها نتيجة السنة).",
@@ -179,7 +187,7 @@ const ar: BenchDict = {
   solvArticles: "مجلة التأمين، الفصلان 58 و58 مكرر (القانون عدد 37 لسنة 2002 المؤرخ في 1 أفريل 2002)",
 };
 
-export function getBenchDict(locale: Locale): BenchDict {
-  return locale === "ar" ? ar : fr;
+export function getBenchDict(locale: SiteLocale): BenchDict {
+  return locale === "en" ? benchEn : locale === "ar" ? ar : fr;
 }
 export type { BenchDict };

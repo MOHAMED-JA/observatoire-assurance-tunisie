@@ -55,7 +55,7 @@ export const santeEn: SanteDict = {
     market: "Market ({n} companies)",
     note: "Gross loss ratio = claims incurred / earned premiums. Combined ratio = (claims incurred + expenses) / earned premiums; above 100%, the line loses money before investment income. A company that does not publish the breakdown by line of business is not shown.",
     none: "No year yet has enough companies publishing the technical account of health insurance.",
-    more: "All the health ratios, company by company, are in the Benchmark (“Santé” line).",
+    more: "All the health ratios, company by company, are in the Benchmark (“Health” line).",
   },
   table: "See the data",
   exportLabel: "Download",

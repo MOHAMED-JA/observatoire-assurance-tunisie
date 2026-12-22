@@ -1,4 +1,4 @@
-// Textes anglais communs (accueil, marché, compagnies, comparateur, analyse, méthodologie, en-tête et pied de page ; branches : i18n-branch-en.ts).
+// Textes anglais communs (accueil, marché, compagnies, comparateur, analyse, méthodologie, sources, mentions légales, en-tête et pied de page ; branches : i18n-branch-en.ts).
 // Seules les sections listées ici existent en anglais : getDict("en") ne donne pas accès aux autres (voir SiteDict).
 import type { SiteDict } from "./i18n";
 
@@ -136,6 +136,28 @@ export const en: SiteDict = {
     min: "Choose at least 2 companies.",
     max: "8 companies at most.",
   },
+  freshness: {
+    title: "Freshness of the sources",
+    ok: "All sources are up to date.",
+    some: "{n} source(s) to watch",
+    colors: { vert: "up to date", orange: "late", rouge: "down or blocked", gris: "never read" },
+    details: "Details of the sources",
+  },
+  sourcesPage: {
+    title: "Sources",
+    intro: "Status of each source at the last collection. The sources are read twice a day (06:00 and 18:30, Tunis time).",
+    status: "Status",
+    lastCheck: "Last check",
+    lastSuccess: "Last success",
+    lastPub: "Latest data published",
+    frequency: "Frequency",
+    message: "Message",
+    history: "Last runs",
+    historyOk: "{ok} successful out of {n}",
+    run: { succes: "new data", rien_de_neuf: "nothing new", partiel: "partial", echec: "failure" },
+    freq: { quotidienne: "daily", mensuelle: "monthly", trimestrielle: "quarterly", annuelle: "annual", evenementielle: "at each decision", hebdomadaire: "weekly" },
+  },
+  legal: { title: "Legal notice" },
   method: { title: "Methodology", unit: "Unit", definition: "Definition", defsTitle: "Definitions of the indicators" },
   analysis: {
     title: "Statistics and financial analysis",

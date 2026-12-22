@@ -3,18 +3,18 @@ import { BenchmarkExplorer } from "@/components/benchmark-explorer";
 import { PageTitle } from "@/components/page-title";
 import { SourceNote } from "@/components/source-note";
 import { getBenchmark, getSources } from "@/lib/data";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getBenchDict } from "@/lib/i18n-benchmark";
 import { sectionMeta } from "@/lib/seo";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const locale = (await params).locale;
   const t = getBenchDict(locale);
   return sectionMeta(locale, "benchmark", t.title, t.intro);
 }
 
-export default async function BenchmarkPage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function BenchmarkPage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const t = getBenchDict(locale);
   const data = getBenchmark();

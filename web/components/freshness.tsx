@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CircleAlert, CircleCheck, CircleSlash, CircleX } from "lucide-react";
-import type { Locale } from "@/lib/format";
+import type { Locale, SiteLocale } from "@/lib/format";
 import { fmtDateTime } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import type { Couleur, Meta, SourceStatus } from "@/lib/types";
@@ -12,11 +12,11 @@ const TONE: Record<Couleur, string> = {
 };
 
 /** Pastille d'état : icône + libellé, jamais la couleur seule. */
-export function StatusPill({ couleur, locale }: { couleur: Couleur; locale: Locale }) {
+export function StatusPill({ couleur, locale }: { couleur: Couleur; locale: SiteLocale }) {
   const Icon = ICON[couleur];
   return (
     <span className={`inline-flex items-center gap-1 text-sm ${TONE[couleur]}`}>
-      <Icon size={16} aria-hidden /> <span className="text-ink">{getDict(locale).freshness.colors[couleur]}</span>
+      <Icon size={16} className="shrink-0" aria-hidden /> <span className="text-ink">{getDict(locale).freshness.colors[couleur]}</span>
     </span>
   );
 }

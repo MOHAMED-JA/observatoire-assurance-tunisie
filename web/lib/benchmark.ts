@@ -2,14 +2,17 @@
 // pondérés des ensembles de comparaison, rangs, écarts et points d'attention. Aucune valeur n'est inventée :
 // un poste manquant donne « non disponible » (null), jamais zéro.
 
+import type { SiteLocale } from "./format";
+import { benchLabelEn } from "./i18n-benchmark-en";
+
 /** % : taux ; x : multiple ; nb : effectif (nombre) ; dt : dinars (montant par employé). */
 export type Unite = "%" | "x" | "nb" | "dt";
 
 /** Échelle d'affichage (valeur × échelle), nombre de décimales et suffixe de l'unité. */
-export function unitFormat(u: Unite, locale: "fr" | "ar"): { scale: number; digits: number; suffix: string } {
+export function unitFormat(u: Unite, locale: SiteLocale): { scale: number; digits: number; suffix: string } {
   if (u === "%") return { scale: 100, digits: 1, suffix: "%" };
   if (u === "x") return { scale: 1, digits: 2, suffix: "x" };
-  if (u === "dt") return { scale: 0.001, digits: 0, suffix: locale === "ar" ? "ألف د" : "mille DT" };
+  if (u === "dt") return { scale: 0.001, digits: 0, suffix: locale === "ar" ? "ألف د" : locale === "en" ? "k TND" : "mille DT" };
   return { scale: 1, digits: 0, suffix: "" };
 }
 export type Sens = "up" | "down" | null;
@@ -308,8 +311,8 @@ export function yearsOf(b: Benchmark, e: Entite): number[] {
 }
 
 /** Libellé d'un indicateur dans la langue de la page. */
-export function label(ind: Indicateur, locale: "fr" | "ar"): string {
-  return locale === "ar" ? ind.ar : ind.fr;
+export function label(ind: Indicateur, locale: SiteLocale): string {
+  return locale === "ar" ? ind.ar : (locale === "en" ? benchLabelEn(ind) : undefined) ?? ind.fr;
 }
 
 /** Ordre des rubriques : celui du classeur de référence, puis les ratios avancés. */

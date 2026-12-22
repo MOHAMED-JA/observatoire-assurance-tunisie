@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { sectionMeta } from "@/lib/seo";
 import { PageTitle } from "@/components/page-title";
 import { Prose } from "@/components/prose";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   return sectionMeta(locale, "legal", getDict(locale).legal.title);
 }
@@ -76,12 +76,48 @@ function Ar() {
   );
 }
 
-export default async function LegalPage({ params }: { params: Promise<{ locale: Locale }> }) {
+function En() {
+  return (
+    <Prose>
+      <h2>Publisher</h2>
+      <p>The Tunisia Insurance Observatory is a personal, non-commercial project with no connection to the institutions whose publications it uses (BCT, CMF, CGA, INS, BVMT, FTUSA). Contact: by opening an issue on the <a href="https://github.com/MOHAMED-JA/observatoire-assurance-tunisie/issues">project&apos;s public repository</a>, which also holds the code and the full history of the data.</p>
+      <h2>Hosting</h2>
+      <p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.</p>
+
+      <h2>Nature of the information</h2>
+      <p>The data is taken automatically from official publications. It is provided for information, with no guarantee of accuracy or completeness, and is neither official information nor investment advice. Each value links to the document it was taken from: in case of doubt, that document prevails.</p>
+
+      <h2>Personal data (Organic Law No. 2004-63 of 27 July 2004)</h2>
+      <ul>
+        <li>The site collects no personal data: no account, no form, no advertising, no cookie.</li>
+        <li>Audience measurement: since 8 December 2026, page views have been counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, an open source service that sets no cookie and keeps neither IP addresses nor personal identifiers. It records the page viewed, the site you come from, the browser, the screen size and the country deduced from the IP address (which is not kept). Only the total number of visitors is shown on the home page. A statistics blocker is enough not to be counted; see <a href="https://www.goatcounter.com/help/privacy">GoatCounter&apos;s privacy policy</a>.</li>
+        <li>Apart from this measurement, the pages call no third-party service (fonts, maps): your browser only contacts the site&apos;s server and GoatCounter.</li>
+        <li>The choice of light or dark theme is stored only in your browser (local storage) and is never sent.</li>
+        <li>The host may keep technical connection logs (IP address, date, page requested) for the security of the service; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub&apos;s privacy statement</a>. The publisher has no access to these logs.</li>
+        <li>The competent authority in Tunisia is the National Authority for Personal Data Protection (INPDP).</li>
+      </ul>
+
+      <h2>Reuse</h2>
+      <p>The data, charts and texts of the observatory are published under the <a href="https://creativecommons.org/licenses/by/4.0/deed.en">CC BY 4.0</a> licence; citation formats and press kit: <a href="../../fr/citer/" hrefLang="fr">Cite the observatory</a> (page in French). Tables can be downloaded (CSV, XLSX). If you reuse them, cite the original source shown next to each value, as well as the observatory. Indicators marked “calculated” are produced by the observatory with the formulas given on the <a href="../methodologie/">Methodology</a> page.</p>
+
+      <h2>Logos and trademarks</h2>
+      <p>The logos of the insurance companies are taken from their official websites (address given by the CGA) or, failing that, from the FTUSA website, and remain the property of their owners. They are used only to identify each company; when no logo could be verified, its initials are shown. The CGA and FTUSA logos, taken from their websites, accompany their own publications.</p>
+
+      <h2>Reporting an error</h2>
+      <p>Anomalies detected automatically are set aside and reported to the publisher. If you notice an error, compare with the source document (link under each value).</p>
+
+      <h2>Translation</h2>
+      <p>This page is translated from <a href="../../fr/mentions-legales/" hrefLang="fr">the French version</a>.</p>
+    </Prose>
+  );
+}
+
+export default async function LegalPage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   return (
     <>
       <PageTitle locale={locale} title={getDict(locale).legal.title} />
-      {locale === "ar" ? <Ar /> : <Fr />}
+      {locale === "ar" ? <Ar /> : locale === "en" ? <En /> : <Fr />}
     </>
   );
 }

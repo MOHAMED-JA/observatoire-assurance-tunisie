@@ -4,7 +4,7 @@ import { FileSpreadsheet, Loader2, Presentation } from "lucide-react";
 import { useState } from "react";
 import { Segmented } from "./ui/select";
 import { peerSet, type Benchmark, type Entite, type Mode } from "@/lib/benchmark";
-import type { Locale } from "@/lib/format";
+import type { Locale, SiteLocale } from "@/lib/format";
 import { getBenchDict } from "@/lib/i18n-benchmark";
 import { fill } from "@/lib/i18n-plus";
 import { cn } from "@/lib/utils";
@@ -13,11 +13,11 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /** Export PowerPoint / Excel du benchmark. Les bibliothèques ne sont téléchargées qu'au clic ; rien n'est envoyé. */
 export function BenchmarkExport({ locale, b, e, year, mode, members }: {
-  locale: Locale; b: Benchmark; e: Entite; year: number; mode: Mode; members: Entite[];
+  locale: SiteLocale; b: Benchmark; e: Entite; year: number; mode: Mode; members: Entite[];
 }) {
   const t = getBenchDict(locale);
   const [theme, setTheme] = useState<"sombre" | "clair">("sombre");
-  const [lang, setLang] = useState<Locale>(locale);
+  const [lang, setLang] = useState<Locale>(locale === "ar" ? "ar" : "fr");
   const [busy, setBusy] = useState<"pptx" | "xlsx" | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const ids = members.map((m) => m.id);
