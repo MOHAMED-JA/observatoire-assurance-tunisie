@@ -669,9 +669,9 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/at_takafulia_efd311223.pdf",
    "sha256": "74e79d7726ec5a345fdc5f0a26bafaad7deaf13812232a06ff492cf518c1d9a9",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261214075411/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/at_takafulia_efd311223.pdf",
+   "archive_le": "2026-12-14T07:54:11Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/uib_assurances_efd311223.pdf",
@@ -2391,79 +2391,79 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD3112_2005.pdf",
    "sha256": "374bd4c09c46701746cb344d4fe36fc78366479200ee937c5311b81684cd8daa",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251006103028/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD3112_2005.pdf",
+   "archive_le": "2025-10-06T10:30:28Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNISRE_EFD3112_2005.pdf",
    "sha256": "f275c3057bc5ef7a8a0bd70776ff718a96229a4d7612930a4e09567788227f1a",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260517183747/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TUNISRE_EFD3112_2005.pdf",
+   "archive_le": "2026-05-17T18:37:47Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD3112_2004.pdf",
    "sha256": "797502732dd240d4c30d34b211705e4a2486ca2c7a911144451cb6bec9e9cc67",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261222001405/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD3112_2004.pdf",
+   "archive_le": "2026-12-22T00:14:05Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD3112_2004.pdf",
    "sha256": "b4bce44e0701f5ffd4dc461a49dfee694a0fb9301f42c5258e303cea780be027",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240923211451/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD3112_2004.pdf",
+   "archive_le": "2024-09-23T21:14:51Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Astree_EFP3112_2003.pdf",
    "sha256": "2cd9a106c2cb6910e976c1567a6a782548669088e8672889bb40d1b815fbd805",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240330062526/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Astree_EFP3112_2003.pdf",
+   "archive_le": "2024-03-30T06:25:26Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD3112_2003.pdf",
    "sha256": "152b56123f28dc2070a093d6973a7dd831470da4652c3dd31ff5a19340279d6d",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20241114171215/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD3112_2003.pdf",
+   "archive_le": "2024-11-14T17:12:15Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD3112_2003.pdf",
    "sha256": "c93ce63f07fbd6abdb4f1216e75387585eb7f57e92bcf8fd83eaaa3724b69a92",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260517183816/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD3112_2003.pdf",
+   "archive_le": "2026-05-17T18:38:16Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TunisRe_EFD3112_2003.pdf",
    "sha256": "31da842564e898cc26dfbf62b408005dac7d7ad6073a351bb5e5a6353184660b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260716113919/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/TunisRe_EFD3112_2003.pdf",
+   "archive_le": "2026-07-16T11:39:19Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD3112_2002.pdf",
    "sha256": "93ddb2cbcee9d2fe5c89b219ea19e372dd58bdd15c33d93571bad189b28704c5",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250806061524/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD3112_2002.pdf",
+   "archive_le": "2025-08-06T06:15:24Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311212.pdf",
    "sha256": "a029b595eae8470be57567dba822c794c349022ab5c4f76a33b0d40c9bd98029",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261222001622/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311212.pdf",
+   "archive_le": "2026-12-22T00:16:22Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311211.pdf",
    "sha256": "536c603c1c532e7bb5c343697104fa1fd3f799c96fbb424b32bc34c52a416672",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261222001702/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311211.pdf",
+   "archive_le": "2026-12-22T00:17:02Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311210.pdf",
@@ -7885,9 +7885,9 @@
   }
  ],
  "resume": {
-  "archive": 140,
-  "existant": 152,
-  "echec": 49,
-  "en_attente": 785
+  "archive": 143,
+  "existant": 161,
+  "echec": 48,
+  "en_attente": 774
  }
 }
