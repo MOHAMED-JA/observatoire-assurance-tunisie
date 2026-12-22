@@ -1,0 +1,65 @@
+import type { SiteLocale } from "./format";
+
+const fr = {
+  title: "Copilote vocal", intro: "Parlez au site, ou écrivez : il ouvre la bonne page, affiche le résultat et répond à voix haute, avec la source.",
+  open: "Ouvrir le copilote vocal", close: "Fermer le copilote", placeholder: "Ex. : compare STAR et GAT en 2025", label: "Votre demande", send: "Envoyer",
+  voiceOn: "Réponse à voix haute activée", voiceOff: "Réponse à voix haute coupée", stop: "Arrêter la voix", loading: "Recherche…",
+  noMic: "Ce navigateur ne sait pas dicter : écrivez votre demande.",
+  privacy: "Les réponses sont calculées dans votre navigateur. Avec Chrome et Edge, la dictée passe par leur service de reconnaissance vocale.",
+  tryIt: "Essayez", source: "Source", details: "Ouvrir la page", failed: "Les données n'ont pas pu être chargées. Vérifiez la connexion et réessayez.",
+  opened: "J'ouvre la page « {p} ».", openedFr: "J'ouvre la page « {p} », disponible en français.", company: "Voici la fiche de {nom}.", back: "Page précédente.", stopped: "D'accord, je me tais.",
+  duel: "{a} face à {b}, exercice {y}.", merger: "Calcul, pas une prévision. {s}", mergerNo: "La part de marché de l'ensemble {a} et {b} n'est pas disponible pour cet exercice ; la page montre les comptes additionnés.",
+  unknown: "Je n'ai pas compris cette demande. Essayez par exemple : « ouvre la branche auto » ou « primes de STAR en 2024 ».",
+  examplesTitle: "Ce que vous pouvez dire", startTitle: "Commencer", start: "Ouvrir le copilote", where: "Le bouton rond, en bas de chaque page, ouvre aussi le copilote.",
+  groups: [
+    { t: "Comparer", e: ["compare STAR et GAT en 2025", "COMAR contre ASTREE"] },
+    { t: "Ouvrir une page", e: ["ouvre la branche auto", "montre la fiche de BH Assurance", "va à la réglementation"] },
+    { t: "Comprendre une variation", e: ["pourquoi les primes ont augmenté en 2025", "pourquoi les primes de STAR ont changé entre 2023 et 2025"] },
+    { t: "Simuler une fusion", e: ["fusion de GAT et GAT VIE"] },
+    { t: "Poser une question", e: ["primes de STAR en 2024", "quelle est la part de marché de COMAR"] },
+    { t: "Contrôler la voix", e: ["stop", "retour"] },
+  ],
+  limits: "Le copilote suit des règles : il ne comprend pas toutes les tournures et n'invente jamais un chiffre. Quand il ne trouve pas, il le dit.",
+};
+const ar: typeof fr = {
+  title: "المساعد الصوتي", intro: "تحدّث إلى الموقع أو اكتب: يفتح الصفحة المناسبة ويعرض النتيجة ويجيب بصوت عالٍ مع ذكر المصدر.",
+  open: "فتح المساعد الصوتي", close: "إغلاق المساعد", placeholder: "مثال: قارن STAR و GAT في 2025", label: "طلبك", send: "إرسال",
+  voiceOn: "الإجابة الصوتية مفعّلة", voiceOff: "الإجابة الصوتية موقوفة", stop: "إيقاف الصوت", loading: "جارٍ البحث…",
+  noMic: "هذا المتصفح لا يدعم الإملاء: اكتب طلبك.",
+  privacy: "تُحسب الإجابات داخل متصفحك. مع Chrome وEdge يمرّ الإملاء عبر خدمة التعرّف على الكلام الخاصة بهما.",
+  tryIt: "جرّب", source: "المصدر", details: "فتح الصفحة", failed: "تعذّر تحميل المعطيات. تحقّق من الاتصال ثم أعد المحاولة.",
+  opened: "أفتح صفحة «{p}».", openedFr: "أفتح صفحة «{p}».", company: "هذه بطاقة {nom}.", back: "الصفحة السابقة.", stopped: "حسنًا، أصمت.",
+  duel: "{a} في مواجهة {b}، سنة {y}.", merger: "هذا حساب وليس توقعًا. {s}", mergerNo: "حصة السوق للمجموع {a} و{b} غير متوفرة لهذه السنة؛ تعرض الصفحة الحسابات المجموعة.",
+  unknown: "لم أفهم هذا الطلب. جرّب مثلًا: «افتح فرع السيارات» أو «أقساط ستار سنة 2024».",
+  examplesTitle: "ماذا يمكنك أن تقول", startTitle: "ابدأ", start: "فتح المساعد", where: "الزر الدائري أسفل كل صفحة يفتح المساعد أيضًا.",
+  groups: [
+    { t: "المقارنة", e: ["قارن STAR و GAT في 2025", "كومار ضد ASTREE"] },
+    { t: "فتح صفحة", e: ["افتح فرع السيارات", "افتح صفحة ستار", "اذهب إلى التشريع"] },
+    { t: "فهم تغيّر", e: ["لماذا ارتفعت الأقساط في 2025", "لماذا تغيرت أقساط ستار بين 2023 و 2025"] },
+    { t: "محاكاة اندماج", e: ["اندماج GAT و GAT VIE"] },
+    { t: "طرح سؤال", e: ["أقساط ستار سنة 2024", "حصة السوق لشركة كومار"] },
+    { t: "التحكم في الصوت", e: ["توقف", "رجوع"] },
+  ],
+  limits: "يتبع المساعد قواعد محددة: لا يفهم كل الصيغ ولا يختلق رقمًا أبدًا. وإذا لم يجد، يقول ذلك.",
+};
+const en: typeof fr = {
+  title: "Voice copilot", intro: "Speak to the site, or type: it opens the right page, shows the result and answers aloud, with the source.",
+  open: "Open the voice copilot", close: "Close the copilot", placeholder: "E.g. compare STAR and GAT in 2025", label: "Your request", send: "Send",
+  voiceOn: "Spoken answers on", voiceOff: "Spoken answers off", stop: "Stop the voice", loading: "Searching…",
+  noMic: "This browser cannot take dictation: type your request.",
+  privacy: "Answers are computed in your browser. With Chrome and Edge, dictation goes through their speech recognition service.",
+  tryIt: "Try", source: "Source", details: "Open the page", failed: "The data could not be loaded. Check the connection and try again.",
+  opened: "Opening “{p}”.", openedFr: "Opening “{p}”, available in French only.", company: "Here is the page for {nom}.", back: "Previous page.", stopped: "OK, I'll be quiet.",
+  duel: "{a} against {b}, {y}.", merger: "A calculation, not a forecast. {s}", mergerNo: "The market share of {a} and {b} combined is not available for this year; the page shows the accounts added up.",
+  unknown: "I did not understand that request. Try for example: “open motor insurance” or “compare STAR and GAT”.",
+  examplesTitle: "What you can say", startTitle: "Get started", start: "Open the copilot", where: "The round button at the bottom of every page also opens the copilot.",
+  groups: [
+    { t: "Compare", e: ["compare STAR and GAT in 2025", "COMAR against ASTREE"] },
+    { t: "Open a page", e: ["open motor insurance", "show BH Assurance", "go to the benchmark"] },
+    { t: "Understand a change", e: ["why did premiums rise in 2025", "why did STAR premiums change between 2023 and 2025"] },
+    { t: "Simulate a merger", e: ["merger of GAT and GAT VIE"] },
+    { t: "Control the voice", e: ["stop", "go back"] },
+  ],
+  limits: "The copilot follows rules: it does not understand every phrasing and never makes up a figure. When it finds nothing, it says so.",
+};
+export const getCopilotDict = (l: SiteLocale) => ({ fr, ar, en })[l];

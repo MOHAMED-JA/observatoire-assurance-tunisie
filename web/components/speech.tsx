@@ -108,6 +108,33 @@ function silence(): number {
   return id;
 }
 
+const canSpeak = () => typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+
+/** Dit des phrases (copilote). Rend la fonction qui les arrête, sans effet si une autre lecture a pris la suite. */
+export function speak(parts: string[], locale: SiteLocale, onEnd?: () => void): () => void {
+  if (!canSpeak()) { onEnd?.(); return () => {}; }
+  const id = silence();
+  const synth = window.speechSynthesis;
+  const voice = synth.getVoices().find((x) => x.lang.toLowerCase().startsWith(locale)) ?? null;
+  const queue = parts.flatMap((p) => speechChunks(p));
+  let k = 0;
+  const next = () => {
+    if (id !== current || k >= queue.length) { onEnd?.(); return; }
+    const u = new SpeechSynthesisUtterance(queue[k++]!);
+    u.lang = SPEECH_LANG[locale];
+    if (voice) u.voice = voice;
+    u.onend = next;
+    u.onerror = next;
+    synth.speak(u);
+  };
+  next();
+  return () => { if (id === current) silence(); };
+}
+/** Safari n'autorise la voix qu'après un geste : une phrase vide, dite au clic, l'autorise pour la réponse. */
+export function unlockSpeech() {
+  if (canSpeak() && !window.speechSynthesis.speaking) window.speechSynthesis.speak(new SpeechSynthesisUtterance(""));
+}
+
 /** Lecture à voix haute par la synthèse vocale de l'appareil. `getParts()` rend les passages à lire, dans l'ordre ;
  *  `onPart(i)` signale le passage en cours (pour le faire défiler). */
 export function ReadAloud({ locale, lang, getParts, onPart, className }: {
