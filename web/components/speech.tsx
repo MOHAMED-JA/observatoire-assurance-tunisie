@@ -26,7 +26,15 @@ function recognitionCtor(): RecognitionCtor | null {
 const SPEECH_LANG: Record<SiteLocale, string> = { fr: "fr-FR", ar: "ar-TN", en: "en-GB" };
 
 /** Bouton micro : dicte dans un champ. `onText(texte, final)` ; rien n'est affiché si le navigateur ne sait pas dicter. */
-export function VoiceInput({ locale, onText, className }: { locale: SiteLocale; onText: (text: string, final: boolean) => void; className?: string }) {
+export function VoiceInput({ locale, onText, className, listen = 0, onSilence }: {
+  locale: SiteLocale; className?: string;
+  /** `heard` : les autres phrases que le navigateur croit avoir entendues, la plus probable en tête */
+  onText: (text: string, final: boolean, heard?: string[]) => void;
+  /** changer ce nombre (non nul) ouvre le micro sans clic : conversation mains libres */
+  listen?: number;
+  /** le micro s'est fermé sans rien entendre */
+  onSilence?: () => void;
+}) {
   const v = getLot3Dict(locale).voice;
   const [supported, setSupported] = useState(false);
   const [on, setOn] = useState(false);
@@ -34,6 +42,8 @@ export function VoiceInput({ locale, onText, className }: { locale: SiteLocale; 
   const rec = useRef<RecognitionLike | null>(null);
   const cb = useRef(onText);
   cb.current = onText;
+  const quiet = useRef(onSilence);
+  quiet.current = onSilence;
 
   useEffect(() => { setSupported(!!recognitionCtor()); return () => rec.current?.abort(); }, []);
 
@@ -45,7 +55,8 @@ export function VoiceInput({ locale, onText, className }: { locale: SiteLocale; 
     r.lang = SPEECH_LANG[locale];
     r.interimResults = true;
     r.continuous = false;
-    r.maxAlternatives = 1;
+    r.maxAlternatives = 5;
+    let heardOnce = false;
     r.onresult = (e) => {
       let text = "";
       let final = false;
@@ -53,17 +64,23 @@ export function VoiceInput({ locale, onText, className }: { locale: SiteLocale; 
         text += e.results[i]![0]!.transcript;
         if (e.results[i]!.isFinal) final = true;
       }
-      cb.current(text.trim(), final);
+      const only = e.results.length === 1 ? e.results[0]! : null;
+      if (final) heardOnce = true;
+      cb.current(text.trim(), final, final && only ? Array.from({ length: only.length }, (_, i) => only[i]!.transcript.trim()).filter(Boolean) : undefined);
     };
     r.onerror = (e) => {
       setMsg(e.error === "not-allowed" || e.error === "service-not-allowed" ? v.denied : e.error === "no-speech" || e.error === "aborted" ? null : t(v.failed, { e: e.error }));
     };
-    r.onend = () => setOn(false);
+    r.onend = () => { setOn(false); if (!heardOnce) quiet.current?.(); };
     rec.current = r;
     setMsg(null);
     setOn(true);
     try { r.start(); } catch { setOn(false); }
   };
+
+  const start = useRef(toggle);
+  start.current = toggle;
+  useEffect(() => { if (listen && !on) start.current(); /* seul un nouveau numéro ouvre le micro */ }, [listen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!supported) return null;
   return (
@@ -115,7 +132,9 @@ export function speak(parts: string[], locale: SiteLocale, onEnd?: () => void): 
   if (!canSpeak()) { onEnd?.(); return () => {}; }
   const id = silence();
   const synth = window.speechSynthesis;
-  const voice = synth.getVoices().find((x) => x.lang.toLowerCase().startsWith(locale)) ?? null;
+  // la voix la plus naturelle de l'appareil dans cette langue
+  const voice = synth.getVoices().filter((x) => x.lang.toLowerCase().startsWith(locale))
+    .sort((a, b) => Number(/natural|premium|enhanced|neural|google/i.test(b.name)) - Number(/natural|premium|enhanced|neural|google/i.test(a.name)))[0] ?? null;
   const queue = parts.flatMap((p) => speechChunks(p));
   let k = 0;
   const next = () => {

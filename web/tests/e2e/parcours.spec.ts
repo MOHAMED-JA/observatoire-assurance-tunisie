@@ -2697,6 +2697,53 @@ test("copilote : questions, ordres en arabe et en anglais, demande incomprise", 
   await expect(page.getByTestId("copilot-reply")).toHaveAttribute("data-ok", "false");
 });
 
+test("copilote : conversation suivie, suggestion cliquable, historique, puis effacement", async ({ page }) => {
+  await page.addInitScript(fakeVoice);
+  await page.goto("fr/copilote/");
+  await page.getByTestId("copilot-launch").click();
+  const say = async (q: string) => { await page.getByTestId("copilot-input").fill(q); await page.keyboard.press("Enter"); };
+  await say("que penses-tu de STAR");
+  await expect(page.getByTestId("copilot-text")).toContainText("À surveiller");
+  await say("et la COMAR");
+  await expect(page.getByTestId("copilot-text")).toContainText(/^COMAR a gagné/);
+  await expect(page).toHaveURL(/copilote\/$/);
+  await expect(page.getByTestId("copilot")).toContainText("STAR a gagné");              // la réponse précédente reste lisible
+  await page.getByTestId("copilot-suggest").first().click();
+  await expect(page.getByTestId("copilot-text")).toContainText("primes émises");
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __said: string[] }).__said.join(" "))).toContain("millions de dinars");
+  await page.getByTestId("copilot-clear").click();
+  await expect(page.getByTestId("copilot-example").first()).toBeVisible();
+});
+
+test("copilote : mains libres, le micro se rouvre après la réponse et choisit la phrase la plus claire", async ({ page }) => {
+  await page.addInitScript(() => {                                                      // DEMO-TEST : micro et voix simulés
+    const w = window as unknown as Record<string, unknown> & { __starts: number };
+    w.__starts = 0;
+    Object.defineProperty(window, "speechSynthesis", { configurable: true, value: {
+      speaking: false, getVoices: () => [], speak: (u: { onend?: () => void }) => setTimeout(() => u.onend?.(), 5), cancel: () => {}, pause: () => {}, resume: () => {},
+    } });
+    class Fake {
+      onresult?: (e: unknown) => void; onend?: () => void;
+      start() {
+        const n = ++w.__starts;
+        if (n === 1) setTimeout(() => {
+          this.onresult?.({ resultIndex: 0, results: [Object.assign([{ transcript: "primes de start en deux mille" }, { transcript: "primes de STAR en 2024" }], { isFinal: true })] });
+          this.onend?.();
+        }, 30);
+        else setTimeout(() => this.onend?.(), 30);                                       // silence : le mode s'arrête seul
+      }
+      stop() { this.onend?.(); } abort() {}
+    }
+    w.SpeechRecognition = Fake; w.webkitSpeechRecognition = Fake;
+  });
+  await page.goto("fr/");
+  await page.getByTestId("copilot-open").click();
+  await page.getByTestId("copilot-hands").click();
+  await expect(page.getByTestId("copilot-text")).toContainText("STAR en 2024");
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __starts: number }).__starts)).toBe(2);
+  await expect(page.getByTestId("copilot-hands")).toHaveAttribute("aria-pressed", "false");
+});
+
 /* ---------- Ville 3D ---------- */
 
 test("ville 3D : années, choix d'une compagnie, promenade", async ({ page }) => {

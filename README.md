@@ -105,9 +105,13 @@ Pages en français, arabe et anglais, sans nouvelle source ; textes dans `web/li
 ## Copilote vocal et ville 3D (22/12/2026)
 
 - **Copilote** (bouton rond de toutes les pages, `/copilote/`) : `web/lib/copilot.ts` reconnaît les ordres (ouvrir, comparer,
-  fusionner, expliquer une variation, se taire) par des règles ; toute autre phrase va au moteur de l'assistant.
-  `copilot-engine.ts` calcule la réponse dans le navigateur et n'est chargé qu'à la première demande. Voix et dictée :
-  fonctions du navigateur, aucun service payant. La voix s'arrête quand le visiteur change de page.
+  fusionner, expliquer une variation, se taire) ; toute autre phrase va à `web/lib/copilot-brain.ts`, partagé avec `/assistant/`.
+  Il combine les données publiées : avis sur une compagnie, seuils, sommes et écarts, évolutions, comptes d'une branche,
+  code des assurances, vocabulaire, pays voisins. Il répond dans la langue de la question (français, arabe, tunisien, anglais)
+  et garde le fil (« et la COMAR ? »). Un mot important non reconnu : il dit qu'il ne sait pas et propose des questions voisines.
+  Ce sont des règles, sans IA payante ni serveur. `tests/unit/copilot-brain.test.ts` vérifie que chaque question proposée a une réponse.
+  Voix et dictée : fonctions du navigateur ; parmi les phrases entendues, la plus compréhensible est retenue. Mains libres :
+  le micro se rouvre après la réponse et s'arrête au premier silence. La voix s'arrête quand le visiteur change de page.
 - **Ville 3D** (`/ville/`) : un immeuble par compagnie, hauteur proportionnelle aux primes émises (FTUSA), même échelle
   et même parcelle pour toutes les années (`web/lib/city.ts`, scène three.js dans `city-scene.ts`). Promenade au clavier,
   au doigt ou avec un casque WebXR ; tableau équivalent sous la scène, avec l'évolution des primes sur un an (calculée

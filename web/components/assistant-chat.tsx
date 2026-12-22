@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, FileText, MessageCircleQuestion, Send, Trash2 } from "lucide-react";
-import { answer, type Answer, type Ctx, type Kb } from "@/lib/assistant";
+import type { Answer, Ctx, Kb } from "@/lib/assistant";
 import { colon, type Locale } from "@/lib/format";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { rankPassages, type Passage, type ReportText } from "@/lib/report-search";
@@ -45,17 +45,24 @@ export function AssistantChat({ locale }: { locale: Locale }) {
     setLog((l) => l.map((e) => (e.id === id ? { ...e, passages: found } : e)));
   };
 
+  // une question à la fois : la suivante peut dépendre de la réponse
+  const queue = useRef(Promise.resolve());
   const ask = (question: string) => {
     const s = question.trim();
     if (!s) return;
     if (!kb) { pending.current.push(s); setQ(""); return; }
+    setQ("");
+    queue.current = queue.current.then(() => solve(s, kb)).catch(() => {});
+  };
+  const solve = async (s: string, kb: Kb) => {
+    const [{ reply, questionLang }, { json }] = await Promise.all([import("@/lib/copilot-brain"), import("@/lib/copilot-engine")]);
     const prev = ctx.current;
-    const a = answer(s, kb, locale, prev);
+    const r = await reply(s, { kb, locale: questionLang(s, locale), prev, load: (n) => json(n, BASE) });
+    const a: Answer = { ...r, sources: r.sources.map((x) => (x.url.startsWith("/") ? { ...x, url: BASE + x.url } : x)) };
     const follow = !!prev && a.ok && !!a.ctx && (a.ctx.metric === prev.metric || JSON.stringify(a.ctx.companies) === JSON.stringify(prev.companies)) && s.split(/\s+/).length <= 5;
-    if (a.ok) ctx.current = a.ctx;
+    if (a.ok || a.ctx) ctx.current = a.ctx;
     const id = Date.now() + Math.random();
     setLog((l) => [{ id, q: s, a, follow, passages: a.search ? undefined : null }, ...l].slice(0, 30));
-    setQ("");
     if (a.search) void searchReports(id, a.search, kb);
   };
 
@@ -109,7 +116,7 @@ function AnswerCard({ e, locale, onAsk }: { e: Entry; locale: Locale; onAsk: (q:
         {e.follow && <span className="ms-auto shrink-0 rounded-full bg-surface-2 px-2 py-0.5 text-[11px]">{t.followUp}</span>}
       </p>
       <div className={cn("mt-2 text-[15px] leading-relaxed", !a.ok && "text-ink-2")} data-testid="as-answer">
-        {a.text ? <p dir="auto">{a.text}</p>
+        {a.text ? <p dir="auto" className="whitespace-pre-line">{a.text}</p>
           : fallback && e.passages === undefined ? <p>{t.searching}</p>
           : fallback && e.passages?.length ? <p>{t.fromReports}</p>
           : <p>{a.page ? t.noValue : t.notUnderstood}</p>}
