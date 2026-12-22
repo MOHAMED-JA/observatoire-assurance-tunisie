@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { getLot4Dict } from "@/lib/i18n-lot4";
 import { buildScene, parsePolys, project, sceneBox, type View } from "@/lib/map3d";
 
@@ -31,7 +31,7 @@ function useTweened(target: Record<string, number>, ms = 650): Record<string, nu
 }
 
 export function AgentsMap3D({ locale, shapes, width, height, metric, fill, label, name, selected, onSelect, onTip, ariaLabel }: {
-  locale: Locale; shapes: Shape[]; width: number; height: number;
+  locale: SiteLocale; shapes: Shape[]; width: number; height: number;
   metric: (code: string) => number; fill: (code: string) => string; label: (code: string) => string;
   name: (code: string) => string; selected: string | null; onSelect: (code: string) => void;
   onTip: (code: string | null, el?: Element) => void; ariaLabel: string;

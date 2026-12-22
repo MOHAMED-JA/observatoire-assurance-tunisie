@@ -7,6 +7,7 @@ import { getAutoDict } from "@/lib/i18n-auto";
 import type { Benchmark } from "@/lib/benchmark";
 import { getBenchDict, NOTES_AR } from "@/lib/i18n-benchmark";
 import { benchLabelEn, NOTES_EN, SOLV_EN } from "@/lib/i18n-benchmark-en";
+import { getIntermediairesDict } from "@/lib/i18n-intermediaires";
 import { getSanteDict } from "@/lib/i18n-sante";
 import { getVieDict } from "@/lib/i18n-vie";
 import type { Activity, Analysis, Market } from "@/lib/types";
@@ -51,7 +52,7 @@ describe("libellés anglais des données", () => {
     const flat = (o: unknown, p = ""): [string, string][] => typeof o === "string" ? [[p, o]]
       : Object.entries(o as object).flatMap(([k, v]) => flat(v, `${p}.${k}`));
     const vars = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
-    for (const get of [getSanteDict, getAutoDict, getVieDict, getBenchDict]) {
+    for (const get of [getSanteDict, getAutoDict, getVieDict, getBenchDict, getIntermediairesDict]) {
       const en = new Map(flat(get("en")));
       const fr = flat(get("fr"));
       expect([...en.keys()].sort()).toEqual(fr.map(([k]) => k).sort());

@@ -214,3 +214,8 @@ export const BOURSE_EN: Record<string, string> = {
 export const stockItemLabel = (code: string, p: Named | undefined, locale: SiteLocale) => pick(p, BOURSE_EN[code], locale);
 /** Mode de cotation publié (« Continu », « Fixing ») ; le marché « Principal » s'écrit de la même façon en anglais. */
 export const quoteMode = (m: string | null, locale: SiteLocale) => (locale === "en" && m === "Continu" ? "Continuous" : m);
+
+/** Gouvernorats dont l'usage anglais diffère du nom français (sans accent, sans article). */
+const GOUVERNORAT_EN: Record<string, string> = { "TN-31": "Beja", "TN-33": "Kef", "TN-73": "Kebili", "TN-81": "Gabes", "TN-82": "Medenine" };
+export const governorateLabel = (g: { code: string; nom_fr: string; nom_ar: string }, locale: SiteLocale) =>
+  (locale === "ar" ? g.nom_ar : (locale === "en" ? GOUVERNORAT_EN[g.code] : undefined) ?? g.nom_fr);

@@ -1,5 +1,5 @@
-// Section « Intermédiaires et experts » de la page Agents (FR/AR).
-import type { Locale } from "./format";
+// Section « Intermédiaires et experts » de la page Agents (FR/AR/EN).
+import type { SiteLocale } from "./format";
 
 const fr = {
   title: "Intermédiaires et experts : agents, courtiers, producteurs vie",
@@ -55,6 +55,32 @@ const ar: IntermediairesDict = {
   exportLabel: "تصدير",
 };
 
-export function getIntermediairesDict(locale: Locale): IntermediairesDict {
-  return locale === "ar" ? ar : fr;
+const en: IntermediairesDict = {
+  title: "Intermediaries and experts: agents, brokers, life producers",
+  intro: "Numbers given every year in the annual report of the General Insurance Committee (CGA). The CGA publishes no list of brokers by name: only the numbers are available.",
+  kpi: {
+    total: "Insurance intermediaries",
+    agents: "General agents",
+    courtiers: "Brokerage firms",
+    producteurs: "Life insurance producers",
+    experts: "Registered loss adjusters",
+    commissaires: "Marine claims surveyors",
+  },
+  share: "Agents make up {pct}% of intermediaries in {annee}.",
+  chartAgents: "Agents and total intermediaries",
+  chartOthers: "Brokers and life insurance producers",
+  chartExperts: "Loss adjusters and marine claims surveyors",
+  table: "Table of numbers by year",
+  year: "Year",
+  source: "Source",
+  page: "CGA report {annee}, p. {page}",
+  missing: "Years not available (report not archived or text unreadable): {list}.",
+  expertsNote: "The report writes “nearly” before the number of loss adjusters: it is an order of magnitude published by the CGA.",
+  registers: "The lists by name of loss adjusters, marine claims surveyors and actuaries are kept by the FTUSA (articles 47 and 79 of the Insurance Code).",
+  registersLink: "Registers on the FTUSA website",
+  exportLabel: "Export",
+};
+
+export function getIntermediairesDict(locale: SiteLocale): IntermediairesDict {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

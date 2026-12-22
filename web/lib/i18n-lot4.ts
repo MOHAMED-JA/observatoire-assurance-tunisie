@@ -201,9 +201,17 @@ const ar: typeof fr = {
   },
 };
 
-/** Accessibilité et explications simples : seule section présente aussi en anglais. */
-type SiteLot4 = Pick<typeof fr, "a11y">;
+/** Sections présentes aussi en anglais : accessibilité et explications simples, carte des agents en relief. */
+type SiteLot4 = Pick<typeof fr, "a11y" | "map3d">;
 const en: SiteLot4 = {
+  map3d: {
+    view: "Map display",
+    flat: "Flat",
+    relief: "3D relief",
+    hint: "The height of each governorate is proportional to the value shown; same colours as on the flat map. Click a governorate for the details.",
+    rotate: "Rotation",
+    top: "The highest",
+  },
   a11y: {
     section: "Accessibility",
     contrast: "High contrast",
@@ -217,6 +225,7 @@ const en: SiteLot4 = {
       companies: "This is the list of insurance companies. Click a name to see its figures: money received from customers, profit and published documents.",
       company: "This page shows the figures of a single company. They come from its financial statements published by the CMF (the financial market regulator). The “Source” link opens the original document.",
       analysis: "This page explains the financial health of companies with “ratios”: a ratio compares two figures, for example the profit and the money invested. Each ratio has an explanation and its formula.",
+      agents: "An insurance agent sells policies for a company. The map shows how many agents work in each governorate. The darker the colour, the more agents there are.",
       benchmark: "Choose a company: the page compares each of its ratios with those of the market (or of its competitors). Green: better than the market. Orange: not as good. Each figure has a link to the official document; “not available” means that the company did not publish it.",
       compare: "Choose several companies to see their figures side by side. The same indicator is shown for all of them, for the same year.",
       health: "Health insurance refunds part of medical costs, on top of the public scheme (CNAM). It is mostly taken out by employers for their staff. The “loss ratio” compares what the company pays for care with what it receives in premiums: above 100%, it pays more than it receives.",

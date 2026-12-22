@@ -53,7 +53,7 @@ navigateur du visiteur.
   non officielle** dont l'utilisateur règle les poids (ROE, ratio combiné, marge de solvabilité, couverture,
   marge, croissance).
 - **Version anglaise** (`/en/`) : accueil, marché, compagnies (liste et fiches), comparateur, analyse financière, branches
-  automobile, vie et santé, benchmark (exports en français ou en arabe), taux et économie, Bourse, méthodologie, sources et mentions légales, rendus par les mêmes composants que le français et l'arabe (`web/app/en/`, `web/components/site-shell.tsx`). Traduction de l'observatoire, à titre
+  automobile, vie et santé, benchmark (exports en français ou en arabe), agents, taux et économie, Bourse, méthodologie, sources et mentions légales, rendus par les mêmes composants que le français et l'arabe (`web/app/en/`, `web/components/site-shell.tsx`). Traduction de l'observatoire, à titre
   d'information : les textes de loi et les titres officiels restent dans leur langue d'origine. Depuis l'anglais, un lien vers une
   rubrique non traduite s'ouvre en français et porte l'étiquette « FR » (`localeHref` dans `web/lib/nav.ts`). Textes :
   `web/lib/i18n-en.ts`, `i18n-plus-en.ts`, `i18n-analysis-en.ts`, `i18n-branch-en.ts`,

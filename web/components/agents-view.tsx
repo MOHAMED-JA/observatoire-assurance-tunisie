@@ -4,7 +4,7 @@ import { Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AgentsExplorer, type AgentsCompanyRef, type AgentsMeasure } from "./agents-explorer";
 import { SourceNote } from "./source-note";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import type { Agents } from "@/lib/types";
 import { intIn, oneOf, useUrlState } from "@/lib/url-state";
@@ -12,7 +12,7 @@ import { intIn, oneOf, useUrlState } from "@/lib/url-state";
 /** Page « Agents » : choix de l'exercice (chaque rapport annuel du CGA lu), mesure (nombre ou densité pour
  *  100 000 habitants) et lecture de l'évolution, exercice après exercice. */
 export function AgentsView({ locale, data, companies }: {
-  locale: Locale; data: Required<Agents> & { annee: number }; companies: AgentsCompanyRef[];
+  locale: SiteLocale; data: Required<Agents> & { annee: number }; companies: AgentsCompanyRef[];
 }) {
   const a = getDict(locale).agents;
   const exercices = data.exercices.length ? data.exercices : [data];

@@ -14,12 +14,12 @@ describe("référencement", () => {
     }
   });
   it("anglais : image, langues et adresses seulement pour les pages traduites", () => {
-    for (const k of ["market", "companies", "compare", "analysis", "motor", "life", "health", "benchmark", "rates", "stock", "method", "sources", "legal"] as const) {
+    for (const k of ["market", "companies", "compare", "analysis", "motor", "life", "health", "benchmark", "agents", "rates", "stock", "method", "sources", "legal"] as const) {
       expect(existsSync(join(__dirname, "..", "..", "public", "og", ogImage(k, "en").url.split("/og/")[1]!)), k).toBe(true);
     }
     expect(languageUrls("marche/")).toHaveProperty("en");
     expect(languageUrls("sante/")).toHaveProperty("en");
-    expect(languageUrls("agents/")).not.toHaveProperty("en");
+    expect(languageUrls("maroc/")).not.toHaveProperty("en");
     expect(localeHref("en", "compagnies/5/")).toBe("/en/compagnies/5/");
     expect(localeHref("en", "compagnies/5/fiche/")).toBe("/fr/compagnies/5/fiche/");
     expect(localeHref("en", "reglementation/code-assurances/")).toBe("/fr/reglementation/code-assurances/");

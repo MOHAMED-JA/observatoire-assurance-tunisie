@@ -4,7 +4,7 @@ import { ChartTable } from "@/components/data-table";
 import { KpiTile } from "@/components/kpi-tile";
 import { SourceNote } from "@/components/source-note";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { fmtNumber, type SiteLocale } from "@/lib/format";
 import { fill } from "@/lib/i18n-plus";
 import { getIntermediairesDict } from "@/lib/i18n-intermediaires";
 import { agentsShare, missingYears, pageUrl, type Intermediaries } from "@/lib/intermediaries";
@@ -12,7 +12,7 @@ import { agentsShare, missingYears, pageUrl, type Intermediaries } from "@/lib/i
 const FTUSA_REGISTRES = "https://www.ftusanet.org/liste-des-experts/";
 
 /** Effectifs d'intermédiaires et d'experts, exercice par exercice (rapport annuel du CGA). */
-export function IntermediariesSection({ locale, data, na }: { locale: Locale; data: Intermediaries; na: string }) {
+export function IntermediariesSection({ locale, data, na }: { locale: SiteLocale; data: Intermediaries; na: string }) {
   const t = getIntermediairesDict(locale);
   const rows = data.annees.filter((a) => a.total !== null || a.agents !== null || a.courtiers !== null);
   const last = rows.at(-1);

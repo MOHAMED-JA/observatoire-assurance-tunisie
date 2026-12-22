@@ -9,7 +9,8 @@ import { CompanyLogo } from "./company-logo";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Select } from "./ui/select";
 import { GRAND_TUNIS, classBreaks, classFill, classLabels, classOf, density, valuesFor } from "@/lib/agents";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { governorateLabel } from "@/lib/data-labels";
+import { colon, fmtNumber, pctSign, type SiteLocale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { getLot4Dict } from "@/lib/i18n-lot4";
 import geo from "@/lib/tunisia-map.json";
@@ -24,12 +25,12 @@ type Tip = { code: string; left: number; top: number };
 // Décalage (unités de la carte) des étiquettes de petits gouvernorats côtiers, pour qu'elles ne se chevauchent pas.
 const LABEL_SHIFT: Record<string, [number, number]> = { "TN-52": [14, -4], "TN-53": [10, 6], "TN-51": [-6, 0] };
 
-const num = (v: number, locale: Locale) => fmtNumber(v, locale, 0) ?? String(v);
+const num = (v: number, locale: SiteLocale) => fmtNumber(v, locale, 0) ?? String(v);
 
 export type AgentsMeasure = "count" | "density";
 
 export function AgentsExplorer({ locale, data, companies, years = [], onYear, measure = "count", onMeasure, population, toolbar }: {
-  locale: Locale; data: Required<Agents> & { annee: number }; companies: AgentsCompanyRef[];
+  locale: SiteLocale; data: Required<Agents> & { annee: number }; companies: AgentsCompanyRef[];
   /** exercices disponibles (sélecteur affiché s'il y en a plusieurs) */
   years?: number[]; onYear?: (year: number) => void;
   /** couleurs de la carte et classement : nombre d'agents, ou agents pour 100 000 habitants */
@@ -40,7 +41,7 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear, me
   const d = getDict(locale);
   const a = d.agents;
   const byId = useMemo(() => new Map(companies.map((c) => [c.id, c])), [companies]);
-  const govName = useMemo(() => new Map(data.gouvernorats.map((g) => [g.code, locale === "ar" ? g.nom_ar : g.nom_fr])),
+  const govName = useMemo(() => new Map(data.gouvernorats.map((g) => [g.code, governorateLabel(g, locale)])),
     [data.gouvernorats, locale]);
   // société et gouvernorat gardés dans l'adresse (lien partagé)
   const [societe, setSociete] = useUrlState<string | null>("agents-societe", null,
@@ -82,7 +83,7 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear, me
     <>
       {p.shapes.map((s) => {
         const n = metric(s.code);
-        const label = `${govName.get(s.code)} : ${agentsText(values[s.code] ?? 0)}${dens ? ` (${t(a.perPop, { v: fmtMetric(n) })})` : ""}`;
+        const label = `${govName.get(s.code)}${colon(locale)} ${agentsText(values[s.code] ?? 0)}${dens ? ` (${t(a.perPop, { v: fmtMetric(n) })})` : ""}`;
         return (
           <path key={s.code} d={s.d} data-code={s.code} data-value={n} role="button" tabIndex={0} aria-label={label}
             aria-pressed={gov === s.code}
@@ -190,7 +191,7 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear, me
         {[
           { k: a.kpiAgents, v: num(total, locale), h: !societe && prev ? `${total - prev.total >= 0 ? "+" : ""}${num(total - prev.total, locale)} / ${prev.annee}` : undefined, id: "total" },
           { k: a.kpiCovered, v: `${covered} / 24`, id: "covered" },
-          { k: a.kpiGrandTunis, v: `${fmtNumber(total ? (100 * gt) / total : 0, locale, 1)} %`, h: a.kpiGrandTunisHint, id: "gt" },
+          { k: a.kpiGrandTunis, v: `${fmtNumber(total ? (100 * gt) / total : 0, locale, 1)}${pctSign(locale)}`, h: a.kpiGrandTunisHint, id: "gt" },
           { k: a.kpiTop, v: top && top.n > 0 ? govName.get(top.code) ?? "" : d.na, h: top && top.n > 0 ? agentsText(top.n) : undefined, id: "top" },
         ].map((x) => (
           <div key={x.id} className="rounded-2xl border border-line bg-surface p-4 shadow-panel" data-testid={`agents-kpi-${x.id}`}>
@@ -211,7 +212,7 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear, me
             {vue === "3d" ? (
               <AgentsMap3D locale={locale} shapes={main.shapes} width={main.width} height={main.height} metric={metric}
                 fill={(c) => classFill(classOf(metric(c), breaks), breaks.length)} name={(c) => govName.get(c) ?? c}
-                label={(c) => `${govName.get(c)} : ${agentsText(values[c] ?? 0)}${dens ? ` (${t(a.perPop, { v: fmtMetric(metric(c)) })})` : ""}`}
+                label={(c) => `${govName.get(c)}${colon(locale)} ${agentsText(values[c] ?? 0)}${dens ? ` (${t(a.perPop, { v: fmtMetric(metric(c)) })})` : ""}`}
                 selected={gov} onSelect={select} ariaLabel={`${a.mapTitle} (${t3.relief})`}
                 onTip={(c, el) => (c && el ? showTip(c, el) : setTip(null))} />
             ) : (
@@ -313,7 +314,7 @@ export function AgentsExplorer({ locale, data, companies, years = [], onYear, me
               <tr className="border-b border-line text-xs text-ink-2">
                 <th scope="col" className="sticky start-0 bg-surface px-3 py-2 text-start">{a.company}</th>
                 <th scope="col" className="px-2 py-2 text-end">{a.total}</th>
-                {tableGovs.map((g) => <th key={g.code} scope="col" className="px-2 py-2 text-end font-medium">{locale === "ar" ? g.nom_ar : g.nom_fr}</th>)}
+                {tableGovs.map((g) => <th key={g.code} scope="col" className="px-2 py-2 text-end font-medium">{governorateLabel(g, locale)}</th>)}
               </tr>
             </thead>
             <tbody>
