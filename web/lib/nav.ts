@@ -1,18 +1,18 @@
 import type { SiteLocale } from "./format";
 
-export const NAV = ["home", "market", "companies", "compare", "analysis", "benchmark", "motor", "life", "health", "dashboards", "pins", "agents", "regulation", "news", "calendar", "updates", "assistant", "builder", "sql", "simulator", "fan", "report", "video", "presentation", "control", "story", "galaxy", "time", "graph", "ar3d", "learn", "vintage", "morocco", "stock", "rates"] as const;
+export const NAV = ["home", "video", "market", "companies", "compare", "analysis", "benchmark", "motor", "life", "health", "dashboards", "pins", "agents", "regulation", "news", "calendar", "updates", "assistant", "builder", "sql", "simulator", "fan", "report", "presentation", "control", "story", "galaxy", "time", "graph", "ar3d", "learn", "vintage", "morocco", "stock", "rates"] as const;
 /** Rubriques regroupées sous « Plus » dans la barre du grand écran (toutes restent dans le menu mobile).
- *  L'accueil ouvre la barre, en plus du nom du site à gauche qui y mène aussi. */
-export const NAV_MORE: readonly (typeof NAV)[number][] = ["motor", "life", "health", "pins", "agents", "calendar", "updates", "assistant", "builder", "sql", "simulator", "fan", "report", "video", "presentation", "control", "story", "galaxy", "time", "graph", "ar3d", "learn", "vintage", "morocco", "stock", "rates"];
+ *  L'accueil ouvre la barre, en plus du nom du site à gauche qui y mène aussi ; la vidéo du mois vient juste après. */
+export const NAV_MORE: readonly (typeof NAV)[number][] = ["motor", "life", "health", "dashboards", "pins", "agents", "calendar", "updates", "assistant", "builder", "sql", "simulator", "fan", "report", "presentation", "control", "story", "galaxy", "time", "graph", "ar3d", "learn", "vintage", "morocco", "stock", "rates"];
 export const NAV_BAR: readonly (typeof NAV)[number][] = NAV.filter((k) => !NAV_MORE.includes(k));
 /** Rubriques de la barre qui ne s'y affichent qu'à partir de 1536 px ; en dessous, elles passent dans « Plus »
  *  (la largeur des polices du système varie : Windows, macOS, Linux). */
-export const NAV_WIDE_ONLY: readonly (typeof NAV)[number][] = ["benchmark", "dashboards", "regulation"];
+export const NAV_WIDE_ONLY: readonly (typeof NAV)[number][] = ["compare", "benchmark", "regulation"];
 /** Rubriques regroupées par thème (grand menu « Rubriques », feuille mobile et pied de page). Chaque rubrique
  *  sauf l'accueil apparaît dans un seul groupe. */
 export const NAV_GROUPS = [
   { id: "data", keys: ["market", "companies", "compare", "analysis", "benchmark", "motor", "life", "health", "agents", "stock", "rates", "morocco"] },
-  { id: "follow", keys: ["dashboards", "pins", "news", "calendar", "updates", "regulation", "report", "video"] },
+  { id: "follow", keys: ["video", "dashboards", "pins", "news", "calendar", "updates", "regulation", "report"] },
   { id: "tools", keys: ["assistant", "builder", "sql", "simulator", "fan", "presentation", "control", "vintage"] },
   { id: "learn", keys: ["story", "galaxy", "time", "graph", "ar3d", "learn"] },
 ] as const satisfies readonly { id: string; keys: readonly (typeof NAV)[number][] }[];

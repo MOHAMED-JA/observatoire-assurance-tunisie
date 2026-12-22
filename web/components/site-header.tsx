@@ -23,8 +23,8 @@ export function SiteHeader({ locale, d, companies }: { locale: SiteLocale; d: He
   const pathname = usePathname() ?? `/${locale}/`;
   // Le chemin courant sans le basePath ni la langue
   const rest = stripLocale(pathname);
-  // En anglais, la barre ne montre que les pages traduites ; les autres restent dans le grand menu, marquées « FR ».
-  const bar = locale === "en" ? NAV_BAR.filter((k) => hasEnglish(PATHS[k])) : NAV_BAR;
+  // En anglais, la barre ne montre que les pages traduites et la vidéo du mois (en français, marquée « FR ») ; les autres restent dans le grand menu, marquées « FR ».
+  const bar = locale === "en" ? NAV_BAR.filter((k) => k === "video" || hasEnglish(PATHS[k])) : NAV_BAR;
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -45,7 +45,7 @@ export function SiteHeader({ locale, d, companies }: { locale: SiteLocale; d: He
       className={cn("whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm transition-colors",
         inMenu && "rounded-lg px-3 py-2.5 text-base",
         isActive(k) ? "bg-accent-soft font-medium text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink", extra)}>
-      {!inMenu && k === "analysis" ? d.tabBar.analysis : d.nav[k]}
+      {!inMenu && k === "analysis" ? d.tabBar.analysis : !inMenu && k === "video" ? <>{d.nav.video}<FrTag locale={locale} path={PATHS[k]} /></> : d.nav[k]}
     </Link>
   );
 

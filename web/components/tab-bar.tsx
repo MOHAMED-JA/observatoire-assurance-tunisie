@@ -13,8 +13,8 @@ import { cn } from "@/lib/utils";
 type Key = (typeof NAV)[number];
 
 
-/** Les quatre rubriques les plus consultées ; les autres sont rangées sous « Plus ». */
-const TABS: Key[] = ["home", "market", "companies", "analysis"];
+/** Accueil, vidéo du mois, puis les rubriques les plus consultées ; les autres sont rangées sous « Plus ». */
+const TABS: Key[] = ["home", "video", "market", "companies"];
 
 type TabDict = Pick<SiteDict, "nav" | "tabBar" | "navGroups" | "navDesc">;
 
@@ -23,7 +23,7 @@ type TabDict = Pick<SiteDict, "nav" | "tabBar" | "navGroups" | "navDesc">;
 export function TabBar({ locale, d, isActive }: { locale: SiteLocale; d: TabDict; isActive: (k: Key) => boolean }) {
   const [sheet, setSheet] = useState(false);
   const moreActive = NAV.some((k) => !TABS.includes(k) && isActive(k));
-  const label = (k: Key) => (k === "analysis" ? d.tabBar.analysis : d.nav[k]);
+  const label = (k: Key) => (k === "video" ? d.tabBar.video : d.nav[k]);
   const item = "flex min-h-[52px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 pt-1 text-[11px] font-medium leading-[13px] transition-colors";
   return (
     <>
