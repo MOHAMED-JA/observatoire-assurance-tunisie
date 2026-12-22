@@ -8,7 +8,7 @@ import { usePins } from "./pin-button";
 import { Button } from "./ui/button";
 import { fmtRatio } from "@/lib/analysis";
 import { fmtDate, fmtNumber, type Locale } from "@/lib/format";
-import { getPinsDict } from "@/lib/i18n-pins";
+import { getPinsDict, type PinsDict } from "@/lib/i18n-pins";
 import { fill } from "@/lib/i18n-plus";
 import type { CompanySummary, ExportContext } from "@/lib/selection-export";
 import { SelectionExport } from "./selection-export-panel";
@@ -31,7 +31,7 @@ function Sparkline({ points, label }: { points: [number, number][]; label: strin
   );
 }
 
-function Order({ k, d, pins, first, last }: { k: string; d: ReturnType<typeof getPinsDict>; pins: Pin[]; first: boolean; last: boolean }) {
+function Order({ k, d, pins, first, last }: { k: string; d: PinsDict; pins: Pin[]; first: boolean; last: boolean }) {
   const btn = "grid h-9 w-9 shrink-0 place-items-center rounded-full text-ink-2 hover:bg-surface-2 hover:text-ink disabled:opacity-30 cursor-pointer disabled:cursor-default";
   return (
     <div className="flex shrink-0 items-center">

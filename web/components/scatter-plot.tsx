@@ -5,6 +5,7 @@
 // ouvre la fiche de la société. Les étiquettes qui se chevaucheraient sont masquées (le tableau donne tout).
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Regression } from "@/lib/analysis-tools";
+import { colon, type SiteLocale } from "@/lib/format";
 
 export interface ScatterPoint { id: number; short: string; name: string; x: number; y: number }
 
@@ -19,13 +20,13 @@ function niceTicks(min: number, max: number, count = 5): number[] {
 }
 
 export function ScatterPlot({ points, sector, sectorLabel, xLabel, yLabel, fmtX, fmtY, targetX, targetY, targetLabel,
-  reg, onSelect, ariaLabel, openLabel, pointsLabel, trendLabel }: {
+  reg, onSelect, ariaLabel, openLabel, pointsLabel, trendLabel, locale }: {
   points: ScatterPoint[]; sector?: { x: number; y: number } | null; sectorLabel: string;
   xLabel: string; yLabel: string; fmtX: (v: number) => string; fmtY: (v: number) => string;
   /** objectifs « au-dessus de » sur chaque axe (zone ombrée et lignes en tirets) */
   targetX?: number; targetY?: number; targetLabel: string;
   reg: Regression | null; onSelect: (id: number) => void; ariaLabel: string; openLabel: (name: string) => string;
-  pointsLabel: string; trendLabel: string;
+  pointsLabel: string; trendLabel: string; locale: SiteLocale;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(640);
@@ -119,7 +120,7 @@ export function ScatterPlot({ points, sector, sectorLabel, xLabel, yLabel, fmtX,
           const lab = labels.get(p.id);
           const on = active === p.id;
           return (
-            <g key={p.id} role="button" tabIndex={0} aria-label={`${p.name} : ${xLabel} ${fmtX(p.x)}, ${yLabel} ${fmtY(p.y)}. ${openLabel(p.name)}`}
+            <g key={p.id} role="button" tabIndex={0} aria-label={`${p.name}${colon(locale)} ${xLabel} ${fmtX(p.x)}, ${yLabel} ${fmtY(p.y)}. ${openLabel(p.name)}`}
               className="cursor-pointer outline-none [&:focus-visible>circle]:stroke-accent" data-testid="scatter-point"
               onMouseEnter={() => setActive(p.id)} onMouseLeave={() => setActive(null)} onFocus={() => setActive(p.id)} onBlur={() => setActive(null)}
               onClick={() => onSelect(p.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(p.id); } }}>
@@ -130,7 +131,7 @@ export function ScatterPlot({ points, sector, sectorLabel, xLabel, yLabel, fmtX,
           );
         })}
         {sector && (
-          <g role="img" tabIndex={0} aria-label={`${sectorLabel} : ${xLabel} ${fmtX(sector.x)}, ${yLabel} ${fmtY(sector.y)}`} className="outline-none"
+          <g role="img" tabIndex={0} aria-label={`${sectorLabel}${colon(locale)} ${xLabel} ${fmtX(sector.x)}, ${yLabel} ${fmtY(sector.y)}`} className="outline-none"
             onMouseEnter={() => setActive("s")} onMouseLeave={() => setActive(null)} onFocus={() => setActive("s")} onBlur={() => setActive(null)}>
             <rect x={sx(sector.x) - 7} y={sy(sector.y) - 7} width={14} height={14} transform={`rotate(45 ${sx(sector.x)} ${sy(sector.y)})`}
               fill="var(--series-2)" className="stroke-surface" strokeWidth={2} />
@@ -144,8 +145,8 @@ export function ScatterPlot({ points, sector, sectorLabel, xLabel, yLabel, fmtX,
             top: Math.max(sy(tip.y) - 58, 0),
           }}>
           <span className="block font-semibold text-ink">{tip.name}</span>
-          <span className="block text-ink-2">{xLabel} : <span className="tabular text-ink">{fmtX(tip.x)}</span></span>
-          <span className="block text-ink-2">{yLabel} : <span className="tabular text-ink">{fmtY(tip.y)}</span></span>
+          <span className="block text-ink-2">{xLabel}{colon(locale)} <span className="tabular text-ink">{fmtX(tip.x)}</span></span>
+          <span className="block text-ink-2">{yLabel}{colon(locale)} <span className="tabular text-ink">{fmtY(tip.y)}</span></span>
         </div>
       )}
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-2" aria-hidden>

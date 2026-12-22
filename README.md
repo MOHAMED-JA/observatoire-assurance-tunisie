@@ -1,6 +1,6 @@
 # Observatoire Assurance Tunisie
 
-Tableau de bord public, interactif et bilingue (français / arabe) des indicateurs du secteur de l'assurance en Tunisie : activité des compagnies, marché, Bourse, taux et contexte macroéconomique. Il s'actualise automatiquement chaque jour.
+Tableau de bord public, interactif, en français et en arabe (pages principales aussi en anglais), des indicateurs du secteur de l'assurance en Tunisie : activité des compagnies, marché, Bourse, taux et contexte macroéconomique. Il s'actualise automatiquement chaque jour.
 
 > Chiffres issus des publications officielles (CGA, FTUSA, CMF, BCT, INS, Bourse de Tunis), chacun relié à sa source. Site personnel et indépendant, sans lien avec ces institutions ; à titre d'information, sans valeur de conseil en investissement.
 
@@ -52,6 +52,11 @@ navigateur du visiteur.
   l'historique, variation sur un an, valeur négative ; chaque signal renvoie au PDF) et **notation multicritère
   non officielle** dont l'utilisateur règle les poids (ROE, ratio combiné, marge de solvabilité, couverture,
   marge, croissance).
+- **Version anglaise** (`/en/`) : accueil, marché, compagnies (liste et fiches) et analyse financière, rendus par les mêmes
+  composants que le français et l'arabe (`web/app/en/`, `web/components/site-shell.tsx`). Traduction de l'observatoire, à titre
+  d'information : les textes de loi et les titres officiels restent dans leur langue d'origine. Depuis l'anglais, un lien vers une
+  rubrique non traduite s'ouvre en français et porte l'étiquette « FR » (`localeHref` dans `web/lib/nav.ts`). Textes :
+  `web/lib/i18n-en.ts`, `i18n-plus-en.ts`, `i18n-analysis-en.ts`, `data-labels.ts` (postes, ratios, taux).
 - **Assistant FR/AR** (`/fr/assistant/`) : questions libres en français, en arabe ou en derja (« Résultat comar »,
   « comparer star et astree », « quelle compagnie est la plus rentable », « ارباح كومار », « et en 2023 ? »).
   L'analyse se fait dans le navigateur, sans IA ni service payant (`web/lib/assistant.ts`, lexique dans

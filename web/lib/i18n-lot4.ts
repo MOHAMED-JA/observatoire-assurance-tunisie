@@ -1,5 +1,5 @@
 // Textes FR/AR du lot 4 : intégration, présentation, récit, carte 3D, accessibilité.
-import type { Locale } from "./format";
+import type { Locale, SiteLocale } from "./format";
 
 const fr = {
   embed: {
@@ -201,6 +201,28 @@ const ar: typeof fr = {
   },
 };
 
-export function getLot4Dict(locale: Locale) {
-  return locale === "ar" ? ar : fr;
+/** Accessibilité et explications simples : seule section présente aussi en anglais. */
+type SiteLot4 = Pick<typeof fr, "a11y">;
+const en: SiteLot4 = {
+  a11y: {
+    section: "Accessibility",
+    contrast: "High contrast",
+    contrastHint: "Darker text, clearer borders, underlined links",
+    simple: "Simplified text",
+    simpleHint: "Larger letters, more space, explanations in plain words",
+    plainTitle: "In plain words",
+    plain: {
+      home: "This site brings together the public figures of insurance companies in Tunisia. The figures come from official documents. Each figure has a link to its document. When a figure is missing, the site says “not available”: it never guesses.",
+      market: "This page shows the whole market. “Premiums” are the money customers pay to insurers. “Market share” says how much of that money goes to each company. You can change the year at the top of the page.",
+      companies: "This is the list of insurance companies. Click a name to see its figures: money received from customers, profit and published documents.",
+      company: "This page shows the figures of a single company. They come from its financial statements published by the CMF (the financial market regulator). The “Source” link opens the original document.",
+      analysis: "This page explains the financial health of companies with “ratios”: a ratio compares two figures, for example the profit and the money invested. Each ratio has an explanation and its formula.",
+    },
+  },
+};
+
+export function getLot4Dict(locale: Locale): typeof fr;
+export function getLot4Dict(locale: SiteLocale): SiteLot4;
+export function getLot4Dict(locale: SiteLocale): SiteLot4 {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

@@ -15,18 +15,20 @@ import { SourceNote } from "@/components/source-note";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { getActivity, getAnalysis, getBenchmark, getChanges, getCompanies, getCompany, getMarket, getNews } from "@/lib/data";
-import { fmtDate, fmtNumber, fmtPeriod, newsYear, toNumber, type Locale } from "@/lib/format";
+import { fmtDate, fmtNumber, fmtPeriod, newsYear, toNumber, type SiteLocale, colon } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { getFicheDict } from "@/lib/i18n-fiche";
 import { getPlusDict } from "@/lib/i18n-plus";
 import { companyBases } from "@/lib/series";
 import { understand } from "@/lib/understand";
+import { localeHref, PATHS } from "@/lib/nav";
+import { FrTag } from "@/components/fr-tag";
 
 export function generateStaticParams() {
   return getCompanies().map((c) => ({ id: String(c.id) }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; id: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale; id: string }> }): Promise<Metadata> {
   const { locale, id } = await params;
   const c = getCompany(Number(id));
   if (!c) return {};
@@ -34,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   return sectionMeta(locale, "companies", c.nom, t(d.companiesPage.shareDescription, { nom: c.nom }), `${c.id}/`);
 }
 
-export default async function CompanyPage({ params }: { params: Promise<{ locale: Locale; id: string }> }) {
+export default async function CompanyPage({ params }: { params: Promise<{ locale: SiteLocale; id: string }> }) {
   const { locale, id } = await params;
   const company = getCompany(Number(id));
   if (!company) notFound();
@@ -71,6 +73,8 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
 
   const hasFeed = getChanges().evenements.some((e) => e.company_id === company.id);
   const al = getPlusDict(locale).alerts;
+  const fiche = `${PATHS.companies}${company.id}/fiche/`;
+  const alert = `${PATHS.updates}?vue=suivi&alerte=${company.id}#alertes`;
 
   return (
     <>
@@ -84,25 +88,25 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
             <Globe size={14} aria-hidden />{d.ui.officialSite}
           </a>
         )}
-        <Link href={`/${locale}/compagnies/${company.id}/fiche/`} data-testid="fiche-link"
+        <Link href={localeHref(locale, fiche)} data-testid="fiche-link"
           className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-accent-ink hover:opacity-90">
-          <FileText size={14} aria-hidden />{getFicheDict(locale).open}
+          <FileText size={14} aria-hidden />{getFicheDict(locale).open}<FrTag locale={locale} path={fiche} />
         </Link>
         <PinCompanyButton locale={locale} id={company.id} />
         {hasFeed && (
-          <Link href={`/${locale}/nouveautes/?vue=suivi&alerte=${company.id}#alertes`} data-testid="company-alert-link" title={al.companyCtaHint}
+          <Link href={localeHref(locale, alert)} data-testid="company-alert-link" title={al.companyCtaHint}
             className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm hover:border-accent">
-            <BellRing size={14} aria-hidden />{al.companyCta.replace("{nom}", company.nom)}
+            <BellRing size={14} aria-hidden />{al.companyCta.replace("{nom}", company.nom)}<FrTag locale={locale} path={alert} />
           </Link>
         )}
       </div>
       <PageTitle locale={locale} title={company.nom}>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
           {company.type && <Badge>{d.companiesPage.types[company.type]}</Badge>}
-          <Badge variant="outline">{d.companiesPage.listed} : {company.cotee === null ? d.companiesPage.listedUnknown : company.cotee ? "✓" : "—"}</Badge>
-          {act?.dernier_trimestre && <Badge variant="outline">{d.companiesPage.lastQuarter} : {fmtPeriod(act.dernier_trimestre, locale)}</Badge>}
+          <Badge variant="outline">{d.companiesPage.listed}{colon(locale)} {company.cotee === null ? d.companiesPage.listedUnknown : company.cotee ? "✓" : "—"}</Badge>
+          {act?.dernier_trimestre && <Badge variant="outline">{d.companiesPage.lastQuarter}{colon(locale)} {fmtPeriod(act.dernier_trimestre, locale)}</Badge>}
           {act?.documents && <Badge variant="outline">{t(d.companyPage.documents, { n: act.documents })}</Badge>}
-          {others.length > 0 && <span className="text-ink-2">{d.companyPage.alsoKnown} : {others.join(", ")}</span>}
+          {others.length > 0 && <span className="text-ink-2">{d.companyPage.alsoKnown}{colon(locale)} {others.join(", ")}</span>}
         </div>
         {company.cotee_verifiee_le && (
           <p className="mt-2 text-xs text-ink-2" data-testid="listed-source">

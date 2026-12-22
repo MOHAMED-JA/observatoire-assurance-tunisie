@@ -3,7 +3,7 @@
 // Recherche vocale et lecture audio : uniquement les API du navigateur (Web Speech), aucun service payant.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Mic, MicOff, Pause, Play, Square, Volume2 } from "lucide-react";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { getLot3Dict } from "@/lib/i18n-lot3";
 import { cn } from "@/lib/utils";
@@ -23,10 +23,10 @@ function recognitionCtor(): RecognitionCtor | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-const SPEECH_LANG: Record<"fr" | "ar", string> = { fr: "fr-FR", ar: "ar-TN" };
+const SPEECH_LANG: Record<SiteLocale, string> = { fr: "fr-FR", ar: "ar-TN", en: "en-GB" };
 
 /** Bouton micro : dicte dans un champ. `onText(texte, final)` ; rien n'est affiché si le navigateur ne sait pas dicter. */
-export function VoiceInput({ locale, onText, className }: { locale: Locale; onText: (text: string, final: boolean) => void; className?: string }) {
+export function VoiceInput({ locale, onText, className }: { locale: SiteLocale; onText: (text: string, final: boolean) => void; className?: string }) {
   const v = getLot3Dict(locale).voice;
   const [supported, setSupported] = useState(false);
   const [on, setOn] = useState(false);
@@ -101,7 +101,7 @@ export function speechChunks(text: string, max = 220): string[] {
 /** Lecture à voix haute par la synthèse vocale de l'appareil. `getParts()` rend les passages à lire, dans l'ordre ;
  *  `onPart(i)` signale le passage en cours (pour le faire défiler). */
 export function ReadAloud({ locale, lang, getParts, onPart, className }: {
-  locale: Locale; lang: "fr" | "ar"; getParts: () => string[]; onPart?: (i: number | null) => void; className?: string;
+  locale: SiteLocale; lang: "fr" | "ar"; getParts: () => string[]; onPart?: (i: number | null) => void; className?: string;
 }) {
   const l = getLot3Dict(locale).listen;
   const langs = getLot3Dict(locale).mt.langs;

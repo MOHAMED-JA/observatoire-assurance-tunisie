@@ -7,7 +7,7 @@ import { BarChart, LineChart } from "echarts/charts";
 import { AriaComponent, GridComponent, MarkLineComponent, TooltipComponent } from "echarts/components";
 import { SVGRenderer } from "echarts/renderers";
 import type { ChartProps } from "./chart";
-import { numberFormat, type Locale } from "@/lib/format";
+import { colon, numberFormat, withUnit, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { slugify } from "@/lib/utils";
 
@@ -35,7 +35,7 @@ export default function ChartImpl({ kind, categories, xType = "category", series
     const nf = numberFormat(locale,
       { minimumFractionDigits: digits, maximumFractionDigits: digits });
     const axisNf = numberFormat(locale, { maximumFractionDigits: digits });
-    const fmt = (v: unknown) => (typeof v === "number" ? `${nf.format(v)}${unit ? ` ${unit}` : ""}` : "—");
+    const fmt = (v: unknown) => (typeof v === "number" ? withUnit(nf.format(v), unit, locale) : "—");
 
     const render = () => {
       const th = readTheme();
@@ -139,7 +139,7 @@ export default function ChartImpl({ kind, categories, xType = "category", series
           </ul>
         ) : <span />}
         <button type="button" onClick={png} data-testid="export-png" title={getDict(locale).ui.downloadPng}
-          aria-label={`${getDict(locale).ui.downloadPng} : ${ariaLabel}`}
+          aria-label={`${getDict(locale).ui.downloadPng}${colon(locale)} ${ariaLabel}`}
           className="no-print inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-line bg-surface px-2 text-xs text-ink-2 transition hover:border-accent hover:bg-accent-soft hover:text-ink active:scale-[0.96] cursor-pointer">
           <ImageDown size={14} aria-hidden />PNG
         </button>
@@ -150,7 +150,7 @@ export default function ChartImpl({ kind, categories, xType = "category", series
 }
 
 /** Image PNG du graphique (double résolution) avec son titre, sa légende et la mention de la source. */
-async function exportPng(chart: echarts.ECharts, el: HTMLElement, title: string, series: ChartProps["series"], locale: Locale) {
+async function exportPng(chart: echarts.ECharts, el: HTMLElement, title: string, series: ChartProps["series"], locale: SiteLocale) {
   const th = readTheme();
   const w = el.clientWidth, h = el.clientHeight, scale = 2, pad = 16;
   const svg = (chart as unknown as { renderToSVGString: () => string }).renderToSVGString();
@@ -194,7 +194,7 @@ async function exportPng(chart: echarts.ECharts, el: HTMLElement, title: string,
   g.drawImage(img, pad, top, w, h);
   URL.revokeObjectURL(url);
   g.fillStyle = th.ink2; g.font = `11px ${font}`;
-  g.fillText(`Observatoire Assurance Tunisie · ${window.location.host}${window.location.pathname}`, pad, top + h + 10, w);
+  g.fillText(`${locale === "en" ? getDict(locale).site : "Observatoire Assurance Tunisie"} · ${window.location.host}${window.location.pathname}`, pad, top + h + 10, w);
   c.toBlob((blob) => {
     if (!blob) return;
     const a = document.createElement("a");

@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { useFriseMarks } from "./frise";
 import { trendSentence } from "@/lib/trend";
 
@@ -26,7 +26,7 @@ export interface ChartProps {
   series: ChartSeries[];
   digits?: number;
   unit?: string;
-  locale: Locale;
+  locale: SiteLocale;
   height?: number;
   ariaLabel: string;
   /** Repères verticaux (frise des textes réglementaires), posés par `Chart` sur une page qui en a une. */
@@ -88,7 +88,7 @@ export function Chart(props: ChartProps) {
   const years = props.kind !== "hbar" && (props.xType ?? "category") === "category" && !!props.categories?.length
     && props.categories.every((c) => /^\d{4}$/.test(c));
   const marks = useFriseMarks(years ? props.categories! : NO_CATEGORIES, props.locale);
-  const withMarks = marks?.length ? { ...props, marks, ariaLabel: `${props.ariaLabel}. ${marks.map((m) => m.label).join(" ; ")}` } : props;
+  const withMarks = marks?.length ? { ...props, marks, ariaLabel: `${props.ariaLabel}. ${marks.map((m) => m.label).join(props.locale === "en" ? "; " : " ; ")}` } : props;
   // phrase calculée sur les seuls points tracés : présente dès le HTML statique, lue par les lecteurs d'écran
   const sentence = props.trend === false ? null : trendSentence(props);
   return (

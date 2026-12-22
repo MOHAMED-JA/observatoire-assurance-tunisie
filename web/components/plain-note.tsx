@@ -2,14 +2,14 @@
 
 import { usePathname } from "next/navigation";
 import { Lightbulb } from "lucide-react";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { getLot4Dict } from "@/lib/i18n-lot4";
 import { PATHS, type NavKey } from "@/lib/nav";
 
 /** Clé de la page courante : premier segment après la langue (« compagnies/12 » donne la fiche société). */
 export function pageKey(pathname: string): string {
   const parts = pathname.replace(/^\/+|\/+$/g, "").split("/");
-  const i = parts.findIndex((p) => p === "fr" || p === "ar");
+  const i = parts.findIndex((p) => p === "fr" || p === "ar" || p === "en");
   const rest = i >= 0 ? parts.slice(i + 1) : parts;
   if (rest.length === 0 || rest[0] === "") return "home";
   if (rest[0] === "compagnies" && rest.length > 1) return "company";
@@ -18,7 +18,7 @@ export function pageKey(pathname: string): string {
 }
 
 /** Explication en mots simples, affichée seulement quand « Texte simplifié » est activé (classe simple-only). */
-export function PlainNote({ locale }: { locale: Locale }) {
+export function PlainNote({ locale }: { locale: SiteLocale }) {
   const t = getLot4Dict(locale).a11y;
   const text = t.plain[pageKey(usePathname() ?? "")];
   if (!text) return null;

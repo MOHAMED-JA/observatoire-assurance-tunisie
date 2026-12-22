@@ -1,5 +1,5 @@
 // Textes FR/AR du lot 3 : traduction automatique, recherche vocale et lecture audio, résumés automatiques.
-import type { Locale } from "./format";
+import type { Locale, SiteLocale } from "./format";
 
 const fr = {
   mt: {
@@ -87,6 +87,30 @@ const ar: typeof fr = {
   },
 };
 
-export function getLot3Dict(locale: Locale) {
-  return locale === "ar" ? ar : fr;
+/** Dictée et lecture audio : seules sections présentes aussi en anglais (recherche rapide). */
+type SiteLot3 = Pick<typeof fr, "voice" | "listen"> & { mt: Pick<(typeof fr)["mt"], "langs"> };
+const en: SiteLot3 = {
+  mt: { langs: { fr: "French", ar: "Arabic" } },
+  voice: {
+    dictate: "Dictate",
+    stop: "Stop dictation",
+    listening: "Listening… speak now",
+    privacy: "Dictation is provided by your browser: Chrome and Edge send the sound to their speech recognition service. Nothing is sent to the observatory.",
+    denied: "Microphone refused: allow it in the browser settings.",
+    failed: "Dictation did not work ({e}). Please type instead.",
+  },
+  listen: {
+    play: "Listen",
+    pause: "Pause",
+    resume: "Resume",
+    stop: "Stop reading",
+    noVoice: "No {lang} voice is installed on this device: the default voice is used.",
+    note: "Read by your device's speech synthesis, without sending any data.",
+  },
+};
+
+export function getLot3Dict(locale: Locale): typeof fr;
+export function getLot3Dict(locale: SiteLocale): SiteLot3;
+export function getLot3Dict(locale: SiteLocale): SiteLot3 {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

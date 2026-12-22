@@ -1,18 +1,28 @@
 // Mise en forme des nombres, dates et périodes. Chiffres latins en arabe (usage tunisien).
 export type Locale = "fr" | "ar";
+/** Langues d'affichage : l'anglais n'existe que pour quelques pages (app/en). Une page ou un composant qui accepte
+ *  SiteLocale est entièrement traduit ; TypeScript refuse qu'il utilise un texte seulement français ou arabe. */
+export type SiteLocale = Locale | "en";
 export const LOCALES: Locale[] = ["fr", "ar"];
 
-const intlLocale = (l: Locale) => (l === "ar" ? "ar-TN-u-nu-latn" : "fr-FR");
+const intlLocale = (l: SiteLocale) => (l === "ar" ? "ar-TN-u-nu-latn" : l === "en" ? "en-GB" : "fr-FR");
+
+/** Signes placés selon l'usage de la langue : « 12,3 % » et « Source : » en français, « 12.3% » et « Source: » en anglais. */
+export const pctSign = (l: SiteLocale) => (l === "en" ? "%" : " %");
+export const colon = (l: SiteLocale) => (l === "fr" ? " :" : ":");
+export const withUnit = (v: string, unit: string | undefined, l: SiteLocale) => (!unit ? v : unit === "%" ? `${v}${pctSign(l)}` : `${v} ${unit}`);
+/** Objectif publié (« > 9 % ») écrit dans la langue de la page. */
+export const fmtTarget = (cible: string | null | undefined, l: SiteLocale) => (cible && l === "en" ? cible.replace(" %", "%").replace(",", ".") : cible ?? null);
 
 // Les objets Intl sont coûteux à créer : un seul par combinaison, réutilisé (fluidité sur mobile).
 const cache = new Map<string, Intl.NumberFormat | Intl.DateTimeFormat>();
-function numberFormat(locale: Locale, opts: Intl.NumberFormatOptions): Intl.NumberFormat {
+function numberFormat(locale: SiteLocale, opts: Intl.NumberFormatOptions): Intl.NumberFormat {
   const k = `n|${locale}|${JSON.stringify(opts)}`;
   let f = cache.get(k) as Intl.NumberFormat | undefined;
   if (!f) { f = new Intl.NumberFormat(intlLocale(locale), opts); cache.set(k, f); }
   return f;
 }
-function dateFormat(locale: Locale, opts: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+function dateFormat(locale: SiteLocale, opts: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
   const k = `d|${locale}|${JSON.stringify(opts)}`;
   let f = cache.get(k) as Intl.DateTimeFormat | undefined;
   if (!f) { f = new Intl.DateTimeFormat(intlLocale(locale), opts); cache.set(k, f); }
@@ -26,7 +36,7 @@ export function toNumber(v: string | number | null | undefined): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-export function fmtNumber(v: string | number | null | undefined, locale: Locale, digits = 1): string | null {
+export function fmtNumber(v: string | number | null | undefined, locale: SiteLocale, digits = 1): string | null {
   const n = toNumber(v);
   if (n === null) return null;
   return numberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
@@ -38,21 +48,21 @@ export function kToM(v: string | number | null | undefined): number | null {
   return n === null ? null : n / 1000;
 }
 
-export function fmtDate(iso: string | null | undefined, locale: Locale): string | null {
+export function fmtDate(iso: string | null | undefined, locale: SiteLocale): string | null {
   if (!iso) return null;
   const d = new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso);
   if (Number.isNaN(d.getTime())) return null;
   return dateFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Africa/Tunis" }).format(d);
 }
 
-export function fmtMonth(iso: string | null | undefined, locale: Locale): string | null {
+export function fmtMonth(iso: string | null | undefined, locale: SiteLocale): string | null {
   if (!iso) return null;
   const d = new Date(`${iso.slice(0, 7)}-15T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return null;
   return dateFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(d);
 }
 
-export function fmtDateTime(iso: string | null | undefined, locale: Locale): string | null {
+export function fmtDateTime(iso: string | null | undefined, locale: SiteLocale): string | null {
   if (!iso) return null;
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
@@ -78,7 +88,7 @@ export function parsePeriod(p: string): Period | null {
   return { annee, trimestre: Number(m[2]), kind: m[3] ? "cumul" : "trimestre" };
 }
 
-export function fmtPeriod(p: string, locale: Locale): string {
+export function fmtPeriod(p: string, locale: SiteLocale): string {
   const q = parsePeriod(p);
   if (!q) return p;
   if (q.kind === "annee") return String(q.annee);
@@ -86,6 +96,7 @@ export function fmtPeriod(p: string, locale: Locale): string {
     const base = `الثلاثي ${q.trimestre} ${q.annee}`;
     return q.kind === "cumul" ? `${base} (متراكم)` : base;
   }
+  if (locale === "en") return q.kind === "cumul" ? `Q1–Q${q.trimestre} ${q.annee}`.replace("Q1–Q1 ", "Q1 ") : `Q${q.trimestre} ${q.annee}`;
   return q.kind === "cumul" ? `Cumul T${q.trimestre} ${q.annee}` : `T${q.trimestre} ${q.annee}`;
 }
 

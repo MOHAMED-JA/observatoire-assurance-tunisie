@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { CompanyLogo } from "./company-logo";
-import { fmtNumber, toNumber, type Locale } from "@/lib/format";
+import { fmtNumber, toNumber, type SiteLocale, pctSign } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { squarify, type Rect } from "@/lib/treemap";
 import type { Company, ConcentrationYear } from "@/lib/types";
@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 /** Carte du marché : une tuile par société d'assurance directe, d'aire proportionnelle à sa part des primes
  *  nettes publiées par la CGA. Deux pavages (large et portrait) pour garder des tuiles lisibles sur mobile. */
-export function MarketMap({ locale, year, companies }: { locale: Locale; year: ConcentrationYear; companies: Company[] }) {
+export function MarketMap({ locale, year, companies }: { locale: SiteLocale; year: ConcentrationYear; companies: Company[] }) {
   const d = getDict(locale);
   const byId = new Map(companies.map((c) => [c.id, c]));
   const parts = [...year.parts].sort((a, b) => (toNumber(b.part_pct) ?? 0) - (toNumber(a.part_pct) ?? 0));
@@ -47,7 +47,7 @@ export function MarketMap({ locale, year, companies }: { locale: Locale; year: C
     const mix = Math.round(12 + ((values[i] ?? 0) / max) * 52);
     return (
       <Link key={`${variant}-${p.company_id}`} href={`/${locale}/compagnies/${p.company_id}/`}
-        title={`${nom} — ${share} %`}
+        title={`${nom} — ${share}${pctSign(locale)}`}
         className="tile-in group absolute p-[2px] outline-none" style={{
           left: `${(r.x / W) * 100}%`, top: `${(r.y / H) * 100}%`, width: `${(r.w / W) * 100}%`, height: `${(r.h / H) * 100}%`,
           ["--i" as string]: i,
@@ -62,7 +62,7 @@ export function MarketMap({ locale, year, companies }: { locale: Locale; year: C
             {inline && c && <CompanyLogo nom={nom} cle={c.cle} logo={c.logo} size="xs" />}
             {(!inline || inlineName) && <span className={cn("block min-w-0 truncate font-medium leading-tight", big ? "text-sm" : "text-[11px] sm:text-xs")}>{court}</span>}
             <span className={cn("tabular block whitespace-nowrap font-display leading-none", big ? "mt-1 text-xl sm:text-2xl" : inline ? "shrink-0 text-sm" : "mt-0.5 text-sm")}>
-              {share}<span className="text-[0.6em] opacity-70"> %</span>
+              {share}<span className="text-[0.6em] opacity-70">{pctSign(locale)}</span>
             </span>
           </span>
         </span>
@@ -84,7 +84,7 @@ export function MarketMap({ locale, year, companies }: { locale: Locale; year: C
           <span aria-hidden>{c && <CompanyLogo nom={nom} cle={c.cle} logo={c.logo} size="sm" />}</span>
           <span aria-hidden className="min-w-0 text-sm font-medium leading-snug text-white [overflow-wrap:anywhere]">{nom}</span>
           <span aria-hidden className="tabular text-end font-display text-base leading-none text-white">
-            {share}<span className="text-[0.65em] text-night-ink-2"> %</span>
+            {share}<span className="text-[0.65em] text-night-ink-2">{pctSign(locale)}</span>
           </span>
           <span aria-hidden className="col-span-2 col-start-3 h-1.5 overflow-hidden rounded-full bg-white/10">
             <span className="block h-full rounded-full bg-gradient-to-r from-[#3c7bff] to-[#7fa6ff]"
@@ -108,7 +108,7 @@ export function MarketMap({ locale, year, companies }: { locale: Locale; year: C
               <span className="flex h-full w-full flex-col justify-end overflow-hidden rounded-[10px] border border-dashed border-white/30 bg-white/5 p-2 text-white transition-colors group-hover:bg-white/10 group-focus-visible:ring-2 group-focus-visible:ring-white">
                 <span className="block truncate text-[11px] font-medium leading-tight sm:text-xs">{t(d.ui.mapOthersShort, { n: small.length })}</span>
                 <span className="tabular mt-0.5 block whitespace-nowrap font-display text-sm leading-none">
-                  {fmtNumber(smallTotal, locale, 1)}<span className="text-[0.6em] opacity-70"> %</span>
+                  {fmtNumber(smallTotal, locale, 1)}<span className="text-[0.6em] opacity-70">{pctSign(locale)}</span>
                 </span>
               </span>
             </a>
@@ -129,7 +129,7 @@ export function MarketMap({ locale, year, companies }: { locale: Locale; year: C
                     className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 ps-1 pe-3 text-xs text-white outline-none transition-colors hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-white">
                     {c && <CompanyLogo nom={nom} cle={c.cle} logo={c.logo} size="sm" />}
                     <span className="font-medium">{nom}</span>
-                    <span className="tabular font-display">{share} %</span>
+                    <span className="tabular font-display">{share}{pctSign(locale)}</span>
                   </Link>
                 </li>
               );

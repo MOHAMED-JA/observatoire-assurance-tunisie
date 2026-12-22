@@ -17,7 +17,7 @@ describe("comprendre une compagnie", () => {
   it("chaque phrase a son document source, sa page, et aucun champ non rempli", () => {
     for (const c of companies) {
       const u = understand(c, src);
-      for (const topic of TOPICS) for (const locale of ["fr", "ar"] as const) {
+      for (const topic of TOPICS) for (const locale of ["fr", "ar", "en"] as const) {
         const { text } = sentence(topic, u, c.nom, locale, "NA");
         expect(text === null, `${c.nom} ${topic}`).toBe(u[topic] === null);
         if (text === null) continue;

@@ -7,15 +7,16 @@ import { ChartTable, type Cell } from "./data-table";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Segmented, Select } from "./ui/select";
-import { fmtNumber, pctChange, toNumber, type Locale } from "@/lib/format";
+import { fmtNumber, pctChange, toNumber, type SiteLocale, colon } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { MARKET_BASES, NON_VIE_LEAVES, lossRatio, marketSeries, marketValue, marketYears, topN } from "@/lib/series";
 import type { Market } from "@/lib/types";
 import { SourceLink } from "./source-link";
+import { concentrationMethod } from "@/lib/data-labels";
 
 type Base = (typeof MARKET_BASES)[number];
 
-export function MarketExplorer({ locale, market, names }: { locale: Locale; market: Market; names: Record<number, string> }) {
+export function MarketExplorer({ locale, market, names }: { locale: SiteLocale; market: Market; names: Record<number, string> }) {
   const d = getDict(locale);
   const years = marketYears(market);
   const [base, setBase] = useUrlState<Base>("indicateur", "primes_nettes_marche", oneOf(MARKET_BASES));
@@ -54,6 +55,7 @@ export function MarketExplorer({ locale, market, names }: { locale: Locale; mark
   const shown = topN(shares, 12, (sum, count) => ({ id: -1, valeur: sum, mdt: null, count } as typeof shares[number]));
   const label = (id: number) => (id === -1 ? t(d.others, { n: shares.length - 12 }) : names[id] ?? String(id));
 
+  const method = concentrationMethod(market.concentration.methode, locale);
   const bLabel = (b: string) => d.branches[b] ?? b;
   return (
     <div className="space-y-6">
@@ -124,7 +126,7 @@ export function MarketExplorer({ locale, market, names }: { locale: Locale; mark
             </div>
           </CardHeader>
           <p className="mb-3 text-sm" data-testid="hhi">
-            {d.market.hhi} : <strong className="text-lg">{fmtNumber(conc ? toNumber(conc.hhi) : null, locale, 0) ?? d.na}</strong>
+            {d.market.hhi}{colon(locale)} <strong className="text-lg">{fmtNumber(conc ? toNumber(conc.hhi) : null, locale, 0) ?? d.na}</strong>
             {conc && <span className="text-ink-2"> · {t(d.market.nbCompanies, { n: conc.nb_societes })} · {t(d.market.sumCheck, { v: n1(toNumber(conc.somme_primes_mdt)) })}</span>}
           </p>
           <Chart kind="hbar" locale={locale} categories={shown.map((r) => label(r.id))} unit="%" height={Math.max(260, shown.length * 28)}
@@ -132,7 +134,7 @@ export function MarketExplorer({ locale, market, names }: { locale: Locale; mark
           <ChartTable summary={d.showTable} caption={t(d.market.shares, { y: shareYear })} exportLabel={d.exportLabel} filename={`parts-de-marche-${shareYear}`}
             columns={[{ label: d.company }, { label: `${d.bases.primes_nettes_marche} (${d.unitMDT})`, numeric: true }, { label: `${d.share} (%)`, numeric: true }]}
             rows={shares.map((r) => [{ raw: label(r.id), text: label(r.id) }, { raw: r.mdt, text: n1(r.mdt) }, { raw: r.valeur, text: n1(r.valeur, 2) }])} />
-          <p className="mt-3 text-xs text-ink-2" lang="fr">{market.concentration.methode}</p>
+          <p className="mt-3 text-xs text-ink-2" lang={method.lang}>{method.text}</p>
           <SourceLink locale={locale} sourceId="cga_stats" url={market.concentration.url_document} collected={market.concentration.date_collecte} calculated />
         </Card>
       </div>

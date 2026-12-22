@@ -1,3 +1,5 @@
+import type { SiteLocale } from "./format";
+
 export const NAV = ["home", "market", "companies", "compare", "analysis", "benchmark", "motor", "life", "health", "dashboards", "pins", "agents", "regulation", "news", "calendar", "updates", "assistant", "builder", "sql", "simulator", "fan", "report", "video", "presentation", "control", "story", "galaxy", "time", "graph", "ar3d", "learn", "vintage", "morocco", "stock", "rates"] as const;
 /** Rubriques regroupées sous « Plus » dans la barre du grand écran (toutes restent dans le menu mobile).
  *  L'accueil ouvre la barre, en plus du nom du site à gauche qui y mène aussi. */
@@ -36,3 +38,14 @@ export function searchItems<T extends { label: string; keywords?: string }>(item
     .filter((it) => { const hay = fold(`${it.label} ${it.keywords ?? ""}`); return words.every((w) => hay.includes(w)); })
     .sort((a, b) => Number(!fold(a.label).startsWith(words[0]!)) - Number(!fold(b.label).startsWith(words[0]!)));
 }
+
+/** Pages traduites en anglais : accueil, marché, compagnies (liste et fiches), analyse. Les textes de loi et les autres
+ *  rubriques restent en français et en arabe. */
+const ENGLISH = /^(?:|marche\/|analyse\/|compagnies\/(?:\d+\/)?)$/;
+export const hasEnglish = (path: string) => ENGLISH.test(path.replace(/[?#].*$/, ""));
+
+/** Adresse d'une page dans la langue affichée ; depuis l'anglais, une page non traduite s'ouvre en français. */
+export const localeHref = (locale: SiteLocale, path: string) => `/${locale === "en" && !hasEnglish(path) ? "fr" : locale}/${path}`;
+
+/** Partie du chemin après la langue (« /fr/marche/ » donne « marche/ »), avec ou sans préfixe de publication. */
+export const stripLocale = (pathname: string) => pathname.replace(/^.*?\/(?:fr|ar|en)(?:\/|$)/, "");

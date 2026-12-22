@@ -14,7 +14,7 @@ export const pinKey = (p: Pin) => (p.kind === "company" ? `c:${p.id}` : `v:${p.p
 /** Adresse d'une vue sans préfixe de publication ni langue : « compagnies/5/?onglet=x » (la même vue dans l'autre langue). */
 export function viewPath(pathname: string, search: string, base = ""): string {
   let p = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
-  p = p.replace(/^\/(fr|ar)(\/|$)/, "").replace(/^\//, "");
+  p = p.replace(/^\/(fr|ar|en)(\/|$)/, "").replace(/^\//, "");
   return `${p}${search}`;
 }
 

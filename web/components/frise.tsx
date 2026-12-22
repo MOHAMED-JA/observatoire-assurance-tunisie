@@ -5,11 +5,11 @@ import Link from "next/link";
 import { ScrollText } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { fmtDate } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { FRISE_DEFAULT, FRISE_GROUPS, chartMarks, eventsByYear, parseGroups, type FriseEvent, type FriseGroup, type FriseMark } from "@/lib/frise";
-import { PATHS } from "@/lib/nav";
+import { PATHS, localeHref } from "@/lib/nav";
 import { useUrlState } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
 
@@ -34,6 +34,16 @@ const TXT = {
     count: "{n} نص",
     mark: "{n} نص ترتيبي في {y}",
   },
+  en: {
+    toggle: "Regulatory texts on the charts",
+    toggleSub: "A vertical line marks every year in which a text was issued; the number says how many.",
+    groups: { lf: "Finance laws", lois: "Laws, decrees and orders", cga: "Regulations, decisions, opinions and circulars", lbaft: "Anti-money laundering" },
+    title: "Timeline of regulatory texts, {from}–{to}",
+    sub: "Texts of the Regulation section, placed on the year of their date (a finance law on the year it governs). Titles are in French, as in the original texts. Matching dates do not prove that a text changed the figures.",
+    none: "No text of the chosen groups in these years.",
+    count: "{n} text(s)",
+    mark: "{n} regulatory text(s) in {y}",
+  },
 } as const;
 
 type Ctx = { events: FriseEvent[]; enabled: boolean; groups: FriseGroup[] };
@@ -55,7 +65,7 @@ export function FriseProvider({ events, children }: { events: FriseEvent[]; chil
 }
 
 /** Repères du graphique dont l'axe est `categories` (années) ; undefined hors d'une page à frise ou option coupée. */
-export function useFriseMarks(categories: readonly string[], locale: Locale): (FriseMark & { label: string })[] | undefined {
+export function useFriseMarks(categories: readonly string[], locale: SiteLocale): (FriseMark & { label: string })[] | undefined {
   const ctx = useContext(FriseContext);
   return useMemo(() => {
     if (!ctx?.enabled) return undefined;
@@ -63,7 +73,7 @@ export function useFriseMarks(categories: readonly string[], locale: Locale): (F
   }, [ctx, categories, locale]);
 }
 
-export function FriseToggle({ locale }: { locale: Locale }) {
+export function FriseToggle({ locale }: { locale: SiteLocale }) {
   const s = useContext(StateContext);
   if (!s) return null;
   const L = TXT[locale];
@@ -96,10 +106,12 @@ export function FriseToggle({ locale }: { locale: Locale }) {
 }
 
 /** Liste des textes par année, sur l'intervalle des graphiques de la page (texte de la frise, avec les liens). */
-export function FriseList({ locale, from, to }: { locale: Locale; from: number; to: number }) {
+export function FriseList({ locale, from, to }: { locale: SiteLocale; from: number; to: number }) {
   const s = useContext(StateContext);
   if (!s?.enabled) return null;
   const L = TXT[locale];
+  // les titres officiels n'existent qu'en français et en arabe
+  const title = (e: FriseEvent) => e.titre[locale === "ar" ? "ar" : "fr"];
   const years = eventsByYear(s.events, s.groups, from, to);
   return (
     <Card data-testid="frise-list">
@@ -114,8 +126,8 @@ export function FriseList({ locale, from, to }: { locale: Locale; from: number; 
                 {evs.map((e) => (
                   <li key={e.slug} className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
                     <Badge variant="outline" className={cn(e.group === "lf" && "border-accent/40")}>{L.groups[e.group]}</Badge>
-                    <Link href={`/${locale}/${PATHS.regulation}${e.slug}/`} className="text-accent hover:underline"
-                      lang={/[؀-ۿ]/.test(e.titre[locale]) ? "ar" : "fr"}>{e.titre[locale]}</Link>
+                    <Link href={localeHref(locale, `${PATHS.regulation}${e.slug}/`)} className="text-accent hover:underline"
+                      lang={/[؀-ۿ]/.test(title(e)) ? "ar" : "fr"}>{title(e)}</Link>
                     {e.date && <span className="text-xs text-ink-2">{fmtDate(e.date, locale)}</span>}
                   </li>
                 ))}

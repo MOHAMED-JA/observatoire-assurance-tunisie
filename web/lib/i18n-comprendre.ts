@@ -1,6 +1,6 @@
 // Textes FR/AR de « Comprendre une compagnie en 5 phrases ». Les chiffres sont entre ** ** (mis en gras par la page).
 import type { Branch } from "./branches";
-import { fmtNumber, type Locale } from "./format";
+import { fmtNumber, type SiteLocale } from "./format";
 import { fill, getPlusDict } from "./i18n-plus";
 import type { Understanding } from "./understand";
 
@@ -83,18 +83,56 @@ const ar: Dict = {
   learn: "تعلّم المصطلحات", method: "جمل تُكتب آليًا انطلاقًا من المعطيات أدناه؛ الحصص والتطور والنسب من حساب المرصد. لا تتضمن أي رأي في الشركة.",
 };
 
-export const getComprendreDict = (l: Locale): Dict => (l === "ar" ? ar : fr);
+const en: Dict = {
+  title: "Understand {nom} in 5 sentences",
+  sub: "Published figures, explained simply. Latest year available for each topic.",
+  na: "Not available: this company has no published and readable data on this topic.",
+  q: {
+    size: "How big is it?", mix: "What does it sell?", growth: "Is it growing?", technical: "Does its insurance business pay?", result: "Does it make money?",
+  },
+  read: {
+    size: "Written premiums are the amounts billed to policyholders during the year.",
+    sizeRe: "It is a reinsurer: it insures insurance companies, so it does not appear in their ranking.",
+    mix: "In brackets, the same share for the whole market.",
+    growth: "Growth faster than the market means that the company is gaining market share.",
+    growthRe: "Change in the premiums recorded in its financial statements.",
+    combine: "This is the combined ratio, non-life and before reinsurance. Above 100, insurance alone costs more than it earns; investments can make up for it.",
+    rt: "This is the technical result: premiums less claims, expenses and reinsurance, plus part of the investment income.",
+    sp: "This is the ratio of claims to premiums, before management expenses. In life insurance, it includes the savings set aside for policyholders.",
+    result: "This is the net result, after tax. Equity is the shareholders' money and the reserves.",
+  },
+  size: "In {y}, {nom} wrote **{v} {mio}** of premiums: **{r}** out of {n} companies, with **{p}%** of the market.",
+  sizeRe: "In {y}, {nom} received **{v} {mio}** of premiums.",
+  mix1: "In {y}, the “{a}” line made up **{pa}%** of its premiums (market: {ma}%).",
+  mix2: "Out of 100 dinars of premiums in {y}, **{pa}** came from the “{a}” line (market: {ma}) and **{pb}** from the “{b}” line (market: {mb}).",
+  up: "rose", down: "fell",
+  year: "In {y}, its premiums {s} by **{v}%**{m}",
+  avgAfter: "; since {f}, they {s} by **{v}%** a year on average{m}",
+  avgOnly: "From {f} to {y}, its premiums {s} by **{v}%** a year on average{m}",
+  market: " (market: {v}%)",
+  combine: "In {y}, for every 100 dinars of premiums, it spent **{v} {din}** on claims and expenses (market: {m}).",
+  rtUp: "In {y}, for every 100 dinars of premiums, its insurance business earned a surplus of **{v} {din}** (market: {m}).",
+  rtDown: "In {y}, for every 100 dinars of premiums, its insurance business lost **{v} {din}** (market: {m}).",
+  sp: "In {y}, for every 100 dinars of premiums, **{v} {din}** covered claims and provisions (market: {m}).",
+  won: "In {y}, it made a profit of **{v} {mio}**", lost: "In {y}, it lost **{v} {mio}**",
+  roe: ", or **{r} {din}** for every 100 dinars of equity{m}.", roeMarket: " (market: {v})",
+  negative: "; its equity was negative ({c} {mio}).",
+  learn: "Learn the vocabulary (in French)", method: "Sentences written automatically from the data below; shares, changes and ratios calculated by the observatory. No opinion on the company.",
+};
+
+export const getComprendreDict = (l: SiteLocale): Dict => (l === "en" ? en : l === "ar" ? ar : fr);
 
 /** Nom d'une branche, comme sur le reste du site. */
-const branchName = (l: Locale, b: Branch) => (getPlusDict(l).branches.labels as Record<string, string>)[b] ?? b;
+const branchName = (l: SiteLocale, b: Branch) => (getPlusDict(l).branches.labels as Record<string, string>)[b] ?? b;
 
 /** Accord français : « 1,6 million de dinars », « 1,2 dinar » (singulier sous 2). Sans effet en arabe. */
-const units = (v: number) => (Math.abs(Number(v.toFixed(1))) < 2 ? { mio: "million de dinars", din: "dinar" } : { mio: "millions de dinars", din: "dinars" });
+const units = (v: number, l: SiteLocale) => (l === "en" ? { mio: "million dinars", din: Number(v.toFixed(1)) === 1 ? "dinar" : "dinars" } : Math.abs(Number(v.toFixed(1))) < 2 ? { mio: "million de dinars", din: "dinar" } : { mio: "millions de dinars", din: "dinars" });
 
-const ordinal = (r: number, l: Locale) => (l === "ar" ? String(r) : r === 1 ? "1re" : `${r}e`);
+const enOrdinal = (r: number) => (r === 1 ? "largest" : `${r}${r % 100 >= 11 && r % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][r % 10] ?? "th"} largest`);
+const ordinal = (r: number, l: SiteLocale) => (l === "en" ? enOrdinal(r) : l === "ar" ? String(r) : r === 1 ? "1re" : `${r}e`);
 
 /** Phrase et aide de lecture d'un sujet ; phrase null si la donnée manque. */
-export function sentence(topic: Topic, u: Understanding, nom: string, locale: Locale, na: string): { text: string | null; read: string } {
+export function sentence(topic: Topic, u: Understanding, nom: string, locale: SiteLocale, na: string): { text: string | null; read: string } {
   const t = getComprendreDict(locale);
   const n = (v: number | null, digits = 1) => fmtNumber(v, locale, digits) ?? na;
   const signed = (v: number | null) => (v === null ? na : `${v < 0 ? "−" : ""}${n(Math.abs(v))}`);
@@ -103,8 +141,8 @@ export function sentence(topic: Topic, u: Understanding, nom: string, locale: Lo
   if (topic === "size") {
     const s = u.size;
     if (!s) return { text: null, read: t.read.size };
-    return s.rank === null ? { text: fill(t.sizeRe, { ...units(s.primes), y: s.annee, nom, v: n(s.primes) }), read: t.read.sizeRe }
-      : { text: fill(t.size, { ...units(s.primes), y: s.annee, nom, v: n(s.primes), r: ordinal(s.rank, locale), n: s.n ?? na, p: n(s.share) }), read: t.read.size };
+    return s.rank === null ? { text: fill(t.sizeRe, { ...units(s.primes, locale), y: s.annee, nom, v: n(s.primes) }), read: t.read.sizeRe }
+      : { text: fill(t.size, { ...units(s.primes, locale), y: s.annee, nom, v: n(s.primes), r: ordinal(s.rank, locale), n: s.n ?? na, p: n(s.share) }), read: t.read.size };
   }
   if (topic === "mix") {
     const [a, b] = u.mix?.top ?? [];
@@ -125,12 +163,12 @@ export function sentence(topic: Topic, u: Understanding, nom: string, locale: Lo
     const x = u.technical;
     if (!x) return { text: null, read: "" };
     const tpl = x.kind === "combine" ? t.combine : x.kind === "sp" ? t.sp : x.value < 0 ? t.rtDown : t.rtUp;
-    return { text: fill(tpl, { ...units(x.value), y: x.annee, v: n(Math.abs(x.value)), m: signed(x.market) }), read: t.read[x.kind] };
+    return { text: fill(tpl, { ...units(x.value, locale), y: x.annee, v: n(Math.abs(x.value)), m: signed(x.market) }), read: t.read[x.kind] };
   }
   const r = u.result;
   if (!r) return { text: null, read: t.read.result };
-  const head = fill(r.net < 0 ? t.lost : t.won, { ...units(r.net), y: r.annee, v: n(Math.abs(r.net)) });
-  const tail = r.equity !== null && r.equity < 0 ? fill(t.negative, { ...units(r.equity), c: signed(r.equity) })
-    : r.roe === null || r.net < 0 && r.roe >= 0 ? "." : fill(t.roe, { ...units(r.roe), r: n(Math.abs(r.roe)), m: r.market === null ? "" : fill(t.roeMarket, { v: signed(r.market) }) });
+  const head = fill(r.net < 0 ? t.lost : t.won, { ...units(r.net, locale), y: r.annee, v: n(Math.abs(r.net)) });
+  const tail = r.equity !== null && r.equity < 0 ? fill(t.negative, { ...units(r.equity, locale), c: signed(r.equity) })
+    : r.roe === null || r.net < 0 && r.roe >= 0 ? "." : fill(t.roe, { ...units(r.roe, locale), r: n(Math.abs(r.roe)), m: r.market === null ? "" : fill(t.roeMarket, { v: signed(r.market) }) });
   return { text: head + tail, read: t.read.result };
 }

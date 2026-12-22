@@ -6,7 +6,7 @@ import { ChartTable, DataTable, type Cell } from "./data-table";
 import { SourceLink } from "./source-link";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Select } from "./ui/select";
-import { fmtDate, fmtNumber, fmtPeriod, kToM, parsePeriod, periodKey, toNumber, type Locale } from "@/lib/format";
+import { fmtDate, fmtNumber, fmtPeriod, kToM, parsePeriod, periodKey, toNumber, type SiteLocale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import type { ActivityDocument, ActivityPoint } from "@/lib/types";
 
@@ -16,7 +16,7 @@ export interface CompanyData {
   bases: string[];
 }
 
-export function CompanyExplorer({ locale, data }: { locale: Locale; data: CompanyData }) {
+export function CompanyExplorer({ locale, data }: { locale: SiteLocale; data: CompanyData }) {
   const d = getDict(locale);
   const [base, setBase] = useUrlState("indicateur", data.bases[0] ?? "primes_emises", oneOf(data.bases));
   const isCount = base === "nb_sinistres_declares";

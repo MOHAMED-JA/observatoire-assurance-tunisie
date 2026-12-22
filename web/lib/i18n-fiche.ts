@@ -1,5 +1,5 @@
 // Textes FR/AR de la fiche d'une page par société (A4, imprimable et téléchargeable en PDF).
-import type { Locale } from "./format";
+import type { Locale, SiteLocale } from "./format";
 
 const fr = {
   title: "Fiche {nom}",
@@ -75,6 +75,8 @@ const ar: FicheDict = {
   footer: "مرصد التأمين في تونس: أرقام رسمية عمومية، كل قيمة مرتبطة بوثيقتها. الصفحة على الإنترنت: {u}",
 };
 
-export function getFicheDict(locale: Locale): FicheDict {
-  return locale === "ar" ? ar : fr;
+export function getFicheDict(locale: Locale): FicheDict;
+export function getFicheDict(locale: SiteLocale): Pick<FicheDict, "open">;
+export function getFicheDict(locale: SiteLocale): Pick<FicheDict, "open"> {
+  return locale === "en" ? { open: "One-page sheet (PDF)" } : locale === "ar" ? ar : fr;
 }

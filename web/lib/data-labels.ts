@@ -1,0 +1,137 @@
+// Libellés des données dans la langue de la page. Les fichiers publics portent le français et l'arabe ; l'anglais
+// vient des tables ci-dessous. Un code absent de la table reste en français plutôt que d'être deviné (un test vérifie
+// que tous les codes publiés sont traduits).
+import type { SiteLocale } from "./format";
+
+type Named = { fr: string; ar: string };
+
+export const RATIO_EN: Record<string, string> = {
+  roe: "Return on equity (ROE)",
+  taux_profit: "Profit rate",
+  rotation_cp: "Equity turnover",
+  trt: "Technical result rate",
+  sp: "Loss ratio",
+  frais: "Expense ratio",
+  combine: "Combined ratio",
+  trp: "Investment result rate",
+  rendement_plac: "Investment yield",
+  levier_plac: "Leverage (investments / premiums)",
+  trnt: "Non-technical result rate",
+  roa: "Return on assets (ROA)",
+  marge: "Profit margin",
+  productivite: "Asset turnover",
+  levier_fin: "Financial leverage (assets / written premiums)",
+  tms: "Solvency margin rate (simplified)",
+  couverture: "Coverage of technical provisions (simplified)",
+  autonomie: "Financial autonomy (equity after result / total balance sheet)",
+  liquidite: "Immediate liquidity (cash / other payables)",
+  part_disp: "Share of cash in the total balance sheet",
+  croissance: "Growth in written premiums",
+  taux_marge: "Underwriting balance rate (insurance margin)",
+  taux_primes: "Premium rate (written premiums / technical provisions)",
+  pt_primes: "Technical provisions / written premiums",
+  pt_cp: "Technical provisions / equity (reserving risk)",
+  taux_is: "Effective tax rate (tax / result before tax)",
+  creances_pe: "Receivables / written premiums",
+  immo_fp: "Operating fixed assets / equity",
+};
+
+/** Nom comptable et composition de chaque poste des états financiers. */
+export const POSTE_EN: Record<string, [name: string, definition: string]> = {
+  TA: ["Total assets", "Balance sheet total (net assets, or equity and liabilities)."],
+  AI: ["Intangible assets", "Item AC1, net value."],
+  PLAC: ["Investments", "Item AC3, net value."],
+  CP: ["Equity before result", "Items CP1 to CP5."],
+  RN: ["Net result for the year", "Item CP6."],
+  PT: ["Gross technical provisions", "Item PA3."],
+  CA: ["Written and accepted premiums", "PRNV11 + PRV11, gross."],
+  PA: ["Earned premiums", "PRNV1 + PRV1, gross."],
+  CS: ["Claims incurred", "Claims and change in other technical provisions, gross: CHNV1 + CHNV2 + CHV1 + CHV2."],
+  FG: ["Management expenses", "Operating expenses and other technical expenses net of other technical income, gross: CHNV4 + CHNV5 − PRNV2 + CHV4 + CHV5 − PRV4."],
+  RT: ["Technical result", "RTNV + RTV (after reinsurance)."],
+  RTNV: ["Non-life technical result", "Item RTNV of the non-life technical income statement (after reinsurance). Published only if the company writes non-life business and if RTNV + RTV equals the technical result of the income statement."],
+  RTV: ["Life technical result", "Item RTV of the life technical income statement (after reinsurance). Published only if the company writes life business and if RTNV + RTV equals the technical result of the income statement."],
+  RPLAC: ["Investment result (financial balance)", "Investment income allocated to non-life (PRNT3) and net life investment income (PRV2 + PRV3 − CHV9 − CHV10), less profit sharing (CHNV3 + CHV3)."],
+  RNT: ["Non-technical result", "Other non-technical income and expenses, extraordinary gains and losses: PRNT2 − CHNT3 + PRNT4 − CHNT5."],
+  DISP: ["Cash", "Item AC71: bank balances, postal accounts, cheques and cash. Kept if positive and, when item AC7 (other assets) is printed with its sub-items, if consistent with them."],
+  DCT: ["Other payables", "Item PA6: payables from direct insurance and reinsurance, other payables (deposits received, staff, State and social bodies, sundry creditors). Kept if positive and equal to the sum of its sub-items when they are printed."],
+  CRE: ["Receivables", "Item AC6: receivables from direct insurance and reinsurance, other receivables. Kept if positive and equal to the sum of its sub-items when they are printed."],
+  ACE: ["Tangible operating assets", "Item AC2, net value (technical installations, machinery, other tangible assets)."],
+  AIB: ["Intangible assets (gross value)", "Item AC1, gross column of the assets. Kept if gross − depreciation and provisions = net."],
+  ACEB: ["Tangible operating assets (gross value)", "Item AC2, gross column of the assets. Kept if gross − depreciation and provisions = net."],
+  IS: ["Income tax", "Item CHNT4 of the income statement. Kept only if the result of ordinary activities before tax, less this tax, equals the result of ordinary activities after tax (printed subtotals)."],
+  PM: ["Life insurance provisions (mathematical provisions)", "Item PA32 of the liabilities, gross of reinsurance. Kept if positive and consistent with item PA3."],
+  PMC: ["Reinsurers' share of life insurance provisions", "Item AC52 of the assets. Kept if positive and consistent with item AC5."],
+  PAV: ["Life earned premiums", "PRV1, life technical statement, gross."],
+  CAV: ["Life written premiums", "PRV11, life technical statement, gross."],
+  CSV: ["Life claims incurred", "CHV1 + CHV2, life technical statement, gross (benefits and change in life insurance provisions)."],
+  PAVN: ["Life earned premiums net of reinsurance", "PRV1, life technical statement, “net operations” column (gross − cessions)."],
+  CSVN: ["Life claims incurred net of reinsurance", "CHV1 + CHV2, life technical statement, “net operations” column."],
+  PANN: ["Non-life earned premiums net of reinsurance", "PRNV1, non-life technical statement, “net operations” column."],
+  CSNN: ["Non-life claims incurred net of reinsurance", "CHNV1 + CHNV2, non-life technical statement, “net operations” column."],
+  RAI: ["Result of ordinary activities before tax", "Printed subtotal of the income statement before item CHNT4; kept together with income tax."],
+  TREV: ["Total revenue", "Earned premiums, investment income (PRNT1, PRV2, PRV3) and other income (PRNV2, PRV4, PRNT2, PRNT4)."],
+  CA_1: ["Written premiums of the previous year", "Written and accepted premiums (CA) read in the previous year's financial statements."],
+};
+
+export const CONTROLE_EN: Record<string, [name: string, rule: string]> = {
+  bilan: ["Items below the balance sheet total", "Technical provisions, investments, intangible assets and equity after result do not exceed the balance sheet total (1% margin)."],
+  primes: ["Earned premiums close to written premiums", "Earned premiums differ from written premiums only by the change in unearned premiums: gap of 25% at most."],
+  continuite_bilan: ["Balance sheet total from one year to the next", "The balance sheet total does not double or halve from one year to the next."],
+  continuite_pt: ["Technical provisions from one year to the next", "Technical provisions do not double or halve from one year to the next."],
+  continuite_cp: ["Equity and result of the previous year", "Equity before result of year N ≈ equity before result of N-1 + result of N-1; the gap (dividends, capital increase, reserves) does not exceed 50% of the equity of N-1."],
+};
+
+export const TAUX_EN: Record<string, string> = {
+  TAUX_DIRECTEUR: "Key interest rate of the central bank (BCT)",
+  TM_JOUR: "Money market rate (daily)",
+  TMM: "Average monthly money market rate (TMM)",
+  FX_EUR: "Average interbank rate EUR/TND",
+  FX_USD: "Average interbank rate USD/TND",
+  IPC_GLISSEMENT: "Inflation (year-on-year consumer prices)",
+  IPC_MENSUEL: "Monthly inflation (one-month change in consumer prices)",
+};
+
+const pick = (x: Named | undefined, en: string | undefined, locale: SiteLocale) =>
+  (locale === "en" ? en ?? x?.fr : locale === "ar" ? x?.ar : x?.fr) ?? "";
+
+export const ratioLabel = (r: (Named & { code: string }) | undefined, locale: SiteLocale) => (r ? pick(r, RATIO_EN[r.code], locale) : "");
+export const posteLabel = (code: string, p: Named | undefined, locale: SiteLocale) => pick(p, POSTE_EN[code]?.[0], locale);
+export const controleLabel = (k: Named & { code: string }, locale: SiteLocale) => pick(k, CONTROLE_EN[k.code]?.[0], locale);
+export const controleRule = (k: { code: string; regle: string; regle_ar: string }, locale: SiteLocale) =>
+  pick({ fr: k.regle, ar: k.regle_ar }, CONTROLE_EN[k.code]?.[1], locale);
+export const rateLabel = (code: string, r: { libelle_fr: string; libelle_ar: string } | undefined, locale: SiteLocale) =>
+  pick(r && { fr: r.libelle_fr, ar: r.libelle_ar }, TAUX_EN[code], locale) || code;
+
+/** Composition d'un poste : publiée en français (codes de la norme NCT 26), traduite seulement sur les pages anglaises. */
+export function posteDefinition(code: string, definition: string, locale: SiteLocale): { text: string; lang: "fr" | "en" } {
+  const en = locale === "en" ? POSTE_EN[code]?.[1] : undefined;
+  return en ? { text: en, lang: "en" } : { text: definition, lang: "fr" };
+}
+
+const COLONNES_EN: Record<string, string> = { accidents_travail: "workers' compensation", auto: "motor", sante: "group health", vie: "life",
+  risques_divers: "miscellaneous risks", incendie: "fire", transport: "marine and transport", credit: "credit", agricole: "hail and livestock" };
+const enNumber = (s: string) => s.trim().replace(/\s/g, ",");
+
+/** Remarques du collecteur sur un tableau FTUSA (phrases fixes) ; une remarque inconnue reste en français. */
+export function branchNote(note: string, locale: SiteLocale): { text: string; lang: "fr" | "en" } {
+  if (locale === "en") {
+    if (note.startsWith("tableau transposé")) return { lang: "en", text: "transposed table (companies in columns, rotated page): read character by character with its position, sums checked by row and by column" };
+    if (note.startsWith("page tournée")) return { lang: "en", text: "rotated page: amounts read character by character with their position, sums checked by row and by column" };
+    let m = /^(.+?) : espaces mal placés/.exec(note);
+    if (m) return { lang: "en", text: `${m[1]}: misplaced spaces in the printed amounts: one amount per block, row sum checked` };
+    m = /^(.+?) : ligne mal imprimée.*vérifié : ([\d\s]+)\)$/.exec(note);
+    if (m) return { lang: "en", text: `${m[1]}: badly printed row, rebuilt by difference with the TOTAL row (total direct business checked: ${enNumber(m[2]!)})` };
+    m = /^(.+?) : valeur imprimée ([\d\s]+) en « (\w+) » écartée/.exec(note);
+    if (m) return { lang: "en", text: `${m[1]}: printed value ${enNumber(m[2]!)} under “${COLONNES_EN[m[3]!] ?? m[3]}” discarded (contradicts the row and the column)` };
+  }
+  return { text: note, lang: "fr" };
+}
+
+const METHODE_HHI = "Parts calculées sur la somme des primes nettes des entreprises d'assurance directe publiées par le CGA (réassurance exclue) ; HHI = somme des carrés des parts en %. Indicateur dérivé, calculé par l'observatoire.";
+/** Méthode des parts de marché, telle qu'écrite par le collecteur ; si sa phrase change, le français est gardé. */
+export function concentrationMethod(methode: string, locale: SiteLocale): { text: string; lang: "fr" | "en" } {
+  return locale === "en" && methode === METHODE_HHI
+    ? { lang: "en", text: "Shares calculated on the sum of the net premiums of direct insurance companies published by the CGA (reinsurance excluded); HHI = sum of the squared shares in %. Derived indicator, calculated by the observatory." }
+    : { lang: "fr", text: methode };
+}

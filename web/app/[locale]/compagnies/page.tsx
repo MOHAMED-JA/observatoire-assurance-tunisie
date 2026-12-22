@@ -7,15 +7,15 @@ import { PageTitle } from "@/components/page-title";
 import { SourceNote } from "@/components/source-note";
 import { Card } from "@/components/ui/card";
 import { getActivity, getCompanies, getMarket } from "@/lib/data";
-import { fmtDate, fmtNumber, fmtPeriod, toNumber, type Locale } from "@/lib/format";
+import { fmtDate, fmtNumber, fmtPeriod, toNumber, type SiteLocale, pctSign } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   return sectionMeta(locale, "companies", getDict(locale).companiesPage.title);
 }
 
-export default async function CompaniesPage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function CompaniesPage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const d = getDict(locale);
   const activity = getActivity();
@@ -71,7 +71,7 @@ export default async function CompaniesPage({ params }: { params: Promise<{ loca
                 </span>
                 {s && (
                   <span className="text-end">
-                    <span className="tabular block font-display text-lg leading-none">{fmtNumber(s.part_pct, locale, 1)}<span className="text-xs text-ink-2"> %</span></span>
+                    <span className="tabular block font-display text-lg leading-none">{fmtNumber(s.part_pct, locale, 1)}<span className="text-xs text-ink-2">{pctSign(locale)}</span></span>
                     <span className="text-[11px] text-ink-2">{conc?.annee}</span>
                   </span>
                 )}

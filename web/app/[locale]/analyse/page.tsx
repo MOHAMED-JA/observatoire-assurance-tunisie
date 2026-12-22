@@ -4,17 +4,17 @@ import { PageTitle } from "@/components/page-title";
 import { SourceNote } from "@/components/source-note";
 import { getActivity, getAnalysis, getCompanies, getSources } from "@/lib/data";
 import { cessionRates } from "@/lib/analysis-tools";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { sectionMeta } from "@/lib/seo";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const locale = (await params).locale;
   const d = getDict(locale);
   return sectionMeta(locale, "analysis", d.analysis.title, d.analysis.shareDescription);
 }
 
-export default async function AnalysisPage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function AnalysisPage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const d = getDict(locale);
   const data = getAnalysis();

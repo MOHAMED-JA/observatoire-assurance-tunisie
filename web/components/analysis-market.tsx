@@ -9,15 +9,16 @@ import { ScatterPlot, type ScatterPoint } from "./scatter-plot";
 import { TBody, TD, TH, THead, TR, Table } from "./ui/table";
 import { fmtRatio, meetsTarget } from "@/lib/analysis";
 import { regression, summarize } from "@/lib/analysis-tools";
-import { fmtNumber, toNumber, type Locale } from "@/lib/format";
+import { fmtNumber, toNumber, type SiteLocale, pctSign, fmtTarget } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { getToolsDict } from "@/lib/i18n-analysis";
 import type { Analysis } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { ratioLabel } from "@/lib/data-labels";
 
 export interface MarketCompany { id: number; nom: string; cle: string }
 export interface MarketViewProps {
-  locale: Locale; data: Analysis; year: number; companies: Map<number, MarketCompany>;
+  locale: SiteLocale; data: Analysis; year: number; companies: Map<number, MarketCompany>;
   /** ouvre la fiche de la société pour l'exercice affiché */
   onOpen: (id: number) => void;
 }
@@ -36,7 +37,7 @@ function rowsFor(data: Analysis, year: number, companies: Map<number, MarketComp
 export const DASH_COLS = ["tms", "couverture", "pt_primes", "roe", "trt", "sp", "frais", "combine", "trp", "rendement_plac",
   "levier_plac", "croissance"];
 
-function Cell({ code, v, cible, locale, strong }: { code: string; v: number | null; cible: string | null | undefined; locale: Locale; strong?: boolean }) {
+function Cell({ code, v, cible, locale, strong }: { code: string; v: number | null; cible: string | null | undefined; locale: SiteLocale; strong?: boolean }) {
   const d = getDict(locale);
   const tt = getToolsDict(locale);
   const ok = meetsTarget(cible, v);
@@ -81,9 +82,9 @@ export function SectorDashboard({ locale, data, year, companies, onOpen }: Marke
   return (
     <div data-testid="view-tableau">
       <ul className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-2">
-        <li className="flex items-center gap-1.5"><span className="rounded bg-good/10 px-1.5 text-good-ink">✓ 9,5 %</span>{tt.legendGood}</li>
-        <li className="flex items-center gap-1.5"><span className="rounded bg-critical/10 px-1.5 text-critical-ink">✕ 8,1 %</span>{tt.legendBad}</li>
-        <li className="flex items-center gap-1.5"><span className="rounded border border-line px-1.5">2,1 x</span>{tt.legendNone}</li>
+        <li className="flex items-center gap-1.5"><span className="rounded bg-good/10 px-1.5 text-good-ink">✓ {fmtRatio("roe", "0.095", locale)}</span>{tt.legendGood}</li>
+        <li className="flex items-center gap-1.5"><span className="rounded bg-critical/10 px-1.5 text-critical-ink">✕ {fmtRatio("roe", "0.081", locale)}</span>{tt.legendBad}</li>
+        <li className="flex items-center gap-1.5"><span className="rounded border border-line px-1.5">{locale === "en" ? "2.1" : "2,1"} x</span>{tt.legendNone}</li>
         <li className="flex items-center gap-1.5"><span className="rounded border border-line px-1.5">—</span>{d.na}</li>
       </ul>
       <Table className="min-w-[60rem]" data-testid="dashboard-table">
@@ -96,13 +97,13 @@ export function SectorDashboard({ locale, data, year, companies, onOpen }: Marke
               const Icon = !active ? ArrowUpDown : sort!.dir === 1 ? ArrowUp : ArrowDown;
               return (
                 <TH key={c.code} scope="col" className="text-end align-bottom" aria-sort={active ? (sort!.dir === 1 ? "ascending" : "descending") : "none"}>
-                  <button type="button" title={locale === "ar" ? c.ar : c.fr} aria-label={t(tt.sortBy, { col: locale === "ar" ? c.ar : c.fr })}
+                  <button type="button" title={ratioLabel(c, locale)} aria-label={t(tt.sortBy, { col: ratioLabel(c, locale) })}
                     onClick={() => setSort(active ? (sort!.dir === -1 ? { code: c.code, dir: 1 } : null) : { code: c.code, dir: -1 })}
                     className={cn("inline-flex min-h-8 items-center justify-end gap-1 rounded-md text-end leading-tight hover:text-accent cursor-pointer", active && "text-accent")}>
-                    <span>{tt.short[c.code] ?? c.fr}</span>
+                    <span>{tt.short[c.code] ?? ratioLabel(c, locale)}</span>
                     <Icon size={12} aria-hidden className="shrink-0" />
                   </button>
-                  <span className="block text-[0.6875rem] font-normal tabular">{c.cible ?? "—"}</span>
+                  <span className="block text-[0.6875rem] font-normal tabular">{fmtTarget(c.cible, locale) ?? "—"}</span>
                 </TH>
               );
             })}
@@ -125,7 +126,7 @@ export function SectorDashboard({ locale, data, year, companies, onOpen }: Marke
           {statRow("moyenne")}{statRow("mediane")}{statRow("min")}{statRow("max")}
           <TR>
             <TH scope="row" className="sticky start-0 z-10 bg-surface text-sm font-medium text-ink">{tt.rows.objectif}</TH>
-            {cols.map((c) => <TD key={c.code} className="text-end text-xs tabular whitespace-nowrap text-ink-2">{c.cible ?? "—"}</TD>)}
+            {cols.map((c) => <TD key={c.code} className="text-end text-xs tabular whitespace-nowrap text-ink-2">{fmtTarget(c.cible, locale) ?? "—"}</TD>)}
           </TR>
         </TBody>
       </Table>
@@ -136,10 +137,10 @@ export function SectorDashboard({ locale, data, year, companies, onOpen }: Marke
 
 // ------------------------------------------------------------------------------------------------ nuages de points
 
-const pct = (locale: Locale) => (v: number) => {
+const pct = (locale: SiteLocale) => (v: number) => {
   const x = Math.abs(v) < 1e-9 ? 0 : v * 100;
   const digits = Math.abs(x) < 10 && x !== 0 && !Number.isInteger(Math.round(x * 10) / 10) ? 1 : Number.isInteger(x) ? 0 : Math.abs(x) < 10 ? 1 : 0;
-  return `${fmtNumber(x, locale, digits)} %`;
+  return `${fmtNumber(x, locale, digits)}${pctSign(locale)}`;
 };
 
 export function ScatterView({ locale, data, year, companies, onOpen, kind }: MarketViewProps & { kind: "croissance" | "solvabilite" }) {
@@ -147,7 +148,7 @@ export function ScatterView({ locale, data, year, companies, onOpen, kind }: Mar
   const tt = getToolsDict(locale);
   const [xc, yc] = kind === "croissance" ? ["croissance", "roe"] : ["tms", "couverture"];
   const rx = data.ratios.find((r) => r.code === xc)!, ry = data.ratios.find((r) => r.code === yc)!;
-  const lab = (r: typeof rx) => (locale === "ar" ? r.ar : r.fr);
+  const lab = (r: typeof rx) => ratioLabel(r, locale);
   const rows = rowsFor(data, year, companies);
   const points: ScatterPoint[] = [];
   const missing: string[] = [];
@@ -160,16 +161,16 @@ export function ScatterView({ locale, data, year, companies, onOpen, kind }: Mar
   const sx = toNumber(m?.secteur[xc]?.valeur), sy = toNumber(m?.secteur[yc]?.valeur);
   const reg = regression(points);
   const f = pct(locale);
-  const signed = (v: number) => `${v < 0 ? "− " : "+ "}${fmtNumber(Math.abs(v) * 100, locale, 1)} %`;
+  const signed = (v: number) => `${v < 0 ? "− " : "+ "}${fmtNumber(Math.abs(v) * 100, locale, 1)}${pctSign(locale)}`;
   const xLabel = tt.axis[xc as keyof typeof tt.axis];
   const yLabel = tt.axis[yc as keyof typeof tt.axis];
   return (
     <div data-testid={`view-${kind}`}>
       {points.length ? (
-        <ScatterPlot points={points} sector={sx !== null && sy !== null ? { x: sx, y: sy } : null} sectorLabel={tt.sectorPoint}
+        <ScatterPlot locale={locale} points={points} sector={sx !== null && sy !== null ? { x: sx, y: sy } : null} sectorLabel={tt.sectorPoint}
           xLabel={xLabel} yLabel={yLabel} fmtX={f} fmtY={f}
           targetX={kind === "solvabilite" ? 1 : undefined} targetY={kind === "solvabilite" ? 1 : 0.09}
-          targetLabel={kind === "solvabilite" ? tt.targetZone : `${tt.objective} ROE ${ry.cible}`}
+          targetLabel={kind === "solvabilite" ? tt.targetZone : `${tt.objective} ROE ${fmtTarget(ry.cible, locale)}`}
           reg={reg} onSelect={onOpen} openLabel={(nom) => t(tt.open, { nom })}
           pointsLabel={`${tt.company} (${points.length})`} trendLabel={tt.trend}
           ariaLabel={t(tt.scatterAria, { x: lab(rx), y: lab(ry), annee: year })} />

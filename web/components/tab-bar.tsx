@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Ellipsis, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { Locale } from "@/lib/format";
-import type { Dict } from "@/lib/i18n";
-import { NAV, NAV_GROUPS, PATHS } from "@/lib/nav";
+import type { SiteLocale } from "@/lib/format";
+import type { SiteDict } from "@/lib/i18n";
+import { NAV, NAV_GROUPS, PATHS, localeHref } from "@/lib/nav";
+import { FrTag } from "./fr-tag";
 import { NAV_ICONS } from "@/lib/nav-icons";
 import { cn } from "@/lib/utils";
 
@@ -15,11 +16,11 @@ type Key = (typeof NAV)[number];
 /** Les quatre rubriques les plus consultées ; les autres sont rangées sous « Plus ». */
 const TABS: Key[] = ["home", "market", "companies", "analysis"];
 
-type TabDict = Pick<Dict, "nav" | "tabBar" | "navGroups" | "navDesc">;
+type TabDict = Pick<SiteDict, "nav" | "tabBar" | "navGroups" | "navDesc">;
 
 /** Barre d'onglets du bas (téléphone et tablette) : navigation seulement, toujours visible, libellés courts.
  *  Le verre dépoli est réservé à cette couche flottante ; le contenu reste opaque. */
-export function TabBar({ locale, d, isActive }: { locale: Locale; d: TabDict; isActive: (k: Key) => boolean }) {
+export function TabBar({ locale, d, isActive }: { locale: SiteLocale; d: TabDict; isActive: (k: Key) => boolean }) {
   const [sheet, setSheet] = useState(false);
   const moreActive = NAV.some((k) => !TABS.includes(k) && isActive(k));
   const label = (k: Key) => (k === "analysis" ? d.tabBar.analysis : d.nav[k]);
@@ -34,7 +35,7 @@ export function TabBar({ locale, d, isActive }: { locale: Locale; d: TabDict; is
             const on = isActive(k);
             return (
               <li key={k} className="flex flex-1">
-                <Link href={`/${locale}/${PATHS[k]}`} aria-current={on ? "page" : undefined}
+                <Link href={localeHref(locale, PATHS[k])} aria-current={on ? "page" : undefined}
                   className={cn(item, on ? "text-accent" : "text-ink-2 hover:text-ink")}>
                   <Icon size={22} strokeWidth={on ? 2.25 : 1.75} aria-hidden />
                   <span className="max-w-full truncate">{label(k)}</span>
@@ -58,7 +59,7 @@ export function TabBar({ locale, d, isActive }: { locale: Locale; d: TabDict; is
 
 /** Feuille « Plus » : liste groupée de toutes les rubriques. Se ferme avec Échap, le bouton Fermer ou un toucher
  *  sur le voile ; le focus revient au bouton qui l'a ouverte. */
-function MoreSheet({ locale, d, isActive, onClose }: { locale: Locale; d: TabDict; isActive: (k: Key) => boolean; onClose: () => void }) {
+function MoreSheet({ locale, d, isActive, onClose }: { locale: SiteLocale; d: TabDict; isActive: (k: Key) => boolean; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
@@ -104,13 +105,13 @@ function MoreSheet({ locale, d, isActive, onClose }: { locale: Locale; d: TabDic
                   const on = isActive(k);
                   return (
                     <li key={k} className="border-b border-line last:border-b-0">
-                      <Link href={`/${locale}/${PATHS[k]}`} onClick={onClose} aria-current={on ? "page" : undefined}
+                      <Link href={localeHref(locale, PATHS[k])} onClick={onClose} aria-current={on ? "page" : undefined}
                         className="flex min-h-12 items-center gap-3 px-4 py-2.5 hover:bg-surface-2">
                         <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-accent text-accent-ink">
                           <Icon size={18} />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className={cn("block text-[17px] leading-[22px]", on && "font-semibold text-accent")}>{d.nav[k]}</span>
+                          <span className={cn("block text-[17px] leading-[22px]", on && "font-semibold text-accent")}>{d.nav[k]}<FrTag locale={locale} path={PATHS[k]} /></span>
                           <span className="block text-[13px] leading-[18px] text-ink-2">{d.navDesc[k]}</span>
                         </span>
                         <Chevron size={18} aria-hidden className="text-ink-2" />

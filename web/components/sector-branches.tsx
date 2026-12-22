@@ -9,19 +9,21 @@ import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Segmented, Select } from "./ui/select";
 import { pageUrl } from "@/lib/analysis";
 import { BRANCHES, CHART_GROUPS, SECTOR, branchCompanies, branchRows, cagrPct, groupValue, sharePct, valuesFor } from "@/lib/branches";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { fmtNumber, type SiteLocale, pctSign } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import type { SectorBranches } from "@/lib/types";
 import { intIn, oneOf, useUrlState } from "@/lib/url-state";
+import { branchNote } from "@/lib/data-labels";
 
 /** Chiffre d'affaires par branche, pour le secteur ou une société : évolution, répartition et parts de marché.
  * Avec `fixed`, la vue est limitée à une société (page de la société). */
 export function SectorBranchesView({ locale, data, names, fixed }: {
-  locale: Locale; data: SectorBranches; names: Record<number, string>; fixed?: string;
+  locale: SiteLocale; data: SectorBranches; names: Record<number, string>; fixed?: string;
 }) {
   const d = getDict(locale);
   const p = getPlusDict(locale).branches;
+  const dt = locale === "en" ? "TND" : "DT";
   const years = data.annees;
   const companies = useMemo(() => {
     const list = branchCompanies(years).map((c) => ({ ...c, nom: (c.company_id !== null ? names[c.company_id] : null) ?? c.libelle }));
@@ -84,11 +86,11 @@ export function SectorBranchesView({ locale, data, names, fixed }: {
           <Chart kind="bar" locale={locale} categories={chartYears.map(String)} series={series}
             unit={view === "amounts" ? d.unitMDT : "%"} digits={1} ariaLabel={fill(p.chartTitle, { who })} />
           {cagr !== null && <p className="mt-2 text-xs text-ink-2">
-            <Badge variant="calc">{n(cagr, 1)} %</Badge>{" "}
+            <Badge variant="calc">{n(cagr, 1)}{pctSign(locale)}</Badge>{" "}
             {fill(p.cagr, { a: present[0]!.annee, b: present.at(-1)!.annee, p: n(cagr, 1) })}
           </p>}
           <ChartTable summary={d.showTable} caption={fill(p.chartTitle, { who })} exportLabel={d.exportLabel} filename={`ca-branches-${slug}`}
-            columns={[{ label: d.year }, ...BRANCHES.map((b) => ({ label: `${label(b)} (DT)`, numeric: true })), { label: `${p.total} (DT)`, numeric: true }]}
+            columns={[{ label: d.year }, ...BRANCHES.map((b) => ({ label: `${label(b)} (${dt})`, numeric: true })), { label: `${p.total} (${dt})`, numeric: true }]}
             rows={present.map((y) => {
               const v = valuesFor(y, scope)!;
               return [{ raw: y.annee, text: String(y.annee) },
@@ -120,7 +122,7 @@ export function SectorBranchesView({ locale, data, names, fixed }: {
           {year.notes.length > 0 && (
             <details className="mt-2 text-xs text-ink-2">
               <summary className="cursor-pointer text-accent">{fill(p.notesTitle, { y: year.annee })}</summary>
-              <ul className="mt-1 list-disc ps-5">{year.notes.map((t) => <li key={t} dir="ltr" className="text-start">{t}</li>)}</ul>
+              <ul className="mt-1 list-disc ps-5">{year.notes.map((t) => { const x = branchNote(t, locale); return <li key={t} lang={x.lang} dir="ltr" className="text-start">{x.text}</li>; })}</ul>
             </details>
           )}
           <SourceLink locale={locale} sourceId="ftusa_secteur" url={pageUrl(year.url, year.page)} page={year.page} calculated />

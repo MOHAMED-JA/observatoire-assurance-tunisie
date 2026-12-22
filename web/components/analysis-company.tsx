@@ -8,28 +8,28 @@ import { StatusPill } from "./view-tabs";
 import { TBody, TD, TH, THead, TR, Table } from "./ui/table";
 import { fmtDelta, fmtMDT, fmtMDTSigned, fmtPctSigned, fmtRatio, meetsTarget } from "@/lib/analysis";
 import { ecarts, favorable, roeAttribution } from "@/lib/analysis-tools";
-import { fmtNumber, toNumber, type Locale } from "@/lib/format";
+import { fmtNumber, toNumber, type SiteLocale, pctSign, colon, fmtTarget } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { getToolsDict } from "@/lib/i18n-analysis";
 import { POSTE_PLAIN, tr } from "@/lib/ratio-guide";
 import type { Analysis, AnalysisExercise, AnalysisRatio } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { controleLabel, controleRule, posteLabel, ratioLabel } from "@/lib/data-labels";
 
 export interface CessionPoint { taux: number; url: string; page: number | null }
 /** Taux de cession par société puis par année (indicateurs d'activité des sociétés cotées), et agrégat des cotées. */
 export interface Cession { societes: Record<number, Record<number, CessionPoint>>; secteur: Record<number, { taux: number; n: number }> }
 
 export interface CompanyViewProps {
-  locale: Locale; data: Analysis; ex: AnalysisExercise; prev: AnalysisExercise | undefined;
+  locale: SiteLocale; data: Analysis; ex: AnalysisExercise; prev: AnalysisExercise | undefined;
   cid: number; cession: Cession;
 }
 
 const ratioOf = (data: Analysis, code: string) => data.ratios.find((r) => r.code === code);
-const label = (r: AnalysisRatio | undefined, locale: Locale) => (r ? (locale === "ar" ? r.ar : r.fr) : "");
 const num = (v: string | null | undefined) => toNumber(v);
 
 /** Flèche de tendance : sens de la variation, couleur selon qu'elle est favorable (icône + texte, pas la couleur seule). */
-function Trend({ code, cible, delta, locale }: { code: string; cible: string | null | undefined; delta: number | null; locale: Locale }) {
+function Trend({ code, cible, delta, locale }: { code: string; cible: string | null | undefined; delta: number | null; locale: SiteLocale }) {
   const tt = getToolsDict(locale);
   if (delta === null) return null;
   const fav = favorable(code, cible, delta);
@@ -80,14 +80,14 @@ export function PilotageBoard({ locale, data, ex, prev }: CompanyViewProps) {
                 const okr = meetsTarget(r.cible, v);
                 return (
                   <li key={code} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-2.5" data-testid={`pilot-${code}`}>
-                    <span className="min-w-0 text-sm font-medium leading-snug">{label(r, locale)}</span>
+                    <span className="min-w-0 text-sm font-medium leading-snug">{ratioLabel(r, locale)}</span>
                     <span className={cn("text-end text-base font-semibold tabular whitespace-nowrap",
                       okr === true && "text-good-ink", okr === false && "text-critical-ink", v === null && "text-sm font-normal text-ink-2")}>
                       {fmtRatio(code, ex.ratios[code], locale) ?? d.na}
                     </span>
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-2">
-                      <span>{tt.objective} : <span className="tabular">{r.cible ?? tt.noTarget}</span></span>
-                      {prev && <span>· {prev.annee} : <span className="tabular">{fmtRatio(code, prev.ratios[code], locale) ?? d.na}</span></span>}
+                      <span>{tt.objective}{colon(locale)} <span className="tabular">{fmtTarget(r.cible, locale) ?? tt.noTarget}</span></span>
+                      {prev && <span>· {prev.annee}{colon(locale)} <span className="tabular">{fmtRatio(code, prev.ratios[code], locale) ?? d.na}</span></span>}
                       <Trend code={code} cible={r.cible} delta={v !== null && v0 !== null ? v - v0 : null} locale={locale} />
                     </span>
                     <span className="text-end">
@@ -115,7 +115,7 @@ export function PilotageBoard({ locale, data, ex, prev }: CompanyViewProps) {
 // ------------------------------------------------------------------------------------------------ DuPont
 
 function Node({ code, data, ex, prev, locale, strong }: {
-  code: string; data: Analysis; ex: AnalysisExercise; prev: AnalysisExercise | undefined; locale: Locale; strong?: boolean;
+  code: string; data: Analysis; ex: AnalysisExercise; prev: AnalysisExercise | undefined; locale: SiteLocale; strong?: boolean;
 }) {
   const d = getDict(locale);
   const r = ratioOf(data, code);
@@ -126,14 +126,14 @@ function Node({ code, data, ex, prev, locale, strong }: {
     <div data-testid={`dupont-${code}`}
       className={cn("flex min-w-0 flex-col gap-1 rounded-xl border bg-surface p-3 shadow-panel sm:flex-1 sm:basis-40",
         strong ? "border-accent" : "border-line")}>
-      <span className="text-xs font-medium leading-snug text-ink-2">{label(r, locale)}</span>
+      <span className="text-xs font-medium leading-snug text-ink-2">{ratioLabel(r, locale)}</span>
       <span className={cn("font-semibold tabular", strong ? "text-2xl" : "text-xl",
         ok === true && "text-good-ink", ok === false && "text-critical-ink", v === null && "text-sm font-normal text-ink-2")}>
         {fmtRatio(code, ex.ratios[code], locale) ?? d.na}
       </span>
       <span className="flex flex-wrap items-center gap-x-2 text-xs text-ink-2">
-        {r?.cible && <span className="tabular">{getToolsDict(locale).objective} {r.cible}</span>}
-        {prev && v0 !== null && <span className="tabular">{prev.annee} : {fmtRatio(code, prev.ratios[code], locale)}</span>}
+        {r?.cible && <span className="tabular">{getToolsDict(locale).objective} {fmtTarget(r.cible, locale)}</span>}
+        {prev && v0 !== null && <span className="tabular">{prev.annee}{colon(locale)} {fmtRatio(code, prev.ratios[code], locale)}</span>}
         <Trend code={code} cible={r?.cible} delta={v !== null && v0 !== null ? v - v0 : null} locale={locale} />
       </span>
     </div>
@@ -212,7 +212,7 @@ export function SectorCompare({ locale, data, ex, prev, cid, cession }: CompanyV
   const ces = cession.societes[cid]?.[ex.annee];
   const ces0 = cession.societes[cid]?.[ex.annee - 1];
   const cesS = cession.secteur[ex.annee];
-  const posteLabel = (k: string) => tr(POSTE_PLAIN[k], locale) || (locale === "ar" ? data.postes[k]?.ar : data.postes[k]?.fr) || k;
+  const plainLabel = (k: string) => tr(POSTE_PLAIN[k], locale) || posteLabel(k, data.postes[k], locale) || k;
   return (
     <div className="space-y-6" data-testid="view-secteur">
       {!prev && <p className="rounded-xl bg-surface-2 px-3 py-2 text-sm text-ink-2">{t(tt.noPrev, { annee: ex.annee - 1 })}</p>}
@@ -236,15 +236,15 @@ export function SectorCompare({ locale, data, ex, prev, cid, cession }: CompanyV
               return (
                 <TR key={k}>
                   <TH scope="row" className="text-sm font-medium text-ink">
-                    {posteLabel(k)}
-                    <span className="block text-xs font-normal text-ink-2">{locale === "ar" ? data.postes[k]?.ar : data.postes[k]?.fr}</span>
+                    {plainLabel(k)}
+                    <span className="block text-xs font-normal text-ink-2">{posteLabel(k, data.postes[k], locale)}</span>
                   </TH>
                   <TD className="text-end tabular whitespace-nowrap">{fmtMDT(prev?.postes[k]?.valeur, locale) ?? d.na}</TD>
                   <TD className="text-end font-medium tabular whitespace-nowrap">{fmtMDT(ex.postes[k]?.valeur, locale) ?? d.na}</TD>
                   <TD className="text-end tabular whitespace-nowrap">{fmtPctSigned(evol, locale) ?? d.na}</TD>
                   <TD className="text-end tabular whitespace-nowrap">{fmtMDT(m?.postes_secteur?.[k]?.valeur, locale) ?? d.na}</TD>
                   <TD className="text-end tabular whitespace-nowrap">
-                    {v !== null && s !== null && s > 0 && v >= 0 ? `${fmtNumber((v / s) * 100, locale, 1)} %` : d.na}
+                    {v !== null && s !== null && s > 0 && v >= 0 ? `${fmtNumber((v / s) * 100, locale, 1)}${pctSign(locale)}` : d.na}
                   </TD>
                 </TR>
               );
@@ -276,7 +276,7 @@ export function SectorCompare({ locale, data, ex, prev, cid, cession }: CompanyV
               const ok = meetsTarget(r.cible, v);
               return (
                 <TR key={code} data-testid={`cmp-${code}`}>
-                  <TH scope="row" className="text-sm font-medium text-ink">{label(r, locale)}</TH>
+                  <TH scope="row" className="text-sm font-medium text-ink">{ratioLabel(r, locale)}</TH>
                   <TD className="text-end tabular whitespace-nowrap">{fmtRatio(code, prev?.ratios[code], locale) ?? d.na}</TD>
                   <TD className={cn("text-end font-medium tabular whitespace-nowrap", ok === true && "text-good-ink", ok === false && "text-critical-ink")}>
                     {fmtRatio(code, ex.ratios[code], locale) ?? d.na}
@@ -284,7 +284,7 @@ export function SectorCompare({ locale, data, ex, prev, cid, cession }: CompanyV
                   <TD className="text-end"><Trend code={code} cible={r.cible} delta={v !== null && v0 !== null ? v - v0 : null} locale={locale} />{(v === null || v0 === null) && <span className="text-xs text-ink-2">{d.na}</span>}</TD>
                   <TD className="text-end tabular whitespace-nowrap">{fmtRatio(code, m?.secteur[code]?.valeur, locale) ?? d.na}</TD>
                   <TD className="text-end"><Trend code={code} cible={r.cible} delta={v !== null && s !== null ? v - s : null} locale={locale} />{(v === null || s === null) && <span className="text-xs text-ink-2">{d.na}</span>}</TD>
-                  <TD className="text-end text-xs tabular whitespace-nowrap text-ink-2">{r.cible ?? "—"}</TD>
+                  <TD className="text-end text-xs tabular whitespace-nowrap text-ink-2">{fmtTarget(r.cible, locale) ?? "—"}</TD>
                 </TR>
               );
             })}
@@ -303,7 +303,7 @@ export function SectorCompare({ locale, data, ex, prev, cid, cession }: CompanyV
                   <TD className="text-end">{ces0 ? <Trend code="cession" cible="< 20 %" delta={ces.taux - ces0.taux} locale={locale} /> : <span className="text-xs text-ink-2">{d.na}</span>}</TD>
                   <TD className="text-end tabular whitespace-nowrap">{cesS ? <>{fmtRatio("x", String(cesS.taux), locale)} <span className="text-xs text-ink-2">({cesS.n} {tt.listedOnly})</span></> : d.na}</TD>
                   <TD className="text-end">{cesS ? <Trend code="cession" cible="< 20 %" delta={ces.taux - cesS.taux} locale={locale} /> : <span className="text-xs text-ink-2">{d.na}</span>}</TD>
-                  <TD className="text-end text-xs tabular whitespace-nowrap text-ink-2">≤ 20 %</TD>
+                  <TD className="text-end text-xs tabular whitespace-nowrap text-ink-2">{fmtTarget("≤ 20 %", locale)}</TD>
                 </TR>
                 <TR>
                   <TH scope="row" className="text-sm font-medium text-ink">{tt.retention}</TH>
@@ -312,7 +312,7 @@ export function SectorCompare({ locale, data, ex, prev, cid, cession }: CompanyV
                   <TD className="text-end">{ces0 ? <Trend code="retention" cible="> 80 %" delta={ces0.taux - ces.taux} locale={locale} /> : <span className="text-xs text-ink-2">{d.na}</span>}</TD>
                   <TD className="text-end tabular whitespace-nowrap">{cesS ? fmtRatio("x", String(1 - cesS.taux), locale) : d.na}</TD>
                   <TD className="text-end">{cesS ? <Trend code="retention" cible="> 80 %" delta={cesS.taux - ces.taux} locale={locale} /> : <span className="text-xs text-ink-2">{d.na}</span>}</TD>
-                  <TD className="text-end text-xs tabular whitespace-nowrap text-ink-2">≥ 80 %</TD>
+                  <TD className="text-end text-xs tabular whitespace-nowrap text-ink-2">{fmtTarget("≥ 80 %", locale)}</TD>
                 </TR>
               </>
             )}
@@ -354,7 +354,7 @@ export function GapAnalysis({ locale, data, ex, prev }: CompanyViewProps) {
                 <TH scope="row" className="text-sm font-medium text-ink">
                   {tr(POSTE_PLAIN[l.code], locale) || l.code}
                   <span className="block text-xs font-normal text-ink-2">
-                    {locale === "ar" ? data.postes[l.code]?.ar : data.postes[l.code]?.fr}
+                    {posteLabel(l.code, data.postes[l.code], locale)}
                     {(tt.gapBase as Record<string, string>)[l.code] && <> · {(tt.gapBase as Record<string, string>)[l.code]}</>}
                   </span>
                 </TH>
@@ -379,7 +379,7 @@ export function GapAnalysis({ locale, data, ex, prev }: CompanyViewProps) {
             const v = num(ex.ratios[code]), v0 = num(prev.ratios[code]);
             return (
               <li key={code} className="rounded-xl border border-line bg-surface p-3">
-                <span className="block text-xs font-medium text-ink-2">{label(r, locale)}</span>
+                <span className="block text-xs font-medium text-ink-2">{ratioLabel(r, locale)}</span>
                 <span className="mt-1 flex flex-wrap items-baseline gap-x-2 tabular">
                   <span className="text-sm text-ink-2">{fmtRatio(code, prev.ratios[code], locale) ?? d.na}</span>
                   <ArrowRight size={13} aria-hidden className="self-center text-ink-2 rtl:rotate-180" />
@@ -404,7 +404,7 @@ export function Coherence({ locale, data, ex }: CompanyViewProps) {
   const res = ex.controles ?? {};
   const rows = (data.controles ?? []).filter((k) => res[k.code]);
   const warn = rows.filter((k) => res[k.code]!.statut !== "ok").length;
-  const posteName = (p: string) => p.split("+").map((x) => (locale === "ar" ? data.postes[x]?.ar : data.postes[x]?.fr) ?? x).join(" + ");
+  const posteName = (p: string) => p.split("+").map((x) => posteLabel(x, data.postes[x], locale) || x).join(" + ");
   const detail = (code: string, r: NonNullable<AnalysisExercise["controles"]>[string]) => {
     const v = fmtPctSigned(toNumber(r.mesure) ?? null, locale) ?? d.na;
     if (code === "bilan") return r.depassement?.length ? t(c.over, { postes: r.depassement.map(posteName).join(", ") }) : t(c.checked, { n: r.postes?.length ?? 0 });
@@ -437,8 +437,8 @@ export function Coherence({ locale, data, ex }: CompanyViewProps) {
                   return (
                     <TR key={k.code} data-testid={`ctrl-${k.code}`} data-statut={r.statut}>
                       <TD>
-                        <span className="font-medium">{locale === "ar" ? k.ar : k.fr}</span>
-                        <span className="mt-0.5 block text-xs text-ink-2">{locale === "ar" ? k.regle_ar : k.regle}</span>
+                        <span className="font-medium">{controleLabel(k, locale)}</span>
+                        <span className="mt-0.5 block text-xs text-ink-2">{controleRule(k, locale)}</span>
                       </TD>
                       <TD>
                         <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium",

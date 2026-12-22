@@ -1,5 +1,5 @@
 // Textes FR/AR du tableau de bord personnel (épingles gardées sur l'appareil).
-import type { Locale } from "./format";
+import type { Locale, SiteLocale } from "./format";
 
 const fr = {
   title: "Mon tableau de bord",
@@ -87,6 +87,19 @@ const ar: PinsDict = {
   na: "غير متوفر",
 };
 
-export function getPinsDict(locale: Locale): PinsDict {
-  return locale === "ar" ? ar : fr;
+/** Boutons « Épingler », présents aussi sur les pages en anglais (le tableau de bord lui-même est en français et en arabe). */
+export type PinButtonsDict = Pick<PinsDict, "pinView" | "pinnedView" | "pinCompany" | "pinnedCompany" | "full" | "storageOff">;
+const en: PinButtonsDict = {
+  pinView: "Pin this view",
+  pinnedView: "View pinned",
+  pinCompany: "Pin this company",
+  pinnedCompany: "Company pinned",
+  full: "Limit of {n} pins reached: remove one from “My dashboard”.",
+  storageOff: "The browser refuses local storage (strict private browsing?): pins cannot be kept.",
+};
+
+export function getPinsDict(locale: Locale): PinsDict;
+export function getPinsDict(locale: SiteLocale): PinButtonsDict;
+export function getPinsDict(locale: SiteLocale): PinButtonsDict {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

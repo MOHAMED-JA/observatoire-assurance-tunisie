@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { AuthorCredit } from "./author-credit";
+import { FrTag } from "./fr-tag";
 import { BrandMark } from "./brand";
-import type { Locale } from "@/lib/format";
-import { fmtDateTime } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
+import { fmtDateTime, colon } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
-import { NAV_ABOUT, NAV_GROUPS, PATHS, type NavKey } from "@/lib/nav";
+import { NAV_ABOUT, NAV_GROUPS, PATHS, localeHref, type NavKey } from "@/lib/nav";
 import { NAV_ICONS } from "@/lib/nav-icons";
 import type { Meta } from "@/lib/types";
 
 /** Pied de page : présentation du site à gauche, puis les rubriques regroupées par thème (mêmes groupes que le grand
  *  menu « Rubriques »), et une barre basse avec la dernière collecte réussie. */
-export function SiteFooter({ locale, meta }: { locale: Locale; meta: Meta }) {
+export function SiteFooter({ locale, meta }: { locale: SiteLocale; meta: Meta }) {
   const d = getDict(locale);
   const [data, follow, tools, learn] = NAV_GROUPS;
   const columns: { id: string; title: string; keys: readonly NavKey[] }[][] = [
@@ -45,10 +46,10 @@ export function SiteFooter({ locale, meta }: { locale: Locale; meta: Meta }) {
                         const Icon = NAV_ICONS[k];
                         return (
                           <li key={k}>
-                            <Link href={`/${locale}/${PATHS[k]}`}
+                            <Link href={localeHref(locale, PATHS[k])}
                               className="group -mx-2 flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-night-ink-2 transition-colors hover:bg-white/5 hover:text-white">
                               <Icon size={14} aria-hidden className="shrink-0 opacity-60 transition-opacity group-hover:opacity-100" />
-                              <span>{d.nav[k]}</span>
+                              <span>{d.nav[k]}<FrTag locale={locale} path={PATHS[k]} /></span>
                             </Link>
                           </li>
                         );
@@ -63,7 +64,7 @@ export function SiteFooter({ locale, meta }: { locale: Locale; meta: Meta }) {
         <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-night-ink-2 sm:flex-row sm:items-center sm:justify-between">
           <p className="inline-flex items-center gap-2">
             <span aria-hidden className={last ? "h-2 w-2 rounded-full bg-emerald-400" : "h-2 w-2 rounded-full bg-night-ink-2"} />
-            {d.lastUpdate} : {last ?? d.na}
+            {d.lastUpdate}{colon(locale)} {last ?? d.na}
           </p>
           <p>{d.site}</p>
         </div>

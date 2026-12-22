@@ -103,8 +103,11 @@ function layoutDefects(page: Page) {
   });
 }
 
-for (const lang of LANGS) {
-  for (const path of PAGES) {
+// Version anglaise : pages principales seulement.
+const PAGES_EN = ["", "marche/", "compagnies/", "compagnies/1/", "analyse/"];
+
+for (const lang of [...LANGS, "en"] as const) {
+  for (const path of lang === "en" ? PAGES_EN : PAGES) {
     test(`mise en page /${lang}/${path}`, async ({ page }) => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(String(e)));

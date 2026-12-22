@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { OG_KEYS, languageUrls, ogImage, shareMeta } from "@/lib/seo";
+import { localeHref, stripLocale } from "@/lib/nav";
 import { coverage, ldJson } from "@/lib/jsonld";
 import type { Market } from "@/lib/types";
 
@@ -11,6 +12,18 @@ describe("référencement", () => {
       const file = ogImage(k, l).url.split("/og/")[1]!;
       expect(existsSync(join(__dirname, "..", "..", "public", "og", file)), file).toBe(true);
     }
+  });
+  it("anglais : image, langues et adresses seulement pour les pages traduites", () => {
+    for (const k of ["market", "companies", "analysis"] as const) {
+      expect(existsSync(join(__dirname, "..", "..", "public", "og", ogImage(k, "en").url.split("/og/")[1]!)), k).toBe(true);
+    }
+    expect(languageUrls("marche/")).toHaveProperty("en");
+    expect(languageUrls("sante/")).not.toHaveProperty("en");
+    expect(localeHref("en", "compagnies/5/")).toBe("/en/compagnies/5/");
+    expect(localeHref("en", "compagnies/5/fiche/")).toBe("/fr/compagnies/5/fiche/");
+    expect(localeHref("en", "reglementation/code-assurances/")).toBe("/fr/reglementation/code-assurances/");
+    expect(localeHref("ar", "sante/")).toBe("/ar/sante/");
+    expect(stripLocale("/observatoire/en/marche/")).toBe("marche/");
   });
   it("adresse canonique et version dans l'autre langue", () => {
     const m = shareMeta("ar", "T", "D", "sante/");

@@ -4,9 +4,10 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { monogram } from "@/components/company-logo";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { pctSign } from "@/lib/format";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const TILE = 200;            // largeur d'une tuile + espacement (px) : toutes les tuiles ont la même taille
@@ -22,7 +23,7 @@ export type RailCompany = {
  * points des carrousels classiques. Chaque tuile ouvre le site officiel (adresse donnée par la CGA) ou, à
  * défaut, la fiche de la société. Sans animation si le système le demande.
  */
-export function LogoRail({ locale, companies }: { locale: Locale; companies: RailCompany[] }) {
+export function LogoRail({ locale, companies }: { locale: SiteLocale; companies: RailCompany[] }) {
   const d = getDict(locale);
   const n = companies.length;
   const loop = n * TILE;
@@ -138,7 +139,7 @@ export function LogoRail({ locale, companies }: { locale: Locale; companies: Rai
         </span>
         <span aria-hidden className="mt-2 flex items-baseline justify-between gap-2 px-1 font-mono text-[11px] text-ink-3">
           <span className="truncate">{String(i + 1).padStart(2, "0")} · {c.cle}</span>
-          {c.part && <span className="tabular shrink-0 text-ink-2">{c.part} %</span>}
+          {c.part && <span className="tabular shrink-0 text-ink-2">{c.part}{pctSign(locale)}</span>}
         </span>
         <span className="sr-only">{c.nom}{external ? ` (${d.ui.railNewTab})` : ""}</span>
       </>

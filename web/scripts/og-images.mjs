@@ -1,4 +1,4 @@
-// Images d'aperçu (Open Graph, 1200 × 630) de chaque rubrique, en français et en arabe : public/og/<rubrique>-<langue>.jpg.
+// Images d'aperçu (Open Graph, 1200 × 630) de chaque rubrique, en français, en arabe et, pour les pages traduites, en anglais : public/og/<rubrique>-<langue>.jpg.
 // Elles ne contiennent que le nom et la description de la rubrique (aucun chiffre, qui vieillirait) ; à relancer
 // quand une rubrique est ajoutée ou renommée :  node scripts/og-images.mjs
 import { mkdirSync, readFileSync } from "node:fs";
@@ -11,7 +11,7 @@ import { chromium } from "playwright";
 const root = join(import.meta.dirname, "..");
 const jiti = createJiti(import.meta.url, { alias: { "@": root } });
 const { getDict } = await jiti.import(join(root, "lib/i18n.ts"));
-const { NAV, NAV_ABOUT } = await jiti.import(join(root, "lib/nav.ts"));
+const { NAV, NAV_ABOUT, PATHS, hasEnglish } = await jiti.import(join(root, "lib/nav.ts"));
 const { NAV_ICONS } = await jiti.import(join(root, "lib/nav-icons.ts"));
 
 const font = (p) => `data:font/woff2;base64,${readFileSync(join(root, "node_modules", p)).toString("base64")}`;
@@ -56,12 +56,14 @@ const out = join(root, "public", "og");
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-for (const locale of ["fr", "ar"]) {
-  for (const key of keys) {
+let n = 0;
+for (const locale of ["fr", "ar", "en"]) {
+  for (const key of keys.filter((k) => locale !== "en" || hasEnglish(PATHS[k]))) {
+    n++;
     await page.setContent(html(locale, key));
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: join(out, `${key}-${locale}.jpg`), type: "jpeg", quality: 88 });
   }
 }
 await browser.close();
-console.log(`${keys.length * 2} images dans public/og/`);
+console.log(`${n} images dans public/og/`);

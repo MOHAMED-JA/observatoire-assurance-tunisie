@@ -151,11 +151,50 @@ test("bandeau des logos : toutes les compagnies, liens vers les sites officiels,
 test("bascule en arabe : sens de lecture de droite à gauche", async ({ page }) => {
   await page.goto("/fr/marche/");
   await page.getByTestId("lang-switch").click();
+  await page.getByTestId("lang-ar").click();
   await expect(page).toHaveURL(/\/ar\/marche\/$/);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("سوق التأمين");
   await axe(page);
+});
+
+test("version anglaise : pages traduites, liens vers le français signalés, retour à l'accueil ailleurs", async ({ page }) => {
+  await page.goto("/fr/marche/");
+  await page.getByTestId("lang-switch").click();
+  await page.getByTestId("lang-en").click();
+  await expect(page).toHaveURL(/\/en\/marche\/$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Insurance market");
+  await axe(page);
+  for (const u of ["", "compagnies/", "compagnies/1/", "analyse/"]) {
+    await page.goto(`/en/${u}`);
+    // aucun texte de l'interface resté en français (les titres officiels, dans leur langue, portent leur attribut lang)
+    const left = await page.evaluate(() => {
+      const out: string[] = [];
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) {
+        const e = w.currentNode.parentElement!;
+        const s = w.currentNode.textContent ?? "";
+        if (e.closest("script,style,svg") || e.closest("[lang]")?.getAttribute("lang") !== "en") continue;
+        if (/\b(le|les|des|une|avec|société|année|exercice|compagnie|voir)\b| :|\d,\d(?!\d)/i.test(s)) out.push(s);
+      }
+      return out;
+    });
+    expect(left, u).toEqual([]);
+    await axe(page);
+  }
+  // page non traduite : l'entrée « English » mène à l'accueil en anglais et le dit
+  await page.goto("/fr/agents/");
+  await page.getByTestId("lang-switch").click();
+  await expect(page.getByTestId("lang-en")).toContainText("ouvre l'accueil");
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("lang-en")).toHaveCount(0);
+  await page.getByTestId("lang-switch").click();
+  await page.getByTestId("lang-en").click();
+  await expect(page).toHaveURL(/\/en\/$/);
+  // depuis l'anglais, une rubrique non traduite s'ouvre en français
+  await expect(page.locator('footer a[href$="/fr/reglementation/"]')).toContainText("FR");
 });
 
 test("marché : changement d'indicateur et d'année", async ({ page }) => {
@@ -471,10 +510,12 @@ for (const scheme of ["dark", "light"] as const) {
     expect(await cs()).toBe(choix);
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
-    await page.locator('header a[hreflang="ar"]').first().click();
+    await page.getByTestId("lang-switch").click();
+    await page.getByTestId("lang-ar").click();
     await expect(page).toHaveURL(/\/ar\//);
     await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
-    await page.locator('header a[hreflang="fr"]').first().click();
+    await page.getByTestId("lang-switch").click();
+    await page.getByTestId("lang-fr").click();
     await expect(page).toHaveURL(/\/fr\//);
     await expect(page.locator("html")).toHaveAttribute("data-theme", choix);
     // retour à « Automatique » : le système reprend la main

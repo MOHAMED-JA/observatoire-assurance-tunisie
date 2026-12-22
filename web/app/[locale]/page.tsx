@@ -12,7 +12,7 @@ import { MarketMap } from "@/components/market-map";
 import { SourceNote, sourceLabel } from "@/components/source-note";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getActivity, getCompanies, getMarket, getMeta, getNews, getRates } from "@/lib/data";
-import { fmtDate, fmtNumber, fmtPeriod, newsYear, pctChange, toNumber, type Locale } from "@/lib/format";
+import { fmtDate, fmtNumber, fmtPeriod, newsYear, pctChange, toNumber, type SiteLocale, colon } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { ORG_LOGOS, latestNews, orgOf } from "@/lib/news";
 import type { NewsItem } from "@/lib/types";
@@ -20,14 +20,17 @@ import { companiesAt, currentQuarter, marketSeries } from "@/lib/series";
 import { shareMeta } from "@/lib/seo";
 import { datasetLd, ldJson, websiteLd } from "@/lib/jsonld";
 import { LINKEDIN } from "@/components/author-credit";
+import { rateLabel } from "@/lib/data-labels";
+import { localeHref, PATHS } from "@/lib/nav";
+import { FrTag } from "@/components/fr-tag";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   const d = getDict(locale);
   return shareMeta(locale, d.site, d.shareDescription, "", d.site);
 }
 
-export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function Home({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const d = getDict(locale);
   const rates = getRates();
@@ -41,7 +44,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
     const r = rates[code];
     const last = r?.derniere ?? null;
     return (
-      <KpiTile key={code} locale={locale} testId={testId} label={locale === "ar" ? r?.libelle_ar ?? code : r?.libelle_fr ?? code}
+      <KpiTile key={code} locale={locale} testId={testId} label={rateLabel(code, r, locale)}
         value={last ? toNumber(last.valeur) : null} digits={digits} unit={unit} asOf={last?.date}
         sourceId={last?.source_id ?? "bct_indicateurs"} url={last?.url_document} published={last?.date_publication}
         collected={last?.date_collecte} monthly={r?.frequence === "mensuelle"} />
@@ -99,8 +102,8 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
               <Link href={`/${locale}/marche/`} className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-night transition-transform hover:-translate-y-0.5">
                 {d.home.seeMarket}<ArrowRight size={16} className="rtl:rotate-180" aria-hidden />
               </Link>
-              <Link href={`/${locale}/comparateur/`} className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium text-white ring-1 ring-white/25 transition-colors hover:bg-white/10">
-                {d.ui.compareCta}
+              <Link href={localeHref(locale, PATHS.compare)} className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium text-white ring-1 ring-white/25 transition-colors hover:bg-white/10">
+                {d.ui.compareCta}<FrTag locale={locale} path={PATHS.compare} />
               </Link>
             </div>
           </div>
@@ -113,10 +116,10 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
               <MarketMap locale={locale} year={conc} companies={companies} />
               <p className="mt-3 flex flex-wrap gap-x-3 text-xs text-night-ink-2">
                 <span>
-                  {d.source} :{" "}
+                  {d.source}{colon(locale)}{" "}
                   <a href={market.concentration.url_document} target="_blank" rel="noopener" className="text-white underline-offset-2 hover:underline">CGA</a>
                 </span>
-                <span>{d.home.hhi} : {fmtNumber(conc.hhi, locale, 0)} ({d.calculated})</span>
+                <span>{d.home.hhi}{colon(locale)} {fmtNumber(conc.hhi, locale, 0)} ({d.calculated})</span>
               </p>
             </div>
           )}
@@ -195,8 +198,8 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
       <Card className="mt-6" data-testid="home-news">
         <CardHeader>
           <div><CardTitle>{d.ui.latestNews}</CardTitle><CardDescription>{d.ui.latestNewsSub}</CardDescription></div>
-          <Link href={`/${locale}/veille/`} className="inline-flex items-center gap-1 text-sm text-accent hover:underline">
-            {d.ui.seeAllNews}<ArrowRight size={14} className="rtl:rotate-180" aria-hidden />
+          <Link href={localeHref(locale, PATHS.news)} className="inline-flex items-center gap-1 text-sm text-accent hover:underline">
+            {d.ui.seeAllNews}<FrTag locale={locale} path={PATHS.news} /><ArrowRight size={14} className="rtl:rotate-180" aria-hidden />
           </Link>
         </CardHeader>
         <div className="grid gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">

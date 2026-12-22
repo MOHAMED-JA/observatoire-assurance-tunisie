@@ -16,15 +16,16 @@ import { TBody, TD, TH, THead, TR, Table } from "./ui/table";
 import { GROUPS, fmtMDT, fmtRatio, meetsTarget, pageUrl } from "@/lib/analysis";
 import { defaultYear } from "@/lib/analysis-tools";
 import { getToolsDict } from "@/lib/i18n-analysis";
-import { fmtDate, toNumber, type Locale } from "@/lib/format";
+import { fmtDate, toNumber, type SiteLocale, colon, fmtTarget } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { GROUP_PLAIN, POSTE_PLAIN, tr } from "@/lib/ratio-guide";
 import type { Analysis, AnalysisRatio } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { posteDefinition, posteLabel, ratioLabel } from "@/lib/data-labels";
 
 export interface AnalysisCompany { id: number; nom: string; cle: string; logo: string | null }
 
-const na = (v: string | null, locale: Locale) => v ?? getDict(locale).na;
+const na = (v: string | null, locale: SiteLocale) => v ?? getDict(locale).na;
 
 const COMPANY_VIEWS = ["ratios", "pilotage", "dupont", "secteur", "ecarts", "controles"] as const;
 const MARKET_VIEWS = ["classement", "tableau", "croissance", "solvabilite", "technique", "resultats"] as const;
@@ -34,7 +35,7 @@ const COMPANY_ICONS = { ratios: LayoutGrid, pilotage: Gauge, dupont: GitFork, se
 const MARKET_ICONS = { classement: ListOrdered, tableau: BarChart3, croissance: TrendingUp, solvabilite: Shield, technique: ScatterChart, resultats: Split };
 
 export function AnalysisExplorer({ locale, data, companies, cession }: {
-  locale: Locale; data: Analysis; companies: AnalysisCompany[]; cession: Cession;
+  locale: SiteLocale; data: Analysis; companies: AnalysisCompany[]; cession: Cession;
 }) {
   const d = getDict(locale);
   const a = d.analysis;
@@ -73,7 +74,7 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
     .filter((x): x is { s: typeof x.s; v: number } => x.v !== null)
     .sort((x, y) => y.v - x.v);
   const maxAbs = Math.max(...ranking.map((x) => Math.abs(x.v)), 1e-9);
-  const label = (r: AnalysisRatio) => (locale === "ar" ? r.ar : r.fr);
+  const label = (r: AnalysisRatio) => ratioLabel(r, locale);
 
   if (!withData.length) return <Card><p className="text-ink-2">{a.noData}</p></Card>;
 
@@ -183,11 +184,12 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
               <ul className="grid gap-2 sm:grid-cols-2" data-testid="analysis-postes">
                 {Object.entries(data.postes).map(([k, p]) => {
                   const v = ex.postes[k];
+                  const def = posteDefinition(k, p.definition, locale);
                   return (
                     <li key={k} className="flex items-start justify-between gap-3 rounded-lg bg-surface-2 px-3 py-2">
                       <span className="min-w-0">
-                        <span className="block text-sm font-medium">{tr(POSTE_PLAIN[k], locale) || (locale === "ar" ? p.ar : p.fr)}</span>
-                        <span className="block text-xs text-ink-2">{locale === "ar" ? p.ar : p.fr} · <span lang="fr">{p.definition}</span></span>
+                        <span className="block text-sm font-medium">{tr(POSTE_PLAIN[k], locale) || posteLabel(k, p, locale)}</span>
+                        <span className="block text-xs text-ink-2">{posteLabel(k, p, locale)} · <span lang={def.lang}>{def.text}</span></span>
                       </span>
                       <span className="shrink-0 text-end">
                         <span className="block text-sm tabular whitespace-nowrap">
@@ -226,7 +228,7 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
               <Select id="an-ratio" label={a.ratio} value={ratio.code} onChange={(e) => setRatioCode(e.target.value)}>
                 {data.ratios.map((r) => <option key={r.code} value={r.code}>{label(r)}</option>)}
               </Select>
-              {ratio.cible && <span className="pb-2 text-sm text-ink-2">{a.target} : <span className="tabular">{ratio.cible}</span></span>}
+              {ratio.cible && <span className="pb-2 text-sm text-ink-2">{a.target}{colon(locale)} <span className="tabular">{fmtTarget(ratio.cible, locale)}</span></span>}
             </>
           )}
         </div>

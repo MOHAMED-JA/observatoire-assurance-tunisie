@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RefreshCw, Sparkles, X } from "lucide-react";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID ?? "dev";
@@ -38,7 +38,7 @@ function session(key: string, value?: string | null): string | null {
  * toutes les 5 minutes. Quand une version plus récente est publiée, la carte propose de l'afficher : mémoire du
  * site (service worker) vidée, page rechargée depuis le serveur. Remplace le Ctrl+F5.
  */
-export function UpdatePrompt({ locale, d }: { locale: Locale; d: UpdateDict }) {
+export function UpdatePrompt({ locale, d }: { locale: SiteLocale; d: UpdateDict }) {
   const [next, setNext] = useState<Version | null>(null);
   const [leaving, setLeaving] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -104,7 +104,7 @@ export function UpdatePrompt({ locale, d }: { locale: Locale; d: UpdateDict }) {
   if (!next) return null;
   const when = next.builtAt ? new Date(next.builtAt) : null;
   const date = when && !Number.isNaN(when.getTime())
-    ? d.bodyDate.replace("{date}", when.toLocaleString(locale === "ar" ? "ar-TN" : "fr-FR",
+    ? d.bodyDate.replace("{date}", when.toLocaleString(locale === "ar" ? "ar-TN" : locale === "en" ? "en-GB" : "fr-FR",
       { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", numberingSystem: "latn" }))
     : null;
 

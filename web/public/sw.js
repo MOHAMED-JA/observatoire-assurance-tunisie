@@ -5,7 +5,7 @@
 // sinon une page déjà visitée garderait son ancienne mise en forme.
 const VERSION = "oat-v3";
 const SCOPE = new URL(self.registration.scope).pathname; // « / » ou « /observatoire-assurance-tunisie/ »
-const START = [`${SCOPE}fr/`, `${SCOPE}ar/`, `${SCOPE}manifest.webmanifest`, `${SCOPE}icon-192.png`];
+const START = [`${SCOPE}fr/`, `${SCOPE}ar/`, `${SCOPE}en/`, `${SCOPE}manifest.webmanifest`, `${SCOPE}icon-192.png`];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(START)).catch(() => undefined).then(() => self.skipWaiting()));

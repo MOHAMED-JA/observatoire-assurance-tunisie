@@ -2,10 +2,11 @@
 
 import { BookOpenText, Check, Contrast, Monitor, Moon, Sparkles, Sun, type LucideIcon } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import type { Dict } from "@/lib/i18n";
 import { getLot4Dict } from "@/lib/i18n-lot4";
 import { cn } from "@/lib/utils";
+import { colon } from "@/lib/format";
 
 type Mode = "auto" | "light" | "dark" | "cosmos";
 const ICONS: Record<Mode, LucideIcon> = { auto: Monitor, light: Sun, dark: Moon, cosmos: Sparkles };
@@ -37,11 +38,11 @@ function applyPref(p: Pref, on: boolean) {
 }
 
 /** Menu « Apparence » : Automatique (système), Clair, Sombre. Le choix est mémorisé sur l'appareil. */
-export function ThemeMenu({ d, locale }: { d: Dict["theme"]; locale: string }) {
+export function ThemeMenu({ d, locale }: { d: Dict["theme"]; locale: SiteLocale }) {
   const [mode, setMode] = useState<Mode>("auto");
   const [open, setOpen] = useState(false);
   const [prefs, setPrefs] = useState<Record<Pref, boolean>>({ contrast: false, simple: false });
-  const a = getLot4Dict(locale as Locale).a11y;
+  const a = getLot4Dict(locale).a11y;
   const ref = useRef<HTMLDivElement>(null);
   // Au chargement et à chaque changement de langue (Next reconstruit <html> sans data-theme).
   useLayoutEffect(() => {
@@ -72,7 +73,7 @@ export function ThemeMenu({ d, locale }: { d: Dict["theme"]; locale: string }) {
   return (
     <div ref={ref} className="relative">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="menu-theme"
-        aria-label={`${d.toggle} : ${label[mode]}`} title={d.toggle} data-testid="theme-menu"
+        aria-label={`${d.toggle}${colon(locale)} ${label[mode]}`} title={d.toggle} data-testid="theme-menu"
         className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface-2 cursor-pointer xl:h-9 xl:w-9">
         <Icon size={18} aria-hidden />
       </button>

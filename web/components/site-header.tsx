@@ -2,26 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Languages, Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BrandMark } from "./brand";
 import { CommandPalette, type PaletteCompany } from "./command-palette";
+import { FrTag } from "./fr-tag";
+import { LanguageMenu } from "./language-menu";
 import { InstallButton } from "./pwa";
 import { TabBar } from "./tab-bar";
 import { ThemeMenu } from "./theme-menu";
-import type { Locale } from "@/lib/format";
-import type { Dict } from "@/lib/i18n";
-import { NAV, NAV_BAR, NAV_GROUPS, NAV_MORE, NAV_WIDE_ONLY, PATHS } from "@/lib/nav";
+import type { SiteLocale } from "@/lib/format";
+import type { SiteDict } from "@/lib/i18n";
+import { NAV, NAV_BAR, NAV_GROUPS, NAV_MORE, NAV_WIDE_ONLY, PATHS, hasEnglish, localeHref, stripLocale } from "@/lib/nav";
 import { NAV_ICONS } from "@/lib/nav-icons";
 import { cn } from "@/lib/utils";
 
-type HeaderDict = Pick<Dict, "nav" | "site" | "siteShort" | "siteCountry" | "menu" | "language" | "languageShort" | "languageLabel" | "ui" | "tabBar" | "theme" | "navGroups" | "navDesc">;
+type HeaderDict = Pick<SiteDict, "nav" | "site" | "siteShort" | "siteCountry" | "menu" | "ui" | "tabBar" | "theme" | "navGroups" | "navDesc">;
 
-export function SiteHeader({ locale, d, companies }: { locale: Locale; d: HeaderDict; companies: PaletteCompany[] }) {
+export function SiteHeader({ locale, d, companies }: { locale: SiteLocale; d: HeaderDict; companies: PaletteCompany[] }) {
   const pathname = usePathname() ?? `/${locale}/`;
-  const other: Locale = locale === "fr" ? "ar" : "fr";
   // Le chemin courant sans le basePath ni la langue
-  const rest = pathname.replace(/^.*?\/(fr|ar)(\/|$)/, "");
+  const rest = stripLocale(pathname);
+  // En anglais, la barre ne montre que les pages traduites ; les autres restent dans le grand menu, marquées « FR ».
+  const bar = locale === "en" ? NAV_BAR.filter((k) => hasEnglish(PATHS[k])) : NAV_BAR;
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -38,7 +41,7 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
 
   const isActive = (k: (typeof NAV)[number]) => (k === "home" ? rest === "" : rest.startsWith(PATHS[k]));
   const link = (k: (typeof NAV)[number], inMenu = false, extra?: string) => (
-    <Link key={k} href={`/${locale}/${PATHS[k]}`} aria-current={isActive(k) ? "page" : undefined}
+    <Link key={k} href={localeHref(locale, PATHS[k])} aria-current={isActive(k) ? "page" : undefined}
       className={cn("whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm transition-colors",
         inMenu && "rounded-lg px-3 py-2.5 text-base",
         isActive(k) ? "bg-accent-soft font-medium text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink", extra)}>
@@ -61,7 +64,7 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
           </span>
         </Link>
         <nav aria-label={d.menu} className="ms-3 hidden items-center gap-0.5 xl:flex">
-          {NAV_BAR.map((k) => link(k, false, NAV_WIDE_ONLY.includes(k) ? "hidden 2xl:inline-block" : undefined))}
+          {bar.map((k) => link(k, false, NAV_WIDE_ONLY.includes(k) ? "hidden 2xl:inline-block" : undefined))}
           <MegaMenu label={d.navGroups.all} active={[...NAV_MORE, ...NAV_WIDE_ONLY].some(isActive)} key={pathname}>
             {NAV_GROUPS.map((g) => (
               <section key={g.id} aria-labelledby={`menu-${g.id}`} className="min-w-0">
@@ -74,7 +77,7 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
                     const on = isActive(k);
                     return (
                       <li key={k}>
-                        <Link href={`/${locale}/${PATHS[k]}`} aria-current={on ? "page" : undefined}
+                        <Link href={localeHref(locale, PATHS[k])} aria-current={on ? "page" : undefined}
                           className={cn("group flex items-start gap-3 rounded-xl px-3 py-2 transition-colors",
                             on ? "bg-accent-soft" : "hover:bg-surface-2")}>
                           <span aria-hidden className={cn("mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors",
@@ -82,7 +85,7 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
                             <Icon size={16} />
                           </span>
                           <span className="min-w-0">
-                            <span className={cn("block text-sm font-medium leading-5", on ? "text-accent" : "text-ink")}>{d.nav[k]}</span>
+                            <span className={cn("block text-sm font-medium leading-5", on ? "text-accent" : "text-ink")}>{d.nav[k]}<FrTag locale={locale} path={PATHS[k]} /></span>
                             <span className="block text-xs leading-4 text-ink-2">{d.navDesc[k]}</span>
                           </span>
                         </Link>
@@ -104,10 +107,7 @@ export function SiteHeader({ locale, d, companies }: { locale: Locale; d: Header
             className="grid h-11 w-11 place-items-center rounded-full hover:bg-surface-2 md:hidden cursor-pointer">
             <Search size={20} aria-hidden />
           </button>
-          <Link href={`/${other}/${rest}`} hrefLang={other} lang={other} title={d.languageLabel}
-            className="inline-flex h-11 items-center gap-1.5 rounded-full px-3 text-sm xl:h-9 xl:px-2 hover:bg-surface-2 sm:px-3" data-testid="lang-switch">
-            <Languages size={16} aria-hidden /><span aria-hidden className="sm:hidden">{d.languageShort}</span><span className="sr-only sm:not-sr-only">{d.language}</span>
-          </Link>
+          <LanguageMenu locale={locale} rest={rest} />
           <InstallButton label={d.ui.installApp} />
           <ThemeMenu d={d.theme} locale={locale} />
         </div>

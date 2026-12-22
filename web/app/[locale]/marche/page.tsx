@@ -9,15 +9,15 @@ import { FriseList, FriseProvider, FriseToggle } from "@/components/frise";
 import { getCompanies, getMarket, getReglementation } from "@/lib/data";
 import { friseEvents } from "@/lib/frise";
 import { marketYears } from "@/lib/series";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   return sectionMeta(locale, "market", getDict(locale).market.title);
 }
 
-export default async function MarketPage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function MarketPage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const d = getDict(locale);
   const names = Object.fromEntries(getCompanies().map((c) => [c.id, c.nom]));

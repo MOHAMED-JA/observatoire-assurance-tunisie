@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { SourceNote } from "@/components/source-note";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getComprendreDict, sentence, TOPICS } from "@/lib/i18n-comprendre";
 import { fill } from "@/lib/i18n-plus";
 import type { Understanding } from "@/lib/understand";
+import { localeHref, PATHS } from "@/lib/nav";
 
 /** Espace insécable avant %, deux-points, etc. : la ligne ne se coupe pas devant le signe. */
 const glue = (s: string) => s.replace(/ (?=[%:;?»])/g, "\u00a0").replace(/« /g, "«\u00a0");
 
 /** Cinq questions simples sur une société, une phrase chiffrée et une source pour chacune. */
-export function UnderstandCompany({ locale, nom, data }: { locale: Locale; nom: string; data: Understanding }) {
+export function UnderstandCompany({ locale, nom, data }: { locale: SiteLocale; nom: string; data: Understanding }) {
   const t = getComprendreDict(locale);
   const na = getDict(locale).na;
   return (
@@ -42,7 +43,7 @@ export function UnderstandCompany({ locale, nom, data }: { locale: Locale; nom: 
       </ol>
       <p className="border-t border-line pt-3 text-xs text-ink-2">
         {t.method}{" "}
-        <Link href={`/${locale}/apprendre/`} className="text-accent underline underline-offset-2">{t.learn}</Link>
+        <Link href={localeHref(locale, PATHS.learn)} hrefLang={locale === "en" ? "fr" : undefined} className="text-accent underline underline-offset-2">{t.learn}</Link>
       </p>
     </Card>
   );

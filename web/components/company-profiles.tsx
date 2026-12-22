@@ -6,7 +6,7 @@ import { SourceLink } from "./source-link";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Segmented, Select } from "./ui/select";
 import { pageUrl } from "@/lib/analysis";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { fmtNumber, type SiteLocale, colon } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { RULES, companyProfiles, groupedYears, profileSummary, type CompanyProfile } from "@/lib/profiles";
@@ -14,7 +14,7 @@ import type { SectorBranches } from "@/lib/types";
 import { intIn, oneOf, useUrlState } from "@/lib/url-state";
 
 /** Profils des compagnies selon le poids de leurs branches (règles publiées), pour un exercice au choix. */
-export function CompanyProfiles({ locale, data, names }: { locale: Locale; data: SectorBranches; names: Record<number, string> }) {
+export function CompanyProfiles({ locale, data, names }: { locale: SiteLocale; data: SectorBranches; names: Record<number, string> }) {
   const d = getDict(locale);
   const p = getPlusDict(locale).profiles;
   const yearsList = data.annees.map((y) => y.annee);
@@ -75,7 +75,7 @@ export function CompanyProfiles({ locale, data, names }: { locale: Locale; data:
         <details className="mt-3 text-sm" open>
           <summary className="cursor-pointer font-medium text-accent">{p.method}</summary>
           <ol className="mt-2 list-decimal space-y-1 ps-5 text-ink-2" data-testid="profiles-rules">
-            {RULES.map((r) => <li key={r.profile}><span className="font-medium text-ink">{p.names[r.profile]}</span> : {p.rules[r.profile]}</li>)}
+            {RULES.map((r) => <li key={r.profile}><span className="font-medium text-ink">{p.names[r.profile]}</span>{colon(locale)} {p.rules[r.profile]}</li>)}
           </ol>
         </details>
         <SourceLink locale={locale} sourceId="ftusa_secteur" url={pageUrl(year.url, year.page)} page={year.page} calculated />
@@ -85,7 +85,7 @@ export function CompanyProfiles({ locale, data, names }: { locale: Locale; data:
 }
 
 /** Une phrase pour la fiche d'une société : son profil au dernier exercice où elle figure. */
-export function OwnProfile({ locale, data, cle }: { locale: Locale; data: SectorBranches; cle: string }) {
+export function OwnProfile({ locale, data, cle }: { locale: SiteLocale; data: SectorBranches; cle: string }) {
   const p = getPlusDict(locale).profiles;
   for (const y of [...data.annees].reverse()) {
     const c = companyProfiles(data.annees, y.annee).find((x) => x.cle === cle);

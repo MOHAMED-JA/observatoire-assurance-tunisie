@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 import { PinViewButton } from "./pin-button";
 import { PlainNote } from "./plain-note";
 import { ShareButton } from "./share-button";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 
-export function PageTitle({ title, intro, children, locale, pinnable = true }: { title: string; intro?: string; children?: ReactNode; locale?: Locale; pinnable?: boolean }) {
+export function PageTitle({ title, intro, children, locale, pinnable = true }: { title: string; intro?: string; children?: ReactNode; locale?: SiteLocale; pinnable?: boolean }) {
   const ui = locale ? getDict(locale).ui : undefined;
   return (
     <div className="mb-8 pt-2">

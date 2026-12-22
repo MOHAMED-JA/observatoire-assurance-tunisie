@@ -22,6 +22,14 @@ describe("phrase de tendance (DEMO-TEST)", () => {
     expect(s).toContain("Sans donnée : 2022");
   });
 
+  it("en anglais : ponctuation et nombres anglais", () => {
+    const s = strip(trendSentence({ kind: "line", categories: years, unit: "m TND", digits: 1, locale: "en",
+      series: [{ name: "Premiums", data: [100, 130, null, 110, 121] }] }));
+    expect(s).toContain("Trend: From 2020 to 2024, up: from 100.0 m TND to 121.0 m TND (+21.0%, or +4.9% a year on average)");
+    expect(s).toContain("Highest: 130.0 m TND (2021); lowest: 100.0 m TND (2020)");
+    expect(s).toContain("No data: 2022");
+  });
+
   it("taux : variation en points, sans croissance annuelle", () => {
     const s = strip(trendSentence({ kind: "line", categories: years, unit: "%", digits: 1, locale: "fr",
       series: [{ name: "Sinistralité", data: [70, 72, 71, 69, 68] }] }));

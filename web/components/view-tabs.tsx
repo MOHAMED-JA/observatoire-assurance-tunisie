@@ -2,14 +2,14 @@
 
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { segmentClass, useSlidingPill } from "./ui/sliding";
 
 /** Onglets (rôle tablist) : flèches gauche / droite (sens inversé en arabe), Début, Fin ; défilement horizontal
  * sur téléphone. Le panneau associé porte l'id `${id}-panel-${valeur}`. */
 export function ViewTabs<T extends string>({ id, label, value, options, onChange, locale, bleed = "-mx-5 px-5" }: {
-  id: string; label: string; value: T; locale: Locale;
+  id: string; label: string; value: T; locale: SiteLocale;
   /** débord sur téléphone, égal à la marge du conteneur (carte : 1,25 rem ; page : 1 rem) */
   bleed?: string;
   options: { value: T; label: string; icon?: LucideIcon }[]; onChange: (v: T) => void;

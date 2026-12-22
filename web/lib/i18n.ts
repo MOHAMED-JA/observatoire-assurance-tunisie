@@ -1,4 +1,5 @@
-import type { Locale } from "./format";
+import type { Locale, SiteLocale } from "./format";
+import { en } from "./i18n-en";
 
 const fr = {
   site: "Observatoire Assurance Tunisie",
@@ -28,9 +29,6 @@ const fr = {
     method: "Calculs et conventions", sources: "L'origine de chaque chiffre", legal: "Conditions d'utilisation",
   },
   tabBar: { label: "Rubriques principales", analysis: "Analyse", moreTitle: "Toutes les rubriques", close: "Fermer" },
-  language: "العربية",
-  languageShort: "ع",
-  languageLabel: "Lire en arabe",
   theme: { toggle: "Apparence", auto: "Automatique (système)", light: "Clair", dark: "Sombre", cosmos: "Cosmos (sombre étoilé)" },
   na: "non disponible",
   naSince: "non disponible — dernière mise à jour le {date}",
@@ -504,9 +502,6 @@ const ar: Dict = {
     method: "الحسابات والاصطلاحات", sources: "مصدر كل رقم", legal: "شروط الاستعمال",
   },
   tabBar: { label: "الأقسام الرئيسية", analysis: "التحليل", moreTitle: "كل الأقسام", close: "إغلاق" },
-  language: "Français",
-  languageShort: "FR",
-  languageLabel: "Lire en français",
   theme: { toggle: "المظهر", auto: "تلقائي (حسب الجهاز)", light: "فاتح", dark: "داكن", cosmos: "كوني (داكن مرصّع بالنجوم)" },
   na: "غير متوفر",
   naSince: "غير متوفر — آخر تحديث في {date}",
@@ -950,9 +945,16 @@ const ar: Dict = {
   },
 };
 
-const dicts: Record<Locale, Dict> = { fr, ar };
+/** Sections propres aux pages qui n'existent qu'en français et en arabe. */
+type FrArOnly = "agents" | "regulation" | "rates" | "news" | "method" | "sourcesPage" | "legal" | "notFound" | "freshness" | "compare" | "stock";
+/** Textes disponibles dans toutes les langues d'affichage, anglais compris. */
+export type SiteDict = Omit<Dict, FrArOnly>;
 
-export function getDict(locale: Locale): Dict {
+const dicts = { fr, ar, en } satisfies Record<SiteLocale, SiteDict>;
+
+export function getDict(locale: Locale): Dict;
+export function getDict(locale: SiteLocale): SiteDict;
+export function getDict(locale: SiteLocale): SiteDict {
   return dicts[locale];
 }
 

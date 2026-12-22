@@ -1,5 +1,6 @@
 // Textes des outils d'analyse de la page « Analyse financière » (cours ANAF et contrôle de gestion), FR et AR.
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
+import { en } from "./i18n-analysis-en";
 
 const fr = {
   companyViews: "Vues de la société",
@@ -266,6 +267,6 @@ const ar: AnalysisToolsDict = {
   techAria: "أعمدة أفقية: مردودية الأموال الذاتية والنتيجة الفنية ونتيجة التوظيفات منسوبة إلى الأقساط، لكل شركة، السنة المالية {annee}",
 };
 
-export function getToolsDict(locale: Locale): AnalysisToolsDict {
-  return locale === "ar" ? ar : fr;
+export function getToolsDict(locale: SiteLocale): AnalysisToolsDict {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

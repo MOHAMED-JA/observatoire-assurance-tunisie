@@ -6,7 +6,7 @@
  * dernière variation et périodes sans donnée. Aucune valeur n'est inventée ni extrapolée : les séries
  * marquées `estimate` (prévisions de l'observatoire) sont laissées de côté.
  */
-import { fmtDate, numberFormat, type Locale } from "./format";
+import { colon, fmtDate, numberFormat, pctSign, withUnit, type SiteLocale } from "./format";
 
 export interface TrendSeries {
   name: string;
@@ -22,7 +22,7 @@ export interface TrendInput {
   series: TrendSeries[];
   digits?: number;
   unit?: string;
-  locale: Locale;
+  locale: SiteLocale;
 }
 
 interface Pt { x: string; v: number }
@@ -70,11 +70,32 @@ const T = {
     share: "في {x}، يمثل {name} {v} من المجموع ({t})",
     total: "ينتقل المجموع من {v0} ({a}) إلى {v1} ({b})، {chg}",
   },
+  en: {
+    lead: "Trend",
+    span: "From {a} to {b}",
+    spanD: "From {a} to {b}",
+    up: "up", down: "down", flat: "almost stable",
+    from: "{dir}: from {v0} to {v1} ({chg}{cagr})",
+    cagr: ", or {v} a year on average",
+    pts: "{v} {u}",
+    hi: "Highest: {v} ({x})", lo: "lowest: {v} ({x})",
+    last: "Latest change ({a} → {b}): {v}",
+    gaps: "No data: {list}",
+    gapsN: "{n} periods without data",
+    multiUp: "Largest increase: {name} ({v})",
+    multiDown: "largest decrease: {name} ({v})",
+    allUp: "All series are rising",
+    allDown: "All series are falling",
+    top: "In {x}, highest value: {name} ({v})",
+    topD: "On {x}, highest value: {name} ({v})",
+    share: "In {x}, {name} makes up {v} of the total ({t})",
+    total: "The total goes from {v0} ({a}) to {v1} ({b}), {chg}",
+  },
 } as const;
 
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "");
 /** Isolement bidirectionnel : un nombre signé reste lisible dans une phrase arabe. */
-const iso = (s: string, locale: Locale) => (locale === "ar" ? `⁦${s}⁩` : s);
+const iso = (s: string, locale: SiteLocale) => (locale === "ar" ? `⁦${s}⁩` : s);
 
 /** Unités exprimées en pourcentage ou en indice sur 100 : les variations se lisent en points. */
 function isRate(unit?: string) { return unit === "%" || unit === "/100"; }
@@ -112,18 +133,18 @@ export function trendSentence(input: TrendInput): string | null {
   const sf = numberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits, signDisplay: "exceptZero" });
   const pf = numberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1, signDisplay: "exceptZero" });
   const sharef = numberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const val = (v: number) => iso(`${nf.format(v)}${unit ? ` ${unit}` : ""}`, locale);
+  const val = (v: number) => iso(withUnit(nf.format(v), unit, locale), locale);
   const label = (x: string) => (time ? fmtDate(x, locale) ?? x : x);
   const years = !time && (categories ?? []).every((c) => /^\d{4}$/.test(c));
   // variation entre deux valeurs : en points pour un taux, en % si les deux valeurs sont positives,
   // sinon en écart absolu (une variation en % d'une valeur négative ou nulle n'a pas de sens)
   const change = (a: number, b: number): { text: string; rel: number } => {
     if (rate) {
-      const u = locale === "ar" ? "نقطة" : Math.abs(b - a) < 2 ? "point" : "points";
+      const u = locale === "ar" ? "نقطة" : locale === "en" ? "points" : Math.abs(b - a) < 2 ? "point" : "points";
       return { text: iso(fill(t.pts, { v: sf.format(b - a), u }), locale), rel: b - a };
     }
-    if (a > 0 && b >= 0) { const r = (b / a - 1) * 100; return { text: iso(`${pf.format(r)} %`, locale), rel: r }; }
-    return { text: iso(`${sf.format(b - a)}${unit ? ` ${unit}` : ""}`, locale), rel: b - a };
+    if (a > 0 && b >= 0) { const r = (b / a - 1) * 100; return { text: iso(`${pf.format(r)}${pctSign(locale)}`, locale), rel: r }; }
+    return { text: iso(withUnit(sf.format(b - a), unit, locale), locale), rel: b - a };
   };
   const dirOf = (a: number, b: number) => {
     const scale = Math.max(Math.abs(a), Math.abs(b));
@@ -149,8 +170,8 @@ export function trendSentence(input: TrendInput): string | null {
     parts.push(fill(t.total, { v0: val(a.v), a: a.x, v1: val(b.v), b: b.x, chg: change(a.v, b.v).text }));
     const i = categories.indexOf(b.x);
     const big = plotted.map((s) => ({ name: s.name, v: s.data[i] as number })).sort((p, q) => q.v - p.v)[0]!;
-    if (b.v > 0) parts.push(fill(t.share, { x: b.x, name: big.name, v: iso(`${sharef.format((big.v / b.v) * 100)} %`, locale), t: val(b.v) }));
-    return `${t.lead}${locale === "ar" ? ": " : " : "}${parts.join(". ")}.`;
+    if (b.v > 0) parts.push(fill(t.share, { x: b.x, name: big.name, v: iso(`${sharef.format((big.v / b.v) * 100)}${pctSign(locale)}`, locale), t: val(b.v) }));
+    return `${t.lead}${colon(locale)} ${parts.join(". ")}.`;
   }
 
   if (plotted.length === 1) {
@@ -161,14 +182,14 @@ export function trendSentence(input: TrendInput): string | null {
     let cagr = "";
     const n = Number(b.x) - Number(a.x);
     if (years && !rate && a.v > 0 && b.v > 0 && n >= 3) {
-      cagr = fill(t.cagr, { v: iso(`${pf.format(((b.v / a.v) ** (1 / n) - 1) * 100)} %`, locale) });
+      cagr = fill(t.cagr, { v: iso(`${pf.format(((b.v / a.v) ** (1 / n) - 1) * 100)}${pctSign(locale)}`, locale) });
     }
     parts.push(`${fill(time ? t.spanD : t.span, { a: label(a.x), b: label(b.x) })}${locale === "ar" ? "، " : ", "}${fill(t.from, { dir: dirOf(a.v, b.v), v0: val(a.v), v1: val(b.v), chg: c.text, cagr })}`);
     const max = pts.reduce((m, p) => (p.v > m.v ? p : m));
     const min = pts.reduce((m, p) => (p.v < m.v ? p : m));
     const ends = (p: Pt) => p === a || p === b;
     if (pts.length >= 3 && (!ends(max) || !ends(min))) {
-      parts.push(`${fill(t.hi, { v: val(max.v), x: label(max.x) })}${locale === "ar" ? "؛ " : " ; "}${fill(t.lo, { v: val(min.v), x: label(min.x) })}`);
+      parts.push(`${fill(t.hi, { v: val(max.v), x: label(max.x) })}${locale === "ar" ? "؛ " : locale === "en" ? "; " : " ; "}${fill(t.lo, { v: val(min.v), x: label(min.x) })}`);
     }
     if (pts.length >= 3) {
       const p = pts.at(-2)!;
@@ -203,14 +224,14 @@ export function trendSentence(input: TrendInput): string | null {
     if (ups[0]) bits.push(fill(t.multiUp, { name: ups[0].name, v: `${ups[0].c.text}${span(ups[0])}` }));
     if (downs[0]) bits.push(fill(t.multiDown, { name: downs[0].name, v: `${downs[0].c.text}${span(downs[0])}` }));
     if (bits.length) {
-      const low = (x: string) => (locale === "fr" ? x.charAt(0).toLowerCase() + x.slice(1) : x);
-      const s = bits.map((b, i) => (i ? low(b) : b)).join(locale === "ar" ? "؛ " : " ; ");
-      parts.push(lead ? `${lead}${locale === "fr" ? s.charAt(0).toLowerCase() + s.slice(1) : s}` : s);
+      const low = (x: string) => (locale !== "ar" ? x.charAt(0).toLowerCase() + x.slice(1) : x);
+      const s = bits.map((b, i) => (i ? low(b) : b)).join(locale === "ar" ? "؛ " : locale === "en" ? "; " : " ; ");
+      parts.push(lead ? `${lead}${locale !== "ar" ? s.charAt(0).toLowerCase() + s.slice(1) : s}` : s);
     }
     const lastX = rows.map((r) => r.b.x).sort().at(-1)!;
     const atLast = rows.filter((r) => r.b.x === lastX).sort((p, q) => q.b.v - p.b.v);
     if (atLast.length > 1) parts.push(fill(time ? t.topD : t.top, { x: label(lastX), name: atLast[0]!.name, v: val(atLast[0]!.b.v) }));
   }
   if (!parts.length) return null;
-  return `${t.lead}${locale === "ar" ? ": " : " : "}${parts.join(". ")}.`;
+  return `${t.lead}${colon(locale)} ${parts.join(". ")}.`;
 }

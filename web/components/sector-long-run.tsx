@@ -11,7 +11,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Select } from "./ui/select";
 import { pageUrl } from "@/lib/analysis";
 import { forecastYears, unusualGrowth, type YearPoint } from "@/lib/forecast";
-import { fmtNumber, toNumber, type Locale } from "@/lib/format";
+import { fmtNumber, toNumber, type SiteLocale, pctSign, colon } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import type { Sector, SectorValue } from "@/lib/types";
@@ -25,7 +25,7 @@ function points(list: SectorValue[]): YearPoint[] {
 
 /** Série publiée + estimation (avec intervalle) sur un même axe des années. */
 function SeriesCard({ locale, title, sub, list, unit, digits, log, id }: {
-  locale: Locale; title: string; sub: string; list: SectorValue[]; unit: string; digits: number; log: boolean; id: string;
+  locale: SiteLocale; title: string; sub: string; list: SectorValue[]; unit: string; digits: number; log: boolean; id: string;
 }) {
   const d = getDict(locale);
   const p = getPlusDict(locale).sector;
@@ -75,7 +75,7 @@ function SeriesCard({ locale, title, sub, list, unit, digits, log, id }: {
 }
 
 /** Pénétration recalculée (primes FTUSA / PIB INS), à côté du taux cité par la FTUSA. */
-function PenetrationIns({ locale, sector }: { locale: Locale; sector: Sector }) {
+function PenetrationIns({ locale, sector }: { locale: SiteLocale; sector: Sector }) {
   const d = getDict(locale);
   const p = getPlusDict(locale).sector;
   const rows = sector.penetration_ins ?? [];
@@ -105,7 +105,7 @@ function PenetrationIns({ locale, sector }: { locale: Locale; sector: Sector }) 
   );
 }
 
-export function SectorLongRun({ locale, sector, names }: { locale: Locale; sector: Sector; names: Record<number, string> }) {
+export function SectorLongRun({ locale, sector, names }: { locale: SiteLocale; sector: Sector; names: Record<number, string> }) {
   const d = getDict(locale);
   const p = getPlusDict(locale).sector;
   const parts = sector.parts;
@@ -156,7 +156,7 @@ export function SectorLongRun({ locale, sector, names }: { locale: Locale; secto
         <SeriesCard locale={locale} id="primes" title={p.premiums} sub={p.premiumsSub} list={sector.primes_totales_md} unit={d.unitMDT} digits={1} log />
         <SeriesCard locale={locale} id="penetration" title={p.penetration} sub={p.penetrationSub} list={sector.penetration} unit="%" digits={2} log={false} />
         <PenetrationIns locale={locale} sector={sector} />
-        <SeriesCard locale={locale} id="densite" title={p.density} sub={p.densitySub} list={sector.primes_par_habitant} unit="DT" digits={1} log />
+        <SeriesCard locale={locale} id="densite" title={p.density} sub={p.densitySub} list={sector.primes_par_habitant} unit={locale === "en" ? "TND" : "DT"} digits={1} log />
         {conc.length > 0 && (
           <Card>
             <CardHeader><div><CardTitle>{p.concentration}</CardTitle><CardDescription>{p.concentrationSub}</CardDescription></div></CardHeader>
@@ -181,7 +181,7 @@ export function SectorLongRun({ locale, sector, names }: { locale: Locale; secto
               {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}{playing ? p.pause : p.play}
             </button>
             <label className="flex min-w-48 flex-1 flex-col gap-1 text-sm">
-              <span className="text-ink-2">{p.yearLabel} : <strong className="text-ink tabular-nums">{year.annee}</strong></span>
+              <span className="text-ink-2">{p.yearLabel}{colon(locale)} <strong className="text-ink tabular-nums">{year.annee}</strong></span>
               <input type="range" min={0} max={parts.length - 1} step={1} value={idx} data-testid="race-year"
                 aria-valuetext={String(year.annee)} onChange={(e) => { setPlaying(false); setIdx(Number(e.target.value)); }}
                 className="accent-[var(--accent)]" />
@@ -203,7 +203,7 @@ export function SectorLongRun({ locale, sector, names }: { locale: Locale; secto
                   <div className="flex h-full min-w-0 flex-1 flex-col justify-center gap-1">
                     <span className={`flex items-baseline gap-2 text-sm leading-tight ${on ? "font-semibold" : ""}`}>
                       <span className="truncate">{name(s)}</span>
-                      <span className="tabular-nums text-ink-2">{n(share, 2)} %</span>
+                      <span className="tabular-nums text-ink-2">{n(share, 2)}{pctSign(locale)}</span>
                       {s.nom_lu_par_ocr && <span className="text-[11px] text-ink-2">({p.ocrName})</span>}
                     </span>
                     <div className="h-2 rounded-e-[4px] transition-[width] duration-700 ease-out motion-reduce:transition-none"
