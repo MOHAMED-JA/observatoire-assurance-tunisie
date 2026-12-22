@@ -567,7 +567,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(34);
+  await expect(menu.getByRole("link")).toHaveCount(39);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Agents par gouvernorat, courtiers, experts");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -589,7 +589,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(34 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(39 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -2663,4 +2663,136 @@ test("référencement : adresses FR/AR, image par rubrique, plan du site et jeu 
   expect(ds.isAccessibleForFree).toBe(true);
   expect((ds.distribution as { contentUrl: string }[]).length).toBeGreaterThan(10);
   expect(ld.find((x) => x["@type"] === "WebSite")).toBeTruthy();
+});
+
+/* ---------- Duel, fusion, « Pourquoi ce chiffre a changé ? » ---------- */
+
+for (const [l, path] of [["fr", "duel"], ["ar", "duel"], ["en", "duel"], ["fr", "fusion"], ["ar", "fusion"], ["en", "fusion"], ["fr", "pourquoi"], ["ar", "pourquoi"], ["en", "pourquoi"], ["fr", "duel/fiche"], ["fr", "copilote"], ["ar", "copilote"], ["en", "copilote"], ["fr", "ville"], ["ar", "ville"], ["en", "ville"]] as const) {
+  test(`${l}/${path} : accessible, sans débordement`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${l}/${path}/`);
+    await expect(page.locator("h1")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    const r = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0]).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(r.violations.map((v) => `${v.id} : ${v.nodes[0]?.html}`)).toEqual([]);
+  });
+}
+
+test("duel : choix, échange des camps, lien partageable et feuille PDF d'une seule page", async ({ page }) => {
+  await page.goto("fr/duel/?a=c1&b=c5&y=2024");
+  const duel = page.getByTestId("duel");
+  await expect(duel).toHaveAttribute("data-a", "c1");
+  const a = await page.getByTestId("duel-score-a").textContent(), b = await page.getByTestId("duel-score-b").textContent();
+  await page.getByTestId("duel-swap").click();
+  await expect(duel).toHaveAttribute("data-a", "c5");
+  await expect(page.getByTestId("duel-score-a")).toHaveText(b!);
+  await expect(page.getByTestId("duel-score-b")).toHaveText(a!);
+  await page.getByTestId("duel-pdf").click();
+  await expect(page).toHaveURL(/duel\/fiche\/\?a=c5&b=c1&y=2024/);
+  await expect(page.getByTestId("duel-sheet").locator("h1")).toContainText("2024");
+  const pdf = (await page.pdf({ preferCSSPageSize: true })).toString("latin1");
+  expect(pdf.match(/\/Type\s*\/Page[^s]/g)).toHaveLength(1);
+});
+
+test("fusion : part = somme des deux parts, avertissement visible, même paire dans le duel", async ({ page }) => {
+  await page.goto("fr/fusion/?a=c1&b=c5&y=2025");
+  await expect(page.getByTestId("fusion-warning")).toContainText("pas une prévision");
+  const [x, y, z] = ((await page.getByTestId("fusion-share").innerText()).match(/\d+,\d+/g) ?? []).map((v) => Number(v.replace(",", ".")));
+  expect(Math.abs(x! - y! - z!)).toBeLessThanOrEqual(0.011);
+  await expect(page.getByTestId("fusion-ranking").locator("[data-ensemble]")).toHaveCount(1);
+  await page.getByRole("link", { name: "Voir le duel" }).click();
+  await expect(page.getByTestId("duel")).toHaveAttribute("data-b", "c5");
+});
+
+test("pourquoi : depuis l'accueil, les contributions s'additionnent ; même exercice refusé", async ({ page }) => {
+  await page.goto("fr/");
+  await page.getByTestId("kpi-primes").getByTestId("why-link").click();
+  await expect(page).toHaveURL(/pourquoi\/\?m=primes_cga/);
+  await page.goto("fr/pourquoi/?s=c1&de=2024&a=2025");
+  const deltas = await page.getByTestId("why-cascade").locator("li").evaluateAll((l) => l.map((x) => Number((x as HTMLElement).dataset.delta)));
+  expect(deltas.slice(0, -1).reduce((s, v) => s + v, 0)).toBeCloseTo(deltas.at(-1)!, 3);
+  await expect(page.getByTestId("why-text")).toContainText("Entre 2024 et 2025");
+  await page.getByTestId("why-from").selectOption("2025");
+  await expect(page.getByTestId("why-invalid")).toBeVisible();
+});
+
+/* ---------- Copilote vocal ---------- */
+
+/** Voix simulée (DEMO-TEST) : retient ce qui est dit, une phrase « dure » jusqu'à son annulation. */
+const fakeVoice = () => {
+  const w = window as unknown as { __said: string[]; __cancel: number };
+  w.__said = []; w.__cancel = 0;
+  Object.defineProperty(window, "speechSynthesis", { configurable: true, value: {
+    speaking: false, getVoices: () => [], speak: (u: { text: string }) => { if (u.text) w.__said.push(u.text); }, cancel: () => { w.__cancel++; }, pause: () => {}, resume: () => {},
+  } });
+};
+
+test("copilote : ouvre le duel, affiche la source, parle, puis se tait quand on change de page", async ({ page }) => {
+  await page.addInitScript(fakeVoice);
+  await page.goto("fr/");
+  await page.getByTestId("copilot-open").click();
+  await expect(page.getByTestId("copilot-input")).toBeFocused();
+  await page.getByTestId("copilot-input").fill("compare STAR et GAT en 2025");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/fr\/duel\/\?a=c\d+&b=c\d+&y=2025/);
+  await expect(page.getByTestId("copilot-text")).toContainText("STAR face à GAT");
+  await expect(page.getByTestId("copilot-sources").getByRole("link").first()).toHaveAttribute("href", /^https?:/);
+  await expect(page.getByTestId("duel")).toBeVisible();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __said: string[] }).__said.join(" "))).toContain("STAR face à GAT");
+  await expect(page.getByTestId("copilot-hush")).toBeVisible();           // la voix continue sur la page qu'il a ouverte
+  await page.getByTestId("duel-fusion").click();
+  await expect(page.getByTestId("fusion")).toBeVisible();
+  await expect(page.getByTestId("copilot-hush")).toHaveCount(0);          // le visiteur change de page : silence
+  await page.keyboard.press("Tab");
+  await page.getByTestId("copilot-input").focus();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("copilot")).toHaveCount(0);
+  await expect(page.getByTestId("copilot-open")).toBeFocused();
+});
+
+test("copilote : questions, ordres en arabe et en anglais, demande incomprise", async ({ page }) => {
+  await page.goto("ar/");
+  await page.getByTestId("copilot-open").click();
+  await page.getByTestId("copilot-input").fill("افتح فرع السيارات");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/ar\/auto\/$/);
+  await page.goto("en/copilote/");
+  await page.getByTestId("copilot-prefill").filter({ hasText: "open motor insurance" }).click();
+  await expect(page.getByTestId("copilot-input")).toHaveValue("open motor insurance");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/en\/auto\/$/);
+  await page.goto("fr/copilote/");
+  await page.getByTestId("copilot-launch").click();
+  await page.getByTestId("copilot-input").fill("primes de STAR en 2024");
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("copilot-reply")).toHaveAttribute("data-ok", "true");
+  await expect(page).toHaveURL(/fr\/copilote\/$/);                         // une question ne change pas de page
+  await page.getByTestId("copilot-input").fill("quel temps fait-il demain");
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("copilot-reply")).toHaveAttribute("data-ok", "false");
+});
+
+/* ---------- Ville 3D ---------- */
+
+test("ville 3D : années, choix d'une compagnie, promenade", async ({ page }) => {
+  await page.goto("fr/ville/?annee=2025");
+  const city = page.getByTestId("city");
+  await expect(city).toHaveAttribute("data-state", "ready", { timeout: 20_000 });
+  await expect(page.getByTestId("city-total")).toContainText("2025 : 23 compagnies");
+  await page.getByTestId("city-pick").selectOption({ label: "STAR" });
+  await expect(page.getByTestId("city-card")).toContainText("Part de marché");
+  await page.getByTestId("city-year").fill("0");
+  await expect(city).not.toHaveAttribute("data-year", "2025");
+  await page.getByTestId("city-walk").click();
+  await expect(city).toHaveAttribute("data-mode", "walk");
+  await expect(page.getByTestId("city-pad").getByRole("button")).toHaveCount(4);
+  await page.getByTestId("city-over").click();
+  await expect(page.getByTestId("city-pad")).toHaveCount(0);
+});
+
+test("ville 3D : sans WebGL, un message et le tableau", async ({ page }) => {
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+  await page.goto("fr/ville/");
+  await expect(page.getByTestId("city")).toHaveAttribute("data-state", "failed");
+  await expect(page.getByText("Voir les chiffres")).toBeVisible();
 });

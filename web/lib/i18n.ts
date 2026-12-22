@@ -10,7 +10,7 @@ const fr = {
   disclaimer: "Chiffres issus des publications officielles (CGA, FTUSA, CMF, BCT, INS, Bourse de Tunis), chacun relié à sa source. Site personnel et indépendant, sans lien avec ces institutions ; à titre d'information, sans valeur de conseil en investissement.",
   skip: "Aller au contenu",
   nav: {
-    home: "Accueil", market: "Marché", companies: "Compagnies", compare: "Comparateur", analysis: "Analyse financière", benchmark: "Benchmark", agents: "Agents", regulation: "Réglementation", stock: "Bourse",
+    home: "Accueil", market: "Marché", companies: "Compagnies", compare: "Comparateur", analysis: "Analyse financière", benchmark: "Benchmark", duel: "Duel de compagnies", merger: "Simulateur de fusion", why: "Pourquoi ce chiffre a changé ?", copilot: "Copilote vocal", city: "Ville 3D", agents: "Agents", regulation: "Réglementation", stock: "Bourse",
     rates: "Taux et macro", news: "Veille", calendar: "Calendrier des publications", updates: "Nouveautés", dashboards: "Tableaux de bord", pins: "Mon tableau de bord", assistant: "Assistant", builder: "Constructeur de graphiques", sql: "Requêtes SQL", simulator: "Simulateur de scénarios", fan: "Projections en éventail", report: "Rapport mensuel", video: "Vidéo du mois", presentation: "Mode présentation", control: "Salle de contrôle", story: "Le secteur en bref", galaxy: "Galaxie du marché", time: "Machine à remonter le temps", graph: "Graphe de connaissances", ar3d: "Réalité augmentée", learn: "Apprendre l'assurance", vintage: "Données à une date", morocco: "Tunisie, Maroc et Algérie", motor: "Branche automobile", life: "Assurance vie", health: "Branche santé", more: "Plus", method: "Méthodologie", sources: "Sources", legal: "Mentions légales",
     search: "Recherche par le sens", api: "Données ouvertes (API)", cite: "Citer l'observatoire", proofs: "Preuves et archives",
   },
@@ -18,7 +18,7 @@ const fr = {
   navGroups: { all: "Rubriques", data: "Marché et sociétés", follow: "Suivi et veille", tools: "Outils", learn: "Comprendre" },
   navDesc: {
     home: "Vue d'ensemble du secteur", market: "Primes, parts de marché, concentration", companies: "La fiche de chaque assureur",
-    compare: "Deux sociétés côte à côte", analysis: "États financiers et ratios", benchmark: "Indicateurs clés comparés",
+    compare: "Deux sociétés côte à côte", analysis: "États financiers et ratios", benchmark: "Indicateurs clés comparés", duel: "Qui est devant, point par point", merger: "Deux compagnies réunies, par le calcul", why: "Une variation, branche par branche", copilot: "Parler au site, il répond", city: "Un immeuble par compagnie",
     agents: "Agents par gouvernorat, courtiers, experts", stock: "Assureurs cotés à la Bourse de Tunis", rates: "Taux, change, inflation",
     morocco: "Comparaison des trois marchés", motor: "Primes, S/P, parc et accidents depuis 2003", life: "Primes, prestations, épargne gérée depuis 2003", health: "Primes, parts de marché et S/P de la santé", dashboards: "Semestres, trimestres, signaux", pins: "Vos indicateurs épinglés",
     news: "Dépôts au CMF et rapports", calendar: "Prochaines échéances, délais par société", updates: "Journal des changements, flux", regulation: "Codes, lois, circulaires",
@@ -483,7 +483,7 @@ const ar: Dict = {
   disclaimer: "أرقام مأخوذة من المنشورات الرسمية (الهيئة العامة للتأمين، الجامعة التونسية لشركات التأمين، هيئة السوق المالية، البنك المركزي، المعهد الوطني للإحصاء، بورصة تونس)، كل رقم مرفق بمصدره. موقع شخصي ومستقل لا صلة له بهذه المؤسسات؛ للإعلام فقط ولا يمثّل نصيحة استثمارية.",
   skip: "الانتقال إلى المحتوى",
   nav: {
-    home: "الرئيسية", market: "السوق", companies: "الشركات", compare: "المقارنة", analysis: "التحليل المالي", benchmark: "المقارنة المرجعية", agents: "الوكلاء", regulation: "التشريع", stock: "البورصة",
+    home: "الرئيسية", market: "السوق", companies: "الشركات", compare: "المقارنة", analysis: "التحليل المالي", benchmark: "المقارنة المرجعية", duel: "مواجهة بين شركتين", merger: "محاكي الاندماج", why: "لماذا تغيّر هذا الرقم؟", copilot: "المساعد الصوتي", city: "مدينة التأمين", agents: "الوكلاء", regulation: "التشريع", stock: "البورصة",
     rates: "النسب والاقتصاد", news: "الرصد", calendar: "رزنامة النشر", updates: "المستجدات", dashboards: "لوحات القيادة", pins: "لوحتي الشخصية", assistant: "المساعد", builder: "منشئ الرسوم البيانية", sql: "استعلامات SQL", simulator: "محاكي السيناريوهات", fan: "إسقاطات على شكل مروحة", report: "التقرير الشهري", video: "فيديو الشهر", presentation: "وضع العرض", control: "غرفة المراقبة", story: "القطاع باختصار", galaxy: "مجرّة السوق", time: "آلة السفر عبر الزمن", graph: "شبكة المعارف", ar3d: "الواقع المعزّز", learn: "تعلّم التأمين", vintage: "المعطيات في تاريخ معيّن", morocco: "تونس والمغرب والجزائر", motor: "فرع السيارات", life: "التأمين على الحياة", health: "فرع الصحة", more: "المزيد", method: "المنهجية", sources: "المصادر", legal: "البيانات القانونية",
     search: "البحث حسب المعنى", api: "البيانات المفتوحة (API)", cite: "الاستشهاد بالمرصد", proofs: "الإثباتات والأرشيف",
   },
@@ -491,7 +491,7 @@ const ar: Dict = {
   navGroups: { all: "الأقسام", data: "السوق والشركات", follow: "المتابعة والرصد", tools: "الأدوات", learn: "الفهم" },
   navDesc: {
     home: "نظرة عامة على القطاع", market: "الأقساط وحصص السوق والتركّز", companies: "بطاقة كل شركة تأمين",
-    compare: "شركتان جنبًا إلى جنب", analysis: "القوائم المالية والنسب", benchmark: "مقارنة المؤشرات الرئيسية",
+    compare: "شركتان جنبًا إلى جنب", analysis: "القوائم المالية والنسب", benchmark: "مقارنة المؤشرات الرئيسية", duel: "من في المقدمة، نقطة بنقطة", merger: "شركتان مجتمعتان بالحساب", why: "تغيّر مفصّل فرعًا بفرع", copilot: "تحدّث إلى الموقع فيجيبك", city: "مبنى لكل شركة",
     agents: "الوكلاء حسب الولاية، السماسرة، الخبراء", stock: "شركات التأمين المدرجة في بورصة تونس", rates: "النسب والصرف والتضخم",
     morocco: "مقارنة الأسواق الثلاث", motor: "الأقساط ونسبة الحوادث والأسطول منذ 2003", life: "الأقساط والمنافع والمدخرات منذ 2003", health: "أقساط الصحة وحصص السوق ونسبة الحوادث", dashboards: "السداسيات والثلاثيات والإشارات", pins: "مؤشراتك المثبّتة",
     news: "الإيداعات لدى هيئة السوق المالية والتقارير", calendar: "الآجال القادمة ومدة النشر لكل شركة", updates: "سجل التغييرات والخلاصات", regulation: "المجلات والقوانين والمناشير",

@@ -7,6 +7,7 @@ import { Chart } from "@/components/chart";
 import { CompanyLogo } from "@/components/company-logo";
 import { ChartTable } from "@/components/data-table";
 import { KpiTile } from "@/components/kpi-tile";
+import { WhyLink } from "@/components/why-link";
 import { LogoRail, type RailCompany } from "@/components/logo-rail";
 import { MarketMap } from "@/components/market-map";
 import { SourceNote, sourceLabel } from "@/components/source-note";
@@ -139,7 +140,8 @@ export default async function Home({ params }: { params: Promise<{ locale: SiteL
         <KpiTile locale={locale} testId="kpi-primes" label={`${d.home.primes} ${lastTotal?.periode ?? ""}`} value={lastTotal?.valeur ?? null}
           digits={1} unit={d.unitMDT} change={pctChange(lastTotal?.valeur ?? null, prevTotal?.valeur ?? null)}
           changeLabel={prevTotal ? t(d.vsPrev, { p: prevTotal.periode }) : undefined} sourceId="cga_stats"
-          url={totalMeta?.url_document} collected={totalMeta?.date_collecte} />
+          url={totalMeta?.url_document} collected={totalMeta?.date_collecte}
+          changeLink={prevTotal && lastTotal ? <div><WhyLink locale={locale} label={d.home.primes} measure="primes_cga" from={prevTotal.periode} to={lastTotal.periode} /></div> : undefined} />
         <KpiTile locale={locale} testId="kpi-hhi" label={`${d.home.hhi} ${conc?.annee ?? ""}`} value={conc ? toNumber(conc.hhi) : null}
           digits={0} hint={d.home.hhiHint} sourceId="cga_stats" url={market.concentration.url_document}
           collected={market.concentration.date_collecte} calculated />

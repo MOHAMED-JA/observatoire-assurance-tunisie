@@ -91,6 +91,27 @@ navigateur du visiteur.
 - **Phrase de tendance sous chaque graphique dans le temps** (FR/AR) : écrite automatiquement à partir des seuls points tracés — première et dernière valeur, variation (en points pour un taux, en écart absolu si la valeur de départ est négative), croissance annuelle moyenne, plus haut et plus bas, dernière variation, années sans donnée ; total et part principale pour les barres empilées ; plus forte hausse et plus forte baisse quand plusieurs séries sont comparées. Les estimations ne sont jamais prises en compte (`lib/trend.ts`).
 - **Mon tableau de bord** (FR/AR) : épinglez une société (depuis sa page ou la liste) ou n'importe quelle vue avec ses filtres (bouton « Épingler cette vue » sous chaque titre) ; la page « Mon tableau de bord » les réunit avec primes, part, rang, évolution, ROE, ratio combiné et courbe sur 12 ans (FTUSA, CMF). Ordre modifiable, export et import d'un fichier JSON ; tout reste dans le navigateur (`localStorage`), rien n'est envoyé.
 
+## Duel, fusion et variations (22/12/2026)
+
+- **Duel** (`/duel/`) : deux compagnies ou groupes, critère par critère (`web/lib/duel.ts`), sans pondération ; un chiffre
+  manquant retire le critère. Feuille A4 (`/duel/fiche/`) à enregistrer en PDF depuis le navigateur.
+- **Simulateur de fusion** (`/fusion/`) : addition des chiffres publiés (`web/lib/fusion.ts`), jamais une prévision. Un poste
+  absent chez l'une des deux compagnies donne « non disponible » ; l'indice HHI de départ est celui déjà publié.
+- **Pourquoi ce chiffre a changé ?** (`/pourquoi/`) : décomposition exacte d'une variation par branche ou par compagnie
+  (`web/lib/why.ts`), en cascade ; liens « Pourquoi ? » à côté des variations.
+
+Pages en français, arabe et anglais, sans nouvelle source ; textes dans `web/lib/i18n-duel.ts`.
+
+## Copilote vocal et ville 3D (22/12/2026)
+
+- **Copilote** (bouton rond de toutes les pages, `/copilote/`) : `web/lib/copilot.ts` reconnaît les ordres (ouvrir, comparer,
+  fusionner, expliquer une variation, se taire) par des règles ; toute autre phrase va au moteur de l'assistant.
+  `copilot-engine.ts` calcule la réponse dans le navigateur et n'est chargé qu'à la première demande. Voix et dictée :
+  fonctions du navigateur, aucun service payant. La voix s'arrête quand le visiteur change de page.
+- **Ville 3D** (`/ville/`) : un immeuble par compagnie, hauteur proportionnelle aux primes émises (FTUSA), même échelle
+  et même parcelle pour toutes les années (`web/lib/city.ts`, scène three.js dans `city-scene.ts`). Promenade au clavier,
+  au doigt ou avec un casque WebXR ; tableau équivalent sous la scène.
+
 ## Benchmark (17/12/2026)
 
 Rubrique « Benchmark » (FR/AR) : on choisit une compagnie ou un groupe (vision consolidée sans élimination) et

@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { Chart } from "./chart";
 import { ChartTable, DataTable } from "./data-table";
 import { SourceLink } from "./source-link";
+import { WhyLink } from "./why-link";
 import { Badge } from "./ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Segmented, Select } from "./ui/select";
@@ -124,6 +125,9 @@ export function SectorBranchesView({ locale, data, names, fixed }: {
               <summary className="cursor-pointer text-accent">{fill(p.notesTitle, { y: year.annee })}</summary>
               <ul className="mt-1 list-disc ps-5">{year.notes.map((t) => { const x = branchNote(t, locale); return <li key={t} lang={x.lang} dir="ltr" className="text-start">{x.text}</li>; })}</ul>
             </details>
+          )}
+          {cur && prevYear !== null && (
+            <WhyLink locale={locale} label={who} subject={scope === SECTOR ? "s" : (() => { const id = companies.find((c) => c.cle === scope)?.company_id; return id != null ? `c${id}` : `f:${scope}`; })()} from={prevYear} to={year.annee} />
           )}
           <SourceLink locale={locale} sourceId="ftusa_secteur" url={pageUrl(year.url, year.page)} page={year.page} calculated />
         </Card>

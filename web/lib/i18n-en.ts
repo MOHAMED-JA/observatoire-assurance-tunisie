@@ -11,7 +11,7 @@ export const en: SiteDict = {
   disclaimer: "Figures taken from official publications (CGA, FTUSA, CMF, BCT, INS, Tunis Stock Exchange), each linked to its source. Personal, independent website with no connection to these institutions; for information only, not investment advice.",
   skip: "Skip to content",
   nav: {
-    home: "Home", market: "Market", companies: "Companies", compare: "Compare", analysis: "Financial analysis", benchmark: "Benchmark", agents: "Agents", regulation: "Regulation", stock: "Stock exchange",
+    home: "Home", market: "Market", companies: "Companies", compare: "Compare", analysis: "Financial analysis", benchmark: "Benchmark", duel: "Head to head", merger: "Merger simulator", why: "Why did this figure change?", copilot: "Voice copilot", city: "3D city", agents: "Agents", regulation: "Regulation", stock: "Stock exchange",
     rates: "Rates and economy", news: "Publications watch", calendar: "Publication calendar", updates: "What's new", dashboards: "Dashboards", pins: "My dashboard", assistant: "Assistant", builder: "Chart builder", sql: "SQL queries", simulator: "Scenario simulator", fan: "Fan-chart projections", report: "Monthly report", video: "Video of the month", presentation: "Presentation mode", control: "Control room", story: "The sector in brief", galaxy: "Market galaxy", time: "Time machine", graph: "Knowledge graph", ar3d: "Augmented reality", learn: "Learn insurance", vintage: "Data as of a date", morocco: "Tunisia, Morocco and Algeria", motor: "Motor insurance", life: "Life insurance", health: "Health insurance", more: "More", method: "Methodology", sources: "Sources", legal: "Legal notice",
     search: "Search by meaning", api: "Open data (API)", cite: "Cite the observatory", proofs: "Proofs and archives",
   },
@@ -19,7 +19,7 @@ export const en: SiteDict = {
   navGroups: { all: "All sections", data: "Market and companies", follow: "Follow the news", tools: "Tools", learn: "Understand" },
   navDesc: {
     home: "Overview of the sector", market: "Premiums, market shares, concentration", companies: "A page for every insurer",
-    compare: "Companies side by side", analysis: "Financial statements and ratios", benchmark: "Key indicators compared",
+    compare: "Companies side by side", analysis: "Financial statements and ratios", benchmark: "Key indicators compared", duel: "Who is ahead, point by point", merger: "Two companies added up", why: "A change, line by line", copilot: "Talk to the site, it answers", city: "One building per company",
     agents: "Agents by governorate, brokers, experts", stock: "Insurers listed on the Tunis Stock Exchange", rates: "Interest rates, currencies, inflation",
     morocco: "Three markets compared", motor: "Premiums, loss ratio, vehicles and accidents since 2003", life: "Premiums, benefits, savings since 2003", health: "Health premiums, market shares and loss ratio", dashboards: "Half-years, quarters, signals", pins: "Your pinned indicators",
     news: "CMF filings and reports", calendar: "Next deadlines, delays by company", updates: "Change log, feeds", regulation: "Codes, laws, circulars",

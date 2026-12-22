@@ -7,8 +7,9 @@ import "@/app/globals.css";
 import { Analytics } from "@/components/analytics";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { Copilot } from "@/components/copilot";
 import { UpdatePrompt } from "@/components/update-prompt";
-import { getCompanies, getMeta } from "@/lib/data";
+import { getBenchmark, getCompanies, getMarket, getMeta } from "@/lib/data";
 import { SITE_URL, shareMeta } from "@/lib/seo";
 import type { SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
@@ -49,6 +50,10 @@ export function SiteShell({ children, locale }: { children: ReactNode; locale: S
   const d = getDict(locale);
   const meta = getMeta();
   const companies = getCompanies().map((c) => ({ id: c.id, nom: c.nom, cle: c.cle, logo: c.logo ?? null }));
+  // périmètre du copilote : compagnies et exercices réellement comparables
+  const bm = getBenchmark();
+  const branchIds = [...new Set((getMarket().secteur?.branches?.annees ?? []).flatMap((y) => y.societes.map((s) => s.company_id)))].filter((x): x is number => x !== null);
+  const bench = bm.entites.filter((e) => e.type === "societe").map((e) => e.membres[0]!);
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-contrast="high" suppressHydrationWarning>
       <head>
@@ -60,6 +65,7 @@ export function SiteShell({ children, locale }: { children: ReactNode; locale: S
           d={{ nav: d.nav, site: d.site, siteShort: d.siteShort, siteCountry: d.siteCountry, menu: d.menu, ui: d.ui, tabBar: d.tabBar, theme: d.theme, navGroups: d.navGroups, navDesc: d.navDesc }} />
         <main id="contenu" className="mx-auto max-w-7xl px-4 pb-10 pt-6">{children}</main>
         <SiteFooter locale={locale} meta={meta} />
+        <Copilot locale={locale} bench={bench} benchYears={bm.annees} branchIds={branchIds} />
         <UpdatePrompt locale={locale} d={d.ui.update} />
         <Analytics />
       </body>

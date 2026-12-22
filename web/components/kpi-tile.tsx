@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { SiteLocale } from "@/lib/format";
 import { fmtDate, fmtMonth, fmtNumber, pctSign } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
@@ -5,10 +6,12 @@ import { cn } from "@/lib/utils";
 import { SourceNote } from "./source-note";
 
 export function KpiTile({ locale, label, value, digits = 2, unit, asOf, change, changeLabel, sourceId, url, published,
-  collected, calculated, hint, testId, monthly }: {
+  collected, calculated, hint, testId, monthly, changeLink }: {
   locale: SiteLocale; label: string; value: number | string | null; digits?: number; unit?: string; asOf?: string | null;
   change?: number | null; changeLabel?: string; sourceId: string; url?: string | null; published?: string | null;
   collected?: string | null; calculated?: boolean; hint?: string; testId?: string; monthly?: boolean;
+  /** lien « Pourquoi ? » vers la décomposition de la variation */
+  changeLink?: ReactNode;
 }) {
   const d = getDict(locale);
   const text = fmtNumber(value, locale, digits);
@@ -31,6 +34,7 @@ export function KpiTile({ locale, label, value, digits = 2, unit, asOf, change, 
           <span aria-hidden>{change >= 0 ? "▲" : "▼"}</span> {fmtNumber(change, locale, 1)}{pctSign(locale)}{changeLabel ? ` ${changeLabel}` : ""}
         </p>
       )}
+      {change !== undefined && change !== null && changeLink}
       {hint && <p className="mt-1 text-xs text-ink-2">{hint}</p>}
       <div className="mt-auto">
         <SourceNote locale={locale} sourceId={sourceId} url={url} published={published} collected={collected} calculated={calculated} />

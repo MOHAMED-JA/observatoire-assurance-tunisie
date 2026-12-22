@@ -292,3 +292,12 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 /* Bandeau défilant de la Salle de contrôle (deux copies de la liste, la seconde prend le relais) */
 @keyframes cr-marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 @keyframes cr-marquee-rtl { from { transform: translateX(0); } to { transform: translateX(100%); } }
+
+/* Duel et fusion : une couleur par camp (celle de la compagnie), claire ou sombre selon le thème. */
+.duel-scope { --duel-a: var(--duel-a-clair); --duel-b: var(--duel-b-clair); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .duel-scope { --duel-a: var(--duel-a-sombre); --duel-b: var(--duel-b-sombre); } }
+:root[data-theme="dark"] .duel-scope { --duel-a: var(--duel-a-sombre); --duel-b: var(--duel-b-sombre); }
+.duel-scope.fiche { --duel-a: var(--duel-a-clair) !important; --duel-b: var(--duel-b-clair) !important; }
+/* second camp hachuré : reconnaissable sans la couleur */
+.duel-hatch { background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--surface) 45%, transparent) 0 2px, transparent 2px 7px); }
+.city-label { position: absolute; left: 0; top: 0; white-space: nowrap; padding: 1px 6px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
