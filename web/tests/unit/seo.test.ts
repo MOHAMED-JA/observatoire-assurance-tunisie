@@ -14,7 +14,7 @@ describe("référencement", () => {
     }
   });
   it("anglais : image, langues et adresses seulement pour les pages traduites", () => {
-    for (const k of ["market", "companies", "compare", "analysis", "motor", "life", "health", "benchmark", "method", "sources", "legal"] as const) {
+    for (const k of ["market", "companies", "compare", "analysis", "motor", "life", "health", "benchmark", "rates", "stock", "method", "sources", "legal"] as const) {
       expect(existsSync(join(__dirname, "..", "..", "public", "og", ogImage(k, "en").url.split("/og/")[1]!)), k).toBe(true);
     }
     expect(languageUrls("marche/")).toHaveProperty("en");

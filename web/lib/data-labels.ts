@@ -198,3 +198,19 @@ export function sourceName(x: { id: string; nom: string }, locale: SiteLocale): 
   const en = locale === "en" ? SOURCES_EN[x.id] : undefined;
   return en ? { text: en, lang: "en" } : { text: x.nom, lang: "fr" };
 }
+
+/** Chiffres et ratios des fiches de la Bourse de Tunis. */
+export const BOURSE_EN: Record<string, string> = {
+  capitaux_propres: "Equity (Tunis Stock Exchange)",
+  primes_emises: "Written premiums (Tunis Stock Exchange)",
+  resultat_technique: "Technical result (Tunis Stock Exchange)",
+  resultat_net: "Net result (Tunis Stock Exchange)",
+  dividende_action: "Dividend per share",
+  bpa: "Earnings per share (EPS)",
+  rendement_dividende: "Dividend yield",
+  pbr: "Price-to-book ratio (P/B)",
+  per: "Price-earnings ratio (P/E)",
+};
+export const stockItemLabel = (code: string, p: Named | undefined, locale: SiteLocale) => pick(p, BOURSE_EN[code], locale);
+/** Mode de cotation publié (« Continu », « Fixing ») ; le marché « Principal » s'écrit de la même façon en anglais. */
+export const quoteMode = (m: string | null, locale: SiteLocale) => (locale === "en" && m === "Continu" ? "Continuous" : m);

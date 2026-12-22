@@ -6,18 +6,19 @@ import { ChartTable, type Cell } from "./data-table";
 import { SourceLink } from "./source-link";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Segmented } from "./ui/select";
-import { fmtDate, fmtNumber, toNumber, type Locale } from "@/lib/format";
+import { rateLabel } from "@/lib/data-labels";
+import { fmtDate, fmtNumber, toNumber, type SiteLocale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { windowed } from "@/lib/series";
 import type { Rate } from "@/lib/types";
 
 type Range = "1" | "3" | "all";
 
-export function RatesExplorer({ locale, rates }: { locale: Locale; rates: Record<string, Rate> }) {
+export function RatesExplorer({ locale, rates }: { locale: SiteLocale; rates: Record<string, Rate> }) {
   const d = getDict(locale);
   const [range, setRange] = useState<Range>("3");
   const years = range === "all" ? null : Number(range);
-  const name = (code: string) => (locale === "ar" ? rates[code]?.libelle_ar : rates[code]?.libelle_fr) ?? code;
+  const name = (code: string) => rateLabel(code, rates[code], locale) || code;
   const serie = (code: string) => windowed(rates[code]?.serie ?? [], years);
   const toSeries = (code: string, slot: number, step = false): ChartSeries => ({
     name: name(code), slot, step, data: serie(code).map((p) => [p.date, toNumber(p.valeur) ?? 0] as [string, number]),

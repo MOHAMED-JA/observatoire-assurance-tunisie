@@ -1,4 +1,4 @@
-// Textes anglais communs (accueil, marché, compagnies, comparateur, analyse, méthodologie, sources, mentions légales, en-tête et pied de page ; branches : i18n-branch-en.ts).
+// Textes anglais communs (accueil, marché, compagnies, comparateur, analyse, taux, bourse, méthodologie, sources, mentions légales, en-tête et pied de page ; branches : i18n-branch-en.ts).
 // Seules les sections listées ici existent en anglais : getDict("en") ne donne pas accès aux autres (voir SiteDict).
 import type { SiteDict } from "./i18n";
 
@@ -158,6 +158,35 @@ export const en: SiteDict = {
     freq: { quotidienne: "daily", mensuelle: "monthly", trimestrielle: "quarterly", annuelle: "annual", evenementielle: "at each decision", hebdomadaire: "weekly" },
   },
   legal: { title: "Legal notice" },
+  rates: {
+    title: "Rates and macroeconomic context",
+    intro: "Rates of the Central Bank of Tunisia (BCT), exchange rates and inflation (INS).",
+    policy: "Interest rates",
+    policySub: "Key rate, average money market rate (TMM) and daily rate, in %",
+    fx: "Exchange rates",
+    fxSub: "Average rates of the interbank market, in dinars",
+    fxShort: "The history of the rates has been built up day after day since 06/12/2026.",
+    cpiShort: "The history of inflation has been built up month after month since November 2026; the latest value is in the table.",
+    cpi: "Inflation",
+    cpiSub: "Year-on-year change in the consumer price index, in %",
+    range: "Period shown",
+  },
+  stock: {
+    title: "Stock exchange",
+    intro: "Pages of the listed insurance companies, read on the official website of the Tunis Stock Exchange: identification of the security, key figures and ratios published by the Exchange, compared with the financial statements filed with the CMF.",
+    quotesTitle: "Live prices",
+    quotesText: "Real-time prices are not shown: the Exchange's website broadcasts them through a channel reserved for its own interface. Only the data published in the company pages is shown here.",
+    isin: "ISIN code", mnemo: "Ticker", marche: "Market", compartiment: "Compartment", mode: "Trading mode",
+    figures: "Key figures published by the Exchange",
+    ratios: "Published stock market ratios",
+    check: "Comparison with the financial statements",
+    checkNote: "Gap between the Exchange's page and the financial statement read at the CMF. A gap can come from consolidated accounts (page) compared with individual accounts (CMF).",
+    bourse: "Stock exchange", ef: "Financial statements", gap: "Gap",
+    verified: "Page read on {date}",
+    none: "No page of an insurance company has been read yet on the Exchange's website.",
+    listTitle: "Listed insurance companies",
+    listNote: "List read in the section on companies admitted to listing of the list published by the CMF (updated on {date}).",
+  },
   method: { title: "Methodology", unit: "Unit", definition: "Definition", defsTitle: "Definitions of the indicators" },
   analysis: {
     title: "Statistics and financial analysis",

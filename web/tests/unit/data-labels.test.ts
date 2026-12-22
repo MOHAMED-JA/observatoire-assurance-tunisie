@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { concentrationMethod, CONTROLE_EN, DEFINITION_EN, POSTE_EN, RATIO_EN, SOURCES_EN, TAUX_EN } from "@/lib/data-labels";
+import { concentrationMethod, CONTROLE_EN, DEFINITION_EN, POSTE_EN, RATIO_EN, BOURSE_EN, SOURCES_EN, TAUX_EN } from "@/lib/data-labels";
 import { getAutoDict } from "@/lib/i18n-auto";
 import type { Benchmark } from "@/lib/benchmark";
 import { getBenchDict, NOTES_AR } from "@/lib/i18n-benchmark";
@@ -42,6 +42,10 @@ describe("libellés anglais des données", () => {
     expect(SOLV_EN.length).toBe(b.solvabilite_methode.fr.length);
     b.solvabilite_methode.fr.forEach((x, k) => expect(nums(SOLV_EN[k]!)).toBe(nums(x)));
     for (const s of load<{ id: string }[]>("sources.json")) expect(SOURCES_EN[s.id], s.id).toBeTruthy();
+  });
+  it("Bourse et taux : chaque libellé publié est traduit", () => {
+    for (const k of Object.keys(load<{ bourse_items: Record<string, unknown> }>("analyse.json").bourse_items)) expect(BOURSE_EN[k], k).toBeTruthy();
+    for (const k of ["TAUX_DIRECTEUR", "TMM", "TM_JOUR", "IPC_GLISSEMENT", "IPC_MENSUEL", "FX_EUR", "FX_USD"]) expect(TAUX_EN[k], k).toBeTruthy();
   });
   it("textes : l'anglais reprend les mêmes champs, les mêmes variables et les mêmes nombres que le français", () => {
     const flat = (o: unknown, p = ""): [string, string][] => typeof o === "string" ? [[p, o]]

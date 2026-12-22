@@ -9,11 +9,12 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { TBody, TD, TH, THead, TR, Table } from "@/components/ui/table";
 import { fmtMDT } from "@/lib/analysis";
 import { getAnalysis, getCompanies, getSources } from "@/lib/data";
-import { fmtDate, fmtNumber, toNumber, type Locale } from "@/lib/format";
+import { posteLabel, quoteMode, stockItemLabel } from "@/lib/data-labels";
+import { colon, fmtDate, fmtNumber, pctSign, toNumber, type SiteLocale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import type { StockSheet } from "@/lib/types";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   return sectionMeta(locale, "stock", getDict(locale).stock.title);
 }
@@ -21,20 +22,20 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 const FIGURES = ["primes_emises", "resultat_technique", "resultat_net", "capitaux_propres", "dividende_action"];
 const RATIOS = ["bpa", "per", "pbr", "rendement_dividende"];
 
-function fmtItem(key: string, unite: string, v: string | undefined, locale: Locale): string | null {
+function fmtItem(key: string, unite: string, v: string | undefined, locale: SiteLocale): string | null {
   if (v === undefined) return null;
   if (unite === "TND" && key !== "dividende_action" && key !== "bpa") return fmtMDT(v, locale);
-  if (unite === "%") return `${fmtNumber(v, locale, 1)} %`;
+  if (unite === "%") return `${fmtNumber(v, locale, 1)}${pctSign(locale)}`;
   if (unite === "x") return `${fmtNumber(v, locale, 1)} x`;
   return fmtNumber(v, locale, 3);
 }
 
-function Sheet({ s, locale }: { s: StockSheet; locale: Locale }) {
+function Sheet({ s, locale }: { s: StockSheet; locale: SiteLocale }) {
   const d = getDict(locale);
   const items = getAnalysis().bourse_items;
   const c = getCompanies().find((x) => x.id === s.company_id);
   const years = [...new Set(Object.values(s.series).flatMap((v) => Object.keys(v)))].sort();
-  const name = (k: string) => (locale === "ar" ? items[k]?.ar : items[k]?.fr) ?? k;
+  const name = (k: string) => stockItemLabel(k, items[k], locale) || k;
   const row = (k: string) => (
     <TR key={k}>
       <TD>{name(k)}{items[k]?.unite === "TND" && k !== "dividende_action" && k !== "bpa" ? ` (${d.unitMDT})` : ""}</TD>
@@ -65,7 +66,7 @@ function Sheet({ s, locale }: { s: StockSheet; locale: Locale }) {
         </div>
       </CardHeader>
       <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-5">
-        {([["isin", s.isin], ["mnemo", s.mnemonique], ["marche", s.marche], ["compartiment", s.compartiment], ["mode", s.mode_cotation]] as const)
+        {([["isin", s.isin], ["mnemo", s.mnemonique], ["marche", s.marche], ["compartiment", s.compartiment], ["mode", quoteMode(s.mode_cotation, locale)]] as const)
           .map(([k, v]) => (
             <div key={k}><dt className="text-xs text-ink-2">{d.stock[k]}</dt><dd className="font-medium tabular">{v ?? d.na}</dd></div>
           ))}
@@ -88,10 +89,10 @@ function Sheet({ s, locale }: { s: StockSheet; locale: Locale }) {
               {s.rapprochement.map((r) => (
                 <TR key={`${r.annee}-${r.poste}`}>
                   <TD>{r.annee}</TD>
-                  <TD>{locale === "ar" ? getAnalysis().postes[r.poste]?.ar : getAnalysis().postes[r.poste]?.fr}</TD>
+                  <TD>{posteLabel(r.poste, getAnalysis().postes[r.poste], locale)}</TD>
                   <TD className="text-end tabular">{fmtMDT(r.bourse, locale)}</TD>
                   <TD className="text-end tabular">{fmtMDT(r.etats_financiers, locale)}</TD>
-                  <TD className="text-end tabular">{r.ecart === null ? d.na : `${fmtNumber((toNumber(r.ecart) ?? 0) * 100, locale, 1)} %`}</TD>
+                  <TD className="text-end tabular">{r.ecart === null ? d.na : `${fmtNumber((toNumber(r.ecart) ?? 0) * 100, locale, 1)}${pctSign(locale)}`}</TD>
                 </TR>
               ))}
             </TBody>
@@ -100,7 +101,7 @@ function Sheet({ s, locale }: { s: StockSheet; locale: Locale }) {
         </div>
       )}
       <p className="mt-3 flex flex-wrap items-center gap-x-2 text-xs text-ink-2">
-        <span>{d.source} :</span>
+        <span>{d.source}{colon(locale)}</span>
         {s.url && <a href={s.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-accent hover:underline">
           {d.stock.bourse}<ExternalLink size={12} aria-hidden /></a>}
         {s.verifie_le && <span>{t(d.stock.verified, { date: fmtDate(s.verifie_le, locale) ?? d.na })}</span>}
@@ -109,7 +110,7 @@ function Sheet({ s, locale }: { s: StockSheet; locale: Locale }) {
   );
 }
 
-export default async function StockPage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function StockPage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const d = getDict(locale);
   const companies = getCompanies();
