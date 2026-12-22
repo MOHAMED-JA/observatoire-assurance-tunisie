@@ -4,7 +4,7 @@ import { FileSpreadsheet, Loader2, Presentation } from "lucide-react";
 import { useState } from "react";
 import { Segmented } from "./ui/select";
 import { peerSet, type Benchmark, type Entite, type Mode } from "@/lib/benchmark";
-import type { Locale, SiteLocale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { getBenchDict } from "@/lib/i18n-benchmark";
 import { fill } from "@/lib/i18n-plus";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,7 @@ export function BenchmarkExport({ locale, b, e, year, mode, members }: {
 }) {
   const t = getBenchDict(locale);
   const [theme, setTheme] = useState<"sombre" | "clair">("sombre");
-  const [lang, setLang] = useState<Locale>(locale === "ar" ? "ar" : "fr");
+  const [lang, setLang] = useState<SiteLocale>(locale);
   const [busy, setBusy] = useState<"pptx" | "xlsx" | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const ids = members.map((m) => m.id);
@@ -53,7 +53,7 @@ export function BenchmarkExport({ locale, b, e, year, mode, members }: {
       <p className="mt-1 max-w-[80ch] text-sm text-ink-2">{t.exportIntro}</p>
       <div className="mt-4 flex flex-wrap items-end gap-4">
         <Segmented label={t.exportTheme} value={theme} onChange={setTheme} options={[{ value: "sombre", label: t.exportDark }, { value: "clair", label: t.exportLight }]} />
-        <Segmented label={t.exportLang} value={lang} onChange={setLang} options={[{ value: "fr", label: "Français" }, { value: "ar", label: "العربية" }]} />
+        <Segmented label={t.exportLang} value={lang} onChange={setLang} options={[{ value: "fr", label: "Français" }, { value: "ar", label: "العربية" }, { value: "en", label: "English" }]} />
         <div className="flex flex-wrap gap-2">
           <button type="button" disabled={busy !== null} onClick={() => run("pptx")} data-testid="bm-export-pptx"
             className={cn(btn, "bg-[var(--brand)] text-[var(--brand-ink)] shadow-[0_6px_20px_-8px_var(--brand)]")}>

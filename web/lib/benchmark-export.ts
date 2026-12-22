@@ -2,13 +2,15 @@
  * Exports du benchmark au plan des fichiers de référence : présentation PowerPoint (comptes techniques par branche,
  * classement, S/P brut et net, placements, rentabilité, IS, résultat technique, effectifs, créances, actifs, points
  * d'attention) et classeur Excel (mêmes feuilles). Tout est fabriqué dans le navigateur à partir des chiffres de la
- * page, aux couleurs de la compagnie choisie, en thème sombre ou clair, en français ou en arabe.
+ * page, aux couleurs de la compagnie choisie, en thème sombre ou clair, en français, en arabe ou en anglais (textes anglais : benchmark-export-en.ts).
  * Une valeur absente reste « ND » (non disponible) : rien n'est estimé, sauf la marge de solvabilité (signalée).
  */
 import {
-  aggregate, attentionPoints, gap, inkOn, unitFormat, valueOf, type Benchmark, type Entite, type Indicateur,
+  aggregate, attentionPoints, gap, inkOn, label, unitFormat, valueOf, type Benchmark, type Entite, type Indicateur,
 } from "./benchmark";
-import { fmtNumber, type Locale } from "./format";
+import { exportEn } from "./benchmark-export-en";
+import { fmtNumber, pctSign, type SiteLocale } from "./format";
+import { benchBranchEn, SOLV_EN } from "./i18n-benchmark-en";
 import { conformXlsx, MIME } from "./selection-export";
 
 export type Theme = "sombre" | "clair";
@@ -49,7 +51,7 @@ export interface Table {
 
 // ------------------------------------------------------------------------------------------------ textes
 
-const T = {
+const TEXTES = {
   fr: {
     site: "Observatoire Assurance Tunisie",
     deck: "Benchmark du secteur des assurances",
@@ -79,6 +81,7 @@ const T = {
     strengths: "Forces", watch: "Vigilances", none: "Aucun écart marqué.",
     method: "Méthode et sources",
     company: "Compagnie", rank: "Rang", total: "Total",
+    indicator: "Indicateur", gap: "Écart", thousand: "mille DT",
     reference: "Référence : {m}",
     ref: "Référence",
     na: "ND",
@@ -137,6 +140,7 @@ const T = {
     strengths: "نقاط القوة", watch: "نقاط اليقظة", none: "لا فارق بارز.",
     method: "المنهجية والمصادر",
     company: "الشركة", rank: "الترتيب", total: "المجموع",
+    indicator: "المؤشر", gap: "الفارق", thousand: "ألف د",
     reference: "المرجع: {m}",
     ref: "المرجع",
     na: "غ.م",
@@ -167,8 +171,9 @@ const T = {
     file: "benchmark",
   },
 };
-export type ExportDict = (typeof T)["fr"];
-export const exportDict = (l: Locale): ExportDict => T[l];
+export type ExportDict = (typeof TEXTES)["fr"];
+const T: Record<SiteLocale, ExportDict> = { ...TEXTES, en: exportEn };
+export const exportDict = (l: SiteLocale): ExportDict => T[l];
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
 
 // ------------------------------------------------------------------------------------------------ modèle
@@ -189,10 +194,17 @@ const v = (e: Entite, y: number, k: string) => e.annees[String(y)]?.v[k] ?? null
 const ratio = (num: number | null, den: number | null) => (num === null || den === null || den <= 0 ? null : num / den);
 const mdt = (x: number | null) => (x === null ? null : x / 1e6);
 
+/** Nom d'une branche et méthode de solvabilité dans la langue du fichier. */
+const branchName = (b: Benchmark, code: string, locale: SiteLocale) => {
+  const x = b.branches.find((z) => z.code === code);
+  return (locale === "en" ? benchBranchEn(code) ?? x?.fr : x?.[locale]) ?? code;
+};
+const solvency = (b: Benchmark, locale: SiteLocale) => (locale === "en" ? SOLV_EN : b.solvabilite_methode[locale]);
+
 /** Comptes techniques d'une branche : sociétés en colonnes, postes puis ratios en lignes (montants en MDT). */
-export function techTable(b: Benchmark, cols: Entite[], focus: Entite, year: number, branch: string, locale: Locale): Table {
+export function techTable(b: Benchmark, cols: Entite[], focus: Entite, year: number, branch: string, locale: SiteLocale): Table {
   const t = T[locale];
-  const name = branch === "global" ? t.allBranches : branch === "vie" ? t.vie : (b.branches.find((x) => x.code === branch)?.[locale === "ar" ? "ar" : "fr"] ?? branch);
+  const name = branch === "global" ? t.allBranches : branch === "vie" ? t.vie : branchName(b, branch, locale);
   const key = (k: string) => {
     if (branch === "global") return ({ pe: "CA", pa: "PA", charges: "CS", rt: "RT" } as Record<string, string>)[k];
     if (branch === "vie") return ({ pe: "CAV", pa: "PAV", charges: "CSV", rt: "RTV" } as Record<string, string>)[k];
@@ -213,7 +225,7 @@ export function techTable(b: Benchmark, cols: Entite[], focus: Entite, year: num
 
 /** Tableau « sociétés en lignes, exercices en colonnes » pour un ou plusieurs indicateurs, avec la référence. */
 export function evolutionTable(b: Benchmark, id: string, title: string, codes: string[], rowsOf: Entite[], focus: Entite,
-  refOf: (y: number) => Entite[], refLabel: string, locale: Locale, subtitle?: string): Table {
+  refOf: (y: number) => Entite[], refLabel: string, locale: SiteLocale, subtitle?: string): Table {
   const t = T[locale];
   const inds = codes.map((c) => ind(b, c));
   const ys = b.annees;
@@ -225,10 +237,10 @@ export function evolutionTable(b: Benchmark, id: string, title: string, codes: s
   }));
   rows.push({ label: refLabel, reference: true, fmt: fmtOfUnit(inds[0]!.unite), ...(mixed ? { cellFmt } : {}), sens: null,
     cells: inds.flatMap((i) => ys.map((y) => aggregate(b, i, refOf(y), y).value)) });
-  const unitNote = (i: Indicateur) => (i.unite === "dt" ? (locale === "ar" ? " (ألف د)" : " (mille DT)") : "");
-  const lab = (i: Indicateur) => (locale === "ar" ? i.ar : i.fr).replace(/ — .*$/, "") + unitNote(i);
+  const unitNote = (i: Indicateur) => (i.unite === "dt" ? ` (${t.thousand})` : "");
+  const lab = (i: Indicateur) => label(i, locale).replace(/ — .*$/, "") + unitNote(i);
   const branchLab = (i: Indicateur) => {
-    const m = / — (.*)$/.exec(locale === "ar" ? i.ar : i.fr);
+    const m = / — (.*)$/.exec(label(i, locale));
     return m ? m[1]! : lab(i);
   };
   const sameFamily = new Set(inds.map(lab)).size === 1 && inds.length > 1;
@@ -239,14 +251,14 @@ export function evolutionTable(b: Benchmark, id: string, title: string, codes: s
 }
 
 /** Classement par branche : parts de marché (primes émises FTUSA) de chaque entité, triées sur le total. */
-export function rankingTable(b: Benchmark, cols: Entite[], focus: Entite, year: number, locale: Locale): Table {
+export function rankingTable(b: Benchmark, cols: Entite[], focus: Entite, year: number, locale: SiteLocale): Table {
   const t = T[locale];
   const codes = ["part.auto", "part.incendie", "part.transport", "part.sante", "part.rds", "part.vie", "part.total"];
   const inds = codes.map((c) => ind(b, c));
   const sorted = [...cols].sort((x, y) => (valueOf(y, "part.total", year) ?? -1) - (valueOf(x, "part.total", year) ?? -1));
   return {
     id: "ranking", title: t.ranking, subtitle: `${t.rankingSub} · ${year}`,
-    head: [t.company, ...inds.map((i) => (/ — (.*)$/.exec(locale === "ar" ? i.ar : i.fr)?.[1] ?? i.fr))],
+    head: [t.company, ...inds.map((i) => (/ — (.*)$/.exec(label(i, locale))?.[1] ?? label(i, locale)))],
     rows: sorted.map((e) => ({ label: e.nom, focus: e.id === focus.id, fmt: "pct" as const, sens: "up" as const, cells: codes.map((c) => valueOf(e, c, year)) })),
   };
 }
@@ -258,7 +270,7 @@ export interface Plan {
 }
 
 /** Plan complet des exports (mêmes tableaux pour le PowerPoint et l'Excel). */
-export function buildPlan(b: Benchmark, focus: Entite, year: number, mode: string, peerOf: (y: number) => Entite[], locale: Locale): Plan {
+export function buildPlan(b: Benchmark, focus: Entite, year: number, mode: string, peerOf: (y: number) => Entite[], locale: SiteLocale): Plan {
   const t = T[locale];
   const cols = consolidated(b, year, focus);
   const refLabel = fill(t.reference, { m: t.modes[mode] ?? mode });
@@ -327,19 +339,19 @@ export function heat(values: (number | null)[], i: number, sens: "up" | "down" |
   return r < 0.5 ? mix(p.bad, p.mid, r * 2) : mix(p.mid, p.good, (r - 0.5) * 2);
 }
 
-export function fmtCell(x: number | null, f: Fmt, locale: Locale, digits?: number): string {
+export function fmtCell(x: number | null, f: Fmt, locale: SiteLocale, digits?: number): string {
   if (x === null) return T[locale].na;
   if (f === "mdt") return fmtNumber(x, locale, digits ?? 2)!;
   if (f === "x") return `${fmtNumber(x, locale, digits ?? 2)} x`;
   if (f === "rank") return String(x);
   if (f === "nb") return fmtNumber(x, locale, 0)!;
   if (f === "kdt") return fmtNumber(x / 1000, locale, digits ?? 0)!;
-  return `${fmtNumber(x * 100, locale, digits ?? 0)} %`;
+  return `${fmtNumber(x * 100, locale, digits ?? 0)}${pctSign(locale)}`;
 }
 
-export function fileName(kind: "pptx" | "xlsx", e: Entite, year: number, locale: Locale, theme: Theme): string {
+export function fileName(kind: "pptx" | "xlsx", e: Entite, year: number, locale: SiteLocale, theme: Theme): string {
   const slug = e.cle.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  return `${T[locale].file}-${slug}-${year}-${locale}-${theme}.${kind}`;
+  return `${T[locale].file}-${slug}-${year}-${locale}-${locale === "en" ? (theme === "sombre" ? "dark" : "light") : theme}.${kind}`;
 }
 
 /** Documents utilisés pour l'entité et les colonnes (liens cliquables dans les deux exports). */
@@ -355,7 +367,7 @@ type XCell = { value: string | number | null; type?: unknown; format?: string; f
   wrap?: boolean; align?: "left" | "center" | "right"; borderColor?: string; bottomBorderColor?: string; bottomBorderStyle?: "medium"; fontSize?: number; span?: number } | null;
 
 export interface ExportInput {
-  b: Benchmark; focus: Entite; year: number; mode: string; members: Entite[]; peerOf: (y: number) => Entite[]; locale: Locale; theme: Theme; site: string;
+  b: Benchmark; focus: Entite; year: number; mode: string; members: Entite[]; peerOf: (y: number) => Entite[]; locale: SiteLocale; theme: Theme; site: string;
 }
 
 export async function buildBenchXlsx(x: ExportInput): Promise<Blob> {
@@ -418,9 +430,9 @@ export async function buildBenchXlsx(x: ExportInput): Promise<Blob> {
   // 1. Indicateurs : la compagnie et la référence, indicateur par indicateur, sur les exercices
   const ys = b.annees;
   const ind1: XCell[][] = [pad([title(`${t.deck} — ${focus.nom}`)], 2 + ys.length * 2), pad([sub(fill(t.sub, { y: year }))], 2),
-    [head(locale === "ar" ? "المؤشر" : "Indicateur"), ...ys.map((y) => head(`${focus.nom} ${y}`, true)), ...ys.map((y) => head(`${t.ref} ${y}`))]];
+    [head(t.indicator), ...ys.map((y) => head(`${focus.nom} ${y}`, true)), ...ys.map((y) => head(`${t.ref} ${y}`))]];
   for (const i of b.indicateurs) {
-    ind1.push([{ ...base, value: locale === "ar" ? i.ar : i.fr },
+    ind1.push([{ ...base, value: label(i, locale) },
       ...ys.map((y) => { const val = valueOf(focus, i.code, y); return { ...base, backgroundColor: c(p.brandSoft), value: val ?? t.na, type: val === null ? String : Number, format: fmtX(fmtOfUnit(i.unite)), align: "right" as const }; }),
       ...ys.map((y) => { const val = aggregate(b, i, x.peerOf(y), y).value; return { ...base, value: val ?? t.na, type: val === null ? String : Number, format: fmtX(fmtOfUnit(i.unite)), align: "right" as const }; })]);
   }
@@ -437,12 +449,12 @@ export async function buildBenchXlsx(x: ExportInput): Promise<Blob> {
   const att = attentionPoints(b, focus, x.members, year);
   const attRows: XCell[][] = [[title(t.attention)], [sub(fill(t.attentionSub, { e: focus.nom, m: t.modes[x.mode] ?? x.mode, y: year }))]];
   for (const [lab, list] of [[t.strengths, att.forces], [t.watch, att.vigilances]] as const) {
-    attRows.push([head(lab), head(t.company), head(t.ref), head(locale === "ar" ? "الفارق" : "Écart")]);
+    attRows.push([head(lab), head(t.company), head(t.ref), head(t.gap)]);
     if (!list.length) attRows.push([{ ...base, value: t.none }]);
     for (const a of list) {
       const i = ind(b, a.code);
       const f = i.unite === "x" ? '0.00" x"' : "0.0%";
-      attRows.push([{ ...base, value: locale === "ar" ? i.ar : i.fr }, { ...base, value: a.own, type: Number, format: f }, { ...base, value: a.ref, type: Number, format: f },
+      attRows.push([{ ...base, value: label(i, locale) }, { ...base, value: a.own, type: Number, format: f }, { ...base, value: a.ref, type: Number, format: f },
         { ...base, value: a.gap, type: Number, format: i.unite === "x" ? '+0.00;-0.00' : '+0.0" pt";-0.0" pt"', textColor: c(a.good ? (theme === "sombre" ? "53C556" : "006C10") : (theme === "sombre" ? "EB6263" : "B42324")) }]);
     }
     attRows.push([null]);
@@ -454,7 +466,7 @@ export async function buildBenchXlsx(x: ExportInput): Promise<Blob> {
   add(t.sheets[14]!, [
     [title(t.method)],
     ...t.methodItems.map((m) => [{ ...base, value: m, wrap: true } as XCell]),
-    ...b.solvabilite_methode[locale].map((m) => [{ ...base, value: m, wrap: true } as XCell]),
+    ...solvency(b, locale).map((m) => [{ ...base, value: m, wrap: true } as XCell]),
     [link(b.solvabilite_methode.source)],
     [null], [head(t.documents)], [link(x.site)], ...docs.map((u) => [link(u)]),
   ], 120, 10);
@@ -492,7 +504,7 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
   const plan = buildPlan(b, focus, year, x.mode, x.peerOf, locale);
   const rtl = locale === "ar";
   const font = rtl ? "Arial" : "Calibri";
-  const base = { fontFace: font, lang: rtl ? "ar-TN" : "fr-FR", rtlMode: rtl, align: rtl ? "right" : "left" } as const;
+  const base = { fontFace: font, lang: rtl ? "ar-TN" : locale === "en" ? "en-GB" : "fr-FR", rtlMode: rtl, align: rtl ? "right" : "left" } as const;
   const iso = (s: string) => (rtl ? `\u2066${s}\u2069` : s);
   const logo = await logoData(x.logoUrl);
   const pptx = new PptxGenJS();
@@ -553,7 +565,8 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
     const nCols = tb.head.length;
     const first = wide ? 2.0 : Math.min(3.4, area.w * 0.32);
     const rest = (area.w - first) / Math.max(1, nCols - 1);
-    const rowH = Math.min(0.34, area.h / Math.max(1, rows.length));
+    // en-tête des comptes techniques : les noms de groupes passent sur plusieurs lignes, on lui réserve la place d'une ligne de plus
+    const rowH = Math.min(0.34, area.h / Math.max(1, rows.length + (tb.focusCol !== undefined ? 1 : 0)));
     s.addTable(rows as never, { ...base, x: area.x, y: area.y, w: area.w, colW: [first, ...Array.from({ length: nCols - 1 }, () => rest)],
       fontSize: wide ? 7.5 : nCols > 9 ? 8.5 : 10, rowH, margin: 0.03, border: { type: "solid", pt: 0.5, color: p.line }, autoPage: false });
   };
@@ -570,7 +583,7 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
       legendColor: p.ink2, legendFontFace: font, legendFontSize: 10, catAxisLabelColor: p.ink2, valAxisLabelColor: p.ink2,
       catAxisLabelFontFace: font, valAxisLabelFontFace: font, valGridLine: { color: p.line, size: 0.5 }, showValue: true,
       dataLabelColor: p.ink, dataLabelFontSize: 9, dataLabelFormatCode: i.unite === "x" ? "0.0" : i.unite === "%" ? '0.0"%"' : "#,##0", valAxisHidden: true,
-      showTitle: true, title: locale === "ar" ? i.ar : i.fr, titleColor: p.ink, titleFontFace: font, titleFontSize: 11,
+      showTitle: true, title: label(i, locale), titleColor: p.ink, titleFontFace: font, titleFontSize: 11,
       plotArea: { fill: { color: p.bg } }, barGapWidthPct: 60,
     } as never);
   };
@@ -596,8 +609,8 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
   // 2. sommaire
   const toc = frame(t.summary, `${focus.nom} · ${year}`, t.srcEF);
   const parts: [string, string][] = [
-    [t.tech.replace(" — {b}", ""), [t.allBranches, ...["auto", "incendie", "sante"].map((c) => b.branches.find((z) => z.code === c)![locale === "ar" ? "ar" : "fr"]), t.vie].join(" · ")],
-    [t.ranking, t.rankingSub], [`${t.spBrut.replace(/ par branche$/, "")}`, `${t.spBrut} · ${t.spNet}`], [t.plac, t.consolidated],
+    [t.tech.replace(" — {b}", ""), [t.allBranches, ...["auto", "incendie", "sante"].map((c) => branchName(b, c, locale)), t.vie].join(" · ")],
+    [t.ranking, t.rankingSub], [`${t.spBrut.replace(/ (?:par branche|by line of business)$/, "")}`, `${t.spBrut} · ${t.spNet}`], [t.plac, t.consolidated],
     [t.renta, `ROE · ROR · ${t.is}`], [t.immo, `${t.sal} · ${t.cre}`], [t.attention, t.adv],
   ];
   parts.forEach(([a, sub], i) => {
@@ -640,7 +653,7 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
     list.forEach((a, j) => {
       const i = ind(b, a.code);
       const y0 = 2.1 + j * 0.95;
-      sa.addText(locale === "ar" ? i.ar : i.fr, { ...base, x: x0 + 0.3, y: y0, w: 5.4, h: 0.45, fontSize: 13, bold: true, color: p.ink });
+      sa.addText(label(i, locale), { ...base, x: x0 + 0.3, y: y0, w: 5.4, h: 0.45, fontSize: 13, bold: true, color: p.ink });
       const g = gap(a.own, a.ref)!;
       const gt = i.unite === "x" ? `${g > 0 ? "+" : "−"}${fmtNumber(Math.abs(g), locale, 2)} x` : `${g > 0 ? "+" : "−"}${fmtNumber(Math.abs(g * 100), locale, 1)} pt`;
       sa.addText(`${iso(fmtCell(a.own, i.unite === "x" ? "x" : "pct", locale, 1))}  ·  ${t.ref} ${iso(fmtCell(a.ref, i.unite === "x" ? "x" : "pct", locale, 1))}  ·  ${iso(gt)}`,
@@ -650,7 +663,7 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
 
   // méthode et sources (remplace la dernière diapositive du fichier de référence)
   const sm = frame(t.method, undefined, `${t.srcEF} · ${t.srcFtusa}`);
-  sm.addText([...t.methodItems, ...b.solvabilite_methode[locale]].map((m) => ({ text: m, options: { bullet: true, breakLine: true } })),
+  sm.addText([...t.methodItems, ...solvency(b, locale)].map((m) => ({ text: m, options: { bullet: true, breakLine: true } })),
     { ...base, x: 0.55, y: 1.2, w: W - 1.1, h: 3.6, fontSize: 10.5, color: p.ink, valign: "top", paraSpaceAfter: 4 });
   const docs = usedDocuments(b, [...consolidated(b, year, focus), focus], year).slice(0, 24);
   sm.addText(t.documents, { ...base, x: 0.55, y: 4.85, w: W - 1.1, h: 0.3, fontSize: 11, bold: true, color: p.ink });

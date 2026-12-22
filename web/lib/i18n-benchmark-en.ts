@@ -71,7 +71,7 @@ export const benchEn: BenchDict = {
   exportLight: "Light",
   exportLang: "File language",
   exporting: "Preparing…",
-  exportIntro: "Presentation and workbook following the outline of the reference benchmark (technical accounts by line of business, ranking, loss ratios, investments, profitability, income tax, technical result, staff, receivables, assets, points to note), in the company's colours. The files are in French or Arabic. They are made on your device: nothing is sent.",
+  exportIntro: "Presentation and workbook following the outline of the reference benchmark (technical accounts by line of business, ranking, loss ratios, investments, profitability, income tax, technical result, staff, receivables, assets, points to note), in the company's colours. The files are made on your device: nothing is sent.",
   exportTheme: "Theme",
   exportDone: "File ready: {f}",
   exportFailed: "The export failed. Please try again.",
@@ -112,6 +112,7 @@ const SEULS: Record<string, string> = {
   primes_par_salarie: "Written premiums per employee",
   solvabilite: "Solvency margin coverage rate (estimate)",
 };
+export const benchBranchEn = (code: string): string | undefined => BRANCHES[code];
 export function benchLabelEn(ind: Pick<Indicateur, "code">): string | undefined {
   if (SEULS[ind.code]) return SEULS[ind.code];
   const [r, b] = ind.code.split(".") as [string, string | undefined];

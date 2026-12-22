@@ -12,9 +12,9 @@ const b: Benchmark = prepareBenchmark(load<Record<string, unknown>>("benchmark.j
 const bh = b.entites.find((e) => e.id === "c4")!;
 const year = 2025;
 const unzip = async (x: Blob) => JSZip.loadAsync(await x.arrayBuffer());
-const input = (locale: "fr" | "ar", theme: "sombre" | "clair") => ({
+const input = (locale: "fr" | "ar" | "en", theme: "sombre" | "clair") => ({
   b, focus: bh, year, mode: "marche", members: marketMembers(b), peerOf: (y: number) => peerSet(b, bh, "marche", y), locale, theme,
-  site: "https://example.org/fr/benchmark/",
+  site: `https://example.org/${locale}/benchmark/`,
 });
 
 describe("plan des exports", () => {
@@ -98,13 +98,14 @@ describe("couleurs et formats", () => {
     expect(fmtCell(208.711, "mdt", "fr")).toMatch(/^208,71$/);
     expect(fmtCell(3, "rank", "fr")).toBe("3");
     expect(fileName("pptx", bh, 2025, "ar", "clair")).toBe(`benchmark-${bh.cle.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-2025-ar-clair.pptx`);
+    expect(fileName("xlsx", bh, 2025, "en", "sombre")).toMatch(/-2025-en-dark\.xlsx$/);
     expect(usedDocuments(b, [bh], 2025).every((u) => u.startsWith("https://"))).toBe(true);
   });
 });
 
 describe("fichiers", () => {
   it("classeur : feuilles au plan du fichier de référence, thème et langue", async () => {
-    for (const [locale, theme] of [["fr", "sombre"], ["ar", "clair"]] as const) {
+    for (const [locale, theme] of [["fr", "sombre"], ["ar", "clair"], ["en", "clair"]] as const) {
       const book = await buildBenchXlsx(input(locale, theme));
       expect(book.type).toBe(MIME.xlsx);
       const z = await unzip(book);
@@ -121,7 +122,7 @@ describe("fichiers", () => {
   }, 30000);
 
   it("présentation : 22 diapositives, couleur de la compagnie, points d'attention", async () => {
-    for (const [locale, theme] of [["fr", "sombre"], ["ar", "clair"]] as const) {
+    for (const [locale, theme] of [["fr", "sombre"], ["ar", "clair"], ["en", "clair"]] as const) {
       const deck = await buildBenchPptx({ ...input(locale, theme), logoUrl: null });
       expect(deck.type).toBe(MIME.pptx);
       const z = await unzip(deck);
@@ -136,5 +137,29 @@ describe("fichiers", () => {
       const charts = Object.keys(z.files).filter((f) => /^ppt\/charts\/chart\d+\.xml$/.test(f));
       expect(charts.length).toBeGreaterThan(3);
     }
+  }, 30000);
+
+  it("anglais : mêmes textes et nombres que le français, aucun texte français dans les fichiers", async () => {
+    const [fr, en] = [exportDict("fr"), exportDict("en")];
+    const nums = (x: string) => (x.replace("4,5", "4.5").match(/\d+(?:\.\d+)?/g) ?? []).join(" ");
+    expect(Object.keys(en).sort()).toEqual(Object.keys(fr).sort());
+    expect(en.sheets).toHaveLength(fr.sheets.length);
+    expect(new Set(en.sheets.map((x) => x.slice(0, 31))).size).toBe(en.sheets.length);
+    expect(en.sheets.every((x) => x.length <= 31 && !/[\\/?*[\]:]/.test(x))).toBe(true);
+    expect(en.methodItems.map(nums)).toEqual(fr.methodItems.map(nums));
+    expect(fmtCell(0.256, "pct", "en", 1)).toBe("25.6%");
+    expect(fmtCell(null, "pct", "en")).toBe("n/a");
+    const french = /\b(?:le|les|des|du|une|avec|par|société|exercice|compagnie|branche|taux|résultat|mille|MDT|ND)\b/i;
+    const texts = (xml: string, tag: string) => [...xml.matchAll(new RegExp(`<${tag}(?: [^>]*)?>([^<]*)</${tag}>`, "g"))].map((m) => m[1]!).filter((x) => !/https?:|\.pdf|\.tn\//.test(x));
+    const deck = await unzip(await buildBenchPptx({ ...input("en", "clair"), logoUrl: null }));
+    const book = await unzip(await buildBenchXlsx(input("en", "sombre")));
+    const names = new Set(b.entites.map((e) => e.nom));
+    const all: string[] = texts(await book.file("xl/sharedStrings.xml")!.async("string"), "t");
+    for (const f of Object.keys(deck.files).filter((x) => /^ppt\/(?:slides\/slide|charts\/chart)\d+\.xml$/.test(x))) {
+      const xml = await deck.file(f)!.async("string");
+      all.push(...texts(xml, "a:t"), ...texts(xml, "c:v"));
+    }
+    expect(all.length).toBeGreaterThan(500);
+    expect([...new Set(all.filter((x) => !names.has(x.replace(/&amp;/g, "&")) && french.test(x)))]).toEqual([]);
   }, 30000);
 });
