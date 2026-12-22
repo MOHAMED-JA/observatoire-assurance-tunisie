@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import type { SiteLocale } from "./format";
 import { getDict } from "./i18n";
-import { NAV, NAV_ABOUT, PATHS, hasEnglish, type NavKey } from "./nav";
+import { NAV, NAV_ABOUT, PATHS, type NavKey } from "./nav";
 
 /** Adresse publique du site (fournie par GitHub Pages au déploiement). */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://mohamed-ja.github.io/observatoire-assurance-tunisie")
@@ -19,9 +19,9 @@ export function ogImage(key: NavKey, locale: SiteLocale) {
   return { url: `${SITE_URL}/og/${key}-${locale}.jpg`, width: 1200, height: 630, type: "image/jpeg" } as const;
 }
 
-/** Adresses d'une page dans toutes ses langues (l'anglais seulement pour les pages traduites ; `path` relatif à la langue, ex. « analyse/ »). */
+/** Adresses d'une page dans toutes ses langues (`path` relatif à la langue, ex. « analyse/ »). */
 export function languageUrls(path: string) {
-  return { fr: `${SITE_URL}/fr/${path}`, ar: `${SITE_URL}/ar/${path}`, ...(hasEnglish(path) ? { en: `${SITE_URL}/en/${path}` } : {}), "x-default": `${SITE_URL}/fr/${path}` };
+  return { fr: `${SITE_URL}/fr/${path}`, ar: `${SITE_URL}/ar/${path}`, en: `${SITE_URL}/en/${path}`, "x-default": `${SITE_URL}/fr/${path}` };
 }
 
 /**
@@ -38,7 +38,7 @@ export function shareMeta(locale: SiteLocale, title: string, description: string
     openGraph: {
       type: "website", ...(url ? { url } : {}), title, description, siteName,
       locale: OG_LOCALE[locale], alternateLocale: (Object.keys(OG_LOCALE) as SiteLocale[])
-        .filter((l) => l !== locale && (l !== "en" || (path !== undefined && hasEnglish(path)))).map((l) => OG_LOCALE[l]),
+        .filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
       images: [{ ...image, alt: title }],
     },
     twitter: { card: "summary_large_image", title, description, images: [image.url] },

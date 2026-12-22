@@ -4,7 +4,7 @@ import { Check, ChevronDown, Languages } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { SiteLocale } from "@/lib/format";
-import { hasEnglish, localeHref } from "@/lib/nav";
+import { localeHref } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 const NAMES: Record<SiteLocale, { name: string; short: string }> = {
@@ -12,14 +12,13 @@ const NAMES: Record<SiteLocale, { name: string; short: string }> = {
   ar: { name: "العربية", short: "ع" },
   en: { name: "English", short: "EN" },
 };
-const LABEL: Record<SiteLocale, { menu: string; homeOnly: string }> = {
-  fr: { menu: "Langue", homeOnly: "Cette page n'est pas traduite : ouvre l'accueil" },
-  ar: { menu: "اللغة", homeOnly: "هذه الصفحة غير مترجمة: تفتح الصفحة الرئيسية" },
-  en: { menu: "Language", homeOnly: "" },
+const LABEL: Record<SiteLocale, { menu: string }> = {
+  fr: { menu: "Langue" },
+  ar: { menu: "اللغة" },
+  en: { menu: "Language" },
 };
 
-/** Menu des langues : la même page dans chaque langue. L'anglais ne couvre que les pages principales ; ailleurs, le
- *  lien mène à l'accueil en anglais, et le menu le dit. */
+/** Menu des langues : la même page dans chaque langue. */
 export function LanguageMenu({ locale, rest }: { locale: SiteLocale; rest: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -47,15 +46,13 @@ export function LanguageMenu({ locale, rest }: { locale: SiteLocale; rest: strin
         <ul id="menu-langue" aria-label={l.menu}
           className="pop-in absolute end-0 top-full z-50 mt-2 w-60 rounded-[14px] border border-line bg-surface p-1.5 shadow-panel">
           {(Object.keys(NAMES) as SiteLocale[]).map((k) => {
-            const home = k === "en" && !hasEnglish(rest);
             return (
               <li key={k}>
-                <Link href={localeHref(k, home ? "" : rest)} hrefLang={k} onClick={() => setOpen(false)} aria-current={k === locale ? "true" : undefined}
+                <Link href={localeHref(k, rest)} hrefLang={k} onClick={() => setOpen(false)} aria-current={k === locale ? "true" : undefined}
                   data-testid={`lang-${k}`}
                   className={cn("flex min-h-11 items-center gap-3 rounded-[10px] px-3 py-1.5 text-[15px] hover:bg-surface-2", k === locale && "font-semibold text-accent")}>
                   <span className="min-w-0 flex-1">
                     <span className="block"><bdi lang={k}>{NAMES[k].name}</bdi></span>
-                    {home && <span className="block text-xs font-normal text-ink-2">{l.homeOnly}</span>}
                   </span>
                   {k === locale && <Check size={16} aria-hidden />}
                 </Link>

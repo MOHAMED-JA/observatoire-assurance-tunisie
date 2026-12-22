@@ -1,12 +1,13 @@
-// Espace pédagogique (N11) : glossaire FR/AR et exercices tirés des chiffres publiés.
+// Espace pédagogique (N11) : glossaire FR/AR/EN et exercices tirés des chiffres publiés.
 // Les définitions sont du texte écrit pour le site ; les exemples et les exercices n'utilisent que des valeurs
 // réelles (états financiers du CMF, rapports de la FTUSA), chacune avec son document source. Rien n'est inventé :
 // un exemple dont la valeur manque n'est simplement pas affiché.
 import type { Benchmark } from "./benchmark";
+import type { Locale } from "./format";
 import type { NavKey } from "./nav";
 import type { SectorShareYear } from "./types";
 
-export type Text = { fr: string; ar: string };
+export type Text = Record<Locale, string>;
 
 export interface Terme {
   id: string;
@@ -23,156 +24,156 @@ export interface Terme {
 
 export const GLOSSAIRE: Terme[] = [
   {
-    id: "prime-emise", terme: { fr: "Prime émise", ar: "الأقساط الصادرة" }, voir: "market", lies: ["prime-acquise", "part-marche"],
+    id: "prime-emise", terme: { fr: "Prime émise", ar: "الأقساط الصادرة", en: "Written premium" }, voir: "market", lies: ["prime-acquise", "part-marche"],
     def: { fr: "Somme facturée aux assurés pendant l'année pour les contrats souscrits ou renouvelés. C'est le « chiffre d'affaires » d'un assureur.",
-      ar: "المبلغ المفوتر للمؤمَّن لهم خلال السنة مقابل العقود المبرمة أو المجددة. هو « رقم معاملات » شركة التأمين." },
+      ar: "المبلغ المفوتر للمؤمَّن لهم خلال السنة مقابل العقود المبرمة أو المجددة. هو « رقم معاملات » شركة التأمين.", en: "Amount billed to policyholders during the year for contracts taken out or renewed. It is the “turnover” of an insurer." },
   },
   {
-    id: "prime-acquise", terme: { fr: "Prime acquise", ar: "الأقساط المكتسبة" }, voir: "analysis", lies: ["prime-emise", "sp"],
+    id: "prime-acquise", terme: { fr: "Prime acquise", ar: "الأقساط المكتسبة", en: "Earned premium" }, voir: "analysis", lies: ["prime-emise", "sp"],
     def: { fr: "Part des primes qui couvre réellement l'exercice. Un contrat payé en octobre couvre en partie l'année suivante : cette part est mise de côté.",
-      ar: "جزء الأقساط الذي يغطي فعلا السنة المالية. عقد يُدفع في أكتوبر يغطي جزئيا السنة الموالية: يُرصد هذا الجزء جانبا." },
-    formule: { fr: "Primes émises − variation des primes non acquises", ar: "الأقساط الصادرة − تغيّر الأقساط غير المكتسبة" },
+      ar: "جزء الأقساط الذي يغطي فعلا السنة المالية. عقد يُدفع في أكتوبر يغطي جزئيا السنة الموالية: يُرصد هذا الجزء جانبا.", en: "Share of the premiums that actually covers the year. A contract paid in October partly covers the following year: that share is set aside." },
+    formule: { fr: "Primes émises − variation des primes non acquises", ar: "الأقساط الصادرة − تغيّر الأقساط غير المكتسبة", en: "Written premiums − change in unearned premiums" },
   },
   {
-    id: "sinistre", terme: { fr: "Sinistre", ar: "الحادث" }, lies: ["sp", "provisions-techniques"],
+    id: "sinistre", terme: { fr: "Sinistre", ar: "الحادث", en: "Claim" }, lies: ["sp", "provisions-techniques"],
     def: { fr: "Événement couvert par le contrat (accident, incendie, maladie…) qui oblige l'assureur à indemniser. La « charge des sinistres » regroupe les sommes payées et celles mises en réserve pour les dossiers en cours.",
-      ar: "حدث يغطيه العقد (حادث، حريق، مرض…) يُلزم المؤمِّن بالتعويض. تجمع « كلفة الحوادث » المبالغ المدفوعة والمبالغ المرصودة للملفات الجارية." },
+      ar: "حدث يغطيه العقد (حادث، حريق، مرض…) يُلزم المؤمِّن بالتعويض. تجمع « كلفة الحوادث » المبالغ المدفوعة والمبالغ المرصودة للملفات الجارية.", en: "Event covered by the contract (accident, fire, illness…) that obliges the insurer to pay. “Claims incurred” covers both the amounts paid and those set aside for open files." },
   },
   {
-    id: "sp", terme: { fr: "Ratio sinistres à primes", ar: "نسبة الحوادث إلى الأقساط" }, sigle: "S/P", voir: "benchmark", lies: ["sinistre", "prime-acquise", "ratio-combine"],
+    id: "sp", terme: { fr: "Ratio sinistres à primes", ar: "نسبة الحوادث إلى الأقساط", en: "Loss ratio" }, sigle: "S/P", voir: "benchmark", lies: ["sinistre", "prime-acquise", "ratio-combine"],
     def: { fr: "Part des primes reversée aux assurés sous forme d'indemnisations. Plus il est bas, plus il reste de marge pour les frais et le bénéfice.",
-      ar: "نسبة الأقساط التي تعود للمؤمَّن لهم في شكل تعويضات. كلما انخفضت بقي هامش أكبر للمصاريف والربح." },
-    formule: { fr: "Charge des sinistres ÷ primes acquises", ar: "كلفة الحوادث ÷ الأقساط المكتسبة" },
+      ar: "نسبة الأقساط التي تعود للمؤمَّن لهم في شكل تعويضات. كلما انخفضت بقي هامش أكبر للمصاريف والربح.", en: "Share of premiums paid back to policyholders as claims. The lower it is, the more is left for expenses and profit." },
+    formule: { fr: "Charge des sinistres ÷ primes acquises", ar: "كلفة الحوادث ÷ الأقساط المكتسبة", en: "Claims incurred ÷ earned premiums" },
   },
   {
-    id: "ratio-combine", terme: { fr: "Ratio combiné", ar: "النسبة المجمعة" }, voir: "analysis", lies: ["sp", "frais-gestion"],
+    id: "ratio-combine", terme: { fr: "Ratio combiné", ar: "النسبة المجمعة", en: "Combined ratio" }, voir: "analysis", lies: ["sp", "frais-gestion"],
     def: { fr: "Sinistres et frais rapportés aux primes. Au-dessous de 100 %, assurer est rentable avant même les revenus des placements.",
-      ar: "الحوادث والمصاريف منسوبة إلى الأقساط. تحت 100 % يكون التأمين مربحا حتى قبل عائدات التوظيفات." },
-    formule: { fr: "(Sinistres + frais) ÷ primes acquises", ar: "(الحوادث + المصاريف) ÷ الأقساط المكتسبة" },
+      ar: "الحوادث والمصاريف منسوبة إلى الأقساط. تحت 100 % يكون التأمين مربحا حتى قبل عائدات التوظيفات.", en: "Claims and expenses compared with premiums. Below 100%, insuring is profitable even before investment income." },
+    formule: { fr: "(Sinistres + frais) ÷ primes acquises", ar: "(الحوادث + المصاريف) ÷ الأقساط المكتسبة", en: "(Claims + expenses) ÷ earned premiums" },
   },
   {
-    id: "frais-gestion", terme: { fr: "Frais de gestion", ar: "مصاريف التصرف" }, lies: ["ratio-combine"],
+    id: "frais-gestion", terme: { fr: "Frais de gestion", ar: "مصاريف التصرف", en: "Management expenses" }, lies: ["ratio-combine"],
     def: { fr: "Frais d'acquisition (commissions des intermédiaires, publicité) et d'administration (salaires, locaux, informatique).",
-      ar: "مصاريف الاكتساب (عمولات الوسطاء، الإشهار) ومصاريف الإدارة (أجور، مقرات، إعلامية)." },
+      ar: "مصاريف الاكتساب (عمولات الوسطاء، الإشهار) ومصاريف الإدارة (أجور، مقرات، إعلامية).", en: "Acquisition costs (commissions of intermediaries, advertising) and administration costs (salaries, premises, IT)." },
   },
   {
-    id: "provisions-techniques", terme: { fr: "Provisions techniques", ar: "المدخرات الفنية" }, voir: "analysis", lies: ["sinistre", "provision-mathematique", "placements"],
+    id: "provisions-techniques", terme: { fr: "Provisions techniques", ar: "المدخرات الفنية", en: "Technical provisions" }, voir: "analysis", lies: ["sinistre", "provision-mathematique", "placements"],
     def: { fr: "Argent mis en réserve pour payer ce qui est dû aux assurés : sinistres pas encore réglés, primes couvrant l'année suivante, épargne des contrats vie. C'est la plus grosse dette d'un assureur.",
-      ar: "أموال مرصودة لدفع ما هو مستحق للمؤمَّن لهم: حوادث لم تُسوَّ بعد، أقساط تغطي السنة الموالية، ادخار عقود الحياة. هي أكبر دين لدى شركة التأمين." },
+      ar: "أموال مرصودة لدفع ما هو مستحق للمؤمَّن لهم: حوادث لم تُسوَّ بعد، أقساط تغطي السنة الموالية، ادخار عقود الحياة. هي أكبر دين لدى شركة التأمين.", en: "Money set aside to pay what is owed to policyholders: claims not yet settled, premiums covering the following year, savings of life contracts. It is an insurer's largest debt." },
   },
   {
-    id: "provision-mathematique", terme: { fr: "Provision mathématique", ar: "المدخرات الحسابية" }, lies: ["assurance-vie", "provisions-techniques"],
+    id: "provision-mathematique", terme: { fr: "Provision mathématique", ar: "المدخرات الحسابية", en: "Mathematical provision" }, lies: ["assurance-vie", "provisions-techniques"],
     def: { fr: "En assurance vie, valeur de l'épargne et des engagements que l'assureur devra verser aux assurés ou à leurs bénéficiaires.",
-      ar: "في التأمين على الحياة، قيمة الادخار والالتزامات التي سيدفعها المؤمِّن للمؤمَّن لهم أو للمستفيدين." },
+      ar: "في التأمين على الحياة، قيمة الادخار والالتزامات التي سيدفعها المؤمِّن للمؤمَّن لهم أو للمستفيدين.", en: "In life insurance, value of the savings and commitments that the insurer will have to pay to policyholders or their beneficiaries." },
   },
   {
-    id: "placements", terme: { fr: "Placements", ar: "التوظيفات" }, voir: "analysis", lies: ["provisions-techniques", "rendement-placements"],
+    id: "placements", terme: { fr: "Placements", ar: "التوظيفات", en: "Investments" }, voir: "analysis", lies: ["provisions-techniques", "rendement-placements"],
     def: { fr: "Obligations, actions, immobilier et dépôts dans lesquels l'assureur investit l'argent des provisions en attendant de payer les sinistres.",
-      ar: "رقاع وأسهم وعقارات وودائع يستثمر فيها المؤمِّن أموال المدخرات في انتظار دفع الحوادث." },
+      ar: "رقاع وأسهم وعقارات وودائع يستثمر فيها المؤمِّن أموال المدخرات في انتظار دفع الحوادث.", en: "Bonds, shares, property and deposits in which the insurer invests the money of the provisions while waiting to pay claims." },
   },
   {
-    id: "rendement-placements", terme: { fr: "Rendement des placements", ar: "مردود التوظيفات" }, lies: ["placements"],
+    id: "rendement-placements", terme: { fr: "Rendement des placements", ar: "مردود التوظيفات", en: "Investment yield" }, lies: ["placements"],
     def: { fr: "Revenus des placements rapportés à leur montant : ce que rapporte l'argent mis de côté.",
-      ar: "عائدات التوظيفات منسوبة إلى قيمتها: ما تدره الأموال المرصودة." },
-    formule: { fr: "Produits des placements ÷ placements", ar: "عائدات التوظيفات ÷ التوظيفات" },
+      ar: "عائدات التوظيفات منسوبة إلى قيمتها: ما تدره الأموال المرصودة.", en: "Investment income compared with the amount invested: what the money set aside brings in." },
+    formule: { fr: "Produits des placements ÷ placements", ar: "عائدات التوظيفات ÷ التوظيفات", en: "Investment income ÷ investments" },
   },
   {
-    id: "resultat-technique", terme: { fr: "Résultat technique", ar: "النتيجة الفنية" }, voir: "benchmark", lies: ["ratio-combine", "reassurance"],
+    id: "resultat-technique", terme: { fr: "Résultat technique", ar: "النتيجة الفنية", en: "Technical result" }, voir: "benchmark", lies: ["ratio-combine", "reassurance"],
     def: { fr: "Bénéfice ou perte du métier d'assurer lui-même, branche par branche, après réassurance.",
-      ar: "ربح أو خسارة نشاط التأمين نفسه، فرعا بفرع، بعد إعادة التأمين." },
+      ar: "ربح أو خسارة نشاط التأمين نفسه، فرعا بفرع، بعد إعادة التأمين.", en: "Profit or loss of the insurance business itself, line by line, after reinsurance." },
   },
   {
-    id: "fonds-propres", terme: { fr: "Fonds propres", ar: "الأموال الذاتية" }, lies: ["roe", "marge-solvabilite"],
+    id: "fonds-propres", terme: { fr: "Fonds propres", ar: "الأموال الذاتية", en: "Equity" }, lies: ["roe", "marge-solvabilite"],
     def: { fr: "Argent apporté par les actionnaires et bénéfices laissés dans la société. Il sert de coussin si les sinistres dépassent les prévisions.",
-      ar: "أموال المساهمين والأرباح المتروكة في الشركة. تُستعمل كاحتياطي إذا تجاوزت الحوادث التوقعات." },
+      ar: "أموال المساهمين والأرباح المتروكة في الشركة. تُستعمل كاحتياطي إذا تجاوزت الحوادث التوقعات.", en: "Money brought in by the shareholders and profits left in the company. It is a cushion if claims exceed forecasts." },
   },
   {
-    id: "roe", terme: { fr: "Rentabilité des capitaux propres", ar: "مردودية الأموال الذاتية" }, sigle: "ROE", voir: "analysis", lies: ["fonds-propres"],
+    id: "roe", terme: { fr: "Rentabilité des capitaux propres", ar: "مردودية الأموال الذاتية", en: "Return on equity" }, sigle: "ROE", voir: "analysis", lies: ["fonds-propres"],
     def: { fr: "Bénéfice de l'année pour 100 dinars de fonds propres : ce que gagnent les actionnaires sur l'argent qu'ils ont laissé dans la société.",
-      ar: "ربح السنة عن كل 100 دينار من الأموال الذاتية: ما يربحه المساهمون على الأموال التي تركوها في الشركة." },
-    formule: { fr: "Résultat net ÷ fonds propres", ar: "النتيجة الصافية ÷ الأموال الذاتية" },
+      ar: "ربح السنة عن كل 100 دينار من الأموال الذاتية: ما يربحه المساهمون على الأموال التي تركوها في الشركة.", en: "Profit of the year for 100 dinars of equity: what shareholders earn on the money they have left in the company." },
+    formule: { fr: "Résultat net ÷ fonds propres", ar: "النتيجة الصافية ÷ الأموال الذاتية", en: "Net result ÷ equity" },
   },
   {
-    id: "reassurance", terme: { fr: "Réassurance", ar: "إعادة التأمين" }, lies: ["taux-cession", "resultat-technique"],
+    id: "reassurance", terme: { fr: "Réassurance", ar: "إعادة التأمين", en: "Reinsurance" }, lies: ["taux-cession", "resultat-technique"],
     def: { fr: "Assurance des assureurs : une compagnie cède une partie de ses risques (et des primes correspondantes) à un réassureur, comme Tunis Re.",
-      ar: "تأمين شركات التأمين: تُسند الشركة جزءا من أخطارها (والأقساط المقابلة) إلى معيد تأمين مثل التونسية لإعادة التأمين." },
+      ar: "تأمين شركات التأمين: تُسند الشركة جزءا من أخطارها (والأقساط المقابلة) إلى معيد تأمين مثل التونسية لإعادة التأمين.", en: "Insurance of insurers: a company cedes part of its risks (and the matching premiums) to a reinsurer, such as Tunis Re." },
   },
   {
-    id: "taux-cession", terme: { fr: "Taux de cession", ar: "نسبة الإسناد" }, voir: "benchmark", lies: ["reassurance"],
-    def: { fr: "Part des primes confiée aux réassureurs.", ar: "نسبة الأقساط المسندة إلى معيدي التأمين." },
-    formule: { fr: "Primes cédées ÷ primes acquises", ar: "الأقساط المسندة ÷ الأقساط المكتسبة" },
+    id: "taux-cession", terme: { fr: "Taux de cession", ar: "نسبة الإسناد", en: "Cession rate" }, voir: "benchmark", lies: ["reassurance"],
+    def: { fr: "Part des primes confiée aux réassureurs.", ar: "نسبة الأقساط المسندة إلى معيدي التأمين.", en: "Share of premiums passed on to reinsurers." },
+    formule: { fr: "Primes cédées ÷ primes acquises", ar: "الأقساط المسندة ÷ الأقساط المكتسبة", en: "Ceded premiums ÷ earned premiums" },
   },
   {
-    id: "marge-solvabilite", terme: { fr: "Marge de solvabilité", ar: "هامش الملاءة" }, voir: "benchmark", lies: ["fonds-propres"],
+    id: "marge-solvabilite", terme: { fr: "Marge de solvabilité", ar: "هامش الملاءة", en: "Solvency margin" }, voir: "benchmark", lies: ["fonds-propres"],
     def: { fr: "Fonds propres minimaux exigés par la réglementation selon le volume de primes et de sinistres. Le site en donne une estimation, formule affichée.",
-      ar: "الحد الأدنى من الأموال الذاتية الذي تفرضه التراتيب حسب حجم الأقساط والحوادث. يقدّم الموقع تقديرا مع عرض الصيغة." },
+      ar: "الحد الأدنى من الأموال الذاتية الذي تفرضه التراتيب حسب حجم الأقساط والحوادث. يقدّم الموقع تقديرا مع عرض الصيغة.", en: "Minimum equity required by the regulations according to the volume of premiums and claims. The site gives an estimate, with the formula shown." },
   },
   {
-    id: "assurance-vie", terme: { fr: "Assurance vie et capitalisation", ar: "التأمين على الحياة والرسملة" }, lies: ["provision-mathematique", "non-vie"],
+    id: "assurance-vie", terme: { fr: "Assurance vie et capitalisation", ar: "التأمين على الحياة والرسملة", en: "Life insurance and capitalisation" }, lies: ["provision-mathematique", "non-vie"],
     def: { fr: "Contrats d'épargne, de retraite ou de prévoyance liés à la durée de la vie humaine (décès, survie).",
-      ar: "عقود ادخار أو تقاعد أو حيطة مرتبطة بمدة حياة الإنسان (وفاة، بقاء على قيد الحياة)." },
+      ar: "عقود ادخار أو تقاعد أو حيطة مرتبطة بمدة حياة الإنسان (وفاة، بقاء على قيد الحياة).", en: "Savings, pension or protection contracts linked to the length of human life (death, survival)." },
   },
   {
-    id: "non-vie", terme: { fr: "Assurance non-vie", ar: "التأمين على غير الحياة" }, voir: "market", lies: ["assurance-vie"],
+    id: "non-vie", terme: { fr: "Assurance non-vie", ar: "التأمين على غير الحياة", en: "Non-life insurance" }, voir: "market", lies: ["assurance-vie"],
     def: { fr: "Toutes les autres branches : automobile, santé (groupe), incendie, transport, risques divers…",
-      ar: "كل الفروع الأخرى: السيارات، الصحة (المجموعة)، الحريق، النقل، الأخطار المختلفة…" },
+      ar: "كل الفروع الأخرى: السيارات، الصحة (المجموعة)، الحريق، النقل، الأخطار المختلفة…", en: "All the other lines: motor, health (group), fire, marine and transport, miscellaneous risks…" },
   },
   {
-    id: "takaful", terme: { fr: "Assurance takaful", ar: "التأمين التكافلي" }, lies: ["non-vie", "assurance-vie"],
+    id: "takaful", terme: { fr: "Assurance takaful", ar: "التأمين التكافلي", en: "Takaful insurance" }, lies: ["non-vie", "assurance-vie"],
     def: { fr: "Assurance conforme à la finance islamique : les adhérents versent des contributions dans un fonds commun (général ou familial) géré par la compagnie, qui est rémunérée pour cette gestion.",
-      ar: "تأمين مطابق للمالية الإسلامية: يدفع المشتركون مساهمات في صندوق مشترك (عام أو عائلي) تديره الشركة مقابل أجر." },
+      ar: "تأمين مطابق للمالية الإسلامية: يدفع المشتركون مساهمات في صندوق مشترك (عام أو عائلي) تديره الشركة مقابل أجر.", en: "Insurance that complies with Islamic finance: members pay contributions into a common fund (general or family) managed by the company, which is paid for managing it." },
   },
   {
-    id: "part-marche", terme: { fr: "Part de marché", ar: "حصة السوق" }, voir: "market", lies: ["prime-emise", "hhi"],
-    def: { fr: "Primes d'une compagnie rapportées au total des primes du secteur.", ar: "أقساط شركة منسوبة إلى مجموع أقساط القطاع." },
-    formule: { fr: "Primes de la compagnie ÷ primes du secteur", ar: "أقساط الشركة ÷ أقساط القطاع" },
+    id: "part-marche", terme: { fr: "Part de marché", ar: "حصة السوق", en: "Market share" }, voir: "market", lies: ["prime-emise", "hhi"],
+    def: { fr: "Primes d'une compagnie rapportées au total des primes du secteur.", ar: "أقساط شركة منسوبة إلى مجموع أقساط القطاع.", en: "Premiums of a company compared with the total premiums of the sector." },
+    formule: { fr: "Primes de la compagnie ÷ primes du secteur", ar: "أقساط الشركة ÷ أقساط القطاع", en: "Premiums of the company ÷ premiums of the sector" },
   },
   {
-    id: "hhi", terme: { fr: "Indice de Herfindahl-Hirschman", ar: "مؤشر هيرفندال-هيرشمان" }, sigle: "HHI", voir: "market", lies: ["part-marche"],
+    id: "hhi", terme: { fr: "Indice de Herfindahl-Hirschman", ar: "مؤشر هيرفندال-هيرشمان", en: "Herfindahl-Hirschman index" }, sigle: "HHI", voir: "market", lies: ["part-marche"],
     def: { fr: "Mesure de la concentration du marché : somme des carrés des parts de marché (en %). Moins de 1 500 : marché peu concentré.",
-      ar: "مقياس لتركّز السوق: مجموع مربعات حصص السوق (بالنسبة المائوية). أقل من 1500: سوق قليلة التركّز." },
-    formule: { fr: "Σ (part de marché en %)²", ar: "Σ (حصة السوق بالنسبة المائوية)²" },
+      ar: "مقياس لتركّز السوق: مجموع مربعات حصص السوق (بالنسبة المائوية). أقل من 1500: سوق قليلة التركّز.", en: "Measure of market concentration: sum of the squared market shares (in %). Below 1,500: market with low concentration." },
+    formule: { fr: "Σ (part de marché en %)²", ar: "Σ (حصة السوق بالنسبة المائوية)²", en: "Σ (market share in %)²" },
   },
   {
-    id: "penetration", terme: { fr: "Taux de pénétration", ar: "نسبة النفاذ" }, voir: "market", lies: ["densite"],
+    id: "penetration", terme: { fr: "Taux de pénétration", ar: "نسبة النفاذ", en: "Penetration rate" }, voir: "market", lies: ["densite"],
     def: { fr: "Poids de l'assurance dans l'économie : primes du secteur rapportées au produit intérieur brut (PIB).",
-      ar: "وزن التأمين في الاقتصاد: أقساط القطاع منسوبة إلى الناتج المحلي الإجمالي." },
-    formule: { fr: "Primes ÷ PIB", ar: "الأقساط ÷ الناتج المحلي الإجمالي" },
+      ar: "وزن التأمين في الاقتصاد: أقساط القطاع منسوبة إلى الناتج المحلي الإجمالي.", en: "Weight of insurance in the economy: premiums of the sector compared with gross domestic product (GDP)." },
+    formule: { fr: "Primes ÷ PIB", ar: "الأقساط ÷ الناتج المحلي الإجمالي", en: "Premiums ÷ GDP" },
   },
   {
-    id: "densite", terme: { fr: "Densité d'assurance", ar: "الكثافة التأمينية" }, voir: "market", lies: ["penetration"],
-    def: { fr: "Primes d'assurance par habitant, en dinars.", ar: "أقساط التأمين لكل ساكن، بالدينار." },
-    formule: { fr: "Primes ÷ population", ar: "الأقساط ÷ عدد السكان" },
+    id: "densite", terme: { fr: "Densité d'assurance", ar: "الكثافة التأمينية", en: "Insurance density" }, voir: "market", lies: ["penetration"],
+    def: { fr: "Primes d'assurance par habitant, en dinars.", ar: "أقساط التأمين لكل ساكن، بالدينار.", en: "Insurance premiums per inhabitant, in dinars." },
+    formule: { fr: "Primes ÷ population", ar: "الأقساط ÷ عدد السكان", en: "Premiums ÷ population" },
   },
   {
-    id: "intermediaire", terme: { fr: "Intermédiaire d'assurance", ar: "وسيط التأمين" }, voir: "agents",
+    id: "intermediaire", terme: { fr: "Intermédiaire d'assurance", ar: "وسيط التأمين", en: "Insurance intermediary" }, voir: "agents",
     def: { fr: "Agent général (représente une compagnie) ou courtier (représente le client et compare plusieurs compagnies). Leur rémunération est une commission.",
-      ar: "وكيل عام (يمثل شركة) أو سمسار (يمثل الحريف ويقارن بين عدة شركات). أجرهم عمولة." },
+      ar: "وكيل عام (يمثل شركة) أو سمسار (يمثل الحريف ويقارن بين عدة شركات). أجرهم عمولة.", en: "Agent (represents one company) or broker (represents the customer and compares several companies). They are paid by commission." },
   },
   {
-    id: "etats-financiers", terme: { fr: "États financiers", ar: "القوائم المالية" }, voir: "news", lies: ["exercice"],
+    id: "etats-financiers", terme: { fr: "États financiers", ar: "القوائم المالية", en: "Financial statements" }, voir: "news", lies: ["exercice"],
     def: { fr: "Bilan, état de résultat, comptes techniques et notes publiés chaque année ; ceux des sociétés faisant appel public à l'épargne sont publiés par le CMF.",
-      ar: "الموازنة وقائمة النتائج والحسابات الفنية والإيضاحات المنشورة سنويا؛ تنشر هيئة السوق المالية قوائم الشركات التي تلجأ إلى المساهمة العامة." },
+      ar: "الموازنة وقائمة النتائج والحسابات الفنية والإيضاحات المنشورة سنويا؛ تنشر هيئة السوق المالية قوائم الشركات التي تلجأ إلى المساهمة العامة.", en: "Balance sheet, income statement, technical accounts and notes published every year; those of companies making public offerings are published by the CMF." },
   },
   {
-    id: "exercice", terme: { fr: "Exercice", ar: "السنة المالية" }, lies: ["etats-financiers"],
+    id: "exercice", terme: { fr: "Exercice", ar: "السنة المالية", en: "Financial year" }, lies: ["etats-financiers"],
     def: { fr: "Période comptable d'un an, du 1er janvier au 31 décembre pour les assureurs tunisiens.",
-      ar: "فترة محاسبية مدتها سنة، من غرة جانفي إلى 31 ديسمبر بالنسبة لشركات التأمين التونسية." },
+      ar: "فترة محاسبية مدتها سنة، من غرة جانفي إلى 31 ديسمبر بالنسبة لشركات التأمين التونسية.", en: "Accounting period of one year, from 1 January to 31 December for Tunisian insurers." },
   },
   {
-    id: "cga", terme: { fr: "Comité général des assurances", ar: "الهيئة العامة للتأمين" }, sigle: "CGA", voir: "regulation",
+    id: "cga", terme: { fr: "Comité général des assurances", ar: "الهيئة العامة للتأمين", en: "General Insurance Committee" }, sigle: "CGA", voir: "regulation",
     def: { fr: "Autorité de contrôle du secteur : agréments, contrôle de la solvabilité, rapport annuel sur le marché.",
-      ar: "سلطة رقابة القطاع: المصادقات، مراقبة الملاءة، التقرير السنوي حول السوق." },
+      ar: "سلطة رقابة القطاع: المصادقات، مراقبة الملاءة، التقرير السنوي حول السوق.", en: "Supervisory authority of the sector: licences, solvency supervision, annual report on the market." },
   },
   {
-    id: "ftusa", terme: { fr: "Fédération tunisienne des sociétés d'assurances", ar: "الجامعة التونسية لشركات التأمين" }, sigle: "FTUSA", voir: "sources",
+    id: "ftusa", terme: { fr: "Fédération tunisienne des sociétés d'assurances", ar: "الجامعة التونسية لشركات التأمين", en: "Tunisian Federation of Insurance Companies" }, sigle: "FTUSA", voir: "sources",
     def: { fr: "Association professionnelle des assureurs ; son rapport annuel donne les primes et les sinistres de chaque compagnie.",
-      ar: "الهيكل المهني لشركات التأمين؛ يقدّم تقريرها السنوي أقساط وحوادث كل شركة." },
+      ar: "الهيكل المهني لشركات التأمين؛ يقدّم تقريرها السنوي أقساط وحوادث كل شركة.", en: "Professional association of insurers; its annual report gives the premiums and claims of each company." },
   },
   {
-    id: "cmf", terme: { fr: "Conseil du marché financier", ar: "هيئة السوق المالية" }, sigle: "CMF", voir: "sources",
+    id: "cmf", terme: { fr: "Conseil du marché financier", ar: "هيئة السوق المالية", en: "Financial Market Council" }, sigle: "CMF", voir: "sources",
     def: { fr: "Autorité de la Bourse ; elle publie les états financiers et les indicateurs trimestriels des sociétés cotées ou faisant appel public à l'épargne.",
-      ar: "سلطة البورصة؛ تنشر القوائم المالية والمؤشرات الثلاثية للشركات المدرجة أو التي تلجأ إلى المساهمة العامة." },
+      ar: "سلطة البورصة؛ تنشر القوائم المالية والمؤشرات الثلاثية للشركات المدرجة أو التي تلجأ إلى المساهمة العامة.", en: "Authority of the stock exchange; it publishes the financial statements and quarterly indicators of companies that are listed or make public offerings." },
   },
 ];
 
@@ -183,7 +184,7 @@ export function plier(s: string): string {
 
 /** Termes dont le nom, le sigle ou la définition (dans la langue de la page) contiennent tous les mots cherchés ;
  *  ceux dont le nom correspond passent d'abord. Le tri suit l'ordre alphabétique de la langue. */
-export function chercher(termes: Terme[], q: string, locale: "fr" | "ar"): Terme[] {
+export function chercher(termes: Terme[], q: string, locale: Locale): Terme[] {
   const mots = plier(q).split(/\s+/).filter(Boolean);
   const nom = (t: Terme) => plier(`${t.terme[locale]} ${t.sigle ?? ""}`);
   const trie = [...termes].sort((a, b) => a.terme[locale].localeCompare(b.terme[locale], locale));

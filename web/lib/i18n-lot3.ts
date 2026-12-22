@@ -1,5 +1,5 @@
 // Textes FR/AR du lot 3 : traduction automatique, recherche vocale et lecture audio, résumés automatiques.
-import type { Locale, SiteLocale } from "./format";
+import type { SiteLocale } from "./format";
 
 const fr = {
   mt: {
@@ -7,7 +7,7 @@ const fr = {
     banner: "Traduction automatique : le site n'a le texte intégral de ce document qu'en {src} (une version officielle dans l'autre langue peut exister en PDF, voir plus haut). Cette version a été produite par un modèle libre ({model}) et peut contenir des erreurs ; seul le texte officiel fait foi. Les nombres sont recopiés à l'identique du texte officiel.",
     kept: "{n} passage(s) sur {t} n'ont pas pu être traduits sans risque d'erreur sur les nombres : ils restent dans la langue d'origine, entre ⟦ ⟧.",
     official: "Lire le texte officiel",
-    langs: { fr: "français", ar: "arabe" },
+    langs: { fr: "français", ar: "arabe", en: "anglais" },
   },
   voice: {
     dictate: "Dicter",
@@ -50,7 +50,7 @@ const ar: typeof fr = {
     banner: "ترجمة آلية: لا يتوفّر في الموقع النص الكامل لهذه الوثيقة إلا باللغة {src} (قد توجد نسخة رسمية باللغة الأخرى في ملف PDF، انظر أعلاه). أُنتجت هذه النسخة بنموذج مفتوح ({model}) وقد تتضمن أخطاء؛ ولا يُعتدّ إلا بالنص الرسمي. الأرقام منقولة كما هي من النص الرسمي.",
     kept: "تعذّرت ترجمة {n} مقطع(ا) من أصل {t} دون خطر الخطأ في الأرقام: بقيت بلغتها الأصلية بين ⟦ ⟧.",
     official: "قراءة النص الرسمي",
-    langs: { fr: "الفرنسية", ar: "العربية" },
+    langs: { fr: "الفرنسية", ar: "العربية", en: "الإنجليزية" },
   },
   voice: {
     dictate: "إملاء صوتي",
@@ -87,10 +87,31 @@ const ar: typeof fr = {
   },
 };
 
-/** Dictée et lecture audio : seules sections présentes aussi en anglais (recherche rapide). */
-type SiteLot3 = Pick<typeof fr, "voice" | "listen"> & { mt: Pick<(typeof fr)["mt"], "langs"> };
-const en: SiteLot3 = {
-  mt: { langs: { fr: "French", ar: "Arabic" } },
+const en: typeof fr = {
+  mt: {
+    badge: "machine translation",
+    banner: "Machine translation: the site only has the full text of this document in {src} (an official version in the other language may exist as a PDF, see above). This version was produced by a free model ({model}) and may contain errors; only the official text is authentic. Numbers are copied exactly from the official text.",
+    kept: "{n} passage(s) out of {t} could not be translated without risk of error on the numbers: they stay in the original language, between ⟦ ⟧.",
+    official: "Read the official text",
+    langs: { fr: "French", ar: "Arabic", en: "English" },
+  },
+  sum: {
+    title: "Summary by meaning",
+    hint: "Sentences copied word for word from the document, in its language, chosen by a small free model ({model}): those that best sum up the whole (for the reports, the activity of the sector). Nothing is reworded; PDF extraction may cut or mix sentences.",
+    page: "p. {p}",
+    toneTitle: "Tone of the annual reports",
+    toneHint: "Each readable sentence is classed as positive, neutral or negative by a free model ({model}); the index runs from −100 (all negative) to +100 (all positive). Automatic, indicative and unofficial estimate: a factual report stays close to 0.",
+    tone: "Tone: {i}",
+    toneClass: { pos: "rather positive", neu: "neutral", neg: "rather negative" },
+    toneCounts: "{n} sentences: {p} positive, {g} negative",
+    examplesPos: "Most positive sentences",
+    examplesNeg: "Most negative sentences",
+    regTitle: "Automatic summary",
+    regHint: "Four sentences copied from the text, chosen by a free model ({model}) because they best sum it up. This is not an official summary: read the text.",
+    goTo: "go to the passage",
+    series: { cga: "CGA reports", ftusa: "FTUSA reports" },
+    year: "Year", index: "Index",
+  },
   voice: {
     dictate: "Dictate",
     stop: "Stop dictation",
@@ -109,8 +130,6 @@ const en: SiteLot3 = {
   },
 };
 
-export function getLot3Dict(locale: Locale): typeof fr;
-export function getLot3Dict(locale: SiteLocale): SiteLot3;
-export function getLot3Dict(locale: SiteLocale): SiteLot3 {
+export function getLot3Dict(locale: SiteLocale): typeof fr {
   return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

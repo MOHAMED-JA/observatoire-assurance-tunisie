@@ -1,5 +1,5 @@
 // Textes des rubriques Nouveautés, Tableaux de bord, Assistant et recherche dans les rapports (FR / AR).
-import type { Locale, SiteLocale } from "./format";
+import type { SiteLocale } from "./format";
 import { en } from "./i18n-plus-en";
 
 const fr = {
@@ -352,7 +352,7 @@ const fr = {
   pwa: { install: "Installer l'application", offline: "Hors connexion : pages déjà consultées affichées depuis la mémoire de l'appareil." },
 };
 
-type PlusDict = typeof fr;
+export type PlusDict = typeof fr;
 
 const ar: PlusDict = {
   updates: {
@@ -704,12 +704,7 @@ const ar: PlusDict = {
   pwa: { install: "تثبيت التطبيق", offline: "دون اتصال: تُعرض الصفحات التي سبق فتحها من ذاكرة الجهاز." },
 };
 
-/** Sections utilisées par les pages qui existent aussi en anglais. */
-export type SitePlusDict = Pick<PlusDict, "branches" | "sector" | "profiles" | "openData"> & { alerts: Pick<PlusDict["alerts"], "companyCta" | "companyCtaHint"> };
-
-export function getPlusDict(locale: Locale): PlusDict;
-export function getPlusDict(locale: SiteLocale): SitePlusDict;
-export function getPlusDict(locale: SiteLocale): SitePlusDict {
+export function getPlusDict(locale: SiteLocale): PlusDict {
   return locale === "en" ? en : locale === "ar" ? ar : fr;
 }
 

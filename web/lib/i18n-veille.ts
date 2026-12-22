@@ -1,5 +1,5 @@
 // Textes de la page « Veille » : onglets et publications du CMF (états financiers, indicateurs trimestriels), FR et AR.
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 
 const fr = {
   tabsLabel: "Rubriques de la veille",
@@ -147,6 +147,61 @@ const ar: VeilleDict = {
   source: "المصدر: هيئة السوق المالية (cmf.tn). المبالغ بملايين الدنانير، مقرّبة؛ قد تختلف قليلًا عن الوثيقة بسبب التقريب.",
 };
 
-export function getVeilleDict(locale: Locale): VeilleDict {
-  return locale === "ar" ? ar : fr;
+const en: VeilleDict = {
+  tabsLabel: "Sections of the news page",
+  tabs: { rapports: "Annual reports", etats: "Financial statements", indicateurs: "Quarterly indicators", recherche: "Search the reports" },
+  hints: {
+    rapports: "Annual reports on the sector published by the General Insurance Committee (CGA) and the Tunisian Federation of Insurance Companies (FTUSA). The companies' financial statements and annual reports are under the “Financial statements” tab.",
+    etats: "Financial statements of the insurance companies: those filed with the Financial Market Council (CMF), annual at 31/12 and interim at 30/06, with the key figures read in each document (a half-year is compared with the same half of the previous year); and the companies' annual reports (management report and accounts) published by the CMF or on their website.",
+    indicateurs: "Activity indicators published every quarter by the insurance companies that raise public savings, filed with the Financial Market Council (CMF), with the key figures read in each document.",
+    recherche: "Full text of the annual reports of the CGA and the FTUSA, with an automatic summary of each report (sentences taken word for word, in French). The search runs in your browser; each passage links to its page in the PDF.",
+  },
+  efViews: { label: "Origin of the documents", cmf: "Filed with the CMF (key figures)", societes: "Companies' annual reports" },
+  company: "Company",
+  allCompanies: "All companies",
+  year: "Year",
+  allYears: "All years",
+  quarter: "Quarter",
+  allQuarters: "All quarters",
+  nature: "Type of statements",
+  natureAll: "All",
+  natureAnnual: "Annual",
+  natureInterim: "Interim",
+  reading: "Reading",
+  readingAll: "All",
+  readingRead: "Figures read",
+  readingUnread: "Not read",
+  reset: "Reset",
+  count: "{n} documents",
+  noMatch: "No document matches these filters.",
+  more: "Show {n} more documents",
+  efTitle: "Financial statements {annee}",
+  efNoYear: "Financial statements (year not stated)",
+  efInterimTitle: "Interim financial statements at {periode}/{annee}",
+  efInterimNoYear: "Interim financial statements at {periode}",
+  trimTitle: "Activity indicators — Q{t} {annee}",
+  published: "Filed on {date}",
+  noDate: "filing date not stated",
+  status: { lu: "Figures read", partiel: "Partly read", non_lu: "Figures not read", non_repris: "Figures not used" },
+  statusHint: {
+    lu: "The figures below were read in this document.",
+    partiel: "Part of the document could not be read or did not pass the checks: only the figures read are shown.",
+    non_lu: "Document scanned, in Arabic, with a non-standard layout, or whose figures did not pass the checks: open the CMF PDF.",
+    non_repris: "Interim statements closed on a date other than 30 June: figures not used. Open the CMF PDF.",
+  },
+  ef: { primes_emises: "Written premiums", resultat_technique: "Technical result", resultat_net: "Net result", fonds_propres: "Shareholders' equity", total_bilan: "Total assets" },
+  trim: { primes_emises: "Written premiums", primes_cedees: "Ceded premiums", sinistres_regles: "Claims paid", charges_sinistres: "Claims incurred", produits_placements: "Investment income" },
+  cumul: "Total from 1 January to {fin} {annee}",
+  semester: "First half: from 1 January to {fin} {annee} (balance sheet at {fin})",
+  semesterEnd: { "30/06": "30 June" },
+  vsPrevSemester: "{pct} compared with the first half of {annee}",
+  quarterEnd: { 1: "31 March", 2: "30 June", 3: "30 September", 4: "31 December" },
+  unit: "m TND",
+  unitLong: "million dinars",
+  openPdf: "Open the PDF on the CMF website",
+  source: "Source: Financial Market Council (cmf.tn). Amounts in million dinars, rounded; they may differ slightly from the document because of rounding.",
+};
+
+export function getVeilleDict(locale: SiteLocale): VeilleDict {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

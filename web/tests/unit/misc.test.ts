@@ -22,7 +22,8 @@ describe("i18n", () => {
   });
   it("isLocale", () => {
     expect(isLocale("fr")).toBe(true);
-    expect(isLocale("en")).toBe(false);
+    expect(isLocale("en")).toBe(true);
+    expect(isLocale("de")).toBe(false);
   });
 });
 

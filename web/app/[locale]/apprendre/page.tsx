@@ -5,11 +5,12 @@ import { PageTitle } from "@/components/page-title";
 import { GLOSSAIRE, poolExercices } from "@/lib/apprendre";
 import { companyName } from "@/lib/company-name";
 import { getAnalysis, getBenchmark, getCompanies, getMarket } from "@/lib/data";
-import { numberFormat, toNumber, type Locale } from "@/lib/format";
+import { pctSign, numberFormat, toNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getApprendreDict, remplir } from "@/lib/i18n-apprendre";
 import { PATHS } from "@/lib/nav";
 import type { SectorValue } from "@/lib/types";
+import { unitLabel } from "@/lib/data-labels";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -23,7 +24,7 @@ function exemples(locale: Locale): Record<string, Exemple> {
   const t = getApprendreDict(locale);
   const nav = getDict(locale).nav;
   const nf = (v: number, d: number) => numberFormat(locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
-  const pct = (v: number, d = 1) => `${nf(v, d)} %`;
+  const pct = (v: number, d = 1) => `${nf(v, d)}${pctSign(locale)}`;
   const out: Record<string, Exemple> = {};
   const noms = new Map(getCompanies().map((c) => [c.id, companyName(c.nom)]));
 
@@ -32,7 +33,7 @@ function exemples(locale: Locale): Record<string, Exemple> {
   if (parts) {
     const src = { url: parts.url, page: parts.page };
     const total = toNumber(parts.total_dt);
-    if (total) out["prime-emise"] = { texte: remplir(t.ex["prime-emise"], { a: parts.annee, v: `${nf(total / 1e6, 1)} ${locale === "ar" ? "م.د" : "MDT"}` }), src };
+    if (total) out["prime-emise"] = { texte: remplir(t.ex["prime-emise"], { a: parts.annee, v: `${nf(total / 1e6, 1)} ${unitLabel("MDT", locale)}` }), src };
     const lead = [...parts.societes].sort((a, b) => a.rang - b.rang)[0];
     const lp = toNumber(lead?.part_pct);
     if (lead && lp !== null) {
@@ -43,7 +44,7 @@ function exemples(locale: Locale): Record<string, Exemple> {
   }
   const pen = last(s?.penetration ?? []), dens = last(s?.primes_par_habitant ?? []);
   if (pen && toNumber(pen.valeur) !== null) out.penetration = { texte: remplir(t.ex.penetration, { a: pen.annee, v: pct(toNumber(pen.valeur)!, 2) }), src: { url: pen.url, page: pen.page } };
-  if (dens && toNumber(dens.valeur) !== null) out.densite = { texte: remplir(t.ex.densite, { a: dens.annee, v: `${nf(toNumber(dens.valeur)!, 1)} ${locale === "ar" ? "د" : "DT"}` }), src: { url: dens.url, page: dens.page } };
+  if (dens && toNumber(dens.valeur) !== null) out.densite = { texte: remplir(t.ex.densite, { a: dens.annee, v: `${nf(toNumber(dens.valeur)!, 1)} ${unitLabel("DT", locale)}` }), src: { url: dens.url, page: dens.page } };
 
   // Agrégats du secteur calculés sur les états financiers publiés (page Analyse financière).
   const m = [...getAnalysis().marche].sort((a, b) => b.annee - a.annee)[0];

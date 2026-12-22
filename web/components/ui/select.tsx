@@ -19,7 +19,7 @@ export function Select({ className, label, id, children, ...props }:
 
 /** Groupe de boutons à choix unique (segmented control). */
 export function Segmented<T extends string>({ label, value, options, onChange }: {
-  label: string; value: T; options: { value: T; label: string }[]; onChange: (v: T) => void;
+  label: string; value: T; options: { value: T; label: string; lang?: string }[]; onChange: (v: T) => void;
 }) {
   const { track, pill, ready } = useSlidingPill(value);
   return (
@@ -28,7 +28,7 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
       <div ref={track} className="relative inline-flex flex-wrap rounded-xl border border-line bg-surface-2 p-1">
         {pill}
         {options.map((o) => (
-          <button key={o.value} type="button" role="radio" aria-checked={value === o.value} onClick={() => onChange(o.value)} data-active={value === o.value}
+          <button key={o.value} type="button" role="radio" aria-checked={value === o.value} onClick={() => onChange(o.value)} data-active={value === o.value} lang={o.lang}
             className={cn("h-8 rounded-[9px] px-3 text-sm", segmentClass(value === o.value, ready))}>
             {o.label}
           </button>

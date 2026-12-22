@@ -14,6 +14,7 @@ import { fill } from "@/lib/i18n-plus";
 import { getLot2Dict } from "@/lib/i18n-lot2";
 import { MARKET_ID, SECTOR_ID, type LongData } from "@/lib/long-data";
 import { oneOf, useUrlState } from "@/lib/url-state";
+import { measureLabel, unitLabel } from "@/lib/data-labels";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const MAX_SERIES = 8;
@@ -70,8 +71,8 @@ export function ChartBuilder({ locale, embed = false }: { locale: Locale; embed?
   if (!data || !measure) return <p className="text-sm text-ink-2">{t.loading}</p>;
 
   const families = [...new Set(measures.map((m) => m.famille))];
-  const label = (m: { fr: string; ar: string }) => (locale === "ar" ? m.ar : m.fr);
-  const unit = measure.unite;
+  const label = (m: { code: string; fr: string; ar: string }) => measureLabel(m, locale);
+  const unit = locale === "en" ? unitLabel(measure.unite, locale) : measure.unite;
   const digits = unit === "%" || unit === "x" ? 2 : 1;
   const toggle = (id: string) => {
     const cur = chosen;

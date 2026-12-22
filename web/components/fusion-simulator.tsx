@@ -12,7 +12,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { pageUrl } from "@/lib/analysis";
 import { label, type Benchmark } from "@/lib/benchmark";
 import { duelSources } from "@/lib/duel";
-import { fmtNumber, pctSign, unitM, type SiteLocale } from "@/lib/format";
+import { colon, fmtNumber, pctSign, unitM, type SiteLocale } from "@/lib/format";
 import { FUSION_BRANCHES, FUSION_RATIOS, fusionAmounts, fusionMarket, fusionRows, hhiLevel, type FusionRow } from "@/lib/fusion";
 import { getDict } from "@/lib/i18n";
 import { getDuelDict } from "@/lib/i18n-duel";
@@ -55,9 +55,9 @@ export function FusionSimulator({ locale, data: bm, parts, names }: { locale: Si
           <p className="font-display text-lg font-semibold" aria-live="polite" data-testid="fusion-summary">{fill(t.summary, { a: a.nom, b: b.nom, p: pct(m.ensemble.part), y: year, r: m.ensemble.rang, n: m.n })}</p>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 [&>*]:min-w-0">
             {tile(t.share, pct(m.ensemble.part), `${pct(m.a.part)} + ${pct(m.b.part)}`, "share")}
-            {tile(t.rank, fill(t.rankOf, { r: m.ensemble.rang, n: m.n }), `${t.before} : ${m.a.rang} · ${m.b.rang}`, "rank")}
-            {tile(t.hhi, n(m.hhi.apres, 0), `${t.before} : ${n(m.hhi.avant, 0)} (+${n(m.hhi.delta, 0)})`, "hhi")}
-            {tile(t.top3, pct(m.top3.apres, 1), `${t.before} : ${pct(m.top3.avant, 1)}`, "top3")}
+            {tile(t.rank, fill(t.rankOf, { r: m.ensemble.rang, n: m.n }), `${t.before}${colon(locale)} ${m.a.rang} · ${m.b.rang}`, "rank")}
+            {tile(t.hhi, n(m.hhi.apres, 0), `${t.before}${colon(locale)} ${n(m.hhi.avant, 0)} (+${n(m.hhi.delta, 0)})`, "hhi")}
+            {tile(t.top3, pct(m.top3.apres, 1), `${t.before}${colon(locale)} ${pct(m.top3.avant, 1)}`, "top3")}
           </div>
           <p className="text-sm">{fill(t.hhiText, { x: n(m.hhi.avant, 0), z: n(m.hhi.apres, 0), d: n(m.hhi.delta, 0), l: t.levels[hhiLevel(m.hhi.apres)] })} <span className="text-ink-2">{t.hhiHelp}</span></p>
           <Card>
@@ -101,7 +101,7 @@ export function FusionSimulator({ locale, data: bm, parts, names }: { locale: Si
       </div>
       <p className="flex flex-wrap items-center gap-3 text-sm"><Badge variant="calc">{d.calculated}</Badge>
         <Link href={`${localeHref(locale, PATHS.duel)}?a=${a.id}&b=${b.id}&y=${year}`} className="inline-flex items-center gap-1.5 text-accent hover:underline"><Swords size={15} aria-hidden />{t.duel}</Link></p>
-      <DuelSources items={duelSources(bm, [a, b], [...ratios, ...branches].map((r) => r.ind), year)} t={dict} />
+      <DuelSources locale={locale} items={duelSources(bm, [a, b], [...ratios, ...branches].map((r) => r.ind), year)} t={dict} />
     </div>
   );
 }

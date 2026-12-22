@@ -23,9 +23,10 @@ describe("salle de contrôle", () => {
     ], revisions: [] } as Changes;
     const news = [{ titre: "Rapport 2025", source_id: "ftusa", url: "u3", date: "2026-12-10", categorie: "", langue: "fr", date_collecte: "", company_id: null },
       { titre: "doublon", source_id: "cmf", url: "u1", date: "2026-10-21", categorie: "", langue: "fr", date_collecte: "", company_id: null }] as NewsItem[];
-    const ticks = tickerItems(changes, news, { 1: "Alpha" }, { fr: { indicateurs: "Indicateurs" }, ar: {} });
+    const ticks = tickerItems(changes, news, { 1: "Alpha" }, { fr: { indicateurs: "Indicateurs" }, ar: {}, en: { indicateurs: "Indicators" } });
     expect(ticks.map((x) => x.url)).toEqual(["u3", "u1", "u2"]);
     expect(ticks[1]!.text.fr).toBe("Alpha · Indicateurs T3 2026");
+    expect(ticks[1]!.text.en).toBe("Alpha · Indicators Q3 2026");
   });
   it("compte les révisions récentes et l'âge de la collecte", () => {
     const rev = (company_id: number, date: string) => ({ indicateur: "x", libelle_fr: "", libelle_ar: "", unite: "", company_id, periode: "", ancienne_valeur: "1", nouvelle_valeur: "2", document_initial: null, document: null, date, source_id: "cmf" });

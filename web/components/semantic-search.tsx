@@ -6,7 +6,7 @@ import { ArrowUpRight, Brain, Search } from "lucide-react";
 import { Card } from "./ui/card";
 import { Select } from "./ui/select";
 import { pageUrl } from "./report-search";
-import type { Locale } from "@/lib/format";
+import { fmtNumber, type Locale } from "@/lib/format";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { PATHS } from "@/lib/nav";
 import { blockAnchor } from "@/lib/reglementation";
@@ -16,6 +16,7 @@ import {
   type SemHit, type SemIndex,
 } from "@/lib/semantic";
 import type { RegBlock } from "@/lib/types";
+import { textLang } from "@/lib/data-labels";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -50,7 +51,7 @@ export function SemanticSearch({ locale, regTitles, reports }: {
         fetch(`${BASE}/semantique/index.json`).then((r) => { if (!r.ok) throw new Error("index"); return r.json() as Promise<SemIndex>; }),
         fetch(`${BASE}/semantique/vectors.bin`).then((r) => { if (!r.ok) throw new Error("vectors"); return r.arrayBuffer(); }),
       ]);
-      setProgress(fill(t.loadingIndex, { n: index.nb.toLocaleString(locale === "ar" ? "ar-TN" : "fr-FR") }));
+      setProgress(fill(t.loadingIndex, { n: fmtNumber(index.nb, locale, 0) ?? "" }));
       env.allowLocalModels = false;
       const files = new Map<string, [number, number]>();
       const extractor = await pipeline("feature-extraction", SEMANTIC_MODEL, {
@@ -68,7 +69,7 @@ export function SemanticSearch({ locale, regTitles, reports }: {
         return out.data as Float32Array;
       };
       loaded.current = { embed, index, vectors: new SemVectors(buf, index.dim) };
-      setProgress(fill(t.ready, { n: index.nb.toLocaleString(locale === "ar" ? "ar-TN" : "fr-FR") }));
+      setProgress(fill(t.ready, { n: fmtNumber(index.nb, locale, 0) ?? "" }));
       setState("ready");
     } catch (err) {
       console.error(err);
@@ -167,12 +168,12 @@ export function SemanticSearch({ locale, regTitles, reports }: {
                 <Card className="space-y-2">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                     <span className="font-medium">
-                      <span className="text-ink-2">{r.passage[0] === "r" ? t.regText : t.report} · </span>{r.titre}
+                      <span className="text-ink-2">{r.passage[0] === "r" ? t.regText : t.report} · </span><span lang={textLang(r.titre)}>{r.titre}</span>
                       {r.passage[0] === "p" && <span className="text-ink-2"> · {fill(t.page, { p: r.unit + 1 })}</span>}
                     </span>
                     <span className="tabular text-xs text-ink-2">{fill(t.closeness, { p: closeness(r.score) })}</span>
                   </div>
-                  <p className="text-sm leading-relaxed" dir="auto">{r.extrait}</p>
+                  <p className="text-sm leading-relaxed" dir="auto" lang={textLang(r.extrait)}>{r.extrait}</p>
                   {r.external ? (
                     <a href={r.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-accent hover:underline">
                       {t.open}<ArrowUpRight size={14} aria-hidden />

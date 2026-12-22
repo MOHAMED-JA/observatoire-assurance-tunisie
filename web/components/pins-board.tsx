@@ -7,7 +7,7 @@ import { CompanyLogo } from "./company-logo";
 import { usePins } from "./pin-button";
 import { Button } from "./ui/button";
 import { fmtRatio } from "@/lib/analysis";
-import { fmtDate, fmtNumber, type Locale } from "@/lib/format";
+import { pctSign, fmtDate, fmtNumber, type Locale } from "@/lib/format";
 import { getPinsDict, type PinsDict } from "@/lib/i18n-pins";
 import { fill } from "@/lib/i18n-plus";
 import type { CompanySummary, ExportContext } from "@/lib/selection-export";
@@ -65,7 +65,7 @@ export function PinsBoard({ locale, companies, context }: { locale: Locale; comp
   const viewPins = pins.filter((p): p is Extract<Pin, { kind: "view" }> => p.kind === "view");
   const free = companies.filter((c) => !companyPins.some((p) => p.id === c.id)).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
   const na = d.na;
-  const pct = (v: number | null, digits = 1) => (v === null ? na : `${v > 0 ? "+" : v < 0 ? "−" : ""}${fmtNumber(Math.abs(v * 100), locale, digits)} %`);
+  const pct = (v: number | null, digits = 1) => (v === null ? na : `${v > 0 ? "+" : v < 0 ? "−" : ""}${fmtNumber(Math.abs(v * 100), locale, digits)}${pctSign(locale)}`);
 
   const exportPins = () => {
     const blob = new Blob([JSON.stringify({ format: "oat-pins", version: 1, exporte_le: new Date().toISOString(), pins }, null, 2)], { type: "application/json" });
@@ -140,7 +140,7 @@ export function PinsBoard({ locale, companies, context }: { locale: Locale; comp
                     <div><dt className="text-[11px] text-ink-2">{fill(d.primes, { y: c.annee ?? "" })}</dt>
                       <dd className="font-semibold tabular">{c.primes === null ? na : `${fmtNumber(c.primes, locale, 1)} MDT`}</dd></div>
                     <div><dt className="text-[11px] text-ink-2">{fill(d.share, { y: c.annee ?? "" })}</dt>
-                      <dd className="font-semibold tabular">{c.part === null ? na : `${fmtNumber(c.part, locale, 2)} %`}</dd></div>
+                      <dd className="font-semibold tabular">{c.part === null ? na : `${fmtNumber(c.part, locale, 2)}${pctSign(locale)}`}</dd></div>
                     <div><dt className="text-[11px] text-ink-2">{fill(d.rank, { y: c.annee ?? "" })}</dt>
                       <dd className="font-semibold tabular">{c.rang === null ? na : `${c.rang} / ${c.n}`}</dd></div>
                     <div><dt className="text-[11px] text-ink-2">{d.growth}</dt>

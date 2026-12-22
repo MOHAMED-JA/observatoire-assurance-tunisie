@@ -1,5 +1,5 @@
 // Textes FR/AR du tableau de bord personnel (épingles gardées sur l'appareil).
-import type { Locale, SiteLocale } from "./format";
+import type { SiteLocale } from "./format";
 
 const fr = {
   title: "Mon tableau de bord",
@@ -87,19 +87,48 @@ const ar: PinsDict = {
   na: "غير متوفر",
 };
 
-/** Boutons « Épingler », présents aussi sur les pages en anglais (le tableau de bord lui-même est en français et en arabe). */
-export type PinButtonsDict = Pick<PinsDict, "pinView" | "pinnedView" | "pinCompany" | "pinnedCompany" | "full" | "storageOff">;
-const en: PinButtonsDict = {
+const en: PinsDict = {
+  title: "My dashboard",
+  intro: "Your favourite companies and views on one page. Pin a company from its page, or any view of the site (with its filters) with the “Pin this view” button. Everything stays on this device: nothing is sent or saved elsewhere.",
   pinView: "Pin this view",
   pinnedView: "View pinned",
   pinCompany: "Pin this company",
   pinnedCompany: "Company pinned",
   full: "Limit of {n} pins reached: remove one from “My dashboard”.",
   storageOff: "The browser refuses local storage (strict private browsing?): pins cannot be kept.",
+  open: "Open my dashboard",
+  emptyTitle: "No pins yet",
+  emptyBody: "Add a company below, or open a page of the site (market, analysis, comparison…) and click “Pin this view” next to “Share this view”.",
+  add: "Add a company",
+  addPlaceholder: "Choose a company…",
+  companies: "Companies ({n})",
+  views: "Views ({n})",
+  remove: "Remove",
+  up: "Move up",
+  down: "Move down",
+  openPage: "Page",
+  openSheet: "PDF sheet",
+  pinnedOn: "Pinned on {d}",
+  primes: "Written premiums {y}",
+  share: "Share {y}",
+  rank: "Rank {y}",
+  growth: "Year-on-year change",
+  roe: "ROE {y}",
+  combined: "Combined ratio {y}",
+  trend: "Written premiums, {a}–{b} (m TND)",
+  sources: "Premiums: FTUSA. Ratios: calculated by the observatory from the financial statements filed with the CMF.",
+  manage: "Manage",
+  export: "Export (file)",
+  import: "Import",
+  imported: "{n} pin(s) added.",
+  importError: "Unreadable file: choose a file exported from this dashboard.",
+  clear: "Remove all",
+  clearConfirm: "Remove all the pins from this device?",
+  count: "{n} of {max} pins",
+  local: "Kept only on this device and in this browser. To find your pins elsewhere, export them, then import the file.",
+  na: "not available",
 };
 
-export function getPinsDict(locale: Locale): PinsDict;
-export function getPinsDict(locale: SiteLocale): PinButtonsDict;
-export function getPinsDict(locale: SiteLocale): PinButtonsDict {
+export function getPinsDict(locale: SiteLocale): PinsDict {
   return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

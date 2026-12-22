@@ -117,7 +117,7 @@ const en: Dict = {
   won: "In {y}, it made a profit of **{v} {mio}**", lost: "In {y}, it lost **{v} {mio}**",
   roe: ", or **{r} {din}** for every 100 dinars of equity{m}.", roeMarket: " (market: {v})",
   negative: "; its equity was negative ({c} {mio}).",
-  learn: "Learn the vocabulary (in French)", method: "Sentences written automatically from the data below; shares, changes and ratios calculated by the observatory. No opinion on the company.",
+  learn: "Learn the vocabulary", method: "Sentences written automatically from the data below; shares, changes and ratios calculated by the observatory. No opinion on the company.",
 };
 
 export const getComprendreDict = (l: SiteLocale): Dict => (l === "en" ? en : l === "ar" ? ar : fr);

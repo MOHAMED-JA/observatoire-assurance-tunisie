@@ -1,5 +1,5 @@
 // Textes de la page « Machine à remonter le temps », en français et en arabe.
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 import type { TmId } from "./time-machine";
 
 const fr = {
@@ -64,4 +64,35 @@ const ar: typeof fr = {
   types: { lf: "قانون المالية", loi: "قانون", decret: "أمر", arrete: "قرار", reglement: "ترتيب", decision: "قرار", circulaire: "منشور", avis: "رأي" },
 };
 
-export const getTempsDict = (locale: Locale) => (locale === "ar" ? ar : fr);
+const en: typeof fr = {
+  title: "The time machine",
+  intro: "A single slider moves all the curves of the sector forward, from {a} to {b}. The regulatory texts of each year light up on the way. Only published values are drawn: a missing year breaks the curve.",
+  year: "Year",
+  play: "Travel through time",
+  pause: "Pause",
+  prev: "Previous year",
+  next: "Next year",
+  labels: {
+    primes: "Written premiums of the sector", penetration: "Penetration (premiums / GDP)", habitant: "Premiums per inhabitant",
+    cr3: "Share of the top 3 companies", hhi: "Concentration index (HHI)", societes: "Companies in the ranking",
+  },
+  units: { primes: "m TND", penetration: "%", habitant: "TND", cr3: "%", hhi: "", societes: "" },
+  yoy: "year on year",
+  noYoy: "change cannot be calculated",
+  leader: "Market leader",
+  share: "share",
+  texts: "Regulatory texts",
+  textsYear: "Texts of {y}",
+  textsNone: "No text dated {y} in the Regulation section.",
+  textsTotal: "{n} texts from {a} to {y}",
+  textsNote: "Texts of the Regulation section (finance laws, laws, decrees, orders, regulations, decisions, notices and circulars), placed on the year of their date, with their official title. Dates that coincide do not prove that a text moved the figures.",
+  table: "See the table for the year",
+  tableCaption: "The sector in {y}",
+  indicator: "Indicator",
+  value: "Value",
+  calc: "Year-on-year changes, the share of the top 3 and the HHI are calculated by the observatory from the published values.",
+  chart: "{l} from {a} to {y}",
+  types: { lf: "Finance law", loi: "Law", decret: "Decree", arrete: "Order", reglement: "Regulation", decision: "Decision", circulaire: "Circular", avis: "Notice" },
+};
+
+export const getTempsDict = (l: SiteLocale) => (l === "en" ? en : l === "ar" ? ar : fr);

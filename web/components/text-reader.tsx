@@ -4,7 +4,7 @@ import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useSta
 import { Bot, ChevronDown, ChevronUp, Hash, Link2, ListTree, Search, X } from "lucide-react";
 import type { Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
-import { blockAnchors, blockMatches, findRanges, foldWithMap, queryTerms, splitRanges, type Folded } from "@/lib/reglementation";
+import { blockAnchors, blockMatches, findRanges, foldWithMap, queryTerms, splitRanges, textLangFor, type Folded } from "@/lib/reglementation";
 import type { MachineTranslation, RegBlock, RegDocument } from "@/lib/types";
 import { getLot3Dict } from "@/lib/i18n-lot3";
 import { cn } from "@/lib/utils";
@@ -65,8 +65,9 @@ export function TextReader({ locale, doc, machine = NO_MT }: { locale: Locale; d
   const mt = getLot3Dict(locale).mt;
   const available = (["fr", "ar"] as const).filter((l) => doc.versions[l]?.fichier || machine[l]);
   const official = (["fr", "ar"] as const).filter((l) => doc.versions[l]?.fichier);
+  const first = textLangFor(locale);
   // langue d'affichage : le texte officiel d'abord, la traduction automatique seulement si on la choisit
-  const [lang, setLang] = useState<Lang>(official.includes(locale) ? locale : (official[0] ?? available[0] ?? locale));
+  const [lang, setLang] = useState<Lang>(official.includes(first) ? first : (official[0] ?? available[0] ?? first));
   const auto = !doc.versions[lang]?.fichier ? machine[lang] : undefined;
   const langPill = useSlidingPill(lang);
   const [cache, setCache] = useState<Partial<Record<Lang, RegBlock[] | "error">>>({});
@@ -243,7 +244,7 @@ export function TextReader({ locale, doc, machine = NO_MT }: { locale: Locale; d
                 {available.map((l) => (
                   <button key={l} type="button" role="radio" aria-checked={lang === l} onClick={() => setLang(l)} data-testid={`reader-lang-${l}`} data-active={lang === l}
                     className={cn("h-8 rounded-[9px] px-3 text-sm", segmentClass(lang === l, langPill.ready))}>
-                    {l === "fr" ? "Français" : "العربية"}
+                    <span lang={l}>{l === "fr" ? "Français" : "العربية"}</span>
                     {!doc.versions[l]?.fichier && <Bot size={13} className="ms-1 inline -mt-0.5" aria-label={mt.badge} />}
                   </button>
                 ))}

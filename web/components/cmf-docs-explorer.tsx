@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
 import { CompanyLogo } from "./company-logo";
 import { Select } from "./ui/select";
-import { fmtDate, fmtNumber, pctChange, toNumber, type Locale } from "@/lib/format";
+import { pctSign, fmtDate, fmtNumber, pctChange, toNumber, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { getVeilleDict } from "@/lib/i18n-veille";
 import type { EfDocument, ReadStatus, TrimDocument } from "@/lib/types";
@@ -201,7 +201,7 @@ export function CmfDocsExplorer(props: Props) {
                                     </dd>
                                     {ch !== null && val !== null && x.annee && (
                                       <dd className="tabular text-xs text-ink-2">
-                                        {t(v.vsPrevSemester, { pct: `${ch > 0 ? "+" : ch < 0 ? "−" : ""}${fmtNumber(Math.abs(ch), locale, 1)} %`, annee: x.annee - 1 })}
+                                        {t(v.vsPrevSemester, { pct: `${ch > 0 ? "+" : ch < 0 ? "−" : ""}${fmtNumber(Math.abs(ch), locale, 1)}${pctSign(locale)}`, annee: x.annee - 1 })}
                                       </dd>
                                     )}
                                   </div>

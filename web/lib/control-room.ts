@@ -1,11 +1,11 @@
 // Salle de contrôle : un écran mural qui fait défiler les indicateurs, les dernières publications et les alertes.
 // Tout vient des fichiers publiés ; une alerte n'est qu'un constat (taux modifié, collecte en retard, valeurs révisées).
 import { byRecency } from "./news";
-import { toNumber } from "./format";
+import { toNumber, type Locale } from "./format";
 import type { Changes, NewsItem, Rate } from "./types";
 
-export interface CrKpi { id: string; label: { fr: string; ar: string }; value: number; unit: string; digits: number; date: string; url: string; sourceId: string; prev: number | null }
-export interface CrTick { date: string; text: { fr: string; ar: string }; url: string }
+export interface CrKpi { id: string; label: Record<Locale, string>; value: number; unit: string; digits: number; date: string; url: string; sourceId: string; prev: number | null }
+export interface CrTick { date: string; text: Record<Locale, string>; url: string; titre?: true }
 export interface CrRateChange { code: string; label: { fr: string; ar: string }; from: number; to: number; date: string; unit: string; url: string }
 
 /** Le dernier changement de valeur d'un taux, s'il date de moins de `days` jours avant sa dernière valeur. */
@@ -25,14 +25,14 @@ export function rateChange(r: Rate, days = 45): CrRateChange | null {
 
 /** Bandeau : publications des sociétés (journal des changements) et rapports du secteur, du plus récent au plus ancien. */
 export function tickerItems(changes: Changes, news: NewsItem[], names: Record<number, string>,
-  types: { fr: Record<string, string>; ar: Record<string, string> }, n = 24): CrTick[] {
+  types: Record<Locale, Record<string, string>>, n = 24): CrTick[] {
   const ev: CrTick[] = changes.evenements.filter((e) => e.date).map((e) => {
     const who = (e.company_id !== null ? names[e.company_id] : undefined) ?? "";
     const per = e.trimestre ? ` T${e.trimestre} ${e.annee}` : e.annee ? ` ${e.annee}` : "";
-    return { date: e.date!, url: e.url, text: { fr: `${who} · ${types.fr[e.type] ?? e.type}${per}`, ar: `${who} · ${types.ar[e.type] ?? e.type}${per}` } };
+    return { date: e.date!, url: e.url, text: { fr: `${who} · ${types.fr[e.type] ?? e.type}${per}`, ar: `${who} · ${types.ar[e.type] ?? e.type}${per}`, en: `${who} · ${types.en[e.type] ?? e.type}${e.trimestre ? ` Q${e.trimestre} ${e.annee}` : e.annee ? ` ${e.annee}` : ""}` } };
   });
   const nw: CrTick[] = [...news].filter((x) => x.date && x.company_id === null).sort(byRecency).slice(0, n)
-    .map((x) => ({ date: x.date!, url: x.url, text: { fr: x.titre, ar: x.titre } }));
+    .map((x) => ({ date: x.date!, url: x.url, titre: true, text: { fr: x.titre, ar: x.titre, en: x.titre } }));
   const seen = new Set<string>();
   return [...ev, ...nw].sort((a, b) => b.date.localeCompare(a.date)).filter((x) => !seen.has(x.url) && seen.add(x.url)).slice(0, n);
 }

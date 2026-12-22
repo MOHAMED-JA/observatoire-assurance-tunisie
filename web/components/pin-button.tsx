@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Pin as PinIcon } from "lucide-react";
 import { Button } from "./ui/button";
 import type { SiteLocale } from "@/lib/format";
-import { getPinsDict, type PinButtonsDict } from "@/lib/i18n-pins";
+import { getPinsDict, type PinsDict } from "@/lib/i18n-pins";
 import { fill } from "@/lib/i18n-plus";
 import { addPin, hasPin, pinsServerSnapshot, pinsSnapshot, PINS_MAX, removePin, subscribePins, viewPath, writePins, type Pin } from "@/lib/pins";
 
@@ -25,7 +25,7 @@ function useFlash(): [string | null, (m: string) => void] {
   return [msg, setMsg];
 }
 
-function toggle(pins: Pin[], pin: Pin, key: string, d: PinButtonsDict, flash: (m: string) => void) {
+function toggle(pins: Pin[], pin: Pin, key: string, d: PinsDict, flash: (m: string) => void) {
   if (hasPin(pins, key)) { writePins(removePin(pins, key)); return; }
   if (pins.length >= PINS_MAX) { flash(fill(d.full, { n: PINS_MAX })); return; }
   if (!writePins(addPin(pins, pin))) flash(d.storageOff);

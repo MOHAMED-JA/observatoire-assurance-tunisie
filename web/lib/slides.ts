@@ -1,6 +1,7 @@
 // Diapositives (mode présentation) et étapes (récit) construites à partir des chiffres de `storyFacts`.
 // Objets simples, sérialisables : la page serveur les calcule, les composants clients les affichent.
-import { fmtNumber, type Locale } from "./format";
+import { trLabel, unitLabel } from "./data-labels";
+import { fmtNumber, pctSign, type Locale } from "./format";
 import { getDict } from "./i18n";
 import { fill } from "./i18n-plus";
 import { getLot4Dict } from "./i18n-lot4";
@@ -30,14 +31,14 @@ export interface Slide {
   links?: { label: string; href: string }[];
 }
 
-const signed = (v: number, locale: Locale) => `${v > 0 ? "+" : ""}${fmtNumber(v, locale, 1)} %`;
+const signed = (v: number, locale: Locale) => `${v > 0 ? "+" : ""}${fmtNumber(v, locale, 1)}${pctSign(locale)}`;
 
 export function buildSlides(f: StoryFacts, locale: Locale): Slide[] {
   const d = getDict(locale);
   const t = getLot4Dict(locale).slides;
   const na = d.na;
   const num = (v: number | null, digits = 1) => (v === null ? na : fmtNumber(v, locale, digits)!);
-  const branchName = (k: string) => (BRANCH_FR[k] ?? [k, k])[locale === "ar" ? 1 : 0];
+  const branchName = (k: string) => trLabel({ fr: BRANCH_FR[k]?.[0] ?? k, ar: BRANCH_FR[k]?.[1] ?? k }, locale);
   const href = (k: keyof typeof PATHS) => `${BASE}/${locale}/${PATHS[k]}`;
   const src = (url: string | null) => (url ? [{ label: t.source, href: url }] : []);
   const slides: Slide[] = [];
@@ -55,8 +56,8 @@ export function buildSlides(f: StoryFacts, locale: Locale): Slide[] {
 
   if (f.penetration !== null) {
     slides.push({
-      id: "penetration", kicker: t.economy, title: t.penTitle, big: `${num(f.penetration, 2)} %`, bigNote: t.penNote,
-      text: f.primeParHabitant !== null ? fill(t.penText, { h: `${num(f.primeParHabitant, 0)} ${locale === "ar" ? "د" : "DT"}` }) : "",
+      id: "penetration", kicker: t.economy, title: t.penTitle, big: `${num(f.penetration, 2)}${pctSign(locale)}`, bigNote: t.penNote,
+      text: f.primeParHabitant !== null ? fill(t.penText, { h: `${num(f.primeParHabitant, 0)} ${unitLabel("DT", locale)}` }) : "",
       chart: { kind: "line", categories: f.penetrationSerie.map((p) => String(p.annee)), series: [{ name: t.pen, data: f.penetrationSerie.map((p) => p.valeur) }], unit: "%", digits: 2 },
       links: src(f.sources.primes),
     });
@@ -66,7 +67,7 @@ export function buildSlides(f: StoryFacts, locale: Locale): Slide[] {
     const first = f.branches[0]!;
     slides.push({
       id: "branches", kicker: t.branchesK, title: fill(t.branchesTitle, { y: f.anneeBranches }),
-      big: `${num(first.part)} %`, bigNote: fill(t.branchesNote, { b: branchName(first.key) }), text: t.branchesText,
+      big: `${num(first.part)}${pctSign(locale)}`, bigNote: fill(t.branchesNote, { b: branchName(first.key) }), text: t.branchesText,
       chart: { kind: "hbar", categories: f.branches.map((b) => branchName(b.key)), series: [{ name: t.share, data: f.branches.map((b) => Math.round(b.part * 10) / 10) }], unit: "%", digits: 1 },
       links: src(f.sources.branches),
     });
@@ -83,7 +84,7 @@ export function buildSlides(f: StoryFacts, locale: Locale): Slide[] {
 
   slides.push({
     id: "concentration", kicker: t.marketK, title: t.concTitle, big: f.hhi === null ? na : num(f.hhi, 0), bigNote: t.concNote,
-    text: fill(t.concText, { c: f.cr3 === null ? na : `${num(f.cr3)} %`, n: f.nbSocietes ?? na }),
+    text: fill(t.concText, { c: f.cr3 === null ? na : `${num(f.cr3)}${pctSign(locale)}`, n: f.nbSocietes ?? na }),
     chart: f.top.length ? { kind: "hbar", categories: f.top.map((c) => companyName(c.nom)), series: [{ name: t.share, data: f.top.map((c) => c.part) }], unit: "%", digits: 1 } : undefined,
     links: src(f.sources.primes),
   });

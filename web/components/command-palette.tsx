@@ -7,7 +7,6 @@ import { CompanyLogo } from "./company-logo";
 import type { SiteLocale } from "@/lib/format";
 import { t, type SiteDict } from "@/lib/i18n";
 import { PATHS, localeHref, searchItems, type NavKey } from "@/lib/nav";
-import { FrTag } from "./fr-tag";
 import { VoiceInput } from "./speech";
 import { cn } from "@/lib/utils";
 
@@ -70,7 +69,7 @@ export function CommandPalette({ locale, onClose, companies, d }: {
                 i === active ? "bg-accent-soft text-ink" : "text-ink-2")}>
               {it.company ? <CompanyLogo nom={it.company.nom} cle={it.company.cle} logo={it.company.logo} size="sm" />
                 : <span className="grid h-8 w-12 place-items-center rounded-md bg-surface-2"><FileText size={15} aria-hidden /></span>}
-              <span className="flex-1 truncate font-medium text-ink">{it.label}{it.path !== undefined && <FrTag locale={locale} path={it.path} />}</span>
+              <span className="flex-1 truncate font-medium text-ink">{it.label}</span>
               <span className="flex items-center gap-1 text-xs">
                 {it.group === "company" ? <Building2 size={13} aria-hidden /> : null}
                 {it.group === "company" ? d.ui.companyGroup : d.ui.pageGroup}

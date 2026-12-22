@@ -11,14 +11,15 @@ import { TextReader } from "@/components/text-reader";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { getReglementation } from "@/lib/data";
-import { fmtDate, type Locale } from "@/lib/format";
+import { colon, fmtDate, type Locale } from "@/lib/format";
 import { CODE_SLUG } from "@/lib/code-provisions";
 import { getCodeDict } from "@/lib/i18n-code";
 import { getVersionsDict } from "@/lib/i18n-versions";
 import { comparisonId, versionLabel } from "@/lib/versions";
 import { getDict, t } from "@/lib/i18n";
 import { PATHS } from "@/lib/nav";
-import { blockAnchor, blockAnchors, docTitle, refLine } from "@/lib/reglementation";
+import { disposition, trLabel } from "@/lib/data-labels";
+import { blockAnchor, blockAnchors, docTitle, docTitleLang, refLine, textLangFor } from "@/lib/reglementation";
 import { getLot3Dict } from "@/lib/i18n-lot3";
 import { getSummaries, regSummary } from "@/lib/resumes";
 import type { RegBlock } from "@/lib/types";
@@ -85,16 +86,16 @@ function KeyProvisions({ doc, locale }: { doc: RegDocument; locale: Locale }) {
         <Pin size={16} className="text-accent" aria-hidden />{r.keyTitle}
       </h2>
       {list.map((k) => {
-        const v = doc.versions[k.langue];
+        const v = doc.versions[k.langue], x = disposition(doc.slug, k, locale);
         const anchor = k.bloc !== null ? blockAnchors(blocksOf(v?.fichier))[k.bloc] : undefined;
         return (
           <div key={`${k.langue}-${k.num}`} className="mt-2 space-y-1.5 text-sm leading-relaxed" data-testid="reg-key-item" data-num={k.num}>
-            <p>{k.resume[locale]}</p>
-            <p className="text-ink-2"><span>{r.keyPub} : </span>{k.publication[locale]}</p>
+            <p lang={x.lang}>{x.resume}</p>
+            <p className="text-ink-2"><span>{r.keyPub}{colon(locale)}{" "}</span><span lang={x.lang}>{x.publication}</span></p>
             <p className="flex flex-wrap gap-x-4 gap-y-1">
               {anchor && (
                 <a href={`?langue=${k.langue}#${anchor}`} className="font-medium text-accent hover:underline" data-testid="reg-key-link">
-                  {t(r.keyRead, { n: k.etiquette[locale] })}
+                  {t(r.keyRead, { n: x.etiquette })}
                 </a>
               )}
               {v && (
@@ -113,7 +114,8 @@ function KeyProvisions({ doc, locale }: { doc: RegDocument; locale: Locale }) {
 
 /** Résumé automatique dans la langue de la page si possible, avec l'ancre de chaque passage dans le lecteur. */
 function summaryOf(doc: RegDocument, locale: Locale) {
-  for (const l of [locale, locale === "fr" ? "ar" : "fr"] as const) {
+  const first = textLangFor(locale);
+  for (const l of [first, first === "fr" ? "ar" : "fr"] as const) {
     const s = regSummary(doc.slug, l);
     const file = doc.versions[l]?.fichier;
     if (!s?.resume?.length || !file) continue;
@@ -131,7 +133,7 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
   const d = getDict(locale);
   const r = d.regulation;
   const data = getReglementation();
-  const theme = data.themes[doc.theme]?.[locale] ?? doc.theme;
+  const th = data.themes[doc.theme], theme = th ? trLabel(th, locale) : doc.theme;
   const langs = (["fr", "ar"] as const).filter((l) => doc.versions[l]);
   const readable = langs.some((l) => doc.versions[l]?.fichier);
   const modifs = langs.flatMap((l) => doc.versions[l]?.modificatifs ?? []);
@@ -144,7 +146,7 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
       <Link href={`/${locale}/${PATHS.regulation}`} className="mb-4 inline-flex items-center gap-1.5 text-sm text-ink-2 hover:text-accent">
         <ArrowLeft size={15} className="rtl:rotate-180" aria-hidden />{r.back}
       </Link>
-      <PageTitle locale={locale} title={docTitle(doc, locale)} intro={`${refLine(doc, locale)} · ${theme}`} />
+      <PageTitle locale={locale} title={docTitle(doc, locale)} titleLang={docTitleLang(doc, locale)} intro={`${refLine(doc, locale)} · ${theme}`} />
 
       <div className="mb-6 grid gap-4 md:grid-cols-2" data-testid="reg-meta">
         {langs.map((l) => {
@@ -157,13 +159,13 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
                 {v.ocr && <Badge variant="outline" data-testid="reg-ocr">{r.ocrBadge}</Badge>}
                 {v.pages ? <span className="text-ink-2">{t(r.pages, { n: v.pages })}</span> : null}
               </div>
-              <p><span className="text-ink-2">{r.version} : </span>{versionText(v, locale)}</p>
+              <p><span className="text-ink-2">{r.version}{colon(locale)}{" "}</span>{versionText(v, locale)}</p>
               <p className="flex flex-wrap gap-x-4 gap-y-1">
                 <a href={v.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-accent hover:underline">
                   <FileText size={14} aria-hidden />{v.url.toLowerCase().includes(".pdf") || v.url.includes("drive.") ? r.pdf : r.page}
                 </a>
                 <a href={v.page} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-accent hover:underline">
-                  <ExternalLink size={14} aria-hidden />{r.sourceOf} : {sourceLabel(v.source_id, locale)}
+                  <ExternalLink size={14} aria-hidden />{r.sourceOf}{colon(locale)} {sourceLabel(v.source_id, locale)}
                 </a>
               </p>
               {v.ocr && <p className="text-ink-2">{r.ocrNote}</p>}

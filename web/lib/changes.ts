@@ -74,7 +74,7 @@ export function atomFeed({ events, names, locale, siteUrl, selfUrl, title }: {
   <link rel="alternate" href="${esc(`${siteUrl}/${locale}/nouveautes/`)}"/>
   <id>${esc(selfUrl)}</id>
   <updated>${updated}</updated>
-  <author><name>Observatoire Assurance Tunisie</name></author>
+  <author><name>${locale === "en" ? "Tunisia Insurance Observatory" : "Observatoire Assurance Tunisie"}</name></author>
 ${entries}
 </feed>
 `;

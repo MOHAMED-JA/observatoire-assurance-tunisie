@@ -8,11 +8,12 @@ import { CompanyLogo } from "@/components/company-logo";
 import { PrintButton } from "@/components/print-button";
 import { fmtMDT, fmtRatio, meetsTarget } from "@/lib/analysis";
 import { getAnalysis, getCompanies, getCompany, getMarket, getMeta } from "@/lib/data";
-import { fmtDate, fmtNumber, toNumber, type Locale } from "@/lib/format";
+import { fmtTarget, pctSign, fmtDate, fmtNumber, toNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getFicheDict } from "@/lib/i18n-fiche";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import {SITE_URL, sectionMeta } from "@/lib/seo";
+import { ratioLabel, stockItemLabel } from "@/lib/data-labels";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /** PDF produits par scripts/company-sheets.mjs pendant la publication (absents en développement). */
@@ -81,7 +82,7 @@ export default async function CompanySheetPage({ params }: { params: Promise<{ l
   const sector = ex ? analysis.marche.find((m) => m.annee === ex.annee)?.secteur : undefined;
   const ratioDefs = new Map(analysis.ratios.map((r) => [r.code, r]));
   const rows = ex ? KEY_RATIOS.map((code) => ratioDefs.get(code)).filter((r) => r !== undefined).map((r) => ({
-    label: locale === "ar" ? r.ar : r.fr, cible: r.cible,
+    label: ratioLabel(r, locale), cible: fmtTarget(r.cible, locale),
     value: fmtRatio(r.code, ex.ratios[r.code], locale), sector: fmtRatio(r.code, sector?.[r.code]?.valeur, locale),
     ok: meetsTarget(r.cible, ex.ratios[r.code]),
   })) : [];
@@ -94,7 +95,7 @@ export default async function CompanySheetPage({ params }: { params: Promise<{ l
   const stockItems = stock && stockYear ? ["per", "pbr", "bpa", "dividende_action", "rendement_dividende"].map((k) => {
     const item = analysis.bourse_items[k];
     const raw = stock.series[k]?.[String(stockYear)];
-    return item ? { label: locale === "ar" ? item.ar : item.fr, unite: item.unite, value: raw === undefined ? null : toNumber(raw) } : null;
+    return item ? { label: stockItemLabel(k, item, locale), unite: item.unite, value: raw === undefined ? null : toNumber(raw) } : null;
   }).filter((x) => x !== null) : [];
 
   const pdf = pdfName(company.id, locale);
@@ -153,10 +154,10 @@ export default async function CompanySheetPage({ params }: { params: Promise<{ l
             <div className="grid grid-cols-[1fr_1.15fr] gap-3">
               <div className="grid grid-cols-2 content-start gap-1.5">
                 {tile(fill(t.primes, { y: last.annee }), `${fmtNumber(v, locale, 1) ?? na} ${d.unitMDT}`, "fiche-primes")}
-                {tile(fill(t.share, { y: last.annee }), `${fmtNumber(last.part!.part_pct, locale, 2) ?? na} %`)}
+                {tile(fill(t.share, { y: last.annee }), `${fmtNumber(last.part!.part_pct, locale, 2) ?? na}${pctSign(locale)}`)}
                 {tile(fill(t.rank, { y: last.annee }), fill(t.rankValue, { r: last.part!.rang, n: last.n }))}
                 {tile(prev ? fill(t.growth, { a: prev.annee, b: last.annee }) : fill(t.growth, { a: last.annee - 1, b: last.annee }),
-                  growth === null ? na : `${growth > 0 ? "+" : growth < 0 ? "−" : ""}${fmtNumber(Math.abs(growth * 100), locale, 1)} %`)}
+                  growth === null ? na : `${growth > 0 ? "+" : growth < 0 ? "−" : ""}${fmtNumber(Math.abs(growth * 100), locale, 1)}${pctSign(locale)}`)}
               </div>
               <figure>
                 <figcaption className="mb-0.5 text-[10px] text-ink-2">{t.chart}</figcaption>
@@ -193,7 +194,7 @@ export default async function CompanySheetPage({ params }: { params: Promise<{ l
               {mix.map((b) => (
                 <li key={b.label} className="text-[11px]">
                   <div className="flex justify-between gap-2"><span className="truncate">{b.label}</span>
-                    <span className="tabular font-semibold">{fmtNumber(b.part * 100, locale, 1)} %</span></div>
+                    <span className="tabular font-semibold">{fmtNumber(b.part * 100, locale, 1)}{pctSign(locale)}</span></div>
                   <div className="mt-0.5 h-1.5 rounded-full bg-surface-2">
                     <div className="h-1.5 rounded-full bg-accent" style={{ width: `${Math.max(1, b.part * 100)}%` }} />
                   </div>
@@ -243,7 +244,7 @@ export default async function CompanySheetPage({ params }: { params: Promise<{ l
             <h2 className={h}>{fill(t.stock, { y: stockYear })}</h2>
             <div className="grid grid-cols-5 gap-1.5">
               {stockItems.map((s) => tile(s.label,
-                s.value === null ? na : `${fmtNumber(s.value, locale, s.unite === "x" ? 1 : 2)}${s.unite === "%" ? " %" : s.unite === "x" ? " x" : s.unite ? ` ${s.unite}` : ""}`))}
+                s.value === null ? na : `${fmtNumber(s.value, locale, s.unite === "x" ? 1 : 2)}${s.unite === "%" ? pctSign(locale) : s.unite === "x" ? " x" : s.unite ? ` ${s.unite}` : ""}`))}
             </div>
           </section>
         )}

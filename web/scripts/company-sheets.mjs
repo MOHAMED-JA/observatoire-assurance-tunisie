@@ -30,7 +30,7 @@ try {
   // ni compteur de visites ni service worker pendant l'impression
   await page.route(/goatcounter|gc\.zgo\.at/, (r) => r.abort());
   for (const c of companies) {
-    for (const lang of ["fr", "ar"]) {
+    for (const lang of ["fr", "ar", "en"]) {
       await page.goto(`http://localhost:${port}/${lang}/compagnies/${c.id}/fiche/`, { waitUntil: "networkidle" });
       await page.evaluate(async () => {
         await document.fonts.ready;

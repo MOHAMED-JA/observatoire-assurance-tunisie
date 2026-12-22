@@ -7,7 +7,7 @@ import { Badge } from "./ui/badge";
 import { Card } from "./ui/card";
 import { pageUrl } from "@/lib/analysis";
 import { cagr, type Fan } from "@/lib/fan";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { colon, fmtNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { fill } from "@/lib/i18n-plus";
 import { getProjectionsDict, type FanSeriesId } from "@/lib/i18n-projections";
@@ -161,9 +161,9 @@ export function FanExplorer({ locale, series, maxH }: { locale: Locale; series: 
           ) : (
             <>
               <span className="font-semibold tabular-nums">{hy}</span>
-              {hp && <span>{t.published} : <strong className="tabular-nums">{n(hp.valeur)}</strong>{unit ? ` ${unit}` : ""}</span>}
+              {hp && <span>{t.published}{colon(locale)} <strong className="tabular-nums">{n(hp.valeur)}</strong>{unit ? ` ${unit}` : ""}</span>}
               {hs && <span><Badge variant="calc">{t.estimate}</Badge> {t.central} <strong className="tabular-nums">{n(hs.q[3])}</strong>
-                <span className="text-ink-2"> · {t.band80} : {n(hs.q[1])} – {n(hs.q[5])}{unit ? ` ${unit}` : ""}</span></span>}
+                <span className="text-ink-2"> · {t.band80}{colon(locale)} {n(hs.q[1])} – {n(hs.q[5])}{unit ? ` ${unit}` : ""}</span></span>}
             </>
           )}
         </div>
@@ -181,7 +181,7 @@ export function FanExplorer({ locale, series, maxH }: { locale: Locale; series: 
             </Card>
           ))}
         </div>
-        <p className="mt-3 text-sm">{fill(t.last, { y: last.annee })} : <strong className="tabular-nums">{n(last.valeur)}</strong>{unit ? ` ${unit}` : ""}</p>
+        <p className="mt-3 text-sm">{fill(t.last, { y: last.annee })}{colon(locale)} <strong className="tabular-nums">{n(last.valeur)}</strong>{unit ? ` ${unit}` : ""}</p>
         <SourceLink locale={locale} sourceId={s.sourceId} url={pageUrl(last.url, last.page)} page={last.page} />
       </section>
 

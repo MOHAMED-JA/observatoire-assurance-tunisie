@@ -1,6 +1,6 @@
 // Textes de la page « Code des assurances : l'essentiel ».
 import type { ProvisionTheme } from "./code-provisions";
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 
 const fr = {
   title: "Code des assurances : l'essentiel",
@@ -58,6 +58,34 @@ const ar: typeof fr = {
   },
 };
 
-export function getCodeDict(locale: Locale): typeof fr {
-  return locale === "ar" ? ar : fr;
+const en: typeof fr = {
+  title: "Insurance code: the essentials",
+  intro: "The articles most useful to policyholders and professionals, explained simply. Each card quotes the official text and links to the article.",
+  shareDescription: "The essential articles of the Tunisian insurance code explained simply: time limits, termination, compensation, motor, life, takaful.",
+  link: "Insurance code: the essentials",
+  linkSub: "The articles to know, explained simply, and all the time limits in one table.",
+  notice: "These explanations sum up the text; they do not replace it and are not legal advice. They are not an official translation. Only the text published in the Official Gazette is authentic.",
+  versions: "Versions published by the CGA and used here: {fr} in French, {ar} in Arabic. A more recent text may have amended an article.",
+  toc: "Topics",
+  delays: "Time limits to know",
+  delaysSub: "All the time limits quoted in the cards below.",
+  colWhat: "Situation", colDelay: "Time limit", colArticle: "Article",
+  article: "Article {n}",
+  read: "Read article {n}",
+  pdf: "Official PDF",
+  full: "Read the whole code",
+  unavailable: "not available",
+  lf2025: "Change since 1 January 2025: the 2025 finance law replaced the Victims' Guarantee Fund with a Treasury account, the “guarantee account for victims of road accidents”, and repealed articles 172 and 174 to 176. Article 173 still applies until the decree provided for by that law is published.",
+  lf2025Link: "Read article 18 of the 2025 finance law (in Arabic)",
+  related: "Also worth reading, outside the code",
+  relatedOpen: "Open the text",
+  themes: {
+    souscrire: "Taking out a contract", payer: "Paying, changing, terminating", sinistre: "Reporting a loss", indemnite: "Being compensated",
+    litige: "In case of dispute", vie: "Life and group insurance", auto: "Motor insurance", construction: "Construction",
+    acteurs: "Intermediaries, companies and supervision", takaful: "Takaful insurance",
+  },
+};
+
+export function getCodeDict(locale: SiteLocale): typeof fr {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

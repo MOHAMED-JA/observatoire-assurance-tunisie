@@ -10,7 +10,7 @@ import { Select } from "./ui/select";
 import { pageUrl } from "@/lib/analysis";
 import { buildCity } from "@/lib/city";
 import type { Mode, SceneApi } from "@/lib/city-scene";
-import { fmtNumber, pctSign, type SiteLocale } from "@/lib/format";
+import { colon, fmtNumber, pctSign, type SiteLocale } from "@/lib/format";
 import type { GalaxyYear } from "@/lib/galaxy";
 import { getDict } from "@/lib/i18n";
 import { getCityDict } from "@/lib/i18n-ville";
@@ -101,7 +101,7 @@ export function MarketCity({ locale, years, missing, colors }: { locale: SiteLoc
             <button type="button" onClick={() => setPicked(null)} aria-label={t.close} className="absolute end-1 top-1 grid size-8 place-items-center rounded-full text-ink-2 hover:text-ink cursor-pointer"><X size={15} aria-hidden /></button>
             <p className="pe-7 font-semibold leading-tight">{lot.nom}</p>
             {hit ? <dl className="mt-2 grid grid-cols-[1fr_auto] gap-x-2 gap-y-0.5 text-xs"><dt>{t.primes}</dt><dd className="tabular">{n(hit.primes, 1)} {t.mdt}</dd><dt>{t.part}</dt><dd className="tabular">{n(hit.part, 2)}{pc}</dd><dt>{t.rang}</dt><dd className="tabular">{hit.rang}</dd></dl>
-              : <p className="mt-2 text-xs text-ink-2">{year.annee} : {d.na}</p>}
+              : <p className="mt-2 text-xs text-ink-2">{year.annee}{colon(locale)} {d.na}</p>}
             {lot.company_id !== null && <Link href={`/${locale}/compagnies/${lot.company_id}/`} className="mt-2 inline-block text-xs text-accent hover:underline">{t.sheet}</Link>}
           </div>
         )}

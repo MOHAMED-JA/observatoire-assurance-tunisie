@@ -22,7 +22,6 @@ import { getPlusDict } from "@/lib/i18n-plus";
 import { companyBases } from "@/lib/series";
 import { understand } from "@/lib/understand";
 import { localeHref, PATHS } from "@/lib/nav";
-import { FrTag } from "@/components/fr-tag";
 
 export function generateStaticParams() {
   return getCompanies().map((c) => ({ id: String(c.id) }));
@@ -90,13 +89,13 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
         )}
         <Link href={localeHref(locale, fiche)} data-testid="fiche-link"
           className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-accent-ink hover:opacity-90">
-          <FileText size={14} aria-hidden />{getFicheDict(locale).open}<FrTag locale={locale} path={fiche} />
+          <FileText size={14} aria-hidden />{getFicheDict(locale).open}
         </Link>
         <PinCompanyButton locale={locale} id={company.id} />
         {hasFeed && (
           <Link href={localeHref(locale, alert)} data-testid="company-alert-link" title={al.companyCtaHint}
             className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm hover:border-accent">
-            <BellRing size={14} aria-hidden />{al.companyCta.replace("{nom}", company.nom)}<FrTag locale={locale} path={alert} />
+            <BellRing size={14} aria-hidden />{al.companyCta.replace("{nom}", company.nom)}
           </Link>
         )}
       </div>

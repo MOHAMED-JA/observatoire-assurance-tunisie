@@ -1,5 +1,5 @@
 // Textes de la page « Projections en éventail », en français et en arabe.
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 
 export type FanSeriesId = "primes" | "penetration" | "habitant" | "auto" | "vie" | "sante" | "incendie" | "risques_divers" | "transport";
 
@@ -77,4 +77,41 @@ const ar: Dict = {
   none: "السلسلة أقصر من أن تسمح بإسقاط (يلزم 8 نسب نمو سنوية مسجّلة على الأقل).",
 };
 
-export const getProjectionsDict = (locale: Locale): Dict => (locale === "ar" ? ar : fr);
+const en: Dict = {
+  title: "Fan projections",
+  intro: "Where could the sector be by {y}? Each fan sums up 2,000 paths simulated from the annual growth rates already observed. These are neither official forecasts nor published data: they are estimates by the observatory, with their range of uncertainty.",
+  estimate: "Estimate",
+  stamp: "ESTIMATE",
+  series: "Series",
+  labels: {
+    primes: "Written premiums of the sector", penetration: "Insurance penetration (premiums / GDP)", habitant: "Premiums per inhabitant",
+    auto: "Motor", vie: "Life", sante: "Group health", incendie: "Fire", risques_divers: "Miscellaneous risks", transport: "Marine and transport",
+  },
+  units: { primes: "m TND", penetration: "%", habitant: "TND", auto: "m TND", vie: "m TND", sante: "m TND", incendie: "m TND", risques_divers: "m TND", transport: "m TND" },
+  horizon: "Horizon",
+  horizonValue: "{n} year(s), to {y}",
+  published: "Published values",
+  median: "Median path",
+  band50: "1 chance in 2",
+  band80: "8 chances in 10",
+  band95: "95 chances in 100",
+  paths: "A few simulated paths",
+  chart: "{l}: published values from {a} to {b}, then estimated fan to {y}.",
+  scenarios: "Three scenarios for {y}",
+  low: "Cautious", central: "Central", high: "Dynamic",
+  lowSub: "1 chance in 10 of being below", centralSub: "as likely above as below", highSub: "1 chance in 10 of being above",
+  perYear: "{g}% a year on average since {b}",
+  last: "Latest published value ({y})",
+  check: "Reliability checked against the past",
+  checkText: "When the projection is run again from each past year, with only the data known then, the “8 chances in 10” range contained {i} actual values out of {n} ({p}%). The median path was off by {m}% on average.",
+  checkNone: "Not enough years to check the projection against the past.",
+  method: "Method",
+  methodText: "{g} annual growth rates observed between two consecutive published years ({a}–{b}; a missing year is not filled in). Each path first draws its trend (average of a resample of these growth rates, for the uncertainty on the trend), then each year a deviation drawn from those observed. Fixed seed: the same page always gives the same figures. A shock never seen before (crisis, reform, change of method at the source) is not in the fan.",
+  year: "Year",
+  table: "See the table",
+  tableCaption: "{l}: published values and fan estimate",
+  q: { p2: "2.5%", p10: "10%", p25: "25%", p50: "Median", p75: "75%", p90: "90%", p97: "97.5%" },
+  none: "Series too short for a projection (at least 8 observed annual growth rates are needed).",
+};
+
+export const getProjectionsDict = (l: SiteLocale): Dict => (l === "en" ? en : l === "ar" ? ar : fr);

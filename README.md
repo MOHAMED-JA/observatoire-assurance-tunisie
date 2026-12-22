@@ -1,6 +1,6 @@
 # Observatoire Assurance Tunisie
 
-Tableau de bord public, interactif, en français et en arabe (pages principales aussi en anglais), des indicateurs du secteur de l'assurance en Tunisie : activité des compagnies, marché, Bourse, taux et contexte macroéconomique. Il s'actualise automatiquement chaque jour.
+Tableau de bord public, interactif, en français, en arabe et en anglais, des indicateurs du secteur de l'assurance en Tunisie : activité des compagnies, marché, Bourse, taux et contexte macroéconomique. Il s'actualise automatiquement chaque jour.
 
 > Chiffres issus des publications officielles (CGA, FTUSA, CMF, BCT, INS, Bourse de Tunis), chacun relié à sa source. Site personnel et indépendant, sans lien avec ces institutions ; à titre d'information, sans valeur de conseil en investissement.
 
@@ -52,12 +52,12 @@ navigateur du visiteur.
   l'historique, variation sur un an, valeur négative ; chaque signal renvoie au PDF) et **notation multicritère
   non officielle** dont l'utilisateur règle les poids (ROE, ratio combiné, marge de solvabilité, couverture,
   marge, croissance).
-- **Version anglaise** (`/en/`) : accueil, marché, compagnies (liste et fiches), comparateur, analyse financière, branches
-  automobile, vie et santé, benchmark (exports PowerPoint et Excel compris), agents, taux et économie, Bourse, comparaison Tunisie-Maroc-Algérie, méthodologie, sources, mentions légales, « Citer l'observatoire » (citation et kit presse en anglais) et données ouvertes, rendus par les mêmes composants que le français et l'arabe (`web/app/en/`, `web/components/site-shell.tsx`). Traduction de l'observatoire, à titre
-  d'information : les textes de loi et les titres officiels restent dans leur langue d'origine. Depuis l'anglais, un lien vers une
-  rubrique non traduite s'ouvre en français et porte l'étiquette « FR » (`localeHref` dans `web/lib/nav.ts`). Textes :
-  `web/lib/i18n-en.ts`, `i18n-plus-en.ts`, `i18n-analysis-en.ts`, `i18n-branch-en.ts`,
-  `i18n-benchmark-en.ts`, `benchmark-export-en.ts`, `i18n-citer.ts`, `i18n-maroc-en.ts`, `open-data.ts` (contenu des fichiers), `data-labels.ts` (postes, ratios, taux).
+- **Version anglaise** (`/en/`) : toutes les rubriques, rendues par les mêmes composants que le français et l'arabe
+  (`web/app/[locale]/`). Traduction de l'observatoire, à titre d'information : les textes de loi, les titres officiels,
+  les extraits de rapports et la voix de la vidéo du mois restent dans leur langue d'origine et portent l'attribut
+  `lang` correspondant. L'assistant et les questions en langage courant de la page SQL comprennent aussi l'anglais.
+  Textes : clé `en` de chaque dictionnaire `web/lib/i18n*.ts` ; libellés des données (branches, ratios, postes, taux,
+  séries) : `web/lib/data-labels.ts` ; fiches du code des assurances : `web/lib/code-provisions-en.ts`.
 - **Assistant FR/AR** (`/fr/assistant/`) : questions libres en français, en arabe ou en derja (« Résultat comar »,
   « comparer star et astree », « quelle compagnie est la plus rentable », « ارباح كومار », « et en 2023 ? »).
   L'analyse se fait dans le navigateur, sans IA ni service payant (`web/lib/assistant.ts`, lexique dans
@@ -298,14 +298,6 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   central, dynamique 90 %) avec leur croissance annuelle. Tout est marqué « estimation », jamais présenté comme publié.
   La fiabilité est vérifiée sur le passé : la projection est refaite depuis chaque année avec les seules données connues
   alors, et la page affiche la part des valeurs réelles tombées dans la zone à 80 % et l'écart moyen de la médiane.
-- **Réalité augmentée** (`/realite-augmentee/`, FR/AR) : une maquette 3D du marché, une barre par compagnie, de
-  hauteur proportionnelle à sa part des primes de l'année (classement FTUSA), colorée avec la couleur de son logo. Le
-  fichier glTF binaire est écrit sans bibliothèque à la construction (`lib/ar-model.ts`, servi en
-  `/modeles/marche-AAAA.glb` pour chaque année publiée) et contrôlé par le validateur Khronos dans les tests. Affichage
-  avec `<model-viewer>` (Google, Apache-2.0, chargé seulement sur cette page) : rotation à la souris ou au doigt, les 6
-  premières compagnies étiquetées, puis « Poser sur mon bureau » avec la caméra du téléphone (Android : WebXR ou
-  Scene Viewer ; iPhone : Quick Look, sans étiquettes). Gratuit, sans compte ni application à installer. Tableau des
-  parts, export et source (page du rapport) sous la maquette.
 - **Vidéo du mois** (`/video-du-mois/`, FR/AR, vidéo en français, juste après l'accueil dans la barre et les onglets
   mobiles) : chaque 1er du mois, le workflow « Vidéo du mois » fabrique une vidéo 16:9 d'environ trois minutes et demie.
   Le site calcule le scénario (`/video/scenario.json`), une scène par sujet : primes du secteur, parts de marché, branches,

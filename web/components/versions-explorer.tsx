@@ -6,7 +6,7 @@ import { BookOpen, FileText, RotateCcw, Search } from "lucide-react";
 import { sourceLabel } from "./source-note";
 import { Card } from "./ui/card";
 import { Select } from "./ui/select";
-import { fmtDate, type Locale } from "@/lib/format";
+import { colon, fmtDate, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { getVersionsDict } from "@/lib/i18n-versions";
 import { oneOf, useUrlState } from "@/lib/url-state";
@@ -20,7 +20,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const PAGE = 20;
 
 /** Texte à comparer, préparé par la page : intitulé, adresse du lecteur et repère de chaque article. */
-export interface ComparisonItem { comparison: RegComparison; title: string; reader: string; anchors: Record<number, string> }
+export interface ComparisonItem { comparison: RegComparison; title: string; titleLang: "fr" | "ar"; reader: string; anchors: Record<number, string> }
 
 const STATUT_CLASS: Record<Statut, string> = {
   modifie: "border-warning/40 bg-warning/25 text-ink",
@@ -150,7 +150,7 @@ export function VersionsExplorer({ items, locale }: { items: ComparisonItem[]; l
     <div className="space-y-5" data-testid="versions">
       <Select id="v-texte" label={v.pick} value={id} onChange={(e) => change(setId)(e.target.value)} data-testid="version-pick" className="h-11">
         {items.map((i, k) => (
-          <option key={ids[k]} value={ids[k]}>
+          <option key={ids[k]} value={ids[k]} lang={i.titleLang}>
             {t(v.option, { title: i.title, lang: r[i.comparison.langue], a: versionLabel(i.comparison.ancienne, locale), b: versionLabel(i.comparison.recente, locale) })}
           </option>
         ))}
@@ -186,7 +186,7 @@ export function VersionsExplorer({ items, locale }: { items: ComparisonItem[]; l
       </div>
 
       <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-2" data-testid="version-legend">
-        <span className="sr-only">{v.legend} : </span>
+        <span className="sr-only">{v.legend}{colon(locale)}{" "}</span>
         <span><del className="rounded bg-critical/15 px-1 text-ink line-through decoration-critical-ink">abc</del> {v.legendDel}</span>
         <span><ins className="rounded bg-good/20 px-1 text-ink underline decoration-good-ink underline-offset-4">abc</ins> {v.legendIns}</span>
       </p>

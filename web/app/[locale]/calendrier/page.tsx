@@ -7,7 +7,7 @@ import { SourceNote } from "@/components/source-note";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getCompanies, getMeta, getPublications, getSources } from "@/lib/data";
-import { fmtDate, fmtNumber, type Locale } from "@/lib/format";
+import { colon, fmtDate, fmtNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { articleLabel, getCalendrierDict, periodLabel } from "@/lib/i18n-calendrier";
 import { fill } from "@/lib/i18n-plus";

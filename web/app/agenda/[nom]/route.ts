@@ -1,4 +1,4 @@
-// Échéances légales des 12 prochains mois au format iCalendar (gratuit, sans compte) : /agenda/echeances-fr.ics et -ar.ics.
+// Échéances légales des 12 prochains mois au format iCalendar (gratuit, sans compte) : /agenda/echeances-fr.ics -ar.ics et -en.ics.
 import { getMeta, getPublications } from "@/lib/data";
 import { LOCALES, type Locale } from "@/lib/format";
 import { articleLabel, getCalendrierDict, periodLabel } from "@/lib/i18n-calendrier";
@@ -12,7 +12,7 @@ export function generateStaticParams() {
 }
 
 export async function GET(_req: Request, { params }: { params: Promise<{ nom: string }> }) {
-  const m = /^echeances-(fr|ar)\.ics$/.exec((await params).nom);
+  const m = /^echeances-(fr|ar|en)\.ics$/.exec((await params).nom);
   if (!m) return new Response("Not found", { status: 404 });
   const locale = m[1] as Locale;
   const t = getCalendrierDict(locale);

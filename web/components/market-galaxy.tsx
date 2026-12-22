@@ -7,7 +7,7 @@ import { SourceLink } from "./source-link";
 import { Badge } from "./ui/badge";
 import { Card } from "./ui/card";
 import { pageUrl } from "@/lib/analysis";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { colon, pctSign, fmtNumber, type Locale } from "@/lib/format";
 import { growthColor, orbitRadius, planetRadius, seedAngle, type GalaxyYear, type Planet } from "@/lib/galaxy";
 import { getDict } from "@/lib/i18n";
 import { getGalaxyDict } from "@/lib/i18n-galaxie";
@@ -207,10 +207,10 @@ export function MarketGalaxy({ locale, years, missing }: { locale: Locale; years
           <div role="status" data-testid="galaxy-tip" className="pointer-events-none absolute z-10 min-w-48 rounded-xl border border-white/15 bg-[#071027]/95 px-3 py-2 text-xs text-white shadow-lg"
             style={{ top: 0, left: 0, transform: `translate(${Math.min(hover.x + 14, (wrap.current?.clientWidth ?? 400) - 210)}px, ${Math.max(8, hover.y - 70)}px)` }}>
             <p className="mb-1 text-sm font-semibold">{hp.nom}</p>
-            <p>{t.rang} : {hp.rang}</p>
-            <p>{t.primes} : {n(hp.primes, 1)} {t.mdt}</p>
-            <p>{t.part} : {n(hp.part, 2)} %</p>
-            <p>{t.croissance} : {hp.croissance === null ? `${t.nc} (${t.ncNote})` : `${hp.croissance > 0 ? "+" : ""}${n(hp.croissance, 1)} %`}</p>
+            <p>{t.rang}{colon(locale)} {hp.rang}</p>
+            <p>{t.primes}{colon(locale)} {n(hp.primes, 1)} {t.mdt}</p>
+            <p>{t.part}{colon(locale)} {n(hp.part, 2)}{pctSign(locale)}</p>
+            <p>{t.croissance}{colon(locale)} {hp.croissance === null ? `${t.nc} (${t.ncNote})` : `${hp.croissance > 0 ? "+" : ""}${n(hp.croissance, 1)}${pctSign(locale)}`}</p>
           </div>
         )}
       </div>
@@ -232,7 +232,7 @@ export function MarketGalaxy({ locale, years, missing }: { locale: Locale; years
           </label>
         </div>
         {reduced && <p className="text-xs text-ink-2">{t.reduced}</p>}
-        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-2" aria-label="Légende">
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-2" aria-label={t.legend}>
           <li>{t.legendSize}</li>
           <li>{t.legendOrbit}</li>
           <li className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-full" style={{ background: growthColor(20) }} aria-hidden />{t.legendUp}</li>

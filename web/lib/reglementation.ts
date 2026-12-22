@@ -1,5 +1,5 @@
 // Rubrique réglementaire : recherche tolérante (accents, voyelles arabes), filtres et repérage des occurrences.
-import { fmtDate, type Locale } from "./format";
+import { fmtDate, type Locale, type TextLang } from "./format";
 import { getDict, t } from "./i18n";
 import type { RegBlock, RegDocument } from "./types";
 
@@ -81,9 +81,16 @@ export function splitRanges(text: string, ranges: [number, number][]): { s: stri
 }
 
 /** Titre principal d'un document dans la langue demandée, sinon dans l'autre. */
-export function docTitle(doc: RegDocument, locale: "fr" | "ar"): string {
-  return doc.titres[locale] ?? doc.titres.fr ?? doc.titres.ar ?? doc.slug;
+export function docTitle(doc: RegDocument, locale: Locale): string {
+  return (locale === "en" ? null : doc.titres[locale]) ?? doc.titres.fr ?? doc.titres.ar ?? doc.slug;
 }
+/** Langue du titre affiché : les titres officiels ne sont pas traduits, ils restent en français ou en arabe. */
+export function docTitleLang(doc: RegDocument, locale: Locale): TextLang {
+  const l: TextLang = locale === "ar" ? "ar" : "fr";
+  return doc.titres[l] ? l : doc.titres.fr ? "fr" : "ar";
+}
+/** Langue des textes officiels à proposer d'abord sur une page. */
+export const textLangFor = (locale: Locale): TextLang => (locale === "ar" ? "ar" : "fr");
 
 export function docYear(doc: RegDocument): number | null {
   return doc.annee ?? doc.versions.fr?.version.annee ?? doc.versions.ar?.version.annee ?? null;

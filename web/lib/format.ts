@@ -1,9 +1,10 @@
 // Mise en forme des nombres, dates et périodes. Chiffres latins en arabe (usage tunisien).
-export type Locale = "fr" | "ar";
-/** Langues d'affichage : l'anglais n'existe que pour quelques pages (app/en). Une page ou un composant qui accepte
- *  SiteLocale est entièrement traduit ; TypeScript refuse qu'il utilise un texte seulement français ou arabe. */
-export type SiteLocale = Locale | "en";
-export const LOCALES: Locale[] = ["fr", "ar"];
+/** Langues du site. */
+export type Locale = "fr" | "ar" | "en";
+export type SiteLocale = Locale;
+/** Langues des textes officiels (codes, lois) et des libellés publiés dans les fichiers de données. */
+export type TextLang = "fr" | "ar";
+export const LOCALES: Locale[] = ["fr", "ar", "en"];
 
 const intlLocale = (l: SiteLocale) => (l === "ar" ? "ar-TN-u-nu-latn" : l === "en" ? "en-GB" : "fr-FR");
 

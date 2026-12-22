@@ -3,7 +3,7 @@
 import { findCompanies, findPhrase, norm } from "./assistant";
 import type { KbCompany } from "./assistant-kb";
 import type { SiteLocale } from "./format";
-import { PATHS, hasEnglish, localeHref, type NavKey } from "./nav";
+import { PATHS, localeHref, type NavKey } from "./nav";
 
 export type Command =
   | { kind: "stop" } | { kind: "back" }
@@ -35,7 +35,7 @@ const PAGE_WORDS: Partial<Record<NavKey, string>> = {
   builder: "graphiques|constructeur|الرسوم|charts", sql: "sql", simulator: "simulateur de scenarios|scenarios|السيناريوهات", fan: "projections|الاسقاطات", report: "rapport mensuel|rapport du mois|التقرير الشهري|monthly report",
   video: "video|video du mois|الفيديو|فيديو", presentation: "presentation|mode presentation|العرض", control: "salle de controle|غرفه المراقبه|control room", story: "recit|secteur en bref|القطاع باختصار|story",
   city: "ville|ville 3d|مدينه|city|3d city", copilot: "copilote|المساعد الصوتي|copilot",
-  galaxy: "galaxie|مجره|galaxy", time: "machine a remonter le temps|الزمن|time machine", graph: "graphe|شبكه المعارف|knowledge graph", ar3d: "realite augmentee|الواقع المعزز|augmented reality",
+  galaxy: "galaxie|مجره|galaxy", time: "machine a remonter le temps|الزمن|time machine", graph: "graphe|شبكه المعارف|knowledge graph",
   learn: "apprendre|glossaire|exercices|تعلم|مسرد|learn|glossary", vintage: "donnees a une date|millesimes", morocco: "maroc|algerie|المغرب|الجزائر|morocco|algeria", motor: "auto|automobile|voiture|السيارات|سيارات|motor|car|cars",
   life: "vie|assurance vie|الحياه|life", health: "sante|maladie|groupe maladie|الصحه|المرض|health", duel: "duel|مواجهه|head to head", merger: "fusion|simulateur de fusion|الاندماج|merger", why: "pourquoi ce chiffre a change|variations",
   search: "recherche|البحث|search", api: "donnees ouvertes|api|البيانات المفتوحه|open data", cite: "citer|kit presse|الاستشهاد|cite|press kit", proofs: "preuves|archives|الاثباتات|proofs",
@@ -121,6 +121,3 @@ export function parseCommand(text: string, scope: CopilotScope, locale: SiteLoca
   }
   return { kind: "ask" };
 }
-
-/** Page rendue en français faute de version anglaise : le copilote le signale. */
-export const isFrenchOnly = (locale: SiteLocale, key: NavKey) => locale === "en" && !hasEnglish(PATHS[key]);

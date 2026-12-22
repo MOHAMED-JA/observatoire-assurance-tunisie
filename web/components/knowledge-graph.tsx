@@ -4,12 +4,13 @@ import Link from "next/link";
 import { Minus, Plus, RotateCcw, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Card } from "./ui/card";
-import type { Locale } from "@/lib/format";
+import { colon, type Locale } from "@/lib/format";
 import { getGrapheDict } from "@/lib/i18n-graphe";
 import { fill } from "@/lib/i18n-plus";
 import { KG_KINDS, neighbours, type KgEdge, type KgKind, type KgNode } from "@/lib/knowledge-graph";
 import { fold } from "@/lib/nav";
 import { useUrlState } from "@/lib/url-state";
+import { textLang, trLabel } from "@/lib/data-labels";
 
 const W = 1000, H = 720, MX = 120, MY = 50;
 /** Une teinte par sorte de nœud, lisible sur fond clair et sombre ; la forme et la légende la doublent. */
@@ -35,7 +36,8 @@ export function KnowledgeGraph({ locale, nodes, edges, year }: { locale: Locale;
   const drag = useRef<{ x: number; y: number; vx: number; vy: number; moved: boolean } | null>(null);
 
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
-  const label = (n: KgNode) => n.label[locale];
+  const label = (n: KgNode) => (n.kind === "text" ? n.label[locale === "ar" ? "ar" : "fr"] : trLabel(n.label, locale));
+  const langOf = (n: KgNode) => (n.kind === "text" ? textLang(label(n)) : undefined);
   const visible = (n: KgNode) => shown.has(n.kind);
   const vNodes = nodes.filter(visible);
   const vEdges = edges.filter((e) => visible(byId.get(e.a)!) && visible(byId.get(e.b)!));
@@ -110,7 +112,7 @@ export function KnowledgeGraph({ locale, nodes, edges, year }: { locale: Locale;
   return (
     <div className="space-y-4" data-testid="knowledge-graph">
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.filters}>
-        <span className="text-sm text-ink-2">{t.filters} :</span>
+        <span className="text-sm text-ink-2">{t.filters}{colon(locale)}</span>
         {KG_KINDS.map((k) => (
           <button key={k} type="button" aria-pressed={shown.has(k)} data-testid={`kg-kind-${k}`}
             onClick={() => setShown((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n; })}
@@ -161,7 +163,7 @@ export function KnowledgeGraph({ locale, nodes, edges, year }: { locale: Locale;
                     opacity={dim ? 0.18 : 1}>
                     {on && <circle r={r + 7 / view.k} fill={COLORS[n.kind]} opacity="0.25" className="motion-safe:animate-pulse" />}
                     <g stroke="var(--surface)" strokeWidth={2 / view.k}><Shape n={n} r={r} fill={COLORS[n.kind]} /></g>
-                    <title>{label(n)}</title>
+                    <title lang={langOf(n)}>{label(n)}</title>
                   </g>
                 );
               })}
@@ -172,7 +174,7 @@ export function KnowledgeGraph({ locale, nodes, edges, year }: { locale: Locale;
                   return (
                     <text key={n.id} x={px(n)} y={down ? py(n) + r + 4 / view.k : py(n) - r - 4 / view.k} dominantBaseline={down ? "hanging" : "auto"} textAnchor="middle" fontSize={(HUBS.has(n.kind) ? 13 : 11.5) * fontK}
                       fontWeight={HUBS.has(n.kind) || n.id === sel ? 600 : 500} className="fill-ink" paintOrder="stroke" stroke="var(--surface)"
-                      strokeWidth={3 * fontK} strokeLinejoin="round">{short(n)}</text>
+                      strokeWidth={3 * fontK} strokeLinejoin="round" lang={langOf(n)}>{short(n)}</text>
                   );
                 })}
               </g>
@@ -198,7 +200,7 @@ export function KnowledgeGraph({ locale, nodes, edges, year }: { locale: Locale;
                   <li key={n.id}><button type="button" onClick={() => { choose(n.id); setQuery(""); }}
                     className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm hover:bg-surface-2">
                     <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: COLORS[n.kind] }} />
-                    <span className="truncate">{label(n)}</span><span className="ms-auto shrink-0 text-xs text-ink-2">{t.kinds[n.kind]}</span>
+                    <span className="truncate" lang={langOf(n)}>{label(n)}</span><span className="ms-auto shrink-0 text-xs text-ink-2">{t.kinds[n.kind]}</span>
                   </button></li>
                 ))}
               </ul>
@@ -212,7 +214,7 @@ export function KnowledgeGraph({ locale, nodes, edges, year }: { locale: Locale;
                   <span aria-hidden className="mt-1.5 size-3 shrink-0 rounded-full" style={{ background: COLORS[current.kind] }} />
                   <div className="min-w-0">
                     <p className="text-xs text-ink-2">{t.kinds[current.kind]}</p>
-                    <h2 className="font-semibold leading-snug" data-testid="kg-selected">{label(current)}</h2>
+                    <h2 className="font-semibold leading-snug" data-testid="kg-selected" lang={langOf(current)}>{label(current)}</h2>
                   </div>
                   <button type="button" onClick={() => setSel(null)} aria-label={t.close} className="ms-auto grid size-8 shrink-0 place-items-center rounded-full hover:bg-surface-2"><X size={16} aria-hidden /></button>
                 </div>
@@ -226,7 +228,7 @@ export function KnowledgeGraph({ locale, nodes, edges, year }: { locale: Locale;
                         <button type="button" onClick={() => choose(x.id)} className="flex w-full items-baseline gap-2 rounded-md px-2 py-1.5 text-start text-sm hover:bg-surface-2">
                           <span aria-hidden className="size-2 shrink-0 translate-y-[-1px] rounded-full" style={{ background: COLORS[n.kind] }} />
                           <span className="min-w-0 flex-1">
-                            <span className="block">{label(n)}</span>
+                            <span className="block" lang={langOf(n)}>{label(n)}</span>
                             <span className="block text-xs text-ink-2">{rel(x)}{x.n ? ` · ${fill(t.docsN, { n: x.n })}` : ""}</span>
                           </span>
                         </button>
@@ -252,8 +254,8 @@ export function KnowledgeGraph({ locale, nodes, edges, year }: { locale: Locale;
               <ul className="space-y-1 text-sm">
                 {nodes.filter((n) => n.kind === k).map((n) => (
                   <li key={n.id}>
-                    {href(n) ? <Link href={href(n)!} className="text-accent underline underline-offset-2">{label(n)}</Link> : <span>{label(n)}</span>}
-                    <span className="text-ink-2"> : {neighbours(n.id, edges).map((x) => `${rel(x)} ${label(byId.get(x.id)!)}${x.n ? ` (${x.n})` : ""}`).join(" ; ")}</span>
+                    {href(n) ? <Link href={href(n)!} className="text-accent underline underline-offset-2" lang={langOf(n)}>{label(n)}</Link> : <span>{label(n)}</span>}
+                    <span className="text-ink-2">{colon(locale)} {neighbours(n.id, edges).map((x, i) => <span key={`${x.id}-${x.rel}-${x.out}`}>{i ? (locale === "fr" ? " ; " : locale === "ar" ? "؛ " : "; ") : ""}{rel(x)} <span lang={langOf(byId.get(x.id)!)}>{label(byId.get(x.id)!)}</span>{x.n ? ` (${x.n})` : ""}</span>)}</span>
                   </li>
                 ))}
               </ul>

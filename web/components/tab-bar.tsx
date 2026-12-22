@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import type { SiteLocale } from "@/lib/format";
 import type { SiteDict } from "@/lib/i18n";
 import { NAV, NAV_GROUPS, PATHS, localeHref } from "@/lib/nav";
-import { FrTag } from "./fr-tag";
 import { NAV_ICONS } from "@/lib/nav-icons";
 import { cn } from "@/lib/utils";
 
@@ -111,7 +110,7 @@ function MoreSheet({ locale, d, isActive, onClose }: { locale: SiteLocale; d: Ta
                           <Icon size={18} />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className={cn("block text-[17px] leading-[22px]", on && "font-semibold text-accent")}>{d.nav[k]}<FrTag locale={locale} path={PATHS[k]} /></span>
+                          <span className={cn("block text-[17px] leading-[22px]", on && "font-semibold text-accent")}>{d.nav[k]}</span>
                           <span className="block text-[13px] leading-[18px] text-ink-2">{d.navDesc[k]}</span>
                         </span>
                         <Chevron size={18} aria-hidden className="text-ink-2" />

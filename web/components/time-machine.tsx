@@ -8,7 +8,7 @@ import { SourceLink } from "./source-link";
 import { Badge } from "./ui/badge";
 import { Card } from "./ui/card";
 import { pageUrl } from "@/lib/analysis";
-import { fmtDate, fmtNumber, type Locale } from "@/lib/format";
+import { withUnit, colon, pctSign, fmtDate, fmtNumber, type Locale } from "@/lib/format";
 import { FRISE_DEFAULT, type FriseEvent } from "@/lib/frise";
 import { getDict } from "@/lib/i18n";
 import { fill } from "@/lib/i18n-plus";
@@ -37,9 +37,9 @@ function Instrument({ s, year, from, to, locale }: { s: TmSeries; year: number; 
     <Card className="flex flex-col gap-2 p-4" data-testid={`tm-${s.id}`}>
       <p className="text-sm font-medium text-ink-2">{t.labels[s.id]}</p>
       <p className="flex items-baseline gap-2">
-        <span className="text-2xl font-semibold tabular-nums" data-testid={`tm-${s.id}-value`}>{p ? `${n(p.valeur, DIGITS[s.id])}${unit ? ` ${unit}` : ""}` : d.na}</span>
+        <span className="text-2xl font-semibold tabular-nums" data-testid={`tm-${s.id}-value`}>{p ? withUnit(n(p.valeur, DIGITS[s.id]) ?? "", unit, locale) : d.na}</span>
         {p && s.id !== "societes" && <span className={`text-xs font-medium ${g === null ? "text-ink-2" : g >= 0 ? "text-[#1f5fd6] dark:text-[#8fb2ff]" : "text-[#c0262c] dark:text-[#ff8a8e]"}`}>
-          {g === null ? t.noYoy : `${g > 0 ? "+" : ""}${n(g, 1)} % ${t.yoy}`}</span>}
+          {g === null ? t.noYoy : `${g > 0 ? "+" : ""}${n(g, 1)}${pctSign(locale)} ${t.yoy}`}</span>}
       </p>
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full overflow-visible" role="img" aria-label={fill(t.chart, { l: t.labels[s.id], a: from, y: year })}>
         <defs>
@@ -126,8 +126,8 @@ export function TimeMachine({ locale, series, leaders, events, from, to }:
                 className="rounded-full border border-line p-2 hover:bg-surface-2 disabled:opacity-40" data-testid="tm-prev"><ChevronLeft size={16} className="rtl:rotate-180" aria-hidden /></button>
               <button type="button" onClick={() => { setPlaying(false); setYear(year + 1); }} disabled={year >= to} aria-label={t.next}
                 className="rounded-full border border-line p-2 hover:bg-surface-2 disabled:opacity-40" data-testid="tm-next"><ChevronRight size={16} className="rtl:rotate-180" aria-hidden /></button>
-              {leader && <p className="ms-auto text-sm"><span className="text-ink-2">{t.leader} : </span><span className="font-semibold">{leader.nom}</span>
-                <span className="text-ink-2"> ({t.share} {n(leader.part, 1)} %)</span></p>}
+              {leader && <p className="ms-auto text-sm"><span className="text-ink-2">{t.leader}{colon(locale)}{" "}</span><span className="font-semibold">{leader.nom}</span>
+                <span className="text-ink-2"> ({t.share} {n(leader.part, 1)}{pctSign(locale)})</span></p>}
             </div>
             <label className="flex items-center gap-3 text-sm">
               <span className="sr-only">{t.year}</span>
@@ -146,7 +146,7 @@ export function TimeMachine({ locale, series, leaders, events, from, to }:
               const k = byYear.get(y)?.length ?? 0;
               const on = y <= year, cur = y === year;
               return (
-                <button key={y} type="button" tabIndex={-1} onClick={() => { setPlaying(false); setYear(y); }} title={`${y} : ${k}`}
+                <button key={y} type="button" tabIndex={-1} onClick={() => { setPlaying(false); setYear(y); }} title={`${y}${colon(locale)} ${k}`}
                   className="group flex h-full flex-1 flex-col-reverse items-center gap-[2px]">
                   <span className={`h-1 w-full rounded-full ${cur ? "bg-accent" : on ? "bg-accent/40" : "bg-line"}`} />
                   {Array.from({ length: Math.ceil((k / maxN) * 10) }, (_, i) => (
@@ -171,7 +171,7 @@ export function TimeMachine({ locale, series, leaders, events, from, to }:
               <li key={e.slug} className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm motion-safe:animate-[tile-in_.5s_ease-out]">
                 <Badge variant="outline">{t.types[e.group === "lf" ? "lf" : e.type] ?? e.type}</Badge>
                 <Link href={`/${locale}/${PATHS.regulation}${e.slug}/`} className="text-accent hover:underline"
-                  lang={/[؀-ۿ]/.test(e.titre[locale]) ? "ar" : "fr"}>{e.titre[locale]}</Link>
+                  lang={/[؀-ۿ]/.test(e.titre[locale === "ar" ? "ar" : "fr"]) ? "ar" : "fr"}>{e.titre[locale === "ar" ? "ar" : "fr"]}</Link>
                 {e.date && <span className="text-xs text-ink-2">{fmtDate(e.date, locale)}</span>}
               </li>
             ))}
@@ -185,7 +185,7 @@ export function TimeMachine({ locale, series, leaders, events, from, to }:
         rows={series.map((s) => {
           const p = pointAt(s, year), g = yoy(s, year), unit = t.units[s.id];
           return [{ raw: t.labels[s.id], text: `${t.labels[s.id]}${unit ? ` (${unit})` : ""}` },
-            { raw: p?.valeur ?? null, text: p ? n(p.valeur, DIGITS[s.id]) : d.na }, { raw: g, text: g === null ? "" : `${n(g, 1)} %` }];
+            { raw: p?.valeur ?? null, text: p ? n(p.valeur, DIGITS[s.id]) : d.na }, { raw: g, text: g === null ? "" : `${n(g, 1)}${pctSign(locale)}` }];
         })} />
       <p className="text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge> {t.calc}</p>
     </div>

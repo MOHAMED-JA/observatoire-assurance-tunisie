@@ -1,5 +1,5 @@
 // Textes FR/AR de la fiche d'une page par société (A4, imprimable et téléchargeable en PDF).
-import type { Locale, SiteLocale } from "./format";
+import type { SiteLocale } from "./format";
 
 const fr = {
   title: "Fiche {nom}",
@@ -75,8 +75,42 @@ const ar: FicheDict = {
   footer: "مرصد التأمين في تونس: أرقام رسمية عمومية، كل قيمة مرتبطة بوثيقتها. الصفحة على الإنترنت: {u}",
 };
 
-export function getFicheDict(locale: Locale): FicheDict;
-export function getFicheDict(locale: SiteLocale): Pick<FicheDict, "open">;
-export function getFicheDict(locale: SiteLocale): Pick<FicheDict, "open"> {
-  return locale === "en" ? { open: "One-page sheet (PDF)" } : locale === "ar" ? ar : fr;
+const en: FicheDict = {
+  title: "{nom}: company sheet",
+  kicker: "Company sheet",
+  open: "One-page sheet (PDF)",
+  back: "Back to the company page",
+  print: "Print",
+  download: "Download the PDF",
+  downloadNote: "One-page A4 PDF, produced each time the site is published from the same data.",
+  asOf: "Data at {d}",
+  listed: "Listed on the stock exchange",
+  notListed: "Not listed",
+  market: "Market (written premiums, FTUSA)",
+  primes: "Written premiums {y}",
+  share: "Market share {y}",
+  rank: "Rank {y}",
+  rankValue: "{r} of {n}",
+  growth: "Change {a}–{b}",
+  chart: "Written premiums by year (million dinars; years published and checked)",
+  reinsurer: "Reinsurer: it is not in the FTUSA premium ranking.",
+  noMarket: "This company is not in the FTUSA premium ranking.",
+  branches: "Premiums by line of business {y} (FTUSA)",
+  branchesNone: "Breakdown by line of business not published for this company.",
+  others: "Other lines",
+  ratios: "Key ratios {y} (financial statements filed with the CMF)",
+  ratiosNone: "No financial statement of this company could be read: ratios not available.",
+  ratiosOld: "Latest year read: {y}.",
+  col: { ratio: "Ratio", value: "Company", sector: "Sector", target: "Benchmark", ok: "Met" },
+  yes: "yes", no: "no",
+  calc: "Ratios calculated by the observatory from the published items (unofficial calculation). Sector: direct insurance, at least three companies.",
+  amounts: "Total assets {ta} · Shareholders' equity {cp} · Net result {rn} (m TND)",
+  stock: "Tunis Stock Exchange {y}",
+  sources: "Sources",
+  src: { ftusa: "FTUSA, annual report {y}, p. {p}", ftusaMarket: "premiums and shares", ftusaBranches: "lines of business", cmf: "CMF, financial statements {y}", bvmt: "Tunis Stock Exchange, company page" },
+  footer: "Tunisia Insurance Observatory: official public figures, every value links to its document. Online page: {u}",
+};
+
+export function getFicheDict(locale: SiteLocale): FicheDict {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

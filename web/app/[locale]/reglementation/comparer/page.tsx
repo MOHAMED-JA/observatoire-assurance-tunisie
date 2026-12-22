@@ -11,7 +11,7 @@ import type { Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getVersionsDict } from "@/lib/i18n-versions";
 import { PATHS } from "@/lib/nav";
-import { blockAnchors, docTitle } from "@/lib/reglementation";
+import { blockAnchors, docTitle, docTitleLang, textLangFor } from "@/lib/reglementation";
 import { sectionMeta } from "@/lib/seo";
 import type { RegBlock } from "@/lib/types";
 import type { ComparedArticle } from "@/lib/versions";
@@ -37,13 +37,14 @@ function articleAnchors(text: string | null | undefined, comparison: string): Re
 export default async function ComparePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const v = getVersionsDict(locale);
+  const first = textLangFor(locale);
   const items: ComparisonItem[] = getReglementation().documents.flatMap((doc) =>
     (doc.comparaisons ?? []).map((comparison) => ({
-      comparison, title: docTitle(doc, locale), anchors: articleAnchors(doc.versions[comparison.langue]?.fichier, comparison.fichier),
+      comparison, title: docTitle(doc, locale), titleLang: docTitleLang(doc, locale), anchors: articleAnchors(doc.versions[comparison.langue]?.fichier, comparison.fichier),
       reader: `/${locale}/${PATHS.regulation}${doc.slug}/?langue=${comparison.langue}`,
     })))
     // d'abord les textes dans la langue de la page, le plus long en tête
-    .sort((a, b) => Number(b.comparison.langue === locale) - Number(a.comparison.langue === locale) || b.comparison.nb_articles - a.comparison.nb_articles);
+    .sort((a, b) => Number(b.comparison.langue === first) - Number(a.comparison.langue === first) || b.comparison.nb_articles - a.comparison.nb_articles);
 
   return (
     <div data-testid="versions-page">

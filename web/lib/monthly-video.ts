@@ -71,7 +71,7 @@ const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", 
 const TYPES: Record<string, string> = { indicateurs: "indicateurs trimestriels", etats: "états financiers annuels", etats_semestre: "états financiers semestriels", rapport: "rapports", actualite: "actualités" };
 
 /** Pages présentées à tour de rôle dans la scène « À découvrir » (une par mois). */
-export const FEATURES = ["galaxy", "time", "graph", "fan", "ar3d", "control", "benchmark", "agents", "story", "learn"] as const;
+export const FEATURES = ["galaxy", "time", "graph", "fan", "city", "control", "benchmark", "agents", "story", "learn"] as const;
 export const featureOfMonth = (mois: string) => FEATURES[(Number(mois.slice(0, 4)) * 12 + Number(mois.slice(5, 7)) - 1) % FEATURES.length]!;
 
 /** Mois couvert : le mois précédent pendant la première semaine (vidéo du 1er), sinon le mois en cours jusqu'à ce jour. */

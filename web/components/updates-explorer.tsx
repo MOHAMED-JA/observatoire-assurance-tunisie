@@ -8,12 +8,13 @@ import { DataTable, type Column } from "./data-table";
 import { Select } from "./ui/select";
 import { ViewPanel, ViewTabs } from "./view-tabs";
 import { eventDay, eventTitle, isNewSince, readFollowed, takeLastVisit, writeFollowed } from "@/lib/changes";
-import { fmtDate, fmtDateTime, fmtNumber, fmtPeriod, pctChange, toNumber, type Locale } from "@/lib/format";
+import { colon, pctSign, fmtDate, fmtDateTime, fmtNumber, fmtPeriod, pctChange, toNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import type { Changes } from "@/lib/types";
 import { oneOf, useUrlState } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
+import { trLabel } from "@/lib/data-labels";
 
 export interface UpdatesCompany { id: number; nom: string; cle: string; logo: string | null }
 
@@ -74,11 +75,11 @@ export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; d
     const pct = pctChange(b, a);
     return [
       { text: name(r.company_id) ?? String(r.company_id), raw: name(r.company_id) ?? "" },
-      { text: (locale === "ar" ? r.libelle_ar : r.libelle_fr).replace(/ – (Total|المجموع)$/, ""), raw: r.libelle_fr },
+      { text: trLabel({ fr: r.libelle_fr, ar: r.libelle_ar }, locale).replace(/ – (Total|المجموع)$/, ""), raw: r.libelle_fr },
       { text: fmtPeriod(r.periode, locale), raw: r.periode },
       { text: fmtVal(r.ancienne_valeur, r.unite), raw: a },
       { text: fmtVal(r.nouvelle_valeur, r.unite), raw: b },
-      { text: pct === null ? d.na : `${pct > 0 ? "+" : ""}${fmtNumber(pct, locale, 1)} %`, raw: pct },
+      { text: pct === null ? d.na : `${pct > 0 ? "+" : ""}${fmtNumber(pct, locale, 1)}${pctSign(locale)}`, raw: pct },
       { text: fmtDate(r.date, locale) ?? d.na, raw: r.date ?? "" },
       r.document ? { text: t.newer, href: r.document, raw: r.document } : { text: d.na, raw: "" },
     ];

@@ -8,7 +8,7 @@ import { DuelRows, duelStyle, useDuel } from "./duel-board";
 import { PrintButton } from "./print-button";
 import type { Benchmark } from "@/lib/benchmark";
 import { buildDuel, duelSources, verdict } from "@/lib/duel";
-import { fmtDate, type SiteLocale } from "@/lib/format";
+import { colon, fmtDate, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getDuelDict } from "@/lib/i18n-duel";
 import { fill } from "@/lib/i18n-plus";
@@ -56,7 +56,7 @@ export function DuelSheet({ locale, data: bm, site, generated }: { locale: SiteL
             )}
             <footer className="mt-3 border-t border-line pt-2 text-[9.5px] leading-snug text-ink-2">
               <p>{t.duel.rule}</p>
-              <p className="mt-1">{t.duel.sources} : {duelSources(bm, [a, b], duel.themes.flatMap((x) => x.rows.map((r) => r.ind)), year).map((s) => `${s.nom} (${s.noms.join(", ")})`).filter((x, i, l) => l.indexOf(x) === i).join(" · ")}. {fill(t.duel.generated, { d: fmtDate(generated, locale) ?? "" })}. <span dir="ltr">{site}</span></p>
+              <p className="mt-1">{t.duel.sources}{colon(locale)} {duelSources(bm, [a, b], duel.themes.flatMap((x) => x.rows.map((r) => r.ind)), year).map((s) => `${s.nom} (${s.noms.join(", ")})`).filter((x, i, l) => l.indexOf(x) === i).join(" · ")}. {fill(t.duel.generated, { d: fmtDate(generated, locale) ?? "" })}. <span dir="ltr">{site}</span></p>
             </footer>
           </article>
         </div>

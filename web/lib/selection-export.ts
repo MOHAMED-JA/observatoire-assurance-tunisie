@@ -4,8 +4,9 @@
  * le site : primes émises, parts et rangs (FTUSA), ratios calculés sur les états financiers (CMF).
  * Une valeur absente reste une case vide (Excel) ou « non disponible » (PowerPoint) : rien n'est estimé.
  */
-import { fmtDate, fmtNumber, type Locale } from "./format";
+import { fmtTarget, pctSign, unitM, withUnit, fmtDate, fmtNumber, type Locale } from "./format";
 import { getSelectionDict, type SelectionDict } from "./i18n-selection";
+import { ratioLabel } from "./data-labels";
 
 export interface SeriePoint { annee: number; primes: number | null; part: number | null; rang: number | null; n: number | null }
 
@@ -80,7 +81,7 @@ export async function buildXlsx(sel: CompanySummary[], ctx: ExportContext, local
       sheet: t.sheetSummary, stickyRowsCount: 1, rightToLeft: rtl,
       columns: [{ width: 34 }, { width: 10 }, { width: 18 }, { width: 14 }, { width: 10 }, { width: 16 }, { width: 12 }, { width: 12 }, { width: 14 }],
       data: [
-        [head(t.company), head(t.year), head(t.primes), head(t.share), head(t.rank), head(t.growth), head(t.exercise), head("ROE"), head(locale === "ar" ? "النسبة المجمعة" : "Ratio combiné")],
+        [head(t.company), head(t.year), head(t.primes), head(t.share), head(t.rank), head(t.growth), head(t.exercise), head("ROE"), head(ratioLabel({ code: "combine", fr: "Ratio combiné", ar: "النسبة المجمعة" }, locale))],
         ...sel.map((c) => [txt(c.nom), num(c.annee, "0"), num(c.primes), num(c.part, "0.00"), num(c.rang, "0"),
           num(c.croissance === null ? null : c.croissance * 100, "+0.0;-0.0;0.0"), num(c.ex?.annee, "0"),
           num(c.ex?.ratios.roe, "0.0%"), num(c.ex?.ratios.combine, "0.0%")]),
@@ -105,8 +106,8 @@ export async function buildXlsx(sel: CompanySummary[], ctx: ExportContext, local
         [head(`${t.ratio} (${ry})`), ...sel.map((c) => head(c.ex && c.ex.annee !== ry ? `${c.nom} (${c.ex.annee})` : c.nom)), head(`${t.sector} ${ry}`), head(t.target)],
         ...ctx.ratios.map((r) => {
           const f = r.multiple ? "0.00\" x\"" : "0.0%";
-          return [txt(locale === "ar" ? r.ar : r.fr), ...sel.map((c) => num(c.ex?.ratios[r.code], f)),
-            num(ctx.secteur[String(ry)]?.[r.code], f), txt(r.cible)];
+          return [txt(ratioLabel(r, locale)), ...sel.map((c) => num(c.ex?.ratios[r.code], f)),
+            num(ctx.secteur[String(ry)]?.[r.code], f), txt(fmtTarget(r.cible, locale))];
         }),
       ],
     });
@@ -159,7 +160,7 @@ export async function buildPptx(sel: CompanySummary[], ctx: ExportContext, local
   const { default: PptxGenJS } = await import("pptxgenjs");
   const t = getSelectionDict(locale);
   const rtl = locale === "ar";
-  const lang = rtl ? "ar-TN" : "fr-FR";
+  const lang = rtl ? "ar-TN" : locale === "en" ? "en-GB" : "fr-FR";
   const font = rtl ? "Arial" : "Calibri";
   const align = rtl ? "right" : "left";
   const na = t.na;
@@ -168,12 +169,12 @@ export async function buildPptx(sel: CompanySummary[], ctx: ExportContext, local
   const name = (x: string) => (rtl ? `\u202A${x}\u202C` : x);
   const fmt = (v: number | null | undefined, d = 1) => (v === null || v === undefined ? null : fmtNumber(v, locale, d));
   const n = (v: number | null | undefined, d = 1) => { const f = fmt(v, d); return f === null ? na : num(f); };
-  const unit = (v: number | null | undefined, u: string, d = 1) => { const f = fmt(v, d); return f === null ? na : num(`${f} ${u}`); };
-  const signed = (v: number | null) => (v === null ? na : num(`${v >= 0 ? "+" : "−"}${fmtNumber(Math.abs(v * 100), locale, 1)} %`));
-  const rank = (r: number | null, of: number | null) => (r === null ? na : rtl ? num(`${r}`) + " من " + num(`${of ?? "?"}`) : `${r} / ${of ?? "?"}`);
+  const unit = (v: number | null | undefined, u: string, d = 1) => { const f = fmt(v, d); return f === null ? na : num(withUnit(f, u, locale)); };
+  const signed = (v: number | null) => (v === null ? na : num(`${v >= 0 ? "+" : "−"}${fmtNumber(Math.abs(v * 100), locale, 1)}${pctSign(locale)}`));
+  const rank = (r: number | null, of: number | null) => (r === null ? na : rtl ? num(`${r}`) + " من " + num(`${of ?? "?"}`) : locale === "en" ? `${r} of ${of ?? "?"}` : `${r} / ${of ?? "?"}`);
   const ratio = (code: string, v: number | null | undefined) => {
     if (v === null || v === undefined) return na;
-    return num(ctx.ratios.find((r) => r.code === code)?.multiple ? `${fmtNumber(v, locale, 2)} x` : `${fmtNumber(v * 100, locale, 1)} %`);
+    return num(ctx.ratios.find((r) => r.code === code)?.multiple ? `${fmtNumber(v, locale, 2)} x` : `${fmtNumber(v * 100, locale, 1)}${pctSign(locale)}`);
   };
 
   const pptx = new PptxGenJS();
@@ -250,7 +251,7 @@ export async function buildPptx(sel: CompanySummary[], ctx: ExportContext, local
     for (const [i, c] of sel.entries()) {
       const s = slide(c.nom, `${t.srcFtusa} · ${t.srcCmf}`);
       const kpis: [string, string][] = [
-        [fill(t.kpiPrimes, { y: c.annee ?? "" }), unit(c.primes, rtl ? "م.د" : "MDT")],
+        [fill(t.kpiPrimes, { y: c.annee ?? "" }), unit(c.primes, rtl ? "م.د" : unitM(locale))],
         [fill(t.kpiShare, { y: c.annee ?? "" }), unit(c.part, "%", 2)],
         [fill(t.kpiRank, { y: c.annee ?? "" }), rank(c.rang, c.n)],
         [t.kpiGrowth, signed(c.croissance)],
@@ -272,7 +273,7 @@ export async function buildPptx(sel: CompanySummary[], ctx: ExportContext, local
         const sect = ctx.secteur[String(c.ex.annee)] ?? {};
         const hdr = (v: string) => ({ text: v, options: { bold: true, color: INK, fill: { color: SOFT } } });
         const rows = [[hdr(fill(t.ratiosOf, { y: c.ex.annee })), hdr(t.value), hdr(t.sector), hdr(t.target)],
-          ...ctx.ratios.map((r) => [locale === "ar" ? r.ar : r.fr, ratio(r.code, c.ex!.ratios[r.code]), ratio(r.code, sect[r.code]), r.cible ?? "—"]
+          ...ctx.ratios.map((r) => [ratioLabel(r, locale), ratio(r.code, c.ex!.ratios[r.code]), ratio(r.code, sect[r.code]), fmtTarget(r.cible, locale) ?? "—"]
             .map((v) => ({ text: v, options: {} })))];
         s.addTable(rows, { ...base, x: 7.0, y: 2.55, w: 5.85, fontSize: 9, color: INK, border: { type: "solid", pt: 0.5, color: LINE },
           colW: [3.15, 0.95, 0.95, 0.8], rowH: 0.3, margin: 0.04, autoPage: false });
@@ -291,8 +292,8 @@ export async function buildPptx(sel: CompanySummary[], ctx: ExportContext, local
       const s = slide(`${t.ratiosEx} (${ry})`, t.srcCmf);
       const hdr = (v: string) => ({ text: v, options: { bold: true, color: INK, fill: { color: SOFT } } });
       const rows = [[hdr(t.ratio), ...group.map((c) => hdr(name(c.ex!.annee !== ry ? `${c.nom} (${c.ex!.annee})` : c.nom))), hdr(t.sector), hdr(t.target)],
-        ...ctx.ratios.map((r) => [locale === "ar" ? r.ar : r.fr, ...group.map((c) => ratio(r.code, c.ex!.ratios[r.code])),
-          ratio(r.code, ctx.secteur[String(ry)]?.[r.code]), r.cible ?? "—"].map((v) => ({ text: v, options: {} })))];
+        ...ctx.ratios.map((r) => [ratioLabel(r, locale), ...group.map((c) => ratio(r.code, c.ex!.ratios[r.code])),
+          ratio(r.code, ctx.secteur[String(ry)]?.[r.code]), fmtTarget(r.cible, locale) ?? "—"].map((v) => ({ text: v, options: {} })))];
       const first = 3.2, rest = (W - 1 - first) / (group.length + 2);
       s.addTable(rows, { ...base, x: 0.5, y: 1.2, w: W - 1, fontSize: 10, color: INK, border: { type: "solid", pt: 0.5, color: LINE },
         colW: [first, ...group.map(() => rest), rest, rest], autoPage: false });

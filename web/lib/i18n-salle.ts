@@ -1,5 +1,5 @@
 // Textes de la « Salle de contrôle », en français et en arabe.
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 
 const fr = {
   title: "Salle de contrôle",
@@ -43,4 +43,26 @@ const ar: typeof fr = {
   noAlert: "لا يوجد تغيير حديث في النسب الشهرية أو النسبة المديرية.",
   note: "التنبيه مجرد ملاحظة على الملفات المنشورة (نسبة مديرية أو شهرية عُدّلت منذ أقل من 45 يوما، قيم مراجعة، جمع متأخر بأكثر من 36 ساعة) دون تأويل.",
 };
-export const getSalleDict = (locale: Locale) => (locale === "ar" ? ar : fr);
+const en: typeof fr = {
+  title: "Control room",
+  intro: "A wall screen to follow the sector: the indicators rotate, the ticker announces the latest publications and the alerts point out what has just changed. Go full screen on a television or a large monitor.",
+  full: "Full screen",
+  exitFull: "Leave full screen",
+  pause: "Pause the rotation",
+  play: "Resume the rotation",
+  tunis: "Tunis time",
+  live: "Published data",
+  page: "Screen {i} of {n}",
+  kpis: "Indicators",
+  ticker: "Latest publications",
+  alerts: "Alerts",
+  vs: "previous: {v}",
+  rateChange: "{l}: {a} → {b} since {d}",
+  revisions: "{n} values revised by {c} companies (latest revision on {d})",
+  freshOk: "Collection up to date: last success on {d}",
+  freshLate: "Collection late: last success on {d}, {h} hours ago",
+  noAlert: "No recent change in the monthly rates or in the policy rate.",
+  note: "An alert is only an observation on the published files (policy rate or monthly rate changed less than 45 days ago, revised values, collection more than 36 hours late), without interpretation.",
+};
+
+export const getSalleDict = (l: SiteLocale) => (l === "en" ? en : l === "ar" ? ar : fr);

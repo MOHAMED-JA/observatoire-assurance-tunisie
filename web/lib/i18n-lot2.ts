@@ -1,5 +1,5 @@
 // Textes FR/AR : constructeur de graphiques, SQL dans le navigateur, simulateur de scénarios, rapport mensuel.
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 
 const fr = {
   nav: { builder: "Constructeur de graphiques", sql: "Requêtes SQL", simulator: "Simulateur de scénarios", report: "Rapport mensuel" },
@@ -203,6 +203,105 @@ const ar: Lot2Dict = {
   },
 };
 
-export function getLot2Dict(locale: Locale): Lot2Dict {
-  return locale === "ar" ? ar : fr;
+const en: Lot2Dict = {
+  nav: { builder: "Chart builder", sql: "SQL queries", simulator: "Scenario simulator", report: "Monthly report" },
+  builder: {
+    title: "Chart builder",
+    intro: "Choose a measure, the companies to compare, the period and the type of chart. All the annual values on the site are available; each comes from an official document, and the ratios calculated by the observatory are flagged. The page address keeps your choices: copy it to share the chart.",
+    family: "Family",
+    families: { ftusa: "Premiums and shares (FTUSA)", branche: "Premiums by line of business (FTUSA)", ratio: "Ratios (calculated by the observatory, financial statements)", poste: "Financial statement items (CMF)", cga: "Market by line of business (CGA)", activite: "Activity indicators (CMF)" },
+    measure: "Measure",
+    entities: "Companies compared ({n}/{max})",
+    entitiesTitle: "Companies compared",
+    remove: "Remove",
+    filter: "Filter the companies",
+    clear: "Remove all",
+    max: "{max} series at most: remove one to add another.",
+    type: "Type",
+    types: { line: "Lines", bar: "Bars", rank: "Ranking" },
+    from: "From", to: "To", year: "Year",
+    calculated: "Calculated by the observatory from the published documents (unofficial).",
+    unit: "Unit: {u}",
+    source: "Source: {s}",
+    empty: "No value for this choice.",
+    gaps: "Not available for these years: {y}. The document was not published, or its table did not pass the checks (for example sum of the companies ≠ published total): it is not shown rather than risk a wrong figure.",
+    loading: "Loading the data…",
+    table: "See the values",
+    entity: "Company", annee: "Year",
+    sector: "Sector", market: "Market (CGA)",
+  },
+  sql: {
+    title: "SQL queries in the browser",
+    intro: "Query all the data of the site in SQL, with no account and no server: the DuckDB engine runs in your browser (about 36 MB downloaded the first time, then kept in the browser cache). The result can be downloaded as CSV or Parquet.",
+    start: "Load the SQL engine",
+    starting: "Loading the engine…",
+    ready: "Ready: tables {t}",
+    run: "Run",
+    running: "Running…",
+    examples: "Examples",
+    ex: {
+      top: "Top 10 companies by premiums (latest year)",
+      roe: "Average ROE of the companies by year",
+      auto: "Share of motor in the sector's premiums",
+      rates: "Policy rate and TMM: latest values",
+    },
+    rows: "{n} row(s)",
+    truncated: "{n} rows shown out of {t}; the download contains everything.",
+    csv: "Download CSV",
+    parquet: "Download Parquet",
+    schema: "Available tables",
+    error: "Error",
+    note: "The tables are rebuilt each time the site is published, from the open files (/donnees/). Table and column names are in French. The DuckDB-WASM engine (MIT licence) is served by the site itself; the query runs entirely on your device.",
+    nlTitle: "Ask a question in plain language",
+    nlLabel: "Your question",
+    nlPlaceholder: "e.g. STAR premiums since 2018",
+    nlGo: "Turn into SQL and run",
+    nlWorking: "Reading the question…",
+    nlUnderstood: "Understood as",
+    nlTry: "Try",
+    nlSamples: ["STAR premiums since 2018", "top 5 companies by ROE", "sector loss ratio between 2015 and 2024", "compare COMAR and GAT net result 2023", "policy rate since 2020"],
+  },
+  sim: {
+    title: "Scenario simulator",
+    intro: "What would happen to the main balances of the sector if inflation, the TMM or the loss ratio changed? Set the assumptions: the calculation starts from the latest published aggregate accounts and applies simple rules, shown below. It is an educational simulation, not a forecast.",
+    warning: "Unofficial simulation by the observatory: a simple model with explicit assumptions, with no value as a forecast or as advice.",
+    base: "Starting point: aggregate accounts {y} of {n} companies (CMF financial statements)",
+    hyp: "Assumptions",
+    growth: "Premium growth",
+    inflation: "Inflation of claims costs",
+    lossShock: "Claims shock (frequency)",
+    tmm: "Change in the TMM",
+    passThrough: "Share of the TMM change passed on to the investment yield",
+    expenses: "Growth of operating expenses",
+    reset: "Back to the default assumptions",
+    defaults: "By default: growth of premiums and expenses = average of the last 3 annual growth rates of the sector's premiums (FTUSA); inflation = latest year-on-year CPI change published by the INS ({d}); TMM unchanged; pass-through 50%.",
+    results: "Simulated results",
+    col: { item: "Item", base: "Base {y}", sim: "Simulated {y}", delta: "Difference" },
+    items: { pa: "Earned premiums", cs: "Claims incurred", fg: "Operating expenses", sp: "Claims / premiums", combine: "Combined ratio", rplac: "Investment income", rendement: "Investment yield", res: "Technical and financial result (before tax)" },
+    formulas: "Calculation rules",
+    f: [
+      "Simulated earned premiums = base × (1 + growth).",
+      "Simulated claims incurred = base × (1 + growth) × (1 + inflation) × (1 + claims shock).",
+      "Simulated operating expenses = base × (1 + expense growth).",
+      "Simulated yield = base aggregate yield + TMM change × share passed on; investment income = implied investments (base income ÷ base yield) × (1 + growth) × simulated yield.",
+      "Result = premiums − claims − expenses + investment income (tax, reinsurance and other items not modelled).",
+    ],
+    na: "Aggregate accounts not available: the simulation cannot run.",
+  },
+  report: {
+    title: "Monthly report",
+    intro: "A printable summary of the latest published figures, produced automatically every month as a PDF from the site data. The reports of previous months remain available.",
+    current: "Today's version (print or save as PDF)",
+    archive: "Archived PDF reports (in French)",
+    none: "No archived report yet: the first one will be produced on the 1st of next month.",
+    print: "Print / PDF",
+    heading: "Tunisia Insurance Observatory — report of {d}",
+    kpi: { primes: "Premiums {y} (FTUSA)", pen: "Penetration {y}", hhi: "Concentration (HHI) {y}", health: "{y}: {v}/100 (unofficial calculation by the observatory)" },
+    sections: { market: "Market", health: "Sector health", rates: "Rates and inflation", news: "Latest official publications", updates: "Recent changes" },
+    generated: "Produced on {d} from the published data. Official figures linked to their sources on the site; calculated indicators flagged as such.",
+  },
+};
+
+export function getLot2Dict(locale: SiteLocale): Lot2Dict {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

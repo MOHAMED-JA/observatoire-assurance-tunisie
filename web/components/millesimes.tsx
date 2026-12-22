@@ -9,6 +9,7 @@ import { getMillesimesDict } from "@/lib/i18n-millesimes";
 import { corrections, dateParDefaut, enMDT, lignes, societes, type Millesimes, type Version } from "@/lib/millesimes";
 import { useUrlState } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
+import { measureLabel } from "@/lib/data-labels";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
@@ -50,7 +51,7 @@ export function MillesimesExplorer({ locale, noms }: { locale: Locale; noms: Rec
   if (err) return <p className="text-sm text-ink-2">{t.erreur}</p>;
   if (!m || !ind) return <p className="text-sm text-ink-2">{t.chargement}</p>;
   const nom = (id: number) => noms[id] ?? `#${id}`;
-  const lib = (c: string) => { const i = m.indicateurs.find((x) => x.code === c); return i ? i[locale] : c; };
+  const lib = (c: string) => { const i = m.indicateurs.find((x) => x.code === c); return i ? measureLabel(i, locale) : c; };
   const unite = (c: string) => m.indicateurs.find((x) => x.code === c)?.unite ?? "";
   const val = (v: Version | null, c: string) => (v ? nf(enMDT(v[1], unite(c))) : null);
   // une petite correction peut disparaître à deux décimales : on ajoute des décimales jusqu'à la voir (6 au plus = 1 dinar)
@@ -79,7 +80,7 @@ export function MillesimesExplorer({ locale, noms }: { locale: Locale; noms: Rec
             {ids.map((id) => <option key={id} value={id}>{nom(id)}</option>)}
           </Select>
           <Select id="ml-indicateur" label={t.indicateur} value={ind.code} onChange={(e) => setCode(e.target.value)} data-testid="ml-indicateur">
-            {m.indicateurs.map((i) => <option key={i.code} value={i.code}>{i[locale]}</option>)}
+            {m.indicateurs.map((i) => <option key={i.code} value={i.code}>{measureLabel(i, locale)}</option>)}
           </Select>
         </div>
         <p className="mt-3 text-xs text-ink-2">{t.enMDT}</p>

@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Check, Database, Download, MessageSquareText, Play } from "lucide-react";
 import { toCsv } from "./data-table";
-import { type Locale } from "@/lib/format";
+import { colon, type Locale } from "@/lib/format";
 import { fill } from "@/lib/i18n-plus";
 import { getLot2Dict } from "@/lib/i18n-lot2";
 import type { LongData } from "@/lib/long-data";
@@ -141,7 +141,7 @@ export function SqlConsole({ locale }: { locale: Locale }) {
 
   const ask = (text: string = question) => {
     if (!nlCtx.current) return;
-    const res = questionToSql(text, nlCtx.current, locale === "ar" ? "ar" : "fr");
+    const res = questionToSql(text, nlCtx.current, locale);
     setNl(res);
     if (res.ok) { setSql(res.sql); void run(res.sql); }
   };
@@ -163,7 +163,7 @@ export function SqlConsole({ locale }: { locale: Locale }) {
           className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-medium text-accent-ink disabled:opacity-60 cursor-pointer">
           <Database size={16} aria-hidden />{state === "loading" ? t.starting : t.start}
         </button>
-        {error && <p className="mt-3 text-sm text-[var(--critical)]" role="alert">{t.error} : {error}</p>}
+        {error && <p className="mt-3 text-sm text-[var(--critical)]" role="alert">{t.error}{colon(locale)} {error}</p>}
       </div>
     );
   }
@@ -174,7 +174,7 @@ export function SqlConsole({ locale }: { locale: Locale }) {
       <details className="rounded-xl border border-line bg-surface p-3 text-sm">
         <summary className="cursor-pointer font-medium">{t.schema}</summary>
         <ul className="mt-2 space-y-1 font-mono text-xs" dir="ltr">
-          {tables.map((x) => <li key={x.name}><b>{x.name}</b> ({x.n}) : {x.cols.join(", ")}</li>)}
+          {tables.map((x) => <li key={x.name}><b>{x.name}</b> ({x.n}){colon(locale)} {x.cols.join(", ")}</li>)}
         </ul>
       </details>
       <form className="rounded-xl border border-line p-3" data-testid="nl-form"
@@ -192,7 +192,7 @@ export function SqlConsole({ locale }: { locale: Locale }) {
           </button>
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-ink-2">{t.nlTry} :</span>
+          <span className="text-ink-2">{t.nlTry}{colon(locale)}</span>
           {t.nlSamples.map((s) => (
             <button key={s} type="button" onClick={() => { setQuestion(s); ask(s); }} data-testid="nl-sample"
               className="rounded-full border border-line px-3 py-1 hover:border-accent cursor-pointer" dir="auto">{s}</button>
@@ -201,13 +201,13 @@ export function SqlConsole({ locale }: { locale: Locale }) {
         {nl && (
           <p role="status" aria-live="polite" data-testid={nl.ok ? "nl-explain" : "nl-fail"}
             className={cn("mt-3 text-sm", nl.ok ? "text-ink" : "text-[var(--critical)]")}>
-            {nl.ok && <b>{t.nlUnderstood} : </b>}{nl.explain}
+            {nl.ok && <b>{t.nlUnderstood}{colon(locale)}{" "}</b>}{nl.explain}
           </p>
         )}
-        <p className="mt-2 text-xs text-ink-2">{NL_NOTE[locale === "ar" ? "ar" : "fr"]}</p>
+        <p className="mt-2 text-xs text-ink-2">{NL_NOTE[locale]}</p>
       </form>
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-ink-2">{t.examples} :</span>
+        <span className="text-ink-2">{t.examples}{colon(locale)}</span>
         {Object.keys(SQL_EXAMPLES).map((k) => (
           <button key={k} type="button" aria-pressed={sql === SQL_EXAMPLES[k]} data-testid={`sql-example-${k}`}
             onClick={() => { setSql(SQL_EXAMPLES[k]!); void run(SQL_EXAMPLES[k]!); }}
@@ -238,7 +238,7 @@ export function SqlConsole({ locale }: { locale: Locale }) {
           </>
         )}
       </div>
-      {error && <p className="text-sm text-[var(--critical)]" role="alert" data-testid="sql-error">{t.error} : {error}</p>}
+      {error && <p className="text-sm text-[var(--critical)]" role="alert" data-testid="sql-error">{t.error}{colon(locale)} {error}</p>}
       {result && (
         <div>
           <p className="mb-2 text-xs text-ink-2" data-testid="sql-count">

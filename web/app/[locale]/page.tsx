@@ -23,7 +23,6 @@ import { datasetLd, ldJson, websiteLd } from "@/lib/jsonld";
 import { LINKEDIN } from "@/components/author-credit";
 import { rateLabel } from "@/lib/data-labels";
 import { localeHref, PATHS } from "@/lib/nav";
-import { FrTag } from "@/components/fr-tag";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -104,7 +103,7 @@ export default async function Home({ params }: { params: Promise<{ locale: SiteL
                 {d.home.seeMarket}<ArrowRight size={16} className="rtl:rotate-180" aria-hidden />
               </Link>
               <Link href={localeHref(locale, PATHS.compare)} className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium text-white ring-1 ring-white/25 transition-colors hover:bg-white/10">
-                {d.ui.compareCta}<FrTag locale={locale} path={PATHS.compare} />
+                {d.ui.compareCta}
               </Link>
             </div>
           </div>
@@ -201,7 +200,7 @@ export default async function Home({ params }: { params: Promise<{ locale: SiteL
         <CardHeader>
           <div><CardTitle>{d.ui.latestNews}</CardTitle><CardDescription>{d.ui.latestNewsSub}</CardDescription></div>
           <Link href={localeHref(locale, PATHS.news)} className="inline-flex items-center gap-1 text-sm text-accent hover:underline">
-            {d.ui.seeAllNews}<FrTag locale={locale} path={PATHS.news} /><ArrowRight size={14} className="rtl:rotate-180" aria-hidden />
+            {d.ui.seeAllNews}<ArrowRight size={14} className="rtl:rotate-180" aria-hidden />
           </Link>
         </CardHeader>
         <div className="grid gap-x-10 gap-y-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">

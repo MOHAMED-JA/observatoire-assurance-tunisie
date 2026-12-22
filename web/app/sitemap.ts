@@ -1,4 +1,4 @@
-// Plan du site (sitemap.xml) : chaque page dans ses langues (français, arabe, et anglais pour les pages principales).
+// Plan du site (sitemap.xml) : chaque page dans ses trois langues (français, arabe, anglais).
 // À déclarer dans Google Search Console (le fichier robots.txt d'un site de projet GitHub Pages n'est pas lu).
 import type { MetadataRoute } from "next";
 import { getMeta } from "@/lib/data";

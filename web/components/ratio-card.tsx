@@ -112,7 +112,7 @@ export function RatioCard({ r, ex, sector, postes, company, locale }: {
 
       {plain && (
         <p className="text-xs leading-relaxed text-ink-2">
-          <span className="font-semibold text-ink">{a.read}{colon(locale)} </span>{tr(plain.read, locale)}
+          <span className="font-semibold text-ink">{a.read}{colon(locale)}{" "}</span>{tr(plain.read, locale)}
         </p>
       )}
     </article>

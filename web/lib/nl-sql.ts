@@ -5,9 +5,10 @@
  */
 import { findCompanies, findPhrase, norm } from "./assistant";
 import type { KbCompany } from "./assistant-kb";
-import { BRANCHES, METRICS, WORDS } from "./assistant-lexicon";
+import { BRANCHES, BRANCHES_EN, METRICS, METRICS_EN, WORDS, WORDS_EN } from "./assistant-lexicon";
+import { TAUX_EN, measureLabel, unitLabel } from "./data-labels";
 
-export type NlLocale = "fr" | "ar";
+export type NlLocale = "fr" | "ar" | "en";
 
 export interface NlMeasure { code: string; fr: string; ar: string; unite: string }
 /** Couverture d'une mesure dans les données : entités présentes et exercices. */
@@ -48,6 +49,10 @@ const EXTRA: { id: string; phrases: string[] }[] = [
   { id: "x:primes_nettes", phrases: ["primes nettes", "الاقساط الصافيه"] },
   { id: "x:total_directes", phrases: ["affaires directes", "total affaires directes", "العمليات المباشره"] },
 ];
+const EXTRA_EN: Record<string, string[]> = {
+  "x:penetration": ["penetration rate", "premiums to gdp"], "x:densite": ["premium per inhabitant", "premiums per inhabitant", "premium per capita", "insurance density", "density"],
+  "x:primes_nettes": ["net premiums"], "x:total_directes": ["direct business", "total direct business"],
+};
 /** Libellés arabes des séries de taux (le fichier rates.json ne les porte qu'en français). */
 const RATE_AR: Record<string, string> = {
   TAUX_DIRECTEUR: "نسبة الفائدة المديرية للبنك المركزي",
@@ -60,11 +65,11 @@ const RATE_AR: Record<string, string> = {
 };
 const SUPPORTED = new Set(["ef", "ratio", "cmf", "market", "share", "rate"]);
 /** Mots qui désignent les états financiers CMF plutôt que les chiffres FTUSA. */
-const EF_WORDS = ["etats financiers", "bilan", "comptes", "cmf", "acceptees", "القوائم الماليه"];
-const AVG_WORDS = ["moyenne", "moyen", "moyens", "en moyenne", "mediane", "متوسط", "معدل"];
-const SINCE_WORDS = ["depuis", "a partir de", "apres", "منذ", "ابتداء من"];
-const UNTIL_WORDS = ["jusqu a", "jusqu en", "avant", "حتى", "الى غايه"];
-const LATEST_WORDS = ["dernier exercice", "derniere annee", "dernieres donnees", "actuel", "actuellement", "aujourd hui", "cette annee", "اخر سنه", "حاليا"];
+const EF_WORDS = ["etats financiers", "bilan", "comptes", "cmf", "acceptees", "القوائم الماليه", "financial statements", "balance sheet"];
+const AVG_WORDS = ["moyenne", "moyen", "moyens", "en moyenne", "mediane", "average", "mean", "median", "متوسط", "معدل"];
+const SINCE_WORDS = ["depuis", "a partir de", "apres", "since", "after", "from", "منذ", "ابتداء من"];
+const UNTIL_WORDS = ["jusqu a", "jusqu en", "avant", "until", "up to", "before", "حتى", "الى غايه"];
+const LATEST_WORDS = ["dernier exercice", "derniere annee", "dernieres donnees", "actuel", "actuellement", "aujourd hui", "cette annee", "latest year", "last year", "latest data", "this year", "currently", "اخر سنه", "حاليا"];
 
 const tok = (p: string) => norm(p).split(" ").filter(Boolean);
 function hit(tokens: string[], used: boolean[], phrases: string[]): { score: number; len: number; at: number[] } | null {
@@ -153,6 +158,38 @@ const T = {
     dYear: "سنة {a}",
     dAll: "كامل السلسلة",
   },
+  en: {
+    empty: "Type a question, for example “premiums of STAR since 2018”.",
+    measure: "I did not recognise an indicator in the question. Name one: premiums, market share, ROE, loss ratio, combined ratio, net result, investments, key interest rate…",
+    unavailable: "The indicator “{m}” exists but has no value for this choice ({w}).",
+    measureIs: "Indicator: {m} ({u})",
+    sector: "the sector (published total)",
+    market: "the market (aggregate CGA accounts)",
+    allCo: "all the companies",
+    years: "years {a} to {b}",
+    since: "years since {a}",
+    until: "years up to {b}",
+    year: "year {a}",
+    latest: "latest year available",
+    allYears: "all the years",
+    rankHigh: "descending order, the {n} highest values",
+    rankLow: "ascending order, the {n} lowest values",
+    avg: "average of the companies by year",
+    sum: "sum of the companies by year",
+    rate: "monthly series published by the BCT or the INS",
+    branch: "line of business {b}",
+    note: "Automatic rule-based translation: read the query again, you can change it before running it.",
+    seen: "I recognised {c}.",
+    noData: "no published value for {c} on this indicator",
+    sectorShort: "the sector",
+    descAll: "all the companies, from the highest value to the lowest",
+    ascAll: "all the companies, from the lowest value to the highest",
+    dYears: "from {a} to {b}",
+    dSince: "since {a}",
+    dUntil: "up to {b}",
+    dYear: "year {a}",
+    dAll: "the whole series",
+  },
 };
 const fillT = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
 const iso = (s: string, ar: boolean) => (ar ? `⁦${s}⁩` : s);
@@ -160,11 +197,12 @@ const iso = (s: string, ar: boolean) => (ar ? `⁦${s}⁩` : s);
 /** Traduit une question en SQL ; l'explication dit comment la question a été comprise. */
 export function questionToSql(question: string, ctx: NlContext, locale: NlLocale = "fr"): NlResult {
   const t = T[locale];
-  const ar = locale === "ar";
+  const ar = locale === "ar", en = locale === "en";
+  const words = (k: keyof typeof WORDS) => (en ? [...(WORDS_EN[k] ?? []), ...WORDS[k]] : WORDS[k]);
   const tokens = norm(question).split(" ").filter(Boolean);
   if (!tokens.length) return { ok: false, reason: "empty", explain: t.empty };
   const used = tokens.map(() => false);
-  const sep = ar ? "؛ " : " ; ";
+  const sep = ar ? "؛ " : en ? "; " : " ; ";
 
   // années (avant tout : « 2018 » ne doit pas être pris pour un nombre de sociétés)
   const years = tokens.map((w, i) => (/^(19|20)\d{2}$/.test(w) ? { y: Number(w), i } : null)).filter((x): x is { y: number; i: number } => !!x);
@@ -174,21 +212,21 @@ export function questionToSql(question: string, ctx: NlContext, locale: NlLocale
   // indicateur
   let best: { id: string; score: number; len: number; at: number[] } | null = null;
   for (const m of [...EXTRA.map((e) => ({ ...e, kind: "x" })), ...METRICS.filter((m) => SUPPORTED.has(m.kind))]) {
-    const h = hit(tokens, used, m.phrases);
+    const h = hit(tokens, used, en ? [...(METRICS_EN[m.id] ?? EXTRA_EN[m.id] ?? []), ...m.phrases] : m.phrases);
     if (h && (!best || h.score > best.score || (h.score === best.score && h.len > best.len))) best = { id: m.id, ...h };
   }
-  const branchHit = BRANCHES.map((b) => ({ b, h: hit(tokens, used, b.phrases) })).filter((x) => x.h).sort((a, b) => b.h!.len - a.h!.len)[0];
+  const branchHit = BRANCHES.map((b) => ({ b, h: hit(tokens, used, en ? [...(BRANCHES_EN[b.id] ?? []), ...b.phrases] : b.phrases) })).filter((x) => x.h).sort((a, b) => b.h!.len - a.h!.len)[0];
   // une branche seule (« automobile en 2024 ») veut dire le chiffre d'affaires de la branche
   if (!best && branchHit) best = { id: "ef:CA", score: 0, len: 0, at: [] };
   if (!best) return { ok: false, reason: "measure", explain: (companies.length ? fillT(t.seen, { c: companies.map((c) => iso(c.cle, ar)).join(ar ? "، " : ", ") }) + " " : "") + t.measure };
   const branch = branchHit?.b ?? null;
 
   const efWanted = has(tokens, EF_WORDS);
-  const marketWord = has(tokens, WORDS.market);
+  const marketWord = has(tokens, words("market"));
   // « le plus faible » : l'expression la plus longue l'emporte sur « le plus »
   const free = tokens.map(() => false);
-  const hi = hit(tokens, free, [...WORDS.rankHigh, "top", "premieres", "premiers", "classement", "اكبر", "اول"]);
-  const lo = hit(tokens, free, [...WORDS.rankLow, "plus faible", "plus bas", "plus basse", "moins eleve", "moins elevee"]);
+  const hi = hit(tokens, free, [...words("rankHigh"), "top", "premieres", "premiers", "classement", "اكبر", "اول"]);
+  const lo = hit(tokens, free, [...words("rankLow"), "plus faible", "plus bas", "plus basse", "moins eleve", "moins elevee"]);
   const rankLow = !!lo && (!hi || lo.len >= hi.len);
   const rankHigh = !!hi && !rankLow;
   const avg = has(tokens, AVG_WORDS);
@@ -201,7 +239,7 @@ export function questionToSql(question: string, ctx: NlContext, locale: NlLocale
     if (!r) return { ok: false, reason: "unavailable", explain: fillT(t.unavailable, { m: code, w: t.rate }) };
     const { where, label } = yearFilter("year(date)", years, tokens, t, ar, true);
     const sql = `SELECT date, valeur AS ${alias(r.unite)}\nFROM taux\nWHERE code = ${q(r.code)}${where}\nORDER BY date;`;
-    return { ok: true, sql, measure: r.code, explain: [fillT(t.measureIs, { m: ar ? (RATE_AR[r.code] ?? r.fr) : r.fr, u: r.unite }), t.rate, label].join(sep) };
+    return { ok: true, sql, measure: r.code, explain: [fillT(t.measureIs, { m: ar ? (RATE_AR[r.code] ?? r.fr) : en ? (TAUX_EN[r.code] ?? r.fr) : r.fr, u: r.unite }), t.rate, label].join(sep) };
   }
 
   // —— code de la mesure
@@ -223,10 +261,10 @@ export function questionToSql(question: string, ctx: NlContext, locale: NlLocale
 
   const m = ctx.mesures.find((x) => x.code === code);
   const cov = ctx.coverage[code];
-  const label = m ? (ar ? m.ar : m.fr) : code;
+  const label = m ? measureLabel(m, locale) : code;
   if (!m || !cov) return { ok: false, reason: "unavailable", explain: fillT(t.unavailable, { m: label, w: code }) };
   const col = alias(m.unite);
-  const head = fillT(t.measureIs, { m: label, u: m.unite });
+  const head = fillT(t.measureIs, { m: label, u: en ? unitLabel(m.unite, locale) : m.unite });
   const mesure = `v.mesure = ${q(code)}`;
   const { where: yWhere, label: yLabel, single } = yearFilter("v.annee", years, tokens, t, ar);
 
@@ -286,4 +324,4 @@ function yearFilter(col: string, years: { y: number }[], tokens: string[], t0: (
   return { where: "", label: t.allYears, single: false };
 }
 
-export const NL_NOTE = { fr: T.fr.note, ar: T.ar.note };
+export const NL_NOTE = { fr: T.fr.note, ar: T.ar.note, en: T.en.note };

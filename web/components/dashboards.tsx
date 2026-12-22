@@ -7,13 +7,14 @@ import { ChartTable, DataTable, type Cell, type Column } from "./data-table";
 import { Select } from "./ui/select";
 import { ViewPanel, ViewTabs } from "./view-tabs";
 import { detectSignals, quarterValues, rolling12, scoreCompanies, type Criterion } from "@/lib/dashboards";
-import { fmtDate, fmtNumber, fmtPeriod, pctChange, toNumber, type Locale } from "@/lib/format";
+import { fmtTarget, colon, pctSign, fmtDate, fmtNumber, fmtPeriod, pctChange, toNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import type { ActivityPoint, EfDocument } from "@/lib/types";
 import { intIn, oneOf, useUrlState } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
 import { MIN_COMPONENTS, type HealthComponent, type HealthYear } from "@/lib/health";
+import { ratioLabel, trLabel } from "@/lib/data-labels";
 
 export interface DashCompany { id: number; nom: string }
 export interface DashData {
@@ -43,12 +44,12 @@ export function Dashboards({ locale, data, companies }: { locale: Locale; data: 
   const nm = (id: number | null) => (id != null ? names.get(id) ?? String(id) : d.na);
   const [tab, setTab] = useUrlState<Tab>("vue", "semestre", oneOf(TABS));
   const mdt = (v: number | null, digits = 1) => (v === null ? d.na : `${fmtNumber(v, locale, digits)} ${d.unitMDT}`);
-  const pct = (v: number | null) => (v === null ? d.na : `${v > 0 ? "+" : ""}${fmtNumber(v, locale, 1)} %`);
+  const pct = (v: number | null) => (v === null ? d.na : `${v > 0 ? "+" : ""}${fmtNumber(v, locale, 1)}${pctSign(locale)}`);
   const docCell = (i: number, page: number | null): Cell => {
     const url = data.documents[i];
     return url ? { text: page ? `PDF p. ${page}` : "PDF", href: url, raw: url } : { text: d.na, raw: "" };
   };
-  const indLabel = (code: string) => { const i = data.indicateurs.find((x) => x.code === code); return i ? (locale === "ar" ? i.ar : i.fr) : code; };
+  const indLabel = (code: string) => { const i = data.indicateurs.find((x) => x.code === code); return i ? trLabel(i, locale) : code; };
 
   // --- 1er semestre
   const s1Years = [...new Set([...data.semestres, ...data.semestresNonLus].map((s) => s.annee)
@@ -128,7 +129,7 @@ export function Dashboards({ locale, data, companies }: { locale: Locale; data: 
     return scoreCompanies(vals, criteria, weights);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data.ratios, rYear, weights]);
-  const critLabel = (code: string) => { const c = data.criteres.find((x) => x.code === code)!; return locale === "ar" ? c.ar : c.fr; };
+  const critLabel = (code: string) => { const c = data.criteres.find((x) => x.code === code)!; return ratioLabel(c, locale); };
   const scoreCols: Column[] = [{ label: t.scoreCols.rang, numeric: true }, { label: t.scoreCols.societe }, { label: t.scoreCols.score, numeric: true },
     ...data.criteres.map((c) => ({ label: critLabel(c.code), numeric: true }))];
   const scoreRows: Cell[][] = scores.map((s, i) => [
@@ -139,10 +140,10 @@ export function Dashboards({ locale, data, companies }: { locale: Locale; data: 
   // --- indice de santé du secteur
   const hYears = data.sante.filter((h) => h.indice !== null);
   const hLast = hYears.at(-1) ?? null;
-  const hLabel = (code: string) => { const c = data.santeRatios.find((x) => x.code === code); return c ? (locale === "ar" ? c.ar : c.fr) : code; };
-  const pctV = (v: number | null) => (v === null ? d.na : `${fmtNumber(v * 100, locale, 1)} %`);
+  const hLabel = (code: string) => { const c = data.santeRatios.find((x) => x.code === code); return c ? ratioLabel(c, locale) : code; };
+  const pctV = (v: number | null) => (v === null ? d.na : `${fmtNumber(v * 100, locale, 1)}${pctSign(locale)}`);
   const hCols: Column[] = [{ label: t.health.year }, { label: t.health.index, numeric: true },
-    ...data.santeRatios.map((c) => ({ label: `${hLabel(c.code)} (${c.cibleTexte})`, numeric: true }))];
+    ...data.santeRatios.map((c) => ({ label: `${hLabel(c.code)} (${fmtTarget(c.cibleTexte, locale)})`, numeric: true }))];
   const hRows: Cell[][] = [...data.sante].reverse().filter((h) => h.disponibles > 0).map((h) => [
     { text: String(h.annee), raw: h.annee },
     { text: h.indice === null ? fill(t.health.notEnough, { n: h.disponibles, m: MIN_COMPONENTS }) : fmtNumber(h.indice, locale, 0)!, raw: h.indice === null ? null : Math.round(h.indice) },
@@ -204,7 +205,7 @@ export function Dashboards({ locale, data, companies }: { locale: Locale; data: 
               {qCompanies.map((id) => <option key={id} value={id}>{nm(id)}</option>)}
             </Select>
             <Select id="tb-q-ind" label={t.indicator} value={qCode} onChange={(e) => setQCode(e.target.value)} className="w-64">
-              {data.indicateurs.map((i) => <option key={i.code} value={i.code}>{locale === "ar" ? i.ar : i.fr}</option>)}
+              {data.indicateurs.map((i) => <option key={i.code} value={i.code}>{trLabel(i, locale)}</option>)}
             </Select>
           </div>
           {shown.length === 0 ? <p className="text-sm text-ink-2">{t.rollingNone}</p> : (
@@ -296,7 +297,7 @@ export function Dashboards({ locale, data, companies }: { locale: Locale; data: 
                 <ul className="flex flex-wrap gap-2 text-xs">
                   {hLast.parts.map((p) => (
                     <li key={p.code} className="rounded-full border border-line px-3 py-1">
-                      {hLabel(p.code)} : <span className="tabular font-medium">{p.note === null ? d.na : fmtNumber(p.note, locale, 0)}</span>
+                      {hLabel(p.code)}{colon(locale)} <span className="tabular font-medium">{p.note === null ? d.na : fmtNumber(p.note, locale, 0)}</span>
                     </li>
                   ))}
                 </ul>
@@ -314,7 +315,7 @@ export function Dashboards({ locale, data, companies }: { locale: Locale; data: 
               <li>{fill(t.health.formulaMean, { m: MIN_COMPONENTS, k: data.santeRatios.length })}</li>
               <li>{t.health.formulaScope}</li>
             </ul>
-            <p className="mt-2 text-ink-2">{data.santeRatios.map((c) => `${hLabel(c.code)} : ${c.cibleTexte}`).join(" · ")}</p>
+            <p className="mt-2 text-ink-2">{data.santeRatios.map((c) => `${hLabel(c.code)}${colon(locale)} ${fmtTarget(c.cibleTexte, locale)}`).join(" · ")}</p>
           </section>
           <div className="mt-6"><DataTable columns={hCols} rows={hRows} filename="indice-sante-secteur" caption={t.health.chartTitle} exportLabel={d.exportLabel} /></div>
         </ViewPanel>

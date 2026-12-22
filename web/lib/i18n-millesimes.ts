@@ -1,5 +1,5 @@
 // Textes de la page « Données à une date » (N6), en français et en arabe.
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 
 const fr = {
   title: "Données à une date",
@@ -63,6 +63,36 @@ const ar: Dict = {
   toutVoir: "عرض كل الفترات ({n})",
 };
 
-export function getMillesimesDict(locale: Locale): Dict {
-  return locale === "ar" ? ar : fr;
+const en: Dict = {
+  title: "Data as of a date",
+  intro: "Find the figures as they were published on a given day. When a more recent document corrects a value (the CMF for example republishes the quarters of the previous year), the old version can still be seen here with its document.",
+  date: "As published on",
+  societe: "Company",
+  indicateur: "Indicator",
+  periode: "Period",
+  aDate: "Published by {d}",
+  aujourdhui: "Current value",
+  ecart: "Difference",
+  document: "Document",
+  pasEncore: "not published yet",
+  corrigee: "corrected on {d}",
+  versions: "{n} versions",
+  historique: "All versions",
+  enMDT: "Amounts in million dinars (m TND).",
+  aucune: "No value published for this company and this indicator.",
+  resume: "{r} corrections found in {s} series, published between {a} and {b}.",
+  dernieres: "Latest corrections",
+  dernieresIntro: "Values already published that a more recent document has changed.",
+  avantApres: "{avant} → {apres}",
+  le: "on {d}",
+  chargement: "Loading the versions…",
+  erreur: "The versions could not be loaded. Try again later.",
+  methode: "Method",
+  methodeTexte: "The value “published by” the chosen day is the latest version whose official publication date (that of the document) is on or before that day. A value repeated unchanged by the next document does not count as a new version. Full file: {f}.",
+  page: "page {p}",
+  toutVoir: "Show the {n} periods",
+};
+
+export function getMillesimesDict(locale: SiteLocale): Dict {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

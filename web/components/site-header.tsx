@@ -6,14 +6,13 @@ import { ChevronDown, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BrandMark } from "./brand";
 import { CommandPalette, type PaletteCompany } from "./command-palette";
-import { FrTag } from "./fr-tag";
 import { LanguageMenu } from "./language-menu";
 import { InstallButton } from "./pwa";
 import { TabBar } from "./tab-bar";
 import { ThemeMenu } from "./theme-menu";
 import type { SiteLocale } from "@/lib/format";
 import type { SiteDict } from "@/lib/i18n";
-import { NAV, NAV_BAR, NAV_GROUPS, NAV_MORE, NAV_WIDE_ONLY, PATHS, hasEnglish, localeHref, stripLocale } from "@/lib/nav";
+import { NAV, NAV_BAR, NAV_GROUPS, NAV_MORE, NAV_WIDE_ONLY, PATHS, localeHref, stripLocale } from "@/lib/nav";
 import { NAV_ICONS } from "@/lib/nav-icons";
 import { cn } from "@/lib/utils";
 
@@ -23,8 +22,7 @@ export function SiteHeader({ locale, d, companies }: { locale: SiteLocale; d: He
   const pathname = usePathname() ?? `/${locale}/`;
   // Le chemin courant sans le basePath ni la langue
   const rest = stripLocale(pathname);
-  // En anglais, la barre ne montre que les pages traduites et la vidéo du mois (en français, marquée « FR ») ; les autres restent dans le grand menu, marquées « FR ».
-  const bar = locale === "en" ? NAV_BAR.filter((k) => k === "video" || hasEnglish(PATHS[k])) : NAV_BAR;
+  const bar = NAV_BAR;
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -45,7 +43,7 @@ export function SiteHeader({ locale, d, companies }: { locale: SiteLocale; d: He
       className={cn("whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm transition-colors",
         inMenu && "rounded-lg px-3 py-2.5 text-base",
         isActive(k) ? "bg-accent-soft font-medium text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink", extra)}>
-      {!inMenu && k === "analysis" ? d.tabBar.analysis : !inMenu && k === "video" ? <>{d.nav.video}<FrTag locale={locale} path={PATHS[k]} /></> : d.nav[k]}
+      {!inMenu && k === "analysis" ? d.tabBar.analysis : !inMenu && k === "video" ? d.nav.video : d.nav[k]}
     </Link>
   );
 
@@ -85,7 +83,7 @@ export function SiteHeader({ locale, d, companies }: { locale: SiteLocale; d: He
                             <Icon size={16} />
                           </span>
                           <span className="min-w-0">
-                            <span className={cn("block text-sm font-medium leading-5", on ? "text-accent" : "text-ink")}>{d.nav[k]}<FrTag locale={locale} path={PATHS[k]} /></span>
+                            <span className={cn("block text-sm font-medium leading-5", on ? "text-accent" : "text-ink")}>{d.nav[k]}</span>
                             <span className="block text-xs leading-4 text-ink-2">{d.navDesc[k]}</span>
                           </span>
                         </Link>

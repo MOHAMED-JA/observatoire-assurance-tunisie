@@ -6,10 +6,11 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { chercher, juste, lireNombre, serie, type Donnee, type Question, type Source, type Terme, type Text } from "@/lib/apprendre";
-import { numberFormat, type Locale } from "@/lib/format";
+import { colon, pctSign, numberFormat, type Locale } from "@/lib/format";
 import { getApprendreDict, nbTermes, remplir } from "@/lib/i18n-apprendre";
 import { PATHS } from "@/lib/nav";
 import { cn } from "@/lib/utils";
+import { unitLabel } from "@/lib/data-labels";
 
 export interface Exemple { texte: string; src: Source | null; interne?: { href: string; label: string } }
 
@@ -18,7 +19,7 @@ function SourceLinks({ src, locale }: { src: Source[]; locale: Locale }) {
   if (!src.length) return null;
   return (
     <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-2">
-      <span>{t.source} :</span>
+      <span>{t.source}{colon(locale)}</span>
       {src.slice(0, 3).map((s) => {
         const nom = decodeURIComponent(s.url.split("/").pop() ?? s.url);
         return (
@@ -65,17 +66,17 @@ export function Glossaire({ termes, exemples, nav, locale }:
                 </dt>
                 <dd className="mt-1.5 space-y-2 text-sm leading-relaxed text-ink-2">
                   <p>{tx(x.def)}</p>
-                  {x.formule ? <p><span className="font-medium text-ink">{t.formule} : </span>{tx(x.formule)}</p> : null}
+                  {x.formule ? <p><span className="font-medium text-ink">{t.formule}{colon(locale)}{" "}</span>{tx(x.formule)}</p> : null}
                   {ex ? (
                     <div className="rounded-xl bg-accent-soft/60 p-3 text-ink" data-testid="ap-example">
-                      <p><span className="font-medium">{t.exemple} : </span>{ex.texte}</p>
+                      <p><span className="font-medium">{t.exemple}{colon(locale)}{" "}</span>{ex.texte}</p>
                       {ex.src ? <SourceLinks src={[ex.src]} locale={locale} /> : null}
-                      {ex.interne ? <p className="mt-2 text-xs text-ink-2">{t.source} : <Link href={ex.interne.href} className="font-medium text-accent hover:underline">{ex.interne.label}</Link></p> : null}
+                      {ex.interne ? <p className="mt-2 text-xs text-ink-2">{t.source}{colon(locale)} <Link href={ex.interne.href} className="font-medium text-accent hover:underline">{ex.interne.label}</Link></p> : null}
                     </div>
                   ) : null}
                   <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
                     {x.voir ? <Link href={`/${locale}/${PATHS[x.voir]}`} className="font-medium text-accent hover:underline">{remplir(t.voir, { r: nav[x.voir] ?? x.voir })}</Link> : null}
-                    {x.lies?.length ? <span>{t.lies} : {x.lies.map((id, k) => {
+                    {x.lies?.length ? <span>{t.lies}{colon(locale)} {x.lies.map((id, k) => {
                       const l = parId.get(id);
                       return l ? <span key={id}>{k ? " · " : ""}<a href={`#terme-${id}`} onClick={() => setQ("")} className="text-accent hover:underline">{tx(l.terme)}</a></span> : null;
                     })}</span> : null}
@@ -90,8 +91,8 @@ export function Glossaire({ termes, exemples, nav, locale }:
   );
 }
 
-const MDT = (v: number, locale: Locale) => `${numberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v / 1e6)} ${locale === "ar" ? "م.د" : "MDT"}`;
-const PCT = (v: number, locale: Locale) => `${numberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v)} %`;
+const MDT = (v: number, locale: Locale) => `${numberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v / 1e6)} ${unitLabel("MDT", locale)}`;
+const PCT = (v: number, locale: Locale) => `${numberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v)}${pctSign(locale)}`;
 
 function valeurs(d: Donnee, locale: Locale): Record<string, string | number> {
   switch (d.kind) {

@@ -14,6 +14,7 @@ import { Chart } from "./chart";
 import { ChartTable } from "./data-table";
 import { getLot3Dict } from "@/lib/i18n-lot3";
 import type { DocSummary } from "@/lib/resumes";
+import { textLang } from "@/lib/data-labels";
 
 const toneClass = (i: number) => (i >= 10 ? "pos" : i <= -10 ? "neg" : "neu");
 const signed = (i: number) => (i > 0 ? `+${i}` : String(i));
@@ -119,7 +120,7 @@ export function ReportSearch({ locale, rapports, summaries }: { locale: Locale; 
         <VoiceInput locale={locale} className="size-10" onText={(text, final) => { setQ(text); if (final) setQuery(text.trim()); }} />
         <Select id="rs-only" label={t.allReports} value={only} onChange={(e) => setOnly(e.target.value)} className="w-64">
           <option value="all">{t.allReports}</option>
-          {readable.map((r) => <option key={r.slug} value={r.slug}>{r.titre}</option>)}
+          {readable.map((r) => <option key={r.slug} value={r.slug} lang={textLang(r.titre)}>{r.titre}</option>)}
         </Select>
         <button type="submit" className="h-10 rounded-xl bg-accent px-4 text-sm font-medium text-accent-ink cursor-pointer" data-testid="rs-submit">
           <Search size={15} className="me-1 inline" aria-hidden />{t.title.split(" ")[0]}
@@ -137,8 +138,8 @@ export function ReportSearch({ locale, rapports, summaries }: { locale: Locale; 
               const r = bySlug.get(p.slug)!;
               return (
                 <li key={`${p.slug}-${p.page}-${p.start}`} className="rounded-2xl border border-line bg-surface px-4 py-3">
-                  <p className="text-xs text-ink-2">{r.titre} · {fill(t.page, { p: p.page })}</p>
-                  <p className="mt-1 text-sm leading-relaxed" dir="auto"><Highlight text={p.extrait} words={words} /></p>
+                  <p className="text-xs text-ink-2"><span lang={textLang(r.titre)}>{r.titre}</span> · {fill(t.page, { p: p.page })}</p>
+                  <p className="mt-1 text-sm leading-relaxed" dir="auto" lang={textLang(p.extrait)}><Highlight text={p.extrait} words={words} /></p>
                   <a href={pageUrl(r.url, p.page)} target="_blank" rel="noopener" className="mt-1 inline-flex items-center gap-1 text-xs text-accent hover:underline">
                     {t.openPage}<ArrowUpRight size={12} aria-hidden />
                   </a>
@@ -171,7 +172,7 @@ export function ReportSearch({ locale, rapports, summaries }: { locale: Locale; 
             <li key={r.slug}>
               <details className="group rounded-2xl border border-line bg-surface px-4 py-3">
                 <summary className="flex cursor-pointer flex-wrap items-center gap-2 text-sm font-medium">
-                  <span className="min-w-0 flex-1">{r.titre}</span>
+                  <span className="min-w-0 flex-1" lang={textLang(r.titre)}>{r.titre}</span>
                   <span className="text-xs font-normal text-ink-2">{r.lisible ? fill(t.pages, { n: r.nb_pages }) : t.unreadable}</span>
                 </summary>
                 {r.synthese.length > 0 ? (
@@ -187,7 +188,7 @@ export function ReportSearch({ locale, rapports, summaries }: { locale: Locale; 
                     <p className="mt-0.5 text-xs text-ink-2">{fill(ts.hint, { model: summaries?.modeles?.resume ?? "" })}</p>
                     <ul className="mt-2 list-disc space-y-1.5 ps-5 text-sm leading-relaxed">
                       {sums[r.slug]!.resume!.map((s, i) => (
-                        <li key={i} dir="auto">{s.x} <a href={pageUrl(r.url, s.unite + 1)} target="_blank" rel="noopener" className="whitespace-nowrap text-xs text-accent hover:underline">({fill(ts.page, { p: s.unite + 1 })})</a></li>
+                        <li key={i} dir="auto"><span lang={textLang(s.x)}>{s.x}</span> <a href={pageUrl(r.url, s.unite + 1)} target="_blank" rel="noopener" className="whitespace-nowrap text-xs text-accent hover:underline">({fill(ts.page, { p: s.unite + 1 })})</a></li>
                       ))}
                     </ul>
                   </div>
@@ -204,7 +205,7 @@ export function ReportSearch({ locale, rapports, summaries }: { locale: Locale; 
                         <div key={k} className="mt-2">
                           <p className="text-xs font-medium text-ink-2">{ts[k]}</p>
                           <ul className="mt-1 list-disc space-y-1 ps-5">
-                            {list.map((s, i) => <li key={i} dir="auto">{s.x} <a href={pageUrl(r.url, s.unite + 1)} target="_blank" rel="noopener" className="whitespace-nowrap text-xs text-accent hover:underline">({fill(ts.page, { p: s.unite + 1 })})</a></li>)}
+                            {list.map((s, i) => <li key={i} dir="auto"><span lang={textLang(s.x)}>{s.x}</span> <a href={pageUrl(r.url, s.unite + 1)} target="_blank" rel="noopener" className="whitespace-nowrap text-xs text-accent hover:underline">({fill(ts.page, { p: s.unite + 1 })})</a></li>)}
                           </ul>
                         </div>
                       ))}

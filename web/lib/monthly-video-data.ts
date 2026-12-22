@@ -1,7 +1,7 @@
 // Données de la vidéo du mois (côté serveur) : mêmes chiffres que les pages du site, calculés par les mêmes fonctions.
 // Une donnée absente donne null : la scène correspondante est retirée du scénario (lib/monthly-video.ts).
 import "server-only";
-import { arBars } from "./ar-data";
+import { shareBars } from "./share-bars";
 import { autoRows, type AutoBranch } from "./auto-branch";
 import { branchLong, branchRatios, branchShares } from "./branch-page";
 import { BRANCHES, type Branch, growthPct } from "./branches";
@@ -135,7 +135,7 @@ export function videoScenario(now = new Date(process.env.VIDEO_DATE ?? Date.now(
   const penV = num(pen?.valeur);
   const last = sec?.parts.at(-1);
   const lastYear = last?.annee;
-  const bars = lastYear ? arBars(lastYear) : null;
+  const bars = lastYear ? shareBars(lastYear) : null;
   const hab = sec?.primes_par_habitant.at(-1), habV = num(hab?.valeur);
   const cr3 = num(last?.cr3_pct), hhi = num(last?.hhi);
   const all = getRates();

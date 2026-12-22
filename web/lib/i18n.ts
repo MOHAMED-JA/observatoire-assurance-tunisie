@@ -11,7 +11,7 @@ const fr = {
   skip: "Aller au contenu",
   nav: {
     home: "Accueil", market: "Marché", companies: "Compagnies", compare: "Comparateur", analysis: "Analyse financière", benchmark: "Benchmark", duel: "Duel de compagnies", merger: "Simulateur de fusion", why: "Pourquoi ce chiffre a changé ?", copilot: "Copilote vocal", city: "Ville 3D", agents: "Agents", regulation: "Réglementation", stock: "Bourse",
-    rates: "Taux et macro", news: "Veille", calendar: "Calendrier des publications", updates: "Nouveautés", dashboards: "Tableaux de bord", pins: "Mon tableau de bord", assistant: "Assistant", builder: "Constructeur de graphiques", sql: "Requêtes SQL", simulator: "Simulateur de scénarios", fan: "Projections en éventail", report: "Rapport mensuel", video: "Vidéo du mois", presentation: "Mode présentation", control: "Salle de contrôle", story: "Le secteur en bref", galaxy: "Galaxie du marché", time: "Machine à remonter le temps", graph: "Graphe de connaissances", ar3d: "Réalité augmentée", learn: "Apprendre l'assurance", vintage: "Données à une date", morocco: "Tunisie, Maroc et Algérie", motor: "Branche automobile", life: "Assurance vie", health: "Branche santé", more: "Plus", method: "Méthodologie", sources: "Sources", legal: "Mentions légales",
+    rates: "Taux et macro", news: "Veille", calendar: "Calendrier des publications", updates: "Nouveautés", dashboards: "Tableaux de bord", pins: "Mon tableau de bord", assistant: "Assistant", builder: "Constructeur de graphiques", sql: "Requêtes SQL", simulator: "Simulateur de scénarios", fan: "Projections en éventail", report: "Rapport mensuel", video: "Vidéo du mois", presentation: "Mode présentation", control: "Salle de contrôle", story: "Le secteur en bref", galaxy: "Galaxie du marché", time: "Machine à remonter le temps", graph: "Graphe de connaissances", learn: "Apprendre l'assurance", vintage: "Données à une date", morocco: "Tunisie, Maroc et Algérie", motor: "Branche automobile", life: "Assurance vie", health: "Branche santé", more: "Plus", method: "Méthodologie", sources: "Sources", legal: "Mentions légales",
     search: "Recherche par le sens", api: "Données ouvertes (API)", cite: "Citer l'observatoire", proofs: "Preuves et archives",
   },
   menu: "Menu",
@@ -24,7 +24,7 @@ const fr = {
     news: "Dépôts au CMF et rapports", calendar: "Prochaines échéances, délais par société", updates: "Journal des changements, flux", regulation: "Codes, lois, circulaires",
     report: "Une synthèse PDF chaque mois", video: "Le point du mois en quelques minutes", assistant: "Questions en langage courant", builder: "Vos propres graphiques",
     sql: "Interroger les données", simulator: "Inflation, taux, sinistralité", fan: "Estimations et leur incertitude", presentation: "Diaporama plein écran", control: "Écran mural en direct",
-    vintage: "Les chiffres tels que publiés", story: "Le récit du secteur", galaxy: "Les compagnies en planètes", time: "Toutes les courbes, année par année", graph: "Compagnies, groupes et textes reliés", ar3d: "Le marché en 3D sur votre bureau", learn: "Glossaire et exercices",
+    vintage: "Les chiffres tels que publiés", story: "Le récit du secteur", galaxy: "Les compagnies en planètes", time: "Toutes les courbes, année par année", graph: "Compagnies, groupes et textes reliés", learn: "Glossaire et exercices",
     search: "Trouver une notion par son sens", api: "JSON, CSV et Parquet", cite: "Licence CC BY 4.0, citations, kit presse", proofs: "Empreintes SHA-256, archives",
     method: "Calculs et conventions", sources: "L'origine de chaque chiffre", legal: "Conditions d'utilisation",
   },
@@ -484,7 +484,7 @@ const ar: Dict = {
   skip: "الانتقال إلى المحتوى",
   nav: {
     home: "الرئيسية", market: "السوق", companies: "الشركات", compare: "المقارنة", analysis: "التحليل المالي", benchmark: "المقارنة المرجعية", duel: "مواجهة بين شركتين", merger: "محاكي الاندماج", why: "لماذا تغيّر هذا الرقم؟", copilot: "المساعد الصوتي", city: "مدينة التأمين", agents: "الوكلاء", regulation: "التشريع", stock: "البورصة",
-    rates: "النسب والاقتصاد", news: "الرصد", calendar: "رزنامة النشر", updates: "المستجدات", dashboards: "لوحات القيادة", pins: "لوحتي الشخصية", assistant: "المساعد", builder: "منشئ الرسوم البيانية", sql: "استعلامات SQL", simulator: "محاكي السيناريوهات", fan: "إسقاطات على شكل مروحة", report: "التقرير الشهري", video: "فيديو الشهر", presentation: "وضع العرض", control: "غرفة المراقبة", story: "القطاع باختصار", galaxy: "مجرّة السوق", time: "آلة السفر عبر الزمن", graph: "شبكة المعارف", ar3d: "الواقع المعزّز", learn: "تعلّم التأمين", vintage: "المعطيات في تاريخ معيّن", morocco: "تونس والمغرب والجزائر", motor: "فرع السيارات", life: "التأمين على الحياة", health: "فرع الصحة", more: "المزيد", method: "المنهجية", sources: "المصادر", legal: "البيانات القانونية",
+    rates: "النسب والاقتصاد", news: "الرصد", calendar: "رزنامة النشر", updates: "المستجدات", dashboards: "لوحات القيادة", pins: "لوحتي الشخصية", assistant: "المساعد", builder: "منشئ الرسوم البيانية", sql: "استعلامات SQL", simulator: "محاكي السيناريوهات", fan: "إسقاطات على شكل مروحة", report: "التقرير الشهري", video: "فيديو الشهر", presentation: "وضع العرض", control: "غرفة المراقبة", story: "القطاع باختصار", galaxy: "مجرّة السوق", time: "آلة السفر عبر الزمن", graph: "شبكة المعارف", learn: "تعلّم التأمين", vintage: "المعطيات في تاريخ معيّن", morocco: "تونس والمغرب والجزائر", motor: "فرع السيارات", life: "التأمين على الحياة", health: "فرع الصحة", more: "المزيد", method: "المنهجية", sources: "المصادر", legal: "البيانات القانونية",
     search: "البحث حسب المعنى", api: "البيانات المفتوحة (API)", cite: "الاستشهاد بالمرصد", proofs: "الإثباتات والأرشيف",
   },
   menu: "القائمة",
@@ -497,7 +497,7 @@ const ar: Dict = {
     news: "الإيداعات لدى هيئة السوق المالية والتقارير", calendar: "الآجال القادمة ومدة النشر لكل شركة", updates: "سجل التغييرات والخلاصات", regulation: "المجلات والقوانين والمناشير",
     report: "ملخص PDF كل شهر", video: "حصيلة الشهر في بضع دقائق", assistant: "أسئلة بلغة يومية", builder: "رسومك البيانية الخاصة",
     sql: "استعلام المعطيات", simulator: "التضخم والنسب والخسائر", fan: "تقديرات وهامش عدم اليقين", presentation: "عرض بملء الشاشة", control: "شاشة حائطية مباشرة",
-    vintage: "الأرقام كما نُشرت", story: "حكاية القطاع", galaxy: "الشركات كواكب", time: "كل المنحنيات سنة بعد سنة", graph: "الشركات والمجموعات والنصوص مترابطة", ar3d: "السوق ثلاثي الأبعاد على مكتبك", learn: "مسرد وتمارين",
+    vintage: "الأرقام كما نُشرت", story: "حكاية القطاع", galaxy: "الشركات كواكب", time: "كل المنحنيات سنة بعد سنة", graph: "الشركات والمجموعات والنصوص مترابطة", learn: "مسرد وتمارين",
     search: "إيجاد مفهوم حسب معناه", api: "JSON وCSV وParquet", cite: "رخصة CC BY 4.0، الاستشهاد، الملف الصحفي", proofs: "بصمات SHA-256 وأرشيف",
     method: "الحسابات والاصطلاحات", sources: "مصدر كل رقم", legal: "شروط الاستعمال",
   },
@@ -945,16 +945,11 @@ const ar: Dict = {
   },
 };
 
-/** Sections propres aux pages qui n'existent qu'en français et en arabe. */
-type FrArOnly = "regulation" | "news" | "notFound";
-/** Textes disponibles dans toutes les langues d'affichage, anglais compris. */
-export type SiteDict = Omit<Dict, FrArOnly>;
+export type SiteDict = Dict;
 
-const dicts = { fr, ar, en } satisfies Record<SiteLocale, SiteDict>;
+const dicts = { fr, ar, en } satisfies Record<SiteLocale, Dict>;
 
-export function getDict(locale: Locale): Dict;
-export function getDict(locale: SiteLocale): SiteDict;
-export function getDict(locale: SiteLocale): SiteDict {
+export function getDict(locale: SiteLocale): Dict {
   return dicts[locale];
 }
 
@@ -964,5 +959,5 @@ export function t(template: string, vars: Record<string, string | number> = {}):
 }
 
 export function isLocale(v: string): v is Locale {
-  return v === "fr" || v === "ar";
+  return v === "fr" || v === "ar" || v === "en";
 }

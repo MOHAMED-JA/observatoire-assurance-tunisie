@@ -1,7 +1,7 @@
 // Libellés des données dans la langue de la page. Les fichiers publics portent le français et l'arabe ; l'anglais
 // vient des tables ci-dessous. Un code absent de la table reste en français plutôt que d'être deviné (un test vérifie
 // que tous les codes publiés sont traduits).
-import type { SiteLocale } from "./format";
+import { unitD, unitM, type SiteLocale } from "./format";
 
 type Named = { fr: string; ar: string };
 
@@ -219,3 +219,76 @@ export const quoteMode = (m: string | null, locale: SiteLocale) => (locale === "
 const GOUVERNORAT_EN: Record<string, string> = { "TN-31": "Beja", "TN-33": "Kef", "TN-73": "Kebili", "TN-81": "Gabes", "TN-82": "Medenine" };
 export const governorateLabel = (g: { code: string; nom_fr: string; nom_ar: string }, locale: SiteLocale) =>
   (locale === "ar" ? g.nom_ar : (locale === "en" ? GOUVERNORAT_EN[g.code] : undefined) ?? g.nom_fr);
+
+/** Libellés français publiés (ou écrits dans le code) et leur équivalent anglais. Une expression « A – B » est traduite
+ *  partie par partie. */
+const LABEL_EN: Record<string, string> = {
+  // indicateurs d'activité (CMF) et du marché (CGA)
+  "Charges de sinistres": "Claims incurred", Commissions: "Commissions", "Nombre de sinistres déclarés": "Number of claims reported",
+  "Primes acquises": "Earned premiums", "Primes cédées": "Ceded premiums", "Primes émises": "Written premiums", "Produits des placements": "Investment income",
+  "Sinistres réglés": "Claims paid", "Charges techniques du marché": "Market technical expenses", "Indemnisations réglées du marché": "Market claims paid", "Primes nettes du marché": "Market net premiums",
+  // branches
+  Automobile: "Motor", "Autres branches": "Other lines", "Incendie et risques divers": "Fire and miscellaneous risks", "Non-vie": "Non-life", "Risques techniques": "Engineering risks",
+  "Santé / maladie": "Health", Total: "Total", Transport: "Marine and transport", Vie: "Life", "Accidents et risques divers": "Accident and miscellaneous risks", Aviation: "Aviation", Retakaful: "Retakaful",
+  "prévoyance": "protection", "épargne": "savings", Acceptations: "Accepted reinsurance", "Accidents du travail": "Workers' compensation", Agricole: "Agricultural", "Crédit et exportation": "Credit and export",
+  "Incendie et éléments naturels": "Fire and natural events", "Autres risques divers": "Other miscellaneous risks", "Groupe maladie (santé)": "Group health", "Risques divers": "Miscellaneous risks",
+  Incendie: "Fire", "Crédit et caution": "Credit and surety", "Grêle et bétail": "Hail and livestock", "Total affaires directes": "Total direct business",
+  // états financiers (versions publiées)
+  "Primes émises et acceptées": "Written and accepted premiums", "Résultat net de l'exercice": "Net result for the year", "Résultat technique": "Technical result",
+  "Capitaux propres avant résultat": "Equity before result", "Total de l'actif": "Total assets", "Résultat net": "Net result", "Capitaux propres": "Equity", "Total du bilan": "Total assets",
+  // FTUSA
+  "Primes émises (FTUSA)": "Written premiums (FTUSA)", "Part de marché (primes)": "Market share (premiums)", "Taux de pénétration (primes / PIB)": "Penetration rate (premiums / GDP)", "Prime par habitant": "Premium per inhabitant",
+  Secteur: "Sector", "Marché (CGA)": "Market (CGA)",
+  // thèmes de la réglementation
+  "Code des assurances": "Insurance Code", "Lois, décrets et arrêtés": "Laws, decrees and orders", Circulaires: "Circulars", "Règlements et décisions du CGA": "CGA regulations and decisions", Mutuelles: "Mutual societies",
+  "Normes comptables": "Accounting standards", "Fiscalité": "Taxation", "Lois de finances": "Finance laws", "Lutte contre le blanchiment (LBA/FT)": "Anti-money laundering (AML/CFT)", "Accès à l'information": "Access to information",
+  "Déontologie des intermédiaires": "Ethics of intermediaries", "Conventions et accords": "Agreements and conventions", "Tarifs et bonus-malus": "Tariffs and no-claims bonus system", "Commerce et assurance maritimes": "Maritime trade and insurance",
+  "Obligations et contrats (droit civil)": "Obligations and contracts (civil law)",
+  // articles des lois de finances
+  "Entreprises d'assurance": "Insurance companies", "Contrats et primes d'assurance": "Insurance contracts and premiums", "Réassurance": "Reinsurance", "Assurance takaful": "Takaful insurance", "Assurance vie": "Life insurance",
+  "Automobile et fonds de garantie (FGVAC)": "Motor and guarantee fund (FGVAC)", "Code des assurances et contrôle": "Insurance Code and supervision", "Assurance maladie et perte d'emploi (régimes sociaux)": "Health insurance and loss of employment (social schemes)",
+  // graphe de connaissances
+  "Assurance non-vie": "Non-life insurance", "Compagnies mixtes (vie et non-vie)": "Composite companies (life and non-life)", "Comité général des assurances (CGA)": "General Insurance Committee (CGA)", "Cotées à la Bourse de Tunis": "Listed on the Tunis Stock Exchange",
+  "États financiers annuels (CMF)": "Annual financial statements (CMF)", "États financiers du 1er semestre (CMF)": "First-half financial statements (CMF)", "Indicateurs trimestriels (CMF)": "Quarterly indicators (CMF)", "Rapports annuels des sociétés": "Annual reports of the companies",
+};
+/** Libellé bilingue des données dans la langue de la page ; un libellé inconnu en anglais reste en français. */
+export function trLabel(x: Named, locale: SiteLocale): string {
+  if (locale !== "en") return x[locale];
+  const whole = LABEL_EN[x.fr] ?? (x.fr.startsWith("CA ") && LABEL_EN[x.fr.slice(3)] ? `Premiums: ${LABEL_EN[x.fr.slice(3)]}` : undefined);
+  if (whole) return whole;
+  const parts = x.fr.split(" – ").map((p) => LABEL_EN[p]);
+  return parts.every(Boolean) ? parts.join(" – ") : x.fr;
+}
+export const isTranslated = (fr: string) => trLabel({ fr, ar: "" }, "en") !== fr || LABEL_EN[fr] === fr;
+/** Mesure du constructeur de graphiques, de la console SQL et des versions publiées (code « famille.code »). */
+export function measureLabel(m: Named & { code: string }, locale: SiteLocale): string {
+  const [fam, code] = m.code.split(".") as [string, string];
+  const en = locale !== "en" ? undefined : fam === "ratio" ? RATIO_EN[code] : fam === "poste" ? POSTE_EN[code]?.[0] : undefined;
+  return en ?? trLabel(m, locale);
+}
+/** Unités des fichiers de données (« MDT », « DT ») telles qu'on les écrit dans la langue de la page. */
+export const unitLabel = (u: string, locale: SiteLocale) => (u === "MDT" ? (locale === "ar" ? "م.د" : unitM(locale)) : u === "DT" ? (locale === "ar" ? "د" : unitD(locale)) : u);
+
+/** Dispositions signalées de la réglementation (résumés rédigés par l'observatoire), par texte et article. */
+export const DISPOSITION_EN: Record<string, { etiquette: string; resume: string; publication: string }> = {
+  "arrete-2015-12-31|4": {
+    etiquette: "4 bis",
+    resume: "Article 4 (bis): when taking out or renewing a motor insurance contract, the following must be provided: a copy of the valid technical inspection certificate, a copy of the national identity card (or of the trade register for a legal person) and a copy of the registration document (or of an equivalent document for a vehicle not registered in Tunisia).",
+    publication: "JORT no. 3 of 8 January 2016, p. 64",
+  },
+  "loi-2015-53|56": {
+    etiquette: "56",
+    resume: "Article 56: insurance companies and intermediaries may issue motor insurance certificates only on presentation of a copy of the receipt for the vehicle taxes due (addition to article 109 bis of the code of tax duties and procedures); administrative tax fine equal to five times the unpaid taxes (new article 84 septies).",
+    publication: "JORT no. 104 of 29 December 2015, p. 3154",
+  },
+};
+type Bi = { fr: string; ar: string };
+export function disposition(slug: string, k: { num: string; etiquette: Bi; resume: Bi; publication: Bi }, locale: SiteLocale) {
+  if (locale !== "en") return { etiquette: k.etiquette[locale], resume: k.resume[locale], publication: k.publication[locale], lang: locale };
+  const en = DISPOSITION_EN[`${slug}|${k.num}`];
+  return en ? { ...en, lang: "en" } : { etiquette: k.etiquette.fr, resume: k.resume.fr, publication: k.publication.fr, lang: "fr" };
+}
+/** Langue d'un texte officiel affiché dans une page : l'arabe se reconnaît à son écriture. */
+export const textLang = (s: string): "fr" | "ar" => (/[\u0600-\u06FF]/.test(s) ? "ar" : "fr");
+/** Guillemets selon l'usage de la langue. */
+export const quoted = (s: string, locale: SiteLocale) => (locale === "en" ? `“${s}”` : `« ${s} »`);

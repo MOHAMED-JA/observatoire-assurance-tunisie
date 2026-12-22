@@ -3,7 +3,7 @@ import { answer, type Ctx } from "./assistant";
 import type { Kb } from "./assistant-kb";
 import { pageUrl } from "./analysis";
 import { prepareBenchmark } from "./benchmark";
-import { isFrenchOnly, parseCommand, type CopilotScope } from "./copilot";
+import { parseCommand, type CopilotScope } from "./copilot";
 import { buildDuel, duelSources, duelYears, verdict } from "./duel";
 import { fmtNumber, pctSign, type SiteLocale } from "./format";
 import { fusionMarket } from "./fusion";
@@ -41,7 +41,7 @@ export async function run(text: string, o: RunOptions): Promise<Outcome> {
   switch (c.kind) {
     case "stop": return { reply: plain(t.stopped), stop: true };
     case "back": return { reply: plain(t.back), back: true };
-    case "page": return { reply: plain(fill(isFrenchOnly(locale, c.key) ? t.openedFr : t.opened, { p: d.nav[c.key] })), go: c.href };
+    case "page": return { reply: plain(fill(t.opened, { p: d.nav[c.key] })), go: c.href };
     case "company": return { reply: plain(fill(t.company, { nom: nom(c.id) })), go: c.href, ctx: { companies: [c.id], years: [] } };
     case "duel": {
       const bm = prepareBenchmark((await load("benchmark.json")) as Record<string, unknown>);

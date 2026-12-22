@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CircleAlert, CircleCheck, CircleSlash, CircleX } from "lucide-react";
-import type { Locale, SiteLocale } from "@/lib/format";
+import { colon, type Locale, type SiteLocale } from "@/lib/format";
 import { fmtDateTime } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import type { Couleur, Meta, SourceStatus } from "@/lib/types";
@@ -29,7 +29,7 @@ export function FreshnessBanner({ locale, sources, meta }: { locale: Locale; sou
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-sm font-semibold">{d.freshness.title}</h2>
         <p className="text-xs text-ink-2">
-          {d.lastUpdate} : {fmtDateTime(meta.derniere_collecte_reussie, locale) ?? d.na}
+          {d.lastUpdate}{colon(locale)} {fmtDateTime(meta.derniere_collecte_reussie, locale) ?? d.na}
         </p>
       </div>
       <p className="mt-2 text-sm">{late.length === 0 ? d.freshness.ok : t(d.freshness.some, { n: late.length })}</p>

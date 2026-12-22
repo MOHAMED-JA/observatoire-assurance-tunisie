@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AuthorCredit } from "./author-credit";
-import { FrTag } from "./fr-tag";
 import { BrandMark } from "./brand";
 import type { SiteLocale } from "@/lib/format";
 import { fmtDateTime, colon } from "@/lib/format";
@@ -49,7 +48,7 @@ export function SiteFooter({ locale, meta }: { locale: SiteLocale; meta: Meta })
                             <Link href={localeHref(locale, PATHS[k])}
                               className="group -mx-2 flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-night-ink-2 transition-colors hover:bg-white/5 hover:text-white">
                               <Icon size={14} aria-hidden className="shrink-0 opacity-60 transition-opacity group-hover:opacity-100" />
-                              <span>{d.nav[k]}<FrTag locale={locale} path={PATHS[k]} /></span>
+                              <span>{d.nav[k]}</span>
                             </Link>
                           </li>
                         );

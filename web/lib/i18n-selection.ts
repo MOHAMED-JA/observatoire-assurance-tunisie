@@ -1,5 +1,5 @@
 // Textes FR/AR de l'export PowerPoint / Excel d'une sélection de sociétés (page « Mon tableau de bord »).
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 
 const fr = {
   title: "Exporter la sélection",
@@ -136,6 +136,72 @@ const ar: SelectionDict = {
   file: "selection-observatoire-assurance",
 };
 
-export function getSelectionDict(locale: Locale): SelectionDict {
-  return locale === "ar" ? ar : fr;
+const en: SelectionDict = {
+  title: "Export the selection",
+  intro: "Choose the pinned companies and the content: you get a PowerPoint presentation (editable charts) or an Excel workbook, with the sources of every figure.",
+  companies: "Companies",
+  all: "Tick all",
+  none: "Untick all",
+  content: "Content",
+  cSummary: "Summary (premiums, share, rank, change)",
+  cPrimes: "Written premiums and market shares by year",
+  cRatios: "Financial ratios compared with the sector",
+  cPerCompany: "One slide per company",
+  pptx: "PowerPoint (.pptx)",
+  xlsx: "Excel (.xlsx)",
+  working: "Preparing the file…",
+  done: "File “{f}” downloaded.",
+  failed: "The file could not be created.",
+  pickOne: "Tick at least one company.",
+  deckTitle: "Selection of insurance companies",
+  deckSub: "{n} company(ies) · exported on {d}",
+  site: "Tunisia Insurance Observatory",
+  footer: "Tunisia Insurance Observatory · {src}",
+  srcFtusa: "Source: FTUSA, annual reports “L'assurance tunisienne”",
+  srcCmf: "Source: financial statements filed with the CMF; ratios calculated by the observatory",
+  summary: "Summary",
+  company: "Company",
+  year: "Year",
+  primes: "Written premiums (m TND)",
+  primesY: "Written premiums {y} (m TND)",
+  share: "Market share (%)",
+  shareY: "Share {y} (%)",
+  rank: "Rank",
+  rankY: "Rank {y}",
+  growth: "Year-on-year change (%)",
+  exercise: "CMF year",
+  primesByYear: "Written premiums by year (m TND)",
+  shareByYear: "Market shares by year (%)",
+  primesChart: "Written premiums {y} (m TND)",
+  evolChart: "Trend of written premiums, {a}–{b} (m TND)",
+  evolNote: "The {n} companies with the highest premiums; all of them are in the Excel workbook.",
+  ratios: "Ratios",
+  ratiosEx: "Financial ratios",
+  ratio: "Ratio",
+  sector: "Sector",
+  target: "Textbook benchmark",
+  value: "Company",
+  kpiPrimes: "Written premiums {y}",
+  kpiShare: "Market share {y}",
+  kpiRank: "Rank {y}",
+  kpiGrowth: "Year-on-year change",
+  ratiosOf: "Ratios {y} (CMF financial statements)",
+  noRatios: "No financial statement read for this company: ratios not available.",
+  sources: "Sources",
+  srcList: "Every figure comes from an official publication; no value is estimated. Empty cells mean “not available”.",
+  srcFtusaYear: "FTUSA, {r} report (year {y})",
+  srcCmfCompany: "CMF, financial statements {y}: {n}",
+  srcSite: "Tunisia Insurance Observatory",
+  open: "Open",
+  na: "not available",
+  sheetSummary: "Summary",
+  sheetPrimes: "Premiums by year",
+  sheetShares: "Shares by year",
+  sheetRatios: "Ratios",
+  sheetSources: "Sources",
+  file: "tunisia-insurance-selection",
+};
+
+export function getSelectionDict(locale: SiteLocale): SelectionDict {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

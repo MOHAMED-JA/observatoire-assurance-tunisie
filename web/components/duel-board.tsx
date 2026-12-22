@@ -14,7 +14,7 @@ import { Segmented, Select } from "./ui/select";
 import { pageUrl } from "@/lib/analysis";
 import { label, top5, unitFormat, valueOf, type Benchmark, type Entite, type Indicateur } from "@/lib/benchmark";
 import { buildDuel, duelColors, duelSources, duelYears, overlaps, verdict, wins, type Duel, type DuelRow } from "@/lib/duel";
-import { fmtNumber, type SiteLocale } from "@/lib/format";
+import { colon, fmtNumber, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getDuelDict, type DuelDict } from "@/lib/i18n-duel";
 import { fill } from "@/lib/i18n-plus";
@@ -101,7 +101,7 @@ export function DuelRows({ rows, a, b, locale, t, compact, strip }: { rows: Duel
               <MirrorBar r={r} compact={compact} />
               <span className="inline-flex items-center gap-1"><Value v={r.b} ind={r.ind} win={r.winner === "b"} locale={locale} na={na} compact={compact} />{r.winner === "b" && !compact && <Trophy size={13} aria-hidden className="shrink-0 text-good-ink" />}</span>
             </div>
-            <span className="sr-only">{lead ? `${t.duel.leader} : ${lead}` : r.winner === "tie" ? t.duel.tie : t.duel.none}</span>
+            <span className="sr-only">{lead ? `${t.duel.leader}${colon(locale)} ${lead}` : r.winner === "tie" ? t.duel.tie : t.duel.none}</span>
           </li>
         );
       })}
@@ -109,10 +109,10 @@ export function DuelRows({ rows, a, b, locale, t, compact, strip }: { rows: Duel
   );
 }
 
-export function DuelSources({ items, t }: { items: ReturnType<typeof duelSources>; t: DuelDict }) {
+export function DuelSources({ items, t, locale }: { items: ReturnType<typeof duelSources>; t: DuelDict; locale: SiteLocale }) {
   return (
     <p className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-2" data-testid="duel-sources">
-      <span>{t.duel.sources} :</span>
+      <span>{t.duel.sources}{colon(locale)}</span>
       {items.map((s) => <a key={s.url} href={pageUrl(s.url, s.page)} target="_blank" rel="noopener" className="text-accent hover:underline">{s.nom} ({s.noms.join(", ")})</a>)}
     </p>
   );
@@ -149,10 +149,10 @@ export function DuelBoard({ locale, data: bm }: { locale: SiteLocale; data: Benc
           <div className="grid grid-cols-2 gap-3 sm:gap-5">{card(a, "a")}{card(b, "b")}</div>
           <div className="flex flex-wrap items-center gap-3">
             <p className="font-display text-lg font-semibold" data-testid="duel-verdict" aria-live="polite">{verdict(duel, a, b, t)}</p>
-            {locale !== "en" && <ReadAloud locale={locale} lang={locale} getParts={() => [
+            <ReadAloud locale={locale} lang={locale} getParts={() => [
               `${fill(t.duel.sheet, { a: a.nom, b: b.nom, y: year })}. ${verdict(duel, a, b, t)}.`,
-              ...([["a", a], ["b", b]] as const).flatMap(([side, e]) => { const w = wins(duel, side, locale); return w.length ? [`${e.nom} : ${w.join(", ")}.`] : []; }),
-            ]} />}
+              ...([["a", a], ["b", b]] as const).flatMap(([side, e]) => { const w = wins(duel, side, locale); return w.length ? [`${e.nom}${colon(locale)} ${w.join(", ")}.`] : []; }),
+            ]} />
             <span className="ms-auto flex flex-wrap gap-2">
               {a.type === "societe" && b.type === "societe" && (
                 <Link href={`${localeHref(locale, PATHS.merger)}${query}`} data-testid="duel-fusion" className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-line bg-surface px-3 text-sm hover:border-accent"><Combine size={15} aria-hidden />{t.duel.fusion}</Link>
@@ -192,7 +192,7 @@ export function DuelBoard({ locale, data: bm }: { locale: SiteLocale; data: Benc
             )}
           </div>
           <p className="max-w-3xl text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge> {t.duel.rule}</p>
-          <DuelSources items={duelSources(bm, [a, b], [...inds, ...duel.branches.map((r) => r.ind)], year)} t={t} />
+          <DuelSources locale={locale} items={duelSources(bm, [a, b], [...inds, ...duel.branches.map((r) => r.ind)], year)} t={t} />
         </>
       )}
     </div>

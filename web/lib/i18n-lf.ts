@@ -1,5 +1,5 @@
 // Textes de la page « Lois de finances et assurance ».
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 
 const fr = {
   title: "Lois de finances et assurance",
@@ -137,6 +137,68 @@ const ar: typeof fr = {
   categoriesLabel: "المواضيع",
 };
 
-export function getLfDict(locale: Locale) {
-  return locale === "ar" ? ar : fr;
+const en: typeof fr = {
+  title: "Finance laws and insurance",
+  intro: "The finance laws published in the Official Gazette (JORT) and by the Ministry of Finance, split article by article: those that affect insurance, and what changes from one law to the next. The texts are in French or Arabic.",
+  shareDescription: "Articles of the Tunisian finance laws that affect insurance, and an article-by-article comparison from one law to the next.",
+  link: "Finance laws: articles that affect insurance",
+  linkSub: "Split article by article, and comparison of one law with the next.",
+  noData: "No finance law could be split into articles yet.",
+  law: "Finance law {y}",
+  year: "Finance law",
+  kpiArticles: "Articles, finance law {y}",
+  kpiAssurance: "Articles that affect insurance, {y}",
+  kpiNew: "Articles with no counterpart in {y}",
+  arabicOnly: "Official text published in Arabic by the Ministry of Finance, reproduced as extracted from the PDF.",
+  frenchOnly: "French edition of the Official Gazette (JORT), put online by the Ministry of Finance on jibaya.tn, reproduced as extracted from the PDF.",
+  codeTitle: "What these laws change in the insurance code",
+  codeSub: "The finance laws for 2020 to 2027 were read article by article. Only two amend the code itself; the other measures on insurance go through other texts, mostly tax texts.",
+  codeModifies: "Code amended: art. {list}",
+  codeUntouched: "Code unchanged",
+  codeNone: "No article of this law targets insurers.",
+  codeSeeList: "Other articles affect insurance without amending the code: see the list below.",
+  codeRead: "Read article {n}",
+  codeLimits: "Limits: only the initial finance laws are covered. Supplementary or amending finance laws and other laws are not. The copies of the code published by the CGA stop at 2019 (French) and 2018 (Arabic): the Arabic version does not include the 2020 change. This reading is for guidance, not legal advice.",
+  codeLink: "What the finance laws for 2020 to 2027 change in the code",
+  readFull: "Read the whole law",
+  pdf: "Official PDF",
+  pressPdf: "JORT PDF (La Presse copy)",
+  pressNote: "Text published in Arabic in the JORT, copy put online by the newspaper La Presse pending the version of the Ministry of Finance (only the JORT is authentic), reproduced as extracted from the PDF.",
+  assuranceTitle: "Articles that affect insurance",
+  assuranceSub: "An article is kept if it contains a specific phrase: « شركات التأمين » (insurance companies), « إعادة التأمين » (reinsurance), « التأمين التكافلي » (takaful), the guarantee fund for victims of road accidents… The word « تأمين » alone is not enough: it also means “to secure”, for example supplies.",
+  noneForLaw: "No article of this law contains a phrase related to insurance.",
+  article: "Article {n}",
+  untitled: "No title",
+  targets: "Provisions targeted",
+  inPrevious: "In the {y} finance law",
+  inNext: "In the {y} finance law",
+  noCounterpart: "No counterpart in the {y} finance law.",
+  compareTitle: "Article-by-article comparison: {a} and {b}",
+  compareSub: "Each article of the {a} law is matched with the article of the {b} law whose text is closest (shared words, digits ignored) or, failing that, with an article that amends the same provision. Automatic matching: it points out similarities, it does not say that a measure is renewed unchanged.",
+  statut: "Match",
+  statuts: { tous: "All", proche: "Almost identical text", voisin: "Same subject, different wording", meme_disposition: "Amends the same provision", nouveau: "No counterpart" },
+  statutsShort: { proche: "Almost identical", voisin: "Similar", meme_disposition: "Same provision", nouveau: "New" },
+  similarity: "Shared words",
+  numbers: "Different figures",
+  numbersHint: "The two texts do not quote the same amounts, rates or numbers: the similarity is about the words, compare the figures.",
+  onlyInsurance: "Only the articles that affect insurance",
+  search: "Search (Arabic or provision targeted)",
+  searchPh: "e.g. التأمين, Code de la TVA",
+  results: "{n} article(s)",
+  colRecent: "Art. {y}",
+  colTitle: "Title",
+  colOld: "Art. {y}",
+  showTexts: "See both texts",
+  sharedTargets: "Provision amended in both laws: {list}",
+  noResult: "No article matches these criteria.",
+  reset: "Reset",
+  dropped: "Articles of the {b} law with no counterpart in the {a} law ({n})",
+  droppedSub: "Measures of the previous law that no article of the next law takes up or amends again, according to the automatic matching. Many are one-off measures, planned for a single year.",
+  method: "Method",
+  methodText: "The text is read in the PDF of the law. An article starts with « الفصل N » at the beginning of a line (“Art. N” in the French edition, 2020 to 2024), with consecutive numbers; « الفصل N من … » in running text is a reference. The law stops at the signature formula (« تونس في … », “Tunis, on …”): the order allocating the credits and the tables annexed are not part of it. Thresholds: almost identical from {p}% of shared words, similar from {v}%.",
+  categoriesLabel: "Topics",
+};
+
+export function getLfDict(locale: SiteLocale) {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

@@ -52,7 +52,7 @@ export function datasetLd(locale: SiteLocale, meta: Meta, market: Market, author
       : locale === "en"
       ? ["insurance", "Tunisia", "premiums", "market shares", "financial statements", "ratios", "claims", "reinsurance"]
       : ["assurance", "Tunisie", "primes", "parts de marché", "états financiers", "ratios", "sinistres", "réassurance"],
-    inLanguage: ["fr", "ar"], isAccessibleForFree: true, license: LICENCE.url, identifier: DOI.url,
+    inLanguage: ["fr", "ar", "en"], isAccessibleForFree: true, license: LICENCE.url, identifier: DOI.url,
     creator: { "@type": "Person", ...author },
     isBasedOn: SOURCES.map((s) => ({ "@type": "Organization", ...s })),
     spatialCoverage: { "@type": "Place", name: locale === "en" ? "Tunisia" : "Tunisie", address: { "@type": "PostalAddress", addressCountry: "TN" } },

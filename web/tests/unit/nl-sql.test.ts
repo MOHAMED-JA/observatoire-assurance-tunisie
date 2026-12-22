@@ -20,7 +20,7 @@ const ctx: NlContext = {
   ],
   rates: [{ code: "TAUX_DIRECTEUR", fr: "Taux directeur", unite: "%" }],
 };
-const ok = (q: string, l: "fr" | "ar" = "fr") => {
+const ok = (q: string, l: "fr" | "ar" | "en" = "fr") => {
   const r = questionToSql(q, ctx, l);
   if (!r.ok) throw new Error(`non compris : ${q} → ${r.explain}`);
   return r;
@@ -86,5 +86,12 @@ describe("questions en langage courant → SQL (DEMO-TEST)", () => {
     expect(questionToSql("ratio combiné de ALPHA", ctx)).toMatchObject({ ok: false, reason: "unavailable" });
     expect(questionToSql("placements de BETA", ctx)).toMatchObject({ ok: false, reason: "unavailable" });
     expect(questionToSql("inflation", ctx)).toMatchObject({ ok: false, reason: "unavailable" });
+  });
+  it("anglais : même requête qu'en français", () => {
+    for (const [e, f] of [["ALPHA premiums since 2023", "primes de ALPHA depuis 2023"], ["compare ALPHA and BETA ROE 2024", "comparer ALPHA et BETA ROE 2024"],
+      ["sector loss ratio", "sinistralité du secteur"], ["policy rate", "taux directeur"]] as const) {
+      expect(ok(e, "en").sql, e).toBe(ok(f).sql);
+      expect(ok(e, "en").explain, e).not.toMatch(/\b(depuis|société|primes|secteur)\b| :/i);
+    }
   });
 });

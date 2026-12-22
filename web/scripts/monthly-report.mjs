@@ -1,4 +1,4 @@
-// Rapport mensuel : imprime la page « Rapport mensuel » du site construit (out/) en PDF A4, en français et en arabe,
+// Rapport mensuel : imprime la page « Rapport mensuel » du site construit (out/) en PDF A4, en français, en arabe et en anglais,
 // dans public/rapports-mensuels/rapport-AAAA-MM-<langue>.pdf. Lancé le 1er de chaque mois (workflow « Rapport mensuel »).
 import { spawn } from "node:child_process";
 import { mkdirSync } from "node:fs";
@@ -19,7 +19,7 @@ try {
     await new Promise((r) => setTimeout(r, 200));
   }
   const browser = await chromium.launch();
-  for (const lang of ["fr", "ar"]) {
+  for (const lang of ["fr", "ar", "en"]) {
     const page = await browser.newPage();
     await page.goto(`http://localhost:${port}/${lang}/rapport-mensuel/`, { waitUntil: "networkidle" });
     await page.emulateMedia({ media: "print" });

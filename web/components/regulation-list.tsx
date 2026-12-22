@@ -9,9 +9,10 @@ import { Select } from "./ui/select";
 import { fmtDate, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { PATHS } from "@/lib/nav";
-import { REG_NO_FILTER, docTitle, refLine, docVersionYear, docYear, filterDocs, filtersFromQuery, filtersToQuery, type RegFilters } from "@/lib/reglementation";
+import { REG_NO_FILTER, docTitle, docTitleLang, refLine, docVersionYear, docYear, filterDocs, filtersFromQuery, filtersToQuery, type RegFilters } from "@/lib/reglementation";
 import type { RegDocument, Reglementation } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { trLabel } from "@/lib/data-labels";
 
 function LangChips({ doc, locale }: { doc: RegDocument; locale: Locale }) {
   const r = getDict(locale).regulation;
@@ -22,7 +23,7 @@ function LangChips({ doc, locale }: { doc: RegDocument; locale: Locale }) {
         if (!v) return null;
         return (
           <Badge key={l} variant={v.lisible ? "outline" : "neutral"} title={v.lisible ? r.textAvailable : r.pdfOnly}>
-            {l === "fr" ? "FR" : "ع"} · {v.lisible ? r.textAvailable : r.pdfOnly}
+            {l === "fr" ? "FR" : <span lang="ar">ع</span>} · {v.lisible ? r.textAvailable : r.pdfOnly}
           </Badge>
         );
       })}
@@ -51,7 +52,8 @@ export function RegulationList({ locale, data }: { locale: Locale; data: Regleme
   const set = (patch: Partial<RegFilters>) => setF((cur) => ({ ...cur, ...patch }));
   const active = JSON.stringify(f) !== JSON.stringify(REG_NO_FILTER);
   const href = (doc: RegDocument) => `/${locale}/${PATHS.regulation}${doc.slug}/`;
-  const themeLabel = (k: string) => data.themes[k]?.[locale] ?? k;
+  const themeLabel = (k: string) => (data.themes[k] ? trLabel(data.themes[k], locale) : k);
+  const second = (doc: RegDocument) => { const l = docTitleLang(doc, locale) === "fr" ? "ar" : "fr"; return doc.titres[l] ? { l, x: doc.titres[l] } : null; };
 
   return (
     <div className="space-y-10">
@@ -68,9 +70,9 @@ export function RegulationList({ locale, data }: { locale: Locale; data: Regleme
                   <span className="flex items-start gap-3">
                     <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] text-accent"><BookOpen size={20} aria-hidden /></span>
                     <span className="min-w-0">
-                      <span className="block font-semibold leading-snug">{docTitle(doc, locale)}</span>
-                      {doc.titres[locale === "fr" ? "ar" : "fr"] && (
-                        <span className="mt-0.5 block text-sm text-ink-2" dir={locale === "fr" ? "rtl" : "ltr"} lang={locale === "fr" ? "ar" : "fr"}>{doc.titres[locale === "fr" ? "ar" : "fr"]}</span>
+                      <span className="block font-semibold leading-snug" lang={docTitleLang(doc, locale)}>{docTitle(doc, locale)}</span>
+                      {second(doc) && (
+                        <span className="mt-0.5 block text-sm text-ink-2" dir={second(doc)!.l === "ar" ? "rtl" : "ltr"} lang={second(doc)!.l}>{second(doc)!.x}</span>
                       )}
                     </span>
                   </span>
@@ -88,7 +90,7 @@ export function RegulationList({ locale, data }: { locale: Locale; data: Regleme
           <div className="mt-4 rounded-2xl border border-dashed border-line bg-surface-2 p-4 text-sm text-ink-2" data-testid="reg-missing">
             <p className="font-medium text-ink">{r.missingTitle}</p>
             <ul className="mt-1 list-disc ps-5 text-ink">
-              {data.codes_manquants.map((c) => <li key={c.code}>{c[locale]}</li>)}
+              {data.codes_manquants.map((c) => <li key={c.code} lang={locale === "ar" ? "ar" : "fr"}>{locale === "ar" ? c.ar : c.fr}</li>)}
             </ul>
             <p className="mt-1 leading-relaxed">{r.missingText}</p>
           </div>
@@ -155,7 +157,7 @@ export function RegulationList({ locale, data }: { locale: Locale; data: Regleme
                       <FileText size={18} className="mt-0.5 shrink-0 text-ink-2" aria-hidden />
                       <span className="min-w-0 flex-1">
                         <span className="block text-xs font-medium text-accent">{refLine(doc, locale)}</span>
-                        <span className="mt-0.5 block font-medium leading-snug text-pretty">{docTitle(doc, locale)}</span>
+                        <span className="mt-0.5 block font-medium leading-snug text-pretty" lang={docTitleLang(doc, locale)}>{docTitle(doc, locale)}</span>
                         <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-2">
                           <LangChips doc={doc} locale={locale} />
                           <span>{themeLabel(doc.theme)}</span>

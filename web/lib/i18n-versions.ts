@@ -1,5 +1,5 @@
 // Textes de la page « Comparer deux versions d'un texte ».
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 import type { Statut } from "./versions";
 
 const fr = {
@@ -121,6 +121,65 @@ const ar: typeof fr = {
   },
 };
 
-export function getVersionsDict(locale: Locale): typeof fr {
-  return locale === "ar" ? ar : fr;
+const en: typeof fr = {
+  title: "Compare two versions of a text",
+  intro: "What was added, removed or changed between two versions of the same text, article by article.",
+  shareDescription: "Tunisian insurance code: compare the old and the new version article by article, words added and removed, amending texts quoted.",
+  link: "Compare two versions of a text",
+  linkSub: "What has changed in the insurance code, article by article.",
+  docLink: "Compare the {a} and {b} versions ({lang})",
+  pick: "Text to compare",
+  option: "{title}, {lang}, {a} and {b}",
+  older: "Old version", newer: "Recent version",
+  integrated: "Last amending text included: {y}",
+  readOn: "Read on {date}",
+  replaced: "Replaced by the source on {date}",
+  open: "Open the document",
+  noticeTitle: "How to read this comparison",
+  notice: [
+    "The site compares two published copies, not two issues of the Official Gazette. A difference may come from a law, or from a copying error in one of the two versions.",
+    "When the recent version names the amending text (law, decree-law), it is shown under the article. Without this mention, check in the documents.",
+    "Punctuation, spaces and layout are not compared. Texts published after the recent version are not taken into account: for the insurance code, this is the case of the 2025 finance law, the only one of the 2021 to 2027 finance laws that amends it. This page is not legal advice.",
+  ],
+  search: "Search", searchPh: "An article number or a word",
+  statut: "Show",
+  all: "All articles",
+  onlyActs: "Only if the amending text is named",
+  results: "{n} article(s)",
+  none: "No article matches.",
+  reset: "Clear the filters",
+  loading: "Loading the comparison…",
+  error: "The comparison could not be loaded. Check your connection and reload the page.",
+  noData: "No text is available in two versions at the moment.",
+  article: "Article {n}",
+  acts: "Amending text named in the recent version:",
+  mentions: "Mentions in the recent version",
+  read: "Read article {n}",
+  full: "Show the whole article", short: "Show only the changed passages",
+  more: "Show {n} more articles",
+  removed: "Removed:", added: "Added:", end: "end",
+  gap: "identical passage not shown",
+  legend: "Key", legendDel: "only in the old version", legendIns: "only in the recent version",
+  statuts: {
+    modifie: "Changed", abroge: "Repealed", ajoute: "Added", apres_fin: "Beyond the old copy", absent: "Missing from the recent version",
+    graphie: "Spelling differences", non_repere: "No verdict", identique: "Identical",
+  },
+  statutOne: {
+    modifie: "Changed", abroge: "Repealed", ajoute: "Added", apres_fin: "Beyond the old copy", absent: "Missing from the recent version",
+    graphie: "Spelling difference", non_repere: "No verdict", identique: "Identical",
+  },
+  statutHelp: {
+    modifie: "Words were added, removed or replaced.",
+    abroge: "The recent version only keeps the mention of the repeal.",
+    ajoute: "The article does not exist in the old copy.",
+    apres_fin: "The article number follows the last article of the old copy. It may have been added since, or be missing from that copy.",
+    absent: "The article appears only in the old copy.",
+    graphie: "A letter or an agreement differs. It is most often a copying error.",
+    non_repere: "The text is in both copies, but its number is unreadable in one of them.",
+    identique: "Same words in both versions.",
+  },
+};
+
+export function getVersionsDict(locale: SiteLocale): typeof fr {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

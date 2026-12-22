@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, FileText, MessageCircleQuestion, Send, Trash2 } from "lucide-react";
 import { answer, type Answer, type Ctx, type Kb } from "@/lib/assistant";
-import type { Locale } from "@/lib/format";
+import { colon, type Locale } from "@/lib/format";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { rankPassages, type Passage, type ReportText } from "@/lib/report-search";
 import { cn } from "@/lib/utils";
@@ -78,7 +78,7 @@ export function AssistantChat({ locale }: { locale: Locale }) {
         </button>
       </form>
       <div className="mt-3 flex flex-wrap items-center gap-2" aria-label={t.examples}>
-        <span className="text-xs text-ink-2">{t.examples} :</span>
+        <span className="text-xs text-ink-2">{t.examples}{colon(locale)}</span>
         {t.ex.map((e) => (
           <button key={e} type="button" onClick={() => ask(e)} className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink-2 hover:border-accent hover:text-ink cursor-pointer">{e}</button>
         ))}
@@ -114,7 +114,7 @@ function AnswerCard({ e, locale, onAsk }: { e: Entry; locale: Locale; onAsk: (q:
           : fallback && e.passages?.length ? <p>{t.fromReports}</p>
           : <p>{a.page ? t.noValue : t.notUnderstood}</p>}
         {a.text && (
-          <ReadAloud locale={locale} lang={/[\u0600-\u06FF]/.test(a.text) ? "ar" : "fr"} className="mt-2"
+          <ReadAloud locale={locale} lang={/[\u0600-\u06FF]/.test(a.text) ? "ar" : locale === "en" ? "en" : "fr"} className="mt-2"
             getParts={() => [a.text!, ...(a.list ?? [])]} />
         )}
         {a.list && a.list.length > 0 && <ul className="mt-2 space-y-0.5 text-sm tabular" dir="auto">{a.list.map((x) => <li key={x}>{x}</li>)}</ul>}
@@ -133,9 +133,9 @@ function AnswerCard({ e, locale, onAsk }: { e: Entry; locale: Locale; onAsk: (q:
             {e.passages.map((p) => (
               <li key={`${p.slug}-${p.page}`} className="rounded-xl border border-line bg-surface-2 p-3 text-sm text-ink">
                 <a href={`${p.url}${/\.pdf($|\?)/i.test(p.url) ? `#page=${p.page}` : ""}`} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline" data-testid="as-source">
-                  <FileText size={12} aria-hidden />{p.titre} – {fill(t.page, { p: p.page })}<ArrowUpRight size={12} aria-hidden />
+                  <FileText size={12} aria-hidden /><span lang="fr">{p.titre}</span> – {fill(t.page, { p: p.page })}<ArrowUpRight size={12} aria-hidden />
                 </a>
-                <p className="mt-1 text-[13px] leading-relaxed text-ink-2" dir="auto">{p.extrait}</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-ink-2" dir="auto" lang="fr">{p.extrait}</p>
               </li>
             ))}
           </ul>
@@ -146,7 +146,7 @@ function AnswerCard({ e, locale, onAsk }: { e: Entry; locale: Locale; onAsk: (q:
           {a.sources.filter((s) => s.url).map((s) => (
             <a key={s.url + s.label} href={s.page && /\.pdf($|\?)/i.test(s.url) ? `${s.url}#page=${s.page}` : s.url}
               target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-accent hover:underline" data-testid="as-source">
-              {t.source} : {s.label}{s.page ? ` (p. ${s.page})` : ""}<ArrowUpRight size={12} aria-hidden />
+              {t.source}{colon(locale)} {s.label}{s.page ? ` (p. ${s.page})` : ""}<ArrowUpRight size={12} aria-hidden />
             </a>
           ))}
           {a.page && <Link href={`/${locale}/${a.page}`} className="text-accent hover:underline">{t.seePage}</Link>}
@@ -154,7 +154,7 @@ function AnswerCard({ e, locale, onAsk }: { e: Entry; locale: Locale; onAsk: (q:
       )}
       {a.suggestions && a.suggestions.length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="text-xs text-ink-2">{t.tryAlso} :</span>
+          <span className="text-xs text-ink-2">{t.tryAlso}{colon(locale)}</span>
           {a.suggestions.slice(0, 3).map((s) => (
             <button key={s} type="button" onClick={() => onAsk(s)} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-ink-2 hover:border-accent hover:text-ink cursor-pointer" dir="auto">{s}</button>
           ))}

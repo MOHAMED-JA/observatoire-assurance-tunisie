@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { VoiceInput, speak, unlockSpeech } from "./speech";
 import type { Kb } from "@/lib/assistant-kb";
-import type { SiteLocale } from "@/lib/format";
+import { colon, type SiteLocale } from "@/lib/format";
 import { fill } from "@/lib/i18n-plus";
 import { getCopilotDict } from "@/lib/i18n-copilote";
 import { cn } from "@/lib/utils";
@@ -124,7 +124,7 @@ export function Copilot({ locale, ...scope }: CopilotProps) {
                 <>
                   <p className="whitespace-pre-line text-sm" data-testid="copilot-text">{reply.text}</p>
                   {reply.list && reply.list.length > 0 && <ul className="mt-2 list-disc space-y-0.5 ps-5 text-sm">{reply.list.slice(0, 8).map((x) => <li key={x}>{x}</li>)}</ul>}
-                  {reply.sources.length > 0 && <p className="mt-2 flex flex-wrap gap-x-3 text-xs text-ink-2" data-testid="copilot-sources"><span>{t.source} :</span>{reply.sources.slice(0, 4).map((s) => <a key={s.url + s.label} href={s.url} target="_blank" rel="noopener" className="text-accent hover:underline">{s.label}</a>)}</p>}
+                  {reply.sources.length > 0 && <p className="mt-2 flex flex-wrap gap-x-3 text-xs text-ink-2" data-testid="copilot-sources"><span>{t.source}{colon(locale)}</span>{reply.sources.slice(0, 4).map((s) => <a key={s.url + s.label} href={s.url} target="_blank" rel="noopener" className="text-accent hover:underline">{s.label}</a>)}</p>}
                   {reply.href && <Link href={reply.href} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline">{t.details}<ArrowUpRight size={14} aria-hidden className="rtl:-scale-x-100" /></Link>}
                 </>
               )}

@@ -2,7 +2,7 @@
 
 import { RotateCcw } from "lucide-react";
 import { DataTable, type Cell, type Column } from "./data-table";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { colon, pctSign, fmtNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { fill } from "@/lib/i18n-plus";
 import { getLot2Dict } from "@/lib/i18n-lot2";
@@ -31,7 +31,7 @@ export function ScenarioSimulator({ locale, base, defaults, ipcDate }: { locale:
   const s = simulate(base, hyp);
   const labels: Record<Key, string> = { croissance: t.growth, inflation: t.inflation, choc: t.lossShock, tmm: t.tmm, repercussion: t.passThrough, frais: t.expenses };
   const mdt = (v: number) => fmtNumber(v / 1e6, locale, 1)!;
-  const pct = (v: number) => `${fmtNumber(v * 100, locale, 1)} %`;
+  const pct = (v: number) => `${fmtNumber(v * 100, locale, 1)}${pctSign(locale)}`;
   const signedPts = (v: number) => `${v > 0 ? "+" : ""}${fmtNumber(v * 100, locale, 1)} pt`;
   const signedMdt = (v: number) => `${v > 0 ? "+" : ""}${fmtNumber(v / 1e6, locale, 1)}`;
   const lines: { k: keyof typeof t.items; kind: "mdt" | "pct" }[] = [
@@ -86,7 +86,7 @@ export function ScenarioSimulator({ locale, base, defaults, ipcDate }: { locale:
               <div key={k} className="rounded-2xl border border-line bg-surface p-3">
                 <p className="text-xs text-ink-2">{t.items[k]}</p>
                 <p className="font-display text-2xl font-semibold tabular">{k === "res" ? `${mdt(s[k])} ${d.unitMDT}` : pct(s[k])}</p>
-                <p className="text-xs text-ink-2 tabular">{fill(t.col.base, { y: base.annee })} : {k === "res" ? mdt(b[k]) : pct(b[k])}</p>
+                <p className="text-xs text-ink-2 tabular">{fill(t.col.base, { y: base.annee })}{colon(locale)} {k === "res" ? mdt(b[k]) : pct(b[k])}</p>
               </div>
             ))}
           </div>

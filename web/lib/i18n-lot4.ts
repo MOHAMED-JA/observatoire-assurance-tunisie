@@ -1,5 +1,5 @@
 // Textes FR/AR du lot 4 : intégration, présentation, récit, carte 3D, accessibilité.
-import type { Locale, SiteLocale } from "./format";
+import type { SiteLocale } from "./format";
 
 const fr = {
   embed: {
@@ -201,9 +201,69 @@ const ar: typeof fr = {
   },
 };
 
-/** Sections présentes aussi en anglais : accessibilité et explications simples, carte des agents en relief. */
-type SiteLot4 = Pick<typeof fr, "a11y" | "map3d">;
-const en: SiteLot4 = {
+const en: typeof fr = {
+  embed: {
+    title: "Embed this chart",
+    hint: "Copy this code into a web page (site, blog, intranet): the chart appears with its sources and is updated each time the observatory publishes. Free, no account; no data is collected about visitors.",
+    copy: "Copy the code",
+    copied: "Code copied",
+    preview: "Preview",
+    credit: "Tunisia Insurance Observatory: see the data",
+  },
+  deck: {
+    title: "Presentation mode",
+    intro: "The key figures of the latest year as slides, to show in a meeting or a class. Each figure comes from an official document quoted on the slide.",
+    full: "Full screen",
+    exitFull: "Leave full screen",
+    prev: "Previous slide",
+    next: "Next slide",
+    counter: "Slide {i} of {n}",
+    keys: "Keyboard: ← → or Space to move on, Home / End, F for full screen, Esc to leave it.",
+    story: "Read the illustrated story",
+  },
+  story: {
+    title: "The sector in {y}",
+    intro: "The Tunisian insurance market told step by step, from the FTUSA annual reports and the financial statements published by the CMF. Scroll: the chart follows the text.",
+    deck: "Open in presentation mode",
+    step: "Step {i} of {n}",
+  },
+  slides: {
+    brand: "Tunisia Insurance Observatory",
+    coverTitle: "Insurance in Tunisia: {y}",
+    coverText: "Figures from the FTUSA annual reports and the financial statements published by the CMF. Independent site, open data.",
+    activity: "Activity",
+    primesTitle: "Written premiums of the sector",
+    primesNote: "{g} compared with {p}",
+    primesText: "On average {t} a year since {d}. A year whose table did not pass the checks remains a gap in the curve.",
+    economy: "Economy",
+    penTitle: "Weight of insurance in the economy",
+    penNote: "premiums as a share of GDP (penetration rate)",
+    penText: "Average premium per inhabitant: {h}.",
+    branchesK: "Lines of business",
+    branchesTitle: "Breakdown of premiums ({y})",
+    branchesNote: "{b}: largest line of business",
+    branchesText: "Share of each line in direct written premiums.",
+    growthTitle: "Year-on-year change by line of business ({y})",
+    growthText: "Change in the premiums of each line compared with {p}.",
+    marketK: "Market",
+    concTitle: "Market concentration",
+    concNote: "Herfindahl-Hirschman index (from 0 to 10,000)",
+    concText: "The top three companies hold {c} of premiums; {n} companies appear in the FTUSA table.",
+    healthK: "Financial health",
+    healthTitle: "Health index of the sector ({y})",
+    healthNote: "out of 100",
+    healthText: "Five aggregate ratios from the financial statements, scored against a target. Unofficial calculation by the observatory: the formula is published in the dashboards.",
+    endK: "Sources",
+    endTitle: "Open, verifiable data",
+    endText: "Every figure links to its document. Files to download (JSON, CSV, Parquet), published method, fingerprints of the source files.",
+    source: "Source",
+    method: "Methodology",
+    data: "Open data",
+    share: "Share (%)",
+    growth: "Year-on-year change (%)",
+    primes: "Written premiums (m TND)",
+    pen: "Penetration rate (%)",
+  },
   map3d: {
     view: "Map display",
     flat: "Flat",
@@ -230,12 +290,17 @@ const en: SiteLot4 = {
       compare: "Choose several companies to see their figures side by side. The same indicator is shown for all of them, for the same year.",
       morocco: "This page compares insurance in Tunisia, Morocco and Algeria. It does not compare amounts in Tunisian dinars, dirhams and Algerian dinars: it compares percentages. For example, the “penetration rate” is the share of insurance in everything the country produces.",
       health: "Health insurance refunds part of medical costs, on top of the public scheme (CNAM). It is mostly taken out by employers for their staff. The “loss ratio” compares what the company pays for care with what it receives in premiums: above 100%, it pays more than it receives.",
+      news: "This page lists the published documents: annual reports, financial statements, quarterly figures. The most recent is at the top.",
+      regulation: "Here are the laws and rules of insurance. You can search for a word. The texts are in French or Arabic. The official text is always linked.",
+      dashboards: "The dashboards sum up the latest figures at a glance. An upward arrow means that the figure has increased.",
+      simulator: "The simulator answers the question “what happens if…”. The results are calculations, not official figures.",
+      story: "This story explains the sector step by step. Scroll down the page: the chart changes with the text.",
+      presentation: "This mode shows the key figures in large type, one page at a time. Use the arrows to move on.",
+      builder: "Choose a figure and some companies: the site draws the chart. A year without a checked figure stays empty.",
     },
   },
 };
 
-export function getLot4Dict(locale: Locale): typeof fr;
-export function getLot4Dict(locale: SiteLocale): SiteLot4;
-export function getLot4Dict(locale: SiteLocale): SiteLot4 {
+export function getLot4Dict(locale: SiteLocale): typeof fr {
   return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

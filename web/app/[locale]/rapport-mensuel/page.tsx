@@ -7,11 +7,12 @@ import { PageTitle } from "@/components/page-title";
 import { PrintButton } from "@/components/print-button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { getAnalysis, getChanges, getCompanies, getMarket, getMeta, getNews, getRates } from "@/lib/data";
-import { fmtDate, fmtDateTime, fmtNumber, toNumber, type Locale } from "@/lib/format";
+import { pctSign, fmtDate, fmtDateTime, fmtNumber, toNumber, type Locale } from "@/lib/format";
 import { sectorHealth } from "@/lib/health";
 import { getDict } from "@/lib/i18n";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { getLot2Dict } from "@/lib/i18n-lot2";
+import { rateLabel, textLang } from "@/lib/data-labels";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const ARCHIVE_DIR = join(process.cwd(), "public", "rapports-mensuels");
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 /** Rapports PDF archivés (produits le 1er de chaque mois par le workflow « Rapport mensuel »), du plus récent au plus ancien. */
 function archives(locale: Locale): { mois: string; href: string }[] {
   if (!existsSync(ARCHIVE_DIR)) return [];
-  return readdirSync(ARCHIVE_DIR).map((f) => /^rapport-(\d{4}-\d{2})-(fr|ar)\.pdf$/.exec(f)).filter((m): m is RegExpExecArray => !!m && m[2] === locale)
+  return readdirSync(ARCHIVE_DIR).map((f) => /^rapport-(\d{4}-\d{2})-(fr|ar|en)\.pdf$/.exec(f)).filter((m): m is RegExpExecArray => !!m && m[2] === locale)
     .map((m) => ({ mois: m[1]!, href: `${BASE}/rapports-mensuels/${m[0]}` })).sort((a, b) => b.mois.localeCompare(a.mois));
 }
 
@@ -77,13 +78,13 @@ export default async function MonthlyReportPage({ params }: { params: Promise<{ 
           <h3 className="mb-2 font-display text-base font-semibold">{t.sections.market}</h3>
           <div className="grid gap-3 sm:grid-cols-3">
             {kpi(fill(t.kpi.primes, { y: last?.annee ?? "" }), tot === null ? d.na : `${fmtNumber(tot / 1e6, locale, 1)} ${d.unitMDT}`,
-              growth === null ? undefined : `${growth > 0 ? "+" : ""}${fmtNumber(growth, locale, 1)} % / ${prev?.annee}`)}
-            {kpi(fill(t.kpi.pen, { y: pen?.annee ?? "" }), pen ? `${fmtNumber(toNumber(pen.valeur), locale, 2)} %` : d.na)}
-            {kpi(fill(t.kpi.hhi, { y: last?.annee ?? "" }), last ? fmtNumber(toNumber(last.hhi), locale, 0)! : d.na, last ? `CR3 ${fmtNumber(toNumber(last.cr3_pct), locale, 1)} %` : undefined)}
+              growth === null ? undefined : `${growth > 0 ? "+" : ""}${fmtNumber(growth, locale, 1)}${pctSign(locale)} / ${prev?.annee}`)}
+            {kpi(fill(t.kpi.pen, { y: pen?.annee ?? "" }), pen ? `${fmtNumber(toNumber(pen.valeur), locale, 2)}${pctSign(locale)}` : d.na)}
+            {kpi(fill(t.kpi.hhi, { y: last?.annee ?? "" }), last ? fmtNumber(toNumber(last.hhi), locale, 0)! : d.na, last ? `CR3 ${fmtNumber(toNumber(last.cr3_pct), locale, 1)}${pctSign(locale)}` : undefined)}
           </div>
           {top.length > 0 && (
             <ol className="mt-3 list-decimal space-y-0.5 ps-5 text-sm">
-              {top.map((s) => <li key={s.cle}>{(s.company_id !== null ? names.get(s.company_id) : null) ?? s.libelle} — {fmtNumber((toNumber(s.primes_dt) ?? 0) / 1e6, locale, 1)} {d.unitMDT} ({fmtNumber(toNumber(s.part_pct), locale, 1)} %)</li>)}
+              {top.map((s) => <li key={s.cle}>{(s.company_id !== null ? names.get(s.company_id) : null) ?? s.libelle} — {fmtNumber((toNumber(s.primes_dt) ?? 0) / 1e6, locale, 1)} {d.unitMDT} ({fmtNumber(toNumber(s.part_pct), locale, 1)}{pctSign(locale)})</li>)}
             </ol>
           )}
         </section>
@@ -96,14 +97,14 @@ export default async function MonthlyReportPage({ params }: { params: Promise<{ 
           <div className="grid gap-3 sm:grid-cols-3">
             {(["TAUX_DIRECTEUR", "TMM", "IPC_GLISSEMENT"] as const).map((c) => {
               const r = rate(c);
-              return <div key={c}>{kpi(locale === "ar" ? rates[c]?.libelle_ar ?? c : rates[c]?.libelle_fr ?? c, r ? `${fmtNumber(toNumber(r.valeur), locale, 2)} %` : d.na, r ? fmtDate(r.date, locale) ?? undefined : undefined)}</div>;
+              return <div key={c}>{kpi(rateLabel(c, rates[c], locale), r ? `${fmtNumber(toNumber(r.valeur), locale, 2)}${pctSign(locale)}` : d.na, r ? fmtDate(r.date, locale) ?? undefined : undefined)}</div>;
             })}
           </div>
         </section>
         <section>
           <h3 className="mb-2 font-display text-base font-semibold">{t.sections.news}</h3>
           <ul className="space-y-1 text-sm">
-            {news.map((n) => <li key={n.url}><a href={n.url} className="hover:underline">{n.titre}</a>{n.date ? ` — ${fmtDate(n.date, locale)}` : ""}</li>)}
+            {news.map((n) => <li key={n.url}><a href={n.url} className="hover:underline" lang={textLang(n.titre)}>{n.titre}</a>{n.date ? ` — ${fmtDate(n.date, locale)}` : ""}</li>)}
           </ul>
         </section>
         <section>
@@ -111,7 +112,7 @@ export default async function MonthlyReportPage({ params }: { params: Promise<{ 
           <ul className="space-y-1 text-sm">
             {changes.map((c, i) => (
               <li key={`${c.url}-${i}`}>
-                <a href={c.url} className="hover:underline">{(c.company_id !== null ? names.get(c.company_id) : null) ?? c.source_id} — {types[c.type] ?? c.type} {c.annee ?? ""}{c.trimestre ? ` T${c.trimestre}` : ""}</a>
+                <a href={c.url} className="hover:underline">{(c.company_id !== null ? names.get(c.company_id) : null) ?? c.source_id} — {types[c.type] ?? c.type} {c.annee ?? ""}{c.trimestre ? ` ${locale === "en" ? "Q" : "T"}${c.trimestre}` : ""}</a>
                 {c.date ? ` (${fmtDate(c.date, locale)})` : ""}
               </li>
             ))}

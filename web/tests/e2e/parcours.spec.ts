@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test as base, type Page } from "@playwright/test";
 import { delayRows, PROVISIONS } from "../../lib/code-provisions";
+import { NAV, NAV_ABOUT, PATHS } from "../../lib/nav";
 import { load } from "./data";
 import { readFileSync } from "node:fs";
 
@@ -159,7 +160,10 @@ test("bascule en arabe : sens de lecture de droite à gauche", async ({ page }) 
   await axe(page);
 });
 
-for (const u of ["", "compagnies/", "compagnies/1/", "analyse/", "comparateur/", "auto/", "vie/", "sante/", "benchmark/", "agents/", "taux/", "bourse/", "maroc/", "methodologie/", "sources/", "mentions-legales/", "citer/", "donnees-ouvertes/"]) {
+// toutes les rubriques, plus une page de chaque sorte de sous-page
+const EN_PAGES = [...NAV, ...NAV_ABOUT].map((k) => PATHS[k]).concat(["compagnies/1/", "compagnies/1/fiche/", "duel/fiche/",
+  "reglementation/code-assurances/", "reglementation/code-essentiel/", "reglementation/comparer/", "reglementation/lois-de-finances/"]);
+for (const u of EN_PAGES) {
   test(`version anglaise /en/${u} : aucun texte resté en français`, async ({ page }) => {
     await page.goto(`/en/${u}`);
     // les titres officiels, dans leur langue, portent leur attribut lang
@@ -174,13 +178,13 @@ for (const u of ["", "compagnies/", "compagnies/1/", "analyse/", "comparateur/",
       }
       return out;
     });
-    // nom propre d'une société algérienne
+    // nom propre d'une société algérienne ; nom du site dans la citation et les fichiers
     expect(left.filter((x) => x !== "Le Mutualiste")).toEqual([]);
     await axe(page);
   });
 }
 
-test("version anglaise : pages traduites, liens vers le français signalés, retour à l'accueil ailleurs", async ({ page }) => {
+test("version anglaise : même page dans les trois langues, sans retour au français", async ({ page }) => {
   await page.goto("/fr/marche/");
   await page.getByTestId("lang-switch").click();
   await page.getByTestId("lang-en").click();
@@ -188,17 +192,13 @@ test("version anglaise : pages traduites, liens vers le français signalés, ret
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Insurance market");
   await axe(page);
-  // page non traduite : l'entrée « English » mène à l'accueil en anglais et le dit
+  // une rubrique ajoutée en anglais s'ouvre depuis la même rubrique en français
   await page.goto("/fr/reglementation/");
   await page.getByTestId("lang-switch").click();
-  await expect(page.getByTestId("lang-en")).toContainText("ouvre l'accueil");
-  await page.keyboard.press("Escape");
-  await expect(page.getByTestId("lang-en")).toHaveCount(0);
-  await page.getByTestId("lang-switch").click();
   await page.getByTestId("lang-en").click();
-  await expect(page).toHaveURL(/\/en\/$/);
-  // depuis l'anglais, une rubrique non traduite s'ouvre en français
-  await expect(page.locator('footer a[href$="/fr/reglementation/"]')).toContainText("FR");
+  await expect(page).toHaveURL(/\/en\/reglementation\/$/);
+  // seules les mentions légales renvoient au texte français d'origine
+  await expect(page.locator('a[href*="/fr/"]')).toHaveCount(0);
 });
 
 test("marché : changement d'indicateur et d'année", async ({ page }) => {
@@ -567,7 +567,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(39);
+  await expect(menu.getByRole("link")).toHaveCount(38);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Agents par gouvernorat, courtiers, experts");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -589,7 +589,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(39 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(38 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -1905,49 +1905,12 @@ test("vidéo du mois : scénario calculé, lecteur, sous-titres, texte et source
   expect(errors).toEqual([]);
 });
 
-test("réalité augmentée : maquette 3D GLB, année, étiquettes, tableau, arabe", async ({ page, request }) => {
-  const errors = collectErrors(page);
+test("réalité augmentée retirée (doublon de la ville 3D) : l'ancienne adresse ouvre la ville", async ({ page }) => {
   await page.goto("/fr/realite-augmentee/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Le marché sur votre bureau");
-  const viewer = page.getByTestId("ar-viewer");
-  await expect(viewer).toBeAttached();
-  // React 19 passe src et ar en propriétés de l'élément model-viewer
-  const prop = (k: string) => viewer.evaluate((el, key) => (el as unknown as Record<string, unknown>)[key], k);
-  const src = String(await prop("src"));
-  expect(await prop("ar")).toBe(true);
-  expect(src).toMatch(/\/modeles\/marche-\d{4}\.glb$/);
-  await expect(viewer).toHaveAttribute("ar-modes", "webxr scene-viewer quick-look");
-  // le fichier GLB servi est bien un glTF binaire
-  const res = await request.get(src);
-  expect(res.status()).toBe(200);
-  expect(Buffer.from(await res.body()).subarray(0, 4).toString("latin1")).toBe("glTF");
-  await expect(page.getByTestId("ar-loading")).toBeHidden({ timeout: 20_000 });
-  await expect(viewer.locator('[slot="hotspot-0"]')).toContainText("%");
-  // zoom : les boutons rapprochent puis éloignent la caméra, « Recentrer » revient à la vue de départ
-  const radius = () => viewer.evaluate((el) => (el as unknown as { getCameraOrbit(): { radius: number } }).getCameraOrbit().radius);
-  const r0 = await radius();
-  await page.getByTestId("ar-zoom-in").click();
-  await expect.poll(radius).toBeLessThan(r0 - 0.01);
-  await page.getByTestId("ar-zoom-out").click();
-  await page.getByTestId("ar-zoom-out").click();
-  await expect.poll(radius).toBeGreaterThan(r0 + 0.01);
-  await page.getByTestId("ar-reset").click();
-  await expect.poll(radius).toBeCloseTo(r0, 1);
-  // changer d'année : la maquette suit, l'adresse garde le choix
-  const sel = page.getByTestId("ar-year");
-  const years = await sel.locator("option").allInnerTexts();
-  await sel.selectOption(years.at(-1)!);
-  await expect.poll(() => prop("src")).toMatch(new RegExp(`marche-${years.at(-1)}\\.glb$`));
-  await expect(page).toHaveURL(new RegExp(`[?&]annee=${years.at(-1)}`));
-  await expect(page.getByTestId("ar-download")).toHaveAttribute("href", new RegExp(`marche-${years.at(-1)}\\.glb$`));
-  await page.getByText("Voir les parts de l'année").click();
-  await expect(page.getByRole("columnheader", { name: "Part des primes" })).toBeVisible();
-  await axe(page);
+  await expect(page).toHaveURL(/\/fr\/ville\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ville 3D de l'assurance");
   await page.goto("/ar/realite-augmentee/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("السوق على مكتبك");
-  await expect(page.getByTestId("ar-loading")).toBeHidden({ timeout: 20_000 });
-  await axe(page);
-  expect(errors).toEqual([]);
+  await expect(page).toHaveURL(/\/ar\/ville\/$/);
 });
 
 test("graphe de connaissances : clic sur un nœud, voisins, recherche, filtres, zoom, liste, arabe", async ({ page }) => {

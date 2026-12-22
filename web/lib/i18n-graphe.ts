@@ -1,5 +1,5 @@
 // Textes de la page « Graphe de connaissances », en français et en arabe.
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 import type { KgKind, KgRel } from "./knowledge-graph";
 
 const fr = {
@@ -54,4 +54,30 @@ const ar: Dict = {
   close: "إغلاق",
 };
 
-export const getGrapheDict = (locale: Locale): Dict => (locale === "ar" ? ar : fr);
+const en: Dict = {
+  title: "Knowledge graph",
+  intro: "The {c} companies, their groups, the documents they publish and the regulatory texts, linked together: {n} nodes and {e} links. Click a node to see its links; drag to move the graph, wheel or buttons to zoom. The texts keep their official title, in French or Arabic.",
+  kinds: {
+    cga: "Supervisor", company: "Companies", group: "Groups", type: "Categories", docs: "Published documents", theme: "Regulatory topics", text: "Regulatory texts",
+  },
+  rels: {
+    controle: "supervision", membre: "member of the group", categorie: "category", depose: "published documents", theme: "topic", cite: "refers to", cotee: "listed",
+  },
+  citedBy: "cited by",
+  filters: "Show",
+  search: "Find a node",
+  searchPh: "e.g. STAR, Code des assurances…",
+  noMatch: "No node matches.",
+  zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Recentre",
+  chart: "Graph of {n} nodes and {e} links. The list below gives the same links as text.",
+  pick: "Choose a node in the graph or in the search.",
+  links: "{n} links",
+  open: "Open the page",
+  docsN: "{n} documents",
+  list: "See all the nodes and their links as a list",
+  legend: "Size of a company: its market share ({y}). “Refers to” link: a text of the Regulation section cites another text in that section.",
+  note: "Links read in the published files: members of the groups (benchmark), category and listing (list of the CGA and the CMF), documents filed with the CMF and annual reports (news), topics and amending texts cited (Regulation section). Only cited texts that are in the section are linked; a cited text missing from the section is not drawn.",
+  close: "Close",
+};
+
+export const getGrapheDict = (l: SiteLocale): Dict => (l === "en" ? en : l === "ar" ? ar : fr);

@@ -1,5 +1,5 @@
 // Textes de la page « Galaxie du marché », en français et en arabe.
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 
 const fr = {
   title: "La galaxie du marché",
@@ -16,7 +16,7 @@ const fr = {
   croissance: "Croissance sur un an",
   nc: "non calculable",
   ncNote: "année précédente non publiée",
-  legendSize: "Taille : part des primes émises",
+  legend: "Légende", legendSize: "Taille : part des primes émises",
   legendOrbit: "Orbite : rang (1er au centre)",
   legendUp: "primes en hausse",
   legendDown: "primes en baisse",
@@ -46,7 +46,7 @@ const ar: typeof fr = {
   croissance: "النمو خلال سنة",
   nc: "غير قابل للحساب",
   ncNote: "السنة السابقة غير منشورة",
-  legendSize: "الحجم: الحصة من الأقساط الصادرة",
+  legend: "مفتاح الألوان", legendSize: "الحجم: الحصة من الأقساط الصادرة",
   legendOrbit: "المدار: الترتيب (الأول في المركز)",
   legendUp: "أقساط في ارتفاع",
   legendDown: "أقساط في انخفاض",
@@ -61,6 +61,36 @@ const ar: typeof fr = {
   hint: "مرّر المؤشر على كوكب أو المسه لرؤية أرقامه.",
 };
 
-export function getGalaxyDict(locale: Locale) {
-  return locale === "ar" ? ar : fr;
+const en: typeof fr = {
+  title: "The market galaxy",
+  intro: "Each company becomes a planet orbiting the sector. Its size follows its share of written premiums, its orbit follows its rank (the largest orbit near the centre) and its colour follows the growth of its premiums over a year. Move through the years from {a} to {b}, or start the animation.",
+  canvas: "Market galaxy {y}: {n} companies, sector premiums {t}. The details are in the table below the galaxy.",
+  year: "Year",
+  play: "Start the animation",
+  pause: "Pause",
+  spin: "Rotation",
+  sector: "Sector",
+  primes: "Written premiums",
+  part: "Market share",
+  rang: "Rank",
+  croissance: "Year-on-year growth",
+  nc: "cannot be calculated",
+  ncNote: "previous year not published",
+  legend: "Key", legendSize: "Size: share of written premiums",
+  legendOrbit: "Orbit: rank (1st at the centre)",
+  legendUp: "premiums up",
+  legendDown: "premiums down",
+  legendNone: "growth cannot be calculated",
+  missing: "Missing years: {y}. The FTUSA reports for these years do not give premiums by company in a readable form.",
+  table: "See the table for the year",
+  tableCaption: "Companies in {y}",
+  societe: "Company",
+  mdt: "m TND",
+  calc: "Growth is calculated by the observatory from the premiums published two years in a row; it is not shown if one of the two is missing.",
+  reduced: "Animation off: your device asks for less motion.",
+  hint: "Hover over or tap a planet to see its figures.",
+};
+
+export function getGalaxyDict(locale: SiteLocale) {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }

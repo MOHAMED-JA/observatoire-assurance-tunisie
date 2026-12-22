@@ -2,12 +2,13 @@
 
 import { AlertTriangle, CheckCircle2, Maximize2, Minimize2, Pause, Play, Radio, TrendingDown, TrendingUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { fmtDate, fmtDateTime, fmtNumber, type Locale } from "@/lib/format";
+import { withUnit, fmtDate, fmtDateTime, fmtNumber, type Locale } from "@/lib/format";
 import { ageHours, type CrKpi, type CrRateChange, type CrTick } from "@/lib/control-room";
 import { getDict } from "@/lib/i18n";
 import { fill } from "@/lib/i18n-plus";
 import { getSalleDict } from "@/lib/i18n-salle";
 import { sourceLabel } from "./source-note";
+import { rateLabel, unitLabel } from "@/lib/data-labels";
 
 const PER = 4, ROTATE_MS = 9000;
 
@@ -41,10 +42,11 @@ export function ControlRoom({ locale, kpis, ticks, rateChanges, revisions, lastC
     if (document.fullscreenElement) void document.exitFullscreen();
     else void box.current?.requestFullscreen?.().catch(() => undefined);
   };
+  const u = (x: string) => (locale === "en" ? unitLabel(x, locale) : x);
   const n = (v: number | null, dg: number) => fmtNumber(v, locale, dg) ?? d.na;
-  const clock = now === null ? "--:--:--" : new Intl.DateTimeFormat(locale === "ar" ? "ar-TN" : "fr-FR",
+  const clock = now === null ? "--:--:--" : new Intl.DateTimeFormat(locale === "ar" ? "ar-TN" : locale === "en" ? "en-GB" : "fr-FR",
     { timeZone: "Africa/Tunis", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", numberingSystem: "latn" }).format(now);
-  const day = now === null ? "" : new Intl.DateTimeFormat(locale === "ar" ? "ar-TN" : "fr-FR",
+  const day = now === null ? "" : new Intl.DateTimeFormat(locale === "ar" ? "ar-TN" : locale === "en" ? "en-GB" : "fr-FR",
     { timeZone: "Africa/Tunis", weekday: "long", day: "numeric", month: "long", year: "numeric", numberingSystem: "latn" }).format(now);
   const age = now === null ? null : ageHours(lastCollect, now);
   const late = age !== null && age > 36;
@@ -94,15 +96,15 @@ export function ControlRoom({ locale, kpis, ticks, rateChanges, revisions, lastC
               return (
                 <article key={k.id} data-testid={`cr-kpi-${k.id}`}
                   className="flex flex-col justify-between gap-3 rounded-2xl border border-white/10 bg-[#0a1430] p-5 shadow-[0_0_40px_-20px_rgba(110,150,255,0.6)]">
-                  <h3 className="text-sm font-medium text-[#c5d2ee]">{locale === "ar" ? k.label.ar : k.label.fr}</h3>
+                  <h3 className="text-sm font-medium text-[#c5d2ee]">{k.label[locale]}</h3>
                   <p className="font-display text-4xl font-semibold tabular-nums tracking-tight sm:text-5xl [:fullscreen_&]:text-6xl">
-                    {n(k.value, k.digits)}<span className="ms-1.5 text-xl font-medium text-[#a9b8d8]">{k.unit}</span>
+                    {n(k.value, k.digits)}<span className={`${locale === "en" && k.unit === "%" ? "" : "ms-1.5 "}text-xl font-medium text-[#a9b8d8]`}>{u(k.unit)}</span>
                   </p>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#a9b8d8]">
                     {delta !== null && Math.abs(delta) >= 0.05 && (
                       <span className={`inline-flex items-center gap-1 font-medium ${delta >= 0 ? "text-[#8fb0ff]" : "text-[#ff8a8e]"}`}>
                         {delta >= 0 ? <TrendingUp size={14} aria-hidden /> : <TrendingDown size={14} aria-hidden />}
-                        {fill(t.vs, { v: `${n(k.prev, k.digits)} ${k.unit}`.trim() })}
+                        {fill(t.vs, { v: withUnit(n(k.prev, k.digits), u(k.unit), locale) })}
                       </span>
                     )}
                     <span>{/^\d{4}-\d{2}-\d{2}/.test(k.date) ? fmtDate(k.date, locale) ?? k.date : k.date}</span>
@@ -128,7 +130,7 @@ export function ControlRoom({ locale, kpis, ticks, rateChanges, revisions, lastC
             <a key={r.code} href={r.url} target="_blank" rel="noopener noreferrer" data-testid="cr-rate-change"
               className="flex items-start gap-2 rounded-xl border border-[#8fb0ff]/30 bg-[#8fb0ff]/10 p-3 text-sm hover:bg-[#8fb0ff]/15">
               {r.to >= r.from ? <TrendingUp size={17} aria-hidden className="mt-0.5 shrink-0" /> : <TrendingDown size={17} aria-hidden className="mt-0.5 shrink-0" />}
-              {fill(t.rateChange, { l: locale === "ar" ? r.label.ar : r.label.fr, a: `${n(r.from, 2)} ${r.unit}`, b: `${n(r.to, 2)} ${r.unit}`, d: fmtDate(r.date, locale) ?? r.date })}
+              {fill(t.rateChange, { l: rateLabel(r.code, { libelle_fr: r.label.fr, libelle_ar: r.label.ar }, locale), a: withUnit(n(r.from, 2), u(r.unit), locale), b: withUnit(n(r.to, 2), u(r.unit), locale), d: fmtDate(r.date, locale) ?? r.date })}
             </a>
           ))}
           {revisions && revisions.n > 0 && (
@@ -152,7 +154,7 @@ export function ControlRoom({ locale, kpis, ticks, rateChanges, revisions, lastC
                 <li key={x.url} className="flex items-center gap-2 whitespace-nowrap text-sm">
                   <span className="rounded bg-[#e70013] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-white">{fmtDate(x.date, locale) ?? x.date}</span>
                   <a href={x.url} target="_blank" rel="noopener noreferrer" tabIndex={copy === 1 ? -1 : undefined} className="hover:underline"
-                    lang={/[؀-ۿ]/.test(locale === "ar" ? x.text.ar : x.text.fr) ? "ar" : undefined}>{locale === "ar" ? x.text.ar : x.text.fr}</a>
+                    lang={/[؀-ۿ]/.test(x.text[locale]) ? "ar" : locale === "en" && x.titre ? "fr" : undefined}>{x.text[locale]}</a>
                 </li>
               ))}
             </ul>

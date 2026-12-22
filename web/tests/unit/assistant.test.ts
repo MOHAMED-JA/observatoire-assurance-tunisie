@@ -133,7 +133,7 @@ describe("ne jamais inventer", () => {
 });
 
 describe("les exemples proposés reçoivent une réponse", () => {
-  for (const loc of ["fr", "ar"] as const) {
+  for (const loc of ["fr", "ar", "en"] as const) {
     for (const q of getPlusDict(loc).assistant.ex) {
       it(`${loc} : ${q}`, () => { ok(answer(q, kb, loc)); });
     }
@@ -181,6 +181,33 @@ describe("toutes les familles de questions, en français et en arabe", () => {
     for (const q of ["مرحبا", "شكرا", "تطور الحصة في السوق لستار", "كثافة الوكلاء", "الوكلاء حسب الولاية", "التضخم", "الشركات المدرجة",
       "شركات التكافل", "تعريف مردودية الأموال الذاتية", "مقارنة مردودية ستار و كومار", "الأقساط الصادرة لستار في 2019", "التركيز في السوق"]) {
       expect(() => arQ(q), q).not.toThrow();
+    }
+  });
+});
+
+describe("questions en anglais", () => {
+  const en = (q: string, ctx?: Ctx) => ok(answer(q, kb, "en", ctx));
+  it("comprend les tournures courantes, avec les mêmes valeurs qu'en français", () => {
+    const digits = (s: string) => s.replace(/[^\d]/g, "");
+    for (const [e, f] of [["combined ratio of ASTREE", "ratio combiné d'ASTREE"], ["total assets of STAR", "total actif de la STAR"],
+      ["How many agents in Sfax?", "combien d'agents à Sfax"]] as const) {
+      expect(digits(en(e).text), e).toBe(digits(ok(fr(f)).text));
+    }
+    expect(en("policy rate of the central bank").text).toMatch(/\d\.\d\d%/);
+  });
+  it("suite de conversation, classement, branche et comparaison", () => {
+    const a = en("What are the premiums of STAR?");
+    expect(en("and in 2023?", a.ctx).text).toMatch(/STAR in 2023/);
+    expect(en("Top 5 companies by premiums").list).toHaveLength(5);
+    expect(en("health insurance trend").text).toMatch(/Health in \d{4}/);
+    expect(en("Compare STAR and GAT").table?.head).toEqual(["", "STAR", "GAT"]);
+  });
+  it("aucun mot, signe ou nombre écrit à la française dans les réponses", () => {
+    for (const q of ["hello", "thanks", "What is the market share of COMAR in 2024?", "what is the combined ratio?", "ROE of BH Assurance", "inflation", "market concentration",
+      "star dividend", "claims paid by STAR Q3 2026", "which insurers are listed on the stock exchange", "life insurance premiums in 2025", ...getPlusDict("en").assistant.ex]) {
+      const a = en(q);
+      const all = [a.text, ...(a.list ?? []), ...(a.suggestions ?? []), ...(a.table ? [...a.table.head, ...a.table.rows.flat()] : []), ...a.sources.map((s) => s.label)].join("\n");
+      expect(all, q).not.toMatch(/\b(le|les|des|une|avec|primes|sinistres|exercice|MDT|états)\b| :|\d,\d(?!\d\d)|\d %|undefined/i);
     }
   });
 });

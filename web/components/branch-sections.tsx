@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Chart } from "@/components/chart";
 import { ChartTable } from "@/components/data-table";
-import { FrTag } from "@/components/fr-tag";
 import { KpiTile } from "@/components/kpi-tile";
 import { SourceNote } from "@/components/source-note";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -95,7 +94,7 @@ export function BranchSections({ locale, branch, t, lastYear, shares, cga, ratio
                 { raw: r.nom, text: r.nom }, { raw: pct(r.v.sp_brut), text: n(pct(r.v.sp_brut)) },
                 { raw: pct(r.v.sp_net), text: n(pct(r.v.sp_net)) }, ...(combine ? [{ raw: pct(r.v.combine), text: n(pct(r.v.combine)) }] : [])])} />
             <SourceNote locale={locale} sourceId="cmf_etats" calculated />
-            <p className="mt-2 text-sm"><Link href={localeHref(locale, PATHS.benchmark)} className="text-accent underline underline-offset-2" data-testid={`${branch}-benchmark-link`}>{t.ratios.more}<FrTag locale={locale} path={PATHS.benchmark} /></Link></p>
+            <p className="mt-2 text-sm"><Link href={localeHref(locale, PATHS.benchmark)} className="text-accent underline underline-offset-2" data-testid={`${branch}-benchmark-link`}>{t.ratios.more}</Link></p>
           </>
         )}
       </Card>

@@ -8,7 +8,7 @@ import { Badge } from "./ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Segmented, Select } from "./ui/select";
 import { pageUrl } from "@/lib/analysis";
-import { fmtNumber, pctSign, unitM, type SiteLocale } from "@/lib/format";
+import { colon, fmtNumber, pctSign, unitM, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getDuelDict } from "@/lib/i18n-duel";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
@@ -74,7 +74,7 @@ export function WhyExplorer({ locale, data }: { locale: SiteLocale; data: WhyDat
         <>
           <div aria-live="polite" data-testid="why-text">
             {sentences.map((s, i) => <p key={i} className={i === 0 ? "max-w-3xl font-display text-lg font-semibold leading-snug" : "mt-1 text-[15px]"}>{s}</p>)}
-            {locale !== "en" && <ReadAloud key={sentences.join()} locale={locale} lang={locale} className="mt-3" getParts={() => sentences} />}
+            <ReadAloud key={sentences.join()} locale={locale} lang={locale} className="mt-3" getParts={() => sentences} />
           </div>
           <Card>
             <CardHeader><div><CardTitle>{t.cascade}</CardTitle><CardDescription>{fill(t.cascadeSub, { u: unitM(locale) })}</CardDescription></div></CardHeader>
@@ -84,7 +84,7 @@ export function WhyExplorer({ locale, data }: { locale: SiteLocale; data: WhyDat
                 const l = x(Math.min(s.start, s.end)), wd = Math.abs(x(s.end) - x(s.start));
                 const next = steps[i + 1];
                 return (
-                  <li key={s.key} data-testid={`why-step-${s.key}`} data-delta={s.delta} title={s.item ? `${label} : ${n(s.item.from)} → ${n(s.item.to)} ${unitM(locale)}` : undefined}
+                  <li key={s.key} data-testid={`why-step-${s.key}`} data-delta={s.delta} title={s.item ? `${label}${colon(locale)} ${n(s.item.from)} → ${n(s.item.to)} ${unitM(locale)}` : undefined}
                     className={cn("grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)_4.5rem] items-center gap-2 text-xs sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_7rem] sm:text-sm", s.kind === "total" && "border-t border-line pt-2 font-semibold")}>
                     <span className="break-words leading-tight">{label}</span>
                     <span aria-hidden dir="ltr" className="relative block h-6">

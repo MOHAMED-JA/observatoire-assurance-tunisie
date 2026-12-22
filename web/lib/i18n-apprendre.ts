@@ -1,5 +1,5 @@
 // Textes de l'espace pédagogique (N11), en français et en arabe.
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 
 const fr = {
   title: "Apprendre l'assurance",
@@ -107,8 +107,60 @@ const ar: Dict = {
   exSecteur: "مجموع القوائم المالية المنشورة ({n} شركة)",
 };
 
-export function getApprendreDict(locale: Locale): Dict {
-  return locale === "ar" ? ar : fr;
+const en: Dict = {
+  title: "Learn about insurance",
+  intro: "The words of the sector explained simply, with examples taken from the published figures, then calculation exercises on the companies' real financial statements.",
+  glossaire: "Glossary",
+  glossaireIntro: "Look up a word, an abbreviation (ROE, HHI…) or an idea. Each term links to the section of the site where it is used.",
+  chercher: "Search the glossary",
+  aucun: "No term matches this search.",
+  formule: "Formula",
+  exemple: "Real example",
+  voir: "See in “{r}”",
+  lies: "See also",
+  source: "Source",
+  page: "page {p}",
+  exercices: "Exercises",
+  exercicesIntro: "Five questions drawn at random from the companies' real figures. Give the answer as a percentage, to within 0.5 point. Each question quotes the document the figures come from.",
+  nouvelleSerie: "New set",
+  verifier: "Check",
+  reponse: "Your answer (%)",
+  juste: "Correct!",
+  faux: "Not quite.",
+  attendu: "Answer: {v}",
+  invalide: "Type a number, for example 77.3.",
+  score: "Score: {s} out of {n}",
+  aucunExercice: "Exercises not available: no complete data has been published.",
+  q: {
+    sp: "{nom}, {a}: earned premiums {pa}, claims incurred {cs}. What is the loss ratio (claims to premiums)?",
+    roe: "{nom}, {a}: net result {rn}, equity {cp}. What is the return on equity (ROE)?",
+    croissance: "{nom}: written premiums {ca1} in {a1}, then {ca} in {a}. What is the premium growth?",
+    part: "In {a}, {nom} wrote {primes} of premiums, out of {total} for the whole sector. What is its market share?",
+    leader: "Which company wrote the most premiums in {a}?",
+  },
+  explication: {
+    sp: "Loss ratio = claims ÷ earned premiums = {cs} ÷ {pa}.",
+    roe: "ROE = net result ÷ equity = {rn} ÷ {cp}.",
+    croissance: "Growth = premiums {a} ÷ premiums {a1} − 1 = {ca} ÷ {ca1} − 1.",
+    part: "Market share = premiums of the company ÷ premiums of the sector = {primes} ÷ {total}.",
+    leader: "Ranking of written premiums published by the FTUSA.",
+  },
+  ex: {
+    "prime-emise": "In {a}, the sector wrote {v} of premiums (FTUSA).",
+    sp: "In {a}, the loss ratio of all the companies whose statements were read is {v}.",
+    "ratio-combine": "In {a}, the combined ratio of the sector is {v}.",
+    roe: "In {a}, the return on equity of the sector is {v}.",
+    "part-marche": "In {a}, {nom} is the leading company with {v} of premiums.",
+    hhi: "In {a}, the HHI of the Tunisian market is {v}{lecture}.",
+    penetration: "In {a}, premiums represent {v} of Tunisia's GDP.",
+    densite: "In {a}, each inhabitant spent {v} on insurance on average.",
+  },
+  peuConcentre: ": a market with low concentration",
+  exSecteur: "Aggregate of the published financial statements ({n} companies)",
+};
+
+export function getApprendreDict(locale: SiteLocale): Dict {
+  return locale === "en" ? en : locale === "ar" ? ar : fr;
 }
 
 /** Remplace {cle} par sa valeur. */
@@ -117,8 +169,9 @@ export function remplir(s: string, v: Record<string, string | number>): string {
 }
 
 /** « 1 terme », « 29 termes » ; en arabe, le nom suit le nombre (مصطلح واحد، مصطلحان، 3 مصطلحات، 29 مصطلحا). */
-export function nbTermes(n: number, locale: Locale): string {
+export function nbTermes(n: number, locale: SiteLocale): string {
   if (locale === "fr") return `${n} terme${n > 1 ? "s" : ""}`;
+  if (locale === "en") return `${n} term${n === 1 ? "" : "s"}`;
   if (n === 0) return "0 مصطلح";
   if (n === 1) return "مصطلح واحد";
   if (n === 2) return "مصطلحان";

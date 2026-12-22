@@ -53,7 +53,7 @@ export function BenchmarkExport({ locale, b, e, year, mode, members }: {
       <p className="mt-1 max-w-[80ch] text-sm text-ink-2">{t.exportIntro}</p>
       <div className="mt-4 flex flex-wrap items-end gap-4">
         <Segmented label={t.exportTheme} value={theme} onChange={setTheme} options={[{ value: "sombre", label: t.exportDark }, { value: "clair", label: t.exportLight }]} />
-        <Segmented label={t.exportLang} value={lang} onChange={setLang} options={[{ value: "fr", label: "Français" }, { value: "ar", label: "العربية" }, { value: "en", label: "English" }]} />
+        <Segmented label={t.exportLang} value={lang} onChange={setLang} options={[{ value: "fr", label: "Français", lang: "fr" }, { value: "ar", label: "العربية", lang: "ar" }, { value: "en", label: "English" }]} />
         <div className="flex flex-wrap gap-2">
           <button type="button" disabled={busy !== null} onClick={() => run("pptx")} data-testid="bm-export-pptx"
             className={cn(btn, "bg-[var(--brand)] text-[var(--brand-ink)] shadow-[0_6px_20px_-8px_var(--brand)]")}>

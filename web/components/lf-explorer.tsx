@@ -6,7 +6,7 @@ import { BookOpen, FileText, RotateCcw, Search } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { Card } from "./ui/card";
 import { Select } from "./ui/select";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { colon, pctSign, fmtNumber, type Locale } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { getLfDict } from "@/lib/i18n-lf";
 import {
@@ -15,6 +15,7 @@ import {
 } from "@/lib/lois-finances";
 import { PATHS } from "@/lib/nav";
 import { cn } from "@/lib/utils";
+import { trLabel } from "@/lib/data-labels";
 
 const STATUT_CLASS: Record<LfStatut, string> = {
   proche: "border-good/30 bg-good/12 text-good-ink",
@@ -56,7 +57,7 @@ function Categories({ a, data, locale }: { a: LfArticle; data: LoisFinances; loc
   if (!a.assurance.length) return null;
   return (
     <span className="flex flex-wrap gap-1">
-      {a.assurance.map((c) => <Badge key={c} variant="outline">{data.categories[c]?.[locale] ?? c}</Badge>)}
+      {a.assurance.map((c) => <Badge key={c} variant="outline">{data.categories[c] ? trLabel(data.categories[c], locale) : c}</Badge>)}
     </span>
   );
 }
@@ -66,8 +67,8 @@ function Targets({ a, locale }: { a: LfArticle; locale: Locale }) {
   if (!a.cibles.length) return null;
   return (
     <p className="text-xs text-ink-2">
-      <span className="font-medium">{L.targets} : </span>
-      {a.cibles.map((c) => c.fr).join(" · ")}
+      <span className="font-medium">{L.targets}{colon(locale)}{" "}</span>
+      <span lang="fr">{a.cibles.map((c) => c.fr).join(" · ")}</span>
     </p>
   );
 }
@@ -92,7 +93,7 @@ function InsuranceArticles({ data, loi, locale }: { data: LoisFinances; loi: LfL
               <Targets a={a} locale={locale} />
               {back && c && (
                 <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3 text-sm" data-testid={`lf-back-${a.n}`}>
-                  <span className="text-ink-2">{t(L.inPrevious, { y: c.precedente })} :</span>
+                  <span className="text-ink-2">{t(L.inPrevious, { y: c.precedente })}{colon(locale)}</span>
                   {back.ancien ? (
                     <><StatutBadge statut={back.ligne.statut} locale={locale} /><span>{t(L.article, { n: back.ancien.n })}</span></>
                   ) : <span className="text-ink-2">{t(L.noCounterpart, { y: c.precedente })}</span>}
@@ -100,7 +101,7 @@ function InsuranceArticles({ data, loi, locale }: { data: LoisFinances; loi: LfL
               )}
               {c && c.precedente === loi.annee && (
                 <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3 text-sm" data-testid={`lf-fwd-${a.n}`}>
-                  <span className="text-ink-2">{t(L.inNext, { y: c.recente })} :</span>
+                  <span className="text-ink-2">{t(L.inNext, { y: c.recente })}{colon(locale)}</span>
                   {fwd ? <><StatutBadge statut={fwd.statut} locale={locale} /><span>{t(L.article, { n: fwd.n })}</span></>
                     : <span className="text-ink-2">{t(L.noCounterpart, { y: c.recente })}</span>}
                 </div>
@@ -156,7 +157,7 @@ function Comparison({ data, locale }: { data: LoisFinances; locale: Locale }) {
                 <StatutBadge statut={ligne.statut} locale={locale} />
                 {ancien && <span className="tabular text-ink-2">{t(L.colOld, { y: c.precedente })} · {ancien.n}</span>}
                 {ligne.score !== null && (
-                  <span className="tabular text-xs text-ink-2">{L.similarity} : {fmtNumber(ligne.score * 100, locale, 0)} %</span>
+                  <span className="tabular text-xs text-ink-2">{L.similarity}{colon(locale)} {fmtNumber(ligne.score * 100, locale, 0)}{pctSign(locale)}</span>
                 )}
                 {ligne.chiffres_differents && (
                   <span className="inline-flex items-center rounded-full border border-warning/40 bg-warning/25 px-2 py-0.5 text-xs font-medium text-ink"
@@ -189,7 +190,7 @@ function Comparison({ data, locale }: { data: LoisFinances; locale: Locale }) {
                 </div>
                 {ligne.cibles_communes.length > 0 && (
                   <p className="mt-2 text-xs text-ink-2">
-                    {t(L.sharedTargets, { list: recent.cibles.filter((x) => ligne.cibles_communes.includes(x.cle)).map((x) => x.fr).join(" · ") })}
+                    {t(L.sharedTargets, { list: "" })}<span lang="fr">{recent.cibles.filter((x) => ligne.cibles_communes.includes(x.cle)).map((x) => x.fr).join(" · ")}</span>
                   </p>
                 )}
               </details>

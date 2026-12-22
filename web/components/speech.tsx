@@ -138,7 +138,7 @@ export function unlockSpeech() {
 /** Lecture à voix haute par la synthèse vocale de l'appareil. `getParts()` rend les passages à lire, dans l'ordre ;
  *  `onPart(i)` signale le passage en cours (pour le faire défiler). */
 export function ReadAloud({ locale, lang, getParts, onPart, className }: {
-  locale: SiteLocale; lang: "fr" | "ar"; getParts: () => string[]; onPart?: (i: number | null) => void; className?: string;
+  locale: SiteLocale; lang: SiteLocale; getParts: () => string[]; onPart?: (i: number | null) => void; className?: string;
 }) {
   const l = getLot3Dict(locale).listen;
   const langs = getLot3Dict(locale).mt.langs;

@@ -1,4 +1,4 @@
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
 import { fill } from "./i18n-plus";
 import type { Kind, Period } from "./publication-calendar";
 
@@ -82,11 +82,51 @@ const ar: typeof fr = {
   icsDesc: "آخر يوم للإيداع لدى هيئة السوق المالية (القانون عدد 94-117، الفصل {a}). قد يأتي النشر على الإنترنت بعد بضعة أيام.",
 };
 
-export const getCalendrierDict = (l: Locale) => (l === "ar" ? ar : fr);
+const en: typeof fr = {
+  title: "Publication calendar",
+  intro: "When the insurers' next figures will come out, and how long each company takes to publish its own. Deadlines set by law, online dates recorded at the CMF.",
+  period: { trimestre: "Indicators for Q{q} {y}", semestre: "First-half financial statements {y}", annuel: "Annual financial statements {y}" },
+  short: { trimestre: "Q{q} {y}", semestre: "H1 {y}", annuel: "year {y}" },
+  next: {
+    title: "Next legal deadlines", sub: "Last day allowed by law to file the documents with the CMF.",
+    scope: { trimestre: "Listed companies", semestre: "Listed companies", annuel: "All insurance companies" },
+    left: "in {n} days", today: "today", tomorrow: "tomorrow", online: "Already online: {n}",
+    before: "A year earlier ({p}): {n} documents online from {a} to {c}, half of them by {b}.",
+    beforeShort: "A year earlier ({p}): {n} documents online from {a} to {c}.", beforeSame: "A year earlier ({p}): {n} documents online on {a}.",
+    law: "Law no. 94-117, article {a}",
+    ics: "Add to my calendar (.ics)", icsNote: "Free file, no sign-up, for Google Calendar, Outlook or Apple Calendar.",
+  },
+  punct: {
+    title: { trimestre: "Quarterly indicators", semestre: "Half-year financial statements", annuel: "Annual financial statements" },
+    sub: "Days between the end of the period and publication online by the CMF. Periods: {a} to {b}. Legal filing time: {d} days.",
+    subHalf: "Days between the end of the half-year and publication online by the CMF. Periods: {a} to {b}. Legal filing time: two months ({d} days).",
+    subAnnual: "Days between year end and publication online by the CMF. Years {a} to {b}. Legal filing time: four months ({d} days).",
+    company: "Company", median: "Median time (days)", range: "Shortest to longest", docs: "Dated documents", onTime: "Online by the deadline", last: "Latest period ({p})",
+    of: "{n} of {t}", lastCell: "{d} ({n} days)",
+  },
+  trend: {
+    title: "Are annual statements coming out faster?", sub: "Median time to publication online, in days, by year.",
+    name: "Median time (days)", n: "Companies", year: "Year",
+    note: "The number of companies changes from one year to the next (see the data): the comparison is indicative.",
+  },
+  read: {
+    title: "How to read these times",
+    items: [
+      "The law sets the date for filing with the CMF. The date recorded here is that of publication online, which can come a few days after filing, especially after a weekend or a public holiday. A time longer than the legal limit therefore does not prove late filing.",
+      "When a company files several versions, the first one online counts.",
+      "Documents put online up to 2015 almost all carry the date of 31 December: it says nothing about publication and is not used.",
+      "“Not available”: no dated document was found at the CMF for the period.",
+      "Annual reports of the CGA and the FTUSA: publication date not available, these bodies do not state it.",
+    ],
+  },
+  icsDesc: "Last day for filing with the CMF (law no. 94-117, article {a}). Publication online can follow a few days later.",
+};
+
+export const getCalendrierDict = (l: SiteLocale) => (l === "en" ? en : l === "ar" ? ar : fr);
 
 /** « 21 bis » en français, « 21 مكرر » en arabe. */
-export const articleLabel = (article: string, l: Locale) => (l === "ar" ? article.replace("bis", "مكرر") : article);
+export const articleLabel = (article: string, l: SiteLocale) => (l === "ar" ? article.replace("bis", "مكرر") : article);
 
-export function periodLabel(p: Period, l: Locale, form: "period" | "short" = "period"): string {
+export function periodLabel(p: Period, l: SiteLocale, form: "period" | "short" = "period"): string {
   return fill(getCalendrierDict(l)[form][p.kind], { q: p.trimestre ?? "", o: p.trimestre === 1 ? "1er" : `${p.trimestre}e`, y: p.annee });
 }
