@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-22T14:00:17Z",
+ "genere_le": "2026-12-22T15:19:27Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -25,8 +25,8 @@
   },
   {
    "nom": "changes.json",
-   "octets": 313000,
-   "sha256": "f89895159e7179d1d33be9aea41667bbfd1bab57a0e91415091aeb55cd2394b5"
+   "octets": 313023,
+   "sha256": "2c2b15d19a7a566c5fb09548ba154eba889e9745288b489345a45cfb07cda349"
   },
   {
    "nom": "companies.json",
@@ -36,7 +36,7 @@
   {
    "nom": "lois_finances.json",
    "octets": 394736,
-   "sha256": "eb6b465b027fb2b9a23991e50ab742cbca798ce43a02a0b3dc2d5d92beb5698d"
+   "sha256": "68f4b14fe3a8b66c0172999cde9621235ae61eb51fda3a3dcb566e2b465a278d"
   },
   {
    "nom": "market.json",
@@ -51,7 +51,7 @@
   {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "e6673f4775c7e2a2e734fcf12bc0e5804f90f0ce54fa053a1d4570ad1234cf92"
+   "sha256": "2a3e4fd83eb2292c96460c69796714f06b42a8210a3cf8ab872f31664259c429"
   },
   {
    "nom": "millesimes.json",
@@ -60,13 +60,13 @@
   },
   {
    "nom": "news.json",
-   "octets": 62783,
-   "sha256": "0b8f72b0760bd388a78e7e22f02baa096944aa09770e37cda702dd3b4c111568"
+   "octets": 62172,
+   "sha256": "73f2f2966e60615040749eef698c4970c810ece52c36e61253c4456f760bb86d"
   },
   {
    "nom": "preuves.json",
-   "octets": 363375,
-   "sha256": "5904a8fe37507f4ac4cc5a6cfb8f2a146aa39c6c054d2f19c9fc4154cf72fc22"
+   "octets": 365236,
+   "sha256": "66d3d48b5935c69171d1de605064b4930f2d4f2617c269d3e75df12eeca9975a"
   },
   {
    "nom": "publications.json",
@@ -86,12 +86,12 @@
   {
    "nom": "reglementation.json",
    "octets": 335208,
-   "sha256": "3a2fd935da37dca074f9f3cd86420df283b6886c6633081aa61ce6107144cc1f"
+   "sha256": "725ec9b28cbd20eddd34f14a1041c31342142256365aba6b0a36083beaa89b8a"
   },
   {
    "nom": "sources.json",
-   "octets": 37065,
-   "sha256": "a5ea6a8bdbe174a10ba86af518008994350c3452eef1bf1596a18759268bac8e"
+   "octets": 37204,
+   "sha256": "bbd8dae873ee99153702ffb8c14884ca64097fe1369296eb265171f3123636a2"
   }
  ]
 }

@@ -2629,86 +2629,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_efd311221.pdf",
    "sha256": "2a134e214c5299bc78e79b5ef7eb14007c5f9aac211c0b92d463218e9dae766a",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20220626000601/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_efd311221.pdf",
+   "archive_le": "2022-06-26T00:06:01Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311221.pdf",
    "sha256": "8c0a90bd7382156518600a2d7362dc9648f204b55280e12978695a6896f3da45",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261222151354/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311221.pdf",
+   "archive_le": "2026-12-22T15:13:54Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/alamana_takaful_efd31122020.pdf",
    "sha256": "1efb41c056f573bfdc35af4cee664b2443d4673a19c621c21fadd1dff4fd6607",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261222151437/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/alamana_takaful_efd31122020.pdf",
+   "archive_le": "2026-12-22T15:14:37Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/el_amena_takaful_ef2019.pdf",
    "sha256": "d5ebcc1a93fea6ab718bbd32b2561e226a1fca50aa56d34428ec2dd49f74bf1d",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261222151530/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/el_amena_takaful_ef2019.pdf",
+   "archive_le": "2026-12-22T15:15:30Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_assurances_efi300624.pdf",
    "sha256": "0e3b4d5f55a3c16028bcb479df60c8cea5d52067c64c2fed95b1964559ffddbf",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250328034647/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_assurances_efi300624.pdf",
+   "archive_le": "2025-03-28T03:46:47Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_assurances_efi300623.pdf",
    "sha256": "9e9a0c49ddb8bce4df8575b9109ea0f60aa695b639326590be7e292689e2d984",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20241125063912/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_assurances_efi300623.pdf",
+   "archive_le": "2024-11-25T06:39:12Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_assurances_efi300622.pdf",
    "sha256": "6fe97e83c8fccba49e19947d56506099fbeeae37b3cdf385ae3d4aba49a16d06",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240630061030/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_assurances_efi300622.pdf",
+   "archive_le": "2024-06-30T06:10:30Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efi300621.pdf",
    "sha256": "caba8e93ef798e5c483036d09d0b8b07d2b17e6eb97c0e4b9f8d15557e22d1e3",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20220521101230/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efi300621.pdf",
+   "archive_le": "2022-05-21T10:12:30Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_mag_efi30062026.pdf",
    "sha256": "a33598bcc59046972b8e66c8050281fcdc7355929cb3c44c08022451eb558600",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi300625.pdf",
    "sha256": "adb60e338cd9df0daa4f11cfc380d8fc56f4227e29f2c879944c26426275ccfa",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251214135426/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi300625.pdf",
+   "archive_le": "2025-12-14T13:54:26Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi300624.pdf",
    "sha256": "66d600470f89a765791ab5cade1497865392c83b4aad5e51b22b72c1c355f687",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261222151900/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi300624.pdf",
+   "archive_le": "2026-12-22T15:19:00Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi_30-06-2023_2.pdf",
    "sha256": "9e91d735eccc000c91b0ce320e95571e17c7b1d63fd53cf42ee3132bece9bc23",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240715073344/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi_30-06-2023_2.pdf",
+   "archive_le": "2024-07-15T07:33:44Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi300622.pdf",
@@ -7920,9 +7920,9 @@
   }
  ],
  "resume": {
-  "archive": 148,
-  "existant": 177,
-  "echec": 50,
-  "en_attente": 756
+  "archive": 152,
+  "existant": 184,
+  "echec": 51,
+  "en_attente": 744
  }
 }

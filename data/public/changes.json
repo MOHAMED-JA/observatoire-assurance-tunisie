@@ -1,24 +1,6 @@
 {
  "evenements": [
   {
-   "type": "rapport",
-   "titre": "Rapport annuel 2021 – ASSURANCES MAGHREBIA VIE",
-   "company_id": 7,
-   "url": "https://www.maghrebia.com.tn/documents/RA-Maghrebia-2021.pdf",
-   "date": null,
-   "date_collecte": "2026-12-22T13:44:04Z",
-   "source_id": "sites_rapports"
-  },
-  {
-   "type": "rapport",
-   "titre": "Rapport annuel 2020 – ASSURANCES MAGHREBIA VIE",
-   "company_id": 7,
-   "url": "https://www.maghrebia.com.tn/documents/Final-RA-Maghrebia-2020-A4.pdf",
-   "date": null,
-   "date_collecte": "2026-12-22T13:44:04Z",
-   "source_id": "sites_rapports"
-  },
-  {
    "type": "indicateurs",
    "company_id": 1,
    "annee": 2026,
@@ -4177,6 +4159,26 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efd311218.pdf",
    "date": "2019-04-08",
    "date_collecte": "2026-12-17T21:05:48Z",
+   "source_id": "cmf_etats",
+   "lu": true
+  },
+  {
+   "type": "etats",
+   "company_id": 4,
+   "annee": 2018,
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_salim_efd311218.pdf",
+   "date": "2019-04-05",
+   "date_collecte": "2026-12-17T21:05:48Z",
+   "source_id": "cmf_etats",
+   "lu": true
+  },
+  {
+   "type": "etats",
+   "company_id": 1,
+   "annee": 2018,
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_efd311218.pdf",
+   "date": "2019-04-02",
+   "date_collecte": "2026-12-17T21:05:47Z",
    "source_id": "cmf_etats",
    "lu": true
   }
