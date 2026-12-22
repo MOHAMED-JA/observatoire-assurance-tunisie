@@ -17,7 +17,7 @@ concurrency:
 jobs:
   rapport:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     defaults:
       run:
         working-directory: web
@@ -36,13 +36,8 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: "1"
       - name: Navigateur
-        timeout-minutes: 25
-        run: |
-          for i in 1 2 3; do
-            timeout 480 npx playwright install --with-deps chromium && exit 0
-            echo "Installation du navigateur interrompue (essai $i), nouvel essai…"; sleep 15
-          done
-          exit 1
+        timeout-minutes: 28
+        run: ../.github/scripts/navigateur.sh
       - name: Impression du rapport en PDF
         run: node scripts/monthly-report.mjs
       - name: Enregistrer le rapport

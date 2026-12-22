@@ -21,7 +21,7 @@ concurrency:
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: web
@@ -43,13 +43,8 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: "1"
       - name: Navigateur
-        timeout-minutes: 25
-        run: |
-          for i in 1 2 3; do
-            timeout 480 npx playwright install --with-deps chromium && exit 0
-            echo "Installation du navigateur interrompue (essai $i), nouvel essai…"; sleep 15
-          done
-          exit 1
+        timeout-minutes: 28
+        run: ../.github/scripts/navigateur.sh
       - name: ffmpeg et Piper
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
