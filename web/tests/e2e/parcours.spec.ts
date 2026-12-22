@@ -1074,6 +1074,11 @@ test("en-tête : rubrique Accueil dans le menu du grand écran, active sur l'acc
   await expect(page.locator("header nav").getByRole("link", { name: "Accueil" })).toHaveAttribute("aria-current", "page");
   await page.goto("/ar/");
   await expect(page.locator("header nav").getByRole("link", { name: "الرئيسية" })).toBeVisible();
+  // la vidéo du mois vient juste après l'accueil, dans les trois langues
+  for (const l of ["fr", "ar", "en"]) {
+    await page.goto(`/${l}/`);
+    await expect(page.locator("header nav").getByRole("link").nth(1)).toHaveAttribute("href", /\/video-du-mois\/$/);
+  }
 });
 
 test("en-tête : le logo ne touche pas le menu, quelle que soit la largeur de l'écran", async ({ page }) => {
@@ -1870,7 +1875,13 @@ test("vidéo du mois : scénario calculé, lecteur, sous-titres, texte et source
   expect(sc.scenes[0].id).toBe("intro");
   expect(sc.scenes.at(-1).id).toBe("outro");
   expect(sc.scenes.find((s: { id: string }) => s.id === "nouveautes").voix).toMatch(/publi/);
-  for (const s of sc.scenes) expect(s.voix.length).toBeGreaterThan(10);
+  for (const s of sc.scenes) {
+    expect(s.voix.length).toBeGreaterThan(10);
+    expect(s.texte).not.toContain("pour cent");
+  }
+  // vidéo détaillée : branches, comptes, trimestre, agents et comparaison sont présents avec les données du jour
+  const ids = sc.scenes.map((s: { id: string }) => s.id);
+  for (const id of ["primes", "top", "branches", "auto", "vie", "sante", "resultats", "trimestre", "agents", "maghreb", "indicateurs"]) expect(ids).toContain(id);
   await page.goto("/fr/video-du-mois/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Vidéo du mois");
   if (await page.getByTestId("video-none").count()) {

@@ -1402,11 +1402,14 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   calculé par l'observatoire).
 
 
-## Vidéo du mois (fabriquée à partir des sources ci-dessus) ✅ (19/12/2026)
+## Vidéo du mois (fabriquée à partir des sources ci-dessus) ✅ (19/12/2026, enrichie le 22/12/2026)
 
 - **Chiffres** : uniquement ceux déjà publiés sur le site, lus à la construction (`web/lib/monthly-video.ts`,
   `web/lib/monthly-video-data.ts`, servis en `/video/scenario.json`) : primes, parts et pénétration de la FTUSA (S25),
-  taux directeur de la BCT (S3), inflation de l'INS, publications des sociétés au CMF (S7, S18). Les publications « du
+  branches, automobile, vie et santé (rapport annuel de la FTUSA), ratios du secteur (états financiers, CMF, avec le nombre
+  de sociétés de chaque ratio ; exercice retenu à partir de 12 sociétés), primes cumulées des assureurs cotés (indicateurs
+  trimestriels du CMF, réassureur exclu), agents par gouvernorat (CGA), pénétration au Maroc (ACAPS) et en Algérie (CNA, ONS),
+  taux directeur, TMM et euro de la BCT (S3), inflation de l'INS, loi de finances, publications des sociétés au CMF (S7, S18). Les publications « du
   mois » sont comptées selon leur **date de publication officielle**, pas selon la date de collecte ; s'il n'y en a
   pas, la vidéo le dit et rappelle les dernières parues, avec leur mois. Une scène sans donnée est retirée.
 - **Captures** : vraies pages du site construit, prises par Playwright au moment du rendu.

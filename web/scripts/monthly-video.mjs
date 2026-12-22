@@ -1,4 +1,4 @@
-// Vidéo du mois : fabrique une vidéo 16:9 d'environ 60 s à partir du site construit (out/).
+// Vidéo du mois : fabrique une vidéo 16:9 d'environ trois minutes et demie à partir du site construit (out/).
 //  1. lit le scénario calculé par le site (/video/scenario.json : chiffres FTUSA, BCT, INS, publications du mois) ;
 //  2. capture de vraies pages du site (1920×1080) ;
 //  3. voix off française avec Piper (modèle libre fr_FR-tom-medium, chemin dans PIPER_MODEL) ;
@@ -21,7 +21,8 @@ const FPS = Number(process.env.VIDEO_FPS ?? 30);
 const PIPER = process.env.PIPER_BIN ?? "piper";
 const MODEL = process.env.PIPER_MODEL;
 if (!MODEL) throw new Error("PIPER_MODEL : chemin du modèle de voix Piper (fr_FR-tom-medium.onnx)");
-const MIN = { intro: 4.4, primes: 7, top: 7, indicateurs: 6.5, nouveautes: 7, decouvrir: 6.5, outro: 5.5 };
+// durée minimale (s) par type de scène ; une phrase plus longue allonge la scène
+const MIN = { intro: 4.4, sommaire: 5, primes: 8, barres: 8, fiche: 8.5, tuiles: 7.5, carte: 7.5, lignes: 7.5, liste: 7, decouvrir: 6.5, outro: 6 };
 const LEAD = 0.5, TAIL = 0.7;
 
 const tmp = mkdtempSync(join(tmpdir(), "video-mois-"));
@@ -34,6 +35,7 @@ const run = (cmd, args, opts = {}) => {
 // studio servi avec le site : polices du site (fontsource), logo, page de dessin
 mkdirSync(studioDir, { recursive: true });
 for (const f of ["studio.html", "studio.js", "logo.svg"]) copyFileSync(join(root, "video", f), join(studioDir, f));
+copyFileSync(join(root, "lib", "tunisia-map.json"), join(studioDir, "tunisia-map.json"));
 copyFileSync(join(root, "node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2"), join(studioDir, "unbounded.woff2"));
 copyFileSync(join(root, "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2"), join(studioDir, "plex-400.woff2"));
 copyFileSync(join(root, "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2"), join(studioDir, "plex-600.woff2"));
@@ -52,7 +54,7 @@ try {
   // 1. voix off, scène par scène
   const voices = sc.scenes.map((s, i) => {
     const f = join(tmp, `voix-${i}.wav`);
-    run(PIPER, ["-m", MODEL, "-f", f, "--length-scale", "1.0", "--sentence-silence", "0.2"], { input: s.voix });
+    run(PIPER, ["-m", MODEL, "-f", f, "--length-scale", "0.94", "--sentence-silence", "0.2"], { input: s.voix });
     return readWav(readFileSync(f));
   });
 
@@ -60,7 +62,7 @@ try {
   let t = 0;
   const scenes = sc.scenes.map((s, i) => {
     const vd = voices[i].samples.length / voices[i].sr;
-    const dur = Math.max(MIN[s.id] ?? 6, LEAD + vd + TAIL);
+    const dur = Math.max(MIN[s.type] ?? 6, LEAD + vd + TAIL);
     const e = { id: s.id, index: i, start: t, dur, voice: { start: t + LEAD, dur: vd } };
     t += dur;
     return e;
@@ -69,8 +71,8 @@ try {
   // sous-titres : phrases puis morceaux de 80 caractères au plus, minutés au prorata des caractères
   const cues = [];
   for (const s of scenes) {
-    const txt = sc.scenes[s.index].voix;
-    const chunks = txt.match(/[^.!?:]+[.!?:]?/g).map((x) => x.trim()).filter(Boolean).flatMap((p) => {
+    const txt = sc.scenes[s.index].texte;
+    const chunks = txt.split(/(?<=[.!?:])\s+/).filter(Boolean).flatMap((p) => {
       if (p.length <= 80) return [p];
       const words = p.split(" "), parts = [];
       let cur = "";
@@ -94,7 +96,7 @@ try {
   const browser = await chromium.launch();
   const caps = [];
   {
-    const page = await browser.newPage({ viewport: { width: 1920, height: 1600 }, colorScheme: "dark" });
+    const page = await browser.newPage({ viewport: { width: 1400, height: 1240 }, deviceScaleFactor: 1.4, colorScheme: "dark" });
     for (const c of sc.captures) {
       await page.goto(`${site}${c.path}`, { waitUntil: "networkidle" });
       await page.addStyleTag({ content: "*{animation:none!important;transition:none!important} [data-testid=tab-bar]{display:none!important}" });
@@ -113,7 +115,7 @@ try {
 
   const silent = join(tmp, "images.mp4");
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-",
-    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", String(FPS), silent], { stdio: ["pipe", "inherit", "inherit"] });
+    "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p", "-r", String(FPS), silent], { stdio: ["pipe", "inherit", "inherit"] });
   const frames = Math.round(total * FPS);
   const started = Date.now();
   for (let f = 0; f < frames; f++) {
@@ -144,13 +146,13 @@ try {
   // sous-titres, texte de la voix off, fiche de la vidéo
   const ts = (x) => new Date(Math.round(x * 1000)).toISOString().slice(11, 23);
   writeFileSync(join(pubDir, `${name}.vtt`), "WEBVTT\n\n" + cues.map((c, i) => `${i + 1}\n${ts(c.start)} --> ${ts(c.end)}\n${c.text}\n`).join("\n"));
-  writeFileSync(join(pubDir, `${name}.txt`), `${sc.titre}\n\n${sc.scenes.map((s) => s.voix).join("\n\n")}\n\nSources :\n${sc.sources.map((s) => `- ${s.libelle} : ${s.url}`).join("\n")}\n`);
+  writeFileSync(join(pubDir, `${name}.txt`), `${sc.titre}\n\n${sc.scenes.map((s) => s.texte).join("\n\n")}\n\nSources :\n${sc.sources.map((s) => `- ${s.libelle} : ${s.url}`).join("\n")}\n`);
   const probe = spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration:format=size", "-of", "json", mp4], { encoding: "utf8" });
   const fmt = JSON.parse(probe.stdout).format;
   writeFileSync(join(pubDir, `${name}.json`), JSON.stringify({
     mois: sc.mois, libelle: sc.libelle, titre: sc.titre, genere_le: sc.genere_le, periode: sc.periode,
     duree_s: Math.round(Number(fmt.duration) * 10) / 10, taille_o: Number(fmt.size), fichier: `${name}.mp4`,
-    voix: sc.scenes.map((s) => s.voix), sources: sc.sources,
+    voix: sc.scenes.map((s) => s.texte), chapitres: scenes.map((s) => ({ debut_s: Math.round(s.start * 10) / 10, titre: sc.scenes[s.index].chapitre })), sources: sc.sources,
   }, null, 2) + "\n");
   console.log(`${mp4} : ${Math.round(Number(fmt.duration))} s, ${(Number(fmt.size) / 1e6).toFixed(1)} Mo`);
 } finally {

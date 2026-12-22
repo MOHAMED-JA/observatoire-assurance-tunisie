@@ -284,10 +284,13 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   premières compagnies étiquetées, puis « Poser sur mon bureau » avec la caméra du téléphone (Android : WebXR ou
   Scene Viewer ; iPhone : Quick Look, sans étiquettes). Gratuit, sans compte ni application à installer. Tableau des
   parts, export et source (page du rapport) sous la maquette.
-- **Vidéo du mois** (`/video-du-mois/`, FR/AR, vidéo en français) : chaque 1er du mois, le workflow « Vidéo du mois »
-  fabrique une vidéo 16:9 d'environ une minute. Le site calcule le scénario (`/video/scenario.json`) : primes du
-  secteur, premières compagnies, pénétration, taux directeur, inflation, publications officielles du mois (ou, s'il n'y
-  en a pas, les dernières parues, dites comme telles) et une page du site à découvrir. Le script
+- **Vidéo du mois** (`/video-du-mois/`, FR/AR, vidéo en français, juste après l'accueil dans la barre et les onglets
+  mobiles) : chaque 1er du mois, le workflow « Vidéo du mois » fabrique une vidéo 16:9 d'environ trois minutes et demie.
+  Le site calcule le scénario (`/video/scenario.json`), une scène par sujet : primes du secteur, parts de marché, branches,
+  automobile, vie, santé, rentabilité, dernier trimestre des assureurs cotés, carte des agents, comparaison avec le Maroc et
+  l'Algérie, taux et inflation, publications officielles du mois (ou, s'il n'y en a pas, les dernières parues, dites comme
+  telles), loi de finances et une page du site à découvrir. Une scène sans donnée est retirée ; une année absente d'une
+  série reste vide (« n.d. »). La page propose des chapitres cliquables. Le script
   `web/scripts/monthly-video.mjs` capture de vraies pages, enregistre la voix off avec Piper (voix libre « tom »),
   dessine chaque image sur un canevas (`web/video/studio.js`), synthétise la musique (`web/video/music.mjs`) et
   assemble avec ffmpeg (sous-titres incrustés et fichier VTT, -14 LUFS). Le MP4 est rangé dans une version GitHub

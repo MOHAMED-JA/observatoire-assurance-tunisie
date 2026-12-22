@@ -1,7 +1,7 @@
 name: Vidéo du mois
 
-# Le 1er de chaque mois : vidéo 16:9 d'environ une minute (chiffres du secteur, repères, dernières publications, une
-# page à découvrir), fabriquée à partir du site construit sur les données du jour. Voix off Piper (modèle libre
+# Le 1er de chaque mois : vidéo 16:9 d'environ trois minutes et demie (marché, branches, rentabilité, trimestres, agents, Maghreb,
+# taux, publications, réglementation, une page à découvrir), fabriquée à partir du site construit sur les données du jour. Voix off Piper (modèle libre
 # fr_FR-tom-medium), musique synthétisée par le code, assemblage ffmpeg : aucun service payant.
 # Fiche, miniature, sous-titres et texte : web/public/videos/ (versionnés). MP4 : version GitHub « video-AAAA-MM » en brouillon
 # (non publiée, donc non archivée par Zenodo, réservé aux données),
@@ -21,7 +21,7 @@ concurrency:
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     defaults:
       run:
         working-directory: web
