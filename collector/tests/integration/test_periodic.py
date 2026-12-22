@@ -1,16 +1,18 @@
 """Intégration CMF + CGA → base → export (vraies publications servies par un faux réseau)."""
 
 import json
-from datetime import date
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
 import httpx
 
 from oat.alerts import Alerts
+from oat.catalog import RELECTURE_JOURS
+from oat.collect import Collector
 from oat.collect_periodic import CMF_PARSER_VERSION, EF_PARSER_VERSION, PeriodicCollector
 from oat.db import Store
-from oat.export import export_public
+from oat.export import export_public, source_color
 from oat.export_obs import market_concentration
 from oat.sources import cmf_etats
 from tests.conftest import site_handler
@@ -303,3 +305,44 @@ def test_etats_financiers_and_bourse_to_analysis(store: Store, make_client, tmp_
     assert any(cmf_etats.FILTER in u and "STAR+-" in u for u in vus)    # liste de STAR, sans balayage mensuel
     relu = store.conn.execute("SELECT parser_version FROM ef_documents WHERE url LIKE '%star_efd311225.pdf'").fetchone()
     assert relu["parser_version"] == EF_PARSER_VERSION
+
+
+def test_relecture_espacee_et_couleur(store: Store, make_client, monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    """Une source lue chaque mois ou chaque semaine n'est « en retard » qu'après son propre délai, et elle est relue au
+    premier passage après ce délai, quel que soit le jour."""
+    pc, _ = collector(store, make_client)
+    now = datetime(2026, 12, 22, 12, tzinfo=UTC)
+
+    def lue(sid: str, jours: float) -> str:
+        ts = (now - timedelta(days=jours)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        store.conn.execute("UPDATE sources SET statut='ok', dernier_succes=? WHERE id=?", (ts, sid))
+        return source_color(dict(store.source_status(sid)), now)
+
+    assert pc.a_relire("cna_algerie", now)                              # jamais lue
+    assert lue("cga_societes", 15) == "vert" and not pc.a_relire("cga_societes", now)
+    assert lue("cga_societes", 30) == "vert" and pc.a_relire("cga_societes", now)
+    assert lue("sites_rapports", 35) == "orange"
+    assert lue("cna_algerie", 6) == "vert" and not pc.a_relire("cna_algerie", now)
+    assert lue("cna_algerie", 6.9) == "vert" and pc.a_relire("cna_algerie", now)
+    assert lue("cna_algerie", 12) == "orange"
+    assert lue("cga_reglementation", 6) == "vert"                       # relue le lundi
+    assert lue("bct_cours", 5) == "orange"                              # lue à chaque passage
+
+    # un échec ne compte pas comme une lecture : la source reste à relire
+    lue("cga_societes", 31)
+    store.mark_source("cga_societes", ok=False, message="DEMO-TEST")
+    assert pc.a_relire("cga_societes", now)
+
+    # le passage du jour ne lance que les sources dont le délai est écoulé, sauf demande de relecture
+    lances: list[str] = []
+    for nom in ("bourse", "cmf_etats_relecture", "cmf_annexes_relecture", "cmf_etats", "cga", "cmf", "cmf_emetteurs",
+                "ftusa", "cga_rapports", "cga_agents", "rapports_texte", "secteur", "maroc", "reglementation",
+                "algerie", "logos", "sites_rapports"):
+        monkeypatch.setattr(pc, nom, lambda *a, _n=nom, **k: lances.append(_n))
+    monkeypatch.setattr(Collector, "run_daily", lambda self: [])
+    for sid in RELECTURE_JOURS:
+        store.mark_source(sid, ok=True)
+    pc.run_daily()
+    assert not {"algerie", "logos", "sites_rapports"} & set(lances)
+    pc.run_daily(relire=("cna_algerie", "cga_societes", "sites_rapports"))
+    assert {"algerie", "logos", "sites_rapports"} <= set(lances)

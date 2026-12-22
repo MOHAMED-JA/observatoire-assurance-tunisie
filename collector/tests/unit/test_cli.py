@@ -35,6 +35,11 @@ def test_cli_collect(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, make_clien
     # Le faux site de test ne sert ni la Bourse ni le PDF du rapport annuel (annexe des agents).
     rest = alerts.replace("`bvmt` · lecture impossible", "").replace("`cga_agents` · lecture impossible", "")\
         .replace("`finances_lois` · lecture impossible", "")  # page quotidienne absente du faux serveur
+    # Base neuve : les sources à relecture espacée sont lues dès ce passage, mais le faux site ne les sert pas.
+    # (`sites_rapports` n'a encore aucun site à lire.)
+    for sid in ("cna_algerie", "cga_societes"):
+        assert f"`{sid}` · lecture impossible" in rest
+        rest = rest.replace(f"`{sid}` · lecture impossible", "")
     # Le lundi, la collecte réglementaire tourne aussi ; ses pages ne sont pas dans le faux site.
     rest = "\n".join(line for line in rest.splitlines()
                      if "_reglementation`" not in line and "jibaya_codes" not in line)

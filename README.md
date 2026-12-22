@@ -146,7 +146,7 @@ révisée. Les sommes sont contrôlées à la lecture (marché direct = dommages
 acceptations + Ré-Takaful). Montants en dinars algériens, jamais convertis : la comparaison avec la Tunisie et le Maroc
 se fait par un indice base 100 et par le taux de pénétration (chiffre d'affaires du CNA / PIB nominal de
 l'Office National des Statistiques, base 2001, 2014-2024 ; calculé par l'observatoire, à côté des taux publiés par la
-FTUSA et l'ACAPS). La collecte automatique relit chaque jeudi les listes de publications du CNA et ne
+FTUSA et l'ACAPS). La collecte automatique relit chaque semaine les listes de publications du CNA et ne
 retélécharge les documents que si une nouvelle note ou une nouvelle édition paraît ; le PIB de l'ONS, aux éditions
 fixées dans le code, se met à jour à la main : `python -m oat.cli algerie` (CNA puis ONS). L'Égypte et la Côte d'Ivoire ne
 sont pas intégrées (sites officiels inaccessibles d'ici, ou chiffre récent seulement dans la presse).

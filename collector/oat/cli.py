@@ -9,6 +9,7 @@ from pathlib import Path
 
 from oat import config
 from oat.alerts import Alerts
+from oat.catalog import RELECTURE_JOURS
 from oat.collect_periodic import PeriodicCollector
 from oat.db import Store
 from oat.export import export_public
@@ -20,6 +21,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect", help="lancer une collecte")
     c.add_argument("passe", choices=["daily"])
+    c.add_argument("--relire", nargs="*", default=[], choices=sorted(RELECTURE_JOURS), metavar="SOURCE",
+                   help="sources à relecture espacée à lire tout de suite : " + ", ".join(sorted(RELECTURE_JOURS)))
     b = sub.add_parser("backfill", help="reprise de l'historique (CMF, rapports annuels, états financiers)")
     b.add_argument("source", choices=["cmf", "rapports", "etats", "etats-relecture", "annexes-relecture",
                                       "textes-rapports"])
@@ -96,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
             client = PoliteClient()
             alerts = Alerts()
             try:
-                outcomes = PeriodicCollector(store, client, alerts).run_daily()
+                outcomes = PeriodicCollector(store, client, alerts).run_daily(tuple(args.relire))
             finally:
                 client.close()
             for o in outcomes:

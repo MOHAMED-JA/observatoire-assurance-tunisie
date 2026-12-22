@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from oat import __version__, config
+from oat.catalog import RELECTURE_JOURS
 from oat.db import Store, now_iso
 from oat.export_agents import build_agents
 from oat.export_analyse import build_analysis
@@ -28,9 +29,11 @@ _STALE_AFTER = {
     "quotidienne": timedelta(days=4),       # couvre un week-end prolongé
     "evenementielle": timedelta(days=4),
     "mensuelle": timedelta(days=4),         # la page est relue chaque jour : son accès doit réussir
+    "hebdomadaire": timedelta(days=11),     # relue le lundi
     "trimestrielle": timedelta(days=10),
     "annuelle": timedelta(days=10),
 }
+_MARGE_RELECTURE = timedelta(days=4)        # sources à relecture espacée : délai prévu, plus cette marge
 # Ordre de préférence quand deux sources publient la même date.
 _SOURCE_PRIORITY = ["bct_cours", "bct_indicateurs", "bct_taux_directeur", "bct_tmm", "ins_ipc"]
 
@@ -46,7 +49,10 @@ def source_color(row: dict[str, Any], now: datetime) -> str:
     if statut == "inconnu":
         return "gris"
     last_ok = _parse_ts(row["dernier_succes"])
-    stale = last_ok is None or now - last_ok > _STALE_AFTER.get(row["frequence"], timedelta(days=4))
+    jours = RELECTURE_JOURS.get(row.get("id", ""))
+    limit = (timedelta(days=jours) + _MARGE_RELECTURE if jours
+             else _STALE_AFTER.get(row["frequence"], timedelta(days=4)))
+    stale = last_ok is None or now - last_ok > limit
     if statut == "degrade" or stale:
         return "orange"
     return "vert"

@@ -66,7 +66,7 @@ SOURCES: list[SourceDef] = [
               "Notes de conjoncture du 4e trimestre (tableau 1 : production du marché, sommes contrôlées ; production "
               "des dommages par branche ; sinistres réglés) et rapport annuel « L'assurance algérienne en chiffres » "
               "(production par société, gardée si chaque part recalculée retrouve la part publiée à 0,1 point). "
-              "Listes relues chaque jeudi ; documents relus seulement si un nouveau paraît. Montants en dinars "
+              "Listes relues chaque semaine ; documents relus seulement si un nouveau paraît. Montants en dinars "
               "algériens, jamais convertis."),
     SourceDef("cga_agents", "CGA : rapport annuel, distribution géographique des agents d'assurance",
               "https://www.cga.gov.tn/index.php?id=96&L=0", "pdf", "annuelle",
@@ -111,5 +111,9 @@ SOURCES: list[SourceDef] = [
     SourceDef("ftusa_rapport", "FTUSA : rapport annuel du marché",
               "https://www.ftusanet.org/rapports-annuels/", "pdf", "annuelle"),
 ]
+
+# Sources qui ne sont pas lues à chaque passage : jours entre deux lectures réussies. La lecture a lieu au premier
+# passage après ce délai (et non un jour fixe, qu'un passage retardé ou en échec ferait manquer).
+RELECTURE_JOURS = {"cna_algerie": 7, "cga_societes": 30, "sites_rapports": 30}
 
 SOURCES_BY_ID = {s.id: s for s in SOURCES}

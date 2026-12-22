@@ -7,7 +7,7 @@ import json
 import logging
 import re
 from dataclasses import dataclass, replace
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from functools import cached_property, partial
 from pathlib import Path
@@ -29,6 +29,7 @@ from oat import (
     takaful_ar,
     textes,
 )
+from oat.catalog import RELECTURE_JOURS
 from oat.collect import Collector, SourceOutcome
 from oat.http import FetchError, FetchResult
 from oat.referentiel import bourse_indicator_def, company_key, ef_indicator_def, ef_note_indicator_def
@@ -1690,7 +1691,17 @@ class PeriodicCollector(Collector):
 
         return self._run(sid, job)
 
-    def run_daily(self) -> list[SourceOutcome]:
+    def a_relire(self, sid: str, now: datetime | None = None) -> bool:
+        """Vrai si la dernière lecture réussie remonte au délai prévu (à une demi-journée près, l'écart entre deux
+        passages), ou s'il n'y en a jamais eu ; après un échec, la source est donc reprise au passage suivant."""
+        last = self.store.source_status(sid)["dernier_succes"]
+        if not last:
+            return True
+        age = (now or datetime.now(UTC)) - datetime.fromisoformat(str(last).replace("Z", "+00:00"))
+        return age >= timedelta(days=RELECTURE_JOURS[sid]) - timedelta(hours=12)
+
+    def run_daily(self, relire: tuple[str, ...] = ()) -> list[SourceOutcome]:
+        """`relire` : sources à relecture espacée à lire tout de suite, sans attendre leur délai."""
         super().run_daily()
         self.bourse()
         self.cmf_etats_relecture()  # sans réseau ; avant la liste du jour, qui fixe l'état de la source
@@ -1705,13 +1716,16 @@ class PeriodicCollector(Collector):
         self.rapports_texte()
         self.secteur()
         self.maroc()
-        if date.today().weekday() == 3:  # Algérie (CNA) : une note par trimestre, un rapport par an ; le jeudi
+        # une note par trimestre, un rapport par an : listes relues chaque semaine
+        if "cna_algerie" in relire or self.a_relire("cna_algerie"):
             self.algerie()
         if date.today().weekday() == 0:  # textes réglementaires : une fois par semaine (le lundi)
             self.reglementation(max_docs=25)
         else:  # loi de finances de l'année suivante : cherchée chaque jour sur le site du ministère des Finances
             self.reglementation(max_docs=5, sids=(reglementation.SID_FINANCES,))
-        if date.today().day == 1:  # logos et rapports des sites changent rarement : une fois par mois
+        # logos et rapports des sites changent rarement : une fois par mois
+        if "cga_societes" in relire or self.a_relire("cga_societes"):
             self.logos()
+        if "sites_rapports" in relire or self.a_relire("sites_rapports"):
             self.sites_rapports()
         return self.outcomes

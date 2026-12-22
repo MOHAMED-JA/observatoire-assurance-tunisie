@@ -6,6 +6,11 @@ on:
     - cron: "7 5 * * *"    # 06:07 heure de Tunis (UTC+1 toute l'année)
     - cron: "37 17 * * *"  # 18:37 heure de Tunis, après la clôture de la Bourse
   workflow_dispatch:
+    inputs:
+      relire:
+        description: "Relire aussi, sans attendre leur délai, la liste CGA, les rapports des sites et le CNA"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # enregistrer data/ (base SQLite versionnée)
@@ -35,7 +40,7 @@ jobs:
           # Facultatif : alertes Telegram si ces secrets existent (sinon, ticket GitHub uniquement)
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: oat collect daily
+        run: oat collect daily ${{ inputs.relire && '--relire cna_algerie cga_societes sites_rapports' || '' }}
 
       # Preuves : capture horodatée des documents sources sur la Wayback Machine (gratuit, sans compte),
       # quelques documents par passage, 15 s au moins entre deux requêtes. Un échec n'empêche pas la suite.
