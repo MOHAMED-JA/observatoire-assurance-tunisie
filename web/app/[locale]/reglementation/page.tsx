@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Brain, Landmark } from "lucide-react";
+import { Brain, Landmark, Scale } from "lucide-react";
 import { PageTitle } from "@/components/page-title";
 import { RegulationList } from "@/components/regulation-list";
 import { Card } from "@/components/ui/card";
 import { getReglementation } from "@/lib/data";
 import type { Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
+import { getCodeDict } from "@/lib/i18n-code";
 import { getLfDict } from "@/lib/i18n-lf";
 import { getPlusDict } from "@/lib/i18n-plus";
 import { PATHS } from "@/lib/nav";
@@ -30,14 +31,21 @@ export default async function RegulationPage({ params }: { params: Promise<{ loc
           <Brain size={15} aria-hidden />{getPlusDict(locale).semantic.title}
         </Link>
       </p>
-      <Link href={`/${locale}/${PATHS.regulation}lois-de-finances/`} data-testid="lf-link"
-        className="mb-8 flex items-start gap-3 rounded-2xl border border-line bg-surface p-4 shadow-panel transition-colors hover:border-accent">
-        <Landmark size={20} className="mt-0.5 shrink-0 text-accent" aria-hidden />
-        <span>
-          <span className="block font-medium">{getLfDict(locale).link}</span>
-          <span className="block text-sm text-ink-2">{getLfDict(locale).linkSub}</span>
-        </span>
-      </Link>
+      <div className="mb-8 grid gap-4 md:grid-cols-2">
+        {[
+          { to: "code-essentiel/", id: "code-link", Icon: Scale, title: getCodeDict(locale).link, sub: getCodeDict(locale).linkSub },
+          { to: "lois-de-finances/", id: "lf-link", Icon: Landmark, title: getLfDict(locale).link, sub: getLfDict(locale).linkSub },
+        ].map(({ to, id, Icon, title, sub }) => (
+          <Link key={id} href={`/${locale}/${PATHS.regulation}${to}`} data-testid={id}
+            className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-4 shadow-panel transition-colors hover:border-accent">
+            <Icon size={20} className="mt-0.5 shrink-0 text-accent" aria-hidden />
+            <span>
+              <span className="block font-medium">{title}</span>
+              <span className="block text-sm text-ink-2">{sub}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
       {!data.documents?.length ? (
         <Card><p className="text-ink-2">{d.regulation.noData}</p></Card>
       ) : (

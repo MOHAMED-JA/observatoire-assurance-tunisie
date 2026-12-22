@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test as base, type Page } from "@playwright/test";
+import { delayRows, PROVISIONS } from "../../lib/code-provisions";
 import { load } from "./data";
 import { readFileSync } from "node:fs";
 
@@ -819,6 +820,32 @@ test("lois de finances : articles qui touchent l'assurance et comparaison articl
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("قوانين المالية والتأمين");
   await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("réglementation : l'essentiel du code des assurances", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/reglementation/");
+  await page.getByTestId("code-link").click();
+  await expect(page).toHaveURL(/\/fr\/reglementation\/code-essentiel\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Code des assurances : l'essentiel");
+  await expect(page.getByTestId("code-notice")).toContainText("ne sont pas un avis juridique");
+  await expect(page.getByTestId("code-delays").locator("tbody tr")).toHaveCount(delayRows().length);
+  await expect(page.getByTestId("code-read")).toHaveCount(PROVISIONS.length);
+  await expect(page.getByTestId("code-lf2025")).toContainText("1er janvier 2025");
+  await axe(page);
+  // le lien ouvre bien l'article dans le lecteur
+  await page.getByTestId("code-art-14").getByTestId("code-read").click();
+  await expect(page).toHaveURL(/\/fr\/reglementation\/code-assurances\/\?langue=fr#art-14$/);
+  await expect(page.locator("#art-14")).toContainText("prescrites dans un délai de deux ans");
+  await expect(page.locator("#art-14")).toBeInViewport();
+  await page.goto("/ar/reglementation/code-essentiel/");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await axe(page);
+  // en arabe, la loi de promulgation a aussi un article 5 : le lien doit viser celui du code
+  await page.getByTestId("code-art-5").getByTestId("code-read").click();
+  await expect(page).toHaveURL(/langue=ar#art-5-\d+$/);
+  await expect(page.locator(new URL(page.url()).hash)).toContainText("تحدد مدة التأمين في العقد");
   expect(errors).toEqual([]);
 });
 

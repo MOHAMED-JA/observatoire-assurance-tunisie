@@ -215,6 +215,10 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   placements, nombre d'opérateurs, réseau de distribution et séries marocaines (solidité, placements, prestations),
   d'après l'ACAPS ;
   aucune conversion de devise, contrôles de somme affichés, documents lus avec leur empreinte SHA-256.
+- **Code des assurances : l'essentiel** (`/reglementation/code-essentiel/`) : les articles les plus utiles, expliqués
+  simplement par thème (souscrire, résilier, déclarer, être indemnisé, litige, vie, auto, construction, contrôle,
+  takaful), un tableau de tous les délais, un extrait du texte officiel et un lien vers chaque article. Contenu dans
+  `web/lib/code-provisions.ts` ; un test vérifie que chaque extrait figure dans l'article cité, en français et en arabe.
 - **Lois de finances et assurance** (`/reglementation/lois-de-finances/`) : chaque loi de finances découpée article
   par article ; les articles qui touchent l'assurance (sociétés, contrats, réassurance, takaful, vie, automobile et
   fonds de garantie, code et contrôle, régimes sociaux), les dispositions qu'ils modifient, et la comparaison des deux

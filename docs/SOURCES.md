@@ -466,6 +466,18 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
 - Les PDF bruts ne sont pas stockés (≈ 90 Mo) : URL, empreinte SHA-256 et date de collecte suffisent à retrouver
   la source ; le texte extrait est conservé compressé dans `reg_textes`.
 
+### Code des assurances : l'essentiel (22/12/2026)
+
+- Page `/reglementation/code-essentiel/`, rédigée à la main à partir des deux versions du code publiées par le CGA
+  (version française 2019, version arabe 2018). Aucune nouvelle collecte.
+- Chaque explication est écrite d'après l'article, dans chaque langue ; un extrait exact l'accompagne. Le test
+  `web/tests/unit/code-provisions.test.ts` échoue si un extrait n'est plus dans l'article cité.
+- **Limite** : ces versions ne contiennent pas les changements postérieurs. Celui relevé dans les textes déjà collectés :
+  loi de finances 2025 (loi n° 2024-48), article 18, qui remplace le Fonds de garantie des victimes des accidents de la
+  circulation par un compte du Trésor, abroge les articles 172 et 174 à 176 au 1er janvier 2025 et maintient l'article 173
+  jusqu'au décret prévu. La page le signale. Les lois de finances 2020 à 2024 n'ont pas été dépouillées article par
+  article ; la page avertit qu'un texte plus récent a pu modifier un article.
+
 ## S21 — FTUSA : cadre institutionnel ✅ (vérifié le 07/12/2026)
 
 - Pages WordPress, contenu dans `section.interne div.content` :

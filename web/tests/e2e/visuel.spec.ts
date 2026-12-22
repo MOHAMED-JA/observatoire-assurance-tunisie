@@ -12,7 +12,7 @@ import { join } from "node:path";
 
 const PAGES = [
   "", "marche/", "compagnies/", "compagnies/1/", "comparateur/", "benchmark/", "analyse/", "tableaux-de-bord/",
-  "veille/", "nouveautes/", "agents/", "bourse/", "taux/", "maroc/", "reglementation/", "recherche/", "assistant/",
+  "veille/", "nouveautes/", "agents/", "bourse/", "taux/", "maroc/", "reglementation/", "reglementation/code-essentiel/", "recherche/", "assistant/",
   "graphiques/", "simulateur/", "sql/", "donnees-ouvertes/", "preuves/", "sources/", "methodologie/", "recit/",
   "rapport-mensuel/", "mon-tableau/", "presentation/", "mentions-legales/", "apprendre/", "millesimes/", "sante/", "auto/", "vie/", "calendrier/", "citer/",
 ];

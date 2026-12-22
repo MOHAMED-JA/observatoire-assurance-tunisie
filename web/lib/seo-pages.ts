@@ -9,6 +9,7 @@ export function sitemapPaths(): string[] {
   return [
     ...[...NAV, ...NAV_ABOUT].map((k) => PATHS[k]),
     `${PATHS.regulation}lois-de-finances/`,
+    `${PATHS.regulation}code-essentiel/`,
     ...getCompanies().flatMap((c) => [`${PATHS.companies}${c.id}/`, `${PATHS.companies}${c.id}/fiche/`]),
     ...docs.map((d) => `${PATHS.regulation}${d.slug}/`),
   ];

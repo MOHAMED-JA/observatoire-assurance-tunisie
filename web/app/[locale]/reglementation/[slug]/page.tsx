@@ -12,6 +12,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { getReglementation } from "@/lib/data";
 import { fmtDate, type Locale } from "@/lib/format";
+import { CODE_SLUG } from "@/lib/code-provisions";
+import { getCodeDict } from "@/lib/i18n-code";
 import { getDict, t } from "@/lib/i18n";
 import { PATHS } from "@/lib/nav";
 import { blockAnchor, blockAnchors, docTitle, refLine } from "@/lib/reglementation";
@@ -171,6 +173,13 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
       </div>
 
       <KeyProvisions doc={doc} locale={locale} />
+      {doc.slug === CODE_SLUG && (
+        <p className="mb-6 text-sm">
+          <Link href={`/${locale}/${PATHS.regulation}code-essentiel/`} data-testid="code-link" className="inline-flex items-center gap-1.5 text-accent underline underline-offset-2">
+            <Pin size={15} aria-hidden />{getCodeDict(locale).link}
+          </Link>
+        </p>
+      )}
       {(() => {
         const sm = summaryOf(doc, locale);
         if (!sm) return null;
