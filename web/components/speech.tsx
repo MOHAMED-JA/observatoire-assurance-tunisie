@@ -98,6 +98,16 @@ export function speechChunks(text: string, max = 220): string[] {
   return out;
 }
 
+/** Lecture en cours sur le site : une seule à la fois. La changer rend caduques les phrases encore en file. */
+let current = 0;
+/** Arrête la voix. Le numéro change AVANT `cancel()` : cette coupure déclenche la fin de la phrase en cours, qui
+ *  lançait sinon la phrase suivante, même après un changement de page. `resume()` lève une pause restée active. */
+function silence(): number {
+  const id = ++current;
+  if (typeof window !== "undefined" && "speechSynthesis" in window) { window.speechSynthesis.cancel(); window.speechSynthesis.resume(); }
+  return id;
+}
+
 /** Lecture à voix haute par la synthèse vocale de l'appareil. `getParts()` rend les passages à lire, dans l'ordre ;
  *  `onPart(i)` signale le passage en cours (pour le faire défiler). */
 export function ReadAloud({ locale, lang, getParts, onPart, className }: {
@@ -112,12 +122,16 @@ export function ReadAloud({ locale, lang, getParts, onPart, className }: {
 
   useEffect(() => {
     setSupported(typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
-    return () => { if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel(); };
+    // quitter la rubrique (ou le site) arrête la lecture lancée ici, sans toucher à celle d'un autre bouton
+    const quit = () => { if (run.current && run.current === current) silence(); run.current = 0; };
+    const leave = () => { quit(); setState("idle"); };
+    window.addEventListener("pagehide", leave);
+    return () => { window.removeEventListener("pagehide", leave); quit(); };
   }, []);
 
   const stop = useCallback(() => {
-    run.current++;
-    window.speechSynthesis.cancel();
+    silence();
+    run.current = 0;
     setState("idle");
     onPart?.(null);
   }, [onPart]);
@@ -128,8 +142,8 @@ export function ReadAloud({ locale, lang, getParts, onPart, className }: {
     const synth = window.speechSynthesis;
     if (state === "paused") { synth.resume(); setState("playing"); return; }
     if (state === "playing") { synth.pause(); setState("paused"); return; }
-    synth.cancel();
-    const id = ++run.current;
+    const id = silence();
+    run.current = id;
     const voices = synth.getVoices();
     const voice = voices.find((x) => x.lang.toLowerCase().startsWith(lang)) ?? null;
     setNoVoice(voices.length > 0 && !voice);
@@ -137,15 +151,16 @@ export function ReadAloud({ locale, lang, getParts, onPart, className }: {
     if (!queue.length) return;
     let k = 0;
     const next = () => {
-      if (id !== run.current) return;
+      // une autre lecture a commencé, ou celle-ci a été arrêtée
+      if (id !== current) { if (run.current === id) { run.current = 0; setState("idle"); onPart?.(null); } return; }
       if (k >= queue.length) { setState("idle"); onPart?.(null); return; }
       const { c, i } = queue[k++]!;
       const u = new SpeechSynthesisUtterance(c);
       u.lang = SPEECH_LANG[lang];
       if (voice) u.voice = voice;
-      u.onstart = () => onPart?.(i);
+      u.onstart = () => { if (id === current) onPart?.(i); };
       u.onend = next;
-      u.onerror = () => { if (id === run.current) next(); };
+      u.onerror = () => { next(); };
       synth.speak(u);
     };
     setState("playing");
