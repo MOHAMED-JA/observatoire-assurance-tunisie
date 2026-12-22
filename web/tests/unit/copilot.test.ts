@@ -44,7 +44,7 @@ describe("copilote : compréhension", () => {
   });
   it("tous les exemples affichés sont compris et exécutés", async () => {
     for (const l of ["fr", "ar", "en"] as const) for (const [i, g] of getCopilotDict(l).groups.entries()) for (const e of g.e) {
-      const kinds = [["duel"], ["page", "company"], ["why"], ["merger"], ...(l === "en" ? [] : [["ask"]]), ["stop", "back"]][i]!;
+      const kinds = [["duel"], ["page", "company"], ["why"], ["merger"], ["ask"], ["ask"], ["ask"], ["stop", "back"]][i]!;
       expect(kinds, `${l} : ${e}`).toContain(cmd(e, l).kind);
       const o = await run(e, { kb: kb as Kb, locale: l, base: "", load: async (n) => load(n), ...scope });
       expect(o.reply.ok, `${l} : ${e} → ${o.reply.text}`).toBe(true);

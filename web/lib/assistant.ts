@@ -10,7 +10,7 @@ import { fmtDate, fmtNumber, fmtTarget, type Locale } from "./format";
 
 export type { Kb, KbCompany } from "./assistant-kb";
 export interface KbSource { url: string; label: string; page?: number | null }
-export interface Ctx { companies: number[]; metric?: string; branch?: string; years: number[]; quarter?: number; gouv?: string }
+export interface Ctx { companies: number[]; metric?: string; branch?: string; years: number[]; quarter?: number; gouv?: string; /** question posée, reprise par « et la COMAR ? » */ q?: string }
 export interface Answer {
   ok: boolean;
   text: string;
@@ -79,6 +79,11 @@ export function editDistance(a: string, b: string, max: number): number {
   return d[a.length]![b.length]!;
 }
 
+/** Mots courants bien écrits : jamais pris pour une faute de frappe (« combien » n'est pas « combiné », « argent » n'est pas « agent »). */
+const COMMON = new Set(("combien argent agence urgent nouvelles nouvelle premier premiere derniere dernieres prime primes comment compte comptes contre centre entre encore ensemble argents gens gentil parler parle parti partie parties prix pris "
+  + "marque marques marcher marchent accord annee annees assuree assures assurees assurer service services produits produit situation question questions raison raisons grande grandes petite petites probleme problemes directeur "
+  + "company companies count country common could would should people price prices market matter better between money moment month months").split(" "));
+
 /** Le mot tapé `a` correspond-il au mot du lexique `b` ? 2 = exact, 1 = approché, 0 = non. */
 export function wordMatch(a: string, b: string, fuzzy = true): 0 | 1 | 2 {
   if (a === b) return 2;
@@ -86,7 +91,7 @@ export function wordMatch(a: string, b: string, fuzzy = true): 0 | 1 | 2 {
   const sa = arStem(a), sb = arStem(b);
   if (sa === sb || singular(sa) === singular(sb)) return 2;
   if (isAr(a) && arVariants(a).some((v) => v === b || v === sb || arVariants(b).includes(v))) return 2;
-  if (!fuzzy || sb.length <= 3 || sa.length <= 3) return 0;
+  if (!fuzzy || sb.length <= 3 || sa.length <= 3 || COMMON.has(a)) return 0;
   if (sa[0] !== sb[0]) return 0;
   // début de mot (« renta » → rentabilité, « primess » → primes)
   if (sa.length >= 5 && sb.length >= 5 && (sb.startsWith(sa) ? sb.length - sa.length <= 6 : sa.startsWith(sb) && sa.length - sb.length <= 3)) return 1;
@@ -234,7 +239,7 @@ function findYears(tokens: string[], used: boolean[], now: number): { years: num
   return { years, from, last };
 }
 
-interface Parsed {
+export interface Parsed {
   tokens: string[]; companies: KbCompany[]; gouv?: { code: string; fr: string; ar: string }; metric?: MetricDef; branch?: (typeof BRANCHES)[number];
   years: number[]; from?: number; last?: number; quarter?: number; semester: boolean;
   w: Record<keyof typeof WORDS, boolean>; free: string[];
@@ -261,7 +266,7 @@ function findMetric(tokens: string[], used: boolean[], en: boolean): MetricDef |
   return best.m;
 }
 
-function parse(question: string, kb: Kb, now: number, en = false): Parsed {
+export function parse(question: string, kb: Kb, now: number, en = false): Parsed {
   const tokens = split(question);
   const used = tokens.map(() => false);
   const quarter = findQuarter(tokens, used);
@@ -660,7 +665,7 @@ export function answer(question: string, kb0: Kb, locale: Locale, prev?: Ctx, no
     const allYears = [...new Set(Object.values(kb.ef).flatMap((ys) => Object.keys(ys).map(Number)))].sort((a, b) => b - a);
     const y = years[0] ?? allYears.find((yy) => kb.companies.filter((c) => get(c.id, yy)).length >= 5) ?? allYears[0]!;
     const qs = p.tokens.join(" ");
-    const asc = w.rankLow ? !(LOWER_BETTER.has(metric.key) && /pire|اسوا|worst/.test(qs)) : LOWER_BETTER.has(metric.key) && /meilleur|افضل|best/.test(qs);
+    const asc = w.rankLow ? !(LOWER_BETTER.has(metric.key) && /pire|اسوا|worst/.test(qs)) : LOWER_BETTER.has(metric.key) && (/meilleur|افضل|best/.test(qs) || !/plus (eleve|haut|grand|fort|mauvais)|pire|highest|worst|largest|اعلي|اكبر|اسوا/.test(qs));
     const rows = kb.companies.map((c) => ({ c, g: get(c.id, y) })).filter((r) => r.g).sort((a, b) => (asc ? a.g!.v - b.g!.v : b.g!.v - a.g!.v));
     const sec = sector(y);
     if (evolution && !rank && Object.keys(kb.secteur).length) {

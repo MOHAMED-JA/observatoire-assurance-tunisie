@@ -1,9 +1,10 @@
 // Exécute une demande du copilote : chargé à la première demande seulement (moteur de l'assistant, Benchmark, marché).
-import { answer, type Ctx } from "./assistant";
+import type { Ctx } from "./assistant";
 import type { Kb } from "./assistant-kb";
 import { pageUrl } from "./analysis";
 import { prepareBenchmark } from "./benchmark";
-import { parseCommand, type CopilotScope } from "./copilot";
+import { clarity, isFollow, questionLang, reply, spoken } from "./copilot-brain";
+import { parseCommand, type Command, type CopilotScope } from "./copilot";
 import { buildDuel, duelSources, duelYears, verdict } from "./duel";
 import { fmtNumber, pctSign, type SiteLocale } from "./format";
 import { fusionMarket } from "./fusion";
@@ -35,23 +36,25 @@ export async function run(text: string, o: RunOptions): Promise<Outcome> {
   const { kb, locale, prev } = o;
   const load = o.load ?? ((n: string) => json(n, o.base));
   const t = getCopilotDict(locale), d = getDict(locale), dd = getDuelDict(locale);
-  const c = parseCommand(text, { companies: kb.companies, bench: o.bench, benchYears: o.benchYears, branchIds: o.branchIds }, locale);
+  // « et la COMAR ? » après une question chiffrée : c'est la suite de la question, pas une page à ouvrir
+  const more = !!prev && isFollow(text, kb, locale);
+  const c: Command = more ? { kind: "ask" } : parseCommand(text, { companies: kb.companies, bench: o.bench, benchYears: o.benchYears, branchIds: o.branchIds }, locale);
   const nom = (id: number) => kb.companies.find((x) => x.id === id)?.nom ?? String(id);
-  const plain = (s: string, href?: string): Reply => ({ ok: true, text: s, sources: [], href });
+  const say = (s: string, href?: string): Reply => ({ ok: true, text: s, sources: [], href });
   switch (c.kind) {
-    case "stop": return { reply: plain(t.stopped), stop: true };
-    case "back": return { reply: plain(t.back), back: true };
-    case "page": return { reply: plain(fill(t.opened, { p: d.nav[c.key] })), go: c.href };
-    case "company": return { reply: plain(fill(t.company, { nom: nom(c.id) })), go: c.href, ctx: { companies: [c.id], years: [] } };
+    case "stop": return { reply: say(t.stopped), stop: true };
+    case "back": return { reply: say(t.back), back: true };
+    case "page": return { reply: say(fill(t.opened, { p: d.nav[c.key] })), go: c.href };
+    case "company": return { reply: say(fill(t.company, { nom: nom(c.id) })), go: c.href, ctx: { companies: [c.id], years: [] } };
     case "duel": {
       const bm = prepareBenchmark((await load("benchmark.json")) as Record<string, unknown>);
       const [a, b] = [c.a, c.b].map((id) => bm.entites.find((e) => e.id === `c${id}`)!) as [typeof bm.entites[number], typeof bm.entites[number]];
       const year = c.year ?? duelYears(bm, a, b)[0];
       if (year === undefined || !duelYears(bm, a, b).includes(year)) return { reply: { ok: false, text: dd.duel.noYear, sources: [], href: c.href } };
       const duel = buildDuel(bm, a, b, year);
-      const say = [fill(t.duel, { a: a.nom, b: b.nom, y: year }), `${verdict(duel, a, b, dd)}.`];
+      const lines = [fill(t.duel, { a: a.nom, b: b.nom, y: year }), `${verdict(duel, a, b, dd)}.`];
       const src = duelSources(bm, [a, b], duel.themes.flatMap((x) => x.rows.map((r) => r.ind)), year);
-      return { reply: { ok: true, text: say.join("\n"), say, sources: src.map((s) => ({ url: pageUrl(s.url, s.page), label: `${s.nom} (${s.noms.join(", ")})` })), href: c.href }, go: c.href, ctx: { companies: [c.a, c.b], years: [year] } };
+      return { reply: { ok: true, text: lines.join("\n"), say: lines, sources: src.map((s) => ({ url: pageUrl(s.url, s.page), label: `${s.nom} (${s.noms.join(", ")})` })), href: c.href }, go: c.href, ctx: { companies: [c.a, c.b], years: [year] } };
     }
     case "merger": {
       const market = (await load("market.json")) as Market;
@@ -72,19 +75,31 @@ export async function run(text: string, o: RunOptions): Promise<Outcome> {
       const labels = getPlusDict(locale).branches.labels as Record<string, string>;
       const bl = (k: string) => (k === "acceptations" ? dd.why.acceptations : labels[k] ?? k);
       const who = c.subject === "s" ? dd.why.sector : c.subject.startsWith("b:") ? bl(c.subject.slice(2)) : nom(Number(c.subject.slice(1)));
-      const say = whySentences({ w: wy, measure: "primes", who, y0: from!, y1: to, locale, name: (k, n) => (by === "branche" ? bl(k) : n ?? k) });
+      const lines = whySentences({ w: wy, measure: "primes", who, y0: from!, y1: to, locale, name: (k, n) => (by === "branche" ? bl(k) : n ?? k) });
       const p = pts.find((x) => x.annee === to)!;
-      return { reply: { ok: true, text: say.join("\n"), say, sources: [{ url: pageUrl(p.url, p.page), label: `FTUSA ${to}` }], href: c.href }, go: c.href };
+      return { reply: { ok: true, text: lines.join("\n"), say: lines, sources: [{ url: pageUrl(p.url, p.page), label: `FTUSA ${to}` }], href: c.href }, go: c.href };
     }
-    case "ask": {
-      if (locale === "en") return { reply: { ok: false, text: t.unknown, sources: [] } };
-      const a = answer(text, kb, locale, prev);
-      if (!a.ok) return { reply: { ok: false, text: t.unknown, sources: [] }, ctx: prev };
-      const list = a.list ?? a.table?.rows.map((r) => r.join(" · "));
-      return {
-        reply: { ok: true, text: a.text, list, say: [a.text], sources: a.sources.map((s) => ({ url: pageUrl(s.url, s.page ?? null), label: s.label })), href: a.page ? `/${locale}/${a.page.replace(/^\//, "")}` : undefined },
-        ctx: a.ctx,
-      };
-    }
+    case "ask": return ask(text, o, load);
   }
+}
+
+/** Question libre : raisonnement, puis valeurs, dans la langue de la question. */
+async function ask(text: string, o: RunOptions, load: (name: string) => Promise<unknown>): Promise<Outcome> {
+  const lang = questionLang(text, o.locale);
+  const a = await reply(text, { kb: o.kb, locale: lang, prev: o.prev, load });
+  const list = a.list ?? a.table?.rows.map((r) => r.filter(Boolean).join(" · "));
+  const body = a.text || getCopilotDict(lang).unsure;
+  return {
+    reply: {
+      ok: a.ok, text: body, list, lang, say: spoken({ text: body, list, say: a.say }, lang), suggest: a.suggestions?.slice(0, 4),
+      sources: a.sources.map((s) => ({ url: s.url.startsWith("/") ? o.base + s.url : pageUrl(s.url, s.page ?? null), label: s.label })),
+      href: a.page ? `/${o.locale}/${a.page.replace(/^\//, "")}` : undefined,
+    },
+    ctx: a.ctx ?? o.prev,
+  };
+}
+
+/** Parmi les propositions de la dictée, la plus compréhensible (la première à égalité). */
+export function pickHeard(heard: string[], kb: Kb, locale: SiteLocale): string {
+  return heard.map((s, i) => ({ s, k: clarity(s, kb, locale) - i * 0.5 })).sort((a, b) => b.k - a.k)[0]?.s ?? "";
 }
