@@ -849,6 +849,37 @@ test("réglementation : l'essentiel du code des assurances", async ({ page }) =>
   expect(errors).toEqual([]);
 });
 
+test("réglementation : comparer deux versions d'un texte", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/reglementation/");
+  await page.getByTestId("versions-link").click();
+  await expect(page).toHaveURL(/\/fr\/reglementation\/comparer\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Comparer deux versions d'un texte");
+  const articles = page.getByTestId("version-article");
+  await expect(articles).toHaveCount(20);
+  await expect(articles.first()).toHaveAttribute("data-statut", "modifie");
+  await expect(articles.first().locator("ins, del").first()).toBeVisible();
+  await page.getByTestId("version-more").click();
+  await expect(articles).toHaveCount(40);
+  await axe(page);
+  await page.getByTestId("version-statuts").locator("[data-statut=tous]").click();
+  await page.getByTestId("version-search").fill("14");
+  await expect(articles).toHaveCount(1);
+  await expect(articles.first()).toHaveAttribute("data-num", "14");
+  await articles.first().getByTestId("version-read").click();
+  await expect(page).toHaveURL(/\/fr\/reglementation\/code-assurances\/\?langue=fr#art-14$/);
+  await expect(page.locator("#art-14")).toBeInViewport();
+  // la fiche du texte mène à sa comparaison, le lien garde le texte et le statut choisis
+  await page.goto("/ar/reglementation/code-assurances/");
+  await page.getByTestId("versions-link").first().click();
+  await expect(page).toHaveURL(/\/ar\/reglementation\/comparer\//);
+  await expect(articles.first()).toBeVisible();
+  await axe(page);
+  await page.goto("/ar/reglementation/comparer/?statut=abroge");
+  await expect(articles.first()).toHaveAttribute("data-statut", "abroge");
+  expect(errors).toEqual([]);
+});
+
 test("marché : frise des textes réglementaires sur les graphiques", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/marche/");
@@ -2457,6 +2488,7 @@ test("calendrier : échéances légales, délais par société, agenda, FR et AR
 });
 
 test("comprendre une compagnie : cinq phrases sourcées, donnée absente dite, FR et AR accessibles", async ({ page }) => {
+  test.setTimeout(90_000); // deux analyses d'accessibilité de pages longues : 20 s seules, plus quand la machine est chargée
   await page.goto("/fr/compagnies/1/");
   const box = page.getByTestId("understand");
   await expect(box).toContainText("Comprendre ASTREE en 5 phrases");

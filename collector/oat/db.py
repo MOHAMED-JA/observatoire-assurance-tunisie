@@ -585,9 +585,16 @@ class Store(_BaseStore):
                    motif: str | None, contenu: dict[str, object] | None, extracteur: int = 1) -> bool:
         """Enregistre un document lu ; renvoie True s'il est nouveau ou si son contenu a changé."""
         packed = zlib.compress(json.dumps(contenu, ensure_ascii=False).encode("utf-8"), 9) if contenu else None
-        old = self.conn.execute("SELECT sha256, contenu FROM reg_textes WHERE url=?", (url,)).fetchone()
+        old = self.conn.execute("SELECT sha256, contenu, lisible, titre, date_source, date_collecte FROM reg_textes "
+                                "WHERE url=?", (url,)).fetchone()
         changed = old is None or old["sha256"] != sha256 or (old["contenu"] or b"") != (packed or b"")
         now = now_iso()
+        if old is not None and old["lisible"] and old["contenu"] and old["sha256"] and sha256 \
+                and old["sha256"] != sha256:  # le document a changé à la même adresse : la version lue est gardée
+            self.conn.execute(
+                "INSERT OR REPLACE INTO reg_versions(url, sha256, titre, date_source, contenu, date_collecte, "
+                "remplace_le) VALUES (?,?,?,?,?,?,?)",
+                (url, old["sha256"], old["titre"], old["date_source"], old["contenu"], old["date_collecte"], now))
         self.conn.execute(
             """INSERT INTO reg_textes(url, source_id, page_url, theme, langue, titre, date_source, sha256, pages,
                lisible, motif, contenu, extracteur, present, date_collecte, date_verification)
@@ -630,6 +637,15 @@ class Store(_BaseStore):
             blob = d.pop("contenu")
             d["contenu"] = json.loads(zlib.decompress(blob).decode("utf-8")) if blob else None
             out.append(d)
+        return out
+
+    def reg_versions(self) -> dict[str, list[dict[str, Any]]]:
+        """Versions remplacées, par adresse, de la plus récente à la plus ancienne."""
+        out: dict[str, list[dict[str, Any]]] = {}
+        for r in self.conn.execute("SELECT * FROM reg_versions ORDER BY url, remplace_le DESC"):
+            d = dict(r)
+            d["contenu"] = json.loads(zlib.decompress(d["contenu"]).decode("utf-8"))
+            out.setdefault(d["url"], []).append(d)
         return out
 
     def raw_content(self, sha256: str) -> bytes | None:

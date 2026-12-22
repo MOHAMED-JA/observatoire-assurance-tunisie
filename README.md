@@ -219,6 +219,10 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   simplement par thème (souscrire, résilier, déclarer, être indemnisé, litige, vie, auto, construction, contrôle,
   takaful), un tableau de tous les délais, un extrait du texte officiel et un lien vers chaque article. Contenu dans
   `web/lib/code-provisions.ts` ; un test vérifie que chaque extrait figure dans l'article cité, en français et en arabe.
+- **Comparer deux versions d'un texte** (`/reglementation/comparer/`) : mots ajoutés, supprimés ou remplacés, article par
+  article, quand deux copies d'un même texte ont été publiées ; filtres par statut, recherche, texte modificatif cité par
+  la version récente. Calcul dans `collector/oat/versions_textes.py`. Quand une source remplace un document, l'ancien
+  texte est archivé (`reg_versions`) et la comparaison se fait à la collecte suivante.
 - **Lois de finances et assurance** (`/reglementation/lois-de-finances/`) : chaque loi de finances découpée article
   par article ; les articles qui touchent l'assurance (sociétés, contrats, réassurance, takaful, vie, automobile et
   fonds de garantie, code et contrôle, régimes sociaux), les dispositions qu'ils modifient, et la comparaison des deux

@@ -11,12 +11,13 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
-from oat import textes
+from oat import textes, versions_textes
 from oat.db import Store
 from oat.sources import reglementation as rg
 
@@ -25,6 +26,11 @@ SOURCE_RANK = {rg.SID_CGA: 0, rg.SID_FINANCES: 1, rg.SID_JIBAYA: 1, rg.SID_TRANS
 TYPE_THEME = {"norme": "normes_comptables", "note_commune": "fiscalite"}
 _AVENANT = re.compile(r"^\s*(?:avenant|additif)\b|^\s*ملحق", re.I)
 _MAJ_FR = re.compile(r"mis[e]?\s+[àa]\s+jour\s+(?:le\s+|au\s+|du\s+)?(\d{1,2})\s+([a-zéû]+)\s+(\d{4})", re.I)
+
+# Le lien de la source n'a pour intitulé qu'un nom de fichier : intitulé lu en tête du document.
+TITRES_LUS = {"https://www.ftusanet.org/wp-content/uploads/2023/10/Bonus-Malus-8-5-2019.pdf":
+              "مقرر يتعلق بضبط نظام \"التخفيض والترفيع\" في تعريفة تأمين المسؤولية المدنية "
+              "لأصحاب العربات البرية ذات محرك"}
 
 
 def _slugify(s: str) -> str:
@@ -133,6 +139,68 @@ def _slug(key: str | None, titre: str, url: str, used: set[str]) -> str:
     return slug
 
 
+def _separer(members: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
+    """Documents rapprochés par une référence lue dans leur corps : cette référence peut être celle d'un texte qu'ils
+    citent tous (la loi du code des assurances, par exemple). Dans une même langue, deux documents qui ne partagent
+    pas l'essentiel de leurs mots sont des textes différents et sont séparés. Un document d'une autre langue rejoint
+    le texte dont il partage le plus de nombres (articles, numéros et années des textes cités)."""
+    groupes: list[list[dict[str, Any]]] = []
+    par_langue = Counter(m["langue"] for m in members)  # la langue qui a le plus de documents fixe les groupes
+    for m in sorted(members, key=lambda m: (-par_langue[m["langue"]], m["langue"], _rank(m))):
+        memes = [g for g in groupes for o in g if o["langue"] == m["langue"] and _meme_texte(o, m)]
+        libres = [g for g in groupes if all(o["langue"] != m["langue"] for o in g)]
+        if memes:
+            memes[0].append(m)
+        elif not libres:
+            groupes.append([m])
+        else:
+            max(libres, key=lambda g: max(_nombres_communs(o, m) for o in g)).append(m)
+    return sorted(groupes, key=lambda g: -len({m["langue"] for m in g}))  # l'adresse reste au texte bilingue
+
+
+def _texte(m: dict[str, Any]) -> str:
+    return " ".join(str(b.get("x") or "") for b in m["blocs"])
+
+
+def _meme_texte(a: dict[str, Any], b: dict[str, Any]) -> bool:
+    if not a["lisible"] or not b["lisible"]:
+        return True  # rien ne permet de les distinguer : la référence commune fait foi
+    fa, fb = versions_textes.forme(_texte(a)), versions_textes.forme(_texte(b))
+    court, long = sorted((fa, fb), key=len)
+    return versions_textes.couverture(court, long) >= 0.35
+
+
+def _nombres_communs(a: dict[str, Any], b: dict[str, Any]) -> float:
+    na, nb = (set(re.findall(r"\d{2,}", _texte(x))) for x in (a, b))
+    return len(na & nb) / max(1, len(na | nb))
+
+
+def _comparaisons(slug: str, langue: str, best: dict[str, Any], others: list[dict[str, Any]],
+                  archives: list[dict[str, Any]], dossier: Path) -> list[dict[str, Any]]:
+    """Comparaison article par article de la version retenue avec chaque version plus ancienne du même texte : copie
+    d'une autre source, ou version que la source a remplacée à la même adresse."""
+    anciennes = [{"blocs": o["blocs"], "source_id": o["source_id"], "url": o["url"], "annee": o["version"]["annee"],
+                  "lue_le": o["row"]["date_collecte"], "remplacee_le": None}
+                 for o in others if o["lisible"] and (o["version"]["annee"] or 0) < (best["version"]["annee"] or 0)]
+    anciennes += [{"blocs": list(a["contenu"].get("blocs") or []), "source_id": best["source_id"], "url": a["url"],
+                   "annee": None, "lue_le": a["date_collecte"], "remplacee_le": a["remplace_le"]} for a in archives]
+    out: list[dict[str, Any]] = []
+    for a in anciennes:
+        arts = versions_textes.comparer(a.pop("blocs"), best["blocs"], langue)
+        stats = Counter(x["statut"] for x in arts)
+        if len(arts) < 2 or set(stats) <= {"identique", "graphie", "non_repere"}:
+            continue
+        nom = f"{slug}.{langue}{f'.{len(out) + 1}' if out else ''}.json"
+        dossier.mkdir(parents=True, exist_ok=True)
+        (dossier / nom).write_text(json.dumps({"articles": arts}, ensure_ascii=False, separators=(",", ":")),
+                                   encoding="utf-8")
+        out.append({"langue": langue, "fichier": f"textes/{dossier.name}/{nom}", "ancienne": a,
+                    "recente": {"source_id": best["source_id"], "url": best["url"], "annee": best["version"]["annee"],
+                                "lue_le": best["row"]["date_collecte"]},
+                    "nb_articles": len(arts), "statuts": dict(sorted(stats.items()))})
+    return out
+
+
 def build_reglementation(store: Store, textes_dir: Path, now: datetime | None = None) -> dict[str, Any]:
     now = now or datetime.now(UTC)
     groups: dict[str, list[dict[str, Any]]] = {}
@@ -147,6 +215,20 @@ def build_reglementation(store: Store, textes_dir: Path, now: datetime | None = 
             "langue": row["langue"], "lisible": bool(row["lisible"] and blocs), "nb_blocs": len(blocs),
             "modificatifs": modifs, "version": _version(row, ref, modifs),
         })
+    for key in [k for k, g in groups.items() if len(g) > 1 and k.split(":")[-1].startswith("art")]:
+        separes = _separer(groups[key])
+        for n, g in enumerate(separes, 1):
+            cle = key if n == 1 else f"{key}:texte{n}"
+            groups[cle] = g
+            if len(separes) > 1 and g[0]["ref"].type == "loi":
+                # deux textes différents : la loi lue dans leur corps est une loi qu'ils citent, pas leur référence
+                for m in g:
+                    m["ref"] = textes.Reference(cle_force=cle)
+                    m["version"] = _version(m["row"], m["ref"], m["modificatifs"])
+    archives = store.reg_versions()
+    comparaisons_dir = textes_dir / "comparaisons"
+    for f in comparaisons_dir.glob("*.json"):
+        f.unlink()
 
     textes_dir.mkdir(parents=True, exist_ok=True)
     written: set[str] = set()
@@ -164,6 +246,7 @@ def build_reglementation(store: Store, textes_dir: Path, now: datetime | None = 
         doublons: list[dict[str, Any]] = []
         titres: dict[str, str] = {}
         dispositions: list[dict[str, Any]] = []
+        comparaisons: list[dict[str, Any]] = []
         for langue, ms in sorted(by_lang.items()):
             best, *others = sorted(ms, key=_rank)
             row = best["row"]
@@ -175,7 +258,7 @@ def build_reglementation(store: Store, textes_dir: Path, now: datetime | None = 
                     json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
                 written.add(f"{slug}.{langue}.json")
             titres[langue] = (textes.CODE_TITLES[ref.code][0 if langue == "fr" else 1] if ref.code
-                              else str(row["titre"]))
+                              else TITRES_LUS.get(best["url"], str(row["titre"])))
             versions[langue] = {
                 "source_id": best["source_id"], "url": best["url"], "page": row["page_url"],
                 "lisible": best["lisible"], "motif": None if best["lisible"] else (row["motif"] or "vide"),
@@ -189,6 +272,9 @@ def build_reglementation(store: Store, textes_dir: Path, now: datetime | None = 
             disp = rg.DISPOSITIONS.get(best["url"])
             if disp is not None:
                 dispositions.append(_disposition(disp, langue, best["blocs"] if best["lisible"] else []))
+            if best["lisible"]:
+                comparaisons += _comparaisons(slug, langue, best, others, archives.get(best["url"], []),
+                                              comparaisons_dir)
             for o in others:
                 doublons.append({
                     "langue": langue, "source_id": o["source_id"], "url": o["url"],
@@ -205,6 +291,7 @@ def build_reglementation(store: Store, textes_dir: Path, now: datetime | None = 
             "numero": ref.numero, "annee": ref.annee, "date": ref.date, "code": ref.code, "theme": theme,
             "titres": titres, "versions": versions, "doublons": doublons,
             **({"dispositions": dispositions} if dispositions else {}),
+            **({"comparaisons": comparaisons} if comparaisons else {}),
         })
     for f in textes_dir.glob("*.json"):
         if f.name not in written:

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, FileText, Pin } from "lucide-react";
+import { ArrowLeft, ExternalLink, FileText, GitCompareArrows, Pin } from "lucide-react";
 import { PageTitle } from "@/components/page-title";
 import { sourceLabel } from "@/components/source-note";
 import { TextReader } from "@/components/text-reader";
@@ -14,6 +14,8 @@ import { getReglementation } from "@/lib/data";
 import { fmtDate, type Locale } from "@/lib/format";
 import { CODE_SLUG } from "@/lib/code-provisions";
 import { getCodeDict } from "@/lib/i18n-code";
+import { getVersionsDict } from "@/lib/i18n-versions";
+import { comparisonId, versionLabel } from "@/lib/versions";
 import { getDict, t } from "@/lib/i18n";
 import { PATHS } from "@/lib/nav";
 import { blockAnchor, blockAnchors, docTitle, refLine } from "@/lib/reglementation";
@@ -180,6 +182,13 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
           </Link>
         </p>
       )}
+      {doc.comparaisons?.map((c) => (
+        <p key={c.fichier} className="mb-6 text-sm">
+          <Link href={`/${locale}/${PATHS.regulation}comparer/?texte=${comparisonId(c)}`} data-testid="versions-link" className="inline-flex items-center gap-1.5 text-accent underline underline-offset-2">
+            <GitCompareArrows size={15} aria-hidden />{t(getVersionsDict(locale).docLink, { lang: r[c.langue], a: versionLabel(c.ancienne, locale), b: versionLabel(c.recente, locale) })}
+          </Link>
+        </p>
+      ))}
       {(() => {
         const sm = summaryOf(doc, locale);
         if (!sm) return null;

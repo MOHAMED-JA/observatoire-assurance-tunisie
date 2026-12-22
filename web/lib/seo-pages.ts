@@ -10,6 +10,7 @@ export function sitemapPaths(): string[] {
     ...[...NAV, ...NAV_ABOUT].map((k) => PATHS[k]),
     `${PATHS.regulation}lois-de-finances/`,
     `${PATHS.regulation}code-essentiel/`,
+    `${PATHS.regulation}comparer/`,
     ...getCompanies().flatMap((c) => [`${PATHS.companies}${c.id}/`, `${PATHS.companies}${c.id}/fiche/`]),
     ...docs.map((d) => `${PATHS.regulation}${d.slug}/`),
   ];

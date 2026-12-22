@@ -588,6 +588,61 @@
      "version_annee": 2005,
      "raison": "version_plus_ancienne"
     }
+   ],
+   "comparaisons": [
+    {
+     "langue": "ar",
+     "fichier": "textes/comparaisons/code-assurances.ar.json",
+     "ancienne": {
+      "source_id": "ftusa_reglementation",
+      "url": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/code-des-assurances/",
+      "annee": 2005,
+      "lue_le": "2026-12-21T13:15:08Z",
+      "remplacee_le": null
+     },
+     "recente": {
+      "source_id": "cga_reglementation",
+      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Code_Assurance_Version_Arabe.pdf",
+      "annee": 2018,
+      "lue_le": "2026-12-14T22:27:49Z"
+     },
+     "nb_articles": 222,
+     "statuts": {
+      "abroge": 1,
+      "ajoute": 3,
+      "apres_fin": 45,
+      "graphie": 18,
+      "identique": 92,
+      "modifie": 62,
+      "non_repere": 1
+     }
+    },
+    {
+     "langue": "fr",
+     "fichier": "textes/comparaisons/code-assurances.fr.json",
+     "ancienne": {
+      "source_id": "ftusa_reglementation",
+      "url": "https://www.ftusanet.org/cadre-institutionnel/code-des-assurances/",
+      "annee": 2005,
+      "lue_le": "2026-12-21T13:15:08Z",
+      "remplacee_le": null
+     },
+     "recente": {
+      "source_id": "cga_reglementation",
+      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Code_Assurance_Version_FR.pdf",
+      "annee": 2019,
+      "lue_le": "2026-12-14T22:27:27Z"
+     },
+     "nb_articles": 222,
+     "statuts": {
+      "abroge": 1,
+      "ajoute": 3,
+      "apres_fin": 38,
+      "graphie": 38,
+      "identique": 72,
+      "modifie": 70
+     }
+    }
    ]
   },
   {
@@ -7287,49 +7342,6 @@
    "doublons": []
   },
   {
-   "slug": "loi-1996-112-art1",
-   "cle": "loi:1996:112:art1",
-   "type": "loi",
-   "numero": 112,
-   "annee": 1996,
-   "date": "1996-12-30",
-   "code": null,
-   "theme": "textes_application",
-   "titres": {
-    "ar": "قائمة وأشكال وثائق وجداول المساهمة الضرفية لنشاط مؤسسات التأمين وإعادة التأمين"
-   },
-   "versions": {
-    "ar": {
-     "source_id": "ftusa_reglementation",
-     "url": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/#قائمة-وأشكال-وثائق-وجداول-المساهمة-الضرفية-لنشاط-مؤسسات-التأمين-وإعادة-التأمين",
-     "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
-     "lisible": true,
-     "motif": null,
-     "ocr": false,
-     "pages": 0,
-     "nb_articles": 3,
-     "nb_caracteres": 1855,
-     "version": {
-      "annee": 1996,
-      "date": "1996-12-30",
-      "base": "texte"
-     },
-     "modificatifs": [],
-     "date_collecte": "2026-12-21T13:15:08Z",
-     "fichier": "textes/loi-1996-112-art1.ar.json"
-    }
-   },
-   "doublons": [
-    {
-     "langue": "ar",
-     "source_id": "cga_reglementation",
-     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.7.pdf",
-     "version_annee": 1996,
-     "raison": "meme_version"
-    }
-   ]
-  },
-  {
    "slug": "decret-1995-415-art1",
    "cle": "decret:1995:415:art1",
    "type": "decret",
@@ -7491,26 +7503,32 @@
    "code": null,
    "theme": "textes_application",
    "titres": {
-    "ar": "قائمة أصناف التأمين",
+    "ar": "الحالات و الشروط المتعلقة بدفع أقساط التأمين أو معاليم الإشتراك بمقرات المؤمن لهم",
     "fr": "Cas et conditions de paiement à domicile des primes ou cotisations d’assurances"
    },
    "versions": {
     "ar": {
      "source_id": "ftusa_reglementation",
-     "url": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/#قائمة-أصناف-التأمين",
+     "url": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/#الحالات-و-الشروط-المتعلقة-بدفع-أقساط-التأمين-أو-معاليم-الإشتراك-بمقرات-المؤمن-له",
      "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
      "lisible": true,
      "motif": null,
      "ocr": false,
      "pages": 0,
      "nb_articles": 2,
-     "nb_caracteres": 2836,
+     "nb_caracteres": 1001,
      "version": {
-      "annee": 1993,
-      "date": "1993-01-02",
-      "base": "texte"
+      "annee": 1981,
+      "date": null,
+      "base": "modificatifs"
      },
-     "modificatifs": [],
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1981,
+       "numero": 46
+      }
+     ],
      "date_collecte": "2026-12-21T13:15:08Z",
      "fichier": "textes/arrete-1993-01-02-art1.ar.json"
     },
@@ -7540,15 +7558,42 @@
      "fichier": "textes/arrete-1993-01-02-art1.fr.json"
     }
    },
-   "doublons": [
-    {
-     "langue": "ar",
+   "doublons": []
+  },
+  {
+   "slug": "arrete-1993-01-02-art1-texte2",
+   "cle": "arrete:1993-01-02:art1:texte2",
+   "type": "arrete",
+   "numero": null,
+   "annee": 1993,
+   "date": "1993-01-02",
+   "code": null,
+   "theme": "textes_application",
+   "titres": {
+    "ar": "قائمة أصناف التأمين"
+   },
+   "versions": {
+    "ar": {
      "source_id": "ftusa_reglementation",
-     "url": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/#الحالات-و-الشروط-المتعلقة-بدفع-أقساط-التأمين-أو-معاليم-الإشتراك-بمقرات-المؤمن-له",
-     "version_annee": 1981,
-     "raison": "version_plus_ancienne"
+     "url": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/#قائمة-أصناف-التأمين",
+     "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 0,
+     "nb_articles": 2,
+     "nb_caracteres": 2836,
+     "version": {
+      "annee": 1993,
+      "date": "1993-01-02",
+      "base": "texte"
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-21T13:15:08Z",
+     "fichier": "textes/arrete-1993-01-02-art1-texte2.ar.json"
     }
-   ]
+   },
+   "doublons": []
   },
   {
    "slug": "arrete-1992-9-art1",
@@ -7810,59 +7855,29 @@
      "version_annee": 1992,
      "raison": "version_plus_ancienne"
     }
-   ]
-  },
-  {
-   "slug": "loi-1992-24-art1",
-   "cle": "loi:1992:24:art1",
-   "type": "loi",
-   "numero": 24,
-   "annee": 1992,
-   "date": "1992-03-09",
-   "code": null,
-   "theme": "circulaires",
-   "titres": {
-    "ar": "Circulaire du ministre des finances N°1/2018 du 31 janvier 2018 relatif au tarif d'assurance frontière."
-   },
-   "versions": {
-    "ar": {
-     "source_id": "cga_reglementation",
-     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/circulaire_du_ministre_des_finances_N__12018_du_31_janvier_2018.pdf",
-     "page": "https://www.cga.gov.tn/index.php?id=30&L=0",
-     "lisible": true,
-     "motif": null,
-     "ocr": true,
-     "pages": 3,
-     "nb_articles": 3,
-     "nb_caracteres": 1311,
-     "version": {
-      "annee": 2015,
-      "date": null,
-      "base": "modificatifs"
-     },
-     "modificatifs": [
-      {
-       "type": "loi",
-       "annee": 2005,
-       "numero": 86
-      },
-      {
-       "type": "decret",
-       "annee": 2015,
-       "numero": 880
-      }
-     ],
-     "date_collecte": "2026-12-18T07:54:33Z",
-     "fichier": "textes/loi-1992-24-art1.ar.json"
-    }
-   },
-   "doublons": [
+   ],
+   "comparaisons": [
     {
      "langue": "ar",
-     "source_id": "ftusa_reglementation",
-     "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Bonus-Malus-8-5-2019.pdf",
-     "version_annee": 1992,
-     "raison": "version_plus_ancienne"
+     "fichier": "textes/comparaisons/decret-1992-2259-art1.ar.json",
+     "ancienne": {
+      "source_id": "ftusa_reglementation",
+      "url": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-decrets/#لجنة-منح-البطاقة-المهنية",
+      "annee": 1992,
+      "lue_le": "2026-12-21T13:15:08Z",
+      "remplacee_le": null
+     },
+     "recente": {
+      "source_id": "cga_reglementation",
+      "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/comite_de_delivrance_des_permis-comite_de_delivrance_des_cartesprofessionnelles-1.pdf",
+      "annee": 2009,
+      "lue_le": "2026-12-18T07:54:02Z"
+     },
+     "nb_articles": 6,
+     "statuts": {
+      "identique": 4,
+      "modifie": 2
+     }
     }
    ]
   },
@@ -9439,6 +9454,157 @@
      "modificatifs": [],
      "date_collecte": "2026-12-08T07:54:09Z",
      "fichier": "textes/liste-des-pays-et-territoires-a-haut-risques-et-no-9c7949.fr.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "loi-1992-24-art1",
+   "cle": "loi:1992:24:art1",
+   "type": "autre",
+   "numero": null,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "circulaires",
+   "titres": {
+    "ar": "Circulaire du ministre des finances N°1/2018 du 31 janvier 2018 relatif au tarif d'assurance frontière."
+   },
+   "versions": {
+    "ar": {
+     "source_id": "cga_reglementation",
+     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/circulaire_du_ministre_des_finances_N__12018_du_31_janvier_2018.pdf",
+     "page": "https://www.cga.gov.tn/index.php?id=30&L=0",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
+     "pages": 3,
+     "nb_articles": 3,
+     "nb_caracteres": 1311,
+     "version": {
+      "annee": 2015,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 86
+      },
+      {
+       "type": "decret",
+       "annee": 2015,
+       "numero": 880
+      }
+     ],
+     "date_collecte": "2026-12-18T07:54:33Z",
+     "fichier": "textes/loi-1992-24-art1.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "loi-1992-24-art1-texte2",
+   "cle": "loi:1992:24:art1:texte2",
+   "type": "autre",
+   "numero": null,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "tarifs",
+   "titres": {
+    "ar": "مقرر يتعلق بضبط نظام \"التخفيض والترفيع\" في تعريفة تأمين المسؤولية المدنية لأصحاب العربات البرية ذات محرك"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "ftusa_reglementation",
+     "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Bonus-Malus-8-5-2019.pdf",
+     "page": "https://www.ftusanet.org/bonus-malus/",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
+     "pages": 5,
+     "nb_articles": 13,
+     "nb_caracteres": 4801,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-10T22:13:57Z",
+     "fichier": "textes/loi-1992-24-art1-texte2.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "loi-1996-112-art1",
+   "cle": "loi:1996:112:art1",
+   "type": "autre",
+   "numero": null,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "textes_application",
+   "titres": {
+    "ar": "قائمة وأشكال وثائق وجداول المساهمة الضرفية لنشاط مؤسسات التأمين وإعادة التأمين"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "ftusa_reglementation",
+     "url": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/#قائمة-وأشكال-وثائق-وجداول-المساهمة-الضرفية-لنشاط-مؤسسات-التأمين-وإعادة-التأمين",
+     "page": "https://www.ftusanet.org/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D9%8A/les-arretes/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 0,
+     "nb_articles": 3,
+     "nb_caracteres": 1855,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-21T13:15:08Z",
+     "fichier": "textes/loi-1996-112-art1.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "loi-1996-112-art1-texte2",
+   "cle": "loi:1996:112:art1:texte2",
+   "type": "autre",
+   "numero": null,
+   "annee": null,
+   "date": null,
+   "code": null,
+   "theme": "textes_application",
+   "titres": {
+    "ar": "المصادقة على معايير المحاسبة"
+   },
+   "versions": {
+    "ar": {
+     "source_id": "cga_reglementation",
+     "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.7.pdf",
+     "page": "https://www.cga.gov.tn/index.php?id=29&L=1",
+     "lisible": true,
+     "motif": null,
+     "ocr": true,
+     "pages": 1,
+     "nb_articles": 1,
+     "nb_caracteres": 1184,
+     "version": {
+      "annee": null,
+      "date": null,
+      "base": null
+     },
+     "modificatifs": [],
+     "date_collecte": "2026-12-14T22:31:55Z",
+     "fichier": "textes/loi-1996-112-art1-texte2.ar.json"
     }
    },
    "doublons": []
@@ -11887,5 +12053,5 @@
   }
  ],
  "codes_manquants": [],
- "nb_doublons": 20
+ "nb_doublons": 17
 }

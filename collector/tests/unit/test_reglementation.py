@@ -433,6 +433,39 @@ def test_dedup_keeps_most_recent_readable(store: Store, tmp_path: Path) -> None:
     assert data["nb_doublons"] == 1
 
 
+def test_distinct_texts_citing_the_same_law_are_split(store: Store, tmp_path: Path) -> None:
+    """DEMO-TEST : deux textes dont le corps cite la même loi ne sont pas des doublons l'un de l'autre."""
+    base = {"source_id": rg.SID_CGA, "page_url": "https://www.cga.gov.tn/p", "theme": "circulaires", "langue": "fr",
+            "date_source": None, "pages": 1, "motif": None, "lisible": True}
+    visa = {"t": "p", "x": "Loi n° 92-24 du 9 mars 1992"}
+    for k, corps in (("a", "Le tarif de l'assurance frontière des véhicules est révisé selon le tableau joint."),
+                     ("b", "Le système de réduction et de majoration s'applique à la prime de responsabilité.")):
+        store.reg_upsert(url=f"https://www.cga.gov.tn/{k}.pdf", titre=f"Document DEMO-TEST {k}", sha256=k,
+                         contenu={"blocs": [visa, {"t": "a", "num": "1", "x": corps}], "modificatifs": []}, **base)
+    docs = build_reglementation(store, tmp_path / "t")["documents"]
+    assert sorted(d["slug"] for d in docs) == ["loi-1992-24-art1", "loi-1992-24-art1-texte2"]
+    assert all(d["type"] == "autre" and d["annee"] is None and not d["doublons"] for d in docs)
+
+
+def test_replaced_document_is_archived_and_compared(store: Store, tmp_path: Path) -> None:
+    """DEMO-TEST : un document modifié à la même adresse garde sa version précédente, comparée à la nouvelle."""
+    def lire(sha: str, montant: str) -> None:
+        store.reg_upsert(url="https://www.cga.gov.tn/r.pdf", source_id=rg.SID_CGA, page_url="https://www.cga.gov.tn/p",
+                         theme="textes_application", langue="fr", titre="Décret n° 2002-1210 du 21 mai 2002",
+                         date_source=None, sha256=sha, pages=1, lisible=True, motif=None,
+                         contenu={"blocs": [{"t": "a", "num": "1", "x": f"L'amende est de {montant} dinars."},
+                                            {"t": "a", "num": "2", "x": "Le ministre est chargé de l'exécution."}],
+                                  "modificatifs": []})
+    lire("a", "1000")
+    assert "comparaisons" not in build_reglementation(store, tmp_path / "t")["documents"][0]
+    lire("b", "5000")
+    [doc] = build_reglementation(store, tmp_path / "t")["documents"]
+    [c] = doc["comparaisons"]
+    assert c["statuts"] == {"identique": 1, "modifie": 1} and c["ancienne"]["remplacee_le"]
+    arts = json.loads((tmp_path / "t" / "comparaisons" / Path(c["fichier"]).name).read_text("utf-8"))["articles"]
+    assert arts[0]["segments"] == [[0, "L'amende est de"], [-1, "1000"], [1, "5000"], [0, "dinars."]]
+
+
 def test_notes_communes_and_body_references_are_not_merged(store: Store, tmp_path: Path) -> None:
     """Deux notes communes qui commentent la même loi, et deux textes reprenant des articles différents d'une même
     loi de finances, restent distincts ; un lien mort ne l'emporte pas sur une copie lue (titres réels)."""

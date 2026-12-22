@@ -11,6 +11,29 @@ import { cn } from "@/lib/utils";
 import { segmentClass, useSlidingPill } from "./ui/sliding";
 import { ReadAloud } from "./speech";
 
+/** Amène un article en haut de la page. Les blocs hors écran ont une hauteur estimée (content-visibility) : elle change
+ * quand ils s'affichent, donc la position est corrigée jusqu'à ce qu'elle soit stable. Un geste du lecteur arrête tout. */
+function scrollToBlock(el: HTMLElement): () => void {
+  const gestures = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+  let frame = 0, still = 0, last = NaN;
+  const end = performance.now() + 1500;
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    gestures.forEach((g) => window.removeEventListener(g, stop));
+  };
+  const fix = () => {
+    el.scrollIntoView({ block: "start", behavior: "instant" });
+    const top = Math.round(el.getBoundingClientRect().top);
+    still = top === last ? still + 1 : 0;
+    last = top;
+    if (still < 10 && performance.now() < end) frame = requestAnimationFrame(fix);
+    else stop();
+  };
+  gestures.forEach((g) => window.addEventListener(g, stop, { passive: true }));
+  fix();
+  return stop;
+}
+
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 type Lang = "fr" | "ar";
 
@@ -111,7 +134,8 @@ export function TextReader({ locale, doc, machine = NO_MT }: { locale: Locale; d
   // Ancre de l'adresse (#art-12) une fois le texte chargé.
   useEffect(() => {
     if (!blocks.length || !window.location.hash) return;
-    document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView({ block: "start" });
+    const el = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    return el ? scrollToBlock(el) : undefined;
   }, [blocks]);
 
   const step = useCallback((delta: number) => {
@@ -138,7 +162,7 @@ export function TextReader({ locale, doc, machine = NO_MT }: { locale: Locale; d
   const jump = (anchor: string) => {
     const el = document.getElementById(anchor);
     if (!el) return;
-    el.scrollIntoView({ block: "start" });
+    scrollToBlock(el);
     window.history.replaceState(null, "", `#${anchor}`);
     el.focus({ preventScroll: true });
   };

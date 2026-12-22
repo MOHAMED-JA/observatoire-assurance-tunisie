@@ -339,6 +339,19 @@ CREATE TABLE IF NOT EXISTS reg_textes (
   date_verification TEXT NOT NULL        -- dernier passage où la source le listait
 );
 
+-- Versions remplacées : quand un document change à la même adresse, le texte précédent est archivé ici avant
+-- d'être remplacé dans reg_textes, pour pouvoir comparer les deux versions.
+CREATE TABLE IF NOT EXISTS reg_versions (
+  url TEXT NOT NULL,
+  sha256 TEXT NOT NULL,
+  titre TEXT NOT NULL,
+  date_source TEXT,
+  contenu BLOB NOT NULL,                 -- zlib(JSON), comme reg_textes.contenu
+  date_collecte TEXT NOT NULL,           -- dernière lecture de cette version
+  remplace_le TEXT NOT NULL,             -- passage où la version suivante a été lue
+  PRIMARY KEY (url, sha256)
+);
+
 -- Texte intégral des rapports annuels du secteur (CGA, FTUSA) : un rapport par ligne ; le texte page par page
 -- est publié dans web/public/rapports/<slug>.json, la synthèse (phrases du rapport, avec leur page) ici.
 CREATE TABLE IF NOT EXISTS rapports_texte (

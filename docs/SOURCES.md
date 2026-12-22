@@ -466,6 +466,21 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
 - Les PDF bruts ne sont pas stockés (≈ 90 Mo) : URL, empreinte SHA-256 et date de collecte suffisent à retrouver
   la source ; le texte extrait est conservé compressé dans `reg_textes`.
 
+### Comparaison de versions d'un texte (22/12/2026)
+
+- Page `/reglementation/comparer/`. Aucune nouvelle collecte : elle compare des copies déjà lues.
+  - Code des assurances, arabe et français : copies de la FTUSA (dernier texte intégré : 2005) et du CGA (2018 en arabe,
+    2019 en français), 222 articles.
+  - Décret n° 92-2259, arabe : version de 1992 et version de 2009.
+- Fichiers `web/public/textes/comparaisons/*.json`, produits par `oat.versions_textes` à l'export. Ponctuation, espaces
+  et mise en page sont ignorés.
+- **Prudence** : une différence peut venir d'une loi ou d'une faute de copie. « Écarts d'écriture » : une lettre ou un
+  accord. « Au-delà de l'ancienne copie » : le numéro suit le dernier article de l'ancienne copie, on ne sait pas si
+  l'article a été ajouté ou s'il manquait. « Sans verdict » : numéro illisible dans une des copies.
+- Le texte modificatif n'est affiché que si la version récente le nomme.
+- Correction associée : trois textes étaient confondus avec un autre parce qu'ils citent la même loi. Ils sont
+  maintenant listés à part (`…-texte2`).
+
 ### Code des assurances : l'essentiel (22/12/2026)
 
 - Page `/reglementation/code-essentiel/`, rédigée à la main à partir des deux versions du code publiées par le CGA
