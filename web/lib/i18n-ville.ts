@@ -1,0 +1,51 @@
+import type { SiteLocale } from "./format";
+
+const fr = {
+  title: "Ville 3D de l'assurance", intro: "Chaque compagnie est un immeuble : plus il est haut, plus ses primes émises sont élevées. Faites défiler les années de {a} à {b} et promenez-vous.",
+  canvas: "Ville en trois dimensions, exercice {y} : {n} immeubles, {t} de primes émises. Les mêmes chiffres sont dans le tableau sous la ville.",
+  load: "Construction de la ville…", failed: "Votre navigateur ne peut pas afficher la 3D. Les chiffres sont dans le tableau ci-dessous.",
+  play: "Faire grandir la ville", pause: "Pause", year: "Exercice", over: "Vue d'ensemble", walk: "Se promener", vr: "Casque de réalité virtuelle", vrExit: "Quitter la réalité virtuelle",
+  hintOver: "Glissez pour tourner, pincez ou utilisez la molette pour approcher. Touchez un immeuble pour voir ses chiffres.",
+  hintWalk: "Flèches du clavier ou boutons pour avancer, glissez pour regarder autour de vous.",
+  hintVr: "Dans le casque : manche gauche pour avancer, manche droit pour tourner.",
+  noVr: "Aucun casque détecté : le bouton apparaît avec un navigateur et un casque compatibles WebXR.",
+  fwd: "Avancer", back: "Reculer", left: "Tourner à gauche", right: "Tourner à droite",
+  primes: "Primes émises", part: "Part de marché", rang: "Rang", societe: "Compagnie", mdt: "MDT", sheet: "Voir la fiche", close: "Fermer",
+  scale: "La hauteur est proportionnelle aux primes émises, avec la même échelle pour toutes les années. L'emprise au sol, la place dans la ville et la couleur (celle du logo) ne portent aucune donnée.",
+  money: "Montants en dinars courants : une partie de la croissance vient de la hausse des prix.",
+  missing: "Exercices absents du rapport de la FTUSA, donc sans ville : {y}.", table: "Voir les chiffres", tableCaption: "Immeubles de la ville, exercice {y}", pick: "Aller à une compagnie", none: "Choisir…",
+  total: "{y} : {n} compagnies, {t} de primes émises",
+};
+const ar: typeof fr = {
+  title: "مدينة التأمين ثلاثية الأبعاد", intro: "كل شركة مبنى: كلما ارتفع زادت أقساطها الصادرة. مرّر السنوات من {a} إلى {b} وتجوّل في المدينة.",
+  canvas: "مدينة ثلاثية الأبعاد، سنة {y}: {n} مبنى، {t} من الأقساط الصادرة. الأرقام نفسها في الجدول أسفل المدينة.",
+  load: "جارٍ بناء المدينة…", failed: "لا يستطيع متصفحك عرض الأبعاد الثلاثة. الأرقام في الجدول أدناه.",
+  play: "نموّ المدينة", pause: "إيقاف مؤقت", year: "السنة", over: "نظرة عامة", walk: "التجوّل", vr: "خوذة الواقع الافتراضي", vrExit: "الخروج من الواقع الافتراضي",
+  hintOver: "اسحب للدوران، وقرّب بإصبعين أو بعجلة الفأرة. المس مبنى لعرض أرقامه.",
+  hintWalk: "أسهم لوحة المفاتيح أو الأزرار للتقدّم، واسحب للنظر من حولك.",
+  hintVr: "في الخوذة: العصا اليسرى للتقدّم واليمنى للدوران.",
+  noVr: "لم تُكتشف خوذة: يظهر الزر مع متصفح وخوذة متوافقين مع WebXR.",
+  fwd: "تقدّم", back: "تراجع", left: "الدوران يسارًا", right: "الدوران يمينًا",
+  primes: "الأقساط الصادرة", part: "حصة السوق", rang: "المرتبة", societe: "الشركة", mdt: "م.د", sheet: "عرض البطاقة", close: "إغلاق",
+  scale: "الارتفاع متناسب مع الأقساط الصادرة، بالمقياس نفسه لكل السنوات. أما مساحة الأرض والموقع في المدينة واللون (لون الشعار) فلا تحمل أي معطى.",
+  money: "المبالغ بالدينار الجاري: جزء من النمو ناتج عن ارتفاع الأسعار.",
+  missing: "سنوات غائبة عن تقرير الجامعة، لذلك بلا مدينة: {y}.", table: "عرض الأرقام", tableCaption: "مباني المدينة، سنة {y}", pick: "الذهاب إلى شركة", none: "اختر…",
+  total: "{y}: {n} شركة، {t} من الأقساط الصادرة",
+};
+const en: typeof fr = {
+  title: "3D insurance city", intro: "Each company is a building: the taller it is, the higher its written premiums. Move through the years from {a} to {b} and walk around.",
+  canvas: "Three-dimensional city, {y}: {n} buildings, {t} of written premiums. The same figures are in the table below the city.",
+  load: "Building the city…", failed: "Your browser cannot display 3D. The figures are in the table below.",
+  play: "Grow the city", pause: "Pause", year: "Year", over: "Overview", walk: "Walk around", vr: "Virtual reality headset", vrExit: "Leave virtual reality",
+  hintOver: "Drag to rotate, pinch or use the wheel to zoom. Tap a building to see its figures.",
+  hintWalk: "Arrow keys or buttons to move, drag to look around.",
+  hintVr: "In the headset: left stick to move, right stick to turn.",
+  noVr: "No headset detected: the button appears with a WebXR-compatible browser and headset.",
+  fwd: "Forward", back: "Backward", left: "Turn left", right: "Turn right",
+  primes: "Written premiums", part: "Market share", rang: "Rank", societe: "Company", mdt: "TND m", sheet: "Company page", close: "Close",
+  scale: "Height is proportional to written premiums, on the same scale for every year. Footprint, place in the city and colour (from the logo) carry no data.",
+  money: "Amounts in current dinars: part of the growth comes from rising prices.",
+  missing: "Years missing from the FTUSA report, hence no city: {y}.", table: "Show the figures", tableCaption: "Buildings of the city, {y}", pick: "Go to a company", none: "Choose…",
+  total: "{y}: {n} companies, {t} of written premiums",
+};
+export const getCityDict = (l: SiteLocale) => ({ fr, ar, en })[l];
