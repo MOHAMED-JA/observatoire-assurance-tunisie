@@ -1,12 +1,12 @@
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { Locale } from "@/lib/format";
+import type { SiteLocale } from "@/lib/format";
 import { fieldSource, type FtusaBranch, type Num } from "@/lib/ftusa-branch";
 import { getDict } from "@/lib/i18n";
 import { pageUrl } from "@/lib/intermediaries";
 
 /** Chiffres révisés d'une édition à l'autre des rapports de la FTUSA : première publication et valeur retenue, avec leurs pages. */
 export function RevisionsCard<F extends string>({ locale, data, t, fields, format, testId }: {
-  locale: Locale; data: FtusaBranch<F>; t: { title: string; sub: string; field: string; first: string; kept: string };
+  locale: SiteLocale; data: FtusaBranch<F>; t: { title: string; sub: string; field: string; first: string; kept: string };
   fields: Record<F, string>; format: (f: F, v: Num) => string; testId: string;
 }) {
   const rows = data.annees.flatMap((a) => a.revisions.map((r) => ({ ...r, annee: a.annee, kept: a.valeurs[r.champ], source: fieldSource(data, a.annee, r.champ) })));

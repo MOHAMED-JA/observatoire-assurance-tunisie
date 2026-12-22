@@ -159,6 +159,26 @@ test("bascule en arabe : sens de lecture de droite à gauche", async ({ page }) 
   await axe(page);
 });
 
+for (const u of ["", "compagnies/", "compagnies/1/", "analyse/", "comparateur/", "auto/", "vie/", "sante/", "methodologie/"]) {
+  test(`version anglaise /en/${u} : aucun texte resté en français`, async ({ page }) => {
+    await page.goto(`/en/${u}`);
+    // les titres officiels, dans leur langue, portent leur attribut lang
+    const left = await page.evaluate(() => {
+      const out: string[] = [];
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) {
+        const e = w.currentNode.parentElement!;
+        const s = w.currentNode.textContent ?? "";
+        if (e.closest("script,style,svg") || e.closest("[lang]")?.getAttribute("lang") !== "en") continue;
+        if (/\b(le|les|des|une|avec|société|année|exercice|compagnie|voir|MDT)\b| :|\d,\d(?!\d)/i.test(s)) out.push(s);
+      }
+      return out;
+    });
+    expect(left).toEqual([]);
+    await axe(page);
+  });
+}
+
 test("version anglaise : pages traduites, liens vers le français signalés, retour à l'accueil ailleurs", async ({ page }) => {
   await page.goto("/fr/marche/");
   await page.getByTestId("lang-switch").click();
@@ -167,23 +187,6 @@ test("version anglaise : pages traduites, liens vers le français signalés, ret
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Insurance market");
   await axe(page);
-  for (const u of ["", "compagnies/", "compagnies/1/", "analyse/"]) {
-    await page.goto(`/en/${u}`);
-    // aucun texte de l'interface resté en français (les titres officiels, dans leur langue, portent leur attribut lang)
-    const left = await page.evaluate(() => {
-      const out: string[] = [];
-      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      while (w.nextNode()) {
-        const e = w.currentNode.parentElement!;
-        const s = w.currentNode.textContent ?? "";
-        if (e.closest("script,style,svg") || e.closest("[lang]")?.getAttribute("lang") !== "en") continue;
-        if (/\b(le|les|des|une|avec|société|année|exercice|compagnie|voir)\b| :|\d,\d(?!\d)/i.test(s)) out.push(s);
-      }
-      return out;
-    });
-    expect(left, u).toEqual([]);
-    await axe(page);
-  }
   // page non traduite : l'entrée « English » mène à l'accueil en anglais et le dit
   await page.goto("/fr/agents/");
   await page.getByTestId("lang-switch").click();

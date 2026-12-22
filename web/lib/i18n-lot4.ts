@@ -217,6 +217,8 @@ const en: SiteLot4 = {
       companies: "This is the list of insurance companies. Click a name to see its figures: money received from customers, profit and published documents.",
       company: "This page shows the figures of a single company. They come from its financial statements published by the CMF (the financial market regulator). The “Source” link opens the original document.",
       analysis: "This page explains the financial health of companies with “ratios”: a ratio compares two figures, for example the profit and the money invested. Each ratio has an explanation and its formula.",
+      compare: "Choose several companies to see their figures side by side. The same indicator is shown for all of them, for the same year.",
+      health: "Health insurance refunds part of medical costs, on top of the public scheme (CNAM). It is mostly taken out by employers for their staff. The “loss ratio” compares what the company pays for care with what it receives in premiums: above 100%, it pays more than it receives.",
     },
   },
 };

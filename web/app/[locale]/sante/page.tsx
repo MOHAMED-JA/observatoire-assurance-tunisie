@@ -9,17 +9,17 @@ import { SourceNote } from "@/components/source-note";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { branchCga, branchLong, branchRatios, branchShares } from "@/lib/branch-page";
 import { getBenchmark, getMarket } from "@/lib/data";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { fmtNumber, unitM, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { fill } from "@/lib/i18n-plus";
 import { getSanteDict } from "@/lib/i18n-sante";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   return sectionMeta(locale, "health", getSanteDict(locale).title);
 }
 
-export default async function SantePage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function SantePage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const d = getDict(locale);
   const t = getSanteDict(locale);
@@ -46,7 +46,7 @@ export default async function SantePage({ params }: { params: Promise<{ locale: 
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <KpiTile locale={locale} testId="sante-kpi-primes" label={fill(t.kpi.primes, { y: lastYear ?? "" })} value={lastPrimes} digits={1} unit="MDT"
+        <KpiTile locale={locale} testId="sante-kpi-primes" label={fill(t.kpi.primes, { y: lastYear ?? "" })} value={lastPrimes} digits={1} unit={unitM(locale)}
           hint={t.kpi.primesSub} sourceId="ftusa_secteur" url={ftusaUrl} />
         <KpiTile locale={locale} testId="sante-kpi-part" label={t.kpi.part} value={long && li >= 0 ? long.part[li] ?? null : null} digits={1} unit="%"
           hint={fill(t.kpi.partSub, { y: lastYear ?? "" })} sourceId="ftusa_secteur" url={ftusaUrl} calculated />
@@ -60,7 +60,7 @@ export default async function SantePage({ params }: { params: Promise<{ locale: 
         <Card data-testid="sante-long">
           <CardHeader><div><CardTitle>{fill(t.long.title, { from: long.years[0]! })}</CardTitle><CardDescription>{t.long.sub}</CardDescription></div></CardHeader>
           <div className="grid gap-4 lg:grid-cols-2">
-            <Chart kind="bar" locale={locale} categories={long.years.map(String)} unit="MDT" digits={1} ariaLabel={t.long.primes}
+            <Chart kind="bar" locale={locale} categories={long.years.map(String)} unit={unitM(locale)} digits={1} ariaLabel={t.long.primes}
               series={[{ name: t.long.primes, data: long.primes, slot: 0 }]} />
             <Chart kind="line" locale={locale} categories={long.years.map(String)} unit="%" digits={1} ariaLabel={t.long.part}
               series={[{ name: t.long.part, data: long.part, slot: 1 }]} />

@@ -5,11 +5,12 @@ import { Prose } from "@/components/prose";
 import { Card } from "@/components/ui/card";
 import { TBody, TD, TH, THead, TR, Table } from "@/components/ui/table";
 import { getActivity, getAnalysis, getMarket, getRates } from "@/lib/data";
-import type { Locale } from "@/lib/format";
+import { indicatorDefinition, posteDefinition, posteLabel, rateLabel, ratioLabel } from "@/lib/data-labels";
+import { fmtTarget, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { CMF_BASES, MARKET_BASES } from "@/lib/series";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   return sectionMeta(locale, "method", getDict(locale).method.title);
 }
@@ -127,29 +128,89 @@ function Ar() {
   );
 }
 
-export default async function MethodPage({ params }: { params: Promise<{ locale: Locale }> }) {
+function En() {
+  return (
+    <Prose>
+      <h2>Sources and frequency</h2>
+      <ul>
+        <li><strong>BCT</strong> (Central Bank of Tunisia): key interest rate, money market rate, TMM, exchange rates — read every day.</li>
+        <li><strong>INS</strong> (National Institute of Statistics): consumer price index — monthly.</li>
+        <li><strong>CMF</strong> (Financial Market Council): quarterly activity indicators published by insurance companies that raise funds from the public — read in the official PDFs.</li>
+        <li><strong>CGA</strong> (General Insurance Committee): annual market statistics and premiums by company.</li>
+        <li><strong>FTUSA</strong>: annual market reports (publications watch; used for cross-checking).</li>
+        <li><strong>CMF, financial statements</strong>: annual balance sheets and income statements (Tunisian standard NCT 26) filed by companies that raise funds from the public — basis of the financial analysis.</li>
+        <li><strong>Tunis Stock Exchange</strong> (tunis-stockexchange.com): pages of the listed companies (ISIN, market, key figures, EPS, P/E, P/B, dividend yield). Live prices are not shown.</li>
+      </ul>
+      <p>Data is collected twice a day, at 06:00 and 18:30 (Tunis time). Every document read is archived (or its SHA-256 fingerprint if it is large) so that the extraction can be replayed.</p>
+
+      <h2>Units and periods</h2>
+      <ul>
+        <li>Amounts are shown in <strong>million dinars (m TND)</strong>. CMF indicators are published in dinars or in thousand dinars: the unit is read in the document; a document that states no unit is set aside, the unit is never guessed.</li>
+        <li><code>Q3 2026</code>: the quarter alone; <code>Q1–Q3 2026</code>: from 1 January to 30 September 2026; <code>2025</code>: the full financial year.</li>
+        <li>CMF premiums (written, gross) and CGA premiums (net) do not measure the same thing: they are not added together.</li>
+      </ul>
+
+      <h2>Quality checks</h2>
+      <ul>
+        <li>Plausible bounds and maximum changes for each rate; agreement between two pages of the same source.</li>
+        <li>Sum of the lines of business = published total, for each indicator and each period (CMF and CGA). If they differ, the section concerned is put in <strong>quarantine</strong> and is not published.</li>
+        <li>If the structure of a page or a PDF changes, nothing is published for that document and an alert is raised.</li>
+        <li>Revisions: when a company corrects a figure in a later publication, the new value replaces the old one, which is kept in the history. An older publication never replaces a more recent value.</li>
+      </ul>
+
+      <h2>Indicators calculated by the observatory</h2>
+      <ul>
+        <li><strong>Market share</strong> = net premiums of the company ÷ sum of the net premiums of direct insurance companies (CGA, reinsurance excluded).</li>
+        <li><strong>Herfindahl-Hirschman index (HHI)</strong> = sum of the squared market shares expressed in %. From 0 (fragmented market) to 10,000 (monopoly); below 1,500, a market is generally considered to have low concentration.</li>
+        <li><strong>Claims paid / premiums</strong> = claims paid ÷ net premiums of the same year, by line of business. For guidance only, and different from an accounting loss ratio (the payments of a year also relate to earlier claims).</li>
+        <li><strong>Change</strong> = (value − previous value) ÷ previous value.</li>
+      </ul>
+
+      <h2>Financial analysis (NCT 26 financial statements)</h2>
+      <p>The ratios follow the course on financial analysis of insurance companies of the CTFA programme (sessions 1 to 8). Items are read by their code in the balance sheet and income statements (AC, CP, PA, PRNV, CHNV, PRV, CHV, PRNT, CHNT); the table below gives the composition of each item and each ratio. Balances are gross of reinsurance, life and non-life combined, as in the example of the course; the technical result is net of reinsurance.</p>
+      <ul>
+        <li>Every document is checked: total assets = total equity and liabilities, equity before result = sum of items CP1 to CP5, net result in the balance sheet = result in the income statement, technical result in the income statement = sum of the technical statements. If they differ, the document is put in quarantine and is not published.</li>
+        <li>Statements that are scanned (images), written in Arabic or in a non-standard format are not read: their ratios stay “not available”.</li>
+        <li>Aggregates of the sector and of listed companies: sum of the numerators ÷ sum of the denominators, over the companies read (stated for each value), published from three companies upwards. The reinsurer is excluded from the sector.</li>
+        <li>The solvency margin and the coverage of technical provisions are public approximations: their regulatory versions are calculated by the CGA from unpublished items.</li>
+      </ul>
+
+      <h2>Known limits</h2>
+      <ul>
+        <li>Only companies that raise funds from the public publish quarterly indicators with the CMF (8 companies since 2021).</li>
+        <li>Eight CMF publications state no unit: they are set aside.</li>
+        <li>CGA, premiums by company: the published 2025 “direct insurance” total (3,819.6 m TND) does not match the sum of the companies (4,242.6 m TND, equal to the market total published elsewhere by the CGA). The incorrect total is not used.</li>
+      </ul>
+
+      <h2>Translation</h2>
+      <p>The English pages are translated by the observatory, for information. Official publications, laws and report titles stay in their original language.</p>
+    </Prose>
+  );
+}
+
+export default async function MethodPage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const d = getDict(locale);
   const activity = getActivity();
   const market = getMarket();
   const rates = getRates();
   const analysis = getAnalysis();
-  const defs: { label: string; unit: string; def: string }[] = [
+  const defs: { label: string; unit: string; def: { text: string; lang: "fr" | "en" } }[] = [
     ...MARKET_BASES.map((b) => market.series[`${b}.total`]).filter((x) => x !== undefined)
-      .map((m) => ({ label: d.bases[m.code.split(".")[0]!] ?? m.code, unit: d.unitMDT, def: m.definition })),
+      .map((m) => ({ label: d.bases[m.code.split(".")[0]!] ?? m.code, unit: d.unitMDT, def: indicatorDefinition(m.code.split(".")[0]!, m.definition, locale) })),
     ...CMF_BASES.map((b) => activity.indicateurs[`${b}.total`]).filter((x) => x !== undefined)
-      .map((m) => ({ label: d.bases[m.code.split(".")[0]!] ?? m.code, unit: m.unite === "nombre" ? d.unitCount : d.unitMDT, def: m.definition })),
-    ...Object.values(rates).map((r) => ({ label: locale === "ar" ? r.libelle_ar : r.libelle_fr, unit: r.unite === "TND" ? d.unitTND : r.unite, def: r.definition })),
+      .map((m) => ({ label: d.bases[m.code.split(".")[0]!] ?? m.code, unit: m.unite === "nombre" ? d.unitCount : d.unitMDT, def: indicatorDefinition(m.code.split(".")[0]!, m.definition, locale) })),
+    ...Object.entries(rates).map(([code, r]) => ({ label: rateLabel(code, r, locale), unit: r.unite === "TND" ? d.unitTND : r.unite, def: indicatorDefinition(code, r.definition, locale) })),
   ];
   return (
     <>
       <PageTitle locale={locale} title={d.method.title} />
-      {locale === "ar" ? <Ar /> : <Fr />}
+      {locale === "ar" ? <Ar /> : locale === "en" ? <En /> : <Fr />}
       <Card className="mt-8">
         <h2 className="mb-3 text-lg font-semibold">{d.method.defsTitle}</h2>
         <Table>
           <THead><TR><TH scope="col">{d.indicator}</TH><TH scope="col">{d.method.unit}</TH><TH scope="col">{d.method.definition}</TH></TR></THead>
-          <TBody>{defs.map((x) => <TR key={x.label}><TD className="font-medium">{x.label}</TD><TD>{x.unit}</TD><TD lang="fr" className="text-ink-2">{x.def}</TD></TR>)}</TBody>
+          <TBody>{defs.map((x) => <TR key={x.label}><TD className="font-medium">{x.label}</TD><TD>{x.unit}</TD><TD lang={x.def.lang} className="text-ink-2">{x.def.text}</TD></TR>)}</TBody>
         </Table>
       </Card>
       <Card className="mt-8" data-testid="method-analysis">
@@ -159,11 +220,11 @@ export default async function MethodPage({ params }: { params: Promise<{ locale:
           <TBody>
             {analysis.ratios.map((r) => (
               <TR key={r.code}>
-                <TD className="font-medium">{locale === "ar" ? r.ar : r.fr}</TD>
+                <TD className="font-medium">{ratioLabel(r, locale)}</TD>
                 <TD lang="fr" className="tabular text-ink-2">
                   {`(${r.numerateur.join(" + ")}${r.moins.length ? ` − ${r.moins.join(" − ")}` : ""}) ÷ ${r.coef !== "1" ? `${r.coef} × ` : ""}${r.denominateur.join(" + ")}`}
                 </TD>
-                <TD className="tabular">{r.cible ?? "—"}</TD>
+                <TD className="tabular">{fmtTarget(r.cible, locale) ?? "—"}</TD>
               </TR>
             ))}
           </TBody>
@@ -171,9 +232,10 @@ export default async function MethodPage({ params }: { params: Promise<{ locale:
         <Table className="mt-6">
           <THead><TR><TH scope="col">{d.analysis.poste}</TH><TH scope="col">{d.analysis.definitionCol}</TH></TR></THead>
           <TBody>
-            {Object.entries(analysis.postes).map(([k, p]) => (
-              <TR key={k}><TD className="font-medium">{k} · {locale === "ar" ? p.ar : p.fr}</TD><TD lang="fr" className="text-ink-2">{p.definition}</TD></TR>
-            ))}
+            {Object.entries(analysis.postes).map(([k, p]) => {
+              const def = posteDefinition(k, p.definition, locale);
+              return <TR key={k}><TD className="font-medium">{k} · {posteLabel(k, p, locale)}</TD><TD lang={def.lang} className="text-ink-2">{def.text}</TD></TR>;
+            })}
           </TBody>
         </Table>
       </Card>

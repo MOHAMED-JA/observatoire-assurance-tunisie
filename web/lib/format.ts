@@ -11,6 +11,9 @@ const intlLocale = (l: SiteLocale) => (l === "ar" ? "ar-TN-u-nu-latn" : l === "e
 export const pctSign = (l: SiteLocale) => (l === "en" ? "%" : " %");
 export const colon = (l: SiteLocale) => (l === "fr" ? " :" : ":");
 export const withUnit = (v: string, unit: string | undefined, l: SiteLocale) => (!unit ? v : unit === "%" ? `${v}${pctSign(l)}` : `${v} ${unit}`);
+/** Unités des montants publiés par la FTUSA, la CGA et le CMF : le sigle français reste sur les pages françaises et arabes. */
+export const unitM = (l: SiteLocale) => (l === "en" ? "m TND" : "MDT");
+export const unitD = (l: SiteLocale) => (l === "en" ? "TND" : "DT");
 /** Objectif publié (« > 9 % ») écrit dans la langue de la page. */
 export const fmtTarget = (cible: string | null | undefined, l: SiteLocale) => (cible && l === "en" ? cible.replace(" %", "%").replace(",", ".") : cible ?? null);
 

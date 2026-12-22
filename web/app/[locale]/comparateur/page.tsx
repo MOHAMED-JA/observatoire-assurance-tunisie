@@ -3,16 +3,16 @@ import { sectionMeta } from "@/lib/seo";
 import { Comparator, type CompareData } from "@/components/comparator";
 import { PageTitle } from "@/components/page-title";
 import { getActivity, getCompanies, getMarket } from "@/lib/data";
-import { toNumber, type Locale } from "@/lib/format";
+import { toNumber, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { CMF_BASES } from "@/lib/series";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   return sectionMeta(locale, "compare", getDict(locale).compare.title);
 }
 
-export default async function ComparePage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function ComparePage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const d = getDict(locale);
   const activity = getActivity();

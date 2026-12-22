@@ -12,7 +12,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { branchCga, branchLong, branchRatios, branchShares } from "@/lib/branch-page";
 import { growthPct } from "@/lib/branches";
 import { getBenchmark, getMarket } from "@/lib/data";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { fmtNumber, unitM, type SiteLocale } from "@/lib/format";
 import { fieldSource, type Num } from "@/lib/ftusa-branch";
 import { getDict } from "@/lib/i18n";
 import { fill } from "@/lib/i18n-plus";
@@ -20,14 +20,14 @@ import { getVieDict } from "@/lib/i18n-vie";
 import { lifeRows, type LifeField } from "@/lib/life-branch";
 import { sectionMeta } from "@/lib/seo";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   return sectionMeta(locale, "life", getVieDict(locale).title);
 }
 
 const FIELDS: LifeField[] = ["primes_emises", "prestations_payees", "variation_provision", "provision_mathematique", "frais_gestion", "solde_financier", "resultat_technique"];
 
-export default async function ViePage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function ViePage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const d = getDict(locale);
   const t = getVieDict(locale);
@@ -70,28 +70,28 @@ export default async function ViePage({ params }: { params: Promise<{ locale: Lo
       <PageTitle locale={locale} title={t.title} intro={fill(t.intro, { from })} />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <KpiTile locale={locale} testId="vie-kpi-primes" label={fill(t.kpi.primes, { y })} value={last.v.primes_emises} digits={1} unit="MDT"
+        <KpiTile locale={locale} testId="vie-kpi-primes" label={fill(t.kpi.primes, { y })} value={last.v.primes_emises} digits={1} unit={unitM(locale)}
           hint={fill(t.kpi.primesSub, { g: growth("primes_emises") })} sourceId={vie.source_id} url={url("primes_emises")} />
         <KpiTile locale={locale} testId="vie-kpi-part" label={fill(t.kpi.part, { y: lastYear ?? "" })} value={long?.part.at(-1) ?? null} digits={1} unit="%"
           hint={t.kpi.partSub} sourceId="ftusa_secteur" url={shares?.url} calculated />
-        <KpiTile locale={locale} testId="vie-kpi-pm" label={fill(t.kpi.pm, { y })} value={last.v.provision_mathematique} digits={1} unit="MDT"
+        <KpiTile locale={locale} testId="vie-kpi-pm" label={fill(t.kpi.pm, { y })} value={last.v.provision_mathematique} digits={1} unit={unitM(locale)}
           hint={fill(t.kpi.pmSub, { g: growth("provision_mathematique") })} sourceId={vie.source_id} url={url("provision_mathematique")} />
-        <KpiTile locale={locale} testId="vie-kpi-paid" label={fill(t.kpi.paid, { y })} value={last.v.prestations_payees} digits={1} unit="MDT"
+        <KpiTile locale={locale} testId="vie-kpi-paid" label={fill(t.kpi.paid, { y })} value={last.v.prestations_payees} digits={1} unit={unitM(locale)}
           hint={t.kpi.paidSub} sourceId={vie.source_id} url={url("prestations_payees")} />
         <KpiTile locale={locale} testId="vie-kpi-frais" label={fill(t.kpi.frais, { y })} value={last.frais} digits={1} unit="%"
           hint={t.kpi.fraisSub} sourceId={vie.source_id} url={url("frais_gestion")} calculated />
-        <KpiTile locale={locale} testId="vie-kpi-result" label={fill(t.kpi.result, { y })} value={last.v.resultat_technique} digits={1} unit="MDT"
+        <KpiTile locale={locale} testId="vie-kpi-result" label={fill(t.kpi.result, { y })} value={last.v.resultat_technique} digits={1} unit={unitM(locale)}
           hint={fill(t.kpi.resultSub, { p: n(last.resultat) })} sourceId={vie.source_id} url={url("resultat_technique")} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {block("flows", t.flows, { kind: "line", unit: "MDT", series: [{ name: t.flows.primes, data: col("primes_emises"), slot: 0 }, { name: t.flows.paid, data: col("prestations_payees"), slot: 1 }] },
+        {block("flows", t.flows, { kind: "line", unit: unitM(locale), series: [{ name: t.flows.primes, data: col("primes_emises"), slot: 0 }, { name: t.flows.paid, data: col("prestations_payees"), slot: 1 }] },
           <><p className="mt-3 max-w-[90ch] text-xs text-ink-2">{t.flows.note}</p>{note("primes_emises")}</>)}
-        {block("pm", t.pm, { kind: "bar", unit: "MDT", series: [{ name: t.pm.name, data: col("provision_mathematique"), slot: 3 }] }, note("provision_mathematique"))}
+        {block("pm", t.pm, { kind: "bar", unit: unitM(locale), series: [{ name: t.pm.name, data: col("provision_mathematique"), slot: 3 }] }, note("provision_mathematique"))}
         {long && block("part", t.part, { kind: "line", unit: "%", categories: long.years.map(String), series: [{ name: t.part.name, data: long.part, slot: 1 }] },
           <SourceNote locale={locale} sourceId="ftusa_secteur" url={shares?.url} page={shares?.page} calculated />)}
         {block("frais", t.frais, { kind: "line", unit: "%", series: [{ name: t.frais.name, data: rows.map((r) => r.frais), slot: 1 }] }, note("frais_gestion", true))}
-        {block("result", t.result, { kind: "bar", unit: "MDT", series: [{ name: t.result.result, data: col("resultat_technique"), slot: 0 }, { name: t.result.fin, data: col("solde_financier"), slot: 2 }] }, note("resultat_technique"))}
+        {block("result", t.result, { kind: "bar", unit: unitM(locale), series: [{ name: t.result.result, data: col("resultat_technique"), slot: 0 }, { name: t.result.fin, data: col("solde_financier"), slot: 2 }] }, note("resultat_technique"))}
         {block("rate", t.rate, { kind: "bar", unit: "%", series: [{ name: t.rate.name, data: rows.map((r) => r.resultat), slot: 0 }] }, note("resultat_technique", true))}
       </div>
 

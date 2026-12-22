@@ -946,7 +946,7 @@ const ar: Dict = {
 };
 
 /** Sections propres aux pages qui n'existent qu'en français et en arabe. */
-type FrArOnly = "agents" | "regulation" | "rates" | "news" | "method" | "sourcesPage" | "legal" | "notFound" | "freshness" | "compare" | "stock";
+type FrArOnly = "agents" | "regulation" | "rates" | "news" | "sourcesPage" | "legal" | "notFound" | "freshness" | "stock";
 /** Textes disponibles dans toutes les langues d'affichage, anglais compris. */
 export type SiteDict = Omit<Dict, FrArOnly>;
 

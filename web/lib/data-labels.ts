@@ -135,3 +135,31 @@ export function concentrationMethod(methode: string, locale: SiteLocale): { text
     ? { lang: "en", text: "Shares calculated on the sum of the net premiums of direct insurance companies published by the CGA (reinsurance excluded); HHI = sum of the squared shares in %. Derived indicator, calculated by the observatory." }
     : { lang: "fr", text: methode };
 }
+
+/** Définitions des indicateurs (marché CGA, activité CMF, taux), rédigées en français par le collecteur. */
+export const DEFINITION_EN: Record<string, string> = {
+  primes_nettes_marche: "Premium income of the Tunisian insurance market, by line of business (CGA).",
+  indemnisations_marche: "Claims paid by the whole market, by line of business (CGA).",
+  charges_techniques_marche: "Technical expenses of the whole market, by line of business (CGA).",
+  primes_emises: "Written premiums net of cancellations and refunds, published by the company (CMF).",
+  primes_acquises: "Written premiums adjusted for the change in unearned premiums (CMF).",
+  primes_cedees: "Share of premiums ceded to reinsurers (or retroceded, for a reinsurer) (CMF).",
+  commissions: "Commissions paid to intermediaries (CMF).",
+  sinistres_regles: "Amounts paid to policyholders and victims over the period (CMF).",
+  charges_sinistres: "Claims reported or paid, including the change in provisions, depending on the company (CMF).",
+  nb_sinistres_declares: "Number of claim files opened over the period (CMF).",
+  produits_placements: "Income from financial and property investments (CMF).",
+  TAUX_DIRECTEUR: "Rate at which the BCT refinances banks (tenders).",
+  TM_JOUR: "Weighted average rate of the day's interbank transactions, published by the BCT.",
+  TMM: "Monthly average of money market rates; benchmark for variable-rate loans.",
+  FX_EUR: "Number of dinars for 1 euro, average rate on the interbank market (BCT).",
+  FX_USD: "Number of dinars for 1 US dollar, average rate on the interbank market (BCT).",
+  IPC_GLISSEMENT: "Change in the consumer price index over 12 months (INS, base 2015).",
+  IPC_MENSUEL: "Change in the consumer price index compared with the previous month (INS).",
+};
+
+/** Définition d'un indicateur : en français, traduite seulement sur les pages anglaises. */
+export function indicatorDefinition(code: string, definition: string, locale: SiteLocale): { text: string; lang: "fr" | "en" } {
+  const en = locale === "en" ? DEFINITION_EN[code] : undefined;
+  return en ? { text: en, lang: "en" } : { text: definition, lang: "fr" };
+}

@@ -11,14 +11,14 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { autoRows, type AutoField } from "@/lib/auto-branch";
 import { branchCga, branchLong, branchRatios, branchShares } from "@/lib/branch-page";
 import { getBenchmark, getMarket } from "@/lib/data";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { fmtNumber, unitD, unitM, type SiteLocale } from "@/lib/format";
 import { fieldSource } from "@/lib/ftusa-branch";
 import { getAutoDict } from "@/lib/i18n-auto";
 import { getDict } from "@/lib/i18n";
 import { fill } from "@/lib/i18n-plus";
 import { sectionMeta } from "@/lib/seo";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   return sectionMeta(locale, "motor", getAutoDict(locale).title);
 }
@@ -27,7 +27,7 @@ const FIELDS: AutoField[] = ["primes_emises", "primes_acquises", "sinistres_paye
   "frais_gestion", "resultat_technique", "parc", "accidents", "tues", "blesses"];
 const COUNTS = new Set<AutoField>(["parc", "accidents", "tues", "blesses"]);
 
-export default async function AutoPage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function AutoPage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const d = getDict(locale);
   const t = getAutoDict(locale);
@@ -61,24 +61,24 @@ export default async function AutoPage({ params }: { params: Promise<{ locale: L
       <PageTitle locale={locale} title={t.title} intro={fill(t.intro, { from })} />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <KpiTile locale={locale} testId="auto-kpi-primes" label={fill(t.kpi.primes, { y })} value={last.v.primes_emises} digits={1} unit="MDT"
+        <KpiTile locale={locale} testId="auto-kpi-primes" label={fill(t.kpi.primes, { y })} value={last.v.primes_emises} digits={1} unit={unitM(locale)}
           hint={growth === null ? undefined : fill(t.kpi.primesSub, { g: `${growth >= 0 ? "+" : ""}${n(growth)}` })} sourceId={auto.source_id} url={url("primes_emises")} />
         <KpiTile locale={locale} testId="auto-kpi-part" label={fill(t.kpi.part, { y: lastYear ?? "" })} value={long?.part.at(-1) ?? null} digits={1} unit="%"
           hint={t.kpi.partSub} sourceId="ftusa_secteur" url={shares?.url} calculated />
-        <KpiTile locale={locale} testId="auto-kpi-prime" label={fill(t.kpi.prime, { y })} value={last.primeMoyenne} digits={0} unit="DT"
+        <KpiTile locale={locale} testId="auto-kpi-prime" label={fill(t.kpi.prime, { y })} value={last.primeMoyenne} digits={0} unit={unitD(locale)}
           hint={t.kpi.primeSub} sourceId={auto.source_id} url={url("parc")} calculated />
         <KpiTile locale={locale} testId="auto-kpi-sp" label={fill(t.kpi.sp, { y })} value={last.sp} digits={1} unit="%"
           hint={t.kpi.spSub} sourceId={auto.source_id} url={url("charges_sinistres")} calculated />
         <KpiTile locale={locale} testId="auto-kpi-combine" label={fill(t.kpi.combine, { y })} value={last.combine} digits={1} unit="%"
           hint={t.kpi.combineSub} sourceId={auto.source_id} url={url("frais_gestion")} calculated />
-        <KpiTile locale={locale} testId="auto-kpi-result" label={fill(t.kpi.result, { y })} value={last.v.resultat_technique} digits={1} unit="MDT"
+        <KpiTile locale={locale} testId="auto-kpi-result" label={fill(t.kpi.result, { y })} value={last.v.resultat_technique} digits={1} unit={unitM(locale)}
           hint={t.kpi.resultSub} sourceId={auto.source_id} url={url("resultat_technique")} />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card data-testid="auto-premiums">
           <CardHeader><div><CardTitle>{fill(t.premiums.title, { from })}</CardTitle><CardDescription>{t.premiums.sub}</CardDescription></div></CardHeader>
-          <Chart kind="line" locale={locale} categories={years} unit="MDT" digits={1} ariaLabel={fill(t.premiums.title, { from })}
+          <Chart kind="line" locale={locale} categories={years} unit={unitM(locale)} digits={1} ariaLabel={fill(t.premiums.title, { from })}
             series={[{ name: t.premiums.earned, data: col("primes_acquises"), slot: 0 }, { name: t.premiums.claims, data: col("charges_sinistres"), slot: 1 }]} />
           {note("primes_acquises")}
         </Card>
@@ -91,7 +91,7 @@ export default async function AutoPage({ params }: { params: Promise<{ locale: L
         </Card>
         <Card data-testid="auto-result">
           <CardHeader><div><CardTitle>{t.tech.resTitle}</CardTitle><CardDescription>{t.tech.resSub}</CardDescription></div></CardHeader>
-          <Chart kind="bar" locale={locale} categories={years} unit="MDT" digits={1} ariaLabel={t.tech.resTitle}
+          <Chart kind="bar" locale={locale} categories={years} unit={unitM(locale)} digits={1} ariaLabel={t.tech.resTitle}
             series={[{ name: t.tech.res, data: col("resultat_technique"), slot: 0 }]} />
           {note("resultat_technique")}
         </Card>
@@ -110,7 +110,7 @@ export default async function AutoPage({ params }: { params: Promise<{ locale: L
         </Card>
         <Card data-testid="auto-average">
           <CardHeader><div><CardTitle>{t.fleet.primeTitle}</CardTitle><CardDescription>{t.fleet.primeSub}</CardDescription></div></CardHeader>
-          <Chart kind="bar" locale={locale} categories={years} unit="DT" digits={0} ariaLabel={t.fleet.primeTitle}
+          <Chart kind="bar" locale={locale} categories={years} unit={unitD(locale)} digits={0} ariaLabel={t.fleet.primeTitle}
             series={[{ name: t.fleet.prime, data: rows.map((r) => r.primeMoyenne), slot: 0 }]} />
           {note("parc", true)}
         </Card>

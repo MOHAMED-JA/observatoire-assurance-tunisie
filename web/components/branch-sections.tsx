@@ -1,21 +1,23 @@
 import Link from "next/link";
 import { Chart } from "@/components/chart";
 import { ChartTable } from "@/components/data-table";
+import { FrTag } from "@/components/fr-tag";
 import { KpiTile } from "@/components/kpi-tile";
 import { SourceNote } from "@/components/source-note";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { concentration, type BranchCga, type BranchKey, type branchRatios, type branchShares } from "@/lib/branch-page";
 import { getCompanies } from "@/lib/data";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { fmtNumber, unitM, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { fill } from "@/lib/i18n-plus";
 import type { BranchDict } from "@/lib/i18n-sante";
+import { PATHS, localeHref } from "@/lib/nav";
 
 export const pct = (v: number | null) => (v === null ? null : v * 100);
 
 /** Sections communes aux pages par branche : statistiques du CGA, parts de marché (FTUSA), ratios par société (CMF). */
 export function BranchSections({ locale, branch, t, lastYear, shares, cga, ratios }: {
-  locale: Locale; branch: BranchKey; t: BranchDict; lastYear: number | null;
+  locale: SiteLocale; branch: BranchKey; t: BranchDict; lastYear: number | null;
   shares: ReturnType<typeof branchShares> | null; cga: BranchCga; ratios: ReturnType<typeof branchRatios>;
 }) {
   const d = getDict(locale);
@@ -31,12 +33,12 @@ export function BranchSections({ locale, branch, t, lastYear, shares, cga, ratio
         <div className="grid gap-6 lg:grid-cols-2">
           <Card data-testid={`${branch}-cga`}>
             <CardHeader><div><CardTitle>{t.cga.title}</CardTitle><CardDescription>{t.cga.sub}</CardDescription></div></CardHeader>
-            <Chart kind="bar" locale={locale} categories={cga.years} unit="MDT" digits={1} ariaLabel={t.cga.title}
+            <Chart kind="bar" locale={locale} categories={cga.years} unit={unitM(locale)} digits={1} ariaLabel={t.cga.title}
               series={[{ name: t.cga.primes, data: cga.primes, slot: 0 }, { name: t.cga.indemn, data: cga.indemnisations, slot: 1 },
                 { name: t.cga.charges, data: cga.charges, slot: 2 }]} />
             <ChartTable summary={t.table} caption={t.cga.title} exportLabel={t.exportLabel} filename={`${branch}-cga`}
-              columns={[{ label: d.year }, { label: `${t.cga.primes} (MDT)`, numeric: true }, { label: `${t.cga.indemn} (MDT)`, numeric: true },
-                { label: `${t.cga.charges} (MDT)`, numeric: true }]}
+              columns={[{ label: d.year }, { label: `${t.cga.primes} (${unitM(locale)})`, numeric: true }, { label: `${t.cga.indemn} (${unitM(locale)})`, numeric: true },
+                { label: `${t.cga.charges} (${unitM(locale)})`, numeric: true }]}
               rows={cga.years.map((y, i) => [{ raw: y, text: y }, { raw: cga.primes[i] ?? null, text: n(cga.primes[i]) },
                 { raw: cga.indemnisations[i] ?? null, text: n(cga.indemnisations[i]) }, { raw: cga.charges[i] ?? null, text: n(cga.charges[i]) }])} />
             <SourceNote locale={locale} sourceId="cga_stats" url={cga.urls.primes} />
@@ -93,7 +95,7 @@ export function BranchSections({ locale, branch, t, lastYear, shares, cga, ratio
                 { raw: r.nom, text: r.nom }, { raw: pct(r.v.sp_brut), text: n(pct(r.v.sp_brut)) },
                 { raw: pct(r.v.sp_net), text: n(pct(r.v.sp_net)) }, ...(combine ? [{ raw: pct(r.v.combine), text: n(pct(r.v.combine)) }] : [])])} />
             <SourceNote locale={locale} sourceId="cmf_etats" calculated />
-            <p className="mt-2 text-sm"><Link href={`/${locale}/benchmark/`} className="text-accent underline underline-offset-2" data-testid={`${branch}-benchmark-link`}>{t.ratios.more}</Link></p>
+            <p className="mt-2 text-sm"><Link href={localeHref(locale, PATHS.benchmark)} className="text-accent underline underline-offset-2" data-testid={`${branch}-benchmark-link`}>{t.ratios.more}<FrTag locale={locale} path={PATHS.benchmark} /></Link></p>
           </>
         )}
       </Card>

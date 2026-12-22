@@ -1,4 +1,4 @@
-// Textes anglais communs (accueil, marché, compagnies, analyse, en-tête et pied de page).
+// Textes anglais communs (accueil, marché, compagnies, comparateur, analyse, méthodologie, en-tête et pied de page ; branches : i18n-branch-en.ts).
 // Seules les sections listées ici existent en anglais : getDict("en") ne donne pas accès aux autres (voir SiteDict).
 import type { SiteDict } from "./i18n";
 
@@ -127,6 +127,16 @@ export const en: SiteDict = {
     alsoKnown: "Also known as",
     allPoints: "All values of the indicator",
   },
+  compare: {
+    title: "Company comparison",
+    intro: "Compare up to 8 companies: net premiums and market shares published by the CGA for every company, quarterly CMF indicators for those that publish them.",
+    pick: "Companies compared",
+    view: "Period",
+    views: { cumul: "Cumulative since January", trimestre: "Single quarter", annee: "Full year" },
+    min: "Choose at least 2 companies.",
+    max: "8 companies at most.",
+  },
+  method: { title: "Methodology", unit: "Unit", definition: "Definition", defsTitle: "Definitions of the indicators" },
   analysis: {
     title: "Statistics and financial analysis",
     intro: "Ratios from the financial analysis course for insurance companies (CTFA programme), calculated on the annual financial statements filed with the CMF: profitability, technical result, investments, DuPont, simplified prudential indicators and liquidity. Each year links to its PDF and each item to its page. Ratios are recalculated with every new publication.",

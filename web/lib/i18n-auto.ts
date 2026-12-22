@@ -1,4 +1,5 @@
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
+import { autoBranchEn, autoEn } from "./i18n-branch-en";
 import type { AutoField } from "./auto-branch";
 import { getSanteDict, type BranchDict } from "./i18n-sante";
 
@@ -53,7 +54,7 @@ const fr = {
     "Les montants FTUSA, CGA et CMF ne se recoupent pas exactement : périmètres (affaires directes ou primes nettes), dates d'arrêté et définitions diffèrent. Chaque graphique indique sa source.",
   ],
 };
-type AutoOwn = typeof fr;
+export type AutoOwn = typeof fr;
 
 const ar: AutoOwn = {
   title: "فرع تأمين السيارات",
@@ -108,7 +109,8 @@ const ar: AutoOwn = {
 };
 
 /** Sections communes : mêmes libellés que la santé, sauf ceux qui nomment la branche. */
-function branchPart(l: Locale): BranchDict {
+function branchPart(l: SiteLocale): BranchDict {
+  if (l === "en") return autoBranchEn;
   const s = getSanteDict(l);
   return l === "ar" ? {
     table: s.table, exportLabel: s.exportLabel, cga: s.cga,
@@ -123,4 +125,4 @@ function branchPart(l: Locale): BranchDict {
   };
 }
 
-export const getAutoDict = (l: Locale): AutoOwn & BranchDict => ({ ...(l === "ar" ? ar : fr), ...branchPart(l) });
+export const getAutoDict = (l: SiteLocale): AutoOwn & BranchDict => ({ ...(l === "en" ? autoEn : l === "ar" ? ar : fr), ...branchPart(l) });

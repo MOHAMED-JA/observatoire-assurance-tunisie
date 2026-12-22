@@ -1,4 +1,5 @@
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
+import { vieBranchEn, vieEn } from "./i18n-branch-en";
 import { getSanteDict, type BranchDict } from "./i18n-sante";
 import type { LifeField } from "./life-branch";
 
@@ -47,7 +48,7 @@ const fr = {
     "Les montants FTUSA, CGA et CMF ne se recoupent pas exactement : périmètres, dates d'arrêté et définitions diffèrent. Chaque graphique indique sa source.",
   ],
 };
-type VieOwn = typeof fr;
+export type VieOwn = typeof fr;
 
 const ar: VieOwn = {
   title: "التأمين على الحياة",
@@ -96,7 +97,8 @@ const ar: VieOwn = {
 };
 
 /** Sections communes : libellés propres à la vie (parts de marché, S/P qui comprend l'épargne mise en provision). */
-function branchPart(l: Locale): BranchDict {
+function branchPart(l: SiteLocale): BranchDict {
+  if (l === "en") return vieBranchEn;
   const s = getSanteDict(l);
   return l === "ar" ? {
     table: s.table, exportLabel: s.exportLabel, cga: { ...s.cga, ratioSub: "حساب المرصد على أساس المبالغ المدفوعة خلال السنة، دون احتساب الادخار المخصص في المدخرات." },
@@ -115,4 +117,4 @@ function branchPart(l: Locale): BranchDict {
   };
 }
 
-export const getVieDict = (l: Locale): VieOwn & BranchDict => ({ ...(l === "ar" ? ar : fr), ...branchPart(l) });
+export const getVieDict = (l: SiteLocale): VieOwn & BranchDict => ({ ...(l === "en" ? vieEn : l === "ar" ? ar : fr), ...branchPart(l) });

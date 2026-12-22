@@ -9,7 +9,7 @@ import { ChartTable } from "./data-table";
 import { SourceLink } from "./source-link";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { Segmented, Select } from "./ui/select";
-import { fmtNumber, fmtPeriod, kToM, parsePeriod, periodKey, toNumber, type Locale, type PeriodKind } from "@/lib/format";
+import { fmtNumber, fmtPeriod, kToM, parsePeriod, periodKey, toNumber, type SiteLocale, type PeriodKind } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { searchItems } from "@/lib/nav";
 import { cn } from "@/lib/utils";
@@ -43,7 +43,7 @@ function assignSlots(ids: number[], prev: Map<number, number>): Map<number, numb
   return next;
 }
 
-export function Comparator({ locale, data }: { locale: Locale; data: CompareData }) {
+export function Comparator({ locale, data }: { locale: SiteLocale; data: CompareData }) {
   const d = getDict(locale);
   const [slots, setSlotsState] = useState<Map<number, number>>(() => assignSlots(data.defaults, new Map()));
   // les sociétés choisies sont portées par l'adresse (?societes=3,12,7) : un lien partagé rouvre la comparaison

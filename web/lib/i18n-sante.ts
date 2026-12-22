@@ -1,4 +1,5 @@
-import type { Locale } from "./format";
+import type { SiteLocale } from "./format";
+import { santeEn } from "./i18n-branch-en";
 
 const fr = {
   title: "Branche santé (groupe maladie)",
@@ -65,6 +66,7 @@ const fr = {
 };
 
 type Dict = typeof fr;
+export type SanteDict = Dict;
 /** Libellés utilisés par les sections communes aux pages par branche. */
 export type BranchDict = Pick<Dict, "cga" | "shares" | "ratios" | "table" | "exportLabel">;
 
@@ -132,4 +134,4 @@ const ar: Dict = {
   ],
 };
 
-export const getSanteDict = (l: Locale): Dict => (l === "ar" ? ar : fr);
+export const getSanteDict = (l: SiteLocale): Dict => (l === "en" ? santeEn : l === "ar" ? ar : fr);
