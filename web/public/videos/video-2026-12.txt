@@ -2,21 +2,52 @@ L'assurance en Tunisie — décembre 2026
 
 L'assurance en Tunisie : le point de décembre 2026, d'après les chiffres officiels.
 
-En 2025, les primes du secteur ont atteint 4243 millions de dinars, en hausse de 11,1 pour cent sur un an.
+Au programme : le marché, les branches, les comptes, et l'actualité du secteur.
 
-Star est en tête avec 11,4 pour cent du marché, devant Assurances Biat et Assurances Maghrebia.
+En 2025, les primes du secteur ont atteint 4 243 millions de dinars, en hausse de 11,1 % sur un an. Cela représente 354 dinars par habitant. Depuis 2016, le marché progresse en moyenne de 9,6 % par an.
 
-L'assurance pèse 2,47 pour cent du PIB. Taux directeur : 7 pour cent. Inflation : 5,6 pour cent sur un an.
+STAR est en tête avec 11,4 % du marché, devant Assurances BIAT et Assurances Maghrebia. À elles trois, elles réunissent 25,8 % des primes : le marché reste peu concentré, avec 23 sociétés.
 
-Aucune publication officielle datée de ce mois-ci. Les dernières, en octobre 2026 : 7 compagnies ont publié les indicateurs du 3e trimestre 2026.
+Par branche, l'automobile pèse 39,3 % des affaires directes. Viennent ensuite l'assurance vie, avec 31,6 %, et la santé, avec 15,2 %. La plus forte hausse parmi les grandes branches : l'assurance vie, avec 16,4 % de plus sur un an.
+
+L'assurance automobile a encaissé 1 659 millions de dinars de primes en 2025, en hausse de 9,5 % sur un an. Pour 100 dinars de primes acquises, 68 dinars ont couvert les sinistres. La prime moyenne est de 618 dinars par véhicule.
+
+L'assurance vie atteint 1 336 millions de dinars, en hausse de 16,4 % sur un an. Les provisions mathématiques, c'est-à-dire l'épargne gérée pour les assurés, s'élèvent à 4 933 millions de dinars, en hausse de 17,5 %.
+
+La santé, surtout des contrats de groupe pour les salariés, pèse 641 millions de dinars, en hausse de 10,4 % sur un an. STAR en est le premier assureur, avec 21,4 % des primes de la branche.
+
+Côté comptes, le rendement des fonds propres du secteur est de 16,7 % en 2025, sur 19 sociétés. Le ratio combiné est de 100 % : les primes couvrent tout juste les sinistres et les frais.
+
+Sur les 9 premiers mois de 2026, les 6 assureurs cotés en bourse totalisent 1 335 millions de dinars de primes, en hausse de 11,9 % sur un an. La plus forte progression est celle de BH Assurance : 25,5 %.
+
+Le réseau compte 1 163 agents d'assurance en 2024, soit 42 de plus qu'en 2023. Tunis arrive en tête avec 331 agents, devant Sfax et Sousse.
+
+L'assurance pèse 2,47 % du PIB tunisien, contre 3,7 % au Maroc et 0,51 % en Algérie, chiffre 2024.
+
+Le taux directeur de la Banque centrale est à 7 %. L'inflation est à 5,6 % sur un an.
+
+Aucune publication officielle datée de ce mois-ci. Les dernières, en octobre 2026 : 7 compagnies ont publié les indicateurs du troisième trimestre 2026.
+
+Côté réglementation, la loi de finances 2027 compte 100 articles, dont 3 touchent l'assurance. Le site réunit 233 textes, avec recherche par mot.
 
 À découvrir sur le site : Projections en éventail. Estimations et leur incertitude.
 
-Toutes les données et leurs sources sont sur l'Observatoire Assurance Tunisie.
+Toutes les données et leurs sources sont sur l'Observatoire Assurance Tunisie. L'accès est libre et gratuit.
 
 Sources :
 - FTUSA, primes du secteur 2025 : https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf
 - FTUSA, parts de marché 2025 : https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf
+- FTUSA, primes par branche 2025 : https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf
+- FTUSA, branche automobile 2025 : https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf#page=49
+- FTUSA, assurance vie 2025 : https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf#page=76
+- FTUSA, branche santé 2025 : https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf
+- CMF, états financiers 2025 : https://mohamed-ja.github.io/observatoire-assurance-tunisie/fr/analyse/
+- CMF, indicateurs trimestriels T3 2026 : https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/assurances_mag_indic_3eme_trim_2026.pdf
+- CGA, agents d'assurance 2024 : https://drive.google.com/file/d/1p9lNuly9JRxA9sxxRVWWKWTK29LcbLMY/view?usp=sharing
 - FTUSA, pénétration 2025 : https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf
+- Comparaison avec le Maroc et l'Algérie : https://mohamed-ja.github.io/observatoire-assurance-tunisie/fr/maroc/
 - Taux directeur (BCT) : https://www.bct.gov.tn/bct/siteprod/indicateurs.jsp
+- Marché monétaire (TMM) : https://www.bct.gov.tn/bct/siteprod/tableau_statistique_a.jsp?params=PL203105
 - Inflation sur un an (INS) : https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/R%C3%A9sultats_d%C3%A9finitifs_IPC_Base_2015_Novembre_2026.xlsx
+- 1 euro (BCT) : https://www.bct.gov.tn/bct/siteprod/cours.jsp
+- Loi de finances 2027 : https://www.finances.gov.tn/sites/default/files/2026-12/LF2027_compressed.pdf
