@@ -1,4 +1,4 @@
-// Textes anglais des sections « branches », « longue période », « profils » et du bouton d'alerte.
+// Textes anglais des sections « branches », « longue période », « profils », « données ouvertes » et du bouton d'alerte.
 import type { SitePlusDict } from "./i18n-plus";
 
 export const en: SitePlusDict = {
@@ -111,6 +111,22 @@ export const en: SitePlusDict = {
     byGroup: "By group (company + life subsidiary)",
     vieNote: "The “Life” column reproduces the FTUSA column “ASS.VIE”. GAT, COMAR, LLOYD, MAGHREBIA and CARTE are “composite” companies according to the General Insurance Committee (2024 annual report, annex 1, p. 39): they may sell life insurance, and some report small amounts of it (GAT, COMAR, LLOYD), while the related life companies (GAT Vie, Hayett, Lloyd Vie, Maghrebia Vie, Carte Vie) have their own row.",
     groupNote: "Group view: each company is added to its life subsidiary, line by line ({g}). These groupings are made by the observatory, based on the companies' websites and, for Carte Vie, on its annual report filed with the CMF (CARTE holds 98.7% of its capital).",
+  },
+  openData: {
+    title: "Open data (API)",
+    intro: "All the data on the site is published as JSON files, free and without a key, updated at each collection (twice a day). Every value links to its official document (address, page, dates); a missing value is null, nothing is estimated in its place. The keys in the files are in French.",
+    base: "Base address",
+    files: "Published files",
+    file: "File",
+    content: "Content",
+    keys: "Main keys",
+    size: "Size",
+    howto: "Examples",
+    openapi: "OpenAPI 3.1 description (to generate a client or import into a tool; its texts are in French)",
+    status: "Status of the collectors: latest run, history and messages",
+    proofs: "Proofs: SHA-256 fingerprints of the files and time-stamped archives of the source documents",
+    history: "History of each file (successive versions): data/public folder of the GitHub repository",
+    terms: "Terms: CC BY 4.0 licence (“Cite the observatory” page); cite the original source (CGA, FTUSA, CMF, BCT, INS) and the observatory. The files change at most twice a day: there is no need to request them more than once an hour. Indicators calculated by the observatory (shares, HHI, ratios, estimates) are labelled as such in each file.",
   },
   alerts: {
     companyCta: "Get alerts for new documents from {nom}",

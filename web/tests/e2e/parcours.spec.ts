@@ -159,7 +159,7 @@ test("bascule en arabe : sens de lecture de droite à gauche", async ({ page }) 
   await axe(page);
 });
 
-for (const u of ["", "compagnies/", "compagnies/1/", "analyse/", "comparateur/", "auto/", "vie/", "sante/", "benchmark/", "agents/", "taux/", "bourse/", "methodologie/", "sources/", "mentions-legales/"]) {
+for (const u of ["", "compagnies/", "compagnies/1/", "analyse/", "comparateur/", "auto/", "vie/", "sante/", "benchmark/", "agents/", "taux/", "bourse/", "methodologie/", "sources/", "mentions-legales/", "citer/", "donnees-ouvertes/"]) {
   test(`version anglaise /en/${u} : aucun texte resté en français`, async ({ page }) => {
     await page.goto(`/en/${u}`);
     // les titres officiels, dans leur langue, portent leur attribut lang

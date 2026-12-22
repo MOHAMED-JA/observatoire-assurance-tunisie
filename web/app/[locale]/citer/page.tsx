@@ -7,28 +7,32 @@ import { PageTitle } from "@/components/page-title";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { DOI, LICENCE, citeBibtex, citeRis, citeText } from "@/lib/citation";
 import { getCompanies, getMarket, getMeta } from "@/lib/data";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { fmtNumber, pctSign, type SiteLocale } from "@/lib/format";
 import { getCiterDict } from "@/lib/i18n-citer";
 import { coverage } from "@/lib/jsonld";
-import { PATHS } from "@/lib/nav";
+import { PATHS, localeHref } from "@/lib/nav";
 import { SITE_URL, sectionMeta } from "@/lib/seo";
 
 const ISSUES = "https://github.com/MOHAMED-JA/observatoire-assurance-tunisie/issues";
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = getCiterDict(locale);
   return sectionMeta(locale, "cite", t.title, t.intro);
 }
 
-export default async function CitePage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function CitePage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const t = getCiterDict(locale);
   const meta = getMeta();
   const version = (meta.derniere_collecte_reussie ?? meta.genere_le).slice(0, 10);
   const url = `${SITE_URL}/${locale}/`;
   const doc = { title: t.cite.titleDoc, url, version };
+  // chaque langue a sa citation et sa présentation ; celle de la page vient en premier
+  const frDoc = getCiterDict("fr").cite, enDoc = getCiterDict("en").cite;
+  const textFr = citeText({ title: frDoc.titleDoc, url: `${SITE_URL}/fr/`, version }, frDoc.version, frDoc.licence);
+  const textEn = citeText({ title: enDoc.titleDoc, url: `${SITE_URL}/en/`, version }, enDoc.version, enDoc.licence);
   const textAr = `الجوادي، محمد عزيز (${version.slice(0, 4)}). مرصد التأمين في تونس: معطيات قطاع التأمين. نسخة ${version}. ${SITE_URL}/ar/ — DOI ${DOI.id} — رخصة ${LICENCE.name}.`;
 
   const sec = getMarket().secteur;
@@ -44,7 +48,7 @@ export default async function CitePage({ params }: { params: Promise<{ locale: L
   );
   const figures: { label: string; value: string | null; source: React.ReactNode; testId: string }[] = [
     { label: `${t.press.premiums}${primes ? ` (${primes.annee})` : ""}`, value: primes && `${fmtNumber(primes.valeur, locale, 1)} ${t.press.premiumsUnit}`, source: src(primes), testId: "press-premiums" },
-    { label: `${t.press.penetration}${pen ? ` (${pen.annee})` : ""}`, value: pen && `${fmtNumber(pen.valeur, locale, 2)} %`, source: src(pen), testId: "press-penetration" },
+    { label: `${t.press.penetration}${pen ? ` (${pen.annee})` : ""}`, value: pen && `${fmtNumber(pen.valeur, locale, 2)}${pctSign(locale)}`, source: src(pen), testId: "press-penetration" },
     { label: `${t.press.perCapita}${pch ? ` (${pch.annee})` : ""}`, value: pch && `${fmtNumber(pch.valeur, locale, 0)} ${t.press.perCapitaUnit}`, source: src(pch), testId: "press-percapita" },
     { label: t.press.companies, value: String(getCompanies().length), source: t.press.sourceObs, testId: "press-companies" },
     { label: t.press.coverage, value: cov && cov.replace("/", "–"), source: null, testId: "press-coverage" },
@@ -54,6 +58,8 @@ export default async function CitePage({ params }: { params: Promise<{ locale: L
     page: primes.page ?? "", version,
   });
   const c = { copy: t.copy, copied: t.copied };
+  const langs = [locale, ...(["fr", "ar", "en"] as const).filter((l) => l !== locale)];
+  const press = { fr: [t.press.shortFr, t.press.longFr], ar: [t.press.shortAr, t.press.longAr], en: [t.press.shortEn, t.press.longEn] } as const;
   const h = "font-display text-sm font-semibold text-ink";
 
   return (
@@ -88,8 +94,10 @@ export default async function CitePage({ params }: { params: Promise<{ locale: L
             <a href={DOI.url} target="_blank" rel="noopener" dir="ltr" className="font-medium text-accent underline underline-offset-2">{DOI.id}</a>
           </p>
           <div className="grid gap-4 lg:grid-cols-2">
-            <div lang="fr" dir="ltr"><CopyBlock label={t.cite.text} text={citeText({ ...doc, url: `${SITE_URL}/fr/` }, t.cite.version, t.cite.licence)} {...c} testId="cite-text" /></div>
-            <div lang="ar" dir="rtl"><CopyBlock label={t.cite.textAr} text={textAr} {...c} testId="cite-text-ar" /></div>
+            {langs.map((l) => (
+              <CopyBlock key={l} lang={l} label={{ fr: t.cite.text, ar: t.cite.textAr, en: t.cite.textEn }[l]} text={{ fr: textFr, ar: textAr, en: textEn }[l]}
+                {...c} testId={l === "fr" ? "cite-text" : `cite-text-${l}`} />
+            ))}
             <CopyBlock label={t.cite.bibtex} text={citeBibtex(doc)} mono ltr {...c} testId="cite-bibtex" />
             <CopyBlock label={t.cite.ris} text={citeRis(doc)} mono ltr {...c} testId="cite-ris" />
           </div>
@@ -99,7 +107,7 @@ export default async function CitePage({ params }: { params: Promise<{ locale: L
           <CardHeader><CardTitle>{t.figure.title}</CardTitle></CardHeader>
           <p className="text-sm">
             {t.figure.rule}{" "}
-            <Link href={`/${locale}/${PATHS.method}`} className="text-accent underline underline-offset-2">{t.figure.method}</Link>
+            <Link href={localeHref(locale, PATHS.method)} className="text-accent underline underline-offset-2">{t.figure.method}</Link>
           </p>
           {sentence && <div className="mt-4"><CopyBlock label={t.figure.example} text={sentence} {...c} testId="cite-sentence" /></div>}
         </Card>
@@ -107,15 +115,13 @@ export default async function CitePage({ params }: { params: Promise<{ locale: L
         <Card data-testid="press-kit">
           <CardHeader><CardTitle>{t.press.title}</CardTitle></CardHeader>
           <p className="mb-4 text-sm text-ink-2">{t.press.intro}</p>
-          <div className="grid gap-4 lg:grid-cols-2">
-            <div lang="fr" dir="ltr" className="space-y-4">
-              <CopyBlock label={`${t.press.short} (FR)`} text={t.press.shortFr} {...c} testId="press-short-fr" />
-              <CopyBlock label={`${t.press.long} (FR)`} text={t.press.longFr} {...c} />
-            </div>
-            <div lang="ar" dir="rtl" className="space-y-4">
-              <CopyBlock label={`${t.press.short} (AR)`} text={t.press.shortAr} {...c} testId="press-short-ar" />
-              <CopyBlock label={`${t.press.long} (AR)`} text={t.press.longAr} {...c} />
-            </div>
+          <div className="grid gap-4 lg:grid-cols-3">
+            {langs.map((l) => (
+              <div key={l} className="min-w-0 space-y-4">
+                <CopyBlock lang={l} label={`${t.press.short} (${l.toUpperCase()})`} text={press[l][0]} {...c} testId={`press-short-${l}`} />
+                <CopyBlock lang={l} label={`${t.press.long} (${l.toUpperCase()})`} text={press[l][1]} {...c} />
+              </div>
+            ))}
           </div>
 
           <h3 className={`${h} mt-6`}>{t.press.figures}</h3>
@@ -133,8 +139,8 @@ export default async function CitePage({ params }: { params: Promise<{ locale: L
           <ul className="mt-2 flex flex-wrap gap-2" data-testid="press-visuals">
             {[["favicon.svg", t.press.logoSvg], ["icon-512.png", t.press.logoPng], ["og-v2.png", t.press.og]].map(([f, label]) => (
               <li key={f}>
-                <a href={`${SITE_URL}/${f}`} download className="inline-flex h-10 items-center gap-2 rounded-xl border border-line px-3 text-sm hover:border-accent">
-                  <Download size={14} aria-hidden />{label}
+                <a href={`${SITE_URL}/${f}`} download className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-line px-3 py-1.5 text-sm hover:border-accent">
+                  <Download size={14} aria-hidden className="shrink-0" />{label}
                 </a>
               </li>
             ))}

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { DOI, LICENCE, citeBibtex, citeRis, citeText } from "@/lib/citation";
+import { getCiterDict } from "@/lib/i18n-citer";
+import { getPlusDict } from "@/lib/i18n-plus";
+import { OPEN_FILES } from "@/lib/open-data";
 
 const doc = { title: "Observatoire Assurance Tunisie", url: "https://exemple.test/fr/", version: "2026-12-21" };
 
@@ -22,5 +25,12 @@ describe("citation", () => {
     expect(r).toContain("DO  - 10.5281/zenodo.25507194");
     expect(r.at(-1)).toBe("ER  - ");
     expect(r.join("\n")).toContain(LICENCE.url);
+  });
+  it("textes anglais complets : mêmes rubriques que le français, aucun mot français hors du nom officiel", () => {
+    const { shortFr: _s, longFr: _l, shortAr: _a, longAr: _b, ...press } = getCiterDict("en").press;
+    const texts = JSON.stringify([{ ...getCiterDict("en"), press }, OPEN_FILES.map((f) => f.en), getPlusDict("en").openData])
+      .replace(/Comité Général des Assurances|L'assurance algérienne en chiffres/g, "");
+    expect(texts).not.toMatch(/\b(le|les|des|une|avec|société|année|exercice|compagnie|voir)\b| :/i);
+    expect(getCiterDict("en").licence.notCoveredItems).toHaveLength(getCiterDict("fr").licence.notCoveredItems.length);
   });
 });

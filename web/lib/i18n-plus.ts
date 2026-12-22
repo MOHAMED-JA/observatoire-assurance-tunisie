@@ -705,7 +705,7 @@ const ar: PlusDict = {
 };
 
 /** Sections utilisées par les pages qui existent aussi en anglais. */
-export type SitePlusDict = Pick<PlusDict, "branches" | "sector" | "profiles"> & { alerts: Pick<PlusDict["alerts"], "companyCta" | "companyCtaHint"> };
+export type SitePlusDict = Pick<PlusDict, "branches" | "sector" | "profiles" | "openData"> & { alerts: Pick<PlusDict["alerts"], "companyCta" | "companyCtaHint"> };
 
 export function getPlusDict(locale: Locale): PlusDict;
 export function getPlusDict(locale: SiteLocale): SitePlusDict;

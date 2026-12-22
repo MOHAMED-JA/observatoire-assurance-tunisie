@@ -60,7 +60,7 @@ export function datasetLd(locale: SiteLocale, meta: Meta, market: Market, author
     dateModified: meta.genere_le,
     usageInfo: `${SITE_URL}${localeHref(locale, PATHS.api)}`,
     distribution: OPEN_FILES.map((f) => ({
-      "@type": "DataDownload", name: f.fichier, ...(locale === "en" ? {} : { description: locale === "ar" ? f.ar : f.fr }),
+      "@type": "DataDownload", name: f.fichier, description: f[locale],
       encodingFormat: "application/json", contentUrl: `${SITE_URL}/donnees/${f.fichier}`,
     })),
   };

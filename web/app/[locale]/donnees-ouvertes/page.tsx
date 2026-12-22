@@ -7,29 +7,30 @@ import { TBody, TD, TH, THead, TR, Table } from "@/components/ui/table";
 import { getMarket, getMeta, rawData } from "@/lib/data";
 import { datasetLd, ldJson } from "@/lib/jsonld";
 import { LINKEDIN } from "@/components/author-credit";
-import { fmtNumber, type Locale } from "@/lib/format";
+import { colon, fmtNumber, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getPlusDict } from "@/lib/i18n-plus";
-import { PATHS } from "@/lib/nav";
+import { PATHS, localeHref } from "@/lib/nav";
 import { OPEN_FILES } from "@/lib/open-data";
 import { SITE_URL, sectionMeta } from "@/lib/seo";
 
 const REPO_DATA = "https://github.com/MOHAMED-JA/observatoire-assurance-tunisie/tree/main/data/public";
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
   return sectionMeta(locale, "api", getPlusDict(locale).openData.title);
 }
 
-export default async function OpenDataPage({ params }: { params: Promise<{ locale: Locale }> }) {
+export default async function OpenDataPage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const t = getPlusDict(locale).openData;
   const base = `${SITE_URL}/donnees/`;
-  const kb = (f: string) => `${fmtNumber(Buffer.byteLength(rawData(f)) / 1024, locale, 0)} Ko`;
+  const kb = (f: string) => `${fmtNumber(Math.max(1, Buffer.byteLength(rawData(f)) / 1024), locale, 0)} ${locale === "en" ? "KB" : "Ko"}`;
+  const name = locale === "en" ? "market" : "marche"; // nom de variable des exemples
   const examples = [
     ["curl", `curl -s ${base}market.json -o market.json`],
-    ["JavaScript", `const marche = await fetch("${base}market.json").then((r) => r.json());\nconsole.log(marche.secteur.penetration.at(-1));`],
-    ["Python", `import requests\nmarche = requests.get("${base}market.json", timeout=30).json()\nprint(marche["secteur"]["penetration"][-1])`],
+    ["JavaScript", `const ${name} = await fetch("${base}market.json").then((r) => r.json());\nconsole.log(${name}.secteur.penetration.at(-1));`],
+    ["Python", `import requests\n${name} = requests.get("${base}market.json", timeout=30).json()\nprint(${name}["secteur"]["penetration"][-1])`],
   ];
   return (
     <>
@@ -37,12 +38,12 @@ export default async function OpenDataPage({ params }: { params: Promise<{ local
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
       <div className="space-y-6">
         <Card>
-          <p className="text-sm"><span className="text-ink-2">{t.base} : </span><code className="break-all rounded bg-surface-2 px-1.5 py-0.5" dir="ltr">{base}</code></p>
+          <p className="text-sm"><span className="text-ink-2">{t.base}{colon(locale)}</span>{" "}<code className="break-all rounded bg-surface-2 px-1.5 py-0.5" dir="ltr">{base}</code></p>
           <ul className="mt-3 space-y-1.5 text-sm">
             <li><a href={`${base}openapi.json`} className="inline-flex items-center gap-1 text-accent hover:underline" data-testid="openapi-link">openapi.json<ExternalLink size={12} aria-hidden /></a> — {t.openapi}</li>
-            <li><Link href={`/${locale}/${PATHS.sources}`} className="text-accent hover:underline">{t.status}</Link></li>
-            <li><Link href={`/${locale}/${PATHS.cite}`} className="text-accent hover:underline" data-testid="cite-page-link">{getDict(locale).nav.cite}</Link></li>
-            <li><Link href={`/${locale}/${PATHS.proofs}`} className="text-accent hover:underline">{t.proofs}</Link></li>
+            <li><Link href={localeHref(locale, PATHS.sources)} className="text-accent hover:underline">{t.status}</Link></li>
+            <li><Link href={localeHref(locale, PATHS.cite)} className="text-accent hover:underline" data-testid="cite-page-link">{getDict(locale).nav.cite}</Link></li>
+            <li><Link href={localeHref(locale, PATHS.proofs)} className="text-accent hover:underline">{t.proofs}</Link></li>
             <li><a href={REPO_DATA} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-accent hover:underline">{t.history}<ExternalLink size={12} aria-hidden /></a></li>
           </ul>
           <p className="mt-3 text-xs text-ink-2">{t.terms}</p>
@@ -57,7 +58,7 @@ export default async function OpenDataPage({ params }: { params: Promise<{ local
               {OPEN_FILES.map((f) => (
                 <TR key={f.fichier}>
                   <TD><a href={`${base}${f.fichier}`} className="font-mono text-sm text-accent hover:underline" dir="ltr">{f.fichier}</a></TD>
-                  <TD className="text-sm">{locale === "ar" ? f.ar : f.fr}</TD>
+                  <TD className="text-sm">{f[locale]}</TD>
                   <TD className="font-mono text-xs text-ink-2" dir="ltr">{f.cles.join(", ")}</TD>
                   <TD className="tabular whitespace-nowrap text-sm">{kb(f.fichier)}</TD>
                 </TR>
