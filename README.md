@@ -110,7 +110,8 @@ Pages en français, arabe et anglais, sans nouvelle source ; textes dans `web/li
   fonctions du navigateur, aucun service payant. La voix s'arrête quand le visiteur change de page.
 - **Ville 3D** (`/ville/`) : un immeuble par compagnie, hauteur proportionnelle aux primes émises (FTUSA), même échelle
   et même parcelle pour toutes les années (`web/lib/city.ts`, scène three.js dans `city-scene.ts`). Promenade au clavier,
-  au doigt ou avec un casque WebXR ; tableau équivalent sous la scène.
+  au doigt ou avec un casque WebXR ; tableau équivalent sous la scène, avec l'évolution des primes sur un an (calculée
+  seulement si l'exercice précédent est publié). Les anciennes adresses `/galaxie/` et `/realite-augmentee/` y mènent.
 
 ## Benchmark (17/12/2026)
 
@@ -265,13 +266,6 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   finances est placée sur l'année qu'elle régit. Une coïncidence de dates ne prouve pas un effet.
 - **Récit « Le secteur en 2025 »** (`/recit/`) : les mêmes étapes en page défilante ; sur grand écran le graphique reste
   fixe et suit le texte. Tous les chiffres viennent des fichiers publiés (FTUSA, CMF) ; un exercice manquant reste « non disponible ».
-- **Galaxie du marché** (`/galaxie/`, FR/AR) : chaque compagnie est une planète en orbite autour du secteur, dessinée
-  sur un canvas (perspective inclinée, sans bibliothèque 3D). Taille = part des primes émises publiée par la FTUSA (source S10),
-  orbite = rang publié (le 1er au centre), couleur = croissance des primes sur un an, calculée seulement si l'année
-  précédente est publiée (bleu en hausse, rouge en baisse, gris pointillé si non calculable). Curseur d'année (gardé dans
-  le lien `?annee=`), animation 2003→2025, survol ou toucher pour les chiffres, tableau de l'année téléchargeable et lien
-  vers la page du rapport. Les années absentes (aujourd'hui 2012, 2016 et 2018) sont nommées sur la page, pas comblées. Le mouvement
-  s'arrête si l'appareil demande moins d'animation.
 - **Machine à remonter le temps** (`/temps/`, FR/AR) : un seul curseur (ou la lecture automatique) fait avancer six
   courbes du secteur depuis 2003 : primes émises, pénétration, primes par habitant (FTUSA, S10), part des 3 premières,
   HHI (calculés) et nombre de compagnies classées, avec le premier du marché de l'année. Seules les valeurs publiées sont

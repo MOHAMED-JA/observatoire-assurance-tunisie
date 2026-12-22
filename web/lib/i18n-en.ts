@@ -11,7 +11,7 @@ export const en: Dict = {
   skip: "Skip to content",
   nav: {
     home: "Home", market: "Market", companies: "Companies", compare: "Compare", analysis: "Financial analysis", benchmark: "Benchmark", duel: "Head to head", merger: "Merger simulator", why: "Why did this figure change?", copilot: "Voice copilot", city: "3D city", agents: "Agents", regulation: "Regulation", stock: "Stock exchange",
-    rates: "Rates and economy", news: "Publications watch", calendar: "Publication calendar", updates: "What's new", dashboards: "Dashboards", pins: "My dashboard", assistant: "Assistant", builder: "Chart builder", sql: "SQL queries", simulator: "Scenario simulator", fan: "Fan-chart projections", report: "Monthly report", video: "Video of the month", presentation: "Presentation mode", control: "Control room", story: "The sector in brief", galaxy: "Market galaxy", time: "Time machine", graph: "Knowledge graph", learn: "Learn insurance", vintage: "Data as of a date", morocco: "Tunisia, Morocco and Algeria", motor: "Motor insurance", life: "Life insurance", health: "Health insurance", more: "More", method: "Methodology", sources: "Sources", legal: "Legal notice",
+    rates: "Rates and economy", news: "Publications watch", calendar: "Publication calendar", updates: "What's new", dashboards: "Dashboards", pins: "My dashboard", assistant: "Assistant", builder: "Chart builder", sql: "SQL queries", simulator: "Scenario simulator", fan: "Fan-chart projections", report: "Monthly report", video: "Video of the month", presentation: "Presentation mode", control: "Control room", story: "The sector in brief", time: "Time machine", graph: "Knowledge graph", learn: "Learn insurance", vintage: "Data as of a date", morocco: "Tunisia, Morocco and Algeria", motor: "Motor insurance", life: "Life insurance", health: "Health insurance", more: "More", method: "Methodology", sources: "Sources", legal: "Legal notice",
     search: "Search by meaning", api: "Open data (API)", cite: "Cite the observatory", proofs: "Proofs and archives",
   },
   menu: "Menu",
@@ -24,7 +24,7 @@ export const en: Dict = {
     news: "CMF filings and reports", calendar: "Next deadlines, delays by company", updates: "Change log, feeds", regulation: "Codes, laws, circulars",
     report: "A PDF summary every month", video: "The month in a few minutes", assistant: "Questions in plain language", builder: "Your own charts",
     sql: "Query the data", simulator: "Inflation, rates, claims", fan: "Estimates and their uncertainty", presentation: "Full-screen slides", control: "Live wall display",
-    vintage: "Figures as first published", story: "The story of the sector", galaxy: "Companies as planets", time: "Every curve, year by year", graph: "Companies, groups and laws linked", learn: "Glossary and exercises",
+    vintage: "Figures as first published", story: "The story of the sector", time: "Every curve, year by year", graph: "Companies, groups and laws linked", learn: "Glossary and exercises",
     search: "Find an idea by its meaning", api: "JSON, CSV and Parquet", cite: "CC BY 4.0 licence, citations, press kit", proofs: "SHA-256 fingerprints, archives",
     method: "Calculations and conventions", sources: "Where every figure comes from", legal: "Terms of use",
   },

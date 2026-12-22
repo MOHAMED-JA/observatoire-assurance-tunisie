@@ -3,13 +3,13 @@ import { MarketCity } from "@/components/market-city";
 import { PageTitle } from "@/components/page-title";
 import { getBenchmark, getCompanies, getMarket } from "@/lib/data";
 import type { SiteLocale } from "@/lib/format";
-import { buildGalaxy } from "@/lib/galaxy";
+import { buildMarketYears } from "@/lib/market-years";
 import { getDict } from "@/lib/i18n";
 import { fill } from "@/lib/i18n-plus";
 import { getCityDict } from "@/lib/i18n-ville";
 import { sectionMeta } from "@/lib/seo";
 
-const cityYears = () => buildGalaxy(getMarket().secteur?.parts ?? [], Object.fromEntries(getCompanies().map((c) => [c.id, c.nom])));
+const cityYears = () => buildMarketYears(getMarket().secteur?.parts ?? [], Object.fromEntries(getCompanies().map((c) => [c.id, c.nom])));
 const intro = (locale: SiteLocale) => { const y = cityYears(); return fill(getCityDict(locale).intro, { a: y[0]?.annee ?? "", b: y.at(-1)?.annee ?? "" }); };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {

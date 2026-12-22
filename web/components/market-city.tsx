@@ -11,14 +11,14 @@ import { pageUrl } from "@/lib/analysis";
 import { buildCity } from "@/lib/city";
 import type { Mode, SceneApi } from "@/lib/city-scene";
 import { colon, fmtNumber, pctSign, type SiteLocale } from "@/lib/format";
-import type { GalaxyYear } from "@/lib/galaxy";
+import type { MarketYear } from "@/lib/market-years";
 import { getDict } from "@/lib/i18n";
 import { getCityDict } from "@/lib/i18n-ville";
 import { fill } from "@/lib/i18n-plus";
 import { useUrlState } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
 
-export function MarketCity({ locale, years, missing, colors }: { locale: SiteLocale; years: GalaxyYear[]; missing: number[]; colors: Record<string, { clair: string; sombre: string }> }) {
+export function MarketCity({ locale, years, missing, colors }: { locale: SiteLocale; years: MarketYear[]; missing: number[]; colors: Record<string, { clair: string; sombre: string }> }) {
   const t = getCityDict(locale);
   const d = getDict(locale);
   const last = years.length - 1;
@@ -35,7 +35,7 @@ export function MarketCity({ locale, years, missing, colors }: { locale: SiteLoc
   const api = useRef<SceneApi | null>(null);
   const yearRef = useRef(year); yearRef.current = year;
   const n = (v: number | null, dg: number) => fmtNumber(v, locale, dg) ?? d.na;
-  const values = (y: GalaxyYear) => new Map(y.planetes.map((p) => [p.key, p.primes]));
+  const values = (y: MarketYear) => new Map(y.compagnies.map((p) => [p.key, p.primes]));
 
   useEffect(() => {
     let alive = true;
@@ -83,15 +83,17 @@ export function MarketCity({ locale, years, missing, colors }: { locale: SiteLoc
       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }} onKeyUp={halt} onBlur={halt}
       className="grid size-11 touch-none select-none place-items-center rounded-xl border border-line bg-surface text-ink shadow-panel cursor-pointer">{icon}</button>;
   };
-  const hit = picked ? year.planetes.find((p) => p.key === picked) : undefined;
+  const hit = picked ? year.compagnies.find((p) => p.key === picked) : undefined;
   const lot = picked ? city.lots.find((l) => l.key === picked) : undefined;
   const pc = pctSign(locale);
+  // calculée seulement si l'exercice précédent est publié
+  const growth = (g: number | null) => (g === null ? d.na : `${g > 0 ? "+" : ""}${n(g, 1)}`);
 
   return (
     <Card className="overflow-hidden p-0" data-testid="city" data-state={state} data-year={year.annee} data-mode={mode}>
       <div ref={box} className="relative h-[clamp(22rem,62vh,40rem)] overflow-hidden bg-surface-2">
         <canvas ref={canvas} tabIndex={0} role="img" data-testid="city-canvas" className={cn("block size-full touch-none", state !== "ready" && "invisible")}
-          aria-label={fill(t.canvas, { y: year.annee, n: year.planetes.length, t: `${n(year.total, 0)} ${t.mdt}` })}
+          aria-label={fill(t.canvas, { y: year.annee, n: year.compagnies.length, t: `${n(year.total, 0)} ${t.mdt}` })}
           onKeyDown={(e) => keys(e, true)} onKeyUp={(e) => keys(e, false)} onBlur={() => { held.current.clear(); api.current?.move(0, 0); }} />
         <div ref={labels} aria-hidden dir="ltr" className="pointer-events-none absolute inset-0 overflow-hidden" />
         <p className="pointer-events-none absolute start-3 top-3 rounded-xl border border-line bg-surface px-3 py-1.5 font-display text-2xl font-semibold tabular">{year.annee}</p>
@@ -100,7 +102,7 @@ export function MarketCity({ locale, years, missing, colors }: { locale: SiteLoc
           <div role="status" data-testid="city-card" className="absolute end-3 top-3 w-56 rounded-xl border border-line bg-surface p-3 text-sm shadow-panel">
             <button type="button" onClick={() => setPicked(null)} aria-label={t.close} className="absolute end-1 top-1 grid size-8 place-items-center rounded-full text-ink-2 hover:text-ink cursor-pointer"><X size={15} aria-hidden /></button>
             <p className="pe-7 font-semibold leading-tight">{lot.nom}</p>
-            {hit ? <dl className="mt-2 grid grid-cols-[1fr_auto] gap-x-2 gap-y-0.5 text-xs"><dt>{t.primes}</dt><dd className="tabular">{n(hit.primes, 1)} {t.mdt}</dd><dt>{t.part}</dt><dd className="tabular">{n(hit.part, 2)}{pc}</dd><dt>{t.rang}</dt><dd className="tabular">{hit.rang}</dd></dl>
+            {hit ? <dl className="mt-2 grid grid-cols-[1fr_auto] gap-x-2 gap-y-0.5 text-xs"><dt>{t.primes}</dt><dd className="tabular">{n(hit.primes, 1)} {t.mdt}</dd><dt>{t.part}</dt><dd className="tabular">{n(hit.part, 2)}{pc}</dd><dt>{t.rang}</dt><dd className="tabular">{hit.rang}</dd><dt>{t.growth}</dt><dd className="tabular">{growth(hit.croissance)}{hit.croissance === null ? "" : pc}</dd></dl>
               : <p className="mt-2 text-xs text-ink-2">{year.annee}{colon(locale)} {d.na}</p>}
             {lot.company_id !== null && <Link href={`/${locale}/compagnies/${lot.company_id}/`} className="mt-2 inline-block text-xs text-accent hover:underline">{t.sheet}</Link>}
           </div>
@@ -132,15 +134,15 @@ export function MarketCity({ locale, years, missing, colors }: { locale: SiteLoc
             </Select></div>
           </div>
         )}
-        <p className="text-sm" data-testid="city-total">{fill(t.total, { y: year.annee, n: year.planetes.length, t: `${n(year.total, 0)} ${t.mdt}` })}</p>
+        <p className="text-sm" data-testid="city-total">{fill(t.total, { y: year.annee, n: year.compagnies.length, t: `${n(year.total, 0)} ${t.mdt}` })}</p>
         <div className="max-w-3xl space-y-1 text-xs text-ink-2">
           <p>{mode === "walk" ? t.hintWalk : t.hintOver} {vr === "no" ? t.noVr : t.hintVr}</p>
           <p>{t.scale}</p><p>{t.money}</p>
           {missing.length > 0 && <p data-testid="city-missing">{fill(t.missing, { y: missing.join(", ") })}</p>}
         </div>
         <ChartTable summary={t.table} caption={fill(t.tableCaption, { y: year.annee })} exportLabel={d.exportLabel} filename={`ville-${year.annee}`}
-          columns={[{ label: t.rang, numeric: true }, { label: t.societe }, { label: `${t.primes} (${t.mdt})`, numeric: true }, { label: `${t.part} (%)`, numeric: true }]}
-          rows={year.planetes.map((p) => [{ raw: p.rang, text: String(p.rang) }, { raw: p.nom, text: p.nom }, { raw: p.primes, text: n(p.primes, 1) }, { raw: p.part, text: n(p.part, 2) }])} />
+          columns={[{ label: t.rang, numeric: true }, { label: t.societe }, { label: `${t.primes} (${t.mdt})`, numeric: true }, { label: `${t.part} (%)`, numeric: true }, { label: `${t.growth} (%)`, numeric: true }]}
+          rows={year.compagnies.map((p) => [{ raw: p.rang, text: String(p.rang) }, { raw: p.nom, text: p.nom }, { raw: p.primes, text: n(p.primes, 1) }, { raw: p.part, text: n(p.part, 2) }, { raw: p.croissance ?? "", text: growth(p.croissance) }])} />
         <SourceLink locale={locale} sourceId="ftusa_secteur" url={pageUrl(year.url, year.page)} page={year.page} />
       </div>
     </Card>

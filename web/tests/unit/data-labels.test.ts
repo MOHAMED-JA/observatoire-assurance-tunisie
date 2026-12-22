@@ -22,7 +22,6 @@ import { getCalendrierDict } from "@/lib/i18n-calendrier";
 import { getCityDict } from "@/lib/i18n-ville";
 import { getCodeDict } from "@/lib/i18n-code";
 import { getDuelDict } from "@/lib/i18n-duel";
-import { getGalaxyDict } from "@/lib/i18n-galaxie";
 import { getGrapheDict } from "@/lib/i18n-graphe";
 import { getLfDict } from "@/lib/i18n-lf";
 import { getLot3Dict } from "@/lib/i18n-lot3";
@@ -125,7 +124,7 @@ describe("page Tunisie, Maroc et Algérie en anglais", () => {
     const flat = (o: unknown, p = ""): [string, string][] => typeof o === "string" ? [[p, o]]
       : o && typeof o === "object" ? Object.entries(o).flatMap(([k, v]) => flat(v, `${p}.${k}`)) : [];
     const vars = (s: string) => [...new Set(s.replace("{q}", "{o}").match(/\{\w+\}/g) ?? [])].sort().join();
-    for (const get of [getApprendreDict, getCalendrierDict, getCityDict, getCodeDict, getDuelDict, getGalaxyDict, getGrapheDict, getLfDict, getLot3Dict, getLot4Dict,
+    for (const get of [getApprendreDict, getCalendrierDict, getCityDict, getCodeDict, getDuelDict, getGrapheDict, getLfDict, getLot3Dict, getLot4Dict,
       getMillesimesDict, getProjectionsDict, getSalleDict, getTempsDict, getVersionsDict, getVideoDict]) {
       const en = new Map(flat(get("en"))), fr = flat(get("fr"));
       for (const [k, v] of fr) {

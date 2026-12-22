@@ -35,7 +35,7 @@ const PAGE_WORDS: Partial<Record<NavKey, string>> = {
   builder: "graphiques|constructeur|الرسوم|charts", sql: "sql", simulator: "simulateur de scenarios|scenarios|السيناريوهات", fan: "projections|الاسقاطات", report: "rapport mensuel|rapport du mois|التقرير الشهري|monthly report",
   video: "video|video du mois|الفيديو|فيديو", presentation: "presentation|mode presentation|العرض", control: "salle de controle|غرفه المراقبه|control room", story: "recit|secteur en bref|القطاع باختصار|story",
   city: "ville|ville 3d|مدينه|city|3d city", copilot: "copilote|المساعد الصوتي|copilot",
-  galaxy: "galaxie|مجره|galaxy", time: "machine a remonter le temps|الزمن|time machine", graph: "graphe|شبكه المعارف|knowledge graph",
+  time: "machine a remonter le temps|الزمن|time machine", graph: "graphe|شبكه المعارف|knowledge graph",
   learn: "apprendre|glossaire|exercices|تعلم|مسرد|learn|glossary", vintage: "donnees a une date|millesimes", morocco: "maroc|algerie|المغرب|الجزائر|morocco|algeria", motor: "auto|automobile|voiture|السيارات|سيارات|motor|car|cars",
   life: "vie|assurance vie|الحياه|life", health: "sante|maladie|groupe maladie|الصحه|المرض|health", duel: "duel|مواجهه|head to head", merger: "fusion|simulateur de fusion|الاندماج|merger", why: "pourquoi ce chiffre a change|variations",
   search: "recherche|البحث|search", api: "donnees ouvertes|api|البيانات المفتوحه|open data", cite: "citer|kit presse|الاستشهاد|cite|press kit", proofs: "preuves|archives|الاثباتات|proofs",

@@ -1,6 +1,6 @@
 // Ville de l'assurance : chaque compagnie est un immeuble. Seule la HAUTEUR porte une donnée (primes émises publiées
 // par la FTUSA) ; l'emprise au sol est la même pour toutes et la parcelle ne change jamais d'une année à l'autre.
-import type { GalaxyYear } from "./galaxy";
+import type { MarketYear } from "./market-years";
 
 /** Hauteur (en unités de scène) de la plus forte valeur de toutes les années : l'échelle ne bouge pas. */
 export const MAX_HEIGHT = 34;
@@ -24,9 +24,9 @@ export function spiral(n: number): [number, number][] {
 }
 
 /** Une parcelle par compagnie ayant existé, les plus grandes (maximum atteint) au centre. */
-export function buildCity(years: GalaxyYear[]): City {
+export function buildCity(years: MarketYear[]): City {
   const m = new Map<string, Omit<Lot, "x" | "z">>();
-  for (const y of years) for (const p of y.planetes) {
+  for (const y of years) for (const p of y.compagnies) {
     const cur = m.get(p.key);
     m.set(p.key, { key: p.key, nom: p.nom, company_id: p.company_id, peak: Math.max(cur?.peak ?? 0, p.primes) });
   }
