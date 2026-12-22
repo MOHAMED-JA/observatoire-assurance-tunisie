@@ -490,8 +490,30 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
 - **Limite** : ces versions ne contiennent pas les changements postérieurs. Celui relevé dans les textes déjà collectés :
   loi de finances 2025 (loi n° 2024-48), article 18, qui remplace le Fonds de garantie des victimes des accidents de la
   circulation par un compte du Trésor, abroge les articles 172 et 174 à 176 au 1er janvier 2025 et maintient l'article 173
-  jusqu'au décret prévu. La page le signale. Les lois de finances 2020 à 2024 n'ont pas été dépouillées article par
-  article ; la page avertit qu'un texte plus récent a pu modifier un article.
+  jusqu'au décret prévu. La page le signale. La page renvoie au tableau des changements apportés par les lois de
+  finances 2020 à 2027 (section suivante) et avertit qu'un texte plus récent a pu modifier un article.
+
+### Lois de finances 2020 à 2024 et code des assurances (22/12/2026)
+
+- Source `jibaya_codes` : cinq PDF de l'édition française du JORT, documents fixes, base
+  `https://jibaya.tn/wp-content/uploads/2024/`. Aucune version arabe de ces lois n'a été trouvée sur jibaya.tn.
+  - 2020 : loi n° 2019-78 du 23/12/2019, `01/Loi-de-Finances-2020-FR.pdf`, 58 articles ;
+  - 2021 : loi n° 2020-46 du 23/12/2020, `01/Loi2020_46.pdf`, 42 articles ;
+  - 2022 : décret-loi n° 2021-21 du 28/12/2021, `01/Loi-de-Finances-2022.pdf`, 74 articles ;
+  - 2023 : décret-loi n° 2022-79 du 22/12/2022, `02/Decret-loi2022_79_compressed.pdf`, 77 articles ;
+  - 2024 : loi n° 2023-13 du 11/12/2023, `02/Loi2023_13.pdf`, 70 articles.
+- Découpage en français : « Art. N - » en début de ligne, numéros qui se suivent, fin à « Tunis, le … ». « Article N : »
+  en toutes lettres est un texte cité, sauf quand la loi n'a pas d'« Art. N » (article 40 de la loi 2021).
+- Résultat : **2020, article 21** modifie l'article 176 du code (takaful) ; **2025, article 18** abroge les articles 172
+  et 174 à 176. Les lois 2021 à 2024, 2026 et 2027 ne modifient pas le code (certaines le citent). Autres mesures sur
+  l'assurance : 2020, articles 11 à 20 et 22 ; 2021, article 16 ; 2024, articles 15 et 64 ; rien en 2022 ni en 2023.
+- Pour 2025 et 2026, jibaya.tn publie aussi une édition française : le texte arabe reste prioritaire, et la comparaison
+  n'est faite qu'entre deux lois lues dans la même langue. Une loi hors comparaison n'exporte que ses articles sur
+  l'assurance (`complet: false`).
+- Tableau rédigé à la main dans `web/lib/code-changes.ts` ; chaque passage cité est contrôlé par
+  `web/tests/unit/code-changes.test.ts`.
+- **Limites** : lois de finances initiales seulement (ni complémentaires ou rectificatives, ni autres lois). Les pages
+  sans texte des PDF 2021 à 2024 viennent après la signature (tableaux annexés) et ne sont pas lues.
 
 ## S21 — FTUSA : cadre institutionnel ✅ (vérifié le 07/12/2026)
 

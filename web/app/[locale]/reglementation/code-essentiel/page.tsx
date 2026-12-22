@@ -13,6 +13,7 @@ import { getReglementation } from "@/lib/data";
 import type { Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { getCodeDict } from "@/lib/i18n-code";
+import { getLfDict } from "@/lib/i18n-lf";
 import { PATHS } from "@/lib/nav";
 import { blockAnchors, docTitle } from "@/lib/reglementation";
 import { sectionMeta } from "@/lib/seo";
@@ -69,6 +70,7 @@ export default async function CodeEssentielPage({ params }: { params: Promise<{ 
           <div className="max-w-[85ch] space-y-1">
             <p>{c.notice}</p>
             <p className="text-ink-2">{t(c.versions, { fr: year("fr"), ar: year("ar") })}</p>
+            <p><Link href={`/${locale}/${PATHS.regulation}lois-de-finances/#code`} className={link} data-testid="code-laws">{getLfDict(locale).codeLink}</Link></p>
           </div>
         </div>
       </div>

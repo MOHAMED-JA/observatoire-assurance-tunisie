@@ -1,5 +1,5 @@
 {
- "date_export": "2026-12-22T00:17:08+00:00",
+ "date_export": "2026-12-22T07:32:43+00:00",
  "themes": {
   "code_assurances": {
    "fr": "Code des assurances",
@@ -1730,7 +1730,7 @@
        "numero": 17
       }
      ],
-     "date_collecte": "2026-12-13T13:19:54Z",
+     "date_collecte": "2026-12-22T07:29:53Z",
      "fichier": "textes/loi-2026-22.ar.json"
     }
    },
@@ -1841,7 +1841,7 @@
        "numero": 17
       }
      ],
-     "date_collecte": "2026-12-16T15:59:55Z",
+     "date_collecte": "2026-12-22T07:23:27Z",
      "fichier": "textes/loi-2026-22-art3.ar.json"
     }
    },
@@ -1982,7 +1982,7 @@
        "numero": 48
       }
      ],
-     "date_collecte": "2026-12-14T22:39:21Z",
+     "date_collecte": "2026-12-22T07:11:19Z",
      "fichier": "textes/loi-2025-17-art1.fr.json"
     }
    },
@@ -2053,7 +2053,7 @@
        "numero": 48
       }
      ],
-     "date_collecte": "2026-12-14T22:41:39Z",
+     "date_collecte": "2026-12-22T07:21:33Z",
      "fichier": "textes/loi-2025-17-art3.ar.json"
     }
    },
@@ -2399,7 +2399,7 @@
        "numero": 13
       }
      ],
-     "date_collecte": "2026-12-14T22:41:20Z",
+     "date_collecte": "2026-12-22T07:21:15Z",
      "fichier": "textes/loi-2024-48-art1.fr.json"
     }
    },
@@ -2505,7 +2505,7 @@
        "numero": 13
       }
      ],
-     "date_collecte": "2026-12-18T08:19:16Z",
+     "date_collecte": "2026-12-22T07:22:35Z",
      "fichier": "textes/loi-2024-48-art3.ar.json"
     }
    },
@@ -2575,7 +2575,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:18:32Z",
+     "date_collecte": "2026-12-22T07:22:09Z",
      "fichier": "textes/note-commune-2024-3.ar.json"
     }
    },
@@ -2616,7 +2616,7 @@
        "numero": 48
       }
      ],
-     "date_collecte": "2026-12-18T08:18:21Z",
+     "date_collecte": "2026-12-22T07:21:56Z",
      "fichier": "textes/note-commune-2024-4.ar.json"
     }
    },
@@ -2651,7 +2651,7 @@
       "base": "texte"
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-18T08:18:11Z",
+     "date_collecte": "2026-12-22T07:21:47Z",
      "fichier": "textes/note-commune-2024-5.ar.json"
     }
    },
@@ -2727,8 +2727,179 @@
        "numero": 48
       }
      ],
-     "date_collecte": "2026-12-18T08:17:51Z",
+     "date_collecte": "2026-12-22T07:21:36Z",
      "fichier": "textes/note-commune-2024-9.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "loi-2023-13",
+   "cle": "loi:2023:13",
+   "type": "loi",
+   "numero": 13,
+   "annee": 2023,
+   "date": "2023-12-11",
+   "code": null,
+   "theme": "lois_finances",
+   "titres": {
+    "fr": "Loi n° 2023-13 du 11 décembre 2023 portant loi de finances pour l'année 2024 (JORT n° 144 du 12/12/2023)"
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2024/02/Loi2023_13.pdf",
+     "page": "https://jibaya.tn/docs/loi-de-finances-2024/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 122,
+     "nb_articles": 71,
+     "nb_caracteres": 84610,
+     "version": {
+      "annee": 2022,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1960,
+       "numero": 22
+      },
+      {
+       "type": "loi",
+       "annee": 1977,
+       "numero": 54
+      },
+      {
+       "type": "loi",
+       "annee": 1982,
+       "numero": 27
+      },
+      {
+       "type": "loi",
+       "annee": 1982,
+       "numero": 91
+      },
+      {
+       "type": "loi",
+       "annee": 1983,
+       "numero": 112
+      },
+      {
+       "type": "loi",
+       "annee": 1983,
+       "numero": 113
+      },
+      {
+       "type": "loi",
+       "annee": 1984,
+       "numero": 2
+      },
+      {
+       "type": "loi",
+       "annee": 1984,
+       "numero": 84
+      },
+      {
+       "type": "loi",
+       "annee": 1987,
+       "numero": 83
+      },
+      {
+       "type": "loi",
+       "annee": 1988,
+       "numero": 145
+      },
+      {
+       "type": "loi",
+       "annee": 1989,
+       "numero": 113
+      },
+      {
+       "type": "loi",
+       "annee": 2001,
+       "numero": 123
+      },
+      {
+       "type": "loi",
+       "annee": 2002,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 106
+      },
+      {
+       "type": "loi",
+       "annee": 2012,
+       "numero": 27
+      },
+      {
+       "type": "loi",
+       "annee": 2013,
+       "numero": 5
+      },
+      {
+       "type": "loi",
+       "annee": 2013,
+       "numero": 54
+      },
+      {
+       "type": "loi",
+       "annee": 2015,
+       "numero": 53
+      },
+      {
+       "type": "loi",
+       "annee": 2016,
+       "numero": 78
+      },
+      {
+       "type": "loi",
+       "annee": 2017,
+       "numero": 8
+      },
+      {
+       "type": "loi",
+       "annee": 2017,
+       "numero": 66
+      },
+      {
+       "type": "loi",
+       "annee": 2018,
+       "numero": 20
+      },
+      {
+       "type": "loi",
+       "annee": 2018,
+       "numero": 56
+      },
+      {
+       "type": "loi",
+       "annee": 2019,
+       "numero": 9
+      },
+      {
+       "type": "loi",
+       "annee": 2019,
+       "numero": 78
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2021,
+       "numero": 21
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2022,
+       "numero": 79
+      }
+     ],
+     "date_collecte": "2026-12-22T06:57:11Z",
+     "fichier": "textes/loi-2023-13.fr.json"
     }
    },
    "doublons": []
@@ -2940,6 +3111,162 @@
      "modificatifs": [],
      "date_collecte": "2026-12-18T07:57:02Z",
      "fichier": "textes/avenant-2022-3.fr.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "decret-loi-2022-79",
+   "cle": "decret_loi:2022:79",
+   "type": "decret_loi",
+   "numero": 79,
+   "annee": 2022,
+   "date": "2022-12-22",
+   "code": null,
+   "theme": "lois_finances",
+   "titres": {
+    "fr": "Décret-loi n° 2022-79 du 22 décembre 2022 portant loi de finances pour l'année 2023 (JORT n° 141 du 23/12/2022)"
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2024/02/Decret-loi2022_79_compressed.pdf",
+     "page": "https://jibaya.tn/docs/loi-de-finances-2023/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 108,
+     "nb_articles": 86,
+     "nb_caracteres": 84139,
+     "version": {
+      "annee": 2021,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1974,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 1977,
+       "numero": 54
+      },
+      {
+       "type": "loi",
+       "annee": 1984,
+       "numero": 2
+      },
+      {
+       "type": "loi",
+       "annee": 1985,
+       "numero": 12
+      },
+      {
+       "type": "loi",
+       "annee": 1988,
+       "numero": 145
+      },
+      {
+       "type": "loi",
+       "annee": 1989,
+       "numero": 113
+      },
+      {
+       "type": "decret",
+       "annee": 1991,
+       "numero": 1391
+      },
+      {
+       "type": "decret",
+       "annee": 1993,
+       "numero": 2115
+      },
+      {
+       "type": "loi",
+       "annee": 1997,
+       "numero": 88
+      },
+      {
+       "type": "loi",
+       "annee": 1999,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2001,
+       "numero": 94
+      },
+      {
+       "type": "loi",
+       "annee": 2002,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 82
+      },
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 106
+      },
+      {
+       "type": "loi",
+       "annee": 2008,
+       "numero": 77
+      },
+      {
+       "type": "loi",
+       "annee": 2012,
+       "numero": 27
+      },
+      {
+       "type": "loi",
+       "annee": 2014,
+       "numero": 59
+      },
+      {
+       "type": "loi",
+       "annee": 2016,
+       "numero": 78
+      },
+      {
+       "type": "loi",
+       "annee": 2017,
+       "numero": 8
+      },
+      {
+       "type": "loi",
+       "annee": 2017,
+       "numero": 66
+      },
+      {
+       "type": "loi",
+       "annee": 2018,
+       "numero": 56
+      },
+      {
+       "type": "loi",
+       "annee": 2019,
+       "numero": 47
+      },
+      {
+       "type": "loi",
+       "annee": 2020,
+       "numero": 46
+      },
+      {
+       "type": "decret_loi",
+       "annee": 2021,
+       "numero": 21
+      }
+     ],
+     "date_collecte": "2026-12-22T06:57:04Z",
+     "fichier": "textes/decret-loi-2022-79.fr.json"
     }
    },
    "doublons": []
@@ -3332,6 +3659,157 @@
    "doublons": []
   },
   {
+   "slug": "decret-loi-2021-21",
+   "cle": "decret_loi:2021:21",
+   "type": "decret_loi",
+   "numero": 21,
+   "annee": 2021,
+   "date": "2021-12-28",
+   "code": null,
+   "theme": "lois_finances",
+   "titres": {
+    "fr": "Décret-loi n° 2021-21 du 28 décembre 2021 portant loi de finances pour l'année 2022 (JORT n° 119 du 28/12/2021)"
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2022.pdf",
+     "page": "https://jibaya.tn/docs/decret-loi-n-2021-21-du-28-decembre-2021-portant-loi-de-finances-pour-lannee-2022/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 107,
+     "nb_articles": 84,
+     "nb_caracteres": 92415,
+     "version": {
+      "annee": 2020,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1988,
+       "numero": 62
+      },
+      {
+       "type": "loi",
+       "annee": 1989,
+       "numero": 113
+      },
+      {
+       "type": "loi",
+       "annee": 1989,
+       "numero": 115
+      },
+      {
+       "type": "loi",
+       "annee": 1994,
+       "numero": 42
+      },
+      {
+       "type": "loi",
+       "annee": 1998,
+       "numero": 14
+      },
+      {
+       "type": "loi",
+       "annee": 1999,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2001,
+       "numero": 83
+      },
+      {
+       "type": "loi",
+       "annee": 2002,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2003,
+       "numero": 80
+      },
+      {
+       "type": "loi",
+       "annee": 2004,
+       "numero": 76
+      },
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 82
+      },
+      {
+       "type": "loi",
+       "annee": 2012,
+       "numero": 1
+      },
+      {
+       "type": "loi",
+       "annee": 2012,
+       "numero": 27
+      },
+      {
+       "type": "loi",
+       "annee": 2014,
+       "numero": 59
+      },
+      {
+       "type": "loi",
+       "annee": 2015,
+       "numero": 53
+      },
+      {
+       "type": "loi",
+       "annee": 2016,
+       "numero": 71
+      },
+      {
+       "type": "loi",
+       "annee": 2017,
+       "numero": 8
+      },
+      {
+       "type": "loi",
+       "annee": 2017,
+       "numero": 66
+      },
+      {
+       "type": "loi",
+       "annee": 2018,
+       "numero": 56
+      },
+      {
+       "type": "loi",
+       "annee": 2019,
+       "numero": 9
+      },
+      {
+       "type": "loi",
+       "annee": 2019,
+       "numero": 47
+      },
+      {
+       "type": "loi",
+       "annee": 2019,
+       "numero": 78
+      },
+      {
+       "type": "loi",
+       "annee": 2020,
+       "numero": 46
+      }
+     ],
+     "date_collecte": "2026-12-22T06:56:57Z",
+     "fichier": "textes/decret-loi-2021-21.fr.json"
+    }
+   },
+   "doublons": []
+  },
+  {
    "slug": "reglement-2021-1",
    "cle": "reglement:2021:1",
    "type": "reglement",
@@ -3514,6 +3992,87 @@
    "doublons": []
   },
   {
+   "slug": "loi-2020-46",
+   "cle": "loi:2020:46",
+   "type": "loi",
+   "numero": 46,
+   "annee": 2020,
+   "date": "2020-12-23",
+   "code": null,
+   "theme": "lois_finances",
+   "titres": {
+    "fr": "Loi n° 2020-46 du 23 décembre 2020 portant loi de finances pour l'année 2021 (JORT n° 128 du 25/12/2020)"
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2024/01/Loi2020_46.pdf",
+     "page": "https://jibaya.tn/docs/loi-n-2020-46-du-23-decembre-2020-portant-loi-de-finances-pour-lannee-2021/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 100,
+     "nb_articles": 45,
+     "nb_caracteres": 54455,
+     "version": {
+      "annee": 2018,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1983,
+       "numero": 113
+      },
+      {
+       "type": "loi",
+       "annee": 1988,
+       "numero": 62
+      },
+      {
+       "type": "loi",
+       "annee": 1999,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2001,
+       "numero": 123
+      },
+      {
+       "type": "loi",
+       "annee": 2002,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 82
+      },
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 106
+      },
+      {
+       "type": "loi",
+       "annee": 2010,
+       "numero": 29
+      },
+      {
+       "type": "loi",
+       "annee": 2018,
+       "numero": 56
+      }
+     ],
+     "date_collecte": "2026-12-22T06:56:50Z",
+     "fichier": "textes/loi-2020-46.fr.json"
+    }
+   },
+   "doublons": []
+  },
+  {
    "slug": "decret-2019-419",
    "cle": "decret:2019:419",
    "type": "decret",
@@ -3605,6 +4164,132 @@
      "modificatifs": [],
      "date_collecte": "2026-12-10T21:52:28Z",
      "fichier": "textes/decret-2019-54.ar.json"
+    }
+   },
+   "doublons": []
+  },
+  {
+   "slug": "loi-2019-78",
+   "cle": "loi:2019:78",
+   "type": "loi",
+   "numero": 78,
+   "annee": 2019,
+   "date": "2019-12-23",
+   "code": null,
+   "theme": "lois_finances",
+   "titres": {
+    "fr": "Loi n° 2019-78 du 23 décembre 2019 portant loi de finances pour l'année 2020 (JORT n° 104 du 27/12/2019)"
+   },
+   "versions": {
+    "fr": {
+     "source_id": "jibaya_codes",
+     "url": "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2020-FR.pdf",
+     "page": "https://jibaya.tn/docs/loi-n-2019-78-du-23-decembre-2019-portant-loi-de-finances-pour-lannee-2020/",
+     "lisible": true,
+     "motif": null,
+     "ocr": false,
+     "pages": 93,
+     "nb_articles": 65,
+     "nb_caracteres": 286826,
+     "version": {
+      "annee": 2019,
+      "date": null,
+      "base": "modificatifs"
+     },
+     "modificatifs": [
+      {
+       "type": "loi",
+       "annee": 1979,
+       "numero": 66
+      },
+      {
+       "type": "loi",
+       "annee": 1980,
+       "numero": 88
+      },
+      {
+       "type": "loi",
+       "annee": 1982,
+       "numero": 91
+      },
+      {
+       "type": "loi",
+       "annee": 1989,
+       "numero": 113
+      },
+      {
+       "type": "loi",
+       "annee": 1999,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2000,
+       "numero": 98
+      },
+      {
+       "type": "loi",
+       "annee": 2001,
+       "numero": 123
+      },
+      {
+       "type": "loi",
+       "annee": 2002,
+       "numero": 101
+      },
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 82
+      },
+      {
+       "type": "loi",
+       "annee": 2005,
+       "numero": 106
+      },
+      {
+       "type": "loi",
+       "annee": 2010,
+       "numero": 29
+      },
+      {
+       "type": "loi",
+       "annee": 2011,
+       "numero": 7
+      },
+      {
+       "type": "loi",
+       "annee": 2014,
+       "numero": 47
+      },
+      {
+       "type": "loi",
+       "annee": 2015,
+       "numero": 53
+      },
+      {
+       "type": "loi",
+       "annee": 2017,
+       "numero": 1
+      },
+      {
+       "type": "loi",
+       "annee": 2017,
+       "numero": 66
+      },
+      {
+       "type": "loi",
+       "annee": 2018,
+       "numero": 56
+      },
+      {
+       "type": "loi",
+       "annee": 2019,
+       "numero": 47
+      }
+     ],
+     "date_collecte": "2026-12-22T06:56:45Z",
+     "fichier": "textes/loi-2019-78.fr.json"
     }
    },
    "doublons": []
@@ -4928,7 +5613,7 @@
        "numero": 30
       }
      ],
-     "date_collecte": "2026-12-21T07:02:22Z",
+     "date_collecte": "2026-12-22T06:59:13Z",
      "fichier": "textes/loi-2015-53.fr.json"
     }
    },
@@ -9988,7 +10673,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-14T22:40:46Z",
+     "date_collecte": "2026-12-22T07:13:22Z",
      "fichier": "textes/note-commune-2-loi-2024-48.fr.json"
     }
    },
@@ -10072,7 +10757,7 @@
        "numero": 114
       }
      ],
-     "date_collecte": "2026-12-14T22:40:35Z",
+     "date_collecte": "2026-12-22T07:12:35Z",
      "fichier": "textes/note-commune-3-loi-2024-48.fr.json"
     }
    },
@@ -10107,7 +10792,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-14T22:40:23Z",
+     "date_collecte": "2026-12-22T07:12:11Z",
      "fichier": "textes/note-commune-4-loi-2024-48.fr.json"
     }
    },
@@ -10142,7 +10827,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-14T22:40:14Z",
+     "date_collecte": "2026-12-22T07:11:59Z",
      "fichier": "textes/note-commune-5-loi-2024-48.fr.json"
     }
    },
@@ -10177,7 +10862,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-14T22:40:04Z",
+     "date_collecte": "2026-12-22T07:11:42Z",
      "fichier": "textes/note-commune-6-loi-2024-48.fr.json"
     }
    },
@@ -10253,7 +10938,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-14T22:39:34Z",
+     "date_collecte": "2026-12-22T07:11:34Z",
      "fichier": "textes/note-commune-9-loi-2024-48.fr.json"
     }
    },
@@ -10288,7 +10973,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-14T22:38:48Z",
+     "date_collecte": "2026-12-22T07:04:34Z",
      "fichier": "textes/note-commune-n02-commentaire-des-dispositions-de-l-e8e13f.ar.json"
     }
    },
@@ -10329,7 +11014,7 @@
        "numero": 17
       }
      ],
-     "date_collecte": "2026-12-14T22:38:38Z",
+     "date_collecte": "2026-12-22T07:04:16Z",
      "fichier": "textes/note-commune-n03-commentaire-des-dispositions-de-l-1f78a1.ar.json"
     }
    },
@@ -10364,7 +11049,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-14T22:37:56Z",
+     "date_collecte": "2026-12-22T07:02:01Z",
      "fichier": "textes/note-commune-n04-commentaire-des-dispositions-de-l-1369b7.ar.json"
     }
    },
@@ -10399,7 +11084,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-14T22:38:35Z",
+     "date_collecte": "2026-12-22T07:03:39Z",
      "fichier": "textes/note-commune-n05-commentaire-des-dispositions-de-l-f3e9d8.ar.json"
     }
    },
@@ -10440,7 +11125,7 @@
        "numero": 17
       }
      ],
-     "date_collecte": "2026-12-14T22:38:07Z",
+     "date_collecte": "2026-12-22T07:03:15Z",
      "fichier": "textes/note-commune-n06-commentaire-des-dispositions-des--ad2b69.ar.json"
     }
    },
@@ -10475,7 +11160,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-14T22:37:45Z",
+     "date_collecte": "2026-12-22T07:00:57Z",
      "fichier": "textes/note-commune-n07-commentaire-des-dispositions-de-l-1ff435.ar.json"
     }
    },
@@ -10551,7 +11236,7 @@
        "numero": 17
       }
      ],
-     "date_collecte": "2026-12-14T22:38:15Z",
+     "date_collecte": "2026-12-22T07:03:17Z",
      "fichier": "textes/note-commune-n08-commentaire-des-dispositions-de-l-6ef351.ar.json"
     }
    },
@@ -10638,7 +11323,7 @@
        "numero": 17
       }
      ],
-     "date_collecte": "2026-12-14T22:37:35Z",
+     "date_collecte": "2026-12-22T07:00:13Z",
      "fichier": "textes/note-commune-n09-commentaire-des-dispositions-de-l-d36afe.ar.json"
     }
    },
@@ -10673,7 +11358,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-14T22:39:26Z",
+     "date_collecte": "2026-12-22T07:11:23Z",
      "fichier": "textes/note-commune-n10-commentaire-des-dispositions-de-l-2a6485.ar.json"
     }
    },
@@ -10708,7 +11393,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-14T22:37:25Z",
+     "date_collecte": "2026-12-22T06:59:59Z",
      "fichier": "textes/note-commune-n10-commentaires-des-dispositions-de--13326c.ar.json"
     }
    },
@@ -10759,7 +11444,7 @@
        "numero": 56
       }
      ],
-     "date_collecte": "2026-12-14T22:37:15Z",
+     "date_collecte": "2026-12-22T06:59:37Z",
      "fichier": "textes/note-commune-n11-commentaire-des-dispositions-des--7134d9.ar.json"
     }
    },
@@ -10800,7 +11485,7 @@
        "numero": 13
       }
      ],
-     "date_collecte": "2026-12-14T22:37:06Z",
+     "date_collecte": "2026-12-22T06:59:26Z",
      "fichier": "textes/note-commune-n12-commentaire-des-dispositions-de-l-91f0ea.ar.json"
     }
    },
@@ -10835,7 +11520,7 @@
       "base": null
      },
      "modificatifs": [],
-     "date_collecte": "2026-12-14T22:36:56Z",
+     "date_collecte": "2026-12-22T06:59:18Z",
      "fichier": "textes/note-commune-n13-commentaire-des-dispositions-de-l-fea501.ar.json"
     }
    },

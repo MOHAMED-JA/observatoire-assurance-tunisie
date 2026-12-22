@@ -815,7 +815,19 @@ test("lois de finances : articles qui touchent l'assurance et comparaison articl
     await expect(page.getByTestId("lf-compare-list").getByTestId("lf-numbers")).toHaveCount(numbersFlagged);
     if (c.sans_suite.length) await expect(page.getByTestId("lf-dropped")).toContainText(String(c.sans_suite.length));
   }
+  // ce que chaque loi change dans le code des assurances (2020 à 2027)
+  await expect(page.getByTestId("lf-code-2020")).toContainText("Code modifié : art. 176");
+  await expect(page.getByTestId("lf-code-2022")).toContainText("Code inchangé");
+  await expect(page.getByTestId("lf-code-2025")).toContainText("art. 172, 174, 175, 176");
+  // une loi lue dans l'édition française s'affiche de gauche à droite
+  await page.getByTestId("lf-year").selectOption("2020");
+  await expect(page.getByTestId("lf-art-2020-21").locator("p[lang=fr]").first()).toHaveAttribute("dir", "ltr");
+  await expect(page.getByTestId("lf-source-note")).toContainText("Édition française");
   await axe(page);
+  await page.getByTestId("lf-code-2020").getByRole("link").first().click();
+  await expect(page).toHaveURL(/langue=fr#/);
+  await expect(page.locator(new URL(page.url()).hash)).toContainText("article 176 du code des assurances");
+  await expect(page.locator(new URL(page.url()).hash)).toBeInViewport();
   await page.goto("/ar/reglementation/lois-de-finances/");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("قوانين المالية والتأمين");
@@ -833,6 +845,7 @@ test("réglementation : l'essentiel du code des assurances", async ({ page }) =>
   await expect(page.getByTestId("code-delays").locator("tbody tr")).toHaveCount(delayRows().length);
   await expect(page.getByTestId("code-read")).toHaveCount(PROVISIONS.length);
   await expect(page.getByTestId("code-lf2025")).toContainText("1er janvier 2025");
+  await expect(page.getByTestId("code-laws")).toHaveAttribute("href", /lois-de-finances\/#code$/);
   await axe(page);
   // le lien ouvre bien l'article dans le lecteur
   await page.getByTestId("code-art-14").getByTestId("code-read").click();

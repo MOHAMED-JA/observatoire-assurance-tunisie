@@ -4,7 +4,10 @@ export type LfCible = { cle: string; fr: string };
 export type LfArticle = { n: number; titre: string; partie: string; texte: string; assurance: string[]; cibles: LfCible[] };
 export type LfLoi = {
   annee: number; titre: string; langue: string; url: string; source_id: string; slug: string | null; pages: number | null;
-  date_collecte: string; nb_articles: number; nb_assurance: number; articles: LfArticle[];
+  date_collecte: string; nb_articles: number; nb_assurance: number;
+  /** faux : loi hors comparaison, seuls ses articles qui touchent l'assurance sont exportés */
+  complet?: boolean;
+  articles: LfArticle[];
 };
 export type LfStatut = "proche" | "voisin" | "meme_disposition" | "nouveau";
 export type LfLigne = { n: number; statut: LfStatut; avec: number | null; score: number | null; cibles_communes: string[];

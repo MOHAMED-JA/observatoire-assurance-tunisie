@@ -507,7 +507,8 @@ def test_outdated_extraction_is_read_again_and_cached(store: Store, make_client,
     cache = tmp_path / "cache"
     pc.reglementation(max_docs=None, cache_dir=cache)
     url = "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.2_assurance_incendie.pdf"
-    assert (cache / "8.2.2_assurance_incendie.pdf").exists()
+    # la copie porte l'empreinte de l'adresse : deux documents de même nom ne se remplacent pas
+    assert [p.name[12:] for p in cache.glob("*assurance_incendie.pdf")] == ["-8.2.2_assurance_incendie.pdf"]
     store.conn.execute("UPDATE reg_textes SET extracteur=1, contenu=NULL WHERE url=?", (url,))
     store.conn.commit()
     calls.clear()

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BookOpen, FileText, RotateCcw, Search } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { Card } from "./ui/card";
-import { Segmented, Select } from "./ui/select";
+import { Select } from "./ui/select";
 import { fmtNumber, type Locale } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { getLfDict } from "@/lib/i18n-lf";
@@ -33,18 +33,20 @@ function StatutBadge({ statut, locale, short }: { statut: LfStatut; locale: Loca
   );
 }
 
-/** Texte arabe officiel (sens de lecture droite-gauche quelle que soit la langue de la page). */
-function ArabicText({ text, className }: { text: string; className?: string }) {
-  return <p lang="ar" dir="rtl" className={cn("text-[0.95rem] leading-loose whitespace-pre-line", className)}>{text}</p>;
+const dirOf = (langue: string) => (langue === "ar" ? "rtl" : "ltr");
+
+/** Texte officiel, dans le sens de lecture de sa langue quelle que soit celle de la page. */
+function OfficialText({ text, langue = "ar", className }: { text: string; langue?: string; className?: string }) {
+  return <p lang={langue} dir={dirOf(langue)} className={cn("text-[0.95rem] whitespace-pre-line", langue === "ar" ? "leading-loose" : "leading-relaxed", className)}>{text}</p>;
 }
 
-function ArticleHead({ a, locale, annee }: { a: LfArticle; locale: Locale; annee: number }) {
+function ArticleHead({ a, locale, annee, langue = "ar" }: { a: LfArticle; locale: Locale; annee: number; langue?: string }) {
   const L = getLfDict(locale);
   return (
     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
       <span className="font-semibold">{t(L.article, { n: a.n })}</span>
       <span className="text-xs text-ink-2">{t(L.law, { y: annee })}</span>
-      {a.titre ? <span lang="ar" dir="rtl" className="text-sm text-ink">{a.titre}</span>
+      {a.titre ? <span lang={langue} dir={dirOf(langue)} className="text-sm text-ink">{a.titre}</span>
         : <span className="text-sm text-ink-2">{L.untitled}</span>}
     </div>
   );
@@ -83,10 +85,10 @@ function InsuranceArticles({ data, loi, locale }: { data: LoisFinances; loi: LfL
         return (
           <li key={a.n}>
             <Card className="space-y-3 p-5" data-testid={`lf-art-${loi.annee}-${a.n}`}>
-              <ArticleHead a={a} locale={locale} annee={loi.annee} />
-              {a.partie && <p lang="ar" dir="rtl" className="text-xs text-ink-2">{a.partie}</p>}
+              <ArticleHead a={a} locale={locale} annee={loi.annee} langue={loi.langue} />
+              {a.partie && <p lang={loi.langue} dir={dirOf(loi.langue)} className="text-xs text-ink-2">{a.partie}</p>}
               <Categories a={a} data={data} locale={locale} />
-              <ArabicText text={a.texte} />
+              <OfficialText text={a.texte} langue={loi.langue} />
               <Targets a={a} locale={locale} />
               {back && c && (
                 <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3 text-sm" data-testid={`lf-back-${a.n}`}>
@@ -172,14 +174,14 @@ function Comparison({ data, locale }: { data: LoisFinances; locale: Locale }) {
                 <div className="mt-3 grid gap-3 md:grid-cols-2">
                   <div className="min-w-0 rounded-xl border border-line p-3">
                     <ArticleHead a={recent} locale={locale} annee={c.recente} />
-                    <ArabicText text={recent.texte} className="mt-2" />
+                    <OfficialText text={recent.texte} className="mt-2" />
                     <Targets a={recent} locale={locale} />
                   </div>
                   <div className="min-w-0 rounded-xl border border-line p-3">
                     {ancien ? (
                       <>
                         <ArticleHead a={ancien} locale={locale} annee={c.precedente} />
-                        <ArabicText text={ancien.texte} className="mt-2" />
+                        <OfficialText text={ancien.texte} className="mt-2" />
                         <Targets a={ancien} locale={locale} />
                       </>
                     ) : <p className="text-sm text-ink-2">{t(L.noCounterpart, { y: c.precedente })}</p>}
@@ -216,8 +218,9 @@ export function LfExplorer({ data, locale }: { data: LoisFinances; locale: Local
             <p className="mt-1 text-sm text-ink-2">{L.assuranceSub}</p>
           </div>
           {years.length > 1 && (
-            <Segmented label={L.year} value={year}
-              options={years.map((y) => ({ value: y, label: y }))} onChange={setYear} />
+            <Select id="lf-year" label={L.year} value={year} onChange={(e) => setYear(e.target.value)} data-testid="lf-year">
+              {years.map((y) => <option key={y} value={y}>{y}</option>)}
+            </Select>
           )}
         </div>
         <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
@@ -229,7 +232,7 @@ export function LfExplorer({ data, locale }: { data: LoisFinances; locale: Local
           <a href={loi.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-accent hover:underline">
             <FileText size={15} aria-hidden />{loi.source_id === "jort_lapresse" ? L.pressPdf : L.pdf}
           </a>
-          <span className="text-xs text-ink-2" data-testid="lf-source-note">{loi.source_id === "jort_lapresse" ? L.pressNote : L.arabicOnly}</span>
+          <span className="text-xs text-ink-2" data-testid="lf-source-note">{loi.source_id === "jort_lapresse" ? L.pressNote : loi.langue === "fr" ? L.frenchOnly : L.arabicOnly}</span>
         </p>
         <InsuranceArticles data={data} loi={loi} locale={locale} />
       </section>

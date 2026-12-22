@@ -7730,20 +7730,6 @@
    "statut": "en_attente"
   },
   {
-   "url": "https://jibaya.tn/wp-content/uploads/2025/03/مذكرة-عامة-عدد-08.pdf",
-   "sha256": "7a5d88e0819ffe1e992580648cfbf16e0e9f29374ddafbe59f499d9298ff7207",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
-  },
-  {
-   "url": "https://jibaya.tn/wp-content/uploads/2025/03/مذكرة-عامة-عدد-07.pdf",
-   "sha256": "6a12f41bd6498c8de345389ae6eb76c2565e62c8f646f4c24438a97e3a0bc007",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
-  },
-  {
    "url": "https://jibaya.tn/wp-content/uploads/2025/03/Note-Commune-N°06.pdf",
    "sha256": "ed83cd800f3e80e4a84dabc0a83f23ffdf1755ed9a685a285cb392be8ab84d82",
    "archive": null,
@@ -7814,13 +7800,6 @@
    "statut": "en_attente"
   },
   {
-   "url": "https://jibaya.tn/wp-content/uploads/2025/03/مذكرة-عامة-عدد-06.pdf",
-   "sha256": "04dc46e0f265e66d327e30abce09e879266bbfbb0bf5cc1435907fba95eadc07",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
-  },
-  {
    "url": "https://jibaya.tn/wp-content/uploads/2025/02/مذكرة-عامة-عدد-5.pdf",
    "sha256": "ec0825af37470a55db44ddfe3a9d3d5fc0922357543992f83f8f60dd0b1b3832",
    "archive": null,
@@ -7870,6 +7849,62 @@
    "statut": "en_attente"
   },
   {
+   "url": "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2020-FR.pdf",
+   "sha256": "f801cfe74179ce8d410417a3e6ab5ff272e4c3f37f61d3efa66357bff6e50f7c",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2024/01/Loi2020_46.pdf",
+   "sha256": "4097fbc7b96d976357dd4449f45554d2f4368427b9845e924cb403ab52b402cb",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2022.pdf",
+   "sha256": "fe68b788a0614e0d9cb3a794cb8a4345801de35738c789642c07b50b8d9da0ae",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2024/02/Decret-loi2022_79_compressed.pdf",
+   "sha256": "9d68f8b5893b5a26c9a065539d73162d909d8396036afb6f5480c2c7c123ff47",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2024/02/Loi2023_13.pdf",
+   "sha256": "be2b836349e3bba584c99048853b989c94388c80d019de520f881bf230a3b756",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/03/مذكرة-عامة-عدد-06.pdf",
+   "sha256": "04dc46e0f265e66d327e30abce09e879266bbfbb0bf5cc1435907fba95eadc07",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/03/مذكرة-عامة-عدد-07.pdf",
+   "sha256": "6a12f41bd6498c8de345389ae6eb76c2565e62c8f646f4c24438a97e3a0bc007",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2025/03/مذكرة-عامة-عدد-08.pdf",
+   "sha256": "7a5d88e0819ffe1e992580648cfbf16e0e9f29374ddafbe59f499d9298ff7207",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
+  },
+  {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2018-11-2026.pdf",
    "sha256": "87ef69844f9e9b1b599f252a92d00195514096a336e41ac56f343fcd58192e53",
    "archive": null,
@@ -7888,6 +7923,6 @@
   "archive": 143,
   "existant": 161,
   "echec": 48,
-  "en_attente": 774
+  "en_attente": 779
  }
 }

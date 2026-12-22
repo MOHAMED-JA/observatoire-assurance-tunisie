@@ -20,7 +20,7 @@ const fr = {
   notice: [
     "Le site compare deux copies publiées, pas deux numéros du Journal officiel. Une différence peut venir d'une loi, ou d'une faute de copie dans l'une des deux versions.",
     "Quand la version récente nomme le texte modificatif (loi, décret-loi), il est affiché sous l'article. Sans cette mention, vérifiez dans les documents.",
-    "La ponctuation, les espaces et la mise en page ne sont pas comparés. Les textes parus après la version récente ne sont pas pris en compte : pour le code des assurances, c'est le cas de la loi de finances 2025. Cette page n'est pas un avis juridique.",
+    "La ponctuation, les espaces et la mise en page ne sont pas comparés. Les textes parus après la version récente ne sont pas pris en compte : pour le code des assurances, c'est le cas de la loi de finances 2025, la seule des lois de finances 2021 à 2027 qui le modifie. Cette page n'est pas un avis juridique.",
   ],
   search: "Chercher", searchPh: "Un numéro d'article ou un mot",
   statut: "Afficher",
@@ -80,7 +80,7 @@ const ar: typeof fr = {
   notice: [
     "يقارن الموقع نسختين منشورتين، لا عددين من الرائد الرسمي. وقد يكون الاختلاف ناتجا عن قانون أو عن خطأ نسخ في إحدى النسختين.",
     "إذا ذكرت النسخة الأحدث النص المنقِّح (قانون أو مرسوم) فهو يظهر أسفل الفصل. وإن لم تذكره فتحقّق من الوثيقتين.",
-    "لا تشمل المقارنة علامات الترقيم والمسافات وشكل الصفحة، ولا النصوص الصادرة بعد النسخة الأحدث، ومنها قانون المالية لسنة 2025 بالنسبة إلى مجلة التأمين. وليست هذه الصفحة استشارة قانونية.",
+    "لا تشمل المقارنة علامات الترقيم والمسافات وشكل الصفحة، ولا النصوص الصادرة بعد النسخة الأحدث، ومنها قانون المالية لسنة 2025 بالنسبة إلى مجلة التأمين، وهو الوحيد من قوانين المالية من 2021 إلى 2027 الذي ينقحها. وليست هذه الصفحة استشارة قانونية.",
   ],
   search: "بحث", searchPh: "رقم فصل أو كلمة",
   statut: "عرض",

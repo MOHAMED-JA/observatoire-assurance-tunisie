@@ -111,6 +111,20 @@ DOCUMENTS_FIXES: list[tuple[str, str, str, str, str]] = [
     # d'assurance automobile au paiement des taxes de circulation (demandé par l'auteur du projet le 21/12/2026).
     (SID_JIBAYA, "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2016.pdf", "fr", "lois_finances",
      "Loi n° 2015-53 du 25 décembre 2015 portant loi de finances pour l'année 2016 (JORT n° 104 du 29/12/2015)"),
+    # Lois de finances 2020 à 2024, édition française du JORT mise en ligne par le ministère des Finances (jibaya.tn) :
+    # relues pour savoir lesquelles changent le code des assurances, dont les copies du CGA s'arrêtent à 2018 et 2019
+    # (demandé par l'auteur du projet le 22/12/2026).
+    (SID_JIBAYA, "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2020-FR.pdf", "fr", "lois_finances",
+     "Loi n° 2019-78 du 23 décembre 2019 portant loi de finances pour l'année 2020 (JORT n° 104 du 27/12/2019)"),
+    (SID_JIBAYA, "https://jibaya.tn/wp-content/uploads/2024/01/Loi2020_46.pdf", "fr", "lois_finances",
+     "Loi n° 2020-46 du 23 décembre 2020 portant loi de finances pour l'année 2021 (JORT n° 128 du 25/12/2020)"),
+    (SID_JIBAYA, "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2022.pdf", "fr", "lois_finances",
+     "Décret-loi n° 2021-21 du 28 décembre 2021 portant loi de finances pour l'année 2022 (JORT n° 119 du 28/12/2021)"),
+    (SID_JIBAYA, "https://jibaya.tn/wp-content/uploads/2024/02/Decret-loi2022_79_compressed.pdf", "fr",
+     "lois_finances",
+     "Décret-loi n° 2022-79 du 22 décembre 2022 portant loi de finances pour l'année 2023 (JORT n° 141 du 23/12/2022)"),
+    (SID_JIBAYA, "https://jibaya.tn/wp-content/uploads/2024/02/Loi2023_13.pdf", "fr", "lois_finances",
+     "Loi n° 2023-13 du 11 décembre 2023 portant loi de finances pour l'année 2024 (JORT n° 144 du 12/12/2023)"),
     # Arrêté du ministre des Finances du 31/12/2015 modifiant l'arrêté du 12/04/2006 (forme et contenu de
     # l'attestation d'assurance) : JORT n° 3 du 08/01/2016, pages 63-64, extrait mis en ligne par la FTUSA. Son
     # article 4 (bis) fixe les pièces à fournir pour souscrire ou renouveler une assurance automobile.
@@ -122,6 +136,15 @@ DOCUMENTS_FIXES: list[tuple[str, str, str, str, str]] = [
 # Page de présentation d'un document fixe (lien « source »), quand ce n'est pas le document lui-même.
 PAGES_FIXES: dict[str, str] = {
     "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2016.pdf": "https://jibaya.tn/docs/loi-de-finances-2016/",
+    "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2020-FR.pdf":
+        "https://jibaya.tn/docs/loi-n-2019-78-du-23-decembre-2019-portant-loi-de-finances-pour-lannee-2020/",
+    "https://jibaya.tn/wp-content/uploads/2024/01/Loi2020_46.pdf":
+        "https://jibaya.tn/docs/loi-n-2020-46-du-23-decembre-2020-portant-loi-de-finances-pour-lannee-2021/",
+    "https://jibaya.tn/wp-content/uploads/2024/01/Loi-de-Finances-2022.pdf":
+        "https://jibaya.tn/docs/decret-loi-n-2021-21-du-28-decembre-2021-portant-loi-de-finances-pour-lannee-2022/",
+    "https://jibaya.tn/wp-content/uploads/2024/02/Decret-loi2022_79_compressed.pdf":
+        "https://jibaya.tn/docs/loi-de-finances-2023/",
+    "https://jibaya.tn/wp-content/uploads/2024/02/Loi2023_13.pdf": "https://jibaya.tn/docs/loi-de-finances-2024/",
 }
 
 

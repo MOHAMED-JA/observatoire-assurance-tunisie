@@ -887,8 +887,12 @@ class PeriodicCollector(Collector):
         dl = reglementation.download_url(c.url)
         if dl is None:
             return None, None
-        local = cache_dir / reglementation.cache_name(c.url) if cache_dir is not None else None
-        if local is not None and local.exists():
+        # une copie écrite ici porte l'empreinte de l'adresse : deux documents de même nom (note n° 6 de 2025 et de
+        # 2026) ne se remplacent pas ; un fichier posé à la main garde le nom de la fin de l'adresse
+        name = reglementation.cache_name(c.url)
+        own = cache_dir / f"{hashlib.sha256(c.url.encode()).hexdigest()[:12]}-{name}" if cache_dir else None
+        local = next((p for p in (own, cache_dir / name if cache_dir else None) if p and p.exists()), None)
+        if local is not None:
             data = local.read_bytes()
             return (data, hashlib.sha256(data).hexdigest()) if data.startswith(b"%PDF") else (None, None)
         try:
@@ -898,9 +902,9 @@ class PeriodicCollector(Collector):
             return None, None
         if res.not_modified or not res.content.startswith(b"%PDF"):
             return None, None
-        if local is not None:  # copie locale (dossier de travail), pour relire sans retélécharger
-            local.parent.mkdir(parents=True, exist_ok=True)
-            local.write_bytes(res.content)
+        if own is not None:  # copie locale (dossier de travail), pour relire sans retélécharger
+            own.parent.mkdir(parents=True, exist_ok=True)
+            own.write_bytes(res.content)
         return res.content, res.sha256
 
     @staticmethod

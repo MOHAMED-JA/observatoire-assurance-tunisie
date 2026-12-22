@@ -45,10 +45,10 @@ def build_lois_finances(store: Store, reglementation: dict[str, Any], now: datet
         if annee is None or not arts:
             continue
         cur = by_year.get(annee)
-        # même loi dans une autre langue ou une autre source : la version la plus complète, et à égalité la
-        # source la mieux classée (le ministère des Finances avant une copie du JORT mise en ligne par un journal)
-        if cur is not None and ((len(cur["articles"]), -_rank(cur["source_id"]))
-                                >= (len(arts), -_rank(row["source_id"]))):
+        # même loi dans une autre langue ou une autre source : le texte arabe avant sa traduction française, puis la
+        # version la plus complète, puis la source la mieux classée (le ministère avant une copie de journal)
+        if cur is not None and ((cur["langue"] == "ar", len(cur["articles"]), -_rank(cur["source_id"]))
+                                >= (row["langue"] == "ar", len(arts), -_rank(row["source_id"]))):
             continue
         by_year[annee] = {
             "annee": annee, "titre": row["titre"], "langue": row["langue"], "url": row["url"],
@@ -57,17 +57,20 @@ def build_lois_finances(store: Store, reglementation: dict[str, Any], now: datet
         }
     lois = [by_year[y] for y in sorted(by_year, reverse=True)]
     comparaison = None
-    if len(lois) >= 2:
+    if len(lois) >= 2 and lois[0]["langue"] == lois[1]["langue"]:  # mots comparables dans une même langue seulement
         recente, precedente = lois[0], lois[1]
         to_art = [lf.Article(n=a["n"], texte=a["texte"], cibles=list(a.get("cibles", []))) for a in recente["articles"]]
         old_art = [lf.Article(n=a["n"], texte=a["texte"], cibles=list(a.get("cibles", [])))
                    for a in precedente["articles"]]
         comparaison = {"recente": recente["annee"], "precedente": precedente["annee"],
                        **lf.comparer(to_art, old_art, (recente["annee"], precedente["annee"]))}
+    comparees = {comparaison["recente"], comparaison["precedente"]} if comparaison else set()
     for loi in lois:
         loi["nb_articles"] = len(loi["articles"])
         loi["nb_assurance"] = sum(1 for a in loi["articles"] if a.get("assurance"))
-        loi["articles"] = [_article(a) for a in loi["articles"]]
+        # les lois plus anciennes ne sont pas comparées : seuls leurs articles sur l'assurance sont exportés
+        loi["complet"] = not comparees or loi["annee"] in comparees
+        loi["articles"] = [_article(a) for a in loi["articles"] if loi["complet"] or a.get("assurance")]
     return {
         "date_export": now.isoformat(timespec="seconds"),
         "methode": {"version": lf.LF_VERSION, "seuil_proche": lf.SEUIL_PROCHE, "seuil_voisin": lf.SEUIL_VOISIN},

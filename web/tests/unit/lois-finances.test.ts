@@ -54,7 +54,8 @@ describe("lois de finances", () => {
   it("données réelles : articles numérotés de 1 à N, comparaison cohérente", () => {
     const data = load<LoisFinances>("lois_finances.json");
     for (const loi of data.lois) {
-      expect(loi.articles.map((a) => a.n)).toEqual(loi.articles.map((_, i) => i + 1));
+      if (loi.complet !== false) expect(loi.articles.map((a) => a.n)).toEqual(Array.from({ length: loi.nb_articles }, (_, i) => i + 1));
+      else expect(loi.articles.every((a) => a.assurance.length > 0 && a.n <= loi.nb_articles)).toBe(true);
       expect(loi.nb_assurance).toBe(loi.articles.filter((a) => a.assurance.length).length);
       for (const a of loi.articles) for (const c of a.assurance) expect(data.categories).toHaveProperty(c);
     }

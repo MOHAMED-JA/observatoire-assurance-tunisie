@@ -15,7 +15,11 @@ Un article « touche l'assurance » s'il contient une expression précise de la 
 La comparaison rapproche chaque article de la loi la plus récente de celui de la loi précédente dont le texte est
 le plus proche (mots communs, chiffres neutralisés pour que « 2025 » et « 2026 » se ressemblent) ; à défaut, d'un
 article qui modifie la même disposition (même article du même code ou de la même loi). C'est un rapprochement
-automatique, signalé comme tel : il ne dit pas qu'une mesure est reconduite à l'identique."""
+automatique, signalé comme tel : il ne dit pas qu'une mesure est reconduite à l'identique.
+
+Les lois 2020 à 2024 sont lues dans l'édition française du JORT : mêmes règles, avec « Art. N - » (« Article
+premier ») et « Tunis, le … ». Un « Article N : » écrit en toutes lettres est un texte cité, pas un article de la loi,
+sauf si aucun « Art. N » n'existe (article 40 de la loi 2021)."""
 
 from __future__ import annotations
 
@@ -26,13 +30,18 @@ from typing import Any
 
 from oat import textes
 
-LF_VERSION = 3
+LF_VERSION = 4
 SEUIL_PROCHE = 0.6     # mots communs (Jaccard) : texte presque identique
 SEUIL_VOISIN = 0.35    # texte voisin : même sujet, rédaction différente
 
 _TATWEEL = "ـ"
 _HEAD = re.compile(r"^\s*الـ*فـ*صـ*ل\s+(الأول|\d{1,3})\s*(مكرر)?\s*[ـ\-–]?\s*(.*)$")
 _END = re.compile(r"^\s*تونس\s+في\s+\d")
+_HEAD_FR = re.compile(r"^\s*(?:Article\s+(?:premier|permier|1\s*er)|Art\.?\s*(\d{1,3}))(?!\s*(?:bis|ter|\())\s*"
+                      r"[-–—:.]?\s*(.*)$", re.I)
+_HEAD_FR_LONG = re.compile(r"^\s*Article\s+(\d{1,3})\s*[-–—:.]\s*(.*)$", re.I)
+_END_FR = re.compile(r"^\s*Tunis,\s+le\s+\d")
+_JORT_FR = re.compile(r"Journal\s+Officiel\s+de\s+la\s+R[ée]publique\s+Tunisienne\s+[—–-]", re.I)
 _PARTIE = re.compile(r"^\s*(المحور|العنوان|الباب|القسم|الجزء)\s")
 _PUNCT_END = re.compile(r"[.:؛!؟،,;]\W{0,3}$")
 _ARABIC_PAREN = re.compile(r"(^|\s)(\d{1,2})\(")
@@ -43,7 +52,8 @@ ASSURANCE: tuple[tuple[str, str, str, str, str], ...] = (
      r"(?:entreprises?|soci[ée]t[ée]s?|compagnies?)\s+d'assurances?|mutuelles?\s+d'assurances?",
      "Entreprises d'assurance", "مؤسسات التأمين"),
     ("contrats", r"عقو?د\s+(?:ال)?تأمين|أقساط\s+(?:ال)?تأمين|معاليم\s+(?:ال)?تأمين",
-     r"contrats?\s+d'assurances?|primes?\s+d'assurances?", "Contrats et primes d'assurance", "عقود وأقساط التأمين"),
+     r"contrats?\s+d'assurances?|primes?\s+d'assurances?|contribution\s+des\s+assur[ée]s",
+     "Contrats et primes d'assurance", "عقود وأقساط التأمين"),
     ("reassurance", r"إعادة\s+(?:ال)?تأمين", r"r[ée]assurance", "Réassurance", "إعادة التأمين"),
     ("takaful", r"(?:ال)?تأمين\s+التكافلي|صناديق\s+المشتركين|تكافل", r"takaful|assurance\s+islamique",
      "Assurance takaful", "التأمين التكافلي"),
@@ -73,6 +83,17 @@ _CODES: tuple[tuple[str, str, str], ...] = (
 )
 # la cible est lue sans être consommée (lookahead) : deux renvois rapprochés sont tous deux trouvés
 _ART_OF = re.compile(r"الفصل\s+(\d{1,4})\s*(مكرر|ثالثا|رابعا|خامسا|سادسا)?\s*(?:\(\S+\)\s*)?من\s+(?=(.{0,90}))")
+# (clé, expression française) : mêmes textes que `_CODES`, tels que les cite l'édition française du JORT
+_CODES_FR: tuple[tuple[str, str], ...] = (
+    ("irpp_is", r"code de l'imp[ôo]t sur le revenu"), ("tva", r"code de la taxe sur la valeur ajout[ée]e"),
+    ("enregistrement", r"code des droits d'enregistrement"), ("cdpf", r"code des droits et proc[ée]dures fiscaux"),
+    ("fiscalite_locale", r"code de la fiscalit[ée] locale"), ("douanes", r"code des douanes"),
+    ("assurances", r"code des assurances"), ("comptabilite_publique", r"code de la comptabilit[ée] publique"),
+)
+_ART_OF_FR = re.compile(r"l'article\s+(\d{1,4})\s*(bis|ter|quater|quinquies|sexies|septies|octies|nonies|decies)?\s+"
+                        r"(?:du|de\s+la|de)\s+(?=(.{0,60}))", re.I)
+_LAW_FR = re.compile(r"^(loi(?:\s+organique)?|d[ée]cret-loi|d[ée]cret)\b[^\d]{0,30}?n\s*°\s*"
+                     r"(\d{2,4})\s*-\s*(\d{1,4})", re.I)
 _LAW = re.compile(r"^(?:ال)?(قانون(?:\s+الأساسي)?|مرسوم|أمر)\s+عدد\s+(\d{1,4})\s+لسنة\s+(\d{4})")
 
 
@@ -134,24 +155,38 @@ def _title_parts(tail: list[str]) -> tuple[str, str]:
     return " ".join(tail).strip(), ""
 
 
-def split_articles(lines: list[str]) -> list[Article]:
+def _head(line: str, langue: str, connus: set[int]) -> tuple[int, str] | None:
+    """Numéro et début du texte si la ligne ouvre un article (« الفصل 3 … », « Art. 3 - … »).
+    `connus` : numéros écrits « Art. N » dans la loi, pour écarter les « Article N : » cités."""
+    if langue == "fr":
+        m = _HEAD_FR.match(line)
+        if m:
+            return int(m.group(1) or 1), m.group(2).strip()
+        m = _HEAD_FR_LONG.match(line)
+        return (int(m.group(1)), m.group(2).strip()) if m and int(m.group(1)) not in connus else None
+    m = _HEAD.match(line)
+    if not m or re.match(r"^(?:من|\()", m.group(3).strip()):
+        return None
+    return (1 if m.group(1) == "الأول" else int(m.group(1))), m.group(3).strip()
+
+
+def split_articles(lines: list[str], langue: str = "ar") -> list[Article]:
     """Articles d'une loi de finances, dans l'ordre ; les intitulés vont à l'article qu'ils annoncent."""
+    end = _END_FR if langue == "fr" else _END
+    connus = {int(m.group(1) or 1) for m in map(_HEAD_FR.match, lines) if m} if langue == "fr" else set()
     raw: list[tuple[int, list[str]]] = []
     pre: list[str] = []
     last = 0
     for line in map(_norm_line, lines):
-        if not line:
+        if not line or (langue == "fr" and _JORT_FR.search(line)):
             continue
-        if raw and _END.match(line):
+        if raw and end.match(line):
             break
-        m = _HEAD.match(line)
-        if m:
-            n = 1 if m.group(1) == "الأول" else int(m.group(1))
-            rest = m.group(3).strip()
-            if n == last + 1 and not re.match(r"^(?:من|\()", rest):
-                raw.append((n, [rest] if rest else []))
-                last = n
-                continue
+        head = _head(line, langue, connus)
+        if head and head[0] == last + 1:
+            last, rest = head
+            raw.append((last, [rest] if rest else []))
+            continue
         if raw:
             raw[-1][1].append(line)
         else:
@@ -175,7 +210,9 @@ def split_articles(lines: list[str]) -> list[Article]:
 
 def decouper(content: bytes) -> list[Article]:
     pages, _ = textes.pdf_pages(content)
-    return split_articles(textes.strip_repeated(pages))
+    lines = textes.strip_repeated(pages)
+    francais = sum(1 for s in lines if _HEAD_FR.match(s)) > sum(1 for s in lines if _HEAD.match(_norm_line(s)))
+    return split_articles(lines, "fr" if francais else "ar")
 
 
 def _plain(s: str) -> str:
@@ -185,7 +222,7 @@ def _plain(s: str) -> str:
 
 def assurance_codes(texte: str) -> list[str]:
     texte = _plain(texte)
-    low = texte.lower()
+    low = texte.lower().replace("’", "'")
     return [code for code, ar, fr, _, _ in ASSURANCE if re.search(ar, texte) or re.search(fr, low)]
 
 
@@ -206,6 +243,17 @@ def cibles(texte: str) -> list[str]:
                 kind = {"قانون": "loi", "قانون الأساسي": "loi", "مرسوم": "decret_loi", "أمر": "decret"}.get(
                     re.sub(r"\s+", " ", law.group(1)), "loi")
                 key = f"{kind}:{law.group(3)}-{law.group(2)}:{num}"
+        if key and key not in out:
+            out.append(key)
+    for m in _ART_OF_FR.finditer(texte.replace("’", "'")):
+        num, target = m.group(1) + (f" {m.group(2).lower()}" if m.group(2) else ""), m.group(3)
+        key = next((f"{code}:{num}" for code, pat in _CODES_FR if re.match(pat, target, re.I)), None)
+        law = _LAW_FR.match(target) if key is None else None
+        if law:
+            kind = "loi" if law.group(1).lower().startswith("loi") else (
+                "decret_loi" if "loi" in law.group(1).lower() else "decret")
+            year = law.group(2) if len(law.group(2)) == 4 else f"19{law.group(2)}"
+            key = f"{kind}:{year}-{law.group(3)}:{num}"
         if key and key not in out:
             out.append(key)
     return out
