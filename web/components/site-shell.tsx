@@ -40,8 +40,9 @@ export function siteMetadata(locale: SiteLocale): Metadata {
   };
 }
 
+// Contraste élevé par défaut (attribut écrit dans la page) : retiré si le visiteur l'a désactivé.
 // Par défaut l'apparence suit le système ; un choix « Clair » ou « Sombre » mémorisé est appliqué avant l'affichage.
-const themeScript = `try{var r=document.documentElement,t=localStorage.getItem("theme");if(t==="dark"||t==="light")r.dataset.theme=t;if(t==="cosmos"){r.dataset.theme="dark";r.dataset.cosmos="1"}if(localStorage.getItem("contrast")==="high")r.dataset.contrast="high";if(localStorage.getItem("simple")==="1")r.dataset.simple="1"}catch(e){}`;
+const themeScript = `try{var r=document.documentElement,t=localStorage.getItem("theme");if(t==="dark"||t==="light")r.dataset.theme=t;if(t==="cosmos"){r.dataset.theme="dark";r.dataset.cosmos="1"}var c=localStorage.getItem("contrast");if(c==="off"||(t==="cosmos"&&c!=="high"))delete r.dataset.contrast;if(localStorage.getItem("simple")==="1")r.dataset.simple="1"}catch(e){}`;
 
 /** Gabarit commun aux trois langues : en-tête, contenu, pied de page. */
 export function SiteShell({ children, locale }: { children: ReactNode; locale: SiteLocale }) {
@@ -49,7 +50,7 @@ export function SiteShell({ children, locale }: { children: ReactNode; locale: S
   const meta = getMeta();
   const companies = getCompanies().map((c) => ({ id: c.id, nom: c.nom, cle: c.cle, logo: c.logo ?? null }));
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} suppressHydrationWarning>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-contrast="high" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -121,7 +121,7 @@ function SectionCard({ b, e, s, members, year, locale, t, mode }: {
     const round = (v: number | null) => (v === null ? null : Math.round(v * k * 100) / 100);
     return [
       { name: e.nom, data: b.annees.map((y) => round(valueOf(e, sel.code, y))), color: "--brand" },
-      { name: `${t.reference}${colon(locale)} ${t.modes[mode]}`, data: b.annees.map((y) => round(aggregate(b, sel, peerSet(b, e, mode, y, members.map((m) => m.id)), y).value)), color: "--ink-2" },
+      { name: `${t.reference}${colon(locale)} ${t.modes[mode]}`, data: b.annees.map((y) => round(aggregate(b, sel, peerSet(b, e, mode, y, members.map((m) => m.id)), y).value)), color: "--ink-2", hatched: true },
     ];
   }, [b, e, sel, mode, members, t, locale]);
   const uf = sel ? unitFormat(sel.unite, locale) : null;

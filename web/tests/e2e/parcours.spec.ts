@@ -547,6 +547,8 @@ test("thème Cosmos : sombre étoilé, mémorisé, accessible, ciel retiré en c
   await page.goto("/ar/");
   await expect(html).toHaveAttribute("data-cosmos", "1");
   await page.getByTestId("theme-menu").click();
+  // contraste élevé non demandé : Cosmos garde son ciel ; demandé, le ciel est retiré
+  await expect(page.getByTestId("a11y-contrast")).toHaveAttribute("aria-checked", "false");
   await page.getByTestId("a11y-contrast").click();
   expect(await sky()).toBe("none");
   await page.getByTestId("a11y-contrast").click();
@@ -2030,8 +2032,9 @@ test("accessibilité : contraste élevé et texte simplifié, mémorisés", asyn
   const errors = collectErrors(page);
   await page.goto("/fr/marche/");
   await expect(page.getByTestId("plain-note")).toBeHidden();
+  // actif dès la première visite, sans aucun réglage
+  await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
   await page.getByTestId("theme-menu").click();
-  await page.getByTestId("a11y-contrast").click();
   await expect(page.getByTestId("a11y-contrast")).toHaveAttribute("aria-checked", "true");
   await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
   await page.getByTestId("a11y-simple").click();
@@ -2050,7 +2053,76 @@ test("accessibilité : contraste élevé et texte simplifié, mémorisés", asyn
   await page.getByTestId("a11y-contrast").click();
   await expect(page.locator("html")).not.toHaveAttribute("data-contrast", "high");
   await expect(page.getByTestId("plain-note")).toBeHidden();
+  // désactivé à la main : le choix tient après rechargement et dans les autres langues ; le mode standard reste accessible
+  for (const p of ["/fr/", "/ar/marche/", "/en/benchmark/", "/fr/veille/"]) {
+    await page.goto(p);
+    await expect(page.locator("html")).not.toHaveAttribute("data-contrast", "high");
+    await axe(page);
+  }
   expect(errors).toEqual([]);
+});
+
+test("Benchmark en contraste élevé : la société garde sa couleur, la référence est hachurée", async ({ page }) => {
+  for (const scheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto("/fr/benchmark/");
+    await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
+    const c = await page.getByTestId("bm-hero").evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { brand: s.getPropertyValue("--brand").trim(), ink: s.getPropertyValue("--ink").trim(), ink2: s.getPropertyValue("--ink-2").trim() };
+    });
+    expect(c.brand).toMatch(/^#/);
+    expect([c.ink, c.ink2]).not.toContain(c.brand);
+    // le graphique n'est dessiné qu'une fois visible
+    const section = page.locator("[data-testid^=bm-section-]").first();
+    await section.getByText(/^Évolution —/).scrollIntoViewIfNeeded();
+    await expect(section.locator("[role=img] svg pattern").first()).toBeAttached();
+  }
+});
+
+/** Voix simulée au plus près du navigateur : couper la voix termine la phrase en cours avec l'erreur « canceled ». */
+const cancellingSpeech = () => {
+  const w = window as unknown as Record<string, unknown>;
+  type U = { text: string; onstart?: () => void; onend?: () => void; onerror?: (e: unknown) => void };
+  const st = { spoken: [] as string[], now: null as U | null };
+  w.__voice = st;
+  w.SpeechSynthesisUtterance = class { text: string; constructor(t: string) { this.text = t; } };
+  Object.defineProperty(window, "speechSynthesis", { configurable: true, value: {
+    speak(u: U) { st.spoken.push(u.text); st.now = u; setTimeout(() => u.onstart?.(), 5); },
+    cancel() { const u = st.now; st.now = null; if (u) setTimeout(() => u.onerror?.({ error: "canceled" }), 5); },
+    pause() {}, resume() {}, getVoices() { return []; },
+  } });
+};
+
+test("voix : la lecture s'arrête dès qu'on change de rubrique", async ({ page }) => {
+  await page.addInitScript(cancellingSpeech);
+  type W = { __voice: { spoken: string[]; now: unknown }; __same?: boolean };
+  await page.goto("/fr/reglementation/reglement-2018-4/");
+  await page.evaluate(() => { (window as unknown as W).__same = true; });
+  await page.getByTestId("read-aloud-play").click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as W).__voice.spoken.length)).toBe(1);
+  // navigation interne : même document, donc la voix n'est pas coupée par le navigateur lui-même
+  await page.locator('a[href="/fr/marche/"]:visible').first().click();
+  await expect(page).toHaveURL(/\/fr\/marche\/$/);
+  await expect.poll(() => page.evaluate(() => (window as unknown as W).__voice.now)).toBeNull();
+  await page.waitForTimeout(300);
+  const after = await page.evaluate(() => { const w = window as unknown as W; return { same: w.__same, n: w.__voice.spoken.length, now: w.__voice.now }; });
+  expect(after).toEqual({ same: true, n: 1, now: null });
+});
+
+test("voix : arrêter puis relancer lit une seule fois chaque phrase", async ({ page }) => {
+  await page.addInitScript(cancellingSpeech);
+  type W = { __voice: { spoken: string[] } };
+  await page.goto("/fr/reglementation/reglement-2018-4/");
+  await page.getByTestId("read-aloud-play").click();
+  await page.getByTestId("read-aloud-stop").click();
+  await expect(page.getByTestId("read-aloud-play")).toHaveAttribute("data-state", "idle");
+  await page.getByTestId("read-aloud-play").click();
+  await page.waitForTimeout(200);
+  const spoken = await page.evaluate(() => (window as unknown as W).__voice.spoken);
+  expect(spoken).toHaveLength(2);
+  expect(spoken[1]).toBe(spoken[0]);
+  await expect(page.getByTestId("read-aloud-play")).toHaveAttribute("data-state", "playing");
 });
 
 test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, sources et documents", async ({ page }) => {

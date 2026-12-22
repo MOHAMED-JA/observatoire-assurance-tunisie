@@ -13,6 +13,8 @@ export interface ChartSeries {
   slot?: number;
   /** Couleur propre (variable CSS, ex. « --brand ») : prioritaire sur la palette ; lue sur l'élément du graphique. */
   color?: string;
+  /** Série de référence : barres hachurées, reconnaissables sans la couleur. */
+  hatched?: boolean;
   step?: boolean;
   stack?: string;
   /** Estimation de l'observatoire (prévision) : tracée, mais ignorée par la phrase de tendance. */

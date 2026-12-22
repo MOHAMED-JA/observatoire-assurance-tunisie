@@ -29,8 +29,13 @@ function applyMode(m: Mode) {
 type Pref = "contrast" | "simple";
 const PREF_ON: Record<Pref, string> = { contrast: "high", simple: "1" };
 
+/** Contraste élevé : actif par défaut, sauf s'il a été désactivé ici (« off » mémorisé). Le thème Cosmos garde son ciel
+ *  tant que le contraste élevé n'a pas été demandé explicitement. Même règle dans le script de `site-shell.tsx`. */
 function readPref(p: Pref): boolean {
-  try { return localStorage.getItem(p) === PREF_ON[p]; } catch { return false; }
+  try {
+    const v = localStorage.getItem(p);
+    return v === PREF_ON[p] || (p === "contrast" && v !== "off" && readMode() !== "cosmos");
+  } catch { return p === "contrast"; }
 }
 function applyPref(p: Pref, on: boolean) {
   const root = document.documentElement;
@@ -41,7 +46,7 @@ function applyPref(p: Pref, on: boolean) {
 export function ThemeMenu({ d, locale }: { d: Dict["theme"]; locale: SiteLocale }) {
   const [mode, setMode] = useState<Mode>("auto");
   const [open, setOpen] = useState(false);
-  const [prefs, setPrefs] = useState<Record<Pref, boolean>>({ contrast: false, simple: false });
+  const [prefs, setPrefs] = useState<Record<Pref, boolean>>({ contrast: true, simple: false });
   const a = getLot4Dict(locale).a11y;
   const ref = useRef<HTMLDivElement>(null);
   // Au chargement et à chaque changement de langue (Next reconstruit <html> sans data-theme).
@@ -52,7 +57,7 @@ export function ThemeMenu({ d, locale }: { d: Dict["theme"]; locale: SiteLocale 
   }, [locale]);
   const toggle = (p: Pref) => {
     const on = !prefs[p];
-    try { if (on) localStorage.setItem(p, PREF_ON[p]); else localStorage.removeItem(p); } catch { /* non mémorisé */ }
+    try { if (on) localStorage.setItem(p, PREF_ON[p]); else if (p === "contrast") localStorage.setItem(p, "off"); else localStorage.removeItem(p); } catch { /* non mémorisé */ }
     applyPref(p, on); setPrefs((x) => ({ ...x, [p]: on }));
   };
   useEffect(() => {
@@ -66,6 +71,8 @@ export function ThemeMenu({ d, locale }: { d: Dict["theme"]; locale: SiteLocale 
   const choose = (m: Mode) => {
     try { if (m === "auto") localStorage.removeItem("theme"); else localStorage.setItem("theme", m); } catch { /* non mémorisé */ }
     applyMode(m); setMode(m); setOpen(false);
+    const contrast = readPref("contrast");
+    applyPref("contrast", contrast); setPrefs((x) => ({ ...x, contrast }));
     ref.current?.querySelector("button")?.focus();
   };
   const Icon = ICONS[mode];

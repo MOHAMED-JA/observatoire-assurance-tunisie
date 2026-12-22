@@ -22,6 +22,11 @@ function readTheme() {
   };
 }
 
+/** Pastille de légende : pleine, ou hachurée comme les barres d'une série de référence. */
+const swatch = (color: string, hatched?: boolean) => (hatched
+  ? { border: `1.5px solid ${color}`, background: `repeating-linear-gradient(-45deg, ${color} 0 1.5px, var(--surface) 1.5px 4px)` }
+  : { background: color });
+
 export default function ChartImpl({ kind, categories, xType = "category", series, digits = 1, unit, locale,
   height = 280, ariaLabel, marks }: ChartProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -95,7 +100,9 @@ export default function ChartImpl({ kind, categories, xType = "category", series
             ? {
                 type: "bar", name: s.name, data: s.data, stack: s.stack, barMaxWidth: 28, markLine,
                 itemStyle: {
-                  color, borderColor: th.surface, borderWidth: s.stack ? 1 : 0,
+                  ...(s.hatched
+                    ? { color: th.surface, borderColor: color, borderWidth: 1.5, decal: { symbol: "rect", color, dashArrayX: [1, 0], dashArrayY: [2, 5], rotation: -Math.PI / 4 } }
+                    : { color, borderColor: th.surface, borderWidth: s.stack ? 1 : 0 }),
                   borderRadius: top ? (horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]) : 0,
                 },
                 emphasis: { focus: "series" },
@@ -132,7 +139,7 @@ export default function ChartImpl({ kind, categories, xType = "category", series
           <ul className="flex min-w-0 flex-wrap gap-x-4 gap-y-1.5 text-sm text-ink-2" aria-hidden>
             {series.map((s, i) => (
               <li key={s.name} className="flex min-w-0 items-center gap-2">
-                <span className="size-3 shrink-0 rounded-[3px]" style={{ background: s.color ? `var(${s.color})` : `var(--series-${((s.slot ?? i) % 8) + 1})` }} />
+                <span className="size-3 shrink-0 rounded-[3px]" style={swatch(s.color ? `var(${s.color})` : `var(--series-${((s.slot ?? i) % 8) + 1})`, s.hatched)} />
                 <span className="min-w-0">{s.name}</span>
               </li>
             ))}
@@ -162,9 +169,9 @@ async function exportPng(chart: echarts.ECharts, el: HTMLElement, title: string,
   probe.font = `13px ${font}`;
   // légende sur plusieurs lignes si nécessaire
   const items = series.length > 1 ? series.map((s, i) => ({
-    name: s.name, color: (s.color && getComputedStyle(el).getPropertyValue(s.color).trim()) || (th.series[(s.slot ?? i) % 8] ?? th.ink),
+    name: s.name, hatched: s.hatched, color: (s.color && getComputedStyle(el).getPropertyValue(s.color).trim()) || (th.series[(s.slot ?? i) % 8] ?? th.ink),
   })) : [];
-  const rows: { name: string; color: string; x: number }[][] = [];
+  const rows: { name: string; color: string; hatched?: boolean; x: number }[][] = [];
   let x = 0;
   for (const it of items) {
     const iw = 18 + probe.measureText(it.name).width + 16;
@@ -189,6 +196,10 @@ async function exportPng(chart: echarts.ECharts, el: HTMLElement, title: string,
   rows.forEach((r, ri) => r.forEach((it) => {
     const y = pad + 26 + ri * 20;
     g.fillStyle = it.color; g.fillRect(pad + it.x, y + 2, 12, 12);
+    if (it.hatched) {
+      g.fillStyle = th.surface;
+      for (const k of [2, 6]) g.fillRect(pad + it.x + 1.5, y + 2 + k, 9, 2);
+    }
     g.fillStyle = th.ink2; g.fillText(it.name, pad + it.x + 18, y + 1);
   }));
   g.drawImage(img, pad, top, w, h);

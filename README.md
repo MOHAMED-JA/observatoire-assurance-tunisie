@@ -77,8 +77,9 @@ navigateur du visiteur.
   nominative des courtiers.
   Vue « Relief 3D » : chaque gouvernorat monte en proportion de sa valeur (SVG calculé dans le navigateur,
   sans bibliothèque 3D), rotation au curseur, mêmes couleurs, sélection au clavier ; `?vue=3d` dans l'adresse.
-- **Accessibilité** (menu Apparence) : **contraste élevé** (encres plus foncées, bordures nettes, liens soulignés,
-  focus épais ; les graphiques suivent) et **texte simplifié** (lettres plus grandes, espacement plus large, encadré
+- **Accessibilité** (menu Apparence) : **contraste élevé, actif par défaut** et désactivable (encres plus foncées, bordures
+  nettes, liens soulignés, focus épais ; séries des graphiques à 3:1 au moins ; dans le Benchmark, la société garde sa couleur
+  et la référence est hachurée) et **texte simplifié** (lettres plus grandes, espacement plus large, encadré
   « En clair » qui explique chaque page principale en mots simples, en français et en arabe). Réglages gardés sur l'appareil.
 - **Référencement** : chaque page déclare son adresse canonique et sa version dans l'autre langue (hreflang FR/AR), une description et une image d'aperçu propre à sa rubrique (`public/og/<rubrique>-<langue>.jpg`, 1200 × 630, sans chiffres ; à régénérer avec `node scripts/og-images.mjs` quand une rubrique est ajoutée ou renommée). Plan du site `/sitemap.xml` (toutes les pages, sociétés et textes réglementaires, FR et AR) ; données structurées schema.org (`WebSite` et `Dataset` avec les fichiers de `/donnees/`) sur l'accueil et la page « Données ouvertes », pour Google et Google Dataset Search.
 - **Partage et export** : bouton « Partager cette vue » (l'adresse garde la société, l'exercice et l'onglet),
@@ -259,7 +260,7 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
 - **Thème « Cosmos »** (menu Apparence de l'en-tête) : un mode sombre plus profond avec un ciel étoilé fixe qui dérive
   lentement, deux nébuleuses et des cartes à halo lumineux. Le contenu reste opaque ; tous les textes dépassent 7:1 de
   contraste. Le choix est mémorisé sur l'appareil ; les étoiles s'immobilisent si l'appareil demande moins de mouvement
-  et disparaissent en contraste élevé. Les graphiques gardent la palette validée du mode sombre.
+  et disparaissent si le contraste élevé est demandé (sous Cosmos, il n'est pas actif par défaut). Les graphiques gardent la palette validée du mode sombre.
 - **Salle de contrôle** (`/salle-de-controle/`, FR/AR) : un écran mural en plein écran (bouton, API Fullscreen) avec
   l'heure de Tunis, les indicateurs qui changent toutes les 9 secondes, quatre à la fois (primes et indemnisations du
   marché CGA, pénétration FTUSA, HHI calculé, taux directeur, TMM, inflation, change, taux du jour), chacun avec sa

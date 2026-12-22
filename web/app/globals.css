@@ -114,17 +114,21 @@ html { background: var(--page); color: var(--ink); scroll-padding-top: 5rem; -we
 @media (prefers-reduced-transparency: reduce) { .glass { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-contrast: more) { .glass { background: var(--surface); } :root { --line: rgba(127, 127, 127, 0.55); } }
 
-/* Contraste élevé (menu Apparence) : encres plus foncées, bordures nettes, liens du contenu soulignés, focus épais.
+/* Contraste élevé (actif par défaut, désactivable dans le menu Apparence) : encres plus foncées, bordures nettes, liens du contenu soulignés, focus épais.
    Les mêmes jetons servent aux graphiques, qui suivent donc le réglage. */
 :root[data-contrast="high"] {
   --ink: #000; --ink-2: #1c2433; --line: rgba(0, 0, 0, 0.6); --grid: #8a94a6; --axis: #000; --accent: #0036c2; --accent-ink: #fff;
+  /* séries : mêmes teintes, assombries pour atteindre 3:1 sur le blanc (palette revalidée, daltonisme compris) */
+  --series-1: #1a6fd0; --series-2: #d4540f; --series-3: #00907a; --series-4: #a87200; --series-5: #d6457f; --series-8: #d92f31;
 }
 :root[data-contrast="high"][data-theme="dark"] {
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b; --series-8: #eb6263;
   --page: #000; --surface: #000; --surface-2: #121212; --ink: #fff; --ink-2: #e6e9ef; --line: rgba(255, 255, 255, 0.65);
   --grid: #6b7280; --axis: #fff; --accent: #a9c4ff; --accent-ink: #000;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-contrast="high"]:not([data-theme="light"]) {
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b; --series-8: #eb6263;
     --page: #000; --surface: #000; --surface-2: #121212; --ink: #fff; --ink-2: #e6e9ef; --line: rgba(255, 255, 255, 0.65);
     --grid: #6b7280; --axis: #fff; --accent: #a9c4ff; --accent-ink: #000;
   }
@@ -243,7 +247,7 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 .brand-scope { --brand2: var(--brand2-clair, var(--brand)); --brand: var(--brand-clair, var(--accent)); --brand-ink: var(--brand-ink-clair, #fff); --brand-soft: color-mix(in srgb, var(--brand) 14%, transparent); --brand-line: color-mix(in srgb, var(--brand) 40%, transparent); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand-scope { --brand2: var(--brand2-sombre, var(--brand)); --brand: var(--brand-sombre, var(--accent)); --brand-ink: var(--brand-ink-sombre, #0b1630); } }
 :root[data-theme="dark"] .brand-scope { --brand2: var(--brand2-sombre, var(--brand)); --brand: var(--brand-sombre, var(--accent)); --brand-ink: var(--brand-ink-sombre, #0b1630); }
-:root[data-contrast="high"] .brand-scope { --brand2: var(--ink); --brand: var(--ink); --brand-ink: var(--page); }
+/* En contraste élevé, la société garde sa couleur : la remplacer par du noir la confondait avec la référence. */
 .bm-glow { background: radial-gradient(120% 140% at 0% 0%, var(--brand-soft), transparent 60%), radial-gradient(80% 120% at 100% 100%, color-mix(in srgb, var(--brand2) 12%, transparent), transparent 70%); }
 .bm-band { background: linear-gradient(90deg, var(--brand) 0%, var(--brand) 55%, var(--brand2) 100%); }
 [dir="rtl"] .bm-band { background: linear-gradient(-90deg, var(--brand) 0%, var(--brand) 55%, var(--brand2) 100%); }
