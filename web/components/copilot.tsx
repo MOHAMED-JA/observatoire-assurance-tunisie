@@ -1,21 +1,25 @@
 "use client";
 
-import { ArrowUpRight, AudioLines, Headphones, Send, Square, Trash2, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUpRight, AudioLines, Headphones, Send, Sparkles, Square, Trash2, Volume2, VolumeX, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { VoiceInput, speak, unlockSpeech } from "./speech";
 import type { Kb } from "@/lib/assistant-kb";
+import type { Classifier } from "@/lib/copilot-ai";
+import type { Embed } from "@/lib/embedder";
 import { colon, type SiteLocale } from "@/lib/format";
 import { fill } from "@/lib/i18n-plus";
 import { getCopilotDict } from "@/lib/i18n-copilote";
+import { SEMANTIC_MODEL_MB } from "@/lib/semantic";
 import { cn } from "@/lib/utils";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const MUTE = "oat-copilote-muet";
+const AI = "oat-copilote-ia";
 export const OPEN_EVENT = "oat:copilote";
 
-export interface Reply { ok: boolean; text: string; list?: string[]; sources: { url: string; label: string }[]; href?: string; say?: string[]; /** langue de la réponse, si ce n'est pas celle de la page */ lang?: SiteLocale; suggest?: string[] }
+export interface Reply { ok: boolean; text: string; list?: string[]; sources: { url: string; label: string }[]; href?: string; say?: string[]; /** langue de la réponse, si ce n'est pas celle de la page */ lang?: SiteLocale; suggest?: string[]; /** aucune règle ne comprend la question */ unsure?: boolean; /** question comprise par le modèle de sens */ read?: string; /** question affichée → question posée au moteur */ ask?: Record<string, string> }
 export interface CopilotProps { locale: SiteLocale; bench: number[]; benchYears: number[]; branchIds: number[] }
 
 /** Un échange : la demande et la réponse (absente pendant le calcul). */
@@ -46,6 +50,33 @@ export function Copilot({ locale, ...scope }: CopilotProps) {
   const run = useRef(0);
   const ctx = useRef<unknown>(undefined);
 
+  /** Compréhension avancée : option du visiteur, rien n'est téléchargé avant son clic. */
+  const [ai, setAi] = useState<"off" | "loading" | "ready" | "error">("off");
+  const [pct, setPct] = useState(0);
+  const brain = useRef<{ embed: Embed; classifier: Classifier } | null>(null);
+  const aiRun = useRef(0);
+  const remember = (v: boolean) => { try { if (v) localStorage.setItem(AI, "1"); else localStorage.removeItem(AI); } catch { /* stockage refusé */ } };
+  const aiOff = () => { aiRun.current++; brain.current = null; setAi("off"); remember(false); };
+  const aiOn = async (replay?: string) => {
+    const id = ++aiRun.current;
+    setAi("loading"); setPct(0);
+    try {
+      const [{ loadEmbedder }, { prepareModel }] = await Promise.all([import("@/lib/embedder"), import("@/lib/copilot-ai")]);
+      const [embed, classifier] = await Promise.all([
+        loadEmbedder((p) => { if (id === aiRun.current) setPct(p); }),
+        fetch(`${BASE}/semantique/copilote.json`).then((r) => { if (!r.ok) throw new Error(`copilote.json : ${r.status}`); return r.json(); }).then(prepareModel),
+      ]);
+      if (id !== aiRun.current) return;
+      brain.current = { embed, classifier };
+      setAi("ready"); remember(true);
+      if (replay) { setTurns((l) => (l.at(-1)?.q === replay ? l.slice(0, -1) : l)); void submit(replay); }   // la question restée sans réponse
+    } catch (e) {
+      if (id !== aiRun.current) return;
+      console.error(e);
+      setAi("error");
+    }
+  };
+
   const hush = () => { stopRef.current(); stopRef.current = () => {}; setSpeaking(false); };
   const free = (v: boolean) => { handsRef.current = v; setHands(v); };
   const close = () => { run.current++; hush(); setBusy(false); free(false); setOpen(false); };
@@ -63,9 +94,11 @@ export function Copilot({ locale, ...scope }: CopilotProps) {
   }, []);
   const wasOpen = useRef(false);
   useEffect(() => {
+    if (open && !wasOpen.current && ai === "off") { try { if (localStorage.getItem(AI) === "1") void aiOn(); } catch { /* stockage refusé */ } }
     if (open) input.current?.focus({ preventScroll: true });
     else if (wasOpen.current) button.current?.focus({ preventScroll: true });   // le bouton vient de réapparaître
     wasOpen.current = open;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
   useEffect(() => {
     if (expected.current !== null && expected.current === path.replace(/\/$/, "")) return;
@@ -79,7 +112,8 @@ export function Copilot({ locale, ...scope }: CopilotProps) {
     if (box && last) box.scrollTop = last.offsetTop - box.offsetTop;
   }, [turns, open]);
 
-  const submit = async (raw: string, heard?: string[]) => {
+  /** `ask` : question type en français, choisie parmi les propositions du modèle de sens. */
+  const submit = async (raw: string, heard?: string[], ask?: string) => {
     let text = raw.trim();
     if (!text) return;
     const id = ++run.current;
@@ -92,7 +126,18 @@ export function Copilot({ locale, ...scope }: CopilotProps) {
       const engine = await import("@/lib/copilot-engine");
       const kb = (await engine.json("assistant.json", BASE)) as Kb;
       if (heard && heard.length > 1) text = engine.pickHeard(heard, kb, locale);
-      const out = await engine.run(text, { kb, locale, base: BASE, prev: ctx.current as never, ...scope });
+      const go = (s: string, lang?: SiteLocale) => engine.run(s, { kb, locale, base: BASE, prev: ctx.current as never, lang, ...scope });
+      let out = await go(ask ?? text, ask ? locale : undefined);
+      if (out.reply.unsure && brain.current && id === run.current) {
+        const { understand } = await import("@/lib/copilot-ai");
+        const g = await understand(text, { kb, locale, prev: ctx.current as never, ...brain.current }).catch(() => null);
+        if (g?.kind === "sure") {
+          const o = await go(g.question.ask, locale), read = fill(t.ai.read, { q: g.question.show });
+          if (!o.reply.unsure) out = { ...o, reply: { ...o.reply, read, say: [read, ...(o.reply.say ?? [o.reply.text])] } };
+        } else if (g?.kind === "maybe") {
+          out = { ...out, reply: { ...out.reply, unsure: false, text: t.ai.maybe, say: [t.ai.maybe, ...g.questions.map((x) => x.show)], lang: locale, suggest: g.questions.map((x) => x.show), ask: Object.fromEntries(g.questions.map((x) => [x.show, x.ask])) } };
+        }
+      }
       if (id !== run.current) return;
       if (out.stop) { setBusy(false); free(false); put({ id, q: text, r: { ok: true, text: t.stopped, sources: [] } }); return; }
       ctx.current = out.ctx;
@@ -110,7 +155,7 @@ export function Copilot({ locale, ...scope }: CopilotProps) {
     stopRef.current = speak(r.say ?? [r.text], r.lang ?? locale, () => { if (id === run.current) { setSpeaking(false); again(); } });
   };
 
-  const pick = (e: string) => { if (!mute) unlockSpeech(); void submit(e); };
+  const pick = (e: string, ask?: string) => { if (!mute) unlockSpeech(); void submit(e, undefined, ask); };
   const chip = "rounded-full border border-line px-3 py-1.5 text-start text-xs hover:border-accent cursor-pointer";
   const icon = "grid size-10 shrink-0 place-items-center rounded-full text-ink-2 hover:bg-surface-2 hover:text-ink cursor-pointer";
   const place = "no-print fixed z-30 end-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] xl:end-6 xl:bottom-6";
@@ -157,11 +202,12 @@ export function Copilot({ locale, ...scope }: CopilotProps) {
                       {!r && busy && <p className="text-sm text-ink-2">{t.loading}</p>}
                       {r && (
                         <>
+                          {r.read && <p className="mb-1 flex items-start gap-1.5 text-xs text-ink-2" data-testid={last ? "copilot-read" : undefined}><Sparkles size={13} aria-hidden className="mt-0.5 shrink-0 text-accent" />{r.read}</p>}
                           <p className="whitespace-pre-line text-sm leading-relaxed" data-testid={last ? "copilot-text" : undefined}>{r.text}</p>
                           {r.list && r.list.length > 0 && <ul className="mt-2 list-disc space-y-0.5 ps-5 text-sm">{r.list.slice(0, 8).map((y) => <li key={y}>{y}</li>)}</ul>}
                           {r.sources.length > 0 && <p className="mt-2 flex flex-wrap gap-x-3 text-xs text-ink-2" data-testid={last ? "copilot-sources" : undefined}><span>{t.source}{colon(locale)}</span>{r.sources.slice(0, 4).map((s) => <a key={s.url + s.label} href={s.url} target="_blank" rel="noopener" className="text-accent hover:underline">{s.label}</a>)}</p>}
                           {r.href && <Link href={r.href} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline">{t.details}<ArrowUpRight size={14} aria-hidden className="rtl:-scale-x-100" /></Link>}
-                          {last && r.suggest && r.suggest.length > 0 && <ul aria-label={t.also} className="mt-3 flex flex-wrap gap-1.5">{r.suggest.map((y) => <li key={y}><button type="button" onClick={() => pick(y)} data-testid="copilot-suggest" className={chip}>{y}</button></li>)}</ul>}
+                          {last && r.suggest && r.suggest.length > 0 && <ul aria-label={t.also} className="mt-3 flex flex-wrap gap-1.5">{r.suggest.map((y) => <li key={y}><button type="button" onClick={() => pick(y, r.ask?.[y])} data-testid="copilot-suggest" className={chip}>{y}</button></li>)}</ul>}
                         </>
                       )}
                     </div>
@@ -169,6 +215,16 @@ export function Copilot({ locale, ...scope }: CopilotProps) {
                 );
               })}
             </ol>
+            {(turns.length === 0 || ai === "loading" || ai === "error" || (ai === "off" && turns.at(-1)?.r?.unsure)) && (
+              <div className="mt-4 rounded-xl bg-surface-2 p-3 text-xs" data-testid="copilot-ai" data-state={ai}>
+                <p className="flex items-center gap-1.5 font-medium"><Sparkles size={14} aria-hidden className="text-accent" />{t.ai.name}</p>
+                <p className="mt-1 text-ink-2" role="status">{ai === "loading" ? fill(t.ai.loading, { p: pct }) : ai === "ready" ? t.ai.ready : ai === "error" ? t.ai.error : `${turns.length ? `${t.ai.hint} ` : ""}${fill(t.ai.offer, { mb: SEMANTIC_MODEL_MB })}`}</p>
+                {ai === "loading" && <progress max={100} value={pct} aria-label={t.ai.name} className="mt-2 h-1.5 w-full accent-accent" />}
+                <button type="button" data-testid="copilot-ai-toggle" className={cn(chip, "mt-2 bg-surface font-medium")} onClick={() => { if (ai === "off" || ai === "error") void aiOn(turns.at(-1)?.r?.unsure ? turns.at(-1)!.q : undefined); else aiOff(); }}>
+                  {ai === "off" ? fill(t.ai.on, { mb: SEMANTIC_MODEL_MB }) : ai === "error" ? t.ai.retry : t.ai.off}
+                </button>
+              </div>
+            )}
             {turns.length === 0 && <p className="mt-3 text-[11px] leading-snug text-ink-2">{t.privacy}</p>}
           </div>
           <form className="flex items-start gap-2 border-t border-line p-3" onClickCapture={() => { if (!mute) unlockSpeech(); }} onSubmit={(e) => { e.preventDefault(); void submit(q); }}>

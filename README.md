@@ -109,7 +109,11 @@ Pages en français, arabe et anglais, sans nouvelle source ; textes dans `web/li
   Il combine les données publiées : avis sur une compagnie, seuils, sommes et écarts, évolutions, comptes d'une branche,
   code des assurances, vocabulaire, pays voisins. Il répond dans la langue de la question (français, arabe, tunisien, anglais)
   et garde le fil (« et la COMAR ? »). Un mot important non reconnu : il dit qu'il ne sait pas et propose des questions voisines.
-  Ce sont des règles, sans IA payante ni serveur. `tests/unit/copilot-brain.test.ts` vérifie que chaque question proposée a une réponse.
+  Ce sont des règles, sans IA payante ni serveur. En option (« Compréhension avancée », bouton du panneau), le modèle de sens
+  `multilingual-e5-small` (MIT, 118 Mo, téléchargé après un clic) rapproche une phrase familière de l'une des 48 questions types
+  de `tools/semantique/copilote-exemples.json` ; le moteur répond ensuite, et la question comprise est affichée. Le modèle ne
+  rédige rien. Sous 40 % de confiance, le visiteur choisit parmi trois questions. Après toute modification des exemples :
+  `cd tools/semantique && node build-copilote.mjs` (`web/lib/copilot-ai.ts`, `web/public/semantique/copilote.json`). `tests/unit/copilot-brain.test.ts` vérifie que chaque question proposée a une réponse.
   Voix et dictée : fonctions du navigateur ; parmi les phrases entendues, la plus compréhensible est retenue. Mains libres :
   le micro se rouvre après la réponse et s'arrête au premier silence. La voix s'arrête quand le visiteur change de page.
 - **Ville 3D** (`/ville/`) : un immeuble par compagnie, hauteur proportionnelle aux primes émises (FTUSA), même échelle

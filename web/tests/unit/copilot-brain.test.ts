@@ -17,6 +17,16 @@ const total = market.secteur!.primes_totales_md;
 const last = total.at(-1)!;
 
 describe("copilote : ne répond jamais à côté", () => {
+  it("phrases familières : la bonne question, pas un mot attrapé au passage", async () => {
+    expect((await ask("fais-moi un topo sur Astrée")).text).toMatch(/^ASTREE a gagné/);
+    expect((await ask("fais-moi un topo sur le marché")).text).toMatch(/^Le marché a collecté/);
+    expect((await ask("dans quel domaine STAR est la plus présente")).text).toContain("première branche");
+    expect((await ask("j'ai cabossé ma voiture je dois prévenir sous combien de jours")).text).not.toContain("parc automobile");
+    expect((await ask("combien ça va me coûter par mois")).ok).toBe(false);
+    expect((await ask("évolution du marché sur 5 ans")).text).toMatch(new RegExp(`entre ${last.annee - 5} et ${last.annee}`));
+    expect(findProvisions("l'assureur peut-il résilier mon contrat", "fr")[0]!.x.num).toBe("11");
+    expect(findProvisions("comment résilier mon contrat", "fr")[0]!.x.num).toBe("5");
+  });
   it.each(["quelle est la capitale de la Tunisie", "quel temps fait-il demain", "qui a gagné le match hier", "raconte-moi une blague", "combien gagne un agent d'assurance", "2024", "what is the weather tomorrow"])("avoue : %s", async (q) => {
     const r = await ask(q);
     expect(r.ok).toBe(false);

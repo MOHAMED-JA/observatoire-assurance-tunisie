@@ -30,7 +30,7 @@ export function json(name: string, base: string): Promise<unknown> {
 }
 
 export interface Outcome { reply: Reply; go?: string; back?: boolean; stop?: boolean; ctx?: Ctx }
-export interface RunOptions extends Omit<CopilotScope, "companies"> { kb: Kb; locale: SiteLocale; base: string; prev?: Ctx; load?: (name: string) => Promise<unknown> }
+export interface RunOptions extends Omit<CopilotScope, "companies"> { kb: Kb; locale: SiteLocale; base: string; prev?: Ctx; /** langue de la réponse, si elle ne se lit pas dans la question */ lang?: SiteLocale; load?: (name: string) => Promise<unknown> }
 
 export async function run(text: string, o: RunOptions): Promise<Outcome> {
   const { kb, locale, prev } = o;
@@ -85,13 +85,13 @@ export async function run(text: string, o: RunOptions): Promise<Outcome> {
 
 /** Question libre : raisonnement, puis valeurs, dans la langue de la question. */
 async function ask(text: string, o: RunOptions, load: (name: string) => Promise<unknown>): Promise<Outcome> {
-  const lang = questionLang(text, o.locale);
+  const lang = o.lang ?? questionLang(text, o.locale);
   const a = await reply(text, { kb: o.kb, locale: lang, prev: o.prev, load });
   const list = a.list ?? a.table?.rows.map((r) => r.filter(Boolean).join(" · "));
   const body = a.text || getCopilotDict(lang).unsure;
   return {
     reply: {
-      ok: a.ok, text: body, list, lang, say: spoken({ text: body, list, say: a.say }, lang), suggest: a.suggestions?.slice(0, 4),
+      ok: a.ok, unsure: !a.ok && !a.text, text: body, list, lang, say: spoken({ text: body, list, say: a.say }, lang), suggest: a.suggestions?.slice(0, 4),
       sources: a.sources.map((s) => ({ url: s.url.startsWith("/") ? o.base + s.url : pageUrl(s.url, s.page ?? null), label: s.label })),
       href: a.page ? `/${o.locale}/${a.page.replace(/^\//, "")}` : undefined,
     },

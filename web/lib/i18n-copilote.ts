@@ -11,6 +11,8 @@ const fr = {
   duel: "{a} face à {b}, exercice {y}.", merger: "Calcul, pas une prévision. {s}", mergerNo: "La part de marché de l'ensemble {a} et {b} n'est pas disponible pour cet exercice ; la page montre les comptes additionnés.",
   you: "Vous", hands: "Mains libres : le micro se rouvre après chaque réponse", handsOn: "Mains libres activé", clear: "Effacer la conversation", also: "Demandez aussi",
   unsure: "Je n'ai pas de réponse sûre à cette question, et je préfère ne pas deviner. Voulez-vous essayer l'une de celles-ci ?",
+  ai: { name: "Compréhension avancée", offer: "Comprendre aussi les phrases familières, grâce à un petit modèle libre et gratuit. Il se télécharge une seule fois depuis Hugging Face ({mb} Mo) et travaille sur votre appareil : vos questions écrites n'en sortent pas.", on: "Activer ({mb} Mo)", off: "Désactiver", loading: "Téléchargement du modèle : {p} %", ready: "Compréhension avancée active", error: "Le modèle n'a pas pu être chargé. Le copilote continue sans lui.", retry: "Réessayer",
+    read: "Compris comme : « {q} »", maybe: "Je ne suis pas sûr d'avoir bien compris. Vouliez-vous dire :", hint: "Cette phrase m'échappe. La compréhension avancée pourrait m'aider." },
   examplesTitle: "Ce que vous pouvez dire", startTitle: "Commencer", start: "Ouvrir le copilote", where: "Le bouton rond, en bas de chaque page, ouvre aussi le copilote.",
   groups: [
     { t: "Comparer", e: ["compare STAR et GAT en 2025", "COMAR contre ASTREE"] },
@@ -22,7 +24,7 @@ const fr = {
     { t: "Comprendre l'assurance", e: ["comment résilier mon contrat", "c'est quoi le ratio combiné", "compare la Tunisie et le Maroc"] },
     { t: "Contrôler la voix", e: ["stop", "retour"] },
   ],
-  limits: "Le copilote calcule ses réponses sur les données publiées et cite la source ; il n'invente jamais un chiffre. Il suit des règles, sans IA payante : quand une question lui échappe, il le dit et propose des questions proches. Ses avis sont des lectures automatiques des comptes, pas des conseils.",
+  limits: "Le copilote calcule ses réponses sur les données publiées et cite la source ; il n'invente jamais un chiffre. Il suit des règles ; en option, la « compréhension avancée » ajoute un petit modèle libre qui reconnaît les phrases familières, sans jamais écrire la réponse à sa place. Il peut mal interpréter une phrase : la question comprise est toujours affichée. Quand une question lui échappe, il le dit et propose des questions proches. Ses avis sont des lectures automatiques des comptes, pas des conseils.",
 };
 const ar: typeof fr = {
   title: "المساعد الصوتي", intro: "تحدّث إلى الموقع أو اكتب: يفتح الصفحة المناسبة ويعرض النتيجة ويجيب بصوت عالٍ مع ذكر المصدر.",
@@ -35,6 +37,8 @@ const ar: typeof fr = {
   duel: "{a} في مواجهة {b}، سنة {y}.", merger: "هذا حساب وليس توقعًا. {s}", mergerNo: "حصة السوق للمجموع {a} و{b} غير متوفرة لهذه السنة؛ تعرض الصفحة الحسابات المجموعة.",
   you: "أنت", hands: "دون استعمال اليدين: يُفتح الميكروفون من جديد بعد كل إجابة", handsOn: "وضع دون استعمال اليدين مفعّل", clear: "مسح المحادثة", also: "اسأل أيضًا",
   unsure: "ليست لدي إجابة مؤكدة عن هذا السؤال، ولا أريد التخمين. هل تريد تجربة أحد هذه الأسئلة؟",
+  ai: { name: "الفهم المتقدم", offer: "لفهم العبارات الدارجة أيضًا، بفضل نموذج صغير حر ومجاني. يُنزَّل مرة واحدة من Hugging Face ({mb} ميغابايت) ويعمل على جهازك: أسئلتك المكتوبة لا تغادره.", on: "تفعيل ({mb} ميغابايت)", off: "إيقاف", loading: "تنزيل النموذج: {p} %", ready: "الفهم المتقدم مفعّل", error: "تعذّر تحميل النموذج. يواصل المساعد العمل دونه.", retry: "إعادة المحاولة",
+    read: "فُهم السؤال هكذا: «{q}»", maybe: "لست متأكدًا من أنني فهمت جيدًا. هل تقصد:", hint: "لم أفهم هذه العبارة. قد يساعدني الفهم المتقدم." },
   examplesTitle: "ماذا يمكنك أن تقول", startTitle: "ابدأ", start: "فتح المساعد", where: "الزر الدائري أسفل كل صفحة يفتح المساعد أيضًا.",
   groups: [
     { t: "المقارنة", e: ["قارن STAR و GAT في 2025", "كومار ضد ASTREE"] },
@@ -46,7 +50,7 @@ const ar: typeof fr = {
     { t: "فهم التأمين", e: ["كيف أفسخ عقدي", "ما هي النسبة المجمعة", "قارن تونس بالمغرب"] },
     { t: "التحكم في الصوت", e: ["توقف", "رجوع"] },
   ],
-  limits: "يحسب المساعد إجاباته من المعطيات المنشورة ويذكر المصدر، ولا يختلق رقمًا أبدًا. وهو يتبع قواعد دون ذكاء اصطناعي مدفوع: إذا لم يفهم سؤالًا قال ذلك واقترح أسئلة قريبة. وآراؤه قراءة آلية للحسابات وليست نصائح.",
+  limits: "يحسب المساعد إجاباته من المعطيات المنشورة ويذكر المصدر، ولا يختلق رقمًا أبدًا. وهو يتبع قواعد؛ ويمكن اختياريًا تفعيل «الفهم المتقدم»، وهو نموذج صغير حر يتعرّف على العبارات الدارجة دون أن يكتب الإجابة أبدًا. وقد يخطئ في فهم عبارة، لذلك يُعرض دائمًا السؤال كما فُهم. وإذا لم يفهم سؤالًا قال ذلك واقترح أسئلة قريبة. وآراؤه قراءة آلية للحسابات وليست نصائح.",
 };
 const en: typeof fr = {
   title: "Voice copilot", intro: "Speak to the site, or type: it opens the right page, shows the result and answers aloud, with the source.",
@@ -59,6 +63,8 @@ const en: typeof fr = {
   duel: "{a} against {b}, {y}.", merger: "A calculation, not a forecast. {s}", mergerNo: "The market share of {a} and {b} combined is not available for this year; the page shows the accounts added up.",
   you: "You", hands: "Hands-free: the microphone reopens after each answer", handsOn: "Hands-free on", clear: "Clear the conversation", also: "You can also ask",
   unsure: "I do not have a reliable answer to this question, and I would rather not guess. Would you like to try one of these?",
+  ai: { name: "Advanced understanding", offer: "Also understand everyday phrasing, thanks to a small free and open model. It downloads once from Hugging Face ({mb} MB) and runs on your device: your typed questions never leave it.", on: "Turn on ({mb} MB)", off: "Turn off", loading: "Downloading the model: {p}%", ready: "Advanced understanding is on", error: "The model could not be loaded. The copilot carries on without it.", retry: "Try again",
+    read: "Understood as: “{q}”", maybe: "I am not sure I understood. Did you mean:", hint: "I did not get that sentence. Advanced understanding might help." },
   examplesTitle: "What you can say", startTitle: "Get started", start: "Open the copilot", where: "The round button at the bottom of every page also opens the copilot.",
   groups: [
     { t: "Compare", e: ["compare STAR and GAT in 2025", "COMAR against ASTREE"] },
@@ -70,6 +76,6 @@ const en: typeof fr = {
     { t: "Understand insurance", e: ["how do I cancel my contract", "what is a combined ratio", "compare Tunisia and Morocco"] },
     { t: "Control the voice", e: ["stop", "go back"] },
   ],
-  limits: "The copilot works out its answers from the published data and gives the source; it never makes up a figure. It follows rules, with no paid AI: when a question escapes it, it says so and offers similar ones. Its opinions are automatic readings of the accounts, not advice.",
+  limits: "The copilot works out its answers from the published data and gives the source; it never makes up a figure. It follows rules; as an option, “advanced understanding” adds a small open model that recognises everyday phrasing and never writes the answer itself. It can misread a sentence, so the question it understood is always shown. When a question escapes it, the copilot says so and offers similar ones. Its opinions are automatic readings of the accounts, not advice.",
 };
 export const getCopilotDict = (l: SiteLocale) => ({ fr, ar, en })[l];

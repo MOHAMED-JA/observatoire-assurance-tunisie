@@ -11,6 +11,7 @@ import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { PATHS } from "@/lib/nav";
 import { blockAnchor } from "@/lib/reglementation";
 import { VoiceInput } from "./speech";
+import { loadEmbedder, type Embed } from "@/lib/embedder";
 import {
   SEMANTIC_MODEL, SEMANTIC_MODEL_MB, SemVectors, cleanText, closeness, topK,
   type SemHit, type SemIndex,
@@ -22,7 +23,6 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export interface SemDocInfo { titre: string; url?: string }
 
-type Embed = (q: string) => Promise<Float32Array>;
 interface Loaded { embed: Embed; index: SemIndex; vectors: SemVectors }
 interface Result extends SemHit { extrait: string; titre: string; href: string; external: boolean; unit: number }
 
@@ -46,28 +46,12 @@ export function SemanticSearch({ locale, regTitles, reports }: {
   async function activate() {
     setState("loading");
     try {
-      const [{ pipeline, env }, index, buf] = await Promise.all([
-        import("@huggingface/transformers"),
+      const [index, buf] = await Promise.all([
         fetch(`${BASE}/semantique/index.json`).then((r) => { if (!r.ok) throw new Error("index"); return r.json() as Promise<SemIndex>; }),
         fetch(`${BASE}/semantique/vectors.bin`).then((r) => { if (!r.ok) throw new Error("vectors"); return r.arrayBuffer(); }),
       ]);
       setProgress(fill(t.loadingIndex, { n: fmtNumber(index.nb, locale, 0) ?? "" }));
-      env.allowLocalModels = false;
-      const files = new Map<string, [number, number]>();
-      const extractor = await pipeline("feature-extraction", SEMANTIC_MODEL, {
-        dtype: "q8",
-        progress_callback: (e: { status: string; file?: string; loaded?: number; total?: number }) => {
-          if (e.status !== "progress" || !e.file) return;
-          files.set(e.file, [e.loaded ?? 0, e.total ?? 0]);
-          let a = 0, b = 0;
-          for (const [l, tot] of files.values()) { a += l; b += tot; }
-          if (b) setProgress(fill(t.loadingModel, { p: Math.round((a / b) * 100) }));
-        },
-      });
-      const embed: Embed = async (text) => {
-        const out = await extractor(`query: ${text}`, { pooling: "mean", normalize: true });
-        return out.data as Float32Array;
-      };
+      const embed = await loadEmbedder((p) => setProgress(fill(t.loadingModel, { p })));
       loaded.current = { embed, index, vectors: new SemVectors(buf, index.dim) };
       setProgress(fill(t.ready, { n: fmtNumber(index.nb, locale, 0) ?? "" }));
       setState("ready");

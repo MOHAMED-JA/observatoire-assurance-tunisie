@@ -887,6 +887,15 @@ Calcul de l'observatoire, **non officiel**, affiché dans Tableaux de bord › S
   (`tools/semantique/build-index.mjs`). Ils sont publiés dans `web/public/semantique/` (`index.json`, `vectors.bin`).
   Le modèle (118 Mo) est mis en cache par la CI et n'est pas versionné.
 
+## Compréhension avancée du copilote (modèle libre, dans le navigateur) ✅ (22/12/2026)
+
+- Même modèle que la recherche par le sens (`Xenova/multilingual-e5-small`, MIT, servi par huggingface.co), téléchargé
+  seulement après un clic. Il sert à reconnaître la question, jamais à produire un texte ou un chiffre.
+- Exemples : 561 phrases écrites pour le projet en français, arabe, tunisien et anglais (`tools/semantique/copilote-exemples.json`),
+  sans donnée de visiteurs. Classement : régression logistique, poids publiés dans `/semantique/copilote.json`.
+- Petits modèles de langue essayés et écartés le 22/12/2026 : Qwen3.5-0.8B (5 à 6 bonnes questions sur 38), Qwen3-1.7B
+  (essai interrompu, environ une sur deux, plus de 1 Go).
+
 ## Données ouvertes ✅ (10/12/2026)
 
 - Les fichiers de `data/public/` sont servis tels quels sous `/donnees/<fichier>.json`. Ils sont décrits par

@@ -229,7 +229,7 @@ function findYears(tokens: string[], used: boolean[], now: number): { years: num
   if (years.length === 1 && / (depuis|partir|since|from|منذ|من) (19[89]\d|20\d\d) /.test(q)) from = years[0];
   const lastN = / (\d{1,2}|deux|trois|quatre|cinq|six|dix) (dernieres|derniers) (annees|ans|exercices) |(dernieres|derniers) (\d{1,2}) (annees|ans)| اخر (\d{1,2}) (سنوات|سنه|اعوام)/.exec(q);
   if (!lastN) {
-    const m = / last (\d{1,2}|two|three|four|five|six|ten) years /.exec(q);
+    const m = / last (\d{1,2}|two|three|four|five|six|ten) years /.exec(q) ?? / (?:sur|over|على) (\d{1,2}) (?:ans|annees|years|سنوات) /.exec(q);
     if (m) last = ({ two: 2, three: 3, four: 4, five: 5, six: 6, ten: 10 } as Record<string, number>)[m[1]!] ?? Number(m[1]);
   } else {
     const wd = lastN[1] ?? lastN[5] ?? lastN[7] ?? "5";

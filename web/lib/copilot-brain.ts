@@ -28,7 +28,9 @@ const DIALECT: Record<string, string> = {
   chkoun: "qui", chkon: "qui", "9adech": "combien", "9addech": "combien", "9adeh": "combien", kadech: "combien", gadech: "combien", kifech: "comment", kifesh: "comment", kifach: "comment", "3lech": "pourquoi", alech: "pourquoi",
   chnowa: "c est quoi", chnoua: "c est quoi", chnia: "c est quoi", chneya: "c est quoi", ahsen: "meilleure", a7sen: "meilleure", akber: "plus grande", akbar: "plus grande", flous: "argent", karhba: "voiture", chariket: "compagnie", charika: "compagnie", charket: "compagnie", rib7: "benefice", khsara: "perte",
 };
-export const plain = (s: string) => norm(s).split(" ").map((t) => DIALECT[t] ?? t).join(" ").replace(/ {2,}/g, " ").trim().replace(/اكثر شركه (ربح|خساره)/, (_, w: string) => (w === "ربح" ? "الشركه الاكبر ربح" : "شركات خساره")).replace(/\b(le|la|les) (moins|plus) (solides?|solvables?)\b/, "plus $2 marge de solvabilite").replace("plus moins marge", "plus faible marge").replace("plus plus marge", "plus forte marge").replace(/\b(most|least) (solid|solvent)\b/, (_, a: string) => `${a === "most" ? "highest" : "lowest"} solvency margin`).replace(/\bnumero (un|1)\b/, "plus grande compagnie").replace(/\bnumber (one|1)\b/, "largest company");
+export const plain = (s: string) => norm(s).split(" ").map((t) => DIALECT[t] ?? t).join(" ").replace(/ {2,}/g, " ").trim().replace(/اكثر شركه (ربح|خساره)/, (_, w: string) => (w === "ربح" ? "الشركه الاكبر ربح" : "شركات خساره")).replace(/\b(le|la|les) (moins|plus) (solides?|solvables?)\b/, "plus $2 marge de solvabilite").replace("plus moins marge", "plus faible marge").replace("plus plus marge", "plus forte marge").replace(/\b(most|least) (solid|solvent)\b/, (_, a: string) => `${a === "most" ? "highest" : "lowest"} solvency margin`).replace(/\bnumero (un|1)\b/, "plus grande compagnie").replace(/\bnumber (one|1)\b/, "largest company")
+  .replace(/\b(fais |faites |donne |donnez )?(moi )?(un |le )?(topo|portrait) (sur|de|du|d)\b/, (m, ...g) => (/\b(marche|secteur)\b/.test(g.at(-1) as string) ? "resume du" : "que penses tu de"))
+  .replace(/\bdans quel(le)?s? (domaine|activite|metier|specialite)s?\b/, "quelles branches");
 
 const EN_WORDS = new Set("what which who whose how is are was were the of does do did has have many much company companies insurer insurers market premiums tell about me your you can show give between largest biggest best worst why where when should".split(" "));
 const FR_WORDS = new Set("le la les des du est sont quel quelle quels quelles qui que quoi combien comment pourquoi une un en et au aux dans sur pour avec je tu il elle on nous vous ce cette".split(" "));
@@ -58,21 +60,24 @@ const LAW_SYNONYMS: [RegExp, string][] = [
   [/\b(tribunal|proces|justice|court|sue)/, "tribunal saisir agir court"], [/(محكمه|قضيه)/, "محكمه مختصه"],
   [/\b(refus)/, "refus assurer bureau central tarification"], [/\b(bless|corporel|injur)/, "corporel transaction amiable indemnise"], [/\b(menti|mensonge|fausse|lied|lying)/, "mentir risque annuler lying"],
 ];
+const index = (title: string, body: string) => ({ t: new Set(plain(title).split(" ").map(stem)), b: new Set(plain(body).split(" ").map(stem)) });
 export function findProvisions(q: string, locale: SiteLocale) {
   const p = plain(q);
   const extra = LAW_SYNONYMS.filter(([re]) => re.test(p)).map(([, w]) => w).join(" ");
   const want = [...new Set([...words(q), ...extra.split(" ").filter(Boolean).map(stem)])];
   const delay = /\b(delai|delais|combien de temps|combien de jours|time limit|deadline|how long|jours)\b|(اجل|الاجل|كم يوم|المده)/.test(p);
   const num = /\b(?:article|art|الفصل|فصل)\s+(\d+)/.exec(p)?.[1];
+  // « l'assureur peut-il résilier ? » : prime impayée (11) et risque aggravé (9), pas le droit de l'assuré (5)
+  const byInsurer = /\b(assureur|assurance|compagnie) (peut|a t il le droit|a t elle le droit|a le droit)\b.*\b(resili|virer|annul|rompre)|\b(can|may) (my |the )?insurer (cancel|drop|terminate)|(للمومن|للشركه|التامين) ان (يفسخ|تفسخ|يلغي|تلغي)/.test(p) ? ["11", "9"] : [];
   const docs = PROVISIONS.map((x) => {
     const en = PROVISIONS_EN[x.num];
     const ti = locale === "en" && en ? en.titre : x.titre[locale === "ar" ? "ar" : "fr"];
     const te = locale === "en" && en ? en.texte : x.texte[locale === "ar" ? "ar" : "fr"];
     const de = (x.delais ?? []).map((d, i) => (locale === "en" && en?.delais?.[i] ? en.delais[i]!.join(" : ") : `${d.quoi[locale === "ar" ? "ar" : "fr"]} : ${d.delai[locale === "ar" ? "ar" : "fr"]}`));
-    return { x, titre: ti, texte: te, delais: de, t: new Set(plain(ti).split(" ").map(stem)), b: new Set(plain(`${te} ${de.join(" ")}`).split(" ").map(stem)) };
+    return { x, titre: ti, texte: te, delais: de, ...index(locale === "ar" ? `${ti} ${x.titre.fr}` : ti, `${te} ${de.join(" ")}${locale === "ar" ? ` ${x.texte.fr}` : ""}`) };
   });
   const idf = new Map(want.map((w) => [w, Math.log(1 + docs.length / (1 + docs.filter((d) => d.t.has(w) || d.b.has(w)).length))]));
-  return docs.map((d) => ({ ...d, score: num ? (d.x.num === num ? 99 : 0) : want.reduce((s, w) => s + (d.t.has(w) ? 2.2 : d.b.has(w) ? 1 : 0) * idf.get(w)!, 0) + (delay && d.delais.length ? 0.6 : 0) }))
+  return docs.map((d) => ({ ...d, score: num ? (d.x.num === num ? 99 : 0) : byInsurer.length ? (byInsurer.includes(d.x.num) && d.x.theme === "payer" ? 99 - byInsurer.indexOf(d.x.num) : 0) : want.reduce((s, w) => s + (d.t.has(w) ? 2.2 : d.b.has(w) ? 1 : 0) * idf.get(w)!, 0) + (delay && d.delais.length ? 0.6 : 0) }))
     .filter((d) => d.score > 0).sort((a, b) => b.score - a.score);
 }
 
@@ -215,7 +220,7 @@ export async function think(text: string, o: BrainOptions): Promise<Thought | nu
   if (talk) {
     const help = [L("Quelle est la meilleure compagnie ?", "ما هي أفضل شركة؟", "Which company is the best?"), L("Donne-moi un résumé du marché", "أعطني ملخصًا عن السوق", "Give me a summary of the market"), L("Que penses-tu de COMAR ?", "ما رأيك في كومار؟", "What do you think of COMAR?"), L("Comment résilier mon contrat ?", "كيف أفسخ عقدي؟", "How do I cancel my contract?")];
     if (/\b(qui es tu|tu es qui|ton nom|t appelles|qui t a (cree|fait)|who are you|your name|who made you|es tu (un robot|une ia|humain)|are you (a robot|an ai|human))\b|(من انت|ما اسمك|اسمك)/.test(q)) return ok(L("Je suis le copilote de l'Observatoire Assurance Tunisie, un site indépendant conçu par Mohamed Aziz Jaouadi. Je calcule mes réponses sur les chiffres officiels publiés par la CGA, la FTUSA, le CMF, la BCT et l'INS, et je cite toujours la source.", "أنا مساعد مرصد التأمين في تونس، وهو موقع مستقل من تصميم محمد عزيز الجوادي. أحسب إجاباتي من الأرقام الرسمية المنشورة وأذكر المصدر دائمًا.", "I am the copilot of the Tunisia Insurance Observatory, an independent site designed by Mohamed Aziz Jaouadi. I work out my answers from the official figures published by the CGA, FTUSA, CMF, BCT and INS, and I always give the source."), { suggestions: help.slice(0, 3) });
-    if (/\b(ca va|comment vas tu|comment allez vous|tu vas bien|how are you|labes)\b|(كيف حالك|لاباس|لا باس|شنحوالك)/.test(q)) return ok(L("Très bien, merci ! Et prêt à parler d'assurance. Que voulez-vous savoir ?", "بخير، شكرًا! وأنا جاهز للحديث عن التأمين. ماذا تريد أن تعرف؟", "Very well, thank you! And ready to talk insurance. What would you like to know?"), { suggestions: help.slice(0, 3) });
+    if (/\b(ca va(?! (me|te|nous|vous|lui|leur|couter|faire))|comment vas tu|comment allez vous|tu vas bien|how are you|labes)\b|(كيف حالك|لاباس|لا باس|شنحوالك)/.test(q)) return ok(L("Très bien, merci ! Et prêt à parler d'assurance. Que voulez-vous savoir ?", "بخير، شكرًا! وأنا جاهز للحديث عن التأمين. ماذا تريد أن تعرف؟", "Very well, thank you! And ready to talk insurance. What would you like to know?"), { suggestions: help.slice(0, 3) });
     if (/\b(tu peux faire|peux tu faire|sais tu faire|sais faire|que sais tu|a quoi (tu )?sers|tu sers a quoi|m aider|aide moi|aide|help|can you do|what do you know)\b|(ماذا تستطيع|ماذا يمكنك|ساعدني|مساعده)/.test(q)) return ok(L("Je peux donner mon analyse d'une compagnie, comparer, classer, calculer une somme ou un écart, résumer le marché, expliquer un terme, dire ce que prévoit le code des assurances, comparer la Tunisie au Maroc et à l'Algérie, et ouvrir n'importe quelle page du site.", "يمكنني تحليل شركة، والمقارنة، والترتيب، وحساب مجموع أو فارق، وتلخيص وضع السوق، وشرح مصطلح، وذكر ما ينص عليه قانون التأمين، ومقارنة تونس بالمغرب والجزائر، وفتح أي صفحة في الموقع.", "I can assess a company, compare, rank, work out a sum or a gap, summarise the market, explain a term, say what the insurance code provides, compare Tunisia with Morocco and Algeria, and open any page of the site."), { suggestions: help });
     if (/\b(bete|stupide|nul|nulle|idiot|debile|mauvais|inutile|stupid|dumb|useless)\b|(غبي|سخيف)/.test(q)) return ok(L("Désolé de vous avoir déçu. Dites-moi ce que vous cherchez, avec le nom d'une compagnie ou d'une branche si possible, et je fais de mon mieux.", "آسف لأنني خيّبت ظنك. قل لي عمّا تبحث، مع اسم شركة أو فرع إن أمكن، وسأبذل جهدي.", "Sorry to have let you down. Tell me what you are looking for, with a company or a branch if possible, and I will do my best."), { suggestions: help });
     if (/\b(au revoir|bye|a bientot|bonne (nuit|soiree|journee)|goodbye|see you)\b|(مع السلامه|الي اللقاء|تصبح علي خير)/.test(q)) return ok(L("Au revoir, et à bientôt !", "إلى اللقاء!", "Goodbye, see you soon!"));
@@ -269,7 +274,7 @@ export async function think(text: string, o: BrainOptions): Promise<Thought | nu
   }
 
   // ——— parc automobile, accidents
-  if (/\b(combien|nombre|how many|number)\b|(كم|عدد)/.test(q) && /\b(voitures?|vehicules?|cars?|vehicles?|parc|accidents?|morts?|tues|blesses|deaths|injured)\b|(سيار|حوادث المرور|قتلي|جرحي)/.test(q) && !/travail|work|sinistre|claim/.test(q) && !one) {
+  if (/\b(combien|nombre|how many|number)\b|(كم|عدد)/.test(q) && /\b(voitures?|vehicules?|cars?|vehicles?|parc|accidents?|morts?|tues|blesses|deaths|injured)\b|(سيار|حوادث المرور|قتلي|جرحي)/.test(q) && !/travail|work|sinistre|claim|jours|prevenir|declarer|delai|days/.test(q) && !one) {
     const mk = await market();
     const auto = (mk as unknown as { auto?: { annees: { annee: number; valeurs: Record<string, number>; sources: Record<string, { rapport: number; page: number }> }[] } }).auto?.annees ?? [];
     const key = /accident|حوادث/.test(q) ? "accidents" : /mort|tues|death|قتلي/.test(q) ? "tues" : /bless|injur|جرحي/.test(q) ? "blesses" : "parc";

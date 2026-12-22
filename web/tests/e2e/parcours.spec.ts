@@ -3,7 +3,10 @@ import { expect, test as base, type Page } from "@playwright/test";
 import { delayRows, PROVISIONS } from "../../lib/code-provisions";
 import { NAV, NAV_ABOUT, PATHS } from "../../lib/nav";
 import { load } from "./data";
-import { readFileSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
+import path from "node:path";
 
 type Rates = Record<string, { derniere: { valeur: string } | null }>;
 type Companies = { id: number; nom: string; cle: string; type: string | null; cotee: boolean | null;
@@ -2713,6 +2716,57 @@ test("copilote : conversation suivie, suggestion cliquable, historique, puis eff
   await expect.poll(() => page.evaluate(() => (window as unknown as { __said: string[] }).__said.join(" "))).toContain("millions de dinars");
   await page.getByTestId("copilot-clear").click();
   await expect(page.getByTestId("copilot-example").first()).toBeVisible();
+});
+
+test("copilote : la compréhension avancée ne se télécharge qu'après un clic, et son échec n'empêche rien", async ({ page }) => {
+  const asked: string[] = [];
+  await page.route(/huggingface\.co|hf\.co/, (r) => { asked.push(r.request().url()); return r.abort(); });
+  await page.goto("fr/copilote/");
+  await page.getByTestId("copilot-launch").click();
+  await expect(page.getByTestId("copilot-ai")).toHaveAttribute("data-state", "off");
+  await page.getByTestId("copilot-input").fill("y a des canards boiteux dans le lot");
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("copilot-reply")).toHaveAttribute("data-ok", "false");
+  expect(asked).toEqual([]);
+  await page.getByTestId("copilot-ai-toggle").click();                                  // proposé sous la réponse
+  await expect(page.getByTestId("copilot-ai")).toHaveAttribute("data-state", "error");
+  expect(asked.length).toBeGreaterThan(0);
+  await page.getByTestId("copilot-input").fill("primes de STAR en 2024");
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("copilot-reply")).toHaveAttribute("data-ok", "true");
+});
+
+const MODELS = path.join(process.cwd(), "../tools/semantique/models");
+test("copilote : comprend une phrase familière avec le vrai modèle", async ({ page }) => {
+  test.skip(!existsSync(path.join(MODELS, "Xenova/multilingual-e5-small/onnx/model_quantized.onnx")), "modèle absent (118 Mo, non versionné)");
+  // le modèle est lu sur un petit serveur local : trop lourd pour être transmis par l'outil de test
+  const server = createServer((q, r) => {
+    const f = path.join(MODELS, path.normalize(new URL(q.url!, "http://x").pathname.replace("/resolve/main", "")));
+    r.setHeader("access-control-allow-origin", "*");
+    if (!existsSync(f)) { r.statusCode = 404; r.end(); return; }
+    r.setHeader("content-length", statSync(f).size);
+    createReadStream(f).pipe(r);
+  }).listen(0);
+  const port = (server.address() as AddressInfo).port;
+  await page.addInitScript((to) => {
+    const real = window.fetch.bind(window);
+    window.fetch = (u, o) => real(typeof u === "string" || u instanceof URL ? String(u).replace("https://huggingface.co", to) : u, o);
+  }, `http://localhost:${port}`);
+  await page.route(/cdn\.jsdelivr\.net/, (r) => r.fulfill({ path: path.join(process.cwd(), "node_modules/@huggingface/transformers/dist", path.basename(new URL(r.request().url()).pathname)), headers: { "access-control-allow-origin": "*" } }));
+  await page.goto("fr/copilote/");
+  await page.getByTestId("copilot-launch").click();
+  const say = async (q: string) => { await page.getByTestId("copilot-input").fill(q); await page.keyboard.press("Enter"); };
+  await say("combien de monde bosse pour COMAR");
+  await expect(page.getByTestId("copilot-reply")).toHaveAttribute("data-ok", "false");
+  await page.getByTestId("copilot-ai-toggle").click();
+  await expect(page.getByTestId("copilot-read")).toContainText("Combien d'employés à COMAR", { timeout: 60_000 });   // la question restée sans réponse est reprise
+  await expect(page.getByTestId("copilot-text")).toContainText(/COMAR emploie \d+ personnes/);
+  await say("y a des canards boiteux dans le lot");
+  await page.getByTestId("copilot-suggest").filter({ hasText: "en perte" }).click();
+  await expect(page.getByTestId("copilot-text")).toContainText("en perte en");
+  await say("comment faire une pizza");
+  await expect(page.getByTestId("copilot-reply")).toHaveAttribute("data-ok", "false");
+  server.close();
 });
 
 test("copilote : mains libres, le micro se rouvre après la réponse et choisit la phrase la plus claire", async ({ page }) => {
