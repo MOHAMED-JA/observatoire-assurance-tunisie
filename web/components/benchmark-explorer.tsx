@@ -1,5 +1,6 @@
 "use client";
 
+import { IndHint } from "./ind-hint";
 import { ArrowDownRight, ArrowUpRight, Check, CircleAlert, ExternalLink, Minus, ShieldCheck, Sparkles, TriangleAlert } from "lucide-react";
 import { useMemo, useState, type CSSProperties } from "react";
 import { Chart } from "./chart";
@@ -154,6 +155,7 @@ function SectionCard({ b, e, s, members, year, locale, t, mode }: {
                     {label(ind, locale)}
                   </button>
                   {ind.estimation && <span className="ms-1 text-xs text-ink-2">({t.estimate})</span>}
+                  <IndHint code={ind.code} locale={locale} />
                 </th>
                 <td className="tabular whitespace-nowrap px-2 py-2 text-end font-semibold">{fmtInd(ind, own, locale) ?? <span className="font-normal text-ink-2">{t.na}</span>}</td>
                 <td className="tabular whitespace-nowrap px-2 py-2 text-end text-ink-2" title={fill(t.counted, { n: agg.n, t: agg.total })}>{fmtInd(ind, agg.value, locale) ?? t.na}</td>

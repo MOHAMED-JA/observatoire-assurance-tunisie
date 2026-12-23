@@ -117,7 +117,7 @@ def _indicateurs() -> list[Indicateur]:
         Indicateur("roe", "ROE (résultat net / capitaux propres moyens N, N-1)", "مردودية الأموال الذاتية",
                    "rentabilite", ("RN",), ("CP", "RN", "CP_1", "RN_1"), coef=Decimal("0.5"), sens="up",
                    note="Capitaux propres avant affectation (y compris le résultat de l'exercice)."),
-        Indicateur("ror", "ROR (résultat net / primes acquises)", "مردودية الأقساط", "rentabilite", ("RN",), ("PA",),
+        Indicateur("ror", "Marge nette (ROR : résultat net / primes acquises)", "الهامش الصافي (ROR: النتيجة الصافية / الأقساط المكتسبة)", "rentabilite", ("RN",), ("PA",),
                    sens="up"),
         Indicateur("rendement_plac", "Rendement des placements (résultat / encours moyen N, N-1)", "مردود التوظيفات",
                    "placements", ("RPLAC",), ("PLAC", "PLAC_1"), coef=Decimal("0.5"), sens="up"),

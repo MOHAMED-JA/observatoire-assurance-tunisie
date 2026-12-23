@@ -1028,8 +1028,8 @@
   },
   {
    "code": "ror",
-   "fr": "ROR (résultat net / primes acquises)",
-   "ar": "مردودية الأقساط",
+   "fr": "Marge nette (ROR : résultat net / primes acquises)",
+   "ar": "الهامش الصافي (ROR: النتيجة الصافية / الأقساط المكتسبة)",
    "section": "rentabilite",
    "num": [
     "RN"

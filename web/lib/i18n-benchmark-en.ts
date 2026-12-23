@@ -96,7 +96,7 @@ const BRANCHES: Record<string, string> = {
 const SEULS: Record<string, string> = {
   croissance: "Growth in written premiums",
   roe: "ROE (net result / average equity N, N-1)",
-  ror: "ROR (net result / earned premiums)",
+  ror: "Net margin (ROR: net result / earned premiums)",
   rendement_plac: "Investment yield (result / average investments N, N-1)",
   plac_pt: "Investments / gross technical provisions",
   taux_is: "Effective tax rate",

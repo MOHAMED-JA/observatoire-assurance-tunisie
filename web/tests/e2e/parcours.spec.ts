@@ -2906,3 +2906,16 @@ test("lisible par les IA : sommaire, fiches et programme servis", async ({ page 
   await page.goto("fr/donnees-ouvertes/");
   await expect(page.getByTestId("ai-section")).toContainText("llms-full.txt");
 });
+
+test("marge nette (ROR) : libellé clair et explication au toucher, dans le duel et le benchmark", async ({ page }) => {
+  for (const path of ["fr/duel/?a=c1&b=c5&y=2024", "fr/benchmark/"]) {
+    await page.goto(path);
+    const hint = page.getByTestId("hint-ror").last();
+    await expect(hint).toHaveAttribute("aria-expanded", "false");
+    await hint.click();
+    await expect(hint).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByText("Pour 100 dinars de primes acquises").last()).toBeVisible();
+    await expect(hint.locator("..")).toContainText("Marge nette (ROR");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+});
