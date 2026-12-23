@@ -24,7 +24,7 @@ export function ViewTabs<T extends string>({ id, label, value, options, onChange
   useEffect(() => {
     const row = track.current?.parentElement;
     if (!row || open) return;
-    const measure = () => setOver(row.scrollWidth > row.clientWidth + 1);
+    const measure = () => setOver((track.current?.offsetWidth ?? 0) > row.clientWidth + 1);
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(row);
@@ -71,7 +71,7 @@ export function ViewTabs<T extends string>({ id, label, value, options, onChange
     {(over || open) && (
       <button type="button" aria-expanded={open} aria-label={open ? words.less : words.allAria!.replace("{n}", String(options.length))} data-testid="tabs-all"
         onClick={() => setOpen(!open)}
-        className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-[12px] border border-accent bg-surface px-3 text-sm font-semibold text-accent md:min-h-9">
+        className="inline-flex min-h-11 shrink-0 cursor-pointer md:hidden items-center justify-center gap-1 rounded-[12px] border border-accent bg-surface px-3 text-sm font-semibold text-accent">
         {open ? words.less : words.all}<ChevronDown size={16} aria-hidden className={cn("transition-transform", open && "rotate-180")} />
       </button>
     )}

@@ -3065,7 +3065,7 @@ test("page en onglets : un lien vers un onglet éloigné le montre dans la rang�
 test("onglets trop nombreux : « Tout voir » les déplie tous, le choix les replie", async ({ page }, info) => {
   await page.goto("fr/maroc/");
   const all = page.getByTestId("page-tabs").getByTestId("tabs-all").first();
-  if (info.project.name !== "mobile") { await expect(all).toHaveCount(0); return; }
+  if (info.project.name !== "mobile") { await expect(all).toBeHidden(); return; }
   await expect(page.locator("#partie-tab-methode")).not.toBeInViewport();
   await all.click();
   for (const x of await page.locator("[id^=partie-tab-]").all()) await expect(x).toBeInViewport({ ratio: 1 });
