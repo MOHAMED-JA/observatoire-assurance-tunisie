@@ -66,7 +66,7 @@ export function SiteHeader({ locale, d, companies }: { locale: SiteLocale; d: He
           {item(PATHS.home, d.nav.home, rest === "")}
           {item(PATHS.video, d.nav.video, key === "video")}
           {BAR_SPACES.map((id) => item(PATHS[entry(id)], sd.names[id], space === id && key !== "video", BAR_WIDE_ONLY.includes(id) ? "hidden 2xl:inline-block" : undefined))}
-          <MegaMenu label={d.navGroups.all} active={key !== "home" && key !== "video" && (!inBar(space) || BAR_WIDE_ONLY.includes(space!))} key={pathname}>
+          <MegaMenu label={d.navGroups.all} active={(!!key || !!space) && key !== "home" && key !== "video" && (!inBar(space) || BAR_WIDE_ONLY.includes(space!))} key={pathname}>
             <div className="grid gap-x-4 gap-y-1 md:grid-cols-3 xl:grid-cols-4">
               {SPACES.filter((x) => x.id !== "home").map((x) => {
                 const Icon = SPACE_ICONS[x.id], on = space === x.id;
