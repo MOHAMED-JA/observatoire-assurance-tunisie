@@ -2907,9 +2907,10 @@ test("lisible par les IA : sommaire, fiches et programme servis", async ({ page 
   await expect(page.getByTestId("ai-section")).toContainText("llms-full.txt");
 });
 
-test("marge nette, ROE, ratio combiné, S/P et solvabilité : explication au toucher, dans le duel et le benchmark", async ({ page }) => {
+test("indicateurs expliqués au toucher (marge nette, ROE, S/P, solvabilité…), dans le duel et le benchmark", async ({ page }) => {
   const cases = [["ror", "Marge nette (ROR", "Pour 100 dinars de primes acquises, ce qui reste"], ["roe", "ROE", "Ce que rapportent 100 dinars"], ["combine.nv", "Ratio combiné", "ce que coûtent les sinistres et les frais"],
-    ["sp_brut.global", "S/P brut", "sinistres sur primes"], ["sp_net.global", "S/P net", "ce que la compagnie garde pour elle"], ["solvabilite", "marge de solvabilité", "pas un chiffre officiel"]] as const;
+    ["sp_brut.global", "S/P brut", "sinistres sur primes"], ["sp_net.global", "S/P net", "ce que la compagnie garde pour elle"], ["solvabilite", "marge de solvabilité", "pas un chiffre officiel"],
+    ["rendement_plac", "Rendement des placements", "Ce que rapportent 100 dinars placés"]] as const;
   for (const path of ["fr/duel/?a=c1&b=c5&y=2024", "fr/benchmark/"]) {
     await page.goto(path);
     for (const [code, name, text] of cases) {
@@ -2926,16 +2927,19 @@ test("marge nette, ROE, ratio combiné, S/P et solvabilité : explication au tou
   const life = page.getByTestId("hint-sp_brut.vie");
   await life.click();
   await expect(life.locator("..").getByText("L'épargne des clients y compte")).toBeVisible();
-  // taux de cession : dans le benchmark seulement
-  const ceded = page.getByTestId("hint-cession.nv");
-  await ceded.click();
-  await expect(ceded.locator("..")).toContainText("Taux de cession");
-  await expect(ceded.locator("..").getByText("verse à ses réassureurs")).toBeVisible();
+  // dans le benchmark seulement
+  for (const [code, name, text] of [["cession.nv", "Taux de cession", "verse à ses réassureurs"], ["frais.nv", "Taux de frais", "pour vendre et gérer ses contrats"],
+    ["masse_salariale", "Masse salariale", "Tout ce que le personnel coûte"], ["effectifs.croissance", "Évolution des effectifs", "le nombre d'employés a augmenté ou baissé"]] as const) {
+    const h = page.getByTestId(`hint-${code}`);
+    await h.click();
+    await expect(h.locator("..")).toContainText(name);
+    await expect(h.locator("..").getByText(text)).toBeVisible();
+  }
   await axe(page);
   // l'explication tient dans la largeur visible du tableau, dans les trois langues
   for (const loc of ["fr", "ar", "en"]) {
     await page.goto(`/${loc}/benchmark/`);
-    for (const code of ["cession.nv", "sp_brut.vie", "solvabilite"]) {
+    for (const code of ["cession.nv", "frais.nv", "rendement_plac", "sp_brut.vie", "solvabilite", "immo_brut_fp", "creances_pe", "primes_par_salarie"]) {
       const h = page.getByTestId(`hint-${code}`).last();
       await h.click();
       const cut = await h.evaluate((e) => {

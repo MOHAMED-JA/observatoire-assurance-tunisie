@@ -148,8 +148,8 @@ parts de marché par branche et marge de solvabilité (estimation, formule régl
 d'attention générés automatiquement. Couleurs tirées du logo de la compagnie (principale et, s'il y en a une, secondaire : bleu et rouge pour BH
 Assurance). Exports PowerPoint (22 diapositives)
 et Excel (15 feuilles), thème sombre ou clair, français ou arabe. Mise à jour automatique avec la collecte.
-Un bouton ⓘ explique en mots simples la marge nette, le ROE, le ratio combiné, le S/P, la solvabilité et le taux de
-cession (`web/components/ind-hint.tsx`), dans le benchmark et le duel.
+Un bouton ⓘ explique chaque indicateur en mots simples dans le benchmark et le duel (textes : `web/lib/ind-hints.ts` ; un
+test vérifie qu'aucun indicateur publié n'est sans explication).
 
 ## Apprendre l'assurance (18/12/2026)
 

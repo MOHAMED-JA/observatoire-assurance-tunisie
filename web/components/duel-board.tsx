@@ -96,7 +96,7 @@ export function DuelRows({ rows, a, b, locale, t, compact, strip }: { rows: Duel
           <li key={r.ind.code} data-testid={`duel-row-${r.ind.code}`} data-winner={r.winner ?? "na"} className={compact ? "" : "py-3"}>
             <p className={cn("text-center text-ink", compact ? "text-[10px] leading-tight" : "mb-1 text-sm")}>
               {name}{r.ind.estimation && !/estim|تقدير/i.test(name) && <span className="text-ink-2"> ({t.duel.estimate})</span>}
-              {!compact && <IndHint code={r.ind.code} locale={locale} />}
+              {!compact && !strip && <IndHint code={r.ind.code} name={name} locale={locale} />}
             </p>
             <div className={cn("grid items-center gap-2", compact ? "grid-cols-[4.2rem_minmax(0,1fr)_4.2rem] text-[11px]" : "grid-cols-[4.75rem_minmax(0,1fr)_4.75rem] sm:grid-cols-[7rem_minmax(0,1fr)_7rem]")}>
               <span className="inline-flex items-center justify-end gap-1 text-end">{r.winner === "a" && !compact && <Trophy size={13} aria-hidden className="shrink-0 text-good-ink" />}<Value v={r.a} ind={r.ind} win={r.winner === "a"} locale={locale} na={na} compact={compact} /></span>
