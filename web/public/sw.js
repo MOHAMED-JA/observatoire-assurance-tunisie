@@ -23,6 +23,7 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE)) return;
   // moteur SQL (≈ 36 Mo) : laissé au cache HTTP du navigateur, jamais retéléchargé en arrière-plan
   if (url.pathname.startsWith(`${SCOPE}duckdb/`)) return;
+  if (url.pathname.startsWith(`${SCOPE}ocr/`)) return;
   // numéro de version du site : toujours lu sur le serveur (carte « Nouvelle version disponible »)
   if (url.pathname === `${SCOPE}version.json`) return;
   // vidéos et maquettes 3D : lues par morceaux (requêtes Range) ou volumineuses, laissées au navigateur

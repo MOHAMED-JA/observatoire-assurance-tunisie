@@ -60,8 +60,12 @@ export function fmtDate(iso: string | null | undefined, locale: SiteLocale): str
 }
 
 /** « 23 décembre 2026 ». */
+/** Espace insécable avant %, deux-points, etc. : la ligne ne se coupe pas devant le signe. */
+export const glue = (s: string) => s.replace(/ (?=[%:;?»])/g, "\u00a0").replace(/« /g, "«\u00a0");
+
 export function fmtDayLong(iso: string, locale: SiteLocale): string {
-  return dateFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Tunis" }).format(new Date(`${iso}T12:00:00Z`));
+  const s = dateFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Tunis" }).format(new Date(`${iso}T12:00:00Z`));
+  return locale === "fr" ? s.replace(/^1 /, "1er ") : s;
 }
 
 export function fmtMonth(iso: string | null | undefined, locale: SiteLocale): string | null {

@@ -1,15 +1,12 @@
 import Link from "next/link";
 import { SourceNote } from "@/components/source-note";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { SiteLocale } from "@/lib/format";
+import { glue, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getComprendreDict, sentence, TOPICS } from "@/lib/i18n-comprendre";
 import { fill } from "@/lib/i18n-plus";
 import type { Understanding } from "@/lib/understand";
 import { localeHref, PATHS } from "@/lib/nav";
-
-/** Espace insécable avant %, deux-points, etc. : la ligne ne se coupe pas devant le signe. */
-const glue = (s: string) => s.replace(/ (?=[%:;?»])/g, "\u00a0").replace(/« /g, "«\u00a0");
 
 /** Cinq questions simples sur une société, une phrase chiffrée et une source pour chacune. */
 export function UnderstandCompany({ locale, nom, data }: { locale: SiteLocale; nom: string; data: Understanding }) {

@@ -11,7 +11,8 @@
   "image": "actualites/ftusa-74e1759916dc.webp",
   "largeur": 1017,
   "hauteur": 800,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:05:36Z"
  },
  {
   "source_id": "cga_actualites",
@@ -25,7 +26,8 @@
   "image": "actualites/cga-e4be97ce765e.webp",
   "largeur": 544,
   "hauteur": 371,
-  "avis": true
+  "avis": true,
+  "vu_le": "2026-12-23T19:13:58Z"
  },
  {
   "source_id": "cga_actualites",
@@ -39,7 +41,8 @@
   "image": "actualites/cga-5844a72aee92.webp",
   "largeur": 544,
   "hauteur": 371,
-  "avis": true
+  "avis": true,
+  "vu_le": "2026-12-23T19:13:37Z"
  },
  {
   "source_id": "cga_actualites",
@@ -53,7 +56,8 @@
   "image": null,
   "largeur": null,
   "hauteur": null,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:07:19Z"
  },
  {
   "source_id": "cga_actualites",
@@ -67,7 +71,8 @@
   "image": "actualites/cga-48ce32e8ec77.webp",
   "largeur": 1167,
   "hauteur": 800,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:13:18Z"
  },
  {
   "source_id": "cga_actualites",
@@ -81,7 +86,8 @@
   "image": "actualites/cga-51d089cdaf0c.webp",
   "largeur": 544,
   "hauteur": 371,
-  "avis": true
+  "avis": true,
+  "vu_le": "2026-12-23T19:12:58Z"
  },
  {
   "source_id": "ftusa_actualites",
@@ -95,7 +101,8 @@
   "image": "actualites/ftusa-aeac154054a6.webp",
   "largeur": 450,
   "hauteur": 800,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:05:16Z"
  },
  {
   "source_id": "cga_actualites",
@@ -109,7 +116,8 @@
   "image": "actualites/cga-9869a8a3a11a.webp",
   "largeur": 544,
   "hauteur": 371,
-  "avis": true
+  "avis": true,
+  "vu_le": "2026-12-23T19:12:39Z"
  },
  {
   "source_id": "ftusa_actualites",
@@ -123,7 +131,8 @@
   "image": "actualites/ftusa-790dc1ab01ca.webp",
   "largeur": 407,
   "hauteur": 363,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:04:55Z"
  },
  {
   "source_id": "cga_actualites",
@@ -137,7 +146,8 @@
   "image": "actualites/cga-b1585fdb272b.webp",
   "largeur": 333,
   "hauteur": 211,
-  "avis": true
+  "avis": true,
+  "vu_le": "2026-12-23T19:12:17Z"
  },
  {
   "source_id": "cga_actualites",
@@ -151,7 +161,8 @@
   "image": "actualites/cga-06de973bb455.webp",
   "largeur": 792,
   "hauteur": 447,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:11:59Z"
  },
  {
   "source_id": "cga_actualites",
@@ -165,7 +176,8 @@
   "image": null,
   "largeur": null,
   "hauteur": null,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:07:12Z"
  },
  {
   "source_id": "cga_actualites",
@@ -179,7 +191,8 @@
   "image": null,
   "largeur": null,
   "hauteur": null,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:06:58Z"
  },
  {
   "source_id": "ftusa_actualites",
@@ -193,7 +206,8 @@
   "image": "actualites/ftusa-cc0d2227bdf5.webp",
   "largeur": 1200,
   "hauteur": 750,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:04:36Z"
  },
  {
   "source_id": "cga_actualites",
@@ -207,7 +221,8 @@
   "image": "actualites/cga-353767b23909.webp",
   "largeur": 864,
   "hauteur": 734,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:11:38Z"
  },
  {
   "source_id": "cga_actualites",
@@ -221,7 +236,8 @@
   "image": "actualites/cga-d83c7ee736be.webp",
   "largeur": 1200,
   "hauteur": 800,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:11:23Z"
  },
  {
   "source_id": "cga_actualites",
@@ -235,7 +251,8 @@
   "image": "actualites/cga-0e12831a7047.webp",
   "largeur": 545,
   "hauteur": 376,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:10:39Z"
  },
  {
   "source_id": "cga_actualites",
@@ -249,7 +266,8 @@
   "image": "actualites/cga-0ef962215cc0.webp",
   "largeur": 1067,
   "hauteur": 800,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:10:18Z"
  },
  {
   "source_id": "cga_actualites",
@@ -263,7 +281,8 @@
   "image": "actualites/cga-0dfcddb0440e.webp",
   "largeur": 543,
   "hauteur": 372,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:09:38Z"
  },
  {
   "source_id": "cga_actualites",
@@ -277,7 +296,8 @@
   "image": "actualites/cga-2d1007980f49.webp",
   "largeur": 1200,
   "hauteur": 560,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:09:58Z"
  },
  {
   "source_id": "cga_actualites",
@@ -291,7 +311,8 @@
   "image": "actualites/cga-cc6aed2709b8.webp",
   "largeur": 545,
   "hauteur": 371,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:09:17Z"
  },
  {
   "source_id": "cga_actualites",
@@ -305,7 +326,8 @@
   "image": "actualites/cga-52f14fc33ef4.webp",
   "largeur": 545,
   "hauteur": 371,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:08:57Z"
  },
  {
   "source_id": "cga_actualites",
@@ -319,7 +341,8 @@
   "image": "actualites/cga-480f5a496560.webp",
   "largeur": 545,
   "hauteur": 371,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:08:37Z"
  },
  {
   "source_id": "cga_actualites",
@@ -333,7 +356,8 @@
   "image": "actualites/cga-a5abb1500bde.webp",
   "largeur": 545,
   "hauteur": 371,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:08:18Z"
  },
  {
   "source_id": "cga_actualites",
@@ -347,7 +371,8 @@
   "image": "actualites/cga-a73b320dc0d3.webp",
   "largeur": 545,
   "hauteur": 371,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:07:58Z"
  },
  {
   "source_id": "ftusa_actualites",
@@ -361,7 +386,8 @@
   "image": "actualites/ftusa-8978782a9b31.webp",
   "largeur": 576,
   "hauteur": 426,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:04:16Z"
  },
  {
   "source_id": "cga_actualites",
@@ -375,7 +401,8 @@
   "image": "actualites/cga-4a30a219a9d7.webp",
   "largeur": 750,
   "hauteur": 400,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:10:59Z"
  },
  {
   "source_id": "ftusa_actualites",
@@ -389,7 +416,8 @@
   "image": "actualites/ftusa-b90914129fee.webp",
   "largeur": 526,
   "hauteur": 526,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:03:55Z"
  },
  {
   "source_id": "cga_actualites",
@@ -403,7 +431,8 @@
   "image": "actualites/cga-600b4cdf20cc.webp",
   "largeur": 370,
   "hauteur": 174,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:07:38Z"
  },
  {
   "source_id": "ftusa_actualites",
@@ -417,7 +446,8 @@
   "image": "actualites/ftusa-233078105741.webp",
   "largeur": 1024,
   "hauteur": 682,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:03:36Z"
  },
  {
   "source_id": "ftusa_actualites",
@@ -431,6 +461,7 @@
   "image": "actualites/ftusa-29b87f2dd01f.webp",
   "largeur": 446,
   "hauteur": 596,
-  "avis": false
+  "avis": false,
+  "vu_le": "2026-12-23T19:03:15Z"
  }
 ]

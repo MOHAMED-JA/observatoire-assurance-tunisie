@@ -16,6 +16,7 @@ import { SourceNote, sourceLabel } from "@/components/source-note";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getActivity, getCompanies, getMarket, getMeta, getNews, getRates } from "@/lib/data";
 import { PressStrip } from "@/components/press-strip";
+import { VisitStrip } from "@/components/visit-strip";
 import { fmtDate, fmtNumber, fmtPeriod, newsYear, pctChange, toNumber, type SiteLocale, colon } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { ORG_LOGOS, latestNews, orgOf } from "@/lib/news";
@@ -42,6 +43,9 @@ export default async function Home({ params }: { params: Promise<{ locale: SiteL
   const companies = getCompanies();
   const names = new Map(companies.map((c) => [c.id, c.nom]));
   const byId = new Map(companies.map((c) => [c.id, c]));
+
+  // taux dont un changement est signalé à qui revient (ligne « Depuis votre visite »)
+  const visitRates = ["TAUX_DIRECTEUR", "TMM"].flatMap((code) => (rates[code]?.derniere ? [{ code, label: rateLabel(code, rates[code], locale), value: rates[code].derniere.valeur }] : []));
 
   const rateTile = (code: string, digits: number, unit: string, testId: string) => {
     const r = rates[code];
@@ -111,6 +115,7 @@ export default async function Home({ params }: { params: Promise<{ locale: SiteL
               </Link>
             </div>
             <PressStrip locale={locale} />
+            <VisitStrip locale={locale} taux={visitRates} />
           </div>
           {conc && (
             <div>

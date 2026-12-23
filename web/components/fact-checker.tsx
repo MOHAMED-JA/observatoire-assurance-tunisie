@@ -1,6 +1,7 @@
 "use client";
 
-import { BadgeCheck, CircleHelp, ExternalLink, Lock, XCircle } from "lucide-react";
+import dynamic from "next/dynamic";
+import { BadgeCheck, Camera, CircleHelp, ExternalLink, Lock, XCircle } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "./ui/button";
 import { Card, CardHeader, CardTitle } from "./ui/card";
@@ -9,10 +10,13 @@ import { posteLabel, ratioLabel } from "@/lib/data-labels";
 import { checkText, countVerdicts, factIndex, type Claim, type Extra, type Fact, type Verdict } from "@/lib/factcheck";
 import { colon, fmtNumber, pctSign, unitM, type SiteLocale } from "@/lib/format";
 import { getLab2Dict } from "@/lib/i18n-lab2";
+import { getPhotoDict } from "@/lib/i18n-photo";
 import { fill } from "@/lib/i18n-plus";
 import { pageUrl } from "@/lib/analysis";
 import { cn } from "@/lib/utils";
 
+// lecture d'une photo : chargée seulement si le visiteur l'ouvre
+const PhotoReader = dynamic(() => import("./photo-reader"), { ssr: false });
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const ICON: Record<Verdict, typeof BadgeCheck> = { match: BadgeCheck, differs: XCircle, unknown: CircleHelp };
 const TONE: Record<Verdict, string> = { match: "text-good-ink", differs: "text-critical-ink", unknown: "text-ink-2" };
@@ -24,6 +28,7 @@ const loadFacts = () => (cache ??= Promise.all(["assistant.json", "verif.json"].
 export function FactChecker({ locale, branches }: { locale: SiteLocale; branches: Record<string, string> }) {
   const t = getLab2Dict(locale).factcheck;
   const [text, setText] = useState("");
+  const [photo, setPhoto] = useState(false);
   const [data, setData] = useState<Awaited<ReturnType<typeof loadFacts>> | null>(null);
   const [state, setState] = useState<"idle" | "loading" | "failed">("idle");
   const [done, setDone] = useState<{ text: string; claims: Claim[]; demo: boolean } | null>(null);
@@ -70,8 +75,10 @@ export function FactChecker({ locale, branches }: { locale: SiteLocale; branches
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Button onClick={() => run(text, text === t.sampleText)} disabled={!text.trim() || state === "loading"} data-testid="fc-run" className="h-10 px-4"><BadgeCheck size={16} aria-hidden />{t.check}</Button>
           <Button variant="outline" className="h-10" onClick={() => { setText(t.sampleText); void run(t.sampleText, true); }} data-testid="fc-sample">{t.sample}</Button>
+          <Button variant="outline" className="h-10" aria-expanded={photo} onClick={() => setPhoto(!photo)} data-testid="photo-open"><Camera size={16} aria-hidden />{getPhotoDict(locale).open}</Button>
           {(text || done) && <Button variant="ghost" className="h-10" onClick={() => { setText(""); setDone(null); }}>{t.clear}</Button>}
         </div>
+        {photo && <PhotoReader locale={locale} check={t.check} onText={(s) => { setText(s); setDone(null); }} />}
         <p className="mt-3 flex items-start gap-1.5 text-xs text-ink-2"><Lock size={13} aria-hidden className="mt-0.5 shrink-0" />{t.privacy}</p>
         <p role="status" className="text-sm">{state === "loading" ? t.loading : state === "failed" ? t.failed : ""}</p>
       </Card>

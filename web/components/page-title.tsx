@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { PinViewButton } from "./pin-button";
 import { PlainNote } from "./plain-note";
+import { QrButton } from "./qr-button";
 import { ShareButton } from "./share-button";
 import type { SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
@@ -14,6 +15,7 @@ export function PageTitle({ title, intro, children, locale, titleLang, pinnable 
         {ui && locale && (
           <div className="flex flex-wrap items-center gap-2">
             {pinnable && <PinViewButton locale={locale} title={title} />}
+            <QrButton locale={locale} title={title} />
             <ShareButton label={ui.shareView} copied={ui.linkCopied} title={title} />
           </div>
         )}

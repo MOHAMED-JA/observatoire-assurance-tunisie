@@ -25,7 +25,6 @@ export function isNewSince(e: ChangeEvent, lastVisit: string | null): boolean {
 }
 
 const FOLLOW_KEY = "oat.suivi";
-const VISIT_KEY = "oat.derniere-visite";
 
 export function readFollowed(): number[] {
   try {
@@ -35,14 +34,6 @@ export function readFollowed(): number[] {
 }
 export function writeFollowed(ids: number[]): void {
   try { localStorage.setItem(FOLLOW_KEY, JSON.stringify(ids)); } catch { /* stockage refusé */ }
-}
-/** Lit la visite précédente et enregistre celle-ci. */
-export function takeLastVisit(now = new Date().toISOString()): string | null {
-  try {
-    const prev = localStorage.getItem(VISIT_KEY);
-    localStorage.setItem(VISIT_KEY, now);
-    return prev;
-  } catch { return null; }
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

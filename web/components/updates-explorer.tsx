@@ -4,10 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Bell, BellRing, History, ListChecks, Star } from "lucide-react";
 import { AlertsGuide } from "./alerts-guide";
 import { CompanyLogo } from "./company-logo";
+import { Thresholds } from "./thresholds";
 import { DataTable, type Column } from "./data-table";
 import { Select } from "./ui/select";
 import { ViewPanel, ViewTabs } from "./view-tabs";
-import { eventDay, eventTitle, isNewSince, readFollowed, takeLastVisit, writeFollowed } from "@/lib/changes";
+import { eventDay, eventTitle, isNewSince, readFollowed, writeFollowed } from "@/lib/changes";
+import { takeVisit } from "@/lib/visit";
 import { colon, pctSign, fmtDate, fmtDateTime, fmtNumber, fmtPeriod, pctChange, toNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
@@ -38,7 +40,7 @@ export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; d
 
   useEffect(() => {
     setFollowed(readFollowed());
-    setLastVisit(takeLastVisit());
+    setLastVisit(takeVisit()?.at ?? null);
   }, []);
 
   const toggle = (id: number) => setFollowed((cur) => {
@@ -162,7 +164,9 @@ export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; d
       )}
 
       {tab === "suivi" && (
-        <ViewPanel id="maj" value="suivi" hint={t.followHint}>
+        <ViewPanel id="maj" value="suivi">
+          <Thresholds locale={locale} />
+          <p className="mb-3 max-w-[80ch] text-sm text-ink-2">{t.followHint}</p>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" data-testid="follow-list">
             {withEvents.map((c) => {
               const on = followed.includes(c.id);

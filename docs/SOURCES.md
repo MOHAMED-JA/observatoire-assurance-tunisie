@@ -862,6 +862,12 @@ Calcul de l'observatoire, **non officiel**, affiché dans Tableaux de bord › S
 - **Simulateur** (calcul non officiel, à titre pédagogique) : base = dernier exercice où les postes PA (primes acquises), CS (charge de sinistres), FG (frais de gestion), RPLAC (revenus des placements) et le rendement des placements du secteur sont publiés (états financiers CMF, somme des sociétés). Placements implicites = RPLAC / rendement. Hypothèses : primes × (1 + croissance) ; sinistres × (1 + croissance) × (1 + inflation) × (1 + choc) ; frais × (1 + frais) ; rendement + TMM × répercussion ; produits des placements = placements × (1 + croissance) × nouveau rendement. Résultat estimé = PA − CS − FG + RPLAC. Valeurs par défaut : croissance moyenne des primes FTUSA sur 3 ans, glissement annuel de l'IPC (INS), TMM inchangé.
 - **Rapport mensuel PDF** : flux `.github/workflows/rapport-mensuel.yml` (1er du mois, 07:41 UTC, ou lancement manuel) ; construit le site, imprime `/fr/rapport-mensuel/` et `/ar/rapport-mensuel/` en A4 avec Chromium (Playwright, gratuit) et publie `rapport-AAAA-MM-fr.pdf` / `-ar.pdf` sous `/rapports-mensuels/`. Contenu repris des données du site, sources citées sur la page.
 
+## Lecture d'une photo, QR code et dossier de réunion ✅ (23/12/2026)
+
+- Aucune source de données nouvelle : visite, seuils, cartes et dossiers reprennent les chiffres déjà publiés par le site.
+- **Tesseract.js 7** (Apache 2.0) et modèles `fra`, `ara`, `eng` 4.0.0 « best_int » (Apache 2.0, distribués sur npm par `@tesseract.js-data`, MIT), copiés à la construction et servis par le site : aucun CDN, aucun compte. La photo reste sur l'appareil.
+- **qrcode-generator 2** (MIT) : QR code calculé dans le navigateur.
+
 ## Traduction automatique FR ↔ AR des textes réglementaires ✅ (11/12/2026)
 
 - **Modèles** : `Helsinki-NLP/opus-mt-fr-ar` et `Helsinki-NLP/opus-mt-ar-fr` (OPUS-MT, université d'Helsinki, licence Apache 2.0), poids officiels téléchargés sur huggingface.co puis convertis une fois pour CTranslate2 (MIT) en int8 ; gardés en cache par la CI, jamais versionnés. Gratuit, sans compte ni clé.

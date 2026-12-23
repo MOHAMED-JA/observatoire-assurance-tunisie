@@ -103,7 +103,8 @@ def build_rates(store: Store) -> dict[str, Any]:
 def build_actualites(store: Store) -> list[dict[str, Any]]:
     """Actualités de la FTUSA et du CGA, la plus récente d'abord."""
     return [{**dict(r), "avis": bool(r["avis"])} for r in store.conn.execute(
-        """SELECT source_id, cle, titre, titre_ar, langue, date, extrait, url, image, largeur, hauteur, avis
+        """SELECT source_id, cle, titre, titre_ar, langue, date, extrait, url, image, largeur, hauteur, avis,
+                  date_collecte AS vu_le
            FROM actualites ORDER BY date DESC, source_id DESC, cle DESC""")]
 
 

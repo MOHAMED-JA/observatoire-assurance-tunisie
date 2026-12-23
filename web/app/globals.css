@@ -222,11 +222,15 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
   background: #ffffff; color: var(--ink); border-radius: 10px; box-shadow: 0 10px 40px -12px rgba(11, 22, 48, 0.35);
 }
 .fiche header { display: flex !important; }
+/* Dossier de réunion : une feuille A4 pleine par partie. */
+.dossier { min-height: 277mm; }
 @media print {
   html:has(.fiche), body:has(.fiche) { padding: 0 !important; background: #ffffff !important; min-height: 0 !important; }
   body:has(.fiche) main { padding: 0 !important; max-width: none !important; }
   .fiche-wrap { overflow: visible !important; padding: 0 !important; }
   .fiche { width: auto; min-width: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  .dossier { min-height: 276mm; margin: 0 !important; break-inside: avoid; }
+  .dossier:not(:last-child) { break-after: page; }
 }
 
 /* Tableaux : en-tête teinté de la couleur d'accent, lignes alternées, survol, ligne de total marquée.

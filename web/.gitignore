@@ -7,6 +7,7 @@ playwright-report/
 *.tsbuildinfo
 coverage
 public/duckdb/
+public/ocr/
 public/version.json
 public/fiches/
 # vidéo du mois : MP4 publié dans une version GitHub, copié dans le site à la publication, jamais versionné

@@ -17,7 +17,7 @@ export function SpaceTabs({ locale, nav }: { locale: SiteLocale; nav: SiteDict["
   const t = getSpacesDict(locale);
   const space = spaceOf(rest), key = navKeyOf(rest);
   const tool = (NAV_TOOLS as readonly string[]).includes(key ?? "");
-  if (rest.includes("fiche/")) return null;
+  if (rest.includes("fiche/") || rest.includes("dossier/")) return null;
   let items: { href: string; label: string; on: boolean; id: string; icon: LucideIcon }[];
   if (space?.id === "regulation") {
     const sub = REG_PAGES.find((p) => rest.startsWith(PATHS.regulation + p));

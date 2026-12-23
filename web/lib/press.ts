@@ -4,6 +4,8 @@ import type { SiteLocale } from "./format";
 export interface PressItem {
   source_id: "ftusa_actualites" | "cga_actualites"; cle: string; titre: string; titre_ar: string | null; langue: string;
   date: string | null; extrait: string | null; url: string; image: string | null; largeur: number | null; hauteur: number | null; avis: boolean;
+  /** instant de la première lecture par le collecteur */
+  vu_le?: string;
 }
 export const PRESS_FILTERS = ["tout", "ftusa", "cga", "avis"] as const;
 export type PressFilter = (typeof PRESS_FILTERS)[number];

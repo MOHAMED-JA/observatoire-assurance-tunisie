@@ -6,6 +6,8 @@ import { getDict, t } from "@/lib/i18n";
 import { POSTE_PLAIN, RATIO_PLAIN, direction, ratioParts, tr } from "@/lib/ratio-guide";
 import type { AnalysisExercise, AnalysisPoste, AnalysisRatio } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { CardButton } from "./card-button";
+import { sourceLabel } from "./source-note";
 import { posteLabel, ratioLabel } from "@/lib/data-labels";
 
 function Term({ code, postes, locale }: { code: string; postes: Record<string, AnalysisPoste>; locale: SiteLocale }) {
@@ -59,7 +61,7 @@ export function RatioCard({ r, ex, sector, postes, company, locale }: {
     <article data-testid={`ratio-${r.code}`} aria-labelledby={`rt-${r.code}`}
       className="flex min-w-0 flex-col gap-3 rounded-2xl border border-line bg-surface p-4 shadow-panel">
       <header className="flex items-start justify-between gap-3">
-        <h4 id={`rt-${r.code}`} className="text-sm font-semibold leading-snug">{ratioLabel(r, locale)}</h4>
+        <h4 id={`rt-${r.code}`} className="min-w-0 flex-1 text-sm font-semibold leading-snug">{ratioLabel(r, locale)}</h4>
         {r.cible && (
           <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-surface-2 px-2 py-0.5 text-xs text-ink-2 tabular whitespace-nowrap"
             title={dir === "up" ? a.higher : dir === "down" ? a.lower : undefined}>
@@ -68,6 +70,8 @@ export function RatioCard({ r, ex, sector, postes, company, locale }: {
             {a.target} {fmtTarget(r.cible, locale)}
           </span>
         )}
+        {v != null && <CardButton locale={locale} className="-me-2 -mt-2" data={{ label: ratioLabel(r, locale), who: company, value: fmtRatio(r.code, v, locale)!, when: String(ex.annee),
+          note: sector == null ? undefined : `${a.sector}${colon(locale)} ${fmtRatio(r.code, sector, locale)}`, source: sourceLabel("cmf_etats", locale) }} />}
       </header>
 
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">

@@ -3,18 +3,22 @@
 // - les JSON publics du collecteur, tels quels (données ouvertes, sans clé) ;
 // - verif.json : faits FTUSA du détecteur de faux chiffres ;
 // - openapi.json : description OpenAPI 3.1 de ces fichiers ;
+// - visite.json : instants de détection des nouveautés (ligne « Depuis votre visite » de l'accueil) ;
+// - seuils.json : dernière valeur de chaque indicateur (« Mes seuils ») ;
 // - valeurs.json : toutes les valeurs annuelles au format long (constructeur de graphiques, SQL).
 import { buildKb } from "@/lib/assistant-kb";
-import { getActivity, getAgents, getAnalysis, getCompanies, getMarket, getMeta, getPublications, getRapports, getRates, rawData } from "@/lib/data";
+import { getActivity, getAgents, getAnalysis, getChanges, getCompanies, getMarket, getMeta, getPress, getPublications, getRapports, getRates, rawData } from "@/lib/data";
 import { sectorFacts } from "@/lib/factcheck";
 import { buildLongData } from "@/lib/long-data";
 import { OPEN_FILE_NAMES, openApi } from "@/lib/open-data";
 import { SITE_URL } from "@/lib/seo";
+import { buildThresholdData } from "@/lib/thresholds";
+import { buildVisitData } from "@/lib/visit";
 
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
-  return ["assistant.json", "verif.json", "openapi.json", "valeurs.json", ...OPEN_FILE_NAMES].map((fichier) => ({ fichier }));
+  return ["assistant.json", "verif.json", "openapi.json", "valeurs.json", "visite.json", "seuils.json", ...OPEN_FILE_NAMES].map((fichier) => ({ fichier }));
 }
 
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8" };
@@ -29,6 +33,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ fichier
     return new Response(JSON.stringify(kb), { headers: JSON_HEADERS });
   }
   if (fichier === "verif.json") return new Response(JSON.stringify(sectorFacts(getMarket().secteur ?? undefined, 2010)), { headers: JSON_HEADERS });
+  if (fichier === "visite.json") return new Response(JSON.stringify(buildVisitData(getChanges(), getPress())), { headers: JSON_HEADERS });
+  if (fichier === "seuils.json") return new Response(JSON.stringify(buildThresholdData(getCompanies(), getAnalysis(), getMarket(), getRates())), { headers: JSON_HEADERS });
   if (fichier === "valeurs.json") {
     return new Response(JSON.stringify(buildLongData(getMarket(), getAnalysis(), getActivity(), getCompanies(), getMeta().genere_le)), { headers: JSON_HEADERS });
   }

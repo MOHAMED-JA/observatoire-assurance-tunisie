@@ -48,7 +48,7 @@ type RegData = { documents: { slug: string; type: string; code: string | null; t
 const reg = load<RegData>("reglementation.json");
 type Market = {
   concentration: { annees: { annee: number; parts: { company_id: number; part_pct: string | null }[] }[] };
-  secteur?: { branches?: import("../../lib/types").SectorBranches };
+  secteur?: { branches?: import("../../lib/types").SectorBranches; parts: { societes: { company_id: number | null }[] }[] };
 };
 const market = load<Market>("market.json");
 const star = companies.find((c) => c.cle === "STAR")!;
@@ -1144,7 +1144,8 @@ test("nouveautés : journal sourcé, chiffres corrigés, suivi d'une société e
   await page.getByTestId("follow-toggle").first().click();
   await expect(page.getByTestId("follow-toggle").first()).toHaveAttribute("aria-pressed", "true");
   await axe(page);
-  // le suivi et la date de visite restent dans le navigateur : la visite suivante l'affiche
+  // le suivi et la date de visite restent dans le navigateur : une page ouverte plus de 30 minutes après est une nouvelle visite
+  await page.evaluate(() => localStorage.setItem("oat.visite", JSON.stringify({ cur: { at: new Date(Date.now() - 3 * 3_600_000).toISOString(), taux: {} }, prev: null })));
   await page.goto("/fr/nouveautes/");
   await expect(page.getByTestId("updates-banner")).toContainText("dernière visite");
   await page.getByTestId("maj-mine").check();
@@ -3135,3 +3136,150 @@ for (const path of ["", "marche/", "maroc/", "auto/", "vie/", "sante/", "bourse/
     }
   });
 }
+
+test("outils des graphiques : couleur reliée, note gardée et effaçable, « Dessinez la suite »", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/marche/");
+  // nommé : les graphiques se dessinent dans un ordre variable
+  const open = page.getByRole("button", { name: /^Outils : .*Vie et non-vie/ });
+  await open.click();
+  const panel = page.getByTestId("chart-tools");
+  await panel.locator("select").first().selectOption("Vie");
+  // le même nom est mis en couleur sur les deux graphiques de la page
+  // (le second n'est dessiné qu'à l'approche de l'écran)
+  await page.locator("[data-page-tab]:visible h2, [data-page-tab]:visible h3").filter({ hasText: "Par branche" }).first().scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-testid="chart-focus"]:visible')).toHaveCount(2);
+  await panel.getByTestId("note-text").fill("Remarque DEMO-TEST");
+  await panel.getByTestId("note-add").click();
+  await expect(page.getByTestId("chart-notes").first()).toContainText("DEMO-TEST");
+  await axe(page);
+  // valeur réelle cachée jusqu'à la demande, points déplaçables au clavier
+  await page.getByTestId("draw-open").click();
+  await expect(page.getByTestId("draw-real")).toHaveCount(0);
+  const point = page.getByTestId("draw-point").last();
+  const before = await point.getAttribute("aria-valuenow");
+  await point.focus();
+  await page.keyboard.press("ArrowUp");
+  expect(Number(await point.getAttribute("aria-valuenow"))).toBeGreaterThan(Number(before));
+  await axe(page);
+  await page.getByTestId("draw-reveal").click();
+  await expect(page.getByTestId("draw-real")).toHaveCount(1);
+  await expect(page.getByTestId("draw-verdict")).toContainText("%");
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("draw-dialog")).toHaveCount(0);
+  // la note reste sur l'appareil, puis s'efface
+  await page.reload();
+  await expect(page.getByTestId("chart-notes").first()).toContainText("DEMO-TEST");
+  await open.click();
+  await page.getByTestId("note-list").getByRole("button").click();
+  await expect(page.getByTestId("chart-notes")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test("depuis votre visite et mes seuils : rien à la première visite, puis un seuil franchi signalé et effaçable", async ({ page }) => {
+  const errors = collectErrors(page);
+  const wide = () => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+  await page.goto("/fr/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByTestId("visit-strip")).toHaveCount(0);
+  // depuis la fiche d'une compagnie : le seuil est préparé pour elle
+  await page.goto("/fr/compagnies/5/");
+  await page.getByTestId("company-threshold-link").click();
+  const box = page.getByTestId("thresholds");
+  await expect(box.locator("select").first()).toHaveValue("5");
+  await expect(page.getByTestId("threshold-now")).toContainText("publiée");
+  await box.locator("select").nth(2).selectOption({ index: 0 });
+  await page.getByTestId("threshold-value").fill("0,5");
+  await page.getByTestId("threshold-add").click();
+  await expect(page.getByTestId("threshold-state")).toHaveCount(1);
+  await axe(page);
+  expect(await wide()).toBe(true);
+  // visite suivante : un seuil franchi depuis et un taux différent sont annoncés à l'accueil
+  await page.evaluate(() => {
+    localStorage.setItem("oat.visite", JSON.stringify({ cur: { at: "2026-01-05T09:00:00.000Z", taux: { TMM: "1.23" } }, prev: null }));
+    localStorage.setItem("oat.seuils", JSON.stringify([{ id: "x", sujet: 5, code: "combine", dessus: true, limite: 1, vu: false }]));
+  });
+  await page.goto("/fr/");
+  const strip = page.getByTestId("visit-strip");
+  await expect(strip).toContainText("5 janvier 2026");
+  await expect(strip).toContainText("Seuil franchi");
+  await expect(strip).toContainText(/avant 1,23/);
+  await axe(page);
+  expect(await wide()).toBe(true);
+  await strip.getByRole("link", { name: /Seuil franchi/ }).click();
+  await expect(page.getByTestId("threshold-state")).toContainText("Franchi");
+  // la liste a été vue : l'accueil ne le répète pas ; puis le seuil est supprimé
+  await page.goto("/fr/");
+  await expect(strip).not.toContainText("Seuil franchi");
+  await page.goto("/fr/nouveautes/?vue=suivi");
+  await page.getByTestId("threshold-list").getByRole("button").click();
+  await expect(page.getByTestId("threshold-state")).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("oat.seuils") ?? "[]"))).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test("partage : QR code de la vue filtrée, carte d'un chiffre en image, dossier de réunion", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/duel/?a=5&b=2");
+  await page.getByTestId("qr-open").click();
+  await expect(page.getByTestId("qr-dialog")).toContainText("a=5");
+  await expect(page.getByTestId("qr-code")).toBeVisible();
+  await axe(page);
+  const qr = page.waitForEvent("download");
+  await page.getByTestId("qr-download").click();
+  expect((await qr).suggestedFilename()).toMatch(/\.png$/);
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("qr-dialog")).toHaveCount(0);
+  for (const l of ["fr", "ar"]) {
+    await page.goto(`/${l}/`);
+    await page.getByTestId("card-open").first().click();
+    await expect(page.getByTestId("card-canvas")).toHaveAttribute("data-state", "ok");
+    await axe(page);
+    const png = page.waitForEvent("download");
+    await page.getByTestId("card-download").click();
+    expect((await png).suggestedFilename()).toMatch(/^carte-.*\.png$/);
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("card-dialog")).toHaveCount(0);
+  }
+  await page.goto("/fr/compagnies/5/");
+  await page.getByTestId("dossier-link").click();
+  await expect(page.getByTestId("dossier-page")).toHaveCount(3);
+  await expect(page.getByTestId("dossier-peers").locator("tbody tr")).toHaveCount(5);
+  await expect(page.getByTestId("dossier-ratios").locator("tbody tr")).toHaveCount(10);
+  await axe(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  // une compagnie hors classement garde un dossier complet, sans tableau inventé
+  const out = companies.find((c) => !market.secteur!.parts.at(-1)!.societes.some((s) => s.company_id === c.id));
+  if (out) {
+    await page.goto(`/fr/compagnies/${out.id}/dossier/`);
+    await expect(page.getByTestId("dossier-page")).toHaveCount(3);
+    await expect(page.getByTestId("dossier-peers")).toHaveCount(0);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("détecteur : photo d'un document lue sur l'appareil, relue puis vérifiée", async ({ page, context }) => {
+  test.setTimeout(90_000);
+  const errors = collectErrors(page);
+  // photo DEMO-TEST : une phrase imprimée, rendue en image par le navigateur
+  const paper = await context.newPage();
+  await paper.setContent('<body style="margin:0;background:#f4f1ea"><p style="margin:60px;width:900px;font:34px/1.6 Georgia,serif;color:#222">En 2025, le ratio combiné de la compagnie STAR est de 55 %.</p>');
+  const buffer = await paper.screenshot({ clip: { x: 0, y: 0, width: 1020, height: 260 } });
+  await paper.close();
+  const away: string[] = [];
+  page.on("request", (r) => { if (!["GET", "HEAD"].includes(r.method()) || r.postDataBuffer() || !/^(blob:|data:|http:\/\/localhost)/.test(r.url())) away.push(r.url()); });
+  await page.goto("/fr/verifier/");
+  away.length = 0;
+  await page.getByTestId("photo-open").click();
+  await page.getByTestId("photo-file").setInputFiles({ name: "page.png", mimeType: "image/png", buffer });
+  await expect(page.getByTestId("photo-status")).toHaveAttribute("data-state", "done", { timeout: 60_000 });
+  await expect(page.getByTestId("fc-text")).toHaveValue(/ratio combiné.*STAR.*55 ?%/s);
+  // rien n'est vérifié avant la relecture, et la photo ne part nulle part
+  await expect(page.getByTestId("fc-summary")).toHaveCount(0);
+  expect(away).toEqual([]);
+  await axe(page);
+  await page.getByTestId("fc-run").click();
+  await expect(page.locator('[data-testid="fc-claim"][data-verdict="differs"]')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});

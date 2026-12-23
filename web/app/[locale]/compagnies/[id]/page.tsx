@@ -4,7 +4,7 @@ import { getSpacesDict } from "@/lib/i18n-spaces";
 import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, BellRing, FileText, Globe } from "lucide-react";
+import { ArrowLeft, BellRing, BriefcaseBusiness, FileText, Globe, SlidersHorizontal } from "lucide-react";
 import { CompanyLogo } from "@/components/company-logo";
 import { CompanyExplorer, type CompanyData } from "@/components/company-explorer";
 import { DataTable } from "@/components/data-table";
@@ -19,8 +19,10 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { getActivity, getAnalysis, getBenchmark, getChanges, getCompanies, getCompany, getMarket, getNews } from "@/lib/data";
 import { fmtDate, fmtNumber, fmtPeriod, newsYear, toNumber, type SiteLocale, colon } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
+import { getDossierDict } from "@/lib/i18n-dossier";
 import { getFicheDict } from "@/lib/i18n-fiche";
 import { getPlusDict } from "@/lib/i18n-plus";
+import { getVisitDict } from "@/lib/i18n-visit";
 import { companyBases } from "@/lib/series";
 import { understand } from "@/lib/understand";
 import { localeHref, PATHS } from "@/lib/nav";
@@ -95,7 +97,15 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
           className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-accent-ink hover:opacity-90">
           <FileText size={14} aria-hidden />{getFicheDict(locale).open}
         </Link>
+        <Link href={localeHref(locale, `${PATHS.companies}${company.id}/dossier/`)} data-testid="dossier-link"
+          className="inline-flex items-center gap-1.5 rounded-full border border-accent px-3 py-1.5 text-sm font-medium text-accent hover:bg-accent/8">
+          <BriefcaseBusiness size={14} aria-hidden />{getDossierDict(locale).open}
+        </Link>
         <PinCompanyButton locale={locale} id={company.id} />
+        <Link href={localeHref(locale, `${PATHS.updates}?vue=suivi&seuil=${company.id}#seuils`)} data-testid="company-threshold-link"
+          className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm hover:border-accent">
+          <SlidersHorizontal size={14} aria-hidden />{getVisitDict(locale).companyCta}
+        </Link>
         {hasFeed && (
           <Link href={localeHref(locale, alert)} data-testid="company-alert-link" title={al.companyCtaHint}
             className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm hover:border-accent">
