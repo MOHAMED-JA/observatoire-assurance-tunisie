@@ -515,7 +515,7 @@ web/              site Next.js (export statique) : FR sous /fr/, AR (RTL) sous /
   lib/            lecture des JSON, formats FR/AR, séries, dictionnaires
   tests/          Vitest (couverture > 80 %) · Playwright (parcours FR/AR, axe WCAG AA, tests visuels)
 docs/             SOURCES.md (vérification des sources), RUNBOOK.md (exploitation)
-.github/workflows ci.yml (collecteur + site : lint, typage, tests, build, e2e) · deploy.yml (publication GitHub Pages) · collect.yml (05:07 et 17:37 UTC + manuel)
+.github/workflows ci.yml (collecteur + site : lint, typage, tests, build ; e2e ordinateur et téléphone en parallèle) · deploy.yml (publication GitHub Pages) · collect.yml (05:07 et 17:37 UTC + manuel)
 ```
 
 ## Démarrage rapide
