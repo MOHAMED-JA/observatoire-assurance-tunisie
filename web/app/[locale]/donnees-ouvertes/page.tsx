@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { PageTitle } from "@/components/page-title";
+import { CopyBlock } from "@/components/copy-block";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { TBody, TD, TH, THead, TR, Table } from "@/components/ui/table";
 import { getMarket, getMeta, rawData } from "@/lib/data";
@@ -9,12 +10,15 @@ import { datasetLd, ldJson } from "@/lib/jsonld";
 import { LINKEDIN } from "@/components/author-credit";
 import { colon, fmtNumber, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
-import { getPlusDict } from "@/lib/i18n-plus";
+import { getLab2Dict } from "@/lib/i18n-lab2";
+import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { PATHS, localeHref } from "@/lib/nav";
 import { OPEN_FILES } from "@/lib/open-data";
 import { SITE_URL, sectionMeta } from "@/lib/seo";
 
 const REPO_DATA = "https://github.com/MOHAMED-JA/observatoire-assurance-tunisie/tree/main/data/public";
+
+const MCP = JSON.stringify({ mcpServers: { "observatoire-assurance": { command: "node", args: ["/chemin/vers/serveur-mcp.mjs"] } } }, null, 2);
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -24,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: S
 export default async function OpenDataPage({ params }: { params: Promise<{ locale: SiteLocale }> }) {
   const { locale } = await params;
   const t = getPlusDict(locale).openData;
+  const ia = getLab2Dict(locale).ia;
   const base = `${SITE_URL}/donnees/`;
   const kb = (f: string) => `${fmtNumber(Math.max(1, Buffer.byteLength(rawData(f)) / 1024), locale, 0)} ${locale === "en" ? "KB" : "Ko"}`;
   const name = locale === "en" ? "market" : "marche"; // nom de variable des exemples
@@ -78,6 +83,25 @@ export default async function OpenDataPage({ params }: { params: Promise<{ local
             ))}
           </div>
         </Card>
+
+        <section id="ia" className="scroll-mt-24" data-testid="ai-section">
+        <Card>
+          <CardHeader><CardTitle>{ia.title}</CardTitle></CardHeader>
+          <p className="text-sm">{ia.intro}</p>
+          <ul className="mt-3 space-y-1.5 text-sm">
+            <li><a href={`${SITE_URL}/llms.txt`} className="text-accent hover:underline" dir="ltr">llms.txt</a>{colon(locale)} {ia.llms}</li>
+            <li><a href={`${SITE_URL}/llms-full.txt`} className="text-accent hover:underline" dir="ltr">llms-full.txt</a>{colon(locale)} {ia.full}</li>
+            <li><a href={`${SITE_URL}/ia/compagnie-5.md`} lang="fr" className="text-accent hover:underline" dir="ltr">ia/compagnie-5.md</a>{colon(locale)} {ia.cards}</li>
+          </ul>
+          <h3 className="mt-5 font-semibold">{ia.ask}</h3>
+          <div className="mt-1"><CopyBlock label={ia.askText} text={fill(ia.prompt, { u: `${SITE_URL}/llms-full.txt` })} copy={ia.copy} copied={ia.copied} lang={locale} /></div>
+          <h3 className="mt-5 font-semibold">{ia.mcp}</h3>
+          <p className="mt-1 text-sm">{ia.mcpText}</p>
+          <p className="mt-2 text-sm"><a href={`${SITE_URL}/ia/serveur-mcp.mjs`} download className="text-accent hover:underline" data-testid="mcp-download">{ia.download}</a></p>
+          <div className="mt-2"><CopyBlock label={ia.config} text={MCP} copy={ia.copy} copied={ia.copied} mono ltr /></div>
+          <p className="mt-3 text-xs text-ink-2">{ia.limit}</p>
+        </Card>
+        </section>
       </div>
     </>
   );

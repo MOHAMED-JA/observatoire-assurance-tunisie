@@ -1441,3 +1441,12 @@ Aucune nouvelle source : la page relit des données déjà collectées et docume
 - **CMF** (comptes techniques par branche des états financiers, via `benchmark.json`) : S/P brut, S/P net et ratio
   combiné de la santé par société ; exercice le plus récent où au moins trois sociétés publient ; agrégat du marché
   pondéré, sur les sociétés publiant tous les postes.
+
+## Usage dérivé — laboratoire (détecteur, résistance, rebours, détective, dinar, jeu, mes chiffres, IA) ✅ (23/12/2026)
+Aucune nouvelle source : ces pages relisent les données déjà documentées plus haut (FTUSA, CGA, CMF, BCT, INS).
+- `/donnees/verif.json` : primes, parts, pénétration, densité et branches de la FTUSA depuis 2010, avec document et page.
+- Détecteur : la page du document est donnée quand elle est connue ; un ratio calculé par l'observatoire est signalé.
+- Test de résistance, rebours, jeu : hypothèses choisies par le visiteur ou règles affichées ; aucun résultat n'est une prévision.
+- Jeu : si le montant des placements manque pour le dernier exercice, le précédent est repris et l'année est affichée.
+- `/llms.txt`, `/llms-full.txt`, `/ia/*.md` : mêmes chiffres en texte, avec exercice, document et page.
+- Mes chiffres : le fichier du visiteur n'est ni envoyé ni enregistré.

@@ -570,7 +570,7 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
     await expect(menu.getByRole("heading", { name: g })).toBeVisible();
   // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(37);
+  await expect(menu.getByRole("link")).toHaveCount(44);
   await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Agents par gouvernorat, courtiers, experts");
   await axe(page);
   await page.keyboard.press("Escape");
@@ -592,7 +592,7 @@ test("pied de page : rubriques regroupées par thème et pages sur les données"
   const footer = page.locator("footer");
   for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
     await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(37 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("link")).toHaveCount(44 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -2595,7 +2595,8 @@ test("référencement : adresses FR/AR, image par rubrique, plan du site et jeu 
 
 /* ---------- Duel, fusion, « Pourquoi ce chiffre a changé ? » ---------- */
 
-for (const [l, path] of [["fr", "duel"], ["ar", "duel"], ["en", "duel"], ["fr", "fusion"], ["ar", "fusion"], ["en", "fusion"], ["fr", "pourquoi"], ["ar", "pourquoi"], ["en", "pourquoi"], ["fr", "duel/fiche"], ["fr", "copilote"], ["ar", "copilote"], ["en", "copilote"], ["fr", "ville"], ["ar", "ville"], ["en", "ville"]] as const) {
+for (const [l, path] of [["fr", "duel"], ["ar", "duel"], ["en", "duel"], ["fr", "fusion"], ["ar", "fusion"], ["en", "fusion"], ["fr", "pourquoi"], ["ar", "pourquoi"], ["en", "pourquoi"], ["fr", "duel/fiche"], ["fr", "copilote"], ["ar", "copilote"], ["en", "copilote"], ["fr", "ville"], ["ar", "ville"], ["en", "ville"],
+  ["fr", "resistance"], ["ar", "resistance"], ["en", "resistance"], ["fr", "rebours"], ["ar", "rebours"], ["en", "rebours"], ["fr", "dinar"], ["ar", "dinar"], ["en", "dinar"], ["fr", "verifier"], ["ar", "verifier"], ["en", "verifier"], ["fr", "detective"], ["ar", "detective"], ["en", "detective"], ["fr", "dirigeant"], ["ar", "dirigeant"], ["en", "dirigeant"], ["fr", "mes-chiffres"], ["ar", "mes-chiffres"], ["en", "mes-chiffres"]] as const) {
   test(`${l}/${path} : accessible, sans débordement`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${l}/${path}/`);
@@ -2838,4 +2839,70 @@ test("ville 3D : sans WebGL, un message et le tableau", async ({ page }) => {
   await page.goto("fr/ville/");
   await expect(page.getByTestId("city")).toHaveAttribute("data-state", "failed");
   await expect(page.getByText("Voir les chiffres")).toBeVisible();
+});
+
+/* ---------- Huit fonctions de décembre 2026 ---------- */
+
+test("détecteur de faux chiffres : confirme, contredit, avoue ne pas savoir", async ({ page }) => {
+  await page.goto("fr/verifier/");
+  await page.getByTestId("fc-sample").click();
+  await expect(page.getByTestId("fc-summary")).toContainText("8 chiffres lus");
+  for (const v of ["match", "differs", "unknown"]) expect(await page.locator(`[data-testid=fc-claim][data-verdict=${v}]`).count()).toBeGreaterThan(0);
+  await expect(page.getByTestId("fc-marked").locator("a").first()).toHaveAttribute("href", "#fc-0");
+  await page.getByTestId("fc-text").fill("Le site est joli.");
+  await page.getByTestId("fc-run").click();
+  await expect(page.getByTestId("fc-summary")).toContainText("Aucun chiffre");
+  const r = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0]).withTags(["wcag2a", "wcag2aa"]).analyze();
+  expect(r.violations.map((v) => v.id)).toEqual([]);
+});
+
+test("détective : filtre par type d'indice, gardé dans le lien", async ({ page }) => {
+  await page.goto("fr/detective/");
+  const all = await page.getByTestId("det-case").count();
+  const rule = await page.getByTestId("det-r").locator("option").nth(1).getAttribute("value");
+  await page.getByTestId("det-r").selectOption(rule!);
+  const some = await page.getByTestId("det-case").count();
+  expect(some).toBeGreaterThan(0);
+  expect(some).toBeLessThan(all);
+  await expect(page).toHaveURL(new RegExp(`indice=${rule}`));
+  expect(await page.getByTestId("det-case").first().locator("a[href^=http]").count()).toBeGreaterThan(1);
+});
+
+test("dirigez une compagnie : cinq années, une fin, la même partie se rejoue", async ({ page }) => {
+  await page.goto("fr/dirigeant/");
+  await page.getByTestId("game-start").click();
+  const round = async () => { for (let i = 1; i <= 5; i++) { await page.getByTestId("game-go").click(); await expect(page.getByTestId("game")).toHaveAttribute("data-turn", String(i)); } };
+  await page.getByTestId("game-price").fill("3");
+  await round();
+  await expect(page.getByTestId("game-end")).toContainText("sur 3 médailles");
+  const events = await page.getByTestId("game-log").locator("tbody tr td:nth-child(2)").allTextContents();
+  expect(new Set(events).size).toBe(5);
+  await page.getByTestId("game-again").click();
+  await round();
+  expect(await page.getByTestId("game-log").locator("tbody tr td:nth-child(2)").allTextContents()).toEqual(events);
+});
+
+test("mes chiffres : un fichier CSV est lu sur place, rien n'est envoyé", async ({ page }) => {
+  await page.goto("fr/mes-chiffres/");
+  const sent: string[] = [];
+  page.on("request", (r) => { if (r.postData() || !["GET", "HEAD"].includes(r.method())) sent.push(r.url()); });
+  await page.getByTestId("my-file").setInputFiles({ name: "demo-test.csv", mimeType: "text/csv", buffer: Buffer.from("Poste;2025\nPrimes émises;1000\nPrimes acquises;900\nCharge de sinistres;600\nFrais de gestion;200\n") });
+  await expect(page.getByTestId("my-lines").locator("li")).toHaveCount(4);
+  await expect(page.getByTestId("my-sp")).toContainText("66,7");
+  await expect(page.getByTestId("my-combine")).toContainText("Secteur");
+  await page.getByTestId("my-file").setInputFiles({ name: "x.xlsx", mimeType: "application/octet-stream", buffer: Buffer.from("pas un classeur") });
+  await expect(page.getByTestId("my-note")).toContainText("n'a pas pu être lu");
+  expect(sent.filter((u) => !/goatcounter|zgo/.test(u))).toEqual([]);
+  const [d] = await Promise.all([page.waitForEvent("download"), page.getByTestId("my-template").click()]);
+  expect(d.suggestedFilename()).toBe("mes-chiffres.xlsx");
+});
+
+test("lisible par les IA : sommaire, fiches et programme servis", async ({ page }) => {
+  const index = await (await page.request.get("llms.txt")).text();
+  expect(index).toMatch(/^# Observatoire Assurance Tunisie/);
+  const sheets = [...index.matchAll(/ia\/compagnie-\d+\.md/g)].map((m) => m[0]);
+  expect(sheets.length).toBeGreaterThan(15);
+  for (const f of [...sheets.slice(0, 3), "llms-full.txt", "ia/serveur-mcp.mjs"]) expect((await page.request.get(f)).status(), f).toBe(200);
+  await page.goto("fr/donnees-ouvertes/");
+  await expect(page.getByTestId("ai-section")).toContainText("llms-full.txt");
 });

@@ -121,6 +121,21 @@ Pages en français, arabe et anglais, sans nouvelle source ; textes dans `web/li
   au doigt ou avec un casque WebXR ; tableau équivalent sous la scène, avec l'évolution des primes sur un an (calculée
   seulement si l'exercice précédent est publié). Les anciennes adresses `/galaxie/` et `/realite-augmentee/` y mènent.
 
+## Laboratoire : huit fonctions (23/12/2026)
+
+- **Détecteur de faux chiffres** (`/verifier/`, `web/lib/factcheck.ts`) : chaque nombre d'un texte collé (fr, ar, en) est rapproché
+  d'un fait publié : confirmé, ne correspond pas, invérifiable. Règles, sans IA ; le texte reste dans le navigateur.
+- **Test de résistance** (`/resistance/`, `stress.ts`) : chocs réglables sur les comptes publiés ; le choc de sinistres ne porte que sur la non-vie.
+- **Calcul à rebours** (`/rebours/`, `goal.ts`) : rythme à tenir pour un rang, une part ou un ratio.
+- **Détective du marché** (`/detective/`, `detective.ts`) : neuf règles à seuils publiés ; un dossier n'est jamais une accusation.
+- **Voyage d'un dinar** (`/dinar/`, `dinar.ts`) : emploi des primes, d'après les comptes ; les sociétés sans impôt publié sont hors total.
+- **Dirigez une compagnie** (`/dirigeant/`, `manager.ts`) : jeu de cinq ans ; départ publié, règles inventées et affichées.
+- **Mes chiffres face au marché** (`/mes-chiffres/`, `my-figures.ts`) : fichier `.xlsx` ou `.csv` lu dans le navigateur, jamais envoyé.
+- **Lisible par les IA** (`/donnees-ouvertes/#ia`, `ai-pages.ts`) : `/llms.txt`, `/llms-full.txt`, `/ia/compagnie-<id>.md` et un serveur
+  MCP local sans dépendance (`web/public/ia/serveur-mcp.mjs`). Essai : `OBSERVATOIRE_URL=http://localhost:4321 node web/public/ia/serveur-mcp.mjs`.
+
+Textes : `web/lib/i18n-lab.ts` et `i18n-lab2.ts`. Tests : `lab.test.ts`, `lab2.test.ts`.
+
 ## Benchmark (17/12/2026)
 
 Rubrique « Benchmark » (FR/AR) : on choisit une compagnie ou un groupe (vision consolidée sans élimination) et
