@@ -2907,15 +2907,43 @@ test("lisible par les IA : sommaire, fiches et programme servis", async ({ page 
   await expect(page.getByTestId("ai-section")).toContainText("llms-full.txt");
 });
 
-test("marge nette (ROR) : libellé clair et explication au toucher, dans le duel et le benchmark", async ({ page }) => {
+test("marge nette, ROE, ratio combiné, S/P et solvabilité : explication au toucher, dans le duel et le benchmark", async ({ page }) => {
+  const cases = [["ror", "Marge nette (ROR", "Pour 100 dinars de primes acquises, ce qui reste"], ["roe", "ROE", "Ce que rapportent 100 dinars"], ["combine.nv", "Ratio combiné", "ce que coûtent les sinistres et les frais"],
+    ["sp_brut.global", "S/P brut", "sinistres sur primes"], ["sp_net.global", "S/P net", "ce que la compagnie garde pour elle"], ["solvabilite", "marge de solvabilité", "pas un chiffre officiel"]] as const;
   for (const path of ["fr/duel/?a=c1&b=c5&y=2024", "fr/benchmark/"]) {
     await page.goto(path);
-    const hint = page.getByTestId("hint-ror").last();
-    await expect(hint).toHaveAttribute("aria-expanded", "false");
-    await hint.click();
-    await expect(hint).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByText("Pour 100 dinars de primes acquises").last()).toBeVisible();
-    await expect(hint.locator("..")).toContainText("Marge nette (ROR");
+    for (const [code, name, text] of cases) {
+      const hint = page.getByTestId(`hint-${code}`).last();
+      await expect(hint).toHaveAttribute("aria-expanded", "false");
+      await hint.click();
+      await expect(hint).toHaveAttribute("aria-expanded", "true");
+      await expect(hint.locator("..")).toContainText(name);
+      await expect(hint.locator("..").getByText(text)).toBeVisible();
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  // en vie, le S/P contient l'épargne : explication à part
+  const life = page.getByTestId("hint-sp_brut.vie");
+  await life.click();
+  await expect(life.locator("..").getByText("L'épargne des clients y compte")).toBeVisible();
+  // taux de cession : dans le benchmark seulement
+  const ceded = page.getByTestId("hint-cession.nv");
+  await ceded.click();
+  await expect(ceded.locator("..")).toContainText("Taux de cession");
+  await expect(ceded.locator("..").getByText("verse à ses réassureurs")).toBeVisible();
+  await axe(page);
+  // l'explication tient dans la largeur visible du tableau, dans les trois langues
+  for (const loc of ["fr", "ar", "en"]) {
+    await page.goto(`/${loc}/benchmark/`);
+    for (const code of ["cession.nv", "sp_brut.vie", "solvabilite"]) {
+      const h = page.getByTestId(`hint-${code}`).last();
+      await h.click();
+      const cut = await h.evaluate((e) => {
+        const box = document.getElementById(e.getAttribute("aria-controls")!)!.getBoundingClientRect();
+        const table = e.closest("table")!.parentElement!.getBoundingClientRect();
+        return Math.max(table.left - box.left, box.right - table.right);
+      });
+      expect(cut, `${loc} ${code}`).toBeLessThanOrEqual(1);
+    }
   }
 });
