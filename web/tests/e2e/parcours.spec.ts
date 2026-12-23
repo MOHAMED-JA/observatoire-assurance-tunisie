@@ -2766,6 +2766,23 @@ test("copilote : comprend une phrase familière avec le vrai modèle", async ({ 
   await expect(page.getByTestId("copilot-text")).toContainText("en perte en");
   await say("comment faire une pizza");
   await expect(page.getByTestId("copilot-reply")).toHaveAttribute("data-ok", "false");
+  // page Assistant : l'option choisie dans le copilote y est déjà active
+  await page.goto("fr/assistant/");
+  await page.getByTestId("as-input").focus();
+  await expect(page.getByTestId("as-ai")).toHaveAttribute("data-state", "ready", { timeout: 60_000 });
+  const put = async (q: string) => { await page.getByTestId("as-input").fill(q); await page.getByTestId("as-submit").click(); };
+  await put("combien de monde bosse pour COMAR");
+  await expect(page.getByTestId("as-read").first()).toContainText("Combien d'employés à COMAR");
+  await expect(page.getByTestId("as-answer").first()).toContainText(/COMAR emploie \d+ personnes/);
+  await put("y a des canards boiteux dans le lot");
+  await page.getByTestId("as-suggest").filter({ hasText: "en perte" }).click();
+  await expect(page.getByTestId("as-answer").first()).toContainText("en perte en");
+  await page.getByTestId("as-ai-toggle").click();
+  await expect(page.getByTestId("as-ai")).toHaveAttribute("data-state", "off");
+  await put("le champion de la voiture");
+  await expect(page.getByTestId("as-log").locator("li").first()).toContainText("le champion de la voiture");
+  await page.getByTestId("as-ai-toggle").click();                                     // la question restée sans réponse est reprise
+  await expect(page.getByTestId("as-answer").first()).toContainText("STAR", { timeout: 60_000 });
   server.close();
 });
 

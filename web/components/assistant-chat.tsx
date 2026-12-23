@@ -5,20 +5,23 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, FileText, MessageCircleQuestion, Send, Trash2 } from "lucide-react";
 import type { Answer, Ctx, Kb } from "@/lib/assistant";
 import { colon, type Locale } from "@/lib/format";
+import { getCopilotDict } from "@/lib/i18n-copilote";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { rankPassages, type Passage, type ReportText } from "@/lib/report-search";
 import { cn } from "@/lib/utils";
+import { AdvancedCard, ReadAs, guess, resume, useAdvanced } from "./advanced";
 import { ReadAloud, VoiceInput } from "./speech";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /** Rapports parcourus quand les données ne répondent pas (les plus récents). */
 const REPORTS_SEARCHED = 8;
 
-interface Entry { id: number; q: string; a: Answer; follow: boolean; passages?: (Passage & { url: string; titre: string })[] | null }
+interface Entry { /** question comprise par le modèle de sens */ read?: string; /** question affichée → question posée au moteur */ asks?: Record<string, string>; id: number; q: string; a: Answer; follow: boolean; passages?: (Passage & { url: string; titre: string })[] | null }
 
 /** Questions-réponses calculées dans le navigateur à partir des données publiées (aucun service externe). */
 export function AssistantChat({ locale }: { locale: Locale }) {
-  const t = getPlusDict(locale).assistant;
+  const t = getPlusDict(locale).assistant, ai = getCopilotDict(locale).ai;
+  const advanced = useAdvanced().state;
   const [kb, setKb] = useState<Kb | null>(null);
   const [q, setQ] = useState("");
   const [log, setLog] = useState<Entry[]>([]);
@@ -47,29 +50,35 @@ export function AssistantChat({ locale }: { locale: Locale }) {
 
   // une question à la fois : la suivante peut dépendre de la réponse
   const queue = useRef(Promise.resolve());
-  const ask = (question: string) => {
+  const ask = (question: string, as?: string) => {
     const s = question.trim();
     if (!s) return;
     if (!kb) { pending.current.push(s); setQ(""); return; }
     setQ("");
-    queue.current = queue.current.then(() => solve(s, kb)).catch(() => {});
+    queue.current = queue.current.then(() => solve(s, kb, as)).catch(() => {});
   };
-  const solve = async (s: string, kb: Kb) => {
+  const solve = async (s: string, kb: Kb, as?: string) => {
     const [{ reply, questionLang }, { json }] = await Promise.all([import("@/lib/copilot-brain"), import("@/lib/copilot-engine")]);
     const prev = ctx.current;
-    const r = await reply(s, { kb, locale: questionLang(s, locale), prev, load: (n) => json(n, BASE) });
+    const go = (x: string, l = questionLang(x, locale)) => reply(x, { kb, locale: l, prev, load: (n) => json(n, BASE) });
+    let r = as ? await go(as, locale) : await go(s), read: string | undefined, asks: Record<string, string> | undefined;
+    if (!r.ok && !r.text) {                                      // aucune règle ne comprend : le modèle de sens, s'il est activé
+      const g = await guess(s, { kb, locale, prev });
+      if (g?.kind === "sure") { const x = await go(g.question.ask, locale); if (x.ok || x.text) { r = x; read = fill(ai.read, { q: g.question.show }); } }
+      else if (g?.kind === "maybe") { r = { ok: false, text: ai.maybe, sources: [], search: r.search, suggestions: g.questions.map((x) => x.show) }; asks = Object.fromEntries(g.questions.map((x) => [x.show, x.ask])); }
+    }
     const a: Answer = { ...r, sources: r.sources.map((x) => (x.url.startsWith("/") ? { ...x, url: BASE + x.url } : x)) };
     const follow = !!prev && a.ok && !!a.ctx && (a.ctx.metric === prev.metric || JSON.stringify(a.ctx.companies) === JSON.stringify(prev.companies)) && s.split(/\s+/).length <= 5;
     if (a.ok || a.ctx) ctx.current = a.ctx;
     const id = Date.now() + Math.random();
-    setLog((l) => [{ id, q: s, a, follow, passages: a.search ? undefined : null }, ...l].slice(0, 30));
+    setLog((l) => [{ id, q: s, a, read, asks, follow, passages: a.search ? undefined : null }, ...l].slice(0, 30));
     if (a.search) void searchReports(id, a.search, kb);
   };
 
   // questions posées pendant le chargement des données
   useEffect(() => {
     if (!kb || !pending.current.length) return;
-    pending.current.splice(0).forEach(ask);
+    pending.current.splice(0).forEach((x) => ask(x));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kb]);
 
@@ -77,7 +86,7 @@ export function AssistantChat({ locale }: { locale: Locale }) {
     <div className="max-w-3xl">
       <form onSubmit={(e) => { e.preventDefault(); ask(q); }} className="flex gap-2">
         <label htmlFor="as-q" className="sr-only">{t.title}</label>
-        <input id="as-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.placeholder} dir="auto" autoComplete="off" data-testid="as-input"
+        <input id="as-q" value={q} onChange={(e) => setQ(e.target.value)} onFocus={resume} placeholder={t.placeholder} dir="auto" autoComplete="off" data-testid="as-input"
           className="h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 text-[15px] text-ink hover:border-accent focus-visible:border-accent" />
         <VoiceInput locale={locale} onText={(text, final) => { if (final) ask(text); else setQ(text); }} />
         <button type="submit" className="inline-flex h-11 items-center gap-2 rounded-xl bg-accent px-4 text-sm font-medium text-accent-ink cursor-pointer" data-testid="as-submit">
@@ -100,12 +109,14 @@ export function AssistantChat({ locale }: { locale: Locale }) {
       <ol className="mt-4 space-y-4" aria-live="polite" data-testid="as-log">
         {log.map((e) => <AnswerCard key={e.id} e={e} locale={locale} onAsk={ask} />)}
       </ol>
-      <p className="mt-8 rounded-xl border border-line bg-surface-2 px-3 py-2 text-xs text-ink-2">{t.how}</p>
+      <AdvancedCard locale={locale} hint={advanced === "off" && !!log[0] && !log[0].a.ok && !log[0].a.text} className="mt-8 border border-line" testId="as-ai"
+        onReady={() => { const x = log[0]; if (x && !x.a.ok && !x.a.text) { setLog((l) => l.filter((y) => y.id !== x.id)); ask(x.q); } }} />
+      <p className="mt-3 rounded-xl border border-line bg-surface-2 px-3 py-2 text-xs text-ink-2">{t.how}</p>
     </div>
   );
 }
 
-function AnswerCard({ e, locale, onAsk }: { e: Entry; locale: Locale; onAsk: (q: string) => void }) {
+function AnswerCard({ e, locale, onAsk }: { e: Entry; locale: Locale; onAsk: (q: string, as?: string) => void }) {
   const t = getPlusDict(locale).assistant;
   const { a } = e;
   const fallback = !a.ok && !a.text;
@@ -116,6 +127,7 @@ function AnswerCard({ e, locale, onAsk }: { e: Entry; locale: Locale; onAsk: (q:
         {e.follow && <span className="ms-auto shrink-0 rounded-full bg-surface-2 px-2 py-0.5 text-[11px]">{t.followUp}</span>}
       </p>
       <div className={cn("mt-2 text-[15px] leading-relaxed", !a.ok && "text-ink-2")} data-testid="as-answer">
+        {e.read && <ReadAs text={e.read} testId="as-read" />}
         {a.text ? <p dir="auto" className="whitespace-pre-line">{a.text}</p>
           : fallback && e.passages === undefined ? <p>{t.searching}</p>
           : fallback && e.passages?.length ? <p>{t.fromReports}</p>
@@ -135,6 +147,7 @@ function AnswerCard({ e, locale, onAsk }: { e: Entry; locale: Locale; onAsk: (q:
             </table>
           </div>
         )}
+        {a.text && !!e.passages?.length && <p className="mt-3 text-sm">{t.fromReports}</p>}
         {e.passages && e.passages.length > 0 && (
           <ul className="mt-3 space-y-3" data-testid="as-passages">
             {e.passages.map((p) => (
@@ -163,7 +176,7 @@ function AnswerCard({ e, locale, onAsk }: { e: Entry; locale: Locale; onAsk: (q:
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="text-xs text-ink-2">{t.tryAlso}{colon(locale)}</span>
           {a.suggestions.slice(0, 3).map((s) => (
-            <button key={s} type="button" onClick={() => onAsk(s)} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-ink-2 hover:border-accent hover:text-ink cursor-pointer" dir="auto">{s}</button>
+            <button key={s} type="button" onClick={() => onAsk(s, e.asks?.[s])} data-testid="as-suggest" className="rounded-full border border-line px-2.5 py-0.5 text-xs text-ink-2 hover:border-accent hover:text-ink cursor-pointer" dir="auto">{s}</button>
           ))}
         </div>
       )}

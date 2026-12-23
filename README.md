@@ -109,7 +109,7 @@ Pages en français, arabe et anglais, sans nouvelle source ; textes dans `web/li
   Il combine les données publiées : avis sur une compagnie, seuils, sommes et écarts, évolutions, comptes d'une branche,
   code des assurances, vocabulaire, pays voisins. Il répond dans la langue de la question (français, arabe, tunisien, anglais)
   et garde le fil (« et la COMAR ? »). Un mot important non reconnu : il dit qu'il ne sait pas et propose des questions voisines.
-  Ce sont des règles, sans IA payante ni serveur. En option (« Compréhension avancée », bouton du panneau), le modèle de sens
+  Ce sont des règles, sans IA payante ni serveur. En option (« Compréhension avancée », bouton du copilote et de la page Assistant, une seule activation), le modèle de sens
   `multilingual-e5-small` (MIT, 118 Mo, téléchargé après un clic) rapproche une phrase familière de l'une des 48 questions types
   de `tools/semantique/copilote-exemples.json` ; le moteur répond ensuite, et la question comprise est affichée. Le modèle ne
   rédige rien. Sous 40 % de confiance, le visiteur choisit parmi trois questions. Après toute modification des exemples :
