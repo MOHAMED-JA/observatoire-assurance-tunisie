@@ -956,16 +956,16 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attakafulia_efd311220.pdf",
    "sha256": "e14907912713f5c55a2071098acc8f2579cc6d5e93f20eebd89875fdcc3e0118",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261223195511/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attakafulia_efd311220.pdf",
+   "archive_le": "2026-12-23T19:55:11Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efd311220.pdf",
    "sha256": "c26191efca2b3318250f8a12ce5add2b441d81a9e21215c169125fcf529652f5",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261223195556/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_efd311220.pdf",
+   "archive_le": "2026-12-23T19:55:56Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_efd311220.pdf",
@@ -2867,51 +2867,51 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_efi300616.pdf",
    "sha256": "8748991b3adcbb321fe34fdb6d0e3befec3d2025fb2e08dca4844f3d9ab7fe94",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20160909062836/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_efi300616.pdf",
+   "archive_le": "2016-09-09T06:28:36Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300615.pdf",
    "sha256": "ce3cc66a6629dfd7d66fbbbd2cd0b837f147e437fd8989e0bdc723015019be20",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261223200317/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300615.pdf",
+   "archive_le": "2026-12-23T20:03:17Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300614.pdf",
    "sha256": "2bbdb411184165f042b2880151b429f8dbd00aa5c6f2ce1868dedbacb6c1d211",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261223200359/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300614.pdf",
+   "archive_le": "2026-12-23T20:03:59Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300613.pdf",
    "sha256": "f6c3c7a16d823ae459cdc16f2fc075d132bacc8ecdba7832159248f3eaa4909d",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261223200518/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300613.pdf",
+   "archive_le": "2026-12-23T20:05:18Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300612.pdf",
    "sha256": "7d976f6dbba66ba5a76789315de7a778427777057e166ba15eded72f5f055b4c",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300611.pdf",
    "sha256": "ec01c360c90a98fa0d660aa97ed20ba8a605ec71de5332565c15ce0d31b32a04",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300610.pdf",
    "sha256": "c36b38a2f066ab6f58a411da81999128c29f0a61f4884bae6c0f94b3bc41f904",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261223200753/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300610.pdf",
+   "archive_le": "2026-12-23T20:07:53Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300609.pdf",
@@ -7920,9 +7920,9 @@
   }
  ],
  "resume": {
-  "archive": 166,
-  "existant": 190,
+  "archive": 172,
+  "existant": 191,
   "echec": 53,
-  "en_attente": 722
+  "en_attente": 715
  }
 }
