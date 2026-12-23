@@ -262,6 +262,22 @@ CREATE TABLE IF NOT EXISTS news (
   company_id INTEGER REFERENCES companies(id)   -- société concernée (rapports annuels)
 );
 
+-- Actualités publiées par la FTUSA et le CGA : titre, court extrait, photo réduite et lien vers l'article.
+CREATE TABLE IF NOT EXISTS actualites (
+  source_id TEXT NOT NULL REFERENCES sources(id),
+  cle TEXT NOT NULL,                 -- identifiant chez l'éditeur (adresse courte, numéro d'actualité)
+  titre TEXT NOT NULL,
+  titre_ar TEXT,                     -- version arabe publiée par l'éditeur, jamais une traduction
+  langue TEXT NOT NULL,
+  date TEXT,
+  extrait TEXT,
+  url TEXT NOT NULL,
+  image TEXT, image_url TEXT, largeur INTEGER, hauteur INTEGER,
+  avis INTEGER NOT NULL DEFAULT 0,   -- avis, consultation, appel d'offres, concours
+  date_collecte TEXT NOT NULL,
+  PRIMARY KEY (source_id, cle)
+);
+
 -- Rapport annuel du CGA, annexe « Distribution géographique des agents d'assurance » : une ligne par
 -- société, gouvernorat et exercice. La société est le nom publié ; company_id la relie au référentiel.
 CREATE TABLE IF NOT EXISTS agents_repartition (

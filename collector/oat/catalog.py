@@ -110,6 +110,12 @@ SOURCES: list[SourceDef] = [
               "version du ministère des Finances dès sa publication."),
     SourceDef("ftusa_rapport", "FTUSA : rapport annuel du marché",
               "https://www.ftusanet.org/rapports-annuels/", "pdf", "annuelle"),
+    SourceDef("ftusa_actualites", "FTUSA : actualités",
+              "https://www.ftusanet.org/actualites/", "html", "quotidienne",
+              "Titre, court extrait et photo réduite, avec le lien vers l'article complet sur le site de la FTUSA."),
+    SourceDef("cga_actualites", "CGA : actualités",
+              "https://www.cga.gov.tn/index.php?id=143&L=0", "html", "quotidienne",
+              "Titre (français et arabe publiés par le CGA), court extrait et photo réduite, avec le lien."),
 ]
 
 # Sources qui ne sont pas lues à chaque passage : jours entre deux lectures réussies. La lecture a lieu au premier

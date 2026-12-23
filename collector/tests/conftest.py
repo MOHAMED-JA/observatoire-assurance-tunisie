@@ -104,6 +104,12 @@ def site_handler(blocked_hosts: tuple[str, ...] = ("www.bvmt.com.tn",)) -> Handl
         if request.url.host == "www.ftusanet.org" and path == "/rapports-annuels/":
             return httpx.Response(200, content=read_bytes("ftusa/rapports_annuels_2026-12-06.html"),
                                   headers={"content-type": "text/html; charset=UTF-8"})
+        if request.url.host == "www.ftusanet.org" and path == "/actualites/":
+            return httpx.Response(200, content=read_bytes("actualites/ftusa_liste.html"),
+                                  headers={"content-type": "text/html; charset=UTF-8"})
+        if request.url.host == "www.ftusanet.org" and "/wp-content/" not in path:
+            return httpx.Response(200, content=read_bytes("actualites/ftusa_article.html"),
+                                  headers={"content-type": "text/html; charset=UTF-8"})
         if request.url.host == "www.cga.gov.tn":
             page = request.url.params.get("id")
             news = request.url.params.get("tx_ttnews[tt_news]")

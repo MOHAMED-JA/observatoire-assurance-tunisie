@@ -100,6 +100,13 @@ def build_rates(store: Store) -> dict[str, Any]:
     return out
 
 
+def build_actualites(store: Store) -> list[dict[str, Any]]:
+    """Actualités de la FTUSA et du CGA, la plus récente d'abord."""
+    return [{**dict(r), "avis": bool(r["avis"])} for r in store.conn.execute(
+        """SELECT source_id, cle, titre, titre_ar, langue, date, extrait, url, image, largeur, hauteur, avis
+           FROM actualites ORDER BY date DESC, source_id DESC, cle DESC""")]
+
+
 def export_public(store: Store, target: Path, now: datetime | None = None,
                   textes_dir: Path | None = None) -> list[Path]:
     """`textes_dir` : textes intégraux de la rubrique réglementaire, servis tels quels par le site. Par défaut
@@ -124,6 +131,7 @@ def export_public(store: Store, target: Path, now: datetime | None = None,
         "market.json": build_market(store),
         "activity.json": build_activity(store),
         "news.json": build_news(store),
+        "actualites.json": build_actualites(store),
         "analyse.json": build_analysis(store),
         "agents.json": build_agents(store),
         "reglementation.json": (reglementation := build_reglementation(store, textes_dir, now)),

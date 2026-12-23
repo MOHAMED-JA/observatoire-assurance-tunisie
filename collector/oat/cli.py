@@ -47,6 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     al = sub.add_parser("algerie", help="marché algérien (CNA) et PIB (ONS) : fichiers de référence")
     al.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
     sub.add_parser("logos", help="sites officiels (liste de la CGA) et logos des sociétés")
+    sub.add_parser("actualites", help="actualités publiées par la FTUSA et le CGA (titre, extrait, photo réduite)")
     sub.add_parser("carte", help="régénérer le fond de carte des gouvernorats (web/lib/tunisia-map.json)")
     ar = sub.add_parser("archiver", help="archiver les documents sources sur la Wayback Machine (gratuit, sans compte)")
     ar.add_argument("--max", type=int, default=10, help="documents archivés au plus par exécution")
@@ -201,6 +202,16 @@ def main(argv: list[str] | None = None) -> int:
             logging.info("Logos : %s, %d trouvés %s", out.statut, out.added, "; ".join(out.errors))
             export_public(store, config.PUBLIC_DIR)
             return 0
+        if args.cmd == "actualites":
+            client = PoliteClient()
+            try:
+                outs = PeriodicCollector(store, client, Alerts()).actualites()
+            finally:
+                client.close()
+            for o in outs:
+                logging.info("%s : %s, %d nouvelle(s) %s", o.source_id, o.statut, o.added, "; ".join(o.errors))
+            export_public(store, config.PUBLIC_DIR)
+            return 1 if any(o.statut == "echec" for o in outs) else 0
         if args.cmd == "archiver":
             from oat.preuves import Archiver, archive_documents
             archiver = Archiver()

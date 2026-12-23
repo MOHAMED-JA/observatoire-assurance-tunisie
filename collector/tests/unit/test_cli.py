@@ -22,6 +22,7 @@ def test_cli_collect(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, make_clien
     monkeypatch.setattr(config, "PUBLIC_DIR", tmp_path / "public")
     monkeypatch.setattr(config, "ALERTS_PATH", tmp_path / "alerts.md")
     monkeypatch.setattr(config, "TEXTES_DIR", tmp_path / "textes")
+    monkeypatch.setattr(config, "ACTUALITES_DIR", tmp_path / "actualites")
     import oat.db
     monkeypatch.setattr(oat.db.Store.__init__, "__defaults__", (tmp_path / "x.sqlite", tmp_path / "raw"))
     monkeypatch.setattr(cli, "PoliteClient", lambda: make_client(site_handler()))

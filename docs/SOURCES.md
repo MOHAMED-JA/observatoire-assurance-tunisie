@@ -22,6 +22,7 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 | S12 | INS — data portal (API) | ❌ (hôte non autorisé dans l'environnement de test) | API | variable | à revoir |
 | S13 | JORT (iort.gov.tn) | ❌ (DNS non résolu) | — | Continue | à revoir |
 | S14 | CGA / FTUSA / BCT — actualités | ✅ | HTML / RSS (BCT) | Continue | 3 |
+| S14b | FTUSA et CGA — rubrique « Actualités du secteur » (titre, extrait, photo réduite) | ✅ | HTML | Deux fois par jour | 3 |
 | S15 | CGA — rapports annuels du secteur (17 exercices, 2006–2024) | ✅ | HTML (`id=96` + actualités) + PDF / Google Drive | Annuelle | 4 |
 | S16 | CGA — liste des sociétés (sites web) et logos (sites officiels, à défaut FTUSA) | ✅ (24 logos sur 24) | HTML + images | Mensuelle | refonte |
 | S17 | Sites officiels des sociétés — rapports annuels et états financiers | ✅ (4 sites publient ; 22 sociétés sur 24 couvertes avec le CMF) | HTML + PDF | Mensuelle | 4 |
@@ -156,6 +157,20 @@ Vérifié en direct le **7 décembre 2026**. Mêmes conditions techniques que S7
 - **robots.txt** : **403** → aucune règle publiée. Prudence : délai de 10 s.
 - **Fréquence** : annuelle. Les données 2025 sont déjà en ligne en décembre 2026.
 - **Contrôle de cohérence possible** : somme des branches = total non-vie (vérifiable sur `id=53`).
+
+## S14b — Actualités de la FTUSA et du CGA ✅
+
+Vérifié le 23/12/2026. Collecte : `oat actualites` (et chaque collecte quotidienne), `collector/oat/sources/actualites.py`.
+
+- **FTUSA** : <https://www.ftusanet.org/actualites/> (titre, date, vignette, lien), puis la page de chaque nouvel article
+  pour l'extrait et la photo que la FTUSA destine au partage (`og:description`, `og:image`). `robots.txt` autorise tout ;
+  l'API WordPress et le flux RSS ne sont pas servis.
+- **CGA** : carrousel `index.php?id=144` et liste `index.php?id=143`, en français (`L=0`) et en arabe (sans `L`), reliés
+  par le numéro d'actualité. La date est celle de l'en-tête (« Tunis, le … »), sinon celle de la mise en ligne.
+- **Repris** : titre, extrait de 420 caractères au plus, photo réduite (WebP, 1200 × 800 au plus) enregistrée dans
+  `web/public/actualites/`, source et lien. L'article complet n'est pas recopié : il se lit chez l'éditeur, qui garde
+  ses droits (site de la FTUSA : « Tous droits réservés »). Ces contenus sont hors licence CC BY 4.0 et retirés sur demande.
+- **Titre arabe** : celui publié par le CGA, jamais une traduction. Actualités depuis 2023 ; un article lu n'est pas relu.
 
 ## S15 — CGA : rapports annuels du secteur ✅
 

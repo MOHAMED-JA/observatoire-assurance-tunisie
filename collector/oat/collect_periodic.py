@@ -31,6 +31,7 @@ from oat import (
 )
 from oat.catalog import RELECTURE_JOURS
 from oat.collect import Collector, SourceOutcome
+from oat.db import now_iso
 from oat.http import FetchError, FetchResult
 from oat.referentiel import bourse_indicator_def, company_key, ef_indicator_def, ef_note_indicator_def
 from oat.sources import (
@@ -47,6 +48,7 @@ from oat.sources import (
     reglementation,
     sites_rapports,
 )
+from oat.sources import actualites as actus
 from oat.sources.cmf import Publication
 from oat.sources.cmf_etats import StatementDoc
 from oat.sources.reglementation import Candidat
@@ -452,6 +454,100 @@ class PeriodicCollector(Collector):
             return added, 0, latest.isoformat() if latest else None
 
         return self._run(sid, job)
+
+    # ------------------------------------------------------------------ actualités de la FTUSA et du CGA
+    def actualites(self, out_dir: Path | None = None) -> list[SourceOutcome]:
+        """Nouveaux articles seulement : titre, court extrait, photo réduite. Un article déjà lu n'est pas relu."""
+        return [self._run(actus.SID_FTUSA, lambda _: self._actualites_ftusa(out_dir or config.ACTUALITES_DIR)),
+                self._run(actus.SID_CGA, lambda _: self._actualites_cga(out_dir or config.ACTUALITES_DIR))]
+
+    def _actualites_nouvelles(self, sid: str, lues: list[actus.Actualite]) -> list[actus.Actualite]:
+        connues = [(str(r["cle"]), str(r["titre"]), r["date"]) for r in self.store.conn.execute(
+            "SELECT cle, titre, date FROM actualites WHERE source_id=?", (sid,))]
+        cles = {c for c, _, _ in connues}
+        out: list[actus.Actualite] = []
+        for a in sorted(lues, key=lambda x: x.image is None):  # version avec photo d'abord
+            if a.cle in cles or a.date is None or a.date < actus.DEPUIS:
+                continue
+            jour = a.date.isoformat()
+            if any(actus.meme_nouvelle(a.titre, jour, t, d) for _, t, d in connues):
+                continue
+            connues.append((a.cle, a.titre, jour))
+            cles.add(a.cle)
+            out.append(a)
+        return out
+
+    def _actualites_ftusa(self, target: Path) -> tuple[int, int, str | None]:
+        sid = actus.SID_FTUSA
+        lues = actus.parse_ftusa_list(self._fetch(sid, actus.FTUSA_LIST_URL, conditional=False).text())
+        nouvelles = self._actualites_nouvelles(sid, lues)
+        gardees = 0
+        for a in nouvelles:
+            fiche = self._fiche_actualite(sid, a.url)
+            if fiche is None:
+                continue
+            extrait, photo = actus.parse_ftusa_article(fiche)
+            self._garder_actualite(sid, a, extrait, None, [photo, a.image], target)
+            gardees += 1
+        return gardees, 0, max((a.date.isoformat() for a in lues if a.date), default=None)
+
+    def _actualites_cga(self, target: Path) -> tuple[int, int, str | None]:
+        sid = actus.SID_CGA
+
+        def listes(urls: tuple[str, ...]) -> list[actus.Actualite]:
+            return [a for u in urls
+                    for a in actus.parse_cga_list(self._fetch(sid, u, conditional=False).text())]
+
+        lues = listes(actus.CGA_LISTS_FR)
+        nouvelles = self._actualites_nouvelles(sid, lues)
+        arabe = {a.cle: a.titre for a in listes(actus.CGA_LISTS_AR)} if nouvelles else {}
+        gardees = 0
+        for a in nouvelles:
+            fiche = self._fiche_actualite(sid, a.url)
+            if fiche is None:
+                continue
+            try:
+                extrait, photo = actus.parse_cga_article(fiche)
+            except StructureChanged:  # fiche hors modèle : le titre et la vignette de la liste suffisent
+                extrait = photo = None
+            gardees += 1
+            a = replace(a, titre=actus.titre_complet(a.titre, fiche))
+            ar = arabe.get(a.cle)
+            self._garder_actualite(sid, a, extrait, ar if ar and actus.langue(ar) == "ar" else None,
+                                   [photo, a.image], target)
+        return gardees, 0, max((a.date.isoformat() for a in lues if a.date), default=None)
+
+    def _fiche_actualite(self, sid: str, url: str) -> str | None:
+        """Page d'un article ; illisible aujourd'hui, elle est laissée au passage suivant sans bloquer les autres."""
+        try:
+            return self._fetch(sid, url, conditional=False).text()
+        except FetchError as exc:
+            log.info("Article %s non lu (%s), nouvel essai au prochain passage", url, exc.reason)
+            return None
+
+    def _garder_actualite(self, sid: str, a: actus.Actualite, extrait: str | None, titre_ar: str | None,
+                          photos: list[str | None], target: Path) -> None:
+        nom = adresse = None
+        dims: tuple[int | None, int | None] = (None, None)
+        for url in dict.fromkeys(p for p in photos if p):
+            try:
+                contenu = actus.reduire_photo(self._fetch(sid, url, conditional=False).content)
+            except FetchError as exc:
+                log.info("Photo %s non lue (%s)", url, exc.reason)
+                continue
+            if contenu:
+                target.mkdir(parents=True, exist_ok=True)
+                fichier = f"{sid.split('_')[0]}-{hashlib.sha256(a.cle.encode()).hexdigest()[:12]}.webp"
+                (target / fichier).write_bytes(contenu)
+                nom, adresse, dims = f"actualites/{fichier}", url, actus.taille(contenu)
+                break
+        self.store.conn.execute(
+            """INSERT INTO actualites(source_id, cle, titre, titre_ar, langue, date, extrait, url, image, image_url,
+                                      largeur, hauteur, avis, date_collecte)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(source_id, cle) DO NOTHING""",
+            (sid, a.cle, a.titre, titre_ar, actus.langue(a.titre), a.date.isoformat() if a.date else None, extrait,
+             a.url, nom, adresse, *dims, int(actus.est_avis(a.titre)), now_iso()))
+        self.store.conn.commit()
 
     # ------------------------------------------------------------------ CGA : agents par gouvernorat
     def cga_agents(self, local: tuple[bytes, int, str] | None = None) -> SourceOutcome:
@@ -1724,6 +1820,7 @@ class PeriodicCollector(Collector):
         self.cmf_emetteurs()
         self.ftusa()
         self.cga_rapports()
+        self.actualites()
         self.cga_agents()
         self.rapports_texte()
         self.secteur()

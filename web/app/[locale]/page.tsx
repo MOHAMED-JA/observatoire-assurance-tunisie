@@ -15,6 +15,7 @@ import { MarketMap } from "@/components/market-map";
 import { SourceNote, sourceLabel } from "@/components/source-note";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getActivity, getCompanies, getMarket, getMeta, getNews, getRates } from "@/lib/data";
+import { PressStrip } from "@/components/press-strip";
 import { fmtDate, fmtNumber, fmtPeriod, newsYear, pctChange, toNumber, type SiteLocale, colon } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { ORG_LOGOS, latestNews, orgOf } from "@/lib/news";
@@ -109,6 +110,7 @@ export default async function Home({ params }: { params: Promise<{ locale: SiteL
                 {d.ui.compareCta}
               </Link>
             </div>
+            <PressStrip locale={locale} />
           </div>
           {conc && (
             <div>

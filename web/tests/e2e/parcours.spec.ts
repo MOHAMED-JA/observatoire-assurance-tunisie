@@ -1613,7 +1613,7 @@ test("application installable : manifeste autonome et service worker actif", asy
 test("données ouvertes : catalogue des fichiers et description OpenAPI servie", async ({ page, request }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/donnees-ouvertes/");
-  await expect(page.getByTestId("open-data-table").locator("tbody tr")).toHaveCount(19);
+  await expect(page.getByTestId("open-data-table").locator("tbody tr")).toHaveCount(20);
   await expect(page.getByTestId("openapi-link")).toHaveAttribute("href", /openapi\.json$/);
   const api = await (await request.get("/donnees/openapi.json")).json();
   expect(api.openapi).toBe("3.1.0");
@@ -3059,6 +3059,30 @@ test("page en onglets : un lien vers un onglet éloigné le montre dans la rang�
     await page.goto(`${l}/maroc/?onglet=algtab`);
     await expect(page.getByTestId("algerie-tableau")).toBeVisible();
     await expect(page.locator("#partie-tab-algtab")).toBeInViewport({ ratio: 0.9 });
+  }
+});
+
+test("actualités du secteur : article à la une, photos, filtres, lien vers l'éditeur, FR, AR et EN", async ({ page }) => {
+  const items = load<{ titre: string; url: string; avis: boolean; image: string | null; source_id: string }[]>("actualites.json");
+  const une = items.find((n) => !n.avis && n.image)!;
+  await page.goto("fr/");
+  await expect(page.getByTestId("press-strip")).toContainText(une.titre);
+  await page.getByTestId("press-strip").click();
+  await expect(page).toHaveURL(/\/fr\/actualites\/$/);
+  await expect(page.getByTestId("press-lead").getByRole("link")).toHaveAttribute("href", une.url);
+  const img = page.getByTestId("press-lead").locator("img");
+  await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(300);
+  await expect(page.getByTestId("press-card")).toHaveCount(Math.min(6, items.length - 1));
+  await page.getByTestId("press-avis").click();
+  await expect(page).toHaveURL(/source=avis/);
+  await expect(page.getByTestId("press-avis")).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(page.getByTestId("press-avis")).toHaveAttribute("aria-pressed", "true");
+  for (const lang of ["fr", "ar", "en"]) {
+    await page.goto(`${lang}/actualites/`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    const r = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0]).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(r.violations.map((v) => `${v.id} : ${v.nodes[0]?.html}`)).toEqual([]);
   }
 });
 

@@ -30,7 +30,7 @@ const PAGE_WORDS: Partial<Record<NavKey, string>> = {
   home: "accueil|page d accueil|الرئيسيه|الصفحه الرئيسيه|home|home page", market: "marche|parts de marche|السوق|market", companies: "compagnies|liste des compagnies|les societes|الشركات|companies",
   compare: "comparateur|المقارنه|comparison", analysis: "analyse|analyse financiere|etats financiers|التحليل|analysis", benchmark: "benchmark|بنشمارك",
   agents: "agents|carte des agents|courtiers|intermediaires|الوكلاء|السماسره|brokers", regulation: "reglementation|lois|textes|code des assurances|circulaires|التشريع|القوانين|regulation|laws",
-  stock: "bourse|البورصه|stock|stock exchange", rates: "taux|taux et macro|inflation|النسب|rates", news: "veille|actualites|الرصد|الاخبار|news", calendar: "calendrier|رزنامه|calendar",
+  stock: "bourse|البورصه|stock|stock exchange", rates: "taux|taux et macro|inflation|النسب|rates", press: "actualites|actualites du secteur|nouvelles|الاخبار|اخبار القطاع|news|sector news", news: "veille|publications|الرصد|publications watch", calendar: "calendrier|رزنامه|calendar",
   updates: "nouveautes|المستجدات|updates|what s new", dashboards: "tableaux de bord|لوحات القياده|dashboards", pins: "mon tableau de bord|لوحتي|my dashboard", assistant: "assistant|المساعد",
   builder: "graphiques|constructeur|الرسوم|charts", sql: "sql", simulator: "simulateur de scenarios|scenarios|السيناريوهات", fan: "projections|الاسقاطات", report: "rapport mensuel|rapport du mois|التقرير الشهري|monthly report",
   video: "video|video du mois|الفيديو|فيديو", presentation: "presentation|mode presentation|العرض", control: "salle de controle|غرفه المراقبه|control room", story: "recit|secteur en bref|القطاع باختصار|story",

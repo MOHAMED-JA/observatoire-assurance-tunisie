@@ -1,0 +1,110 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Megaphone } from "lucide-react";
+import { Pager } from "./ui/pager";
+import { fmtDayLong, type SiteLocale } from "@/lib/format";
+import { getPressDict } from "@/lib/i18n-press";
+import { ORG_LOGOS } from "@/lib/news";
+import { PRESS_FILTERS, fillsFrame, filterPress, headline, isRecent, pressOrg, pressSite, pressTitle, type PressFilter, type PressItem } from "@/lib/press";
+import { cn } from "@/lib/utils";
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+/** Cartes par page, sous l'article à la une. */
+const PAGE = 6;
+
+/** Photo de l'éditeur, décorative (le titre la décrit) ; sans photo, le logo de l'organisme. */
+export function PressPhoto({ item, eager, className }: { item: PressItem; eager?: boolean; className?: string }) {
+  const fill = fillsFrame(item);
+  const src = `${BASE}/${item.image ?? ORG_LOGOS[pressOrg(item)]!.logo}`;
+  return (
+    <div className={cn("relative overflow-hidden bg-surface-2", className)}>
+      {/* photo verticale ou affiche : entière, sur un fond flou tiré d'elle-même */}
+      {item.image && !fill && <span aria-hidden className="absolute -inset-4 bg-cover bg-center opacity-50 blur-xl" style={{ backgroundImage: `url("${src}")` }} />}
+      {/* eslint-disable-next-line @next/next/no-img-element -- export statique, photos déjà réduites */}
+      <img src={src} alt="" width={item.largeur ?? 400} height={item.hauteur ?? 250}
+        loading={eager ? "eager" : "lazy"} decoding="async"
+        className={cn("absolute inset-0 size-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none",
+          item.image ? fill ? "object-cover" : "object-contain" : "bg-white object-contain p-6 sm:px-10 sm:py-16")} />
+    </div>
+  );
+}
+
+function Meta({ item, locale, now }: { item: PressItem; locale: SiteLocale; now: Date | null }) {
+  const t = getPressDict(locale), org = pressOrg(item);
+  return (
+    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-2">
+      <span className={cn("rounded-full px-2.5 py-1 font-semibold text-ink", org === "FTUSA"
+        ? "bg-[color-mix(in_oklab,var(--series-2)_18%,transparent)]" : "bg-[color-mix(in_oklab,var(--series-3)_18%,transparent)]")}>{t.org[org]}</span>
+      {item.date && <time dateTime={item.date} className="tabular">{fmtDayLong(item.date, locale)}</time>}
+      {item.avis && <span className="inline-flex items-center gap-1"><Megaphone size={13} aria-hidden />{t.notice}</span>}
+      {now && isRecent(item.date, now) && <span className="rounded-full bg-accent px-2.5 py-1 font-semibold text-accent-ink">{t.isNew}</span>}
+    </p>
+  );
+}
+
+function Article({ item, locale, now, lead }: { item: PressItem; locale: SiteLocale; now: Date | null; lead?: boolean }) {
+  const t = getPressDict(locale), title = pressTitle(item, locale), H = lead ? "h2" : "h3";
+  return (
+    <article data-testid={lead ? "press-lead" : "press-card"}
+      className={cn("group relative overflow-hidden rounded-2xl border border-line bg-surface shadow-panel transition-colors focus-within:border-accent hover:border-accent",
+        lead ? "grid md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : "flex flex-col max-sm:grid max-sm:grid-cols-[7.5rem_minmax(0,1fr)]")}>
+      <PressPhoto item={item} eager={lead} className={lead ? "aspect-[16/10] md:aspect-auto md:min-h-[21rem]" : "max-sm:min-h-32 sm:aspect-[16/10]"} />
+      <div className={cn("flex min-w-0 flex-1 flex-col", lead ? "justify-center gap-3 p-5 md:p-7" : "gap-2 p-3.5 sm:p-4")}>
+        {lead && <p className="text-xs font-semibold text-accent">{t.headline}</p>}
+        <Meta item={item} locale={locale} now={now} />
+        <H className={cn("text-balance font-semibold leading-snug", lead ? "font-display text-lg md:text-2xl md:leading-tight" : "line-clamp-4 text-[0.95rem] sm:text-base")}>
+          {/* toute la carte ouvre l'article chez son éditeur */}
+          <a href={item.url} target="_blank" rel="noopener" lang={title.lang} dir={title.lang === "ar" ? "rtl" : "ltr"} className="block after:absolute after:inset-0 focus-visible:outline-none">
+            {title.text}<span className="sr-only" lang={locale}> {t.newTab}</span>
+          </a>
+        </H>
+        {item.extrait && <p lang={item.langue} dir={item.langue === "ar" ? "rtl" : "ltr"} className={cn("text-sm leading-relaxed text-ink-2", lead ? "line-clamp-4 md:line-clamp-6" : "line-clamp-3 max-sm:hidden")}>{item.extrait}</p>}
+        <p aria-hidden className={cn("mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent", !lead && "max-sm:hidden")}>
+          {t.read.replace("{s}", pressSite(item))}<ArrowUpRight size={15} className="rtl:-scale-x-100" />
+        </p>
+      </div>
+    </article>
+  );
+}
+
+/** Actualités de la FTUSA et du CGA : un article à la une, puis des cartes par pages de six. */
+export function PressWall({ locale, items }: { locale: SiteLocale; items: PressItem[] }) {
+  const t = getPressDict(locale);
+  const [f, setF] = useState<PressFilter>("tout");
+  const [page, setPage] = useState(0);
+  const [now, setNow] = useState<Date | null>(null);   // « Nouveau » dépend du jour de lecture, pas de celui de la construction
+  useEffect(() => {
+    setNow(new Date());
+    const q = new URLSearchParams(window.location.search).get("source");
+    if ((PRESS_FILTERS as readonly string[]).includes(q ?? "")) setF(q as PressFilter);
+  }, []);
+  const choose = (x: PressFilter) => {
+    setF(x); setPage(0);
+    window.history.replaceState(null, "", `${window.location.pathname}${x === "tout" ? "" : `?source=${x}`}`);
+  };
+  const shown = filterPress(items, f), lead = headline(shown), rest = shown.filter((n) => n !== lead);
+  return (
+    <div>
+      <div role="group" aria-label={t.filter} className="mb-4 flex flex-wrap gap-2 no-print">
+        {PRESS_FILTERS.map((x) => (
+          <button key={x} type="button" aria-pressed={f === x} data-testid={`press-${x}`} onClick={() => choose(x)}
+            className={cn("inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors md:min-h-9",
+              f === x ? "border-accent bg-accent text-accent-ink" : "border-line bg-surface text-ink hover:border-accent")}>
+            {t.filters[x]}<span className={cn("tabular text-xs", f !== x && "text-ink-2")}>{filterPress(items, x).length}</span>
+          </button>
+        ))}
+      </div>
+      {!lead ? <p className="text-ink-2">{t.empty}</p> : (
+        <>
+          {page === 0 && <Article item={lead} locale={locale} now={now} lead />}
+          <div id="press-list" className="mt-4 grid scroll-mt-24 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+            {rest.slice(page * PAGE, (page + 1) * PAGE).map((n) => <Article key={n.source_id + n.cle} item={n} locale={locale} now={now} />)}
+          </div>
+          <Pager locale={locale} page={page} pages={Math.ceil(rest.length / PAGE)} onPage={setPage} anchor="press-list" />
+        </>
+      )}
+      <p className="mt-5 max-w-[90ch] text-xs leading-relaxed text-ink-2">{t.credit}</p>
+    </div>
+  );
+}

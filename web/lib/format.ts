@@ -59,6 +59,11 @@ export function fmtDate(iso: string | null | undefined, locale: SiteLocale): str
   return dateFormat(locale, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Africa/Tunis" }).format(d);
 }
 
+/** « 23 décembre 2026 ». */
+export function fmtDayLong(iso: string, locale: SiteLocale): string {
+  return dateFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Tunis" }).format(new Date(`${iso}T12:00:00Z`));
+}
+
 export function fmtMonth(iso: string | null | undefined, locale: SiteLocale): string | null {
   if (!iso) return null;
   const d = new Date(`${iso.slice(0, 7)}-15T12:00:00Z`);

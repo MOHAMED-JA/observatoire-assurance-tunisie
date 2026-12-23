@@ -130,6 +130,8 @@ Pages en français, arabe et anglais, sans nouvelle source ; textes dans `web/li
 - **Rubriques réunies** : le comparateur est un onglet du duel, le copilote est sur la page Assistant, le simulateur est un
   onglet des projections et « Mon tableau de bord » un onglet des tableaux de bord. Les anciennes adresses (`/comparateur/`,
   `/copilote/`, `/simulateur/`, `/mon-tableau/`) redirigent en gardant leurs paramètres (`components/moved.tsx`).
+- **Actualités du secteur** (`/actualites/`, `components/press-wall.tsx`) : nouvelles de la FTUSA et du CGA avec photo, extrait
+  et lien vers l'article, relevées deux fois par jour (`oat actualites`) ; la dernière est rappelée sur l'accueil.
 - **Pages longues** : une partie affichée à la fois (`components/page-tabs.tsx`). Si les onglets
   dépassent l’écran, « Tout voir » les déplie (`components/view-tabs.tsx`). L'adresse garde la partie ouverte
   (`?onglet=…`) ; une ancre ou le paramètre d'un ancien lien ouvre la bonne partie. Les parties masquées restent dans le HTML,

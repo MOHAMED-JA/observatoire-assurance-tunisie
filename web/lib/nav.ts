@@ -1,6 +1,6 @@
 import type { SiteLocale } from "./format";
 
-export const NAV = ["home", "video", "market", "companies", "analysis", "benchmark", "duel", "merger", "why", "motor", "life", "health", "dashboards", "agents", "regulation", "news", "calendar", "updates", "assistant", "builder", "sql", "fan", "report", "presentation", "control", "story", "city", "time", "graph", "learn", "vintage", "morocco", "stress", "goal", "dinar", "detective", "factcheck", "myfigures", "manager", "stock", "rates"] as const;
+export const NAV = ["home", "video", "market", "companies", "analysis", "benchmark", "duel", "merger", "why", "motor", "life", "health", "dashboards", "agents", "regulation", "press", "news", "calendar", "updates", "assistant", "builder", "sql", "fan", "report", "presentation", "control", "story", "city", "time", "graph", "learn", "vintage", "morocco", "stress", "goal", "dinar", "detective", "factcheck", "myfigures", "manager", "stock", "rates"] as const;
 /** Douze espaces : le menu n'affiche qu'eux, et chaque page montre les onglets de son espace. La première rubrique
  *  est la page d'entrée. Chaque rubrique figure dans un seul espace ou dans les outils avancés. */
 export const SPACES = [
@@ -14,7 +14,7 @@ export const SPACES = [
   { id: "stock", keys: ["stock", "rates"] },
   { id: "agents", keys: ["agents"] },
   { id: "regulation", keys: ["regulation"] },
-  { id: "news", keys: ["news", "calendar", "updates", "report", "video"] },
+  { id: "news", keys: ["press", "news", "calendar", "updates", "report", "video"] },
   { id: "assistant", keys: ["assistant", "factcheck"] },
   { id: "learn", keys: ["learn", "story", "dinar", "manager"] },
 ] as const satisfies readonly { id: string; keys: readonly (typeof NAV)[number][] }[];
@@ -34,7 +34,7 @@ export type MergedKey = "compare" | "copilot" | "simulator" | "pins";
 export type NavKey = (typeof NAV)[number] | MergedKey | "method" | "sources" | "legal" | "search" | "api" | "cite" | "proofs";
 export const PATHS: Record<NavKey, string> = {
   home: "", manager: "dirigeant/", myfigures: "mes-chiffres/", factcheck: "verifier/", detective: "detective/", dinar: "dinar/", goal: "rebours/", stress: "resistance/", market: "marche/", companies: "compagnies/", compare: "duel/?onglet=evolution", analysis: "analyse/", benchmark: "benchmark/", duel: "duel/", merger: "fusion/", why: "pourquoi/", city: "ville/", copilot: "assistant/", motor: "auto/", life: "vie/", health: "sante/", agents: "agents/", regulation: "reglementation/", stock: "bourse/", rates: "taux/",
-  news: "veille/", calendar: "calendrier/", updates: "nouveautes/", dashboards: "tableaux-de-bord/", pins: "tableaux-de-bord/?vue=epingles", assistant: "assistant/", builder: "graphiques/", sql: "sql/", simulator: "projections/?onglet=hypotheses", fan: "projections/", report: "rapport-mensuel/", video: "video-du-mois/", presentation: "presentation/", control: "salle-de-controle/", story: "recit/", time: "temps/", graph: "graphe/", learn: "apprendre/", vintage: "millesimes/", morocco: "maroc/", method: "methodologie/", sources: "sources/", legal: "mentions-legales/", search: "recherche/", api: "donnees-ouvertes/", cite: "citer/", proofs: "preuves/",
+  press: "actualites/", news: "veille/", calendar: "calendrier/", updates: "nouveautes/", dashboards: "tableaux-de-bord/", pins: "tableaux-de-bord/?vue=epingles", assistant: "assistant/", builder: "graphiques/", sql: "sql/", simulator: "projections/?onglet=hypotheses", fan: "projections/", report: "rapport-mensuel/", video: "video-du-mois/", presentation: "presentation/", control: "salle-de-controle/", story: "recit/", time: "temps/", graph: "graphe/", learn: "apprendre/", vintage: "millesimes/", morocco: "maroc/", method: "methodologie/", sources: "sources/", legal: "mentions-legales/", search: "recherche/", api: "donnees-ouvertes/", cite: "citer/", proofs: "preuves/",
 };
 
 /** Texte sans accents ni casse, pour une recherche tolérante (« astree » trouve « ASTRÉE »). */

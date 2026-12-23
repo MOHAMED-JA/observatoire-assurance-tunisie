@@ -738,6 +738,25 @@
   ]
  },
  {
+  "id": "cga_actualites",
+  "nom": "CGA : actualités",
+  "url": "https://www.cga.gov.tn/index.php?id=143&L=0",
+  "frequence": "quotidienne",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-23T19:13:58Z",
+  "dernier_succes": "2026-12-23T19:13:58Z",
+  "derniere_publication": "2026-12-08",
+  "message": null,
+  "historique": [
+   [
+    "2026-12-23T19:05:36Z",
+    "succes",
+    27
+   ]
+  ]
+ },
+ {
   "id": "cga_agents",
   "nom": "CGA : rapport annuel, distribution géographique des agents d'assurance",
   "url": "https://www.cga.gov.tn/index.php?id=96&L=0",
@@ -1763,6 +1782,25 @@
     "2026-12-17T21:49:26Z",
     "rien_de_neuf",
     0
+   ]
+  ]
+ },
+ {
+  "id": "ftusa_actualites",
+  "nom": "FTUSA : actualités",
+  "url": "https://www.ftusanet.org/actualites/",
+  "frequence": "quotidienne",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2026-12-23T19:05:36Z",
+  "dernier_succes": "2026-12-23T19:05:36Z",
+  "derniere_publication": "2026-12-23",
+  "message": null,
+  "historique": [
+   [
+    "2026-12-23T19:02:55Z",
+    "succes",
+    8
    ]
   ]
  },
