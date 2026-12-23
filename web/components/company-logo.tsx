@@ -16,7 +16,7 @@ export function CompanyLogo({ nom, cle, logo, size = "md", className }: {
   const box = { xs: "h-6 w-9 rounded p-0.5", sm: "h-8 w-12 rounded-md p-1", md: "h-11 w-16 rounded-lg p-1.5", lg: "h-16 w-24 rounded-xl p-2" }[size];
   if (logo) {
     return (
-      <span className={cn("inline-grid shrink-0 place-items-center bg-white ring-1 ring-black/5", box, className)}>
+      <span className={cn("inline-flex shrink-0 items-center justify-center bg-white ring-1 ring-black/5", box, className)}>
         {/* eslint-disable-next-line @next/next/no-img-element -- export statique, images non optimisées */}
         <img src={`${BASE}/${logo}`} alt={nom} loading="lazy" decoding="async" width={96} height={48}
           className="max-h-full max-w-full object-contain" />
