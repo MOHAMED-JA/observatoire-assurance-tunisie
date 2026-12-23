@@ -2916,86 +2916,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300609.pdf",
    "sha256": "55708986491049dc808c1081099759a4c6a0b0895fff6bd9e11966d9647c9b4b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261223221403/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300609.pdf",
+   "archive_le": "2026-12-23T22:14:03Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300608.pdf",
    "sha256": "7581940f11e3aaa494dfea5b7cf96bce14442892a27645147964fbb686fd08f3",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261223221450/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300608.pdf",
+   "archive_le": "2026-12-23T22:14:50Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300607.pdf",
    "sha256": "1d924256cdd0a19288f681f7feb5af5ffd86eb245db8b7469c6d618383e21fd8",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250514215043/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300607.pdf",
+   "archive_le": "2025-05-14T21:50:43Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Astree_EFI3006_2006.pdf",
    "sha256": "a46ab97ed08ae99be00e0b6cbb110d95af7c17bdb82a9b2285ccd501f330a17a",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251006112216/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Astree_EFI3006_2006.pdf",
+   "archive_le": "2025-10-06T11:22:16Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI3006_2005.pdf",
    "sha256": "13c40a70d3c749545ed3783609583986e0d0f5eca8eb954fa6c87f503c51bacd",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260517182250/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI3006_2005.pdf",
+   "archive_le": "2026-05-17T18:22:50Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Astree_EFI3006_2004.pdf",
    "sha256": "1702eb0f6231e906abc469952f37759f66d174f96990298a6f99b7773531606b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240216152048/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Astree_EFI3006_2004.pdf",
+   "archive_le": "2024-02-16T15:20:48Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI3006_2003.pdf",
    "sha256": "d9a6bdf089f27016b3610b6d8402137cec43d45d9609600cabeb95d7943ceb4c",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260208162005/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI3006_2003.pdf",
+   "archive_le": "2026-02-08T16:20:05Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assmag_efd311219.pdf",
    "sha256": null,
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_salim_efi300618.pdf",
    "sha256": "8f6616916ebdd276686876e7e17679ce4b2df6ed1e2a53479996235dbbfc2380",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261223221839/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_salim_efi300618.pdf",
+   "archive_le": "2026-12-23T22:18:39Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_salim_efi300617.pdf",
    "sha256": "435b73a802fe65774b59b248eb63926c05e0dad7ddf36f16f0f067c4b541a878",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261223221928/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_salim_efi300617.pdf",
+   "archive_le": "2026-12-23T22:19:28Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/salim_efi300616.pdf",
    "sha256": "d069ae66899eddce9a3c816b3b65bafb70ad2d8bb6552d63ed880b648eb81c42",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20160909063004/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/salim_efi300616.pdf",
+   "archive_le": "2016-09-09T06:30:04Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCES_SALIM_EFI300615.pdf",
    "sha256": "db24c44758f0da5fc1f0051b1c70788d443e164a7849b53e028504fe53c8d696",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261223222024/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCES_SALIM_EFI300615.pdf",
+   "archive_le": "2026-12-23T22:20:24Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCES_SALIM_EFI300614.pdf",
@@ -7920,9 +7920,9 @@
   }
  ],
  "resume": {
-  "archive": 172,
-  "existant": 191,
-  "echec": 53,
-  "en_attente": 715
+  "archive": 177,
+  "existant": 197,
+  "echec": 54,
+  "en_attente": 703
  }
 }
