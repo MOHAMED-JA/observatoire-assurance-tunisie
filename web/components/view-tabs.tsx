@@ -1,7 +1,7 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import type { SiteLocale } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { segmentClass, useSlidingPill } from "./ui/sliding";
@@ -15,6 +15,11 @@ export function ViewTabs<T extends string>({ id, label, value, options, onChange
   options: { value: T; label: string; icon?: LucideIcon }[]; onChange: (v: T) => void;
 }) {
   const { track, pill, ready } = useSlidingPill(value);
+  // sur téléphone, l'onglet ouvert (par un lien, par exemple) est ramené dans la partie visible de la rangée
+  useEffect(() => {
+    const row = track.current?.parentElement, a = document.getElementById(`${id}-tab-${value}`);
+    if (row && a && row.scrollWidth > row.clientWidth) row.scrollLeft += a.getBoundingClientRect().left + a.offsetWidth / 2 - (row.getBoundingClientRect().left + row.clientWidth / 2);
+  }, [id, value, track]);
   const go = (v: T) => {
     onChange(v);
     document.getElementById(`${id}-tab-${v}`)?.focus();

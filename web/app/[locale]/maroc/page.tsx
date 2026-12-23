@@ -138,7 +138,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
     <>
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
       <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "structure", label: sp.structure! }, { id: "finances", label: sp.finances! }, { id: "maroc", label: sp.maroc! },
-        ...(dz ? [{ id: "sinistres", label: sp.sinistres! }, { id: "algerie", label: sp.algerie! }] : []), ...(dz && soc ? [{ id: "algsoc", label: sp.algsoc! }] : []), { id: "methode", label: sp.methode! }]}>
+        ...(dz ? [{ id: "sinistres", label: sp.sinistres! }, { id: "algerie", label: sp.algerie! }, ...(dz.structure || dz.branches ? [{ id: "algbr", label: sp.algbr! }] : []), { id: "algtab", label: sp.algtab! }] : []), ...(dz && soc ? [{ id: "algsoc", label: sp.algsoc! }] : []), { id: "methode", label: sp.methode! }]}>
       <PageTab id="essentiel">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-testid="maroc-kpis">
         {three(fill(t.kpiPen, { y }), c.kpi.penTn, c.kpi.penMa, dk?.pen, "maroc-kpi-pen", 2)}
@@ -377,13 +377,13 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
           {(() => {
             const last = dz.rows.at(-1)!;
             const tile = (label: string, value: string, unit: string, testId: string, raw: number | null) => (
-              <div className="rounded-2xl border border-line bg-surface p-5 shadow-panel" data-testid={testId}>
+              <div className="rounded-2xl border border-line bg-surface p-4 shadow-panel sm:p-5" data-testid={testId}>
                 <p className="text-sm text-ink-2">{label}</p>
                 <p className="mt-3 tabular font-display text-[1.6rem] leading-none" data-value={raw ?? "na"}>{value}{raw !== null && <span className="ms-1 text-sm text-ink-2">{unit}</span>}</p>
               </div>
             );
             return (
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
                 {tile(fill(t.dz.kpiTotal, { y: last.annee }), pct(last.totalMds), t.dz.mds, "algerie-kpi-total", last.totalMds)}
                 {dz.penetration.last && tile(fill(t.dz.kpiPen, { y: dz.penetration.last.annee }), pct(dz.penetration.last.valeur, 2), "%", "algerie-kpi-pen", dz.penetration.last.valeur)}
                 {tile(fill(t.dz.kpiGrowth, { from: dz.growth.from, to: dz.growth.to }), pct(dz.growth.dz), "%", "algerie-kpi-croissance", dz.growth.dz)}
@@ -422,6 +422,13 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                 <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(dz.rows.at(-1)!.url, dz.rows.at(-1)!.page)} page={dz.rows.at(-1)!.page} />
               </Card>
             )}
+          </div>
+        </section>
+      )}
+      </PageTab>
+      {dz && (dz.structure || dz.branches) && (
+        <PageTab id="algbr">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
             {dz.structure && (() => {
               const st = dz.structure;
               const title = fill(t.dz.structTitle, { y: st.annee });
@@ -460,7 +467,12 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
               );
             })()}
 
-            <Card className="lg:col-span-2" data-testid="algerie-tableau">
+          </div>
+        </PageTab>
+      )}
+      {dz && (
+        <PageTab id="algtab">
+            <Card data-testid="algerie-tableau">
               <CardHeader><div><CardTitle>{t.dz.tableTitle}</CardTitle><CardDescription>{t.dz.tableSub}</CardDescription></div></CardHeader>
               <div className="relative overflow-x-auto">
                 <table className="w-full text-sm">
@@ -494,10 +506,8 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
               <p className="mt-3 text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.note}</p>
               <p className="mt-2 text-xs leading-relaxed text-ink-2" data-testid="algerie-anciennes">{t.dz.oldNotes}</p>
             </Card>
-          </div>
-        </section>
+        </PageTab>
       )}
-      </PageTab>
       {dz && (
         <PageTab id="algsoc">
             {soc && (

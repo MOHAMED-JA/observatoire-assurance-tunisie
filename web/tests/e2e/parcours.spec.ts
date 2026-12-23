@@ -2132,6 +2132,7 @@ test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, source
       for (const l of await ons.all()) await expect(l).toHaveAttribute("href", /^https:\/\/www\.ons\.dz\/.*#page=\d+$/);
     }
     await expect(page.getByTestId("algerie-tableau").locator("tbody tr")).toHaveCount(dz.annees.length);
+    await show(page.getByTestId("algerie-tableau"));
     await expect(page.getByTestId(`algerie-${r.annee}`).getByRole("link")).toHaveAttribute("href", `${r.url}#page=${r.page}`);
     await expect(page.getByTestId(`algerie-${r.annee}`)).toContainText(new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(mds));
     const fmt1 = (v: number) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v);
@@ -2143,6 +2144,7 @@ test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, source
     type Sin = { annee: number; sinistres_regles?: { total: number }; sinistres_source?: { url: string; page: number } };
     const sin = (dz.annees as Sin[]).filter((x) => x.sinistres_regles);
     if ((dz.annees as { branches?: object }[]).some((x) => x.branches)) {
+      await show(page.getByTestId("algerie-structure"));
       await expect(page.getByTestId("algerie-structure")).toBeVisible();
       await expect(page.getByTestId("algerie-branches")).toBeVisible();
     }
@@ -3025,6 +3027,14 @@ test("page en onglets : adresse, rechargement, bouton Précédent, ancre, ancien
   await page.goto("fr/apprendre/#terme-sp");
   await expect(page.getByTestId("ap-term-sp")).toBeVisible();
   await expect(page.getByTestId("ap-term-sp")).toBeInViewport();
+});
+
+test("page en onglets : un lien vers un onglet éloigné le montre dans la rangée, FR et AR", async ({ page }) => {
+  for (const l of ["fr", "ar"]) {
+    await page.goto(`${l}/maroc/?onglet=algtab`);
+    await expect(page.getByTestId("algerie-tableau")).toBeVisible();
+    await expect(page.locator("#partie-tab-algtab")).toBeInViewport({ ratio: 0.9 });
+  }
 });
 
 test("pages d'un même espace : onglets en haut de page, page courante indiquée", async ({ page }) => {
