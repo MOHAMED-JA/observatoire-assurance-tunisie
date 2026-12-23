@@ -41,6 +41,10 @@ describe("détecteur de faux chiffres", () => {
     expect(c.map((x) => [x.company, x.metric])).toEqual([[5, "ef:CA"], [5, "ef:RN"], [11, "ef:CA"]]);
     expect(c.map((x) => t.slice(x.start, x.end))).toEqual(["483 MDT", "39,9 MDT", "282 millions de dinars"]);
   });
+  it("« de la compagnie STAR » ne cache pas l'indicateur", () => {
+    expect(brief("En 2025, le ratio combiné de la compagnie STAR est de 55 %.")).toEqual(["differs:r:combine"]);
+    expect(brief(`En 2025, les primes de la compagnie STAR sont de ${star.toFixed(0)} MDT.`)).toEqual(["match:ef:CA"]);
+  });
   it("rang, évolution, part de marché et arabe", () => {
     expect(brief("STAR est le n° 1 du marché.")).toEqual(["match:share"]);
     expect(brief("GAT est le n° 1 du marché.")).toEqual(["differs:share"]);

@@ -80,7 +80,7 @@ export function editDistance(a: string, b: string, max: number): number {
 }
 
 /** Mots courants bien écrits : jamais pris pour une faute de frappe (« combien » n'est pas « combiné », « argent » n'est pas « agent »). */
-const COMMON = new Set(("combien argent agence urgent nouvelles nouvelle premier premiere derniere dernieres prime primes comment compte comptes contre centre entre encore ensemble argents gens gentil parler parle parti partie parties prix pris "
+const COMMON = new Set(("combien combine argent agence urgent nouvelles nouvelle premier premiere derniere dernieres prime primes comment compte comptes contre centre entre encore ensemble argents gens gentil parler parle parti partie parties prix pris "
   + "marque marques marcher marchent accord annee annees assuree assures assurees assurer service services produits produit situation question questions raison raisons grande grandes petite petites probleme problemes directeur "
   + "company companies count country common could would should people price prices market matter better between money moment month months").split(" "));
 
@@ -245,13 +245,15 @@ export interface Parsed {
   w: Record<keyof typeof WORDS, boolean>; free: string[];
 }
 
-function findMetric(tokens: string[], used: boolean[], en: boolean): MetricDef | undefined {
+function findMetric(tokens: string[], used: boolean[], en: boolean, named: boolean): MetricDef | undefined {
   let best: { m: MetricDef; hit: Hit; n: number } | undefined;
   for (const m of METRICS) {
     for (const p of en ? [...(METRICS_EN[m.id] ?? []), ...m.phrases] : m.phrases) {
       const pt = toks(p);
       const hit = findPhrase(tokens, used, pt, pt.length > 1 || pt[0]!.length >= 5);
       if (!hit) continue;
+      // « les primes de la compagnie STAR » ne demande pas la liste des compagnies : aucun mot utile entre les mots trouvés
+      if (/^(list|count)$/.test(m.kind) && (named || tokens.slice(hit.at[0], hit.at.at(-1)).some((t, k) => !hit.at.includes(hit.at[0]! + k) && !STOPWORDS.has(t) && !STOP_IN_PHRASE.has(t)))) continue;
       const n = hit.at.length;
       if (!best || n > best.n || (n === best.n && hit.score > best.hit.score)) best = { m, hit, n };
     }
@@ -285,7 +287,7 @@ export function parse(question: string, kb: Kb, now: number, en = false): Parsed
     }
     if (gouv) break;
   }
-  const metric = findMetric(tokens, used, en);
+  const metric = findMetric(tokens, used, en, companies.length > 0);
   let branch: Parsed["branch"];
   for (const b of BRANCHES) {
     const hitP = (en ? [...(BRANCHES_EN[b.id] ?? []), ...b.phrases] : b.phrases).map((p) => findPhrase(tokens, used, toks(p), toks(p).length > 1 || toks(p)[0]!.length >= 6)).find(Boolean);
