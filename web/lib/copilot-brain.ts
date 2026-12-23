@@ -508,7 +508,7 @@ export async function think(text: string, o: BrainOptions): Promise<Thought | nu
     const y = p.years[0] ?? years.find((yy) => cs.every((c) => T.read(c.id, mt, yy)));
     const vs = y !== undefined ? cs.map((c) => ({ c, r: T.read(c.id, mt, y) })) : [];
     if (y !== undefined && vs.length && vs.every((x) => x.r)) {
-      const s = { list: vs.map((x) => `${x.c.nom} : ${T.show(mt, x.r!.v)}`), sources: T.uniq(vs.map((x) => T.src(x.r!.url, y, /ftusa|cga/.test(x.r!.url) ? undefined : x.c.nom))), ctx: ctx(mt.id, [y]), page: `comparateur/?societes=${cs.map((c) => c.id).join(",")}` };
+      const s = { list: vs.map((x) => `${x.c.nom} : ${T.show(mt, x.r!.v)}`), sources: T.uniq(vs.map((x) => T.src(x.r!.url, y, /ftusa|cga/.test(x.r!.url) ? undefined : x.c.nom))), ctx: ctx(mt.id, [y]), page: `duel/?onglet=evolution&societes=${cs.map((c) => c.id).join(",")}` };
       const names = [cs.slice(0, -1).map((c) => c.nom).join(L(", ", "، ", ", ")), cs.at(-1)!.nom].filter(Boolean).join(L(" et ", " و", " and "));
       if (plus && mt.kind !== "ratio") {
         const t = sum(vs.map((x) => x.r!.v));

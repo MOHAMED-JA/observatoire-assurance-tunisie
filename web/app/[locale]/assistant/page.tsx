@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getSpacesDict } from "@/lib/i18n-spaces";
+import { CopilotSection } from "@/components/copilot-section";
 import { sectionMeta } from "@/lib/seo";
 import { AssistantChat } from "@/components/assistant-chat";
 import { PageTitle } from "@/components/page-title";
@@ -17,6 +19,7 @@ export default async function AssistantPage({ params }: { params: Promise<{ loca
     <>
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
       <AssistantChat locale={locale} />
+      <CopilotSection locale={locale} title={getSpacesDict(locale).tabs.exemplesVoix!} />
     </>
   );
 }

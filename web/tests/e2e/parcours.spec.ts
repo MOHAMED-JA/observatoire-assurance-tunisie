@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test as base, type Page } from "@playwright/test";
+import { expect, test as base, type Locator, type Page } from "@playwright/test";
 import { delayRows, PROVISIONS } from "../../lib/code-provisions";
-import { NAV, NAV_ABOUT, PATHS } from "../../lib/nav";
+import { NAV, NAV_ABOUT, NAV_TOOLS, PATHS, SPACES } from "../../lib/nav";
 import { load } from "./data";
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
@@ -66,6 +66,12 @@ async function axe(page: Page) {
   const r = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0]).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   const serious = r.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+}
+
+/** Ouvre l'onglet de la page qui contient l'élément : une seule partie d'une page longue est affichée à la fois. */
+async function show(target: Locator) {
+  const id = await target.first().evaluate((e) => (e.closest("[data-page-tab]") as HTMLElement | null)?.dataset.pageTab);
+  if (id) await target.page().locator(`#partie-tab-${id}`).click();
 }
 
 test("accueil en français : indicateurs clés sourcés et fraîcheur", async ({ page }) => {
@@ -218,12 +224,14 @@ test("fiche société : valeurs CMF traçables jusqu'au PDF", async ({ page }) =
   await page.goto(`/fr/compagnies/${star.id}/`);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(star.nom);
   const pt = activity.societes[String(star.id)]!.indicateurs["primes_emises.total"]!.find(([p]) => p === "2026-T3-cumul")!;
+  await page.locator("#partie-tab-activite").click();
   const row = page.getByRole("row", { name: new RegExp(`Cumul T3 2026 Total ${nf(Number(pt[1]) / 1000, 3).replace(/\s/g, "\\s")}`) });
   await expect(row).toBeVisible();
   await expect(row.getByRole("link")).toHaveAttribute("href", /cmf\.tn\/.*\.pdf$/);
   await page.getByTestId("indicator-select").selectOption("sinistres_regles");
   await expect(page.getByRole("heading", { name: /Sinistres réglés — par trimestre/ })).toBeVisible();
   const reports = news.filter((n) => n.company_id === star.id && n.source_id === "cmf_rapports");
+  await show(page.getByTestId("company-reports"));
   await expect(page.getByTestId("company-reports").getByRole("listitem")).toHaveCount(reports.length);
   await expect(page.getByTestId("listed-source")).toContainText("CMF");
   await axe(page);
@@ -233,11 +241,12 @@ test("société sans indicateurs trimestriels : message explicite", async ({ pag
   const ids = new Set(Object.keys(activity.societes).map(Number));
   const other = companies.find((c) => !ids.has(c.id))!;
   await page.goto(`/fr/compagnies/${other.id}/`);
+  await show(page.getByTestId("no-quarterly"));
   await expect(page.getByTestId("no-quarterly")).toBeVisible();
 });
 
 test("comparateur : toutes les sociétés, jusqu'à 8", async ({ page }) => {
-  await page.goto("/fr/comparateur/");
+  await page.goto("/fr/duel/?onglet=evolution");
   const all = page.getByRole("checkbox");
   await expect(all).toHaveCount(companies.length);
   const checked = page.getByRole("checkbox", { checked: true });
@@ -265,7 +274,7 @@ test("comparateur : toutes les sociétés, jusqu'à 8", async ({ page }) => {
 });
 
 test("export CSV et XLSX d'un tableau", async ({ page }) => {
-  await page.goto("/fr/compagnies/");
+  await page.goto("/fr/compagnies/?onglet=tableau");
   const [csv] = await Promise.all([page.waitForEvent("download"), page.getByTestId("export-csv").first().click()]);
   expect(csv.suggestedFilename()).toBe("compagnies.csv");
   const text = await (await csv.createReadStream()).toArray().then((c) => Buffer.concat(c).toString("utf-8"));
@@ -280,10 +289,13 @@ test("bourse : fiches lues sur le site de la Bourse, pas de cours non vérifiés
   await expect(page.getByTestId("stock-quotes")).toContainText("ne sont pas repris");
   await expect(page.getByTestId("stock-sheet")).toHaveCount(analyse.bourse.length);
   const first = analyse.bourse.find((b) => b.isin);
+  if (first) await show(page.getByText(first.isin!));
   if (first) await expect(page.getByText(first.isin!)).toBeVisible();
   const listed = companies.filter((c) => c.cotee);
+  await show(page.getByTestId("stock-listed"));
   await expect(page.getByTestId("stock-listed").getByRole("listitem")).toHaveCount(listed.length);
   // chiffres clés et ratios : les colonnes des années tombent au même endroit
+  await show(page.getByTestId("stock-sheet"));
   const edges = await page.getByTestId("stock-sheet").first().locator("table").evaluateAll((ts) =>
     ts.slice(0, 2).map((t) => [...t.querySelectorAll("thead th")].map((th) => Math.round(th.getBoundingClientRect().right))));
   expect(edges[1]).toEqual(edges[0]);
@@ -317,6 +329,8 @@ test("analyse financière : ratios d'une société, document source et agrégats
   // aperçu des liens partagés (LinkedIn) : image et adresse absolues
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/.+\/og\/analysis-fr\.jpg$/);
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", /\/fr\/analyse\/$/);
+  await axe(page);
+  await show(page.getByTestId("analysis-market"));
   await expect(page.getByTestId("analysis-market")).toBeVisible();
   await expect(page.getByTestId("analysis-history-title")).toContainText("Rentabilité des capitaux propres");
   await axe(page);
@@ -378,7 +392,7 @@ test("analyse : tableau de pilotage, arbre DuPont, face au secteur et écarts d'
 });
 
 test("analyse : tableau de bord sectoriel (tri, ouverture d'une société) et nuages de points", async ({ page }) => {
-  await page.goto("/fr/analyse/");
+  await page.goto("/fr/analyse/?onglet=marche");
   if (!analyse.societes.some((s) => s.exercices.length)) return;
   const year = Number(await page.locator("#an-rank-year").inputValue());
   const mtabs = page.getByRole("tablist", { name: "Vues du marché" });
@@ -407,6 +421,7 @@ test("analyse : tableau de bord sectoriel (tri, ouverture d'une société) et nu
     setTimeout(() => ok(window.scrollY === y), 400);
   }));
 
+  await show(page.getByTestId("analysis-market"));
   await mtabs.scrollIntoViewIfNeeded();
   await mtabs.getByRole("tab", { name: "Solvabilité et couverture" }).click();
   const pts = analyse.societes.filter((s) => known.has(s.company_id)).filter((s) => {
@@ -449,7 +464,7 @@ test("analyse : résultats vie et non vie publiés, avec la page du PDF (FR et A
 test("téléphone : aucune page ne déborde en largeur, même avec un texte agrandi", async ({ page }) => {
   // régression du 07/12/2026 : liste « Ratio » plus large que l'écran, en-tête trop large avec un texte agrandi
   await page.setViewportSize({ width: 412, height: 915 });
-  const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "agents/", "reglementation/", "bourse/", "taux/", "veille/"];
+  const paths = ["", "marche/", "compagnies/", "duel/", "analyse/", "agents/", "reglementation/", "bourse/", "taux/", "veille/"];
   for (const lang of ["fr", "ar"]) {
     for (const p of paths) {
       await page.goto(`/${lang}/${p}`);
@@ -472,7 +487,7 @@ test("téléphone : aucune page ne déborde en largeur, même avec un texte agra
 });
 
 test("compagnies : le réassureur est expliqué au lieu d'un tiret", async ({ page }) => {
-  await page.goto("/fr/compagnies/");
+  await page.goto("/fr/compagnies/?onglet=tableau");
   const re = companies.find((c) => c.type === "reassurance");
   if (!re) return;
   await expect(page.getByTestId("reinsurance-note").first()).toContainText("réassureur");
@@ -481,7 +496,7 @@ test("compagnies : le réassureur est expliqué au lieu d'un tiret", async ({ pa
 
 test("toutes les pages répondent sans erreur, dans les deux langues", async ({ page }) => {
   const errors = collectErrors(page);
-  const paths = ["", "marche/", "compagnies/", "comparateur/", "analyse/", "agents/", "reglementation/", "bourse/", "taux/", "veille/", "methodologie/", "sources/", "mentions-legales/"];
+  const paths = ["", "marche/", "compagnies/", "duel/", "analyse/", "agents/", "reglementation/", "bourse/", "taux/", "veille/", "methodologie/", "sources/", "mentions-legales/"];
   for (const lang of ["fr", "ar"]) {
     for (const p of paths) {
       const res = await page.goto(`/${lang}/${p}`);
@@ -567,32 +582,31 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   await page.getByTestId("nav-more").click();
   const menu = page.getByTestId("mega-menu");
   await expect(menu).toBeVisible();
-  for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre"])
-    await expect(menu.getByRole("heading", { name: g })).toBeVisible();
-  // chaque rubrique sauf l'accueil, une seule fois, avec sa description
-  await expect(menu.getByRole("link")).toHaveCount(44);
-  await expect(menu.getByRole("link", { name: /Agents/ })).toContainText("Agents par gouvernorat, courtiers, experts");
+  // douze espaces (l'accueil est dans la barre), avec leurs pages, puis les outils avancés
+  const spaces = SPACES.filter((x) => x.id !== "home");
+  await expect(menu.getByRole("heading")).toHaveCount(spaces.length + 1);
+  for (const g of ["Marché", "Comparer", "Prévoir", "Réglementation", "Assistant"]) await expect(menu.getByRole("heading", { name: g, exact: true })).toBeVisible();
+  for (const k of [...spaces.flatMap((x) => [...x.keys]), ...NAV_TOOLS]) await expect(menu.locator(`a[href="/fr/${PATHS[k]}"]`).first()).toBeVisible();
   await axe(page);
   await page.keyboard.press("Escape");
   await expect(menu).toHaveCount(0);
   await expect(page.getByTestId("nav-more")).toBeFocused();
   await page.getByTestId("nav-more").click();
-  await menu.getByRole("link", { name: /Tunisie, Maroc et Algérie/ }).click();
+  await menu.getByRole("link", { name: "Tunisie, Maroc, Algérie" }).click();
   await expect(page).toHaveURL(/\/fr\/maroc\/$/);
   await expect(page.getByTestId("mega-menu")).toHaveCount(0);
-  await expect(page.getByTestId("nav-more")).toHaveClass(/text-accent/);
+  await expect(page.locator("header").getByRole("link", { name: "Marché" })).toHaveClass(/text-accent/);
   await page.goto("/ar/");
   await page.getByTestId("nav-more").click();
-  await expect(page.getByTestId("mega-menu").getByRole("heading", { name: "السوق والشركات" })).toBeVisible();
+  await expect(page.getByTestId("mega-menu").getByRole("heading", { name: "السوق", exact: true })).toBeVisible();
   await axe(page);
 });
 
 test("pied de page : rubriques regroupées par thème et pages sur les données", async ({ page }) => {
   await page.goto("/fr/");
   const footer = page.locator("footer");
-  for (const g of ["Marché et sociétés", "Suivi et veille", "Outils", "Comprendre", "À propos des données"])
-    await expect(footer.getByRole("navigation", { name: g })).toBeAttached();
-  await expect(footer.getByRole("link")).toHaveCount(44 + 7 + 1);   // rubriques, pages « à propos », LinkedIn de l'auteur
+  await expect(footer.getByRole("navigation")).toHaveCount(3);   // espaces, outils avancés, à propos des données
+  for (const k of [...SPACES.filter((x) => x.id !== "home").map((x) => x.keys[0]), ...NAV_TOOLS, ...NAV_ABOUT]) await expect(footer.locator(`a[href="/fr/${PATHS[k]}"]`)).toHaveCount(1);
   await expect(footer.getByRole("link", { name: "Mentions légales" })).toHaveAttribute("href", "/fr/mentions-legales/");
 });
 
@@ -680,25 +694,27 @@ test("veille : rapports annuels du secteur (CGA, FTUSA) ; documents des sociét�
   await page.goto("/fr/veille/");
   const count = page.getByTestId("news-count");
   const list = page.getByTestId("news-list").getByRole("listitem");
-  await expect(list).toHaveCount(sector.length);
+  // dix par page
+  await expect(list).toHaveCount(Math.min(10, sector.length));
+  await expect(count).toContainText(String(sector.length));
   // seulement la CGA et la FTUSA comme sources
   await expect(page.getByRole("radio", { name: /CMF|Site de la société/ })).toHaveCount(0);
   const cga = news.filter((n) => n.source_id === "cga_rapports").length;
   await page.getByRole("radio", { name: /CGA/ }).click();
-  await expect(list).toHaveCount(cga);
+  await expect(list).toHaveCount(Math.min(10, cga));
   await expect(count).toContainText(String(cga));
   await expect(page).toHaveURL(/source=CGA/);
   await page.getByTestId("news-search").fill("zzzz introuvable");
   await expect(page.getByTestId("news-empty")).toBeVisible();
   await page.getByTestId("news-reset").click();
-  await expect(list).toHaveCount(sector.length);
+  await expect(list).toHaveCount(Math.min(10, sector.length));
   await axe(page);
 
   // onglet « États financiers » > « Rapports annuels des sociétés » : CMF et sites des sociétés, filtrables
   await page.getByRole("tab", { name: "États financiers" }).click();
   await expect(page).toHaveURL(/\/veille\/#etats-financiers$/); // les filtres du premier onglet ne suivent pas
   await page.getByRole("tab", { name: "Rapports annuels des sociétés" }).click();
-  await expect(list).toHaveCount(ofCompanies.length);
+  await expect(list).toHaveCount(Math.min(10, ofCompanies.length));
   await expect(page.getByRole("radio", { name: /CGA|FTUSA/ })).toHaveCount(0);
   const starReports = ofCompanies.filter((n) => n.company_id === star.id && /\b2024\b/.test(n.titre));
   await page.getByRole("combobox", { name: "Exercice" }).selectOption("2024");
@@ -725,6 +741,7 @@ test("intermédiaires : agents, courtiers, producteurs vie et experts du rapport
   const inter = load<{ intermediaires: { annees: Y[] } }>("agents.json").intermediaires.annees;
   const last = inter.at(-1)!;
   await page.goto("/fr/agents/");
+  await show(page.getByTestId("intermediaries"));
   const sec = page.getByTestId("intermediaries");
   await expect(sec).toContainText("ne publie pas de liste nominative des courtiers");
   const t = String(last.total);
@@ -796,9 +813,13 @@ test("réglementation : liste filtrable, codes et codes manquants", async ({ pag
   // les codes sont présentés à part, en tête de page
   const codes = reg.documents.filter((d) => d.type === "code");
   await expect(page.getByTestId("reg-list").locator("li")).toHaveCount(reg.documents.length - codes.length);
+  await expect(page.getByTestId("reg-list").locator("li:visible")).toHaveCount(10); // le reste sur les pages suivantes
+  await page.getByRole("tab", { name: /^Codes/ }).click();
   if (reg.codes_manquants.length) await expect(page.getByTestId("reg-missing")).toContainText(reg.codes_manquants[0]!.fr);
   if (codes.length) await expect(page.getByTestId("reg-codes").getByRole("link")).toHaveCount(codes.length);
   // filtre par type : seules les circulaires restent, et l'adresse garde le filtre
+  await axe(page);
+  await page.getByRole("tab", { name: /^Textes/ }).click();
   const circ = reg.documents.filter((d) => d.type === "circulaire").length;
   if (circ) {
     // le filtre n'agit qu'une fois la page interactive : on réessaie jusque-là
@@ -1262,6 +1283,7 @@ test("preuves : empreintes SHA-256 identiques aux fichiers servis, liste des doc
   expect(createHash("sha256").update(body).digest("hex")).toBe(f.sha256);
   await expect(page.getByTestId("manifest-table")).toContainText(f.sha256);
   await expect(page.getByTestId("proofs-summary")).toContainText(/sur \d+/);
+  await show(page.getByTestId("proofs-search"));
   await page.getByTestId("proofs-search").fill("ftusanet");
   await expect(page.getByTestId("proofs-table").locator("tbody tr").first()).toContainText("ftusanet");
   await axe(page);
@@ -1272,6 +1294,7 @@ test("liens de partage : société, exercice et branche gardés dans l'adresse e
   const errors = collectErrors(page);
   await page.goto("/fr/marche/");
   const scope = page.getByTestId("branches-scope");
+  await show(scope);
   await scope.scrollIntoViewIfNeeded();
   const cle = await scope.locator("option").nth(1).getAttribute("value");
   await scope.selectOption(cle!);
@@ -1491,7 +1514,7 @@ test("SQL dans le navigateur : moteur DuckDB servi par le site, requête et expo
 
 test("simulateur : hypothèses réglables, formules publiées, mention non officielle, lien partageable", async ({ page }) => {
   const errors = collectErrors(page);
-  await page.goto("/fr/simulateur/");
+  await page.goto("/fr/projections/?onglet=hypotheses");
   await expect(page.getByTestId("sim-warning")).toContainText("non officielle");
   await expect(page.getByTestId("sim-formulas").locator("li")).toHaveCount(5);
   const before = await page.getByTestId("sim-kpis").textContent();
@@ -1611,6 +1634,7 @@ test("marché : séries longues et course des parts de marché", async ({ page }
   const errors = collectErrors(page);
   await page.goto("/fr/marche/");
   const race = page.getByTestId("race");
+  await show(race);
   await race.scrollIntoViewIfNeeded();
   await expect(race).toBeVisible();
   const year = page.getByTestId("race-year");
@@ -1629,6 +1653,7 @@ test("marché : chiffre d'affaires par branche, secteur puis société, avec par
   const last = br.annees.at(-1)!;
   await page.goto("/fr/marche/");
   const section = page.getByTestId("branches");
+  await show(section);
   await section.scrollIntoViewIfNeeded();
   const table = section.getByTestId("branches-table");
   const auto = Number(last.total.auto);
@@ -1656,6 +1681,7 @@ test("marché : profils des compagnies, règles publiées, lien partageable de l
   const vieOnly = last.societes.find((s) => Number(s.valeurs.total_directes) > 0 && s.valeurs.vie === s.valeurs.total_directes);
   await page.goto("/fr/marche/");
   const section = page.getByTestId("company-profiles");
+  await show(section);
   await section.scrollIntoViewIfNeeded();
   await expect(section.getByTestId("profiles-rules").locator("li")).toHaveCount(6);
   if (vieOnly) await expect(section.getByTestId("profiles-table")).toContainText("Spécialiste vie");
@@ -1693,6 +1719,7 @@ test("fiche société : chiffre d'affaires par branche (FTUSA)", async ({ page }
   const soc = last.societes.find((s) => s.company_id !== null)!;
   await page.goto(`/fr/compagnies/${soc.company_id}/`);
   const section = page.getByTestId("branches");
+  await show(section);
   await section.scrollIntoViewIfNeeded();
   await expect(section.getByTestId("branches-scope")).toHaveCount(0);
   await expect(section.getByTestId("branches-table")).toContainText(nf(Number(soc.valeurs.total_directes), 0));
@@ -1799,7 +1826,7 @@ test("salle de contrôle : indicateurs qui défilent, alertes, bandeau, plein é
 test("projections en éventail : séries, horizon, scénarios estimés, vérification sur le passé, arabe", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/projections/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projections en éventail");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projections et scénarios");
   const fan = page.getByTestId("fan-explorer");
   for (const b of ["fan-band-95", "fan-band-80", "fan-band-50", "fan-median"]) await expect(page.getByTestId(b)).toBeAttached();
   // toujours étiqueté « estimation », jamais présenté comme publié
@@ -1828,7 +1855,7 @@ test("projections en éventail : séries, horizon, scénarios estimés, vérific
   await expect(fan.getByRole("columnheader", { name: "Estimation Médiane" })).toBeVisible();
   await axe(page);
   await page.goto("/ar/projections/?s=auto&h=3");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("إسقاطات على شكل مروحة");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("إسقاطات وسيناريوهات");
   await expect(page.getByTestId("fan-s-auto")).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByTestId("fan-h-label")).toContainText("3 سنة");
   await axe(page);
@@ -2003,6 +2030,7 @@ test("Benchmark en contraste élevé : la société garde sa couleur, la référ
     expect([c.ink, c.ink2]).not.toContain(c.brand);
     // le graphique n'est dessiné qu'une fois visible
     const section = page.locator("[data-testid^=bm-section-]").first();
+    await show(section);
     await section.getByText(/^Évolution —/).scrollIntoViewIfNeeded();
     await expect(section.locator("[role=img] svg pattern").first()).toBeAttached();
   }
@@ -2063,7 +2091,7 @@ test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, source
   }
   const last = Object.keys(maroc.series.penetration.valeurs).sort().at(-1)!;
   await expect(page.getByTestId("maroc-kpi-pen").locator("dd").nth(1)).toHaveAttribute("data-value", String(maroc.series.penetration.valeurs[last]));
-  for (const id of ["penetration", "vie", "primes", "takaful", "structure", "concentration"]) await expect(page.getByTestId(`maroc-${id}`)).toBeVisible();
+  for (const id of ["penetration", "vie", "primes", "takaful", "structure", "concentration"]) { await show(page.getByTestId(`maroc-${id}`)); await expect(page.getByTestId(`maroc-${id}`)).toBeVisible(); }
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tunisie, Maroc et Algérie");
   await expect(page.getByTestId("maroc-kpi-pen").locator("dt")).toHaveText(["Tunisie", "Maroc", "Algérie"]);
   const [cy, conc] = Object.entries(maroc.concentration).at(-1)!;
@@ -2071,7 +2099,7 @@ test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, source
   await expect(page.getByTestId("maroc-hhi-ma")).toHaveText(new Intl.NumberFormat("fr-FR").format(conc.hhi));
   await expect(page.getByTestId("maroc-micro-tn")).toContainText("non disponible");
   await expect(page.getByTestId("maroc-docs").locator("li")).toHaveCount(maroc.documents.length);
-  await expect(page.getByTestId("maroc-penetration").getByRole("link", { name: /ACAPS/ })).toHaveAttribute("href", /acaps\.ma/);
+  await expect(page.getByTestId("maroc-penetration").getByRole("link", { name: /ACAPS/, includeHidden: true })).toHaveAttribute("href", /acaps\.ma/);
   // Comparabilité affichée sous chaque graphique (niveau + ce qui diffère), en plus de la définition et des sources.
   await expect(page.getByTestId("cmp-penetration")).toHaveAttribute("data-level", "same");
   await expect(page.getByTestId("cmp-penetration")).toContainText("Comparabilité : Comparable");
@@ -2081,7 +2109,7 @@ test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, source
     await expect(page.getByTestId("cmp-sinistres")).toContainText("Ordre de grandeur seulement");
   }
   if (maroc.series.roe) {
-    for (const id of ["roe", "rendement", "operateurs", "distribution", "solidite", "placements", "prestations"]) await expect(page.getByTestId(`maroc-${id}`)).toBeVisible();
+    for (const id of ["roe", "rendement", "operateurs", "distribution", "solidite", "placements", "prestations"]) { await show(page.getByTestId(`maroc-${id}`)); await expect(page.getByTestId(`maroc-${id}`)).toBeVisible(); }
     const agents = maroc.series.distribution_agents!.valeurs;
     const ay = Object.keys(agents).sort().at(-1)!;
     await expect(page.getByTestId("maroc-dist-ma-agents")).toHaveText(`${new Intl.NumberFormat("fr-FR").format(agents[ay]!)} (${ay})`);
@@ -2093,12 +2121,13 @@ test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, source
     const r = dz.annees.at(-1)!;
     const mds = Math.round(r.total / 1e8) / 10;
     await expect(page.getByTestId("algerie-kpi-total").locator("[data-value]")).toHaveAttribute("data-value", String(mds));
+    await show(page.getByTestId("algerie-indice"));
     await expect(page.getByTestId("algerie-indice")).toBeVisible();
     const pen = [...dz.annees].reverse().find((x) => (x as { penetration?: number }).penetration !== undefined) as { annee: number; penetration: number } | undefined;
     if (pen) {
       await expect(page.getByTestId("algerie-kpi-pen").locator("[data-value]")).toHaveAttribute("data-value", String(pen.penetration));
       // une source par publication de l'ONS utilisée (série base 2001, puis comptes 2021-2024)
-      const ons = page.getByTestId("algerie-penetration").getByRole("link", { name: /ONS/ });
+      const ons = page.getByTestId("algerie-penetration").getByRole("link", { name: /ONS/, includeHidden: true });
       await expect(ons).toHaveCount(2);
       for (const l of await ons.all()) await expect(l).toHaveAttribute("href", /^https:\/\/www\.ons\.dz\/.*#page=\d+$/);
     }
@@ -2121,11 +2150,13 @@ test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, source
       const ls = sin.at(-1)!;
       await expect(page.getByTestId("algerie-sinistres").locator("tbody tr")).toHaveCount(sin.length);
       const row = page.getByTestId(`algerie-sin-${ls.annee}`);
+      await show(row);
       await expect(row.getByRole("link")).toHaveAttribute("href", `${ls.sinistres_source!.url}#page=${ls.sinistres_source!.page}`);
       await expect(row.locator("[data-value]")).toHaveAttribute("data-value", String(Math.round(ls.sinistres_regles!.total / 1e8) / 10));
       await expect(row).toContainText(fmt1(Math.round(ls.sinistres_regles!.total / 1e8) / 10));
       // comparaison des trois marchés : prestations réglées non-vie / primes non-vie, sources des trois autorités
       const cmp = page.getByTestId("sinistres-3-pays");
+      await show(cmp);
       await expect(cmp).toBeVisible();
       await expect(cmp.locator('a[href*="cga.gov.tn"]').first()).toBeVisible();
       await expect(cmp.locator('a[href*="acaps.ma"]').first()).toBeVisible();
@@ -2134,6 +2165,7 @@ test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, source
     const socs = load<{ algerie_societes?: { annees: unknown[]; ecartes: unknown[] } | null }>("maroc.json").algerie_societes;
     if (socs?.annees.length) {
       const soc = page.getByTestId("algerie-societes");
+      await show(soc);
       await expect(soc).toBeVisible();
       await expect(soc.locator('a[href*="cna.dz"]').first()).toBeVisible();
       if (socs.ecartes.length) {
@@ -2227,9 +2259,8 @@ test("mon tableau de bord : épingler une société et une vue, réordonner, exp
   const star = list.find((c) => c.cle === "STAR")!;
   const other = list.find((c) => c.id !== star.id && c.type !== "reassurance")!;
 
-  await page.goto("/fr/mon-tableau/");
+  await page.goto("/fr/tableaux-de-bord/?vue=epingles");
   await expect(page.getByTestId("pins-empty")).toBeVisible();
-  await expect(page.getByTestId("pin-view")).toHaveCount(0); // pas d'épingle de la page elle-même
 
   // société épinglée depuis sa page
   await page.goto(`/fr/compagnies/${star.id}/`);
@@ -2242,7 +2273,7 @@ test("mon tableau de bord : épingler une société et une vue, réordonner, exp
   await page.getByTestId("pin-view").click();
   await expect(page.getByTestId("pin-view")).toHaveAttribute("aria-pressed", "true");
 
-  await page.goto("/fr/mon-tableau/");
+  await page.goto("/fr/tableaux-de-bord/?vue=epingles");
   await expect(page.getByTestId("pin-card")).toHaveCount(1);
   await expect(page.getByTestId("pin-card").first()).toContainText(star.nom);
   await expect(page.getByTestId("pin-card").first()).toContainText("Primes émises");
@@ -2277,7 +2308,7 @@ test("mon tableau de bord : épingler une société et une vue, réordonner, exp
   await expect(page.getByTestId("pin-card")).toHaveCount(1);
 
   // la même liste en arabe
-  await page.goto("/ar/mon-tableau/");
+  await page.goto("/ar/tableaux-de-bord/?vue=epingles");
   await expect(page.getByTestId("pin-card")).toHaveCount(1);
   await expect(page.getByTestId("pin-view-row").first().getByRole("link")).toHaveAttribute("href", /\/ar\//);
 });
@@ -2288,6 +2319,7 @@ test("phrase de tendance sous les graphiques : calculée sur les points tracés,
   await expect(trends.first()).toBeVisible();
   expect(await trends.count()).toBeGreaterThan(3);
   // série longue des primes émises (FTUSA) : première et dernière année publiées, variation et moyenne annuelle
+  await page.locator("#partie-tab-long").click();
   await expect(trends.filter({ hasText: /De 20\d\d à 20\d\d, en (hausse|baisse) : de [\d\s ,]+ MDT à [\d\s ,]+ MDT \([+-][\d,]+ %, soit [+-][\d,]+ % par an en moyenne\)/ }).first()).toBeVisible();
   // aucune phrase sur un classement (barres horizontales)
   await page.goto("/fr/taux/");
@@ -2304,7 +2336,7 @@ test("export PowerPoint / Excel de la sélection : sociétés cochées seulement
     if (!localStorage.getItem("oat-pins")) localStorage.setItem("oat-pins", JSON.stringify([
       { kind: "company", id: a, at: "2026-01-01T00:00:00Z" }, { kind: "company", id: b, at: "2026-01-01T00:00:00Z" }]));
   }, [star.id, other.id]);
-  await page.goto("/fr/mon-tableau/");
+  await page.goto("/fr/tableaux-de-bord/?vue=epingles");
   const panel = page.getByTestId("selection-export");
   await expect(panel).toBeVisible();
   await expect(panel.getByTestId("sel-company")).toHaveCount(2);
@@ -2395,7 +2427,7 @@ test("mobile : la barre d'onglets du bas reste alignée (aucune page plus large 
 
 test("apprendre : exercices sur les chiffres réels, correction, score et glossaire (FR/AR)", async ({ page }) => {
   const errors = collectErrors(page);
-  await page.goto("/fr/apprendre/");
+  await page.goto("/fr/apprendre/?onglet=exercices");
   const qs = page.getByTestId("ap-question");
   await expect(qs).toHaveCount(5);
   // Cinq calculs différents, chacun avec son document source.
@@ -2418,6 +2450,7 @@ test("apprendre : exercices sur les chiffres réels, correction, score et glossa
   await n2.getByTestId("ap-check").click();
   await expect(n2).toContainText("Tapez un nombre");
   // Glossaire : recherche par sigle, exemple réel, lien vers la rubrique.
+  await show(page.getByTestId("ap-search"));
   await page.getByTestId("ap-search").fill("S/P");
   await expect(page.getByTestId("ap-count")).toHaveText("1 terme");
   const sp = page.getByTestId("ap-term-sp");
@@ -2465,6 +2498,7 @@ test("marché : pénétration recalculée avec le PIB de l'INS, sources INS et F
   await page.goto("/fr/marche/");
   const card = page.getByTestId("penetration-ins");
   await expect(card).toContainText("Pénétration recalculée avec le PIB de l'INS");
+  await show(card);
   await card.getByText("Voir le tableau").click();
   // 2024 : 3 819,6 MDT de primes (FTUSA) / 159 760,6 MDT de PIB (INS, provisoire) = 2,39 %
   await expect(card.locator("tr", { hasText: "2024" })).toContainText("2,39");
@@ -2481,6 +2515,7 @@ test("branche santé : chiffres FTUSA, CGA et CMF sourcés, FR et AR accessibles
   }
   await expect(page.getByTestId("sante-kpi-primes").getByRole("link", { name: /FTUSA/ })).toHaveAttribute("href", /^https?:\/\//);
   await expect(page.getByTestId("sante-long")).toBeVisible();
+  await show(page.getByTestId("sante-cga"));
   await expect(page.getByTestId("sante-cga")).toBeVisible();
   await expect(page.getByTestId("sante-shares").locator("table")).toHaveCount(1);
   await expect(page.getByTestId("sante-benchmark-link")).toHaveAttribute("href", /\/fr\/benchmark\/$/);
@@ -2500,6 +2535,7 @@ test("branche automobile : série FTUSA depuis 2003, calculs et sources, FR et A
     await expect(page.getByTestId(`auto-kpi-${id}`).getByText(/Source/)).toBeVisible();
   await expect(page.getByTestId("auto-kpi-primes").getByRole("link", { name: /FTUSA/ })).toHaveAttribute("href", /^https?:\/\//);
   const table = page.getByTestId("auto-table");
+  await show(table);
   await table.getByText("Voir les données").click();
   // 2025 (rapport FTUSA 2025, p. 49 à 51) : prime moyenne 617,693 DT, S/P 67,84 %, S/P après frais 97,45 %
   const row = table.locator("tr", { hasText: "2025, p." }).last();
@@ -2523,6 +2559,7 @@ test("assurance vie : série FTUSA depuis 2003, calculs et sources, FR et AR acc
   for (const id of ["primes", "part", "pm", "paid", "frais", "result"])
     await expect(page.getByTestId(`vie-kpi-${id}`).getByText(/Source/)).toBeVisible();
   const table = page.getByTestId("vie-table");
+  await show(table);
   await table.getByText("Voir les données").click();
   // 2025 (rapport FTUSA 2025, p. 76 à 79)
   const row = table.locator("tr", { hasText: "2025, p." }).last();
@@ -2595,7 +2632,7 @@ test("référencement : adresses FR/AR, image par rubrique, plan du site et jeu 
 
 /* ---------- Duel, fusion, « Pourquoi ce chiffre a changé ? » ---------- */
 
-for (const [l, path] of [["fr", "duel"], ["ar", "duel"], ["en", "duel"], ["fr", "fusion"], ["ar", "fusion"], ["en", "fusion"], ["fr", "pourquoi"], ["ar", "pourquoi"], ["en", "pourquoi"], ["fr", "duel/fiche"], ["fr", "copilote"], ["ar", "copilote"], ["en", "copilote"], ["fr", "ville"], ["ar", "ville"], ["en", "ville"],
+for (const [l, path] of [["fr", "duel"], ["ar", "duel"], ["en", "duel"], ["fr", "fusion"], ["ar", "fusion"], ["en", "fusion"], ["fr", "pourquoi"], ["ar", "pourquoi"], ["en", "pourquoi"], ["fr", "duel/fiche"], ["fr", "ville"], ["ar", "ville"], ["en", "ville"],
   ["fr", "resistance"], ["ar", "resistance"], ["en", "resistance"], ["fr", "rebours"], ["ar", "rebours"], ["en", "rebours"], ["fr", "dinar"], ["ar", "dinar"], ["en", "dinar"], ["fr", "verifier"], ["ar", "verifier"], ["en", "verifier"], ["fr", "detective"], ["ar", "detective"], ["en", "detective"], ["fr", "dirigeant"], ["ar", "dirigeant"], ["en", "dirigeant"], ["fr", "mes-chiffres"], ["ar", "mes-chiffres"], ["en", "mes-chiffres"]] as const) {
   test(`${l}/${path} : accessible, sans débordement`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -2685,17 +2722,18 @@ test("copilote : questions, ordres en arabe et en anglais, demande incomprise", 
   await page.getByTestId("copilot-input").fill("افتح فرع السيارات");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/ar\/auto\/$/);
-  await page.goto("en/copilote/");
+  await page.goto("en/assistant/");
+  await page.getByTestId("copilot-section").locator("summary").click();
   await page.getByTestId("copilot-prefill").filter({ hasText: "open motor insurance" }).click();
   await expect(page.getByTestId("copilot-input")).toHaveValue("open motor insurance");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/en\/auto\/$/);
-  await page.goto("fr/copilote/");
+  await page.goto("fr/assistant/");
   await page.getByTestId("copilot-launch").click();
   await page.getByTestId("copilot-input").fill("primes de STAR en 2024");
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("copilot-reply")).toHaveAttribute("data-ok", "true");
-  await expect(page).toHaveURL(/fr\/copilote\/$/);                         // une question ne change pas de page
+  await expect(page).toHaveURL(/fr\/assistant\/$/);                         // une question ne change pas de page
   await page.getByTestId("copilot-input").fill("quel temps fait-il demain");
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("copilot-reply")).toHaveAttribute("data-ok", "false");
@@ -2703,14 +2741,14 @@ test("copilote : questions, ordres en arabe et en anglais, demande incomprise", 
 
 test("copilote : conversation suivie, suggestion cliquable, historique, puis effacement", async ({ page }) => {
   await page.addInitScript(fakeVoice);
-  await page.goto("fr/copilote/");
+  await page.goto("fr/assistant/");
   await page.getByTestId("copilot-launch").click();
   const say = async (q: string) => { await page.getByTestId("copilot-input").fill(q); await page.keyboard.press("Enter"); };
   await say("que penses-tu de STAR");
   await expect(page.getByTestId("copilot-text")).toContainText("À surveiller");
   await say("et la COMAR");
   await expect(page.getByTestId("copilot-text")).toContainText(/^COMAR a gagné/);
-  await expect(page).toHaveURL(/copilote\/$/);
+  await expect(page).toHaveURL(/assistant\/$/);
   await expect(page.getByTestId("copilot")).toContainText("STAR a gagné");              // la réponse précédente reste lisible
   await page.getByTestId("copilot-suggest").first().click();
   await expect(page.getByTestId("copilot-text")).toContainText("primes émises");
@@ -2722,7 +2760,7 @@ test("copilote : conversation suivie, suggestion cliquable, historique, puis eff
 test("copilote : la compréhension avancée ne se télécharge qu'après un clic, et son échec n'empêche rien", async ({ page }) => {
   const asked: string[] = [];
   await page.route(/huggingface\.co|hf\.co/, (r) => { asked.push(r.request().url()); return r.abort(); });
-  await page.goto("fr/copilote/");
+  await page.goto("fr/assistant/");
   await page.getByTestId("copilot-launch").click();
   await expect(page.getByTestId("copilot-ai")).toHaveAttribute("data-state", "off");
   await page.getByTestId("copilot-input").fill("y a des canards boiteux dans le lot");
@@ -2754,7 +2792,7 @@ test("copilote : comprend une phrase familière avec le vrai modèle", async ({ 
     window.fetch = (u, o) => real(typeof u === "string" || u instanceof URL ? String(u).replace("https://huggingface.co", to) : u, o);
   }, `http://localhost:${port}`);
   await page.route(/cdn\.jsdelivr\.net/, (r) => r.fulfill({ path: path.join(process.cwd(), "node_modules/@huggingface/transformers/dist", path.basename(new URL(r.request().url()).pathname)), headers: { "access-control-allow-origin": "*" } }));
-  await page.goto("fr/copilote/");
+  await page.goto("fr/assistant/");
   await page.getByTestId("copilot-launch").click();
   const say = async (q: string) => { await page.getByTestId("copilot-input").fill(q); await page.keyboard.press("Enter"); };
   await say("combien de monde bosse pour COMAR");
@@ -2915,6 +2953,7 @@ test("indicateurs expliqués au toucher (marge nette, ROE, S/P, solvabilité…)
     await page.goto(path);
     for (const [code, name, text] of cases) {
       const hint = page.getByTestId(`hint-${code}`).last();
+      await show(hint);
       await expect(hint).toHaveAttribute("aria-expanded", "false");
       await hint.click();
       await expect(hint).toHaveAttribute("aria-expanded", "true");
@@ -2925,12 +2964,14 @@ test("indicateurs expliqués au toucher (marge nette, ROE, S/P, solvabilité…)
   }
   // en vie, le S/P contient l'épargne : explication à part
   const life = page.getByTestId("hint-sp_brut.vie");
+  await show(life);
   await life.click();
   await expect(life.locator("..").getByText("L'épargne des clients y compte")).toBeVisible();
   // dans le benchmark seulement
   for (const [code, name, text] of [["cession.nv", "Taux de cession", "verse à ses réassureurs"], ["frais.nv", "Taux de frais", "pour vendre et gérer ses contrats"],
     ["masse_salariale", "Masse salariale", "Tout ce que le personnel coûte"], ["effectifs.croissance", "Évolution des effectifs", "le nombre d'employés a augmenté ou baissé"]] as const) {
     const h = page.getByTestId(`hint-${code}`);
+    await show(h);
     await h.click();
     await expect(h.locator("..")).toContainText(name);
     await expect(h.locator("..").getByText(text)).toBeVisible();
@@ -2941,6 +2982,7 @@ test("indicateurs expliqués au toucher (marge nette, ROE, S/P, solvabilité…)
     await page.goto(`/${loc}/benchmark/`);
     for (const code of ["cession.nv", "frais.nv", "rendement_plac", "sp_brut.vie", "solvabilite", "immo_brut_fp", "creances_pe", "primes_par_salarie"]) {
       const h = page.getByTestId(`hint-${code}`).last();
+      await show(h);
       await h.click();
       const cut = await h.evaluate((e) => {
         const box = document.getElementById(e.getAttribute("aria-controls")!)!.getBoundingClientRect();
@@ -2951,3 +2993,68 @@ test("indicateurs expliqués au toucher (marge nette, ROE, S/P, solvabilité…)
     }
   }
 });
+
+test("rubriques réunies : les anciennes adresses mènent à la bonne partie et gardent leurs paramètres", async ({ page }) => {
+  for (const [old, url, seen] of [
+    ["fr/comparateur/?societes=1,5", /fr\/duel\/\?.*onglet=evolution/, "compare-ranking"], ["ar/simulateur/?choc=20", /ar\/projections\/\?.*onglet=hypotheses/, "sim-kpis"],
+    ["en/copilote/", /en\/assistant\/$/, "as-input"], ["fr/mon-tableau/", /fr\/tableaux-de-bord\/\?vue=epingles/, "pins-empty"],
+  ] as const) {
+    await page.goto(old);
+    await expect(page).toHaveURL(url);
+    await expect(page.getByTestId(seen)).toBeVisible();
+  }
+  await page.goto("fr/comparateur/?societes=1,5");
+  await expect(page.getByRole("checkbox", { checked: true })).toHaveCount(2);
+  await page.goto("fr/simulateur/?choc=20");
+  await expect(page.getByTestId("sim-choc")).toHaveValue("20");
+});
+
+test("page en onglets : adresse, rechargement, bouton Précédent, ancre, ancien lien, clavier", async ({ page }) => {
+  await page.goto("fr/marche/");
+  await expect(page.locator("[data-page-tab]:visible")).toHaveCount(1);
+  await page.locator("#partie-tab-profils").click();
+  await expect(page).toHaveURL(/onglet=profils/);
+  await expect(page.locator("[data-page-tab]:visible")).toHaveAttribute("data-page-tab", "profils");
+  await page.reload();
+  await expect(page.locator("#partie-tab-profils")).toHaveAttribute("aria-selected", "true");
+  await page.locator("#partie-tab-profils").press("Home");
+  await expect(page.locator("#partie-tab-apercu")).toHaveAttribute("aria-selected", "true");
+  await expect(page).not.toHaveURL(/onglet=/);
+  await page.goto("fr/marche/?profil-vue=groupe");                 // lien partagé avant les onglets
+  await expect(page.getByTestId("company-profiles")).toBeVisible();
+  await page.goto("fr/apprendre/#terme-sp");
+  await expect(page.getByTestId("ap-term-sp")).toBeVisible();
+  await expect(page.getByTestId("ap-term-sp")).toBeInViewport();
+});
+
+test("pages d'un même espace : onglets en haut de page, page courante indiquée", async ({ page }) => {
+  await page.goto("fr/benchmark/");
+  const nav = page.getByTestId("space-tabs");
+  await expect(nav.getByRole("link")).toHaveCount(4);
+  await expect(page.getByTestId("space-benchmark")).toHaveAttribute("aria-current", "page");
+  await page.getByTestId("space-duel").click();
+  await expect(page).toHaveURL(/fr\/duel\/$/);
+  await page.goto("fr/agents/");                                   // espace d'une seule page : pas d'onglets
+  await expect(nav).toHaveCount(0);
+});
+
+test("longues listes : pages suivante et précédente, retour en haut de la liste", async ({ page }) => {
+  await page.goto("fr/reglementation/");
+  const list = page.getByTestId("reg-list").locator("li:visible");
+  const first = await list.first().textContent();
+  await page.getByTestId("pager").getByRole("button").last().click();
+  await expect(list.first()).not.toHaveText(first!);
+  await page.getByTestId("pager").getByRole("button").first().click();
+  await expect(list.first()).toHaveText(first!);
+});
+
+// Chaque partie d'une page longue est contrôlée, pas seulement la première.
+for (const path of ["", "marche/", "maroc/", "auto/", "vie/", "sante/", "bourse/", "agents/", "analyse/", "benchmark/", "calendrier/", "compagnies/", "compagnies/1/", "resistance/", "apprendre/", "methodologie/", "preuves/", "projections/", "duel/"]) {
+  test(`accessibilité de chaque onglet : /${path}`, async ({ page }) => {
+    test.setTimeout(90_000);
+    for (const l of ["fr", "ar"]) {
+      await page.goto(`${l}/${path}`);
+      for (const tab of (await page.locator("[id^=partie-tab-]").all()).slice(1)) { await tab.click(); await axe(page); }
+    }
+  });
+}

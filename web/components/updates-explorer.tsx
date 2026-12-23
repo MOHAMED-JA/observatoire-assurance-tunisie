@@ -13,6 +13,7 @@ import { getDict } from "@/lib/i18n";
 import { fill, getPlusDict } from "@/lib/i18n-plus";
 import type { Changes } from "@/lib/types";
 import { oneOf, useUrlState } from "@/lib/url-state";
+import { Pager } from "./ui/pager";
 import { cn } from "@/lib/utils";
 import { trLabel } from "@/lib/data-labels";
 
@@ -21,7 +22,7 @@ export interface UpdatesCompany { id: number; nom: string; cle: string; logo: st
 const TABS = ["journal", "revisions", "suivi"] as const;
 type Tab = (typeof TABS)[number];
 const ICONS = { journal: History, revisions: ListChecks, suivi: Star };
-const PAGE = 50;
+const PAGE = 8;
 
 export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; data: Changes; companies: UpdatesCompany[] }) {
   const d = getDict(locale);
@@ -33,7 +34,7 @@ export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; d
   const [followed, setFollowed] = useState<number[]>([]);
   const [onlyMine, setOnlyMine] = useState(false);
   const [lastVisit, setLastVisit] = useState<string | null | undefined>(undefined);
-  const [limit, setLimit] = useState(PAGE);
+  const [num, setNum] = useState(0);
 
   useEffect(() => {
     setFollowed(readFollowed());
@@ -106,13 +107,13 @@ export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; d
 
       {tab === "journal" && (
         <ViewPanel id="maj" value="journal">
-          <div className="mb-4 flex flex-wrap items-end gap-3">
-            <Select id="maj-type" label={t.filterType} value={type} onChange={(e) => { setType(e.target.value); setLimit(PAGE); }} className="w-60">
+          <div id="maj-top" className="mb-4 flex scroll-mt-20 flex-wrap items-end gap-3">
+            <Select id="maj-type" label={t.filterType} value={type} onChange={(e) => { setType(e.target.value); setNum(0); }} className="w-60">
               <option value="all">{t.all}</option>
               {types.map((k) => <option key={k} value={k}>{t.type[k]}</option>)}
             </Select>
             <label className="inline-flex h-10 items-center gap-2 text-sm">
-              <input type="checkbox" checked={onlyMine} onChange={(e) => setOnlyMine(e.target.checked)} className="size-4 accent-[var(--accent)]" data-testid="maj-mine" />
+              <input type="checkbox" checked={onlyMine} onChange={(e) => { setOnlyMine(e.target.checked); setNum(0); }} className="size-4 accent-[var(--accent)]" data-testid="maj-mine" />
               {t.followedOnly} ({followed.length})
             </label>
             <p className="ms-auto text-sm text-ink-2" aria-live="polite" data-testid="maj-count">{fill(t.count, { n: events.length })}</p>
@@ -121,7 +122,7 @@ export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; d
             <p className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-ink-2">{onlyMine ? t.noFollowed : d.na}</p>
           ) : (
             <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface" data-testid="maj-list">
-              {events.slice(0, limit).map((e) => {
+              {events.slice(num * PAGE, (num + 1) * PAGE).map((e) => {
                 const c = e.company_id != null ? byId.get(e.company_id) : undefined;
                 const fresh = isNewSince(e, lastVisit ?? null);
                 const mine = c ? followed.includes(c.id) : false;
@@ -150,11 +151,7 @@ export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; d
               })}
             </ul>
           )}
-          {events.length > limit && (
-            <div className="mt-4 text-center">
-              <button type="button" onClick={() => setLimit((n) => n + PAGE)} className="h-10 rounded-xl border border-line px-4 text-sm hover:border-accent cursor-pointer">{t.more}</button>
-            </div>
-          )}
+          <Pager locale={locale} page={num} pages={Math.ceil(events.length / PAGE)} onPage={setNum} anchor="maj-top" />
         </ViewPanel>
       )}
 

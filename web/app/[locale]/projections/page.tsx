@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { PageTab, PageTabs } from "@/components/page-tabs";
+import { getSpacesDict } from "@/lib/i18n-spaces";
+import { SimulatorSection } from "@/components/simulator-section";
+import { getLot2Dict } from "@/lib/i18n-lot2";
 import { sectionMeta } from "@/lib/seo";
 import { FanExplorer, type FanSeries } from "@/components/fan-explorer";
 import { PageTitle } from "@/components/page-title";
@@ -45,12 +49,23 @@ function series(): FanSeries[] {
 export default async function ProjectionsPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const t = getProjectionsDict(locale);
+  const sp = getSpacesDict(locale);
   const list = series();
   const end = Math.max(...list.map((s) => s.fan.to)) + H;
   return (
     <>
-      <PageTitle locale={locale} title={t.title} intro={fill(t.intro, { y: Number.isFinite(end) ? end : "" })} />
-      {list.length ? <FanExplorer locale={locale} series={list} maxH={H} /> : <p className="text-sm text-ink-2">{getDict(locale).na}</p>}
+      <PageTitle locale={locale} title={sp.pages.fan} />
+      <PageTabs locale={locale} tabs={[{ id: "projections", label: sp.tabs.projections! },
+        { id: "hypotheses", label: sp.tabs.hypotheses!, params: ["croissance", "inflation", "choc", "tmm", "repercussion", "frais"] }]}>
+        <PageTab id="projections">
+          <p className="mb-4 max-w-[68ch] text-sm text-ink-2">{fill(t.intro, { y: Number.isFinite(end) ? end : "" })}</p>
+          {list.length ? <FanExplorer locale={locale} series={list} maxH={H} /> : <p className="text-sm text-ink-2">{getDict(locale).na}</p>}
+        </PageTab>
+        <PageTab id="hypotheses">
+          <p className="mb-4 max-w-[68ch] text-sm text-ink-2">{getLot2Dict(locale).sim.intro}</p>
+          <SimulatorSection locale={locale} />
+        </PageTab>
+      </PageTabs>
     </>
   );
 }

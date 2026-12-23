@@ -606,7 +606,7 @@ export function answer(question: string, kb0: Kb, locale: Locale, prev?: Ctx, no
     const yearsOf = (cid: number) => Object.keys(kb.ef[String(cid)] ?? {}).map(Number).filter((y) => get(cid, y)).sort((a, b) => a - b);
     const sector = (y: number) => { const s = kb.secteur[String(y)]; const v = isRatio ? s?.r[metric.key] : s?.p[metric.key]?.v; return v != null ? Number(v) : undefined; };
     const target = meta?.cible ? L(` (repère : ${meta.cible})`, ` (المرجع: ${meta.cible})`, ` (benchmark: ${meta.cible})`) : "";
-    const cmpPage = `comparateur/?societes=${companies.map((c) => c.id).join(",")}`;
+    const cmpPage = `duel/?societes=${companies.map((c) => c.id).join(",")}`;
 
     if (compare) {
       const common = companies.map((c) => new Set(yearsOf(c.id))).reduce((a, b) => new Set([...a].filter((y) => b.has(y))));
@@ -704,7 +704,7 @@ export function answer(question: string, kb0: Kb, locale: Locale, prev?: Ctx, no
           [L("Sinistralité", "نسبة الحوادث", "Loss ratio"), ...ps.map((x) => v(x.e?.r.sp, (f) => pct(f)))],
           [L(`Part de marché ${kb.parts[0]?.annee ?? ""}`, `الحصة في السوق ${kb.parts[0]?.annee ?? ""}`, `Market share ${kb.parts[0]?.annee ?? ""}`), ...ps.map((x) => (x.sh ? `${n(Number(x.sh.pct), 2)} %` : "—"))],
         ] },
-        sources: ps.filter((x) => x.e).map((x) => efSrc(x.e!.url, `${x.c.nom} ${x.y}`)), page: `comparateur/?societes=${companies.map((c) => c.id).join(",")}` });
+        sources: ps.filter((x) => x.e).map((x) => efSrc(x.e!.url, `${x.c.nom} ${x.y}`)), page: `duel/?societes=${companies.map((c) => c.id).join(",")}` });
     }
     const pr = profile(one);
     const lines: string[] = [];

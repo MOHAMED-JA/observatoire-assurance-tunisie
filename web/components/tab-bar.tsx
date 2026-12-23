@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Ellipsis, X } from "lucide-react";
+import { Ellipsis, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { SiteLocale } from "@/lib/format";
 import type { SiteDict } from "@/lib/i18n";
-import { NAV, NAV_GROUPS, PATHS, localeHref } from "@/lib/nav";
-import { NAV_ICONS } from "@/lib/nav-icons";
+import { getSpacesDict } from "@/lib/i18n-spaces";
+import { NAV, NAV_TOOLS, PATHS, SPACES, localeHref, navKeyOf, spaceOf } from "@/lib/nav";
+import { NAV_ICONS, SPACE_ICONS } from "@/lib/nav-icons";
 import { cn } from "@/lib/utils";
 
 type Key = (typeof NAV)[number];
@@ -15,13 +16,15 @@ type Key = (typeof NAV)[number];
 /** Accueil, vidéo du mois, puis les rubriques les plus consultées ; les autres sont rangées sous « Plus ». */
 const TABS: Key[] = ["home", "video", "market", "companies"];
 
-type TabDict = Pick<SiteDict, "nav" | "tabBar" | "navGroups" | "navDesc">;
+type TabDict = Pick<SiteDict, "nav" | "tabBar">;
 
 /** Barre d'onglets du bas (téléphone et tablette) : navigation seulement, toujours visible, libellés courts.
  *  Le verre dépoli est réservé à cette couche flottante ; le contenu reste opaque. */
-export function TabBar({ locale, d, isActive }: { locale: SiteLocale; d: TabDict; isActive: (k: Key) => boolean }) {
+export function TabBar({ locale, d, rest }: { locale: SiteLocale; d: TabDict; rest: string }) {
   const [sheet, setSheet] = useState(false);
-  const moreActive = NAV.some((k) => !TABS.includes(k) && isActive(k));
+  const current = navKeyOf(rest), space = spaceOf(rest)?.id;
+  const isActive = (k: Key) => current === k || (space === k && current !== "video");
+  const moreActive = rest !== "" && !TABS.some(isActive);
   const label = (k: Key) => (k === "video" ? d.tabBar.video : d.nav[k]);
   const item = "flex min-h-[52px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 pt-1 text-[11px] font-medium leading-[13px] transition-colors";
   return (
@@ -51,14 +54,14 @@ export function TabBar({ locale, d, isActive }: { locale: SiteLocale; d: TabDict
           </li>
         </ul>
       </nav>
-      {sheet && <MoreSheet locale={locale} d={d} isActive={isActive} onClose={() => setSheet(false)} />}
+      {sheet && <MoreSheet locale={locale} d={d} rest={rest} onClose={() => setSheet(false)} />}
     </>
   );
 }
 
-/** Feuille « Plus » : liste groupée de toutes les rubriques. Se ferme avec Échap, le bouton Fermer ou un toucher
+/** Feuille « Plus » : les douze espaces en tuiles, puis les outils avancés. Se ferme avec Échap, le bouton Fermer ou un toucher
  *  sur le voile ; le focus revient au bouton qui l'a ouverte. */
-function MoreSheet({ locale, d, isActive, onClose }: { locale: SiteLocale; d: TabDict; isActive: (k: Key) => boolean; onClose: () => void }) {
+function MoreSheet({ locale, d, rest, onClose }: { locale: SiteLocale; d: TabDict; rest: string; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
@@ -76,7 +79,7 @@ function MoreSheet({ locale, d, isActive, onClose }: { locale: SiteLocale; d: Ta
     document.addEventListener("keydown", onKey);
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prev; opener?.focus(); };
   }, [onClose]);
-  const Chevron = locale === "ar" ? ChevronLeft : ChevronRight;
+  const sd = getSpacesDict(locale), space = spaceOf(rest)?.id, current = navKeyOf(rest);
   return (
     <div className="fixed inset-0 z-50 xl:hidden">
       <button type="button" aria-hidden tabIndex={-1} onClick={onClose} className="fade-in absolute inset-0 bg-black/40 cursor-default" />
@@ -90,38 +93,32 @@ function MoreSheet({ locale, d, isActive, onClose }: { locale: SiteLocale; d: Ta
             <span className="grid h-8 w-8 place-items-center rounded-full bg-surface-2"><X size={16} aria-hidden /></span>
           </button>
         </div>
-        {NAV_GROUPS.map((g) => {
-          const keys = g.keys.filter((k) => !TABS.includes(k));
-          if (!keys.length) return null;
-          return (
-            <section key={g.id} aria-labelledby={`sheet-${g.id}`} className="mb-4">
-              <h3 id={`sheet-${g.id}`} className="px-8 pb-1.5 text-[13px] font-semibold uppercase leading-[18px] tracking-[0.06em] text-ink-2 rtl:tracking-normal">
-                {d.navGroups[g.id]}
-              </h3>
-              <ul className="mx-4 overflow-hidden rounded-[14px] bg-surface">
-                {keys.map((k) => {
-                  const Icon = NAV_ICONS[k];
-                  const on = isActive(k);
-                  return (
-                    <li key={k} className="border-b border-line last:border-b-0">
-                      <Link href={localeHref(locale, PATHS[k])} onClick={onClose} aria-current={on ? "page" : undefined}
-                        className="flex min-h-12 items-center gap-3 px-4 py-2.5 hover:bg-surface-2">
-                        <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-accent text-accent-ink">
-                          <Icon size={18} />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className={cn("block text-[17px] leading-[22px]", on && "font-semibold text-accent")}>{d.nav[k]}</span>
-                          <span className="block text-[13px] leading-[18px] text-ink-2">{d.navDesc[k]}</span>
-                        </span>
-                        <Chevron size={18} aria-hidden className="text-ink-2" />
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          );
-        })}
+        <ul className="grid grid-cols-2 gap-2 px-4 sm:grid-cols-3">
+          {SPACES.filter((x) => x.id !== "home").map((x) => {
+            const Icon = SPACE_ICONS[x.id], on = space === x.id;
+            return (
+              <li key={x.id}>
+                <Link href={localeHref(locale, PATHS[x.keys[0]])} onClick={onClose} aria-current={on ? "page" : undefined}
+                  className={cn("flex h-full min-h-[4.25rem] items-start gap-2.5 rounded-[14px] border p-2.5", on ? "border-accent bg-accent-soft" : "border-transparent bg-surface hover:border-line")}>
+                  <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-[8px] bg-accent text-accent-ink"><Icon size={18} /></span>
+                  <span className="min-w-0">
+                    <span className={cn("block text-[15px] font-semibold leading-5", on && "text-accent")}>{sd.names[x.id]}</span>
+                    <span className="mt-0.5 line-clamp-2 text-xs leading-4 text-ink-2">{sd.desc[x.id]}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <section aria-labelledby="sheet-tools" className="mt-3 px-4">
+          <h3 id="sheet-tools" className="text-[13px] font-semibold text-ink-2">{sd.tools}</h3>
+          <ul className="mt-1 flex flex-wrap gap-2">
+            {NAV_TOOLS.map((k) => (
+              <li key={k}><Link href={localeHref(locale, PATHS[k])} onClick={onClose} aria-current={current === k ? "page" : undefined}
+                className={cn("inline-flex min-h-9 items-center rounded-full border px-3 text-[13px]", current === k ? "border-accent text-accent" : "border-line bg-surface")}>{d.nav[k]}</Link></li>
+            ))}
+          </ul>
+        </section>
       </div>
     </div>
   );

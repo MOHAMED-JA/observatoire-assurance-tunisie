@@ -6,6 +6,7 @@ import "@fontsource-variable/unbounded/wght.css";
 import "@/app/globals.css";
 import { Analytics } from "@/components/analytics";
 import { SiteFooter } from "@/components/site-footer";
+import { SpaceTabs } from "@/components/space-tabs";
 import { SiteHeader } from "@/components/site-header";
 import { Copilot } from "@/components/copilot";
 import { UpdatePrompt } from "@/components/update-prompt";
@@ -62,8 +63,8 @@ export function SiteShell({ children, locale }: { children: ReactNode; locale: S
       <body className="min-h-screen bg-page text-ink">
         <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-surface focus:p-3 focus:shadow-panel">{d.skip}</a>
         <SiteHeader locale={locale} companies={companies}
-          d={{ nav: d.nav, site: d.site, siteShort: d.siteShort, siteCountry: d.siteCountry, menu: d.menu, ui: d.ui, tabBar: d.tabBar, theme: d.theme, navGroups: d.navGroups, navDesc: d.navDesc }} />
-        <main id="contenu" className="mx-auto max-w-7xl px-4 pb-10 pt-6">{children}</main>
+          d={{ nav: d.nav, site: d.site, siteShort: d.siteShort, siteCountry: d.siteCountry, menu: d.menu, ui: d.ui, tabBar: d.tabBar, theme: d.theme, navGroups: d.navGroups }} />
+        <main id="contenu" className="mx-auto max-w-7xl px-4 pb-10 pt-6"><SpaceTabs locale={locale} nav={d.nav} />{children}</main>
         <SiteFooter locale={locale} meta={meta} />
         <Copilot locale={locale} bench={bench} benchYears={bm.annees} branchIds={branchIds} />
         <UpdatePrompt locale={locale} d={d.ui.update} />

@@ -105,7 +105,8 @@ function PenetrationIns({ locale, sector }: { locale: SiteLocale; sector: Sector
   );
 }
 
-export function SectorLongRun({ locale, sector, names }: { locale: SiteLocale; sector: Sector; names: Record<number, string> }) {
+export function SectorLongRun({ locale, sector, names, part }: { locale: SiteLocale; sector: Sector; names: Record<number, string>;
+  /** taille : primes, pénétration, primes par habitant ; parts : concentration et parts des compagnies */ part: "taille" | "parts" }) {
   const d = getDict(locale);
   const p = getPlusDict(locale).sector;
   const parts = sector.parts;
@@ -146,18 +147,19 @@ export function SectorLongRun({ locale, sector, names }: { locale: SiteLocale; s
   const n = (v: number | null, dg = 1) => fmtNumber(v, locale, dg) ?? d.na;
 
   return (
-    <section className="space-y-6" aria-labelledby="secteur-long">
+    <section className="space-y-6" aria-labelledby={`secteur-${part}`}>
       <div>
-        <h2 id="secteur-long" className="text-xl font-semibold tracking-tight">{p.title}</h2>
+        <h2 id={`secteur-${part}`} className="text-xl font-semibold tracking-tight">{p.title}</h2>
         <p className="mt-1 max-w-3xl text-sm text-ink-2">{fill(p.intro, { a: Number.isFinite(firstYear) ? firstYear : "" })}</p>
         <p className="mt-1 max-w-3xl text-xs text-ink-2">{p.revised}</p>
       </div>
-      <div className="grid gap-6 lg:grid-cols-2">
+      {part === "taille" && <div className="grid gap-6 lg:grid-cols-2">
         <SeriesCard locale={locale} id="primes" title={p.premiums} sub={p.premiumsSub} list={sector.primes_totales_md} unit={d.unitMDT} digits={1} log />
         <SeriesCard locale={locale} id="penetration" title={p.penetration} sub={p.penetrationSub} list={sector.penetration} unit="%" digits={2} log={false} />
         <PenetrationIns locale={locale} sector={sector} />
         <SeriesCard locale={locale} id="densite" title={p.density} sub={p.densitySub} list={sector.primes_par_habitant} unit={locale === "en" ? "TND" : "DT"} digits={1} log />
-        {conc.length > 0 && (
+      </div>}
+        {part === "parts" && conc.length > 0 && (
           <Card>
             <CardHeader><div><CardTitle>{p.concentration}</CardTitle><CardDescription>{p.concentrationSub}</CardDescription></div></CardHeader>
             <Chart kind="line" locale={locale} categories={concYears.map(String)} digits={0} ariaLabel={p.concentration}
@@ -169,9 +171,8 @@ export function SectorLongRun({ locale, sector, names }: { locale: SiteLocale; s
             <SourceLink locale={locale} sourceId="ftusa_secteur" url={parts.at(-1) ? pageUrl(parts.at(-1)!.url, parts.at(-1)!.page) : null} page={parts.at(-1)?.page} calculated />
           </Card>
         )}
-      </div>
 
-      {year && (
+      {part === "parts" && year && (
         <Card>
           <CardHeader><div><CardTitle>{p.race}</CardTitle><CardDescription>{fill(p.raceSub, { y: year.annee })}</CardDescription></div></CardHeader>
           <div className="flex flex-wrap items-end gap-4 no-print">

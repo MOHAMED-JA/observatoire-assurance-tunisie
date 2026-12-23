@@ -9,6 +9,7 @@ import { ResultsSplit } from "./analysis-results";
 import { CompanyLogo } from "./company-logo";
 import { RatioCard } from "./ratio-card";
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { PageTab, usePageTab } from "./page-tabs";
 import { ViewPanel, ViewTabs } from "./view-tabs";
 import { intIn, oneOf, useUrlState } from "@/lib/url-state";
 import { Select } from "./ui/select";
@@ -61,12 +62,15 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
   const [rankYear, setRankYear] = useUrlState<number | undefined>("classement-annee",
     defaultYear(data.marche.map((m) => ({ annee: m.annee, n: data.societes.filter((s) => s.exercices.some((e) => e.annee === m.annee)).length }))) ?? marketYears[0], intIn(marketYears), (v) => (v === undefined ? "" : String(v)));
   const marketCompanies = useMemo(() => new Map(companies.map((c) => [c.id, { id: c.id, nom: c.nom, cle: c.cle }])), [companies]);
+  const openTab = usePageTab();
   const openCompany = (id: number, y = rankYear) => {
+    openTab?.("societe", false);
     setCid(id);
     const ys = withData.find((s) => s.company_id === id)?.exercices.map((x) => x.annee) ?? [];
     setYear(y !== undefined && ys.includes(y) ? y : Math.max(...ys));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    companyRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    // la partie « Une compagnie » doit être affichée avant d'y descendre
+    window.requestAnimationFrame(() => companyRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }));
   };
   const ratio = data.ratios.find((r) => r.code === ratioCode) ?? data.ratios[0]!;
   const ranking = withData
@@ -79,9 +83,10 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
   if (!withData.length) return <Card><p className="text-ink-2">{a.noData}</p></Card>;
 
   return (
-    <div className="space-y-6">
-      <section aria-labelledby="an-how" className="rounded-2xl border border-line bg-accent-soft p-5 md:p-6">
-        <h2 id="an-how" className="text-base font-semibold md:text-lg">{a.howTitle}</h2>
+    <>
+      <PageTab id="societe" className="space-y-4">
+      <details className="rounded-2xl border border-line bg-accent-soft px-5 py-3">
+        <summary className="cursor-pointer font-semibold">{a.howTitle}</summary>
         <ol className="mt-3 grid gap-3 md:grid-cols-3">
           {a.how.map((step, i) => (
             <li key={i} className="flex gap-3 text-sm">
@@ -90,7 +95,7 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
             </li>
           ))}
         </ol>
-      </section>
+      </details>
       <Card data-testid="analysis-company" ref={companyRef} className="scroll-mt-24">
         <CardHeader>
           <CardTitle>{a.byCompany}</CardTitle>
@@ -211,7 +216,9 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
           </details>
         )}
       </Card>
+      </PageTab>
 
+      <PageTab id="marche">
       <Card data-testid="analysis-market">
         <CardHeader>
           <CardTitle>{a.market}</CardTitle>
@@ -301,6 +308,7 @@ export function AnalysisExplorer({ locale, data, companies, cession }: {
         </ViewPanel>
         )}
       </Card>
-    </div>
+      </PageTab>
+    </>
   );
 }

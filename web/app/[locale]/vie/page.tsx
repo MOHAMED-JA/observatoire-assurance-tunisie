@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PageTab, PageTabs } from "@/components/page-tabs";
+import { getSpacesDict } from "@/lib/i18n-spaces";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { BranchSections } from "@/components/branch-sections";
@@ -65,57 +67,67 @@ export default async function ViePage({ params }: { params: Promise<{ locale: Si
     </Card>
   );
 
+  const sp = getSpacesDict(locale).tabs;
   return (
     <div className="space-y-6" data-testid="vie-page">
       <PageTitle locale={locale} title={t.title} intro={fill(t.intro, { from })} />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <KpiTile locale={locale} testId="vie-kpi-primes" label={fill(t.kpi.primes, { y })} value={last.v.primes_emises} digits={1} unit={unitM(locale)}
-          hint={fill(t.kpi.primesSub, { g: growth("primes_emises") })} sourceId={vie.source_id} url={url("primes_emises")} />
-        <KpiTile locale={locale} testId="vie-kpi-part" label={fill(t.kpi.part, { y: lastYear ?? "" })} value={long?.part.at(-1) ?? null} digits={1} unit="%"
-          hint={t.kpi.partSub} sourceId="ftusa_secteur" url={shares?.url} calculated />
-        <KpiTile locale={locale} testId="vie-kpi-pm" label={fill(t.kpi.pm, { y })} value={last.v.provision_mathematique} digits={1} unit={unitM(locale)}
-          hint={fill(t.kpi.pmSub, { g: growth("provision_mathematique") })} sourceId={vie.source_id} url={url("provision_mathematique")} />
-        <KpiTile locale={locale} testId="vie-kpi-paid" label={fill(t.kpi.paid, { y })} value={last.v.prestations_payees} digits={1} unit={unitM(locale)}
-          hint={t.kpi.paidSub} sourceId={vie.source_id} url={url("prestations_payees")} />
-        <KpiTile locale={locale} testId="vie-kpi-frais" label={fill(t.kpi.frais, { y })} value={last.frais} digits={1} unit="%"
-          hint={t.kpi.fraisSub} sourceId={vie.source_id} url={url("frais_gestion")} calculated />
-        <KpiTile locale={locale} testId="vie-kpi-result" label={fill(t.kpi.result, { y })} value={last.v.resultat_technique} digits={1} unit={unitM(locale)}
-          hint={fill(t.kpi.resultSub, { p: n(last.resultat) })} sourceId={vie.source_id} url={url("resultat_technique")} />
-      </div>
+      <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "epargne", label: sp.epargne! }, { id: "compagnies", label: sp.parts! }, { id: "detail", label: sp.detail! }]}>
+        <PageTab id="essentiel" className="space-y-6">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <KpiTile locale={locale} testId="vie-kpi-primes" label={fill(t.kpi.primes, { y })} value={last.v.primes_emises} digits={1} unit={unitM(locale)}
+              hint={fill(t.kpi.primesSub, { g: growth("primes_emises") })} sourceId={vie.source_id} url={url("primes_emises")} />
+            <KpiTile locale={locale} testId="vie-kpi-part" label={fill(t.kpi.part, { y: lastYear ?? "" })} value={long?.part.at(-1) ?? null} digits={1} unit="%"
+              hint={t.kpi.partSub} sourceId="ftusa_secteur" url={shares?.url} calculated />
+            <KpiTile locale={locale} testId="vie-kpi-pm" label={fill(t.kpi.pm, { y })} value={last.v.provision_mathematique} digits={1} unit={unitM(locale)}
+              hint={fill(t.kpi.pmSub, { g: growth("provision_mathematique") })} sourceId={vie.source_id} url={url("provision_mathematique")} />
+            <KpiTile locale={locale} testId="vie-kpi-paid" label={fill(t.kpi.paid, { y })} value={last.v.prestations_payees} digits={1} unit={unitM(locale)}
+              hint={t.kpi.paidSub} sourceId={vie.source_id} url={url("prestations_payees")} />
+            <KpiTile locale={locale} testId="vie-kpi-frais" label={fill(t.kpi.frais, { y })} value={last.frais} digits={1} unit="%"
+              hint={t.kpi.fraisSub} sourceId={vie.source_id} url={url("frais_gestion")} calculated />
+            <KpiTile locale={locale} testId="vie-kpi-result" label={fill(t.kpi.result, { y })} value={last.v.resultat_technique} digits={1} unit={unitM(locale)}
+              hint={fill(t.kpi.resultSub, { p: n(last.resultat) })} sourceId={vie.source_id} url={url("resultat_technique")} />
+          </div>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {block("flows", t.flows, { kind: "line", unit: unitM(locale), series: [{ name: t.flows.primes, data: col("primes_emises"), slot: 0 }, { name: t.flows.paid, data: col("prestations_payees"), slot: 1 }] },
+              <><p className="mt-3 max-w-[90ch] text-xs text-ink-2">{t.flows.note}</p>{note("primes_emises")}</>)}
+            {long && block("part", t.part, { kind: "line", unit: "%", categories: long.years.map(String), series: [{ name: t.part.name, data: long.part, slot: 1 }] },
+              <SourceNote locale={locale} sourceId="ftusa_secteur" url={shares?.url} page={shares?.page} calculated />)}
+          </div>
+        </PageTab>
+        <PageTab id="epargne" className="space-y-6">
+          <div className="grid gap-6 lg:grid-cols-2">
+            {block("pm", t.pm, { kind: "bar", unit: unitM(locale), series: [{ name: t.pm.name, data: col("provision_mathematique"), slot: 3 }] }, note("provision_mathematique"))}
+            {block("frais", t.frais, { kind: "line", unit: "%", series: [{ name: t.frais.name, data: rows.map((r) => r.frais), slot: 1 }] }, note("frais_gestion", true))}
+            {block("result", t.result, { kind: "bar", unit: unitM(locale), series: [{ name: t.result.result, data: col("resultat_technique"), slot: 0 }, { name: t.result.fin, data: col("solde_financier"), slot: 2 }] }, note("resultat_technique"))}
+            {block("rate", t.rate, { kind: "bar", unit: "%", series: [{ name: t.rate.name, data: rows.map((r) => r.resultat), slot: 0 }] }, note("resultat_technique", true))}
+          </div>
+        </PageTab>
+        <PageTab id="compagnies" className="space-y-6">
+          <BranchSections locale={locale} branch="vie" t={t} lastYear={lastYear} shares={shares} cga={branchCga(market, "vie")} ratios={branchRatios(getBenchmark(), "vie")} />
+        </PageTab>
+        <PageTab id="detail" className="space-y-6">
+          <Card data-testid="vie-table">
+            <CardHeader><CardTitle>{t.tableTitle}</CardTitle></CardHeader>
+            <ChartTable summary={t.table} caption={t.tableTitle} exportLabel={t.exportLabel} filename="vie-ftusa"
+              columns={[{ label: d.year }, ...FIELDS.map((f) => ({ label: t.fields[f], numeric: true })), { label: t.frais.name, numeric: true },
+                { label: t.rate.name, numeric: true }, { label: t.report }]}
+              rows={rows.map((r) => {
+                const s = fieldSource(vie, r.annee, "primes_emises");
+                return [{ raw: r.annee, text: String(r.annee) }, ...FIELDS.map((f) => ({ raw: r.v[f], text: n(r.v[f]) })),
+                  { raw: r.frais, text: n(r.frais) }, { raw: r.resultat, text: n(r.resultat) },
+                  { raw: s.rapport, text: s.rapport === null ? d.na : `${s.rapport}, p. ${s.page}` }];
+              })} />
+          </Card>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        {block("flows", t.flows, { kind: "line", unit: unitM(locale), series: [{ name: t.flows.primes, data: col("primes_emises"), slot: 0 }, { name: t.flows.paid, data: col("prestations_payees"), slot: 1 }] },
-          <><p className="mt-3 max-w-[90ch] text-xs text-ink-2">{t.flows.note}</p>{note("primes_emises")}</>)}
-        {block("pm", t.pm, { kind: "bar", unit: unitM(locale), series: [{ name: t.pm.name, data: col("provision_mathematique"), slot: 3 }] }, note("provision_mathematique"))}
-        {long && block("part", t.part, { kind: "line", unit: "%", categories: long.years.map(String), series: [{ name: t.part.name, data: long.part, slot: 1 }] },
-          <SourceNote locale={locale} sourceId="ftusa_secteur" url={shares?.url} page={shares?.page} calculated />)}
-        {block("frais", t.frais, { kind: "line", unit: "%", series: [{ name: t.frais.name, data: rows.map((r) => r.frais), slot: 1 }] }, note("frais_gestion", true))}
-        {block("result", t.result, { kind: "bar", unit: unitM(locale), series: [{ name: t.result.result, data: col("resultat_technique"), slot: 0 }, { name: t.result.fin, data: col("solde_financier"), slot: 2 }] }, note("resultat_technique"))}
-        {block("rate", t.rate, { kind: "bar", unit: "%", series: [{ name: t.rate.name, data: rows.map((r) => r.resultat), slot: 0 }] }, note("resultat_technique", true))}
-      </div>
+          <RevisionsCard locale={locale} data={vie} t={t.revisions} fields={t.fields} format={(_, v) => n(v)} testId="vie-revisions" />
 
-      <Card data-testid="vie-table">
-        <CardHeader><CardTitle>{t.tableTitle}</CardTitle></CardHeader>
-        <ChartTable summary={t.table} caption={t.tableTitle} exportLabel={t.exportLabel} filename="vie-ftusa"
-          columns={[{ label: d.year }, ...FIELDS.map((f) => ({ label: t.fields[f], numeric: true })), { label: t.frais.name, numeric: true },
-            { label: t.rate.name, numeric: true }, { label: t.report }]}
-          rows={rows.map((r) => {
-            const s = fieldSource(vie, r.annee, "primes_emises");
-            return [{ raw: r.annee, text: String(r.annee) }, ...FIELDS.map((f) => ({ raw: r.v[f], text: n(r.v[f]) })),
-              { raw: r.frais, text: n(r.frais) }, { raw: r.resultat, text: n(r.resultat) },
-              { raw: s.rapport, text: s.rapport === null ? d.na : `${s.rapport}, p. ${s.page}` }];
-          })} />
-      </Card>
-
-      <BranchSections locale={locale} branch="vie" t={t} lastYear={lastYear} shares={shares} cga={branchCga(market, "vie")} ratios={branchRatios(getBenchmark(), "vie")} />
-
-      <RevisionsCard locale={locale} data={vie} t={t.revisions} fields={t.fields} format={(_, v) => n(v)} testId="vie-revisions" />
-
-      <Card data-testid="vie-method">
-        <CardHeader><CardTitle>{t.method}</CardTitle></CardHeader>
-        <ul className="list-disc space-y-1 ps-5 text-sm text-ink-2">{t.methodText.map((m) => <li key={m}>{m}</li>)}</ul>
-      </Card>
+          <Card data-testid="vie-method">
+            <CardHeader><CardTitle>{t.method}</CardTitle></CardHeader>
+            <ul className="list-disc space-y-1 ps-5 text-sm text-ink-2">{t.methodText.map((m) => <li key={m}>{m}</li>)}</ul>
+          </Card>
+        </PageTab>
+      </PageTabs>
     </div>
   );
 }

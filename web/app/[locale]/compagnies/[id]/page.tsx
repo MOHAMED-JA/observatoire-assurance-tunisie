@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PageTab, PageTabs } from "@/components/page-tabs";
+import { getSpacesDict } from "@/lib/i18n-spaces";
 import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -75,6 +77,8 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
   const fiche = `${PATHS.companies}${company.id}/fiche/`;
   const alert = `${PATHS.updates}?vue=suivi&alerte=${company.id}#alertes`;
 
+  const sp = getSpacesDict(locale).tabs;
+  const hasYears = (ownBranches !== null && !!branchKey) || cga.length > 0;
   return (
     <>
       <Link href={`/${locale}/compagnies/`} className="mb-3 inline-flex items-center gap-1 text-sm text-accent hover:underline">
@@ -116,47 +120,55 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
         )}
       </PageTitle>
 
-      <UnderstandCompany locale={locale} nom={company.nom} data={understand(company, { market, analysis: getAnalysis(), benchmark: getBenchmark() })} />
+      <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "activite", label: sp.trimestre!, params: ["indicateur"] },
+        ...(hasYears ? [{ id: "branches", label: sp.annuel!, params: ["branches-annee", "branches-vue"] }] : []), { id: "rapports", label: sp.rapports! }]}>
+        <PageTab id="essentiel">
+          <UnderstandCompany locale={locale} nom={company.nom} data={understand(company, { market, analysis: getAnalysis(), benchmark: getBenchmark() })} />
+        </PageTab>
+        <PageTab id="activite">
+          {data && data.bases.length > 0 ? <CompanyExplorer locale={locale} data={data} /> : (
+            <p className="rounded-xl border border-line bg-surface p-4 text-sm text-ink-2" data-testid="no-quarterly">{d.companyPage.noQuarterly}</p>
+          )}
+        </PageTab>
+        {hasYears && <PageTab id="branches">
+          {ownBranches && branchKey && (
+            <div className="space-y-3">
+              <OwnProfile locale={locale} data={ownBranches} cle={branchKey} />
+              <SectorBranchesView locale={locale} data={ownBranches} names={{ [company.id]: company.nom }} fixed={branchKey} />
+            </div>
+          )}
 
-      {data && data.bases.length > 0 ? <CompanyExplorer locale={locale} data={data} /> : (
-        <p className="rounded-xl border border-line bg-surface p-4 text-sm text-ink-2" data-testid="no-quarterly">{d.companyPage.noQuarterly}</p>
-      )}
-
-      <Card className="mt-6" data-testid="company-reports">
-        <CardHeader><CardTitle>{d.companyPage.reports}</CardTitle></CardHeader>
-        {reports.length === 0 ? <p className="text-sm text-ink-2">{d.companyPage.reportsNone}</p> : (
-          <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
-            {reports.map((n) => (
-              <li key={n.url}>
-                <a href={n.url} target="_blank" rel="noopener" lang={n.langue} className="text-sm text-accent hover:underline">{n.titre.replace(/ – .*$/, "")}</a>
-              </li>
-            ))}
-          </ul>
-        )}
-        <SourceNote locale={locale} sourceId="cmf_rapports" url="https://www.cmf.tn/?q=rapports-annuels-des-soci-t-s"
-          collected={reports[0]?.date_collecte} />
-      </Card>
-
-      {ownBranches && branchKey && (
-        <div className="mt-8 space-y-3">
-          <OwnProfile locale={locale} data={ownBranches} cle={branchKey} />
-          <SectorBranchesView locale={locale} data={ownBranches} names={{ [company.id]: company.nom }} fixed={branchKey} />
-        </div>
-      )}
-
-      {cga.length > 0 && (
-        <Card className="mt-6">
-          <CardHeader><CardTitle>{d.companyPage.annualCga}</CardTitle></CardHeader>
-          <DataTable caption={d.companyPage.annualCga} exportLabel={d.exportLabel} filename={`primes-cga-${company.cle.toLowerCase().replace(/\s+/g, "-")}`}
-            columns={[{ label: d.year }, { label: `${d.bases.primes_nettes_marche} (${d.unitMDT})`, numeric: true }, { label: `${d.share} (%)`, numeric: true }]}
-            rows={cga.map((r) => [
-              { raw: r.annee, text: String(r.annee) },
-              { raw: toNumber(r.part!.valeur_mdt), text: fmtNumber(r.part!.valeur_mdt, locale, 1) ?? d.na },
-              { raw: toNumber(r.part!.part_pct), text: fmtNumber(r.part!.part_pct, locale, 2) ?? d.na },
-            ])} />
-          <SourceNote locale={locale} sourceId="cga_stats" url={market.concentration.url_document} collected={market.concentration.date_collecte} />
-        </Card>
-      )}
+          {cga.length > 0 && (
+            <Card className="mt-6">
+              <CardHeader><CardTitle>{d.companyPage.annualCga}</CardTitle></CardHeader>
+              <DataTable caption={d.companyPage.annualCga} exportLabel={d.exportLabel} filename={`primes-cga-${company.cle.toLowerCase().replace(/\s+/g, "-")}`}
+                columns={[{ label: d.year }, { label: `${d.bases.primes_nettes_marche} (${d.unitMDT})`, numeric: true }, { label: `${d.share} (%)`, numeric: true }]}
+                rows={cga.map((r) => [
+                  { raw: r.annee, text: String(r.annee) },
+                  { raw: toNumber(r.part!.valeur_mdt), text: fmtNumber(r.part!.valeur_mdt, locale, 1) ?? d.na },
+                  { raw: toNumber(r.part!.part_pct), text: fmtNumber(r.part!.part_pct, locale, 2) ?? d.na },
+                ])} />
+              <SourceNote locale={locale} sourceId="cga_stats" url={market.concentration.url_document} collected={market.concentration.date_collecte} />
+            </Card>
+          )}
+        </PageTab>}
+        <PageTab id="rapports">
+          <Card data-testid="company-reports">
+            <CardHeader><CardTitle>{d.companyPage.reports}</CardTitle></CardHeader>
+            {reports.length === 0 ? <p className="text-sm text-ink-2">{d.companyPage.reportsNone}</p> : (
+              <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+                {reports.map((n) => (
+                  <li key={n.url}>
+                    <a href={n.url} target="_blank" rel="noopener" lang={n.langue} className="text-sm text-accent hover:underline">{n.titre.replace(/ – .*$/, "")}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <SourceNote locale={locale} sourceId="cmf_rapports" url="https://www.cmf.tn/?q=rapports-annuels-des-soci-t-s"
+              collected={reports[0]?.date_collecte} />
+          </Card>
+        </PageTab>
+      </PageTabs>
     </>
   );
 }

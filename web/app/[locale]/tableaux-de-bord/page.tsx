@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PinsSection } from "@/components/pins-section";
 import { sectionMeta } from "@/lib/seo";
 import { Dashboards, type DashData } from "@/components/dashboards";
 import { PageTitle } from "@/components/page-title";
@@ -74,7 +75,7 @@ export default async function DashboardsPage({ params }: { params: Promise<{ loc
   return (
     <>
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
-      <Dashboards locale={locale} data={dashData()} companies={companies} />
+      <Dashboards locale={locale} data={dashData()} companies={companies} pins={<PinsSection locale={locale} />} />
     </>
   );
 }

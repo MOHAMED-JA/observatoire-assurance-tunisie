@@ -79,11 +79,11 @@ export function FriseToggle({ locale }: { locale: SiteLocale }) {
   const L = TXT[locale];
   const count = (g: FriseGroup) => s.events.filter((e) => e.group === g).length;
   return (
-    <div className="rounded-xl border border-line bg-surface p-4 no-print" data-testid="frise-toggle">
+    <div className="rounded-xl border border-line bg-surface px-3 py-2 no-print" data-testid="frise-toggle">
       <label className="flex cursor-pointer items-start gap-2">
         <input type="checkbox" checked={s.enabled} onChange={(e) => s.setEnabled(e.target.checked)} data-testid="frise-on"
           className="mt-0.5 size-4 accent-[var(--accent)]" />
-        <span>
+        <span className="flex flex-wrap items-baseline gap-x-3">
           <span className="flex items-center gap-1.5 text-sm font-medium"><ScrollText size={15} aria-hidden className="text-accent" />{L.toggle}</span>
           <span className="block text-xs text-ink-2">{L.toggleSub}</span>
         </span>

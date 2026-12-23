@@ -1,8 +1,9 @@
 "use client";
 
+import { Pager } from "./ui/pager";
 import Link from "next/link";
 import { CheckCircle2, ExternalLink, RefreshCw, Search, XCircle } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { chercher, juste, lireNombre, serie, type Donnee, type Question, type Source, type Terme, type Text } from "@/lib/apprendre";
@@ -33,6 +34,9 @@ function SourceLinks({ src, locale }: { src: Source[]; locale: Locale }) {
   );
 }
 
+/** Termes par page. */
+const PAGE = 8;
+
 export function Glossaire({ termes, exemples, nav, locale }:
   { termes: Terme[]; exemples: Record<string, Exemple>; nav: Record<string, string>; locale: Locale }) {
   const t = getApprendreDict(locale);
@@ -40,8 +44,19 @@ export function Glossaire({ termes, exemples, nav, locale }:
   const liste = useMemo(() => chercher(termes, q, locale), [termes, q, locale]);
   const parId = useMemo(() => new Map(termes.map((x) => [x.id, x])), [termes]);
   const tx = (x: Text) => x[locale];
+  const [page, setPage] = useState(0);
+  // un lien vers un terme (#terme-…) ouvre la page du glossaire où il se trouve
+  useEffect(() => {
+    const open = () => {
+      const tous = chercher(termes, "", locale), i = tous.findIndex((x) => `terme-${x.id}` === decodeURIComponent(window.location.hash.slice(1)));
+      if (i >= 0) { setPage(Math.floor(i / PAGE)); window.setTimeout(() => document.getElementById(`terme-${tous[i]!.id}`)?.scrollIntoView(), 60); }
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, [termes, locale]);
   return (
-    <section aria-labelledby="ap-glossaire" className="space-y-4">
+    <section id="ap-top" aria-labelledby="ap-glossaire" className="scroll-mt-32 space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="ap-glossaire" className="text-xl font-semibold tracking-tight">{t.glossaire}</h2>
@@ -52,15 +67,15 @@ export function Glossaire({ termes, exemples, nav, locale }:
       <label className="relative block max-w-xl">
         <span className="sr-only">{t.chercher}</span>
         <Search size={16} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-ink-2" aria-hidden />
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.chercher} data-testid="ap-search"
+        <input type="search" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder={t.chercher} data-testid="ap-search"
           className="h-11 w-full rounded-xl border border-line bg-surface ps-9 pe-3 text-sm shadow-xs outline-none transition-colors placeholder:text-ink-2 hover:border-accent focus-visible:border-accent" />
       </label>
       {liste.length === 0 ? <p className="text-sm text-ink-2">{t.aucun}</p> : (
         <dl className="grid gap-3 md:grid-cols-2" data-testid="ap-terms">
-          {liste.map((x) => {
+          {liste.map((x, i) => {
             const ex = exemples[x.id];
             return (
-              <div key={x.id} id={`terme-${x.id}`} className="scroll-mt-24 rounded-2xl border border-line bg-surface p-4 target:border-accent target:ring-2 target:ring-accent/30" data-testid={`ap-term-${x.id}`}>
+              <div key={x.id} id={`terme-${x.id}`} hidden={Math.floor(i / PAGE) !== page} className="scroll-mt-32 rounded-2xl border border-line bg-surface p-4 target:border-accent target:ring-2 target:ring-accent/30" data-testid={`ap-term-${x.id}`}>
                 <dt className="font-semibold">
                   {tx(x.terme)}{x.sigle ? <span className="ms-2 rounded-md bg-surface-2 px-1.5 py-0.5 text-xs font-medium text-ink-2" dir="ltr">{x.sigle}</span> : null}
                 </dt>
@@ -87,6 +102,7 @@ export function Glossaire({ termes, exemples, nav, locale }:
           })}
         </dl>
       )}
+      <Pager locale={locale} page={page} pages={Math.ceil(liste.length / PAGE)} onPage={setPage} anchor="ap-top" />
     </section>
   );
 }

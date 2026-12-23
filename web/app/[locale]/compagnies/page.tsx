@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PageTab, PageTabs } from "@/components/page-tabs";
+import { getSpacesDict } from "@/lib/i18n-spaces";
 import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CompanyLogo } from "@/components/company-logo";
@@ -52,55 +54,62 @@ export default async function CompaniesPage({ params }: { params: Promise<{ loca
       { raw: c.cotee === null ? null : c.cotee ? 1 : 0, text: c.cotee === null ? d.companiesPage.listedUnknown : c.cotee ? "✓" : "—" },
     ];
   });
+  const sp = getSpacesDict(locale).tabs;
   return (
     <>
       <PageTitle locale={locale} title={d.companiesPage.title} intro={d.companiesPage.intro} />
-      <ul className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-testid="company-grid">
-        {companies.map((c, i) => {
-          const s = shareOf.get(c.id);
-          return (
-            <li key={c.id} className="tile-in" style={{ ["--i" as string]: Math.min(i, 12) }}>
-              <Link href={`/${locale}/compagnies/${c.id}/`}
-                className="group flex h-full items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-panel transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-accent/50">
-                <CompanyLogo nom={c.nom} cle={c.cle} logo={c.logo} size="md" />
-                <span className="min-w-0 flex-1">
-                  <span className="block break-words font-medium leading-tight group-hover:text-accent">{c.nom}</span>
-                  <span className="mt-0.5 block text-xs text-ink-2">
-                    {c.type ? d.companiesPage.types[c.type] ?? c.type : d.na}{c.cotee ? ` · ${d.ui.listed}` : ""}
-                  </span>
-                </span>
-                {s && (
-                  <span className="text-end">
-                    <span className="tabular block font-display text-lg leading-none">{fmtNumber(s.part_pct, locale, 1)}<span className="text-xs text-ink-2">{pctSign(locale)}</span></span>
-                    <span className="text-[11px] text-ink-2">{conc?.annee}</span>
-                  </span>
+      <PageTabs locale={locale} tabs={[{ id: "cartes", label: sp.cartes! }, { id: "tableau", label: sp.tableau! }]}>
+        <PageTab id="cartes">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-testid="company-grid">
+            {companies.map((c, i) => {
+              const s = shareOf.get(c.id);
+              return (
+                <li key={c.id} className="tile-in" style={{ ["--i" as string]: Math.min(i, 12) }}>
+                  <Link href={`/${locale}/compagnies/${c.id}/`}
+                    className="group flex h-full items-center gap-4 rounded-2xl border border-line bg-surface p-4 shadow-panel transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-accent/50">
+                    <CompanyLogo nom={c.nom} cle={c.cle} logo={c.logo} size="md" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block break-words font-medium leading-tight group-hover:text-accent">{c.nom}</span>
+                      <span className="mt-0.5 block text-xs text-ink-2">
+                        {c.type ? d.companiesPage.types[c.type] ?? c.type : d.na}{c.cotee ? ` · ${d.ui.listed}` : ""}
+                      </span>
+                    </span>
+                    {s && (
+                      <span className="text-end">
+                        <span className="tabular block font-display text-lg leading-none">{fmtNumber(s.part_pct, locale, 1)}<span className="text-xs text-ink-2">{pctSign(locale)}</span></span>
+                        <span className="text-[11px] text-ink-2">{conc?.annee}</span>
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </PageTab>
+        <PageTab id="tableau">
+          <Card>
+            <DataTable columns={columns} rows={rows} filename="compagnies" caption={d.companiesPage.title} exportLabel={d.exportLabel} />
+            <SourceNote locale={locale} sourceId="cga_stats" url={market.concentration.url_document} collected={market.concentration.date_collecte} />
+            {reinsurers.map(({ c, mdt }) => (
+              <p key={c.id} className="mt-1 text-xs text-ink-2" data-testid="reinsurance-note">
+                {t(d.companiesPage.reinsuranceNote, { nom: c.nom })}{" "}
+                {mdt !== null && (
+                  <Link href={`/${locale}/compagnies/${c.id}/`} className="text-accent underline underline-offset-2">
+                    {t(d.companiesPage.reinsurancePremiums, { nom: c.nom, y: conc?.annee ?? "", v: fmtNumber(mdt, locale, 1) ?? "" })}
+                  </Link>
                 )}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-      <Card>
-        <DataTable columns={columns} rows={rows} filename="compagnies" caption={d.companiesPage.title} exportLabel={d.exportLabel} />
-        <SourceNote locale={locale} sourceId="cga_stats" url={market.concentration.url_document} collected={market.concentration.date_collecte} />
-        {reinsurers.map(({ c, mdt }) => (
-          <p key={c.id} className="mt-1 text-xs text-ink-2" data-testid="reinsurance-note">
-            {t(d.companiesPage.reinsuranceNote, { nom: c.nom })}{" "}
-            {mdt !== null && (
-              <Link href={`/${locale}/compagnies/${c.id}/`} className="text-accent underline underline-offset-2">
-                {t(d.companiesPage.reinsurancePremiums, { nom: c.nom, y: conc?.annee ?? "", v: fmtNumber(mdt, locale, 1) ?? "" })}
-              </Link>
+              </p>
+            ))}
+            {listedAt && (
+              <p className="mt-1 text-xs text-ink-2">
+                <a href={listedAt.cotee_url ?? undefined} target="_blank" rel="noopener" className="hover:underline">
+                  {t(d.companiesPage.listedSource, { date: fmtDate(listedAt.cotee_verifiee_le, locale) ?? "" })}
+                </a>
+              </p>
             )}
-          </p>
-        ))}
-        {listedAt && (
-          <p className="mt-1 text-xs text-ink-2">
-            <a href={listedAt.cotee_url ?? undefined} target="_blank" rel="noopener" className="hover:underline">
-              {t(d.companiesPage.listedSource, { date: fmtDate(listedAt.cotee_verifiee_le, locale) ?? "" })}
-            </a>
-          </p>
-        )}
-      </Card>
+          </Card>
+        </PageTab>
+      </PageTabs>
     </>
   );
 }

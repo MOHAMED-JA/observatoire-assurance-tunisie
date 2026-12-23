@@ -1,5 +1,7 @@
 "use client";
 
+import { PageTab, PageTabs } from "./page-tabs";
+import { getSpacesDict } from "@/lib/i18n-spaces";
 import { IndHint } from "./ind-hint";
 import { ArrowDownRight, ArrowUpRight, Check, CircleAlert, ExternalLink, Minus, ShieldCheck, Sparkles, TriangleAlert } from "lucide-react";
 import { useMemo, useState, type CSSProperties } from "react";
@@ -208,6 +210,7 @@ function AttentionList({ items, b, locale, t, good }: { items: Attention[]; b: B
 
 export function BenchmarkExplorer({ locale, data: b }: { locale: SiteLocale; data: Benchmark }) {
   const d = getDict(locale);
+  const sp = getSpacesDict(locale).tabs;
   const t = getBenchDict(locale);
   const last = Math.max(...b.annees);
   const ids = b.entites.map((x) => x.id);
@@ -273,8 +276,10 @@ export function BenchmarkExplorer({ locale, data: b }: { locale: SiteLocale; dat
         </div>
       </div>
 
+      <PageTabs locale={locale} className="mt-4 scroll-mt-16" tabs={[{ id: "essentiel", label: sp.essentiel! }, ...SECTIONS.map((s) => ({ id: s, label: t.sections[s] })), { id: "methode", label: sp.methode! }]}>
+      <PageTab id="essentiel">
       {/* En-tête de la compagnie */}
-      <section key={`${e.id}-${year}`} className="relative mt-6 overflow-hidden rounded-3xl border border-[var(--brand-line)] bg-surface p-5 shadow-panel md:p-7" data-testid="bm-hero">
+      <section key={`${e.id}-${year}`} className="relative overflow-hidden rounded-3xl border border-[var(--brand-line)] bg-surface p-5 shadow-panel md:p-7" data-testid="bm-hero">
         <div aria-hidden className="bm-glow pointer-events-none absolute inset-0" />
         <div aria-hidden className="bm-grid pointer-events-none absolute inset-0 opacity-60" />
         <div aria-hidden className="bm-band pointer-events-none absolute inset-x-0 top-0 h-1" data-testid="bm-band" />
@@ -338,23 +343,19 @@ export function BenchmarkExplorer({ locale, data: b }: { locale: SiteLocale; dat
       </section>
 
       <BenchmarkExport locale={locale} b={b} e={e} year={year} mode={mode} members={members} />
+      </PageTab>
 
-      {/* Rubriques détaillées, dans l'ordre du classeur de référence */}
-      <h2 className="mt-10 font-display text-xl font-semibold">{t.sectionsTitle}</h2>
-      <nav aria-label={t.sectionsTitle} className="sticky top-16 z-10 -mx-1 mt-3 overflow-x-auto px-1 py-2 glass rounded-xl no-print">
-        <ul className="flex gap-1.5 whitespace-nowrap">
-          {SECTIONS.map((s) => (
-            <li key={s}><a href={`#bm-${s}`} className="inline-flex min-h-8 items-center rounded-full border border-line px-3 text-xs text-ink-2 hover:border-[var(--brand)] hover:text-ink">{t.sections[s]}</a></li>
-          ))}
-        </ul>
-      </nav>
-      <p className="mt-2 text-xs text-ink-2">{t.positioningHelp}</p>
-      <div className="mt-4 space-y-6">
-        {SECTIONS.map((s) => <SectionCard key={`${s}-${e.id}`} b={b} e={e} s={s} members={members} year={year} locale={locale} t={t} mode={mode} />)}
-      </div>
+      {/* Une partie par rubrique du classeur de référence, dans le même ordre */}
+      {SECTIONS.map((s) => (
+        <PageTab key={s} id={s}>
+          <p className="mb-3 text-xs text-ink-2">{t.positioningHelp}</p>
+          <SectionCard key={`${s}-${e.id}`} b={b} e={e} s={s} members={members} year={year} locale={locale} t={t} mode={mode} />
+        </PageTab>
+      ))}
 
+      <PageTab id="methode">
       {/* Méthode */}
-      <section className="mt-8 grid gap-6 lg:grid-cols-2">
+      <section className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border border-line bg-surface p-5 shadow-panel" data-testid="bm-solv-method">
           <h3 className="font-display text-lg font-semibold">{t.solvTitle}</h3>
           <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed text-ink-2">
@@ -375,6 +376,8 @@ export function BenchmarkExplorer({ locale, data: b }: { locale: SiteLocale; dat
           </p>
         </div>
       </section>
+      </PageTab>
+      </PageTabs>
       {years.length === 0 && <p className="mt-4 text-sm text-ink-2">{t.emptyYear}</p>}
     </div>
   );

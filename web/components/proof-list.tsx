@@ -7,7 +7,7 @@ import { fill, getPlusDict } from "@/lib/i18n-plus";
 import { TBody, TD, TH, THead, TR, Table } from "./ui/table";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const STEP = 50;
+const STEP = 15;
 
 interface ProofDoc { url: string; sha256: string | null; archive: string | null; archive_le: string | null; statut: string }
 interface Proofs { documents: ProofDoc[]; resume: Record<string, number> }

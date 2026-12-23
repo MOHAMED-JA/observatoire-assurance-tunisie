@@ -11,8 +11,14 @@ import { getDict, t } from "@/lib/i18n";
 import { PATHS } from "@/lib/nav";
 import { REG_NO_FILTER, docTitle, docTitleLang, refLine, docVersionYear, docYear, filterDocs, filtersFromQuery, filtersToQuery, type RegFilters } from "@/lib/reglementation";
 import type { RegDocument, Reglementation } from "@/lib/types";
+import { PageTab, PageTabs } from "./page-tabs";
+import { Pager } from "./ui/pager";
+import { getSpacesDict } from "@/lib/i18n-spaces";
 import { cn } from "@/lib/utils";
 import { trLabel } from "@/lib/data-labels";
+
+/** Documents par page. */
+const PAGE = 10;
 
 function LangChips({ doc, locale }: { doc: RegDocument; locale: Locale }) {
   const r = getDict(locale).regulation;
@@ -38,9 +44,15 @@ export function RegulationList({ locale, data }: { locale: Locale; data: Regleme
 
   useEffect(() => { setF(filtersFromQuery(window.location.search)); }, []);
   useEffect(() => {
-    const url = `${window.location.pathname}${filtersToQuery(f)}`;
-    if (url !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", url);
+    // la partie ouverte (?onglet=…) est tenue par les onglets de la page
+    const p = new URLSearchParams(filtersToQuery(f)), tab = new URLSearchParams(window.location.search).get("onglet");
+    if (tab) p.set("onglet", tab);
+    const q = p.toString(), url = `${window.location.pathname}${q ? `?${q}` : ""}`;
+    if (url !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", url + window.location.hash);
   }, [f]);
+  const [page, setPage] = useState(0);
+  useEffect(() => setPage(0), [f]);
+  const sp = getSpacesDict(locale).tabs;
 
   const docs = data.documents;
   const codes = useMemo(() => docs.filter((x) => x.type === "code"), [docs]);
@@ -56,47 +68,8 @@ export function RegulationList({ locale, data }: { locale: Locale; data: Regleme
   const second = (doc: RegDocument) => { const l = docTitleLang(doc, locale) === "fr" ? "ar" : "fr"; return doc.titres[l] ? { l, x: doc.titres[l] } : null; };
 
   return (
-    <div className="space-y-10">
-      <section aria-labelledby="reg-codes">
-        <h2 id="reg-codes" className="text-lg font-semibold tracking-tight">{r.codes}</h2>
-        <p className="mt-1 text-sm text-ink-2">{r.codesSub}</p>
-        <ul className="mt-4 grid gap-4 md:grid-cols-2" data-testid="reg-codes">
-          {codes.map((doc) => {
-            const y = docVersionYear(doc);
-            const n = Math.max(doc.versions.fr?.nb_articles ?? 0, doc.versions.ar?.nb_articles ?? 0);
-            return (
-              <li key={doc.slug}>
-                <Link href={href(doc)} className="group flex h-full flex-col gap-3 rounded-2xl border border-line bg-surface p-5 shadow-panel transition-colors hover:border-accent focus-visible:border-accent">
-                  <span className="flex items-start gap-3">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] text-accent"><BookOpen size={20} aria-hidden /></span>
-                    <span className="min-w-0">
-                      <span className="block font-semibold leading-snug" lang={docTitleLang(doc, locale)}>{docTitle(doc, locale)}</span>
-                      {second(doc) && (
-                        <span className="mt-0.5 block text-sm text-ink-2" dir={second(doc)!.l === "ar" ? "rtl" : "ltr"} lang={second(doc)!.l}>{second(doc)!.x}</span>
-                      )}
-                    </span>
-                  </span>
-                  <span className="flex flex-wrap items-center gap-2 text-xs text-ink-2">
-                    <LangChips doc={doc} locale={locale} />
-                    {n > 0 && <span>{t(r.articles, { n })}</span>}
-                    {y && <span>· {t(r.versionOf, { y })}</span>}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        {data.codes_manquants.length > 0 && (
-          <div className="mt-4 rounded-2xl border border-dashed border-line bg-surface-2 p-4 text-sm text-ink-2" data-testid="reg-missing">
-            <p className="font-medium text-ink">{r.missingTitle}</p>
-            <ul className="mt-1 list-disc ps-5 text-ink">
-              {data.codes_manquants.map((c) => <li key={c.code} lang={locale === "ar" ? "ar" : "fr"}>{locale === "ar" ? c.ar : c.fr}</li>)}
-            </ul>
-            <p className="mt-1 leading-relaxed">{r.missingText}</p>
-          </div>
-        )}
-      </section>
-
+    <PageTabs locale={locale} tabs={[{ id: "textes", label: `${sp.textes} (${others.length})` }, { id: "codes", label: `${sp.codes} (${codes.length})` }]}>
+      <PageTab id="textes">
       <section aria-labelledby="reg-texts" className="grid gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
         <h2 id="reg-texts" className="sr-only">{r.title}</h2>
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start" aria-label={r.searchLabel}>
@@ -142,17 +115,17 @@ export function RegulationList({ locale, data }: { locale: Locale; data: Regleme
           {data.nb_doublons > 0 && <p className="text-xs leading-relaxed text-ink-2">{t(r.duplicatesNote, { n: data.nb_doublons })}</p>}
         </aside>
 
-        <div className="min-w-0">
+        <div id="reg-top" className="min-w-0 scroll-mt-36">
           <p className="mb-3 text-sm text-ink-2" aria-live="polite" data-testid="reg-count">
             {shown.length === 1 ? r.count1 : t(r.count, { n: shown.length })}
           </p>
           {shown.length === 0 ? <p className="text-ink-2">{r.empty}</p> : (
             <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface" data-testid="reg-list">
-              {shown.map((doc) => {
+              {shown.map((doc, i) => {
                 const y = docVersionYear(doc) ?? docYear(doc);
                 const srcs = [...new Set(Object.values(doc.versions).map((v) => v!.source_id))];
                 return (
-                  <li key={doc.slug}>
+                  <li key={doc.slug} hidden={Math.floor(i / PAGE) !== page}>
                     <Link href={href(doc)} className="group flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-surface-2 focus-visible:bg-surface-2">
                       <FileText size={18} className="mt-0.5 shrink-0 text-ink-2" aria-hidden />
                       <span className="min-w-0 flex-1">
@@ -172,8 +145,51 @@ export function RegulationList({ locale, data }: { locale: Locale; data: Regleme
               })}
             </ul>
           )}
+          <Pager locale={locale} page={page} pages={Math.ceil(shown.length / PAGE)} onPage={setPage} anchor="reg-top" />
         </div>
       </section>
-    </div>
+      </PageTab>
+      <PageTab id="codes">
+      <section aria-labelledby="reg-codes">
+        <h2 id="reg-codes" className="text-lg font-semibold tracking-tight">{r.codes}</h2>
+        <p className="mt-1 text-sm text-ink-2">{r.codesSub}</p>
+        <ul className="mt-4 grid gap-4 md:grid-cols-2" data-testid="reg-codes">
+          {codes.map((doc) => {
+            const y = docVersionYear(doc);
+            const n = Math.max(doc.versions.fr?.nb_articles ?? 0, doc.versions.ar?.nb_articles ?? 0);
+            return (
+              <li key={doc.slug}>
+                <Link href={href(doc)} className="group flex h-full flex-col gap-3 rounded-2xl border border-line bg-surface p-5 shadow-panel transition-colors hover:border-accent focus-visible:border-accent">
+                  <span className="flex items-start gap-3">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] text-accent"><BookOpen size={20} aria-hidden /></span>
+                    <span className="min-w-0">
+                      <span className="block font-semibold leading-snug" lang={docTitleLang(doc, locale)}>{docTitle(doc, locale)}</span>
+                      {second(doc) && (
+                        <span className="mt-0.5 block text-sm text-ink-2" dir={second(doc)!.l === "ar" ? "rtl" : "ltr"} lang={second(doc)!.l}>{second(doc)!.x}</span>
+                      )}
+                    </span>
+                  </span>
+                  <span className="flex flex-wrap items-center gap-2 text-xs text-ink-2">
+                    <LangChips doc={doc} locale={locale} />
+                    {n > 0 && <span>{t(r.articles, { n })}</span>}
+                    {y && <span>· {t(r.versionOf, { y })}</span>}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        {data.codes_manquants.length > 0 && (
+          <div className="mt-4 rounded-2xl border border-dashed border-line bg-surface-2 p-4 text-sm text-ink-2" data-testid="reg-missing">
+            <p className="font-medium text-ink">{r.missingTitle}</p>
+            <ul className="mt-1 list-disc ps-5 text-ink">
+              {data.codes_manquants.map((c) => <li key={c.code} lang={locale === "ar" ? "ar" : "fr"}>{locale === "ar" ? c.ar : c.fr}</li>)}
+            </ul>
+            <p className="mt-1 leading-relaxed">{r.missingText}</p>
+          </div>
+        )}
+      </section>
+      </PageTab>
+    </PageTabs>
   );
 }

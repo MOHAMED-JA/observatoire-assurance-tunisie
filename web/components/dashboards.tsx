@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Activity as ActivityIcon, AlertTriangle, CalendarRange, HeartPulse, RotateCcw, Trophy } from "lucide-react";
+import { useMemo, useState, type ReactNode } from "react";
+import { Activity as ActivityIcon, AlertTriangle, CalendarRange, HeartPulse, RotateCcw, Trophy, Pin } from "lucide-react";
 import { Chart } from "./chart";
 import { ChartTable, DataTable, type Cell, type Column } from "./data-table";
 import { Select } from "./ui/select";
+import { getSpacesDict } from "@/lib/i18n-spaces";
 import { ViewPanel, ViewTabs } from "./view-tabs";
 import { detectSignals, quarterValues, rolling12, scoreCompanies, type Criterion } from "@/lib/dashboards";
 import { fmtTarget, colon, pctSign, fmtDate, fmtNumber, fmtPeriod, pctChange, toNumber, type Locale } from "@/lib/format";
@@ -33,11 +34,11 @@ export interface DashData {
   santeRatios: (HealthComponent & { fr: string; ar: string; cibleTexte: string })[];
 }
 
-const TABS = ["semestre", "trimestres", "signaux", "notation", "sante"] as const;
+const TABS = ["semestre", "trimestres", "signaux", "notation", "sante", "epingles"] as const;
 type Tab = (typeof TABS)[number];
-const ICONS = { semestre: CalendarRange, trimestres: ActivityIcon, signaux: AlertTriangle, notation: Trophy, sante: HeartPulse };
+const ICONS = { semestre: CalendarRange, trimestres: ActivityIcon, signaux: AlertTriangle, notation: Trophy, sante: HeartPulse, epingles: Pin };
 
-export function Dashboards({ locale, data, companies }: { locale: Locale; data: DashData; companies: DashCompany[] }) {
+export function Dashboards({ locale, data, companies, pins }: { locale: Locale; data: DashData; companies: DashCompany[]; pins: ReactNode }) {
   const d = getDict(locale);
   const t = getPlusDict(locale).dash;
   const names = useMemo(() => new Map(companies.map((c) => [c.id, c.nom])), [companies]);
@@ -157,7 +158,7 @@ export function Dashboards({ locale, data, companies }: { locale: Locale; data: 
   return (
     <div>
       <ViewTabs id="tb" bleed="-mx-4 px-4" label={t.tabsLabel} value={tab} locale={locale} onChange={setTab}
-        options={TABS.map((v) => ({ value: v, label: t.tabs[v], icon: ICONS[v] }))} />
+        options={TABS.map((v) => ({ value: v, label: v === "epingles" ? getSpacesDict(locale).tabs.epingles! : t.tabs[v], icon: ICONS[v] }))} />
 
       {tab === "semestre" && (
         <ViewPanel id="tb" value="semestre" hint={t.hints.semestre}>
@@ -320,6 +321,7 @@ export function Dashboards({ locale, data, companies }: { locale: Locale; data: 
           <div className="mt-6"><DataTable columns={hCols} rows={hRows} filename="indice-sante-secteur" caption={t.health.chartTitle} exportLabel={d.exportLabel} /></div>
         </ViewPanel>
       )}
+      {tab === "epingles" && <ViewPanel id="tb" value="epingles">{pins}</ViewPanel>}
     </div>
   );
 }

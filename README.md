@@ -104,7 +104,7 @@ Pages en français, arabe et anglais, sans nouvelle source ; textes dans `web/li
 
 ## Copilote vocal et ville 3D (22/12/2026)
 
-- **Copilote** (bouton rond de toutes les pages, `/copilote/`) : `web/lib/copilot.ts` reconnaît les ordres (ouvrir, comparer,
+- **Copilote** (bouton rond de toutes les pages, et page Assistant) : `web/lib/copilot.ts` reconnaît les ordres (ouvrir, comparer,
   fusionner, expliquer une variation, se taire) ; toute autre phrase va à `web/lib/copilot-brain.ts`, partagé avec `/assistant/`.
   Il combine les données publiées : avis sur une compagnie, seuils, sommes et écarts, évolutions, comptes d'une branche,
   code des assurances, vocabulaire, pays voisins. Il répond dans la langue de la question (français, arabe, tunisien, anglais)
@@ -120,6 +120,19 @@ Pages en français, arabe et anglais, sans nouvelle source ; textes dans `web/li
   et même parcelle pour toutes les années (`web/lib/city.ts`, scène three.js dans `city-scene.ts`). Promenade au clavier,
   au doigt ou avec un casque WebXR ; tableau équivalent sous la scène, avec l'évolution des primes sur un an (calculée
   seulement si l'exercice précédent est publié). Les anciennes adresses `/galaxie/` et `/realite-augmentee/` y mènent.
+
+## Douze espaces et pages en onglets (23/12/2026)
+
+- **Menu** : les rubriques sont réunies en douze espaces (marché, compagnies, comparer, branches, analyse, prévoir, bourse
+  et taux, agents, réglementation, actualités, assistant, apprendre), définis une seule fois dans `SPACES` (`web/lib/nav.ts`).
+  Les outils avancés (graphiques, SQL, données à une date, présentation, salle de contrôle) sont à part (`NAV_TOOLS`).
+  Chaque page montre en haut les pages de son espace (`components/space-tabs.tsx`).
+- **Rubriques réunies** : le comparateur est un onglet du duel, le copilote est sur la page Assistant, le simulateur est un
+  onglet des projections et « Mon tableau de bord » un onglet des tableaux de bord. Les anciennes adresses (`/comparateur/`,
+  `/copilote/`, `/simulateur/`, `/mon-tableau/`) redirigent en gardant leurs paramètres (`components/moved.tsx`).
+- **Pages longues** : une partie affichée à la fois (`components/page-tabs.tsx`). L'adresse garde la partie ouverte
+  (`?onglet=…`) ; une ancre ou le paramètre d'un ancien lien ouvre la bonne partie. Les parties masquées restent dans le HTML,
+  donc visibles des moteurs de recherche. Les longues listes sont paginées (`components/ui/pager.tsx`).
 
 ## Laboratoire : huit fonctions (23/12/2026)
 
@@ -349,7 +362,7 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   l'exécute et dit comment la question a été comprise. Une question sans indicateur reconnu, ou une société
   sans valeur publiée pour cet indicateur, est signalée telle quelle : rien n'est deviné.
 
-- **Simulateur de scénarios** (`/simulateur/`) : croissance des primes, inflation des sinistres, choc de
+- **Simulateur de scénarios** (`/projections/?onglet=hypotheses`) : croissance des primes, inflation des sinistres, choc de
   sinistralité, variation du TMM et de sa répercussion, frais ; ratio combiné, rendement des placements et
   résultat recalculés à partir du dernier exercice publié. Formules affichées, calcul non officiel.
 
@@ -454,11 +467,11 @@ Chaque valeur exportée porte : source, URL du document, date de publication, da
 ## Interface (Human Interface Guidelines d'Apple)
 
 - **Téléphone et tablette** : barre d'onglets en bas (Accueil, Marché, Compagnies, Analyse, Plus) ; « Plus » ouvre une
-  feuille qui liste toutes les autres rubriques, regroupées par thème avec une courte description (Échap ou le
+  feuille qui liste toutes les autres rubriques, réunies en douze espaces avec une courte description (Échap ou le
   bouton Fermer la referme).
-- **Grand écran** : barre de navigation en haut et grand menu « Rubriques » : toutes les rubriques en quatre thèmes
-  (Marché et sociétés, Suivi et veille, Outils, Comprendre), chacune avec son icône et une courte description.
-- **Pied de page** : les mêmes thèmes en colonnes, plus « À propos des données », et la dernière collecte réussie.
+- **Grand écran** : barre de navigation en haut et grand menu « Rubriques » : les douze espaces avec leurs pages,
+  puis les outils avancés.
+- **Pied de page** : les mêmes espaces, plus « À propos des données », et la dernière collecte réussie.
 - **Apparence** : par défaut claire ou sombre selon le réglage du système ; le bouton « Apparence » de l'en-tête
   permet de choisir Automatique, Clair ou Sombre (choix mémorisé sur l'appareil).
 - **Matériau translucide** (flou) réservé à l'en-tête et à la barre d'onglets. Il devient opaque si l'utilisateur

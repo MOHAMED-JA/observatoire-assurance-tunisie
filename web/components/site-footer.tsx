@@ -4,20 +4,23 @@ import { BrandMark } from "./brand";
 import type { SiteLocale } from "@/lib/format";
 import { fmtDateTime, colon } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
-import { NAV_ABOUT, NAV_GROUPS, PATHS, localeHref, type NavKey } from "@/lib/nav";
+import { getSpacesDict } from "@/lib/i18n-spaces";
+import { NAV_ABOUT, NAV_TOOLS, PATHS, SPACES, localeHref, type NavKey } from "@/lib/nav";
 import { NAV_ICONS } from "@/lib/nav-icons";
 import type { Meta } from "@/lib/types";
 
-/** Pied de page : présentation du site à gauche, puis les rubriques regroupées par thème (mêmes groupes que le grand
- *  menu « Rubriques »), et une barre basse avec la dernière collecte réussie. */
+/** Pied de page : présentation du site à gauche, puis les espaces du menu, les outils avancés et les pages sur
+ *  les données, et une barre basse avec la dernière collecte réussie. */
 export function SiteFooter({ locale, meta }: { locale: SiteLocale; meta: Meta }) {
   const d = getDict(locale);
-  const [data, follow, tools, learn] = NAV_GROUPS;
-  const columns: { id: string; title: string; keys: readonly NavKey[] }[][] = [
-    [{ id: data.id, title: d.navGroups[data.id], keys: data.keys }],
-    [{ id: follow.id, title: d.navGroups[follow.id], keys: follow.keys }],
-    [{ id: tools.id, title: d.navGroups[tools.id], keys: tools.keys }, { id: learn.id, title: d.navGroups[learn.id], keys: learn.keys }],
-    [{ id: "about", title: d.ui.footerAbout, keys: NAV_ABOUT }],
+  const sd = getSpacesDict(locale);
+  const item = (k: NavKey, label: string) => ({ k, label });
+  const half = Math.ceil(SPACES.length / 2);
+  const spaces = SPACES.map((x) => item(x.keys[0], sd.names[x.id]));
+  const columns = [
+    { id: "spaces", title: d.navGroups.all, items: spaces.slice(0, half), more: spaces.slice(half) },
+    { id: "tools", title: sd.tools, items: NAV_TOOLS.map((k) => item(k, d.nav[k])) },
+    { id: "about", title: d.ui.footerAbout, items: NAV_ABOUT.map((k) => item(k, d.nav[k])) },
   ];
   const last = fmtDateTime(meta.derniere_collecte_reussie, locale);
   return (
@@ -35,28 +38,28 @@ export function SiteFooter({ locale, meta }: { locale: SiteLocale; meta: Meta })
             <div className="pt-1"><AuthorCredit label={d.ui.author} linkLabel={d.ui.authorLink} /></div>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
-            {columns.map((col, i) => (
-              <div key={i} className="space-y-8">
-                {col.map((g) => (
-                  <nav key={g.id} aria-label={g.title}>
-                    <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white rtl:tracking-normal">{g.title}</p>
-                    <ul className="space-y-0.5">
-                      {g.keys.map((k) => {
+            {columns.map((g) => (
+              <nav key={g.id} aria-label={g.title} className={g.more ? "col-span-2" : undefined}>
+                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-white rtl:tracking-normal">{g.title}</p>
+                <div className={g.more ? "grid grid-cols-2 gap-x-6" : undefined}>
+                  {[g.items, ...(g.more ? [g.more] : [])].map((list, i) => (
+                    <ul key={i} className="space-y-0.5">
+                      {list.map(({ k, label }) => {
                         const Icon = NAV_ICONS[k];
                         return (
                           <li key={k}>
                             <Link href={localeHref(locale, PATHS[k])}
                               className="group -mx-2 flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-night-ink-2 transition-colors hover:bg-white/5 hover:text-white">
                               <Icon size={14} aria-hidden className="shrink-0 opacity-60 transition-opacity group-hover:opacity-100" />
-                              <span>{d.nav[k]}</span>
+                              <span>{label}</span>
                             </Link>
                           </li>
                         );
                       })}
                     </ul>
-                  </nav>
-                ))}
-              </div>
+                  ))}
+                </div>
+              </nav>
             ))}
           </div>
         </div>

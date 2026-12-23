@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PageTab, PageTabs } from "@/components/page-tabs";
+import { getSpacesDict } from "@/lib/i18n-spaces";
 import { sectionMeta } from "@/lib/seo";
 import { Exercices, Glossaire, type Exemple } from "@/components/apprendre";
 import { PageTitle } from "@/components/page-title";
@@ -66,13 +68,14 @@ export default async function ApprendrePage({ params }: { params: Promise<{ loca
   const t = getApprendreDict(locale);
   const noms = new Map(getCompanies().map((c) => [c.id, companyName(c.nom)]));
   const pool = poolExercices(getBenchmark(), getMarket().secteur?.parts ?? [], (id, libelle) => (id && noms.get(id)) || libelle);
+  const sp = getSpacesDict(locale).tabs;
   return (
     <>
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
-      <div className="space-y-10">
-        <Exercices pool={pool} locale={locale} />
-        <Glossaire termes={GLOSSAIRE} exemples={exemples(locale)} nav={getDict(locale).nav as Record<string, string>} locale={locale} />
-      </div>
+      <PageTabs locale={locale} tabs={[{ id: "glossaire", label: sp.glossaire! }, { id: "exercices", label: sp.exercices! }]}>
+        <PageTab id="glossaire"><Glossaire termes={GLOSSAIRE} exemples={exemples(locale)} nav={getDict(locale).nav as Record<string, string>} locale={locale} /></PageTab>
+        <PageTab id="exercices"><Exercices pool={pool} locale={locale} /></PageTab>
+      </PageTabs>
     </>
   );
 }

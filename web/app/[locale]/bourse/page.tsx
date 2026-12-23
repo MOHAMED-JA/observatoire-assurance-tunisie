@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PageTab, PageTabs } from "@/components/page-tabs";
+import { getSpacesDict } from "@/lib/i18n-spaces";
 import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ExternalLink, Info } from "lucide-react";
@@ -122,35 +124,40 @@ export default async function StockPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       <PageTitle locale={locale} title={d.stock.title} intro={d.stock.intro} />
-      <Card data-testid="stock-quotes" className="mb-6">
-        <div className="flex items-start gap-3">
-          <Info className="mt-0.5 shrink-0 text-ink-2" size={20} aria-hidden />
-          <div>
-            <h2 className="font-semibold">{d.stock.quotesTitle}</h2>
-            <p className="mt-1 text-sm text-ink-2">{d.stock.quotesText}</p>
-          </div>
-        </div>
-        <SourceNote locale={locale} sourceId="bvmt" url={bvmt?.url} collected={bvmt?.dernier_succes} />
-      </Card>
-      {sheets.length ? (
-        <div className="space-y-6">{sheets.map((s) => <Sheet key={s.company_id} s={s} locale={locale} />)}</div>
-      ) : <Card><p className="text-ink-2">{d.stock.none}</p></Card>}
-      <Card className="mt-6" data-testid="stock-listed">
-        <h2 className="text-lg font-semibold">{d.stock.listTitle}</h2>
-        {listed.length ? (
-          <>
-            <ul className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2">
-              {listed.map((c) => (
-                <li key={c.id}>
-                  <Link href={`/${locale}/compagnies/${c.id}/`} className="font-medium text-accent hover:underline">{c.nom}</Link>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-sm text-ink-2">{t(d.stock.listNote, { date: fmtDate(listedAt?.cotee_verifiee_le, locale) ?? d.na })}</p>
-          </>
-        ) : <p className="mt-2 text-ink-2">{d.na}</p>}
-        <SourceNote locale={locale} sourceId="cmf_ape" url={listedAt?.cotee_url ?? undefined} />
-      </Card>
+      {!sheets.length && <Card className="mb-6"><p className="text-ink-2">{d.stock.none}</p></Card>}
+      <PageTabs locale={locale} tabs={[
+        ...sheets.map((s) => ({ id: `c${s.company_id}`, label: companies.find((c) => c.id === s.company_id)?.nom ?? s.mnemonique ?? "" })),
+        { id: "liste", label: d.stock.listTitle }]}>
+        {sheets.map((s) => <PageTab key={s.company_id} id={`c${s.company_id}`}><Sheet s={s} locale={locale} /></PageTab>)}
+        <PageTab id="liste" className="space-y-6">
+          <Card data-testid="stock-quotes">
+            <div className="flex items-start gap-3">
+              <Info className="mt-0.5 shrink-0 text-ink-2" size={20} aria-hidden />
+              <div>
+                <h2 className="font-semibold">{d.stock.quotesTitle}</h2>
+                <p className="mt-1 text-sm text-ink-2">{d.stock.quotesText}</p>
+              </div>
+            </div>
+            <SourceNote locale={locale} sourceId="bvmt" url={bvmt?.url} collected={bvmt?.dernier_succes} />
+          </Card>
+          <Card data-testid="stock-listed">
+            <h2 className="text-lg font-semibold">{d.stock.listTitle}</h2>
+            {listed.length ? (
+              <>
+                <ul className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2">
+                  {listed.map((c) => (
+                    <li key={c.id}>
+                      <Link href={`/${locale}/compagnies/${c.id}/`} className="font-medium text-accent hover:underline">{c.nom}</Link>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-sm text-ink-2">{t(d.stock.listNote, { date: fmtDate(listedAt?.cotee_verifiee_le, locale) ?? d.na })}</p>
+              </>
+            ) : <p className="mt-2 text-ink-2">{d.na}</p>}
+            <SourceNote locale={locale} sourceId="cmf_ape" url={listedAt?.cotee_url ?? undefined} />
+          </Card>
+        </PageTab>
+      </PageTabs>
     </>
   );
 }

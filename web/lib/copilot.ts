@@ -71,7 +71,7 @@ export function parseCommand(text: string, scope: CopilotScope, locale: SiteLoca
   const href = (k: NavKey, q?: Record<string, string | number | undefined>) => {
     const base = localeHref(locale, PATHS[k]);
     const s = new URLSearchParams(Object.entries(q ?? {}).filter((e): e is [string, string | number] => e[1] !== undefined).map(([a, b]) => [a, String(b)])).toString();
-    return s ? `${base}?${s}` : base;
+    return s ? `${base}${base.includes("?") ? "&" : "?"}${s}` : base;
   };
 
   let u = none();

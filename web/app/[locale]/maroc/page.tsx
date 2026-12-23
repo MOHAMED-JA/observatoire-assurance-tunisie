@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PageTab, PageTabs } from "@/components/page-tabs";
+import { getSpacesDict } from "@/lib/i18n-spaces";
 import { sectionMeta } from "@/lib/seo";
 import { CircleCheck, Ruler, TriangleAlert } from "lucide-react";
 import { Chart } from "@/components/chart";
@@ -131,9 +133,13 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
   );
   const conc = c.concentration.at(-1);
   const groupLabel = (g: (typeof GROUPS)[number]) => t.groups[g];
+  const sp = getSpacesDict(locale).tabs;
   return (
     <>
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
+      <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "structure", label: sp.structure! }, { id: "finances", label: sp.finances! }, { id: "maroc", label: sp.maroc! },
+        ...(dz ? [{ id: "sinistres", label: sp.sinistres! }, { id: "algerie", label: sp.algerie! }] : []), ...(dz && soc ? [{ id: "algsoc", label: sp.algsoc! }] : []), { id: "methode", label: sp.methode! }]}>
+      <PageTab id="essentiel">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-testid="maroc-kpis">
         {three(fill(t.kpiPen, { y }), c.kpi.penTn, c.kpi.penMa, dk?.pen, "maroc-kpi-pen", 2)}
         {three(fill(t.kpiVie, { y }), c.kpi.vieTn, c.kpi.vieMa, dk?.personnes, "maroc-kpi-vie", 1, "*")}
@@ -161,8 +167,10 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
         )}
       </div>
 
+      </PageTab>
+      <PageTab id="structure">
       {c.structure && (
-        <Card className="mt-6" data-testid="maroc-structure">
+        <Card data-testid="maroc-structure">
           <CardHeader><div><CardTitle>{fill(t.structTitle, { y: c.structure.annee })}</CardTitle><CardDescription>{t.structSub}</CardDescription></div></CardHeader>
           <Chart kind="hbar" locale={locale} categories={GROUPS.map((g) => t.groupsShort[g])} unit="%" digits={1} height={320} ariaLabel={fill(t.structTitle, { y: c.structure.annee })}
             series={[{ name: t.tn, data: GROUPS.map((g) => c.structure!.tn[g]), slot: 0 }, { name: t.ma, data: GROUPS.map((g) => c.structure!.ma[g]), slot: 1 }]} />
@@ -203,7 +211,9 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
         )}
       </div>
 
-      <section className="mt-10" aria-labelledby="maroc-fin" data-testid="maroc-finance">
+      </PageTab>
+      <PageTab id="finances">
+      <section aria-labelledby="maroc-fin" data-testid="maroc-finance">
         <h2 id="maroc-fin" className="font-display text-xl font-medium">{t.finTitle}</h2>
         <p className="mt-1 max-w-[80ch] text-sm text-ink-2">{t.finIntro}</p>
         <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -245,6 +255,11 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
               {maroc.sources.distribution_agents && <SourceNote locale={locale} sourceId="acaps_maroc" url={pageUrl(maroc.sources.distribution_agents.url, maroc.sources.distribution_agents.page)} page={maroc.sources.distribution_agents.page} />}
             </Card>
           )}
+        </div>
+      </section>
+      </PageTab>
+      <PageTab id="maroc">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {f.solidite.years.length > 0 && (
             <MaChart locale={locale} id="solidite" title={t.solTitle} sub={t.solSub} years={f.solidite.years} names={t.solNames} series={f.solidite.series} maroc={maroc} code="fonds_propres" />
           )}
@@ -257,8 +272,6 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
             </MaChart>
           )}
         </div>
-      </section>
-
       {c.micro.length > 0 && (
         <Card className="mt-6" data-testid="maroc-micro">
           <CardHeader><div><CardTitle>{t.microTitle}</CardTitle><CardDescription>{t.microSub}</CardDescription></div></CardHeader>
@@ -275,97 +288,9 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
           </div>
         </Card>
       )}
-
+      </PageTab>
       {dz && (
-        <section className="mt-10" aria-labelledby="algerie-titre" data-testid="algerie">
-          <h2 id="algerie-titre" className="font-display text-xl font-medium">{t.dz.title}</h2>
-          <p className="mt-1 max-w-[80ch] text-sm text-ink-2">{t.dz.intro}</p>
-          {(() => {
-            const last = dz.rows.at(-1)!;
-            const tile = (label: string, value: string, unit: string, testId: string, raw: number | null) => (
-              <div className="rounded-2xl border border-line bg-surface p-5 shadow-panel" data-testid={testId}>
-                <p className="text-sm text-ink-2">{label}</p>
-                <p className="mt-3 tabular font-display text-[1.6rem] leading-none" data-value={raw ?? "na"}>{value}{raw !== null && <span className="ms-1 text-sm text-ink-2">{unit}</span>}</p>
-              </div>
-            );
-            return (
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                {tile(fill(t.dz.kpiTotal, { y: last.annee }), pct(last.totalMds), t.dz.mds, "algerie-kpi-total", last.totalMds)}
-                {dz.penetration.last && tile(fill(t.dz.kpiPen, { y: dz.penetration.last.annee }), pct(dz.penetration.last.valeur, 2), "%", "algerie-kpi-pen", dz.penetration.last.valeur)}
-                {tile(fill(t.dz.kpiGrowth, { from: dz.growth.from, to: dz.growth.to }), pct(dz.growth.dz), "%", "algerie-kpi-croissance", dz.growth.dz)}
-                {tile(fill(t.dz.kpiPers, { y: last.annee }), pct(last.personnes), "%", "algerie-kpi-personnes", last.personnes)}
-              </div>
-            );
-          })()}
-          <div className="mt-6 grid grid-cols-1 gap-6">
-            {dz.penetration.last && (
-              <Card data-testid="algerie-penetration">
-                <CardHeader><div><CardTitle>{t.dz.penTitle}</CardTitle><CardDescription>{t.dz.penSub}</CardDescription></div></CardHeader>
-                <Chart kind="line" locale={locale} categories={dz.penetration.years.map(String)} unit="%" digits={2} ariaLabel={t.dz.penTitle}
-                  series={[{ name: t.tn, data: dz.penetration.tn, slot: 0 }, { name: t.ma, data: dz.penetration.ma, slot: 1 }, { name: t.dz.name, data: dz.penetration.dz, slot: 2 }]} />
-                <Cmp locale={locale} id="dz-penetration" level="close" why={t.cmp.dzPen} />
-                <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.penNote}</p>
-                <ChartTable summary={d.showTable} caption={t.dz.penTitle} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-penetration"
-                  columns={[{ label: d.year }, { label: `${t.tn} (%)`, numeric: true }, { label: `${t.ma} (%)`, numeric: true }, { label: `${t.dz.name} (%)`, numeric: true }]}
-                  rows={dz.penetration.years.map((yr, i) => [{ raw: yr, text: String(yr) }, ...[dz.penetration.tn, dz.penetration.ma, dz.penetration.dz].map((s) => ({ raw: s[i] ?? null, text: pct(s[i], 2) }))])} />
-                <Sources locale={locale} sector={sector} maroc={maroc} code="penetration" />
-                <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(dz.rows.at(-1)!.url, dz.rows.at(-1)!.page)} page={dz.rows.at(-1)!.page} />
-                {[...new Map(dz.rows.filter((r) => r.pibSource).map((r) => [r.pibSource!.url, r.pibSource!])).values()].map((src) => (
-                  <SourceNote key={src.url} locale={locale} sourceId="ons_algerie" url={pageUrl(src.url, src.page)} page={src.page} />
-                ))}
-              </Card>
-            )}
-            {dz.index.base !== null && (
-              <Card data-testid="algerie-indice">
-                <CardHeader><div><CardTitle>{fill(t.dz.indexTitle, { y: dz.index.base })}</CardTitle><CardDescription>{fill(t.dz.indexSub, { y: dz.index.base })}</CardDescription></div></CardHeader>
-                <Chart kind="line" locale={locale} categories={dz.index.years.map(String)} unit="" digits={1} ariaLabel={fill(t.dz.indexTitle, { y: dz.index.base })}
-                  series={[{ name: t.tn, data: dz.index.tn, slot: 0 }, { name: t.ma, data: dz.index.ma, slot: 1 }, { name: t.dz.name, data: dz.index.dz, slot: 2 }]} />
-                <Cmp locale={locale} id="dz-indice" level="close" why={t.cmp.index} />
-                <ChartTable summary={d.showTable} caption={fill(t.dz.indexTitle, { y: dz.index.base })} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-primes"
-                  columns={[{ label: d.year }, { label: t.tn, numeric: true }, { label: t.ma, numeric: true }, { label: t.dz.name, numeric: true }]}
-                  rows={dz.index.years.map((yr, i) => [{ raw: yr, text: String(yr) }, ...[dz.index.tn, dz.index.ma, dz.index.dz].map((s) => ({ raw: s[i] ?? null, text: pct(s[i]) }))])} />
-                <Sources locale={locale} sector={sector} maroc={maroc} code="primes_total" />
-                <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(dz.rows.at(-1)!.url, dz.rows.at(-1)!.page)} page={dz.rows.at(-1)!.page} />
-              </Card>
-            )}
-            {dz.structure && (() => {
-              const st = dz.structure;
-              const title = fill(t.dz.structTitle, { y: st.annee });
-              const val = (x: Record<string, number> | null, g: string) => (x ? x[g]! : null);
-              return (
-                <Card data-testid="algerie-structure">
-                  <CardHeader><div><CardTitle>{title}</CardTitle><CardDescription>{t.dz.structSub}</CardDescription></div></CardHeader>
-                  <Chart kind="hbar" locale={locale} categories={STRUCT4.map((g) => t.dz.structGroups[g])} unit="%" digits={1} height={300} ariaLabel={title}
-                    series={[{ name: t.tn, data: STRUCT4.map((g) => val(st.tn, g)), slot: 0 }, { name: t.ma, data: STRUCT4.map((g) => val(st.ma, g)), slot: 1 }, { name: t.dz.name, data: STRUCT4.map((g) => val(st.dz, g)), slot: 2 }]} />
-                  <Cmp locale={locale} id="dz-structure" level="close" why={t.cmp.dzStruct} />
-                  <p className="mt-2 max-w-[90ch] text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.structNote}{st.estime && <> {t.dz.estime}.</>}</p>
-                  <ChartTable summary={d.showTable} caption={title} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-structure"
-                    columns={[{ label: "" }, { label: `${t.tn} (%)`, numeric: true }, { label: `${t.ma} (%)`, numeric: true }, { label: `${t.dz.name} (%)`, numeric: true }]}
-                    rows={STRUCT4.map((g) => [{ raw: t.dz.structGroups[g], text: t.dz.structGroups[g] }, ...[st.tn, st.ma, st.dz].map((x) => ({ raw: val(x, g), text: val(x, g) === null ? t.na : pct(val(x, g)) }))])} />
-                  <Sources locale={locale} sector={sector} maroc={maroc} code="primes_branche" />
-                  <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(st.url, st.page)} page={st.page} />
-                </Card>
-              );
-            })()}
-
-            {dz.branches && (() => {
-              const br = dz.branches;
-              const names = t.dz.brNames;
-              return (
-                <Card data-testid="algerie-branches">
-                  <CardHeader><div><CardTitle>{t.dz.brTitle}</CardTitle><CardDescription>{t.dz.brSub}</CardDescription></div></CardHeader>
-                  <Chart kind="bar" locale={locale} categories={br.years.map(String)} unit="%" digits={1} height={340} ariaLabel={t.dz.brTitle} trend={false}
-                    series={br.series.map((s, i) => ({ name: names[s.key], data: s.data, slot: i, stack: "dz" }))} />
-                  <p className="mt-2 max-w-[90ch] text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.brNote}
-                    {br.estimes.length > 0 && <> {t.dz.estime}{colon(locale)} {br.estimes.join(", ")}.</>}</p>
-                  <ChartTable summary={d.showTable} caption={t.dz.brTitle} exportLabel={d.exportLabel} filename="algerie-branches"
-                    columns={[{ label: d.year }, ...br.series.map((s) => ({ label: `${names[s.key]} (%)`, numeric: true }))]}
-                    rows={br.years.map((yr, i) => [{ raw: yr, text: String(yr) }, ...br.series.map((s) => ({ raw: s.data[i] ?? null, text: pct(s.data[i]) }))])} />
-                  <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(br.last.url, br.last.page)} page={br.last.page} />
-                </Card>
-              );
-            })()}
-
+        <PageTab id="sinistres" className="space-y-6">
             {dz.sinistres && (() => {
               const sn = dz.sinistres;
               const last = sn.at(-1)!;
@@ -442,7 +367,139 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                 </Card>
               );
             })()}
+        </PageTab>
+      )}
+      <PageTab id="algerie">
+      {dz && (
+        <section aria-labelledby="algerie-titre" data-testid="algerie">
+          <h2 id="algerie-titre" className="font-display text-xl font-medium">{t.dz.title}</h2>
+          <p className="mt-1 max-w-[80ch] text-sm text-ink-2">{t.dz.intro}</p>
+          {(() => {
+            const last = dz.rows.at(-1)!;
+            const tile = (label: string, value: string, unit: string, testId: string, raw: number | null) => (
+              <div className="rounded-2xl border border-line bg-surface p-5 shadow-panel" data-testid={testId}>
+                <p className="text-sm text-ink-2">{label}</p>
+                <p className="mt-3 tabular font-display text-[1.6rem] leading-none" data-value={raw ?? "na"}>{value}{raw !== null && <span className="ms-1 text-sm text-ink-2">{unit}</span>}</p>
+              </div>
+            );
+            return (
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                {tile(fill(t.dz.kpiTotal, { y: last.annee }), pct(last.totalMds), t.dz.mds, "algerie-kpi-total", last.totalMds)}
+                {dz.penetration.last && tile(fill(t.dz.kpiPen, { y: dz.penetration.last.annee }), pct(dz.penetration.last.valeur, 2), "%", "algerie-kpi-pen", dz.penetration.last.valeur)}
+                {tile(fill(t.dz.kpiGrowth, { from: dz.growth.from, to: dz.growth.to }), pct(dz.growth.dz), "%", "algerie-kpi-croissance", dz.growth.dz)}
+                {tile(fill(t.dz.kpiPers, { y: last.annee }), pct(last.personnes), "%", "algerie-kpi-personnes", last.personnes)}
+              </div>
+            );
+          })()}
+          <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+            {dz.penetration.last && (
+              <Card data-testid="algerie-penetration">
+                <CardHeader><div><CardTitle>{t.dz.penTitle}</CardTitle><CardDescription>{t.dz.penSub}</CardDescription></div></CardHeader>
+                <Chart kind="line" locale={locale} categories={dz.penetration.years.map(String)} unit="%" digits={2} ariaLabel={t.dz.penTitle}
+                  series={[{ name: t.tn, data: dz.penetration.tn, slot: 0 }, { name: t.ma, data: dz.penetration.ma, slot: 1 }, { name: t.dz.name, data: dz.penetration.dz, slot: 2 }]} />
+                <Cmp locale={locale} id="dz-penetration" level="close" why={t.cmp.dzPen} />
+                <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.penNote}</p>
+                <ChartTable summary={d.showTable} caption={t.dz.penTitle} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-penetration"
+                  columns={[{ label: d.year }, { label: `${t.tn} (%)`, numeric: true }, { label: `${t.ma} (%)`, numeric: true }, { label: `${t.dz.name} (%)`, numeric: true }]}
+                  rows={dz.penetration.years.map((yr, i) => [{ raw: yr, text: String(yr) }, ...[dz.penetration.tn, dz.penetration.ma, dz.penetration.dz].map((s) => ({ raw: s[i] ?? null, text: pct(s[i], 2) }))])} />
+                <Sources locale={locale} sector={sector} maroc={maroc} code="penetration" />
+                <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(dz.rows.at(-1)!.url, dz.rows.at(-1)!.page)} page={dz.rows.at(-1)!.page} />
+                {[...new Map(dz.rows.filter((r) => r.pibSource).map((r) => [r.pibSource!.url, r.pibSource!])).values()].map((src) => (
+                  <SourceNote key={src.url} locale={locale} sourceId="ons_algerie" url={pageUrl(src.url, src.page)} page={src.page} />
+                ))}
+              </Card>
+            )}
+            {dz.index.base !== null && (
+              <Card data-testid="algerie-indice">
+                <CardHeader><div><CardTitle>{fill(t.dz.indexTitle, { y: dz.index.base })}</CardTitle><CardDescription>{fill(t.dz.indexSub, { y: dz.index.base })}</CardDescription></div></CardHeader>
+                <Chart kind="line" locale={locale} categories={dz.index.years.map(String)} unit="" digits={1} ariaLabel={fill(t.dz.indexTitle, { y: dz.index.base })}
+                  series={[{ name: t.tn, data: dz.index.tn, slot: 0 }, { name: t.ma, data: dz.index.ma, slot: 1 }, { name: t.dz.name, data: dz.index.dz, slot: 2 }]} />
+                <Cmp locale={locale} id="dz-indice" level="close" why={t.cmp.index} />
+                <ChartTable summary={d.showTable} caption={fill(t.dz.indexTitle, { y: dz.index.base })} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-primes"
+                  columns={[{ label: d.year }, { label: t.tn, numeric: true }, { label: t.ma, numeric: true }, { label: t.dz.name, numeric: true }]}
+                  rows={dz.index.years.map((yr, i) => [{ raw: yr, text: String(yr) }, ...[dz.index.tn, dz.index.ma, dz.index.dz].map((s) => ({ raw: s[i] ?? null, text: pct(s[i]) }))])} />
+                <Sources locale={locale} sector={sector} maroc={maroc} code="primes_total" />
+                <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(dz.rows.at(-1)!.url, dz.rows.at(-1)!.page)} page={dz.rows.at(-1)!.page} />
+              </Card>
+            )}
+            {dz.structure && (() => {
+              const st = dz.structure;
+              const title = fill(t.dz.structTitle, { y: st.annee });
+              const val = (x: Record<string, number> | null, g: string) => (x ? x[g]! : null);
+              return (
+                <Card data-testid="algerie-structure">
+                  <CardHeader><div><CardTitle>{title}</CardTitle><CardDescription>{t.dz.structSub}</CardDescription></div></CardHeader>
+                  <Chart kind="hbar" locale={locale} categories={STRUCT4.map((g) => t.dz.structGroups[g])} unit="%" digits={1} height={300} ariaLabel={title}
+                    series={[{ name: t.tn, data: STRUCT4.map((g) => val(st.tn, g)), slot: 0 }, { name: t.ma, data: STRUCT4.map((g) => val(st.ma, g)), slot: 1 }, { name: t.dz.name, data: STRUCT4.map((g) => val(st.dz, g)), slot: 2 }]} />
+                  <Cmp locale={locale} id="dz-structure" level="close" why={t.cmp.dzStruct} />
+                  <p className="mt-2 max-w-[90ch] text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.structNote}{st.estime && <> {t.dz.estime}.</>}</p>
+                  <ChartTable summary={d.showTable} caption={title} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-structure"
+                    columns={[{ label: "" }, { label: `${t.tn} (%)`, numeric: true }, { label: `${t.ma} (%)`, numeric: true }, { label: `${t.dz.name} (%)`, numeric: true }]}
+                    rows={STRUCT4.map((g) => [{ raw: t.dz.structGroups[g], text: t.dz.structGroups[g] }, ...[st.tn, st.ma, st.dz].map((x) => ({ raw: val(x, g), text: val(x, g) === null ? t.na : pct(val(x, g)) }))])} />
+                  <Sources locale={locale} sector={sector} maroc={maroc} code="primes_branche" />
+                  <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(st.url, st.page)} page={st.page} />
+                </Card>
+              );
+            })()}
 
+            {dz.branches && (() => {
+              const br = dz.branches;
+              const names = t.dz.brNames;
+              return (
+                <Card data-testid="algerie-branches">
+                  <CardHeader><div><CardTitle>{t.dz.brTitle}</CardTitle><CardDescription>{t.dz.brSub}</CardDescription></div></CardHeader>
+                  <Chart kind="bar" locale={locale} categories={br.years.map(String)} unit="%" digits={1} height={340} ariaLabel={t.dz.brTitle} trend={false}
+                    series={br.series.map((s, i) => ({ name: names[s.key], data: s.data, slot: i, stack: "dz" }))} />
+                  <p className="mt-2 max-w-[90ch] text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.brNote}
+                    {br.estimes.length > 0 && <> {t.dz.estime}{colon(locale)} {br.estimes.join(", ")}.</>}</p>
+                  <ChartTable summary={d.showTable} caption={t.dz.brTitle} exportLabel={d.exportLabel} filename="algerie-branches"
+                    columns={[{ label: d.year }, ...br.series.map((s) => ({ label: `${names[s.key]} (%)`, numeric: true }))]}
+                    rows={br.years.map((yr, i) => [{ raw: yr, text: String(yr) }, ...br.series.map((s) => ({ raw: s.data[i] ?? null, text: pct(s.data[i]) }))])} />
+                  <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(br.last.url, br.last.page)} page={br.last.page} />
+                </Card>
+              );
+            })()}
+
+            <Card className="lg:col-span-2" data-testid="algerie-tableau">
+              <CardHeader><div><CardTitle>{t.dz.tableTitle}</CardTitle><CardDescription>{t.dz.tableSub}</CardDescription></div></CardHeader>
+              <div className="relative overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-line text-ink-2">
+                      <th className="py-2 text-start font-normal">{t.dz.cols.annee}</th>
+                      {(["total", "croissance", "pib", "pen", "personnes", "acceptations", "takaful"] as const).map((k) => <th key={k} className="py-2 ps-3 text-end font-normal">{t.dz.cols[k]}</th>)}
+                      <th className="py-2 ps-3 text-start font-normal">{t.dz.cols.source}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="tabular">
+                    {[...dz.rows].reverse().map((r) => (
+                      <tr key={r.annee} className="border-b border-line/60" data-testid={`algerie-${r.annee}`}>
+                        <th className="py-2 text-start font-normal">{r.annee}</th>
+                        <td className="whitespace-nowrap ps-3 text-end" data-value={r.totalMds}>{pct(r.totalMds)}</td>
+                        <td className="whitespace-nowrap ps-3 text-end">{r.croissance === null ? t.na : pct(r.croissance)}</td>
+                        <td className="whitespace-nowrap ps-3 text-end">{r.pibMds === null ? t.na : pct(r.pibMds)}</td>
+                        <td className="whitespace-nowrap ps-3 text-end" data-testid={`algerie-pen-${r.annee}`}>{r.penetration === null ? t.na : pct(r.penetration, 2)}</td>
+                        <td className="whitespace-nowrap ps-3 text-end">{pct(r.personnes)}</td>
+                        <td className="whitespace-nowrap ps-3 text-end">{pct(r.acceptations)}</td>
+                        <td className="whitespace-nowrap ps-3 text-end">{r.takaful === null ? t.na : pct(r.takaful, 2)}</td>
+                        <td className="whitespace-nowrap ps-3 text-start text-xs">
+                          <a href={pageUrl(r.url, r.page)} target="_blank" rel="noopener" className="text-accent hover:underline">{fill(t.dz.noteLink, { n: r.note, p: r.page })}</a>
+                          <span className="ms-1 text-ink-2">({r.revise ? t.dz.revise : t.dz.provisoire}{r.ocr ? `, ${t.dz.ocr}` : ""})</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.note}</p>
+              <p className="mt-2 text-xs leading-relaxed text-ink-2" data-testid="algerie-anciennes">{t.dz.oldNotes}</p>
+            </Card>
+          </div>
+        </section>
+      )}
+      </PageTab>
+      {dz && (
+        <PageTab id="algsoc">
             {soc && (
               <Card data-testid="algerie-societes">
                 <CardHeader><div><CardTitle>{t.dz.socTitle}</CardTitle><CardDescription>{t.dz.socSub}</CardDescription></div></CardHeader>
@@ -517,46 +574,10 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                 )}
               </Card>
             )}
-
-            <Card data-testid="algerie-tableau">
-              <CardHeader><div><CardTitle>{t.dz.tableTitle}</CardTitle><CardDescription>{t.dz.tableSub}</CardDescription></div></CardHeader>
-              <div className="relative overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-line text-ink-2">
-                      <th className="py-2 text-start font-normal">{t.dz.cols.annee}</th>
-                      {(["total", "croissance", "pib", "pen", "personnes", "acceptations", "takaful"] as const).map((k) => <th key={k} className="py-2 ps-3 text-end font-normal">{t.dz.cols[k]}</th>)}
-                      <th className="py-2 ps-3 text-start font-normal">{t.dz.cols.source}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="tabular">
-                    {[...dz.rows].reverse().map((r) => (
-                      <tr key={r.annee} className="border-b border-line/60" data-testid={`algerie-${r.annee}`}>
-                        <th className="py-2 text-start font-normal">{r.annee}</th>
-                        <td className="whitespace-nowrap ps-3 text-end" data-value={r.totalMds}>{pct(r.totalMds)}</td>
-                        <td className="whitespace-nowrap ps-3 text-end">{r.croissance === null ? t.na : pct(r.croissance)}</td>
-                        <td className="whitespace-nowrap ps-3 text-end">{r.pibMds === null ? t.na : pct(r.pibMds)}</td>
-                        <td className="whitespace-nowrap ps-3 text-end" data-testid={`algerie-pen-${r.annee}`}>{r.penetration === null ? t.na : pct(r.penetration, 2)}</td>
-                        <td className="whitespace-nowrap ps-3 text-end">{pct(r.personnes)}</td>
-                        <td className="whitespace-nowrap ps-3 text-end">{pct(r.acceptations)}</td>
-                        <td className="whitespace-nowrap ps-3 text-end">{r.takaful === null ? t.na : pct(r.takaful, 2)}</td>
-                        <td className="whitespace-nowrap ps-3 text-start text-xs">
-                          <a href={pageUrl(r.url, r.page)} target="_blank" rel="noopener" className="text-accent hover:underline">{fill(t.dz.noteLink, { n: r.note, p: r.page })}</a>
-                          <span className="ms-1 text-ink-2">({r.revise ? t.dz.revise : t.dz.provisoire}{r.ocr ? `, ${t.dz.ocr}` : ""})</span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.note}</p>
-              <p className="mt-2 text-xs leading-relaxed text-ink-2" data-testid="algerie-anciennes">{t.dz.oldNotes}</p>
-            </Card>
-          </div>
-        </section>
+        </PageTab>
       )}
-
-      <section className="mt-10 max-w-[90ch]" aria-labelledby="maroc-method">
+      <PageTab id="methode">
+      <section className="max-w-[90ch]" aria-labelledby="maroc-method">
         <h2 id="maroc-method" className="font-display text-xl font-medium">{t.method}</h2>
         <ul className="mt-3 list-disc space-y-2 ps-5 text-sm leading-relaxed text-ink-2">
           {[...t.methodItems, t.cmp.legend].map((m) => <li key={m}>{m}</li>)}
@@ -572,6 +593,8 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
           ))}
         </ul>
       </section>
+      </PageTab>
+      </PageTabs>
     </>
   );
 }

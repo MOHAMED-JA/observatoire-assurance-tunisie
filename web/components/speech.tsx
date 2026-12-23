@@ -125,6 +125,9 @@ function silence(): number {
   return id;
 }
 
+/** Arrête toute lecture en cours (changement de partie dans une page). */
+export const stopSpeech = () => { silence(); };
+
 const canSpeak = () => typeof window !== "undefined" && "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
 
 /** Dit des phrases (copilote). Rend la fonction qui les arrête, sans effet si une autre lecture a pris la suite. */

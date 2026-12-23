@@ -9,6 +9,7 @@ import { fmtDate, newsYear, type Locale } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
 import { NO_FILTER, ORG_LOGOS, filterNews, filtersFromQuery, filtersToQuery, newsYears, orgOf, type NewsFilters } from "@/lib/news";
 import type { NewsItem } from "@/lib/types";
+import { Pager } from "./ui/pager";
 import { cn } from "@/lib/utils";
 
 export interface NewsCompany { id: number; nom: string; cle: string; logo: string | null }
@@ -19,6 +20,9 @@ const ORG_TONE: Record<string, string> = {
   FTUSA: "bg-[color-mix(in_oklab,var(--series-2)_16%,transparent)] text-ink",
   SITES: "bg-[color-mix(in_oklab,var(--series-4)_16%,transparent)] text-ink",
 };
+
+/** Publications par page. */
+const PAGE = 10;
 
 export function NewsExplorer({ locale, items, companies }: { locale: Locale; items: NewsItem[]; companies: NewsCompany[] }) {
   const d = getDict(locale);
@@ -38,11 +42,13 @@ export function NewsExplorer({ locale, items, companies }: { locale: Locale; ite
   const withNews = useMemo(() => companies.filter((c) => items.some((n) => n.company_id === c.id))
     .sort((a, b) => a.nom.localeCompare(b.nom, "fr")), [companies, items]);
   const shown = useMemo(() => filterNews(items, f), [items, f]);
+  const [num, setNum] = useState(0);
+  useEffect(() => setNum(0), [f]);
   const groups = useMemo(() => {
     const g = new Map<number, NewsItem[]>();
-    for (const n of shown) { const y = newsYear(n.titre); g.set(y, [...(g.get(y) ?? []), n]); }
+    for (const n of shown.slice(num * PAGE, (num + 1) * PAGE)) { const y = newsYear(n.titre); g.set(y, [...(g.get(y) ?? []), n]); }
     return [...g.entries()];
-  }, [shown]);
+  }, [shown, num]);
   const active = f.q !== "" || f.org !== "all" || f.year !== "all" || f.company !== "all";
   const set = (patch: Partial<NewsFilters>) => setF((cur) => ({ ...cur, ...patch }));
   const orgLabel = (o: string) => {
@@ -103,7 +109,7 @@ export function NewsExplorer({ locale, items, companies }: { locale: Locale; ite
         </div>
       </aside>
 
-      <div>
+      <div id="news-top" className="min-w-0 scroll-mt-20">
         <p className="mb-3 text-sm text-ink-2" aria-live="polite" data-testid="news-count">{t(d.news.count, { n: shown.length })}</p>
         {shown.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-ink-2" data-testid="news-empty">{d.ui.noMatch}</p>
@@ -140,6 +146,7 @@ export function NewsExplorer({ locale, items, companies }: { locale: Locale; ite
                 </ul>
               </section>
             ))}
+            <Pager locale={locale} page={num} pages={Math.ceil(shown.length / PAGE)} onPage={setNum} anchor="news-top" />
           </div>
         )}
       </div>

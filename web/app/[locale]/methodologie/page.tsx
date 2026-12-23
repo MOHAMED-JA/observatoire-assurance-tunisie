@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { PageTab, PageTabs } from "@/components/page-tabs";
+import { getSpacesDict } from "@/lib/i18n-spaces";
 import { sectionMeta } from "@/lib/seo";
 import { PageTitle } from "@/components/page-title";
-import { Prose } from "@/components/prose";
+import { Prose, proseParts } from "@/components/prose";
 import { Card } from "@/components/ui/card";
 import { TBody, TD, TH, THead, TR, Table } from "@/components/ui/table";
 import { getActivity, getAnalysis, getMarket, getRates } from "@/lib/data";
@@ -202,18 +204,24 @@ export default async function MethodPage({ params }: { params: Promise<{ locale:
       .map((m) => ({ label: d.bases[m.code.split(".")[0]!] ?? m.code, unit: m.unite === "nombre" ? d.unitCount : d.unitMDT, def: indicatorDefinition(m.code.split(".")[0]!, m.definition, locale) })),
     ...Object.entries(rates).map(([code, r]) => ({ label: rateLabel(code, r, locale), unit: r.unite === "TND" ? d.unitTND : r.unite, def: indicatorDefinition(code, r.definition, locale) })),
   ];
+  const sp = getSpacesDict(locale).tabs;
+  const parts = proseParts(locale === "ar" ? Ar() : locale === "en" ? En() : Fr());
   return (
     <>
       <PageTitle locale={locale} title={d.method.title} />
-      {locale === "ar" ? <Ar /> : locale === "en" ? <En /> : <Fr />}
-      <Card className="mt-8">
+      <PageTabs locale={locale} tabs={[...parts.map(({ id, label }) => ({ id, label })), { id: "definitions", label: sp.definitions! }, { id: "ratios", label: sp.ratios! }]}>
+      {parts.map((x) => <PageTab key={x.id} id={x.id}><Prose>{x.content}</Prose></PageTab>)}
+      <PageTab id="definitions">
+      <Card>
         <h2 className="mb-3 text-lg font-semibold">{d.method.defsTitle}</h2>
         <Table>
           <THead><TR><TH scope="col">{d.indicator}</TH><TH scope="col">{d.method.unit}</TH><TH scope="col">{d.method.definition}</TH></TR></THead>
           <TBody>{defs.map((x) => <TR key={x.label}><TD className="font-medium">{x.label}</TD><TD>{x.unit}</TD><TD lang={x.def.lang} className="text-ink-2">{x.def.text}</TD></TR>)}</TBody>
         </Table>
       </Card>
-      <Card className="mt-8" data-testid="method-analysis">
+      </PageTab>
+      <PageTab id="ratios">
+      <Card data-testid="method-analysis">
         <h2 className="mb-3 text-lg font-semibold">{d.analysis.title}</h2>
         <Table>
           <THead><TR><TH scope="col">{d.analysis.ratio}</TH><TH scope="col">{d.method.definition}</TH><TH scope="col">{d.analysis.target}</TH></TR></THead>
@@ -239,6 +247,8 @@ export default async function MethodPage({ params }: { params: Promise<{ locale:
           </TBody>
         </Table>
       </Card>
+      </PageTab>
+      </PageTabs>
     </>
   );
 }

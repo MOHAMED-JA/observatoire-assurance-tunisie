@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PageTab, PageTabs } from "@/components/page-tabs";
+import { getSpacesDict } from "@/lib/i18n-spaces";
 import { PageTitle } from "@/components/page-title";
 import { ProofList } from "@/components/proof-list";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,11 +28,12 @@ export default async function ProofsPage({ params }: { params: Promise<{ locale:
     "shasum -a 256 market.json        # macOS",
     "certutil -hashfile market.json SHA256   # Windows",
   ].join("\n");
+  const sp = getSpacesDict(locale).tabs;
   return (
     <>
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
-      <div className="space-y-6">
-        <Card>
+      <PageTabs locale={locale} tabs={[{ id: "fichiers", label: sp.fichiers! }, { id: "documents", label: sp.documents! }]}>
+        <PageTab id="fichiers"><Card>
           <CardHeader><CardTitle>{t.filesTitle}</CardTitle></CardHeader>
           <p className="mb-2 text-sm">{t.filesIntro}</p>
           <p className="mb-3 text-xs text-ink-2">{fill(t.generated, { d: fmtDateTime(m.genere_le, locale) ?? m.genere_le })}</p>
@@ -49,13 +52,13 @@ export default async function ProofsPage({ params }: { params: Promise<{ locale:
           </Table>
           <p className="mt-4 text-xs font-medium text-ink-2">{t.verify}</p>
           <pre tabIndex={0} className="mt-1 overflow-x-auto rounded-lg bg-surface-2 p-3 text-xs" dir="ltr"><code>{verify}</code></pre>
-        </Card>
-        <Card>
+        </Card></PageTab>
+        <PageTab id="documents"><Card>
           <CardHeader><CardTitle>{t.docsTitle}</CardTitle></CardHeader>
           <p className="mb-4 text-sm">{t.docsIntro}</p>
           <ProofList locale={locale} />
-        </Card>
-      </div>
+        </Card></PageTab>
+      </PageTabs>
     </>
   );
 }

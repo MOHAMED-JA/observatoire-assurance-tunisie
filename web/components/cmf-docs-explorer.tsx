@@ -9,6 +9,7 @@ import { getDict, t } from "@/lib/i18n";
 import { getVeilleDict } from "@/lib/i18n-veille";
 import type { EfDocument, ReadStatus, TrimDocument } from "@/lib/types";
 import { useUrlState } from "@/lib/url-state";
+import { Pager } from "./ui/pager";
 import { cn } from "@/lib/utils";
 
 export interface VeilleCompany { id: number; nom: string; cle: string; logo: string | null }
@@ -19,7 +20,7 @@ type Props =
 
 type Reading = "all" | "read" | "unread";
 type Nature = "all" | "annuel" | "intermediaire";
-const PAGE = 60;
+const PAGE = 8;
 const EF_KEYS = ["primes_emises", "resultat_technique", "resultat_net", "fonds_propres", "total_bilan"] as const;
 const TRIM_KEYS = ["primes_emises", "primes_cedees", "sinistres_regles", "produits_placements"] as const;
 
@@ -46,7 +47,7 @@ export function CmfDocsExplorer(props: Props) {
   const [quarter, setQuarter] = useUrlState(`${kind}-trimestre`, "all", any);
   const [reading, setReading] = useUrlState<Reading>(`${kind}-lecture`, "all", (r) => (["all", "read", "unread"].includes(r) ? r as Reading : undefined));
   const [nature, setNature] = useUrlState<Nature>(`${kind}-nature`, "all", (r) => (["all", "annuel", "intermediaire"].includes(r) ? r as Nature : undefined));
-  const [limit, setLimit] = useState(PAGE);
+  const [num, setNum] = useState(0);
 
   const byId = useMemo(() => new Map(companies.map((c) => [c.id, c])), [companies]);
   const withDocs = useMemo(() => companies.filter((c) => docs.some((x) => x.company_id === c.id))
@@ -59,7 +60,7 @@ export function CmfDocsExplorer(props: Props) {
     && (quarter === "all" || ("trimestre" in x && String(x.trimestre) === quarter))
     && (nature === "all" || ("nature" in x && x.nature === nature))
     && (reading === "all" || (reading === "read" ? hasFigures(x.statut) : !hasFigures(x.statut)))), [docs, company, year, quarter, nature, reading]);
-  const page = shown.slice(0, limit);
+  const page = shown.slice(num * PAGE, (num + 1) * PAGE);
   // chiffres du même semestre de l'année précédente, pour comparer un semestre à un semestre
   const semesters = useMemo(() => {
     const m = new Map<string, Record<string, string | undefined>>();
@@ -73,7 +74,7 @@ export function CmfDocsExplorer(props: Props) {
     return [...g.entries()];
   }, [page]);
   const active = company !== "all" || year !== "all" || quarter !== "all" || nature !== "all" || reading !== "all";
-  const filter = (fn: () => void) => { fn(); setLimit(PAGE); };
+  const filter = (fn: () => void) => { fn(); setNum(0); };
   const id = `veille-${kind}`;
 
   // montants publiés en dinars (états financiers) ou en milliers de dinars (indicateurs) → millions de dinars
@@ -133,7 +134,7 @@ export function CmfDocsExplorer(props: Props) {
         </button>
       </aside>
 
-      <div className="min-w-0">
+      <div id={`${id}-top`} className="min-w-0 scroll-mt-20">
         <p className="mb-3 text-sm text-ink-2" aria-live="polite" data-testid={`${id}-count`}>{t(v.count, { n: shown.length })}</p>
         {shown.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-ink-2">{v.noMatch}</p>
@@ -216,12 +217,7 @@ export function CmfDocsExplorer(props: Props) {
                 </ul>
               </section>
             ))}
-            {shown.length > limit && (
-              <button type="button" onClick={() => setLimit((l) => l + PAGE)} data-testid={`${id}-more`}
-                className="mx-auto flex h-10 items-center rounded-xl border border-line px-4 text-sm transition-colors hover:border-accent cursor-pointer">
-                {t(v.more, { n: Math.min(PAGE, shown.length - limit) })}
-              </button>
-            )}
+            <Pager locale={locale} page={num} pages={Math.ceil(shown.length / PAGE)} onPage={setNum} anchor={`${id}-top`} />
           </div>
         )}
         <p className="mt-4 text-xs text-ink-2">{v.source}</p>

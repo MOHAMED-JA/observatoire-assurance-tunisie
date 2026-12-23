@@ -11,10 +11,10 @@ import { join } from "node:path";
 //    une capture de référence est gardée dans le dépôt et toute différence fait échouer la publication.
 
 const PAGES = [
-  "", "marche/", "compagnies/", "compagnies/1/", "comparateur/", "benchmark/", "analyse/", "tableaux-de-bord/",
+  "", "marche/", "compagnies/", "compagnies/1/", "duel/?onglet=evolution", "benchmark/", "analyse/", "tableaux-de-bord/",
   "veille/", "nouveautes/", "agents/", "bourse/", "taux/", "maroc/", "reglementation/", "reglementation/code-essentiel/", "reglementation/comparer/", "recherche/", "assistant/",
-  "graphiques/", "simulateur/", "sql/", "donnees-ouvertes/", "preuves/", "sources/", "methodologie/", "recit/",
-  "rapport-mensuel/", "mon-tableau/", "presentation/", "mentions-legales/", "apprendre/", "millesimes/", "sante/", "auto/", "vie/", "calendrier/", "citer/", "video-du-mois/",
+  "graphiques/", "projections/?onglet=hypotheses", "sql/", "donnees-ouvertes/", "preuves/", "sources/", "methodologie/", "recit/",
+  "rapport-mensuel/", "tableaux-de-bord/?vue=epingles", "presentation/", "mentions-legales/", "apprendre/", "millesimes/", "sante/", "auto/", "vie/", "calendrier/", "citer/", "video-du-mois/",
 ];
 const LANGS = ["fr", "ar"] as const;
 const THEMES = ["light", "dark"] as const;
@@ -104,7 +104,7 @@ function layoutDefects(page: Page) {
 }
 
 // Version anglaise : pages principales seulement.
-const PAGES_EN = ["", "marche/", "compagnies/", "compagnies/1/", "analyse/", "comparateur/", "auto/", "vie/", "sante/", "benchmark/", "agents/", "taux/", "bourse/", "maroc/", "methodologie/", "sources/", "mentions-legales/", "citer/", "donnees-ouvertes/"];
+const PAGES_EN = ["", "marche/", "compagnies/", "compagnies/1/", "analyse/", "duel/?onglet=evolution", "auto/", "vie/", "sante/", "benchmark/", "agents/", "taux/", "bourse/", "maroc/", "methodologie/", "sources/", "mentions-legales/", "citer/", "donnees-ouvertes/"];
 
 for (const lang of [...LANGS, "en"] as const) {
   for (const path of lang === "en" ? PAGES_EN : PAGES) {
@@ -118,6 +118,12 @@ for (const lang of [...LANGS, "en"] as const) {
         await expect(page.locator("html")).toHaveAttribute("dir", lang === "ar" ? "rtl" : "ltr");
         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
         expect(await layoutDefects(page), `défauts de mise en page (${theme})`).toEqual([]);
+        // pages en onglets : chaque partie est contrôlée (un seul thème, la mise en page est la même)
+        if (theme === "light") for (const tab of (await page.locator("[id^=partie-tab-]").all()).slice(1)) {
+          await tab.click();
+          await page.waitForTimeout(100);
+          expect(await layoutDefects(page), `défauts de mise en page (${await tab.textContent()})`).toEqual([]);
+        }
       }
       expect(errors, "erreurs JavaScript").toEqual([]);
     });
