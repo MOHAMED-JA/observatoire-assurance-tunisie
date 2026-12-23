@@ -126,13 +126,14 @@ Pages en français, arabe et anglais, sans nouvelle source ; textes dans `web/li
 - **Menu** : les rubriques sont réunies en douze espaces (marché, compagnies, comparer, branches, analyse, prévoir, bourse
   et taux, agents, réglementation, actualités, assistant, apprendre), définis une seule fois dans `SPACES` (`web/lib/nav.ts`).
   Les outils avancés (graphiques, SQL, données à une date, présentation, salle de contrôle) sont à part (`NAV_TOOLS`).
-  Chaque page montre en haut les pages de son espace (`components/space-tabs.tsx`).
+  Chaque page montre en haut les pages de son espace, en boutons tous visibles (`components/space-tabs.tsx`).
 - **Rubriques réunies** : le comparateur est un onglet du duel, le copilote est sur la page Assistant, le simulateur est un
   onglet des projections et « Mon tableau de bord » un onglet des tableaux de bord. Les anciennes adresses (`/comparateur/`,
   `/copilote/`, `/simulateur/`, `/mon-tableau/`) redirigent en gardant leurs paramètres (`components/moved.tsx`).
-- **Pages longues** : une partie affichée à la fois (`components/page-tabs.tsx`). L'adresse garde la partie ouverte
+- **Pages longues** : une partie affichée à la fois (`components/page-tabs.tsx`). Si les onglets
+  dépassent l’écran, « Tout voir » les déplie (`components/view-tabs.tsx`). L'adresse garde la partie ouverte
   (`?onglet=…`) ; une ancre ou le paramètre d'un ancien lien ouvre la bonne partie. Les parties masquées restent dans le HTML,
-  donc visibles des moteurs de recherche. Les longues listes sont paginées (`components/ui/pager.tsx`).
+  donc visibles des moteurs de recherche. Les longues listes sont paginées (`components/ui/pager.tsx`, `components/ui/paged-table.tsx` pour les tableaux de référence).
 
 ## Laboratoire : huit fonctions (23/12/2026)
 

@@ -132,24 +132,25 @@ export default async function Home({ params }: { params: Promise<{ locale: SiteL
 
       <LogoRail locale={locale} companies={rail} />
 
-      <h2 className="mb-4 font-display text-lg font-medium tracking-tight">{d.home.kpis}</h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {rateTile("TAUX_DIRECTEUR", 2, "%", "kpi-taux-directeur")}
-        {rateTile("TMM", 2, "%", "kpi-tmm")}
-        {rateTile("IPC_GLISSEMENT", 1, "%", "kpi-inflation")}
-        {rateTile("FX_EUR", 4, d.unitTND, "kpi-eur")}
-        {rateTile("FX_USD", 4, d.unitTND, "kpi-usd")}
-        <KpiTile locale={locale} testId="kpi-primes" label={`${d.home.primes} ${lastTotal?.periode ?? ""}`} value={lastTotal?.valeur ?? null}
-          digits={1} unit={d.unitMDT} change={pctChange(lastTotal?.valeur ?? null, prevTotal?.valeur ?? null)}
-          changeLabel={prevTotal ? t(d.vsPrev, { p: prevTotal.periode }) : undefined} sourceId="cga_stats"
-          url={totalMeta?.url_document} collected={totalMeta?.date_collecte}
-          changeLink={prevTotal && lastTotal ? <div><WhyLink locale={locale} label={d.home.primes} measure="primes_cga" from={prevTotal.periode} to={lastTotal.periode} /></div> : undefined} />
-        <KpiTile locale={locale} testId="kpi-hhi" label={`${d.home.hhi} ${conc?.annee ?? ""}`} value={conc ? toNumber(conc.hhi) : null}
-          digits={0} hint={d.home.hhiHint} sourceId="cga_stats" url={market.concentration.url_document}
-          collected={market.concentration.date_collecte} calculated />
-      </div>
-
-      <PageTabs locale={locale} className="mt-8 scroll-mt-16" tabs={[{ id: "actualites", label: d.ui.latestNews }, { id: "primes", label: d.home.marketTitle }, { id: "trimestre", label: q ? t(d.home.latestTitle, { p: fmtPeriod(q, locale) }) : sp.trimestre! }]}>
+      <PageTabs locale={locale} className="scroll-mt-16" tabs={[{ id: "indicateurs", label: d.home.kpis }, { id: "actualites", label: d.ui.latestNews }, { id: "primes", label: d.home.marketTitle }, { id: "trimestre", label: q ? t(d.home.latestTitle, { p: fmtPeriod(q, locale) }) : sp.trimestre! }]}>
+        <PageTab id="indicateurs">
+          <h2 className="sr-only">{d.home.kpis}</h2>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 max-lg:[&>*:last-child]:col-span-2">
+            {rateTile("TAUX_DIRECTEUR", 2, "%", "kpi-taux-directeur")}
+            {rateTile("TMM", 2, "%", "kpi-tmm")}
+            {rateTile("IPC_GLISSEMENT", 1, "%", "kpi-inflation")}
+            {rateTile("FX_EUR", 4, d.unitTND, "kpi-eur")}
+            {rateTile("FX_USD", 4, d.unitTND, "kpi-usd")}
+            <KpiTile locale={locale} testId="kpi-primes" label={`${d.home.primes} ${lastTotal?.periode ?? ""}`} value={lastTotal?.valeur ?? null}
+              digits={1} unit={d.unitMDT} change={pctChange(lastTotal?.valeur ?? null, prevTotal?.valeur ?? null)}
+              changeLabel={prevTotal ? t(d.vsPrev, { p: prevTotal.periode }) : undefined} sourceId="cga_stats"
+              url={totalMeta?.url_document} collected={totalMeta?.date_collecte}
+              changeLink={prevTotal && lastTotal ? <div><WhyLink locale={locale} label={d.home.primes} measure="primes_cga" from={prevTotal.periode} to={lastTotal.periode} /></div> : undefined} />
+            <KpiTile locale={locale} testId="kpi-hhi" label={`${d.home.hhi} ${conc?.annee ?? ""}`} value={conc ? toNumber(conc.hhi) : null}
+              digits={0} hint={d.home.hhiHint} sourceId="cga_stats" url={market.concentration.url_document}
+              collected={market.concentration.date_collecte} calculated />
+          </div>
+        </PageTab>
         <PageTab id="actualites">
           <Card data-testid="home-news">
             <CardHeader>

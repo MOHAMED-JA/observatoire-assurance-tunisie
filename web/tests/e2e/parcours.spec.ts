@@ -3029,12 +3029,50 @@ test("page en onglets : adresse, rechargement, bouton Précédent, ancre, ancien
   await expect(page.getByTestId("ap-term-sp")).toBeInViewport();
 });
 
+test("méthodologie : tableaux de référence par pages, toutes les lignes gardées dans le HTML", async ({ page }) => {
+  await page.goto("/fr/methodologie/?onglet=postes");
+  const rows = page.getByTestId("method-postes").locator("tbody tr");
+  const n = await rows.count();
+  expect(n).toBeGreaterThan(10);
+  await expect(rows.nth(9)).toBeVisible();
+  await expect(rows.nth(10)).toBeHidden();
+  await page.getByTestId("method-postes").getByTestId("pager").getByRole("button").last().click();
+  await expect(rows.nth(0)).toBeHidden();
+  await expect(rows.nth(10)).toBeVisible();
+});
+
+test("accueil : indicateurs d'abord, dernières publications à un clic ; cinq compagnies puis le reste sur téléphone", async ({ page }, info) => {
+  await page.goto("/fr/");
+  await expect(page.getByTestId("kpi-hhi")).toBeVisible();
+  await page.locator("#partie-tab-actualites").click();
+  await expect(page.getByTestId("home-news")).toBeVisible();
+  await expect(page.getByTestId("kpi-hhi")).toBeHidden();
+  if (info.project.name !== "mobile") return;
+  const list = page.getByTestId("market-list");
+  await expect(list.locator("li:visible")).toHaveCount(5);
+  await list.locator("summary").click();
+  expect(await list.locator("li:visible").count()).toBeGreaterThan(5);
+});
+
 test("page en onglets : un lien vers un onglet éloigné le montre dans la rangée, FR et AR", async ({ page }) => {
   for (const l of ["fr", "ar"]) {
     await page.goto(`${l}/maroc/?onglet=algtab`);
     await expect(page.getByTestId("algerie-tableau")).toBeVisible();
     await expect(page.locator("#partie-tab-algtab")).toBeInViewport({ ratio: 0.9 });
   }
+});
+
+test("onglets trop nombreux : « Tout voir » les déplie tous, le choix les replie", async ({ page }, info) => {
+  await page.goto("fr/maroc/");
+  const all = page.getByTestId("page-tabs").getByTestId("tabs-all").first();
+  if (info.project.name !== "mobile") { await expect(all).toHaveCount(0); return; }
+  await expect(page.locator("#partie-tab-methode")).not.toBeInViewport();
+  await all.click();
+  for (const x of await page.locator("[id^=partie-tab-]").all()) await expect(x).toBeInViewport({ ratio: 1 });
+  await page.locator("#partie-tab-methode").click();
+  await expect(page.locator("#partie-panel-methode")).toBeVisible();
+  await expect(all).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#partie-tab-methode")).toBeInViewport({ ratio: 0.9 });
 });
 
 test("pages d'un même espace : onglets en haut de page, page courante indiquée", async ({ page }) => {
@@ -3044,6 +3082,11 @@ test("pages d'un même espace : onglets en haut de page, page courante indiquée
   await expect(page.getByTestId("space-benchmark")).toHaveAttribute("aria-current", "page");
   await page.getByTestId("space-duel").click();
   await expect(page).toHaveURL(/fr\/duel\/$/);
+  // toutes les pages de l'espace se voient sans rien faire glisser, dans chaque langue
+  for (const path of ["fr/marche/", "ar/marche/", "en/veille/", "fr/reglementation/"]) {
+    await page.goto(path);
+    for (const a of await nav.getByRole("link").all()) await expect(a).toBeInViewport({ ratio: 1 });
+  }
   await page.goto("fr/agents/");                                   // espace d'une seule page : pas d'onglets
   await expect(nav).toHaveCount(0);
 });

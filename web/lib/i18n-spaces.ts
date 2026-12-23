@@ -34,12 +34,12 @@ const fr: SpacesDict = {
   tools: "Outils avancés", tabsLabel: "Pages de l'espace {s}", menu: "Menu",
   pager: { prev: "Page précédente", next: "Page suivante", page: "Page {p} sur {n}" },
   moved: { title: "Cette page a été regroupée", text: "Son contenu se trouve maintenant ici :", go: "Ouvrir la page" },
-  tabs: { label: "Parties de la page", essentiel: "L'essentiel", detail: "Tableau et méthode", methode: "Méthode", compagnies: "Par compagnie", resultats: "Résultats", parc: "Parc et accidents",
+  tabs: { label: "Parties de la page", all: "Tout voir", allAria: "Voir toutes les parties ({n})", less: "Réduire", essentiel: "L'essentiel", detail: "Tableau et méthode", methode: "Méthode", compagnies: "Par compagnie", resultats: "Résultats", parc: "Parc et accidents",
     epargne: "Épargne et résultats", primes: "Primes et sinistres", parts: "Parts de marché", long: "Depuis {y}", branches: "Par branche", profils: "Profils", textes: "Textes de loi",
     codes: "Codes", structure: "Structure", finances: "Finances", algerie: "Algérie", algbr: "Algérie : branches", algtab: "Algérie : chiffres par année", sinistres: "Sinistres", algsoc: "Compagnies algériennes", duel: "Duel de deux compagnies", evolution: "Évolution de plusieurs compagnies",
     projections: "Évolution probable", hypotheses: "Vos hypothèses", epingles: "Mes épingles", apercu: "Vue d'ensemble", agents: "Agents", intermediaires: "Courtiers et autres", societe: "Une compagnie", marche: "Tout le marché",
     test: "Le test", rupture: "Point de rupture", echeances: "Échéances", trimestre: "Trimestres", semestre: "Semestres", annuel: "Comptes annuels", tendance: "Tendance", glossaire: "Glossaire", exercices: "Exercices",
-    maroc: "Maroc en détail", cartes: "Les compagnies", tableau: "Tableau", fichiers: "Fichiers du site", documents: "Documents sources", definitions: "Définitions", ratios: "Ratios et postes",
+    maroc: "Maroc en détail", cartes: "Les compagnies", tableau: "Tableau", fichiers: "Fichiers du site", documents: "Documents sources", definitions: "Définitions", ratios: "Ratios", postes: "Postes comptables", evol: "Primes et densité", reseau: "Réseau",
     activite: "Activité", rapports: "Rapports", exemplesVoix: "Ce que vous pouvez dire au copilote vocal" },
 };
 
@@ -60,12 +60,12 @@ const ar: SpacesDict = {
   tools: "أدوات متقدمة", tabsLabel: "صفحات قسم {s}", menu: "القائمة",
   pager: { prev: "الصفحة السابقة", next: "الصفحة التالية", page: "الصفحة {p} من {n}" },
   moved: { title: "تم دمج هذه الصفحة", text: "أصبح محتواها هنا:", go: "فتح الصفحة" },
-  tabs: { label: "أجزاء الصفحة", essentiel: "الأهم", detail: "الجدول والمنهجية", methode: "المنهجية", compagnies: "حسب الشركة", resultats: "النتائج", parc: "الأسطول والحوادث",
+  tabs: { label: "أجزاء الصفحة", all: "عرض الكل", allAria: "عرض كل الأجزاء ({n})", less: "طيّ", essentiel: "الأهم", detail: "الجدول والمنهجية", methode: "المنهجية", compagnies: "حسب الشركة", resultats: "النتائج", parc: "الأسطول والحوادث",
     epargne: "الادخار والنتائج", primes: "الأقساط والتعويضات", parts: "حصص السوق", long: "منذ {y}", branches: "حسب الفرع", profils: "الأصناف", textes: "النصوص القانونية",
     codes: "المجلات", structure: "الهيكلة", finances: "المالية", algerie: "الجزائر", algbr: "الجزائر: الفروع", algtab: "الجزائر: الأرقام حسب السنة", sinistres: "التعويضات", algsoc: "الشركات الجزائرية", duel: "مواجهة بين شركتين", evolution: "تطور عدة شركات",
     projections: "التطور المحتمل", hypotheses: "فرضياتك", epingles: "مثبّتاتي", apercu: "نظرة عامة", agents: "الوكلاء", intermediaires: "الوسطاء وغيرهم", societe: "شركة واحدة", marche: "كامل السوق",
     test: "الاختبار", rupture: "نقطة الانهيار", echeances: "المواعيد", trimestre: "الثلاثيات", semestre: "السداسيات", annuel: "الحسابات السنوية", tendance: "الاتجاه", glossaire: "المعجم", exercices: "التمارين",
-    maroc: "المغرب بالتفصيل", cartes: "الشركات", tableau: "الجدول", fichiers: "ملفات الموقع", documents: "الوثائق المصدرية", definitions: "التعريفات", ratios: "النسب والبنود",
+    maroc: "المغرب بالتفصيل", cartes: "الشركات", tableau: "الجدول", fichiers: "ملفات الموقع", documents: "الوثائق المصدرية", definitions: "التعريفات", ratios: "النسب", postes: "البنود المحاسبية", evol: "الأقساط والكثافة", reseau: "الشبكة",
     activite: "النشاط", rapports: "التقارير", exemplesVoix: "ما يمكنك قوله للمساعد الصوتي" },
 };
 
@@ -86,12 +86,12 @@ const en: SpacesDict = {
   tools: "Advanced tools", tabsLabel: "Pages in {s}", menu: "Menu",
   pager: { prev: "Previous page", next: "Next page", page: "Page {p} of {n}" },
   moved: { title: "This page has been merged", text: "Its content is now here:", go: "Open the page" },
-  tabs: { label: "Parts of the page", essentiel: "Key points", detail: "Table and method", methode: "Method", compagnies: "By company", resultats: "Results", parc: "Fleet and accidents",
+  tabs: { label: "Parts of the page", all: "Show all", allAria: "Show all parts ({n})", less: "Collapse", essentiel: "Key points", detail: "Table and method", methode: "Method", compagnies: "By company", resultats: "Results", parc: "Fleet and accidents",
     epargne: "Savings and results", primes: "Premiums and claims", parts: "Market shares", long: "Since {y}", branches: "By line", profils: "Profiles", textes: "Legal texts",
     codes: "Codes", structure: "Structure", finances: "Finances", algerie: "Algeria", algbr: "Algeria: classes", algtab: "Algeria: figures by year", sinistres: "Claims", algsoc: "Algerian companies", duel: "Two-company duel", evolution: "Several companies over time",
     projections: "Likely path", hypotheses: "Your assumptions", epingles: "My pins", apercu: "Overview", agents: "Agents", intermediaires: "Brokers and others", societe: "One company", marche: "Whole market",
     test: "The test", rupture: "Breaking point", echeances: "Deadlines", trimestre: "Quarters", semestre: "Half-years", annuel: "Annual accounts", tendance: "Trend", glossaire: "Glossary", exercices: "Exercises",
-    maroc: "Morocco in detail", cartes: "The companies", tableau: "Table", fichiers: "Site files", documents: "Source documents", definitions: "Definitions", ratios: "Ratios and items",
+    maroc: "Morocco in detail", cartes: "The companies", tableau: "Table", fichiers: "Site files", documents: "Source documents", definitions: "Definitions", ratios: "Ratios", postes: "Accounting items", evol: "Premiums and density", reseau: "Network",
     activite: "Activity", rapports: "Reports", exemplesVoix: "What you can say to the voice copilot" },
 };
 

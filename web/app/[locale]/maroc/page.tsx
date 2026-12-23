@@ -122,9 +122,9 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
     </div>
   );
   const three = (label: string, tn: number | null, ma: number | null, dzc: { valeur: number; annee: number } | null | undefined, testId: string, dg = 1, dzMark = "") => (
-    <div className="rounded-2xl border border-line bg-surface p-5 shadow-panel" data-testid={testId}>
+    <div className="rounded-2xl border border-line bg-surface px-4 py-3 shadow-panel sm:p-5" data-testid={testId}>
       <p className="text-sm text-ink-2">{label}</p>
-      <dl className="mt-3 grid grid-cols-3 gap-2">
+      <dl className="mt-2 sm:mt-3 grid grid-cols-3 gap-2">
         {cell(t.tn, tn, dg)}
         {cell(t.ma, ma, dg)}
         {cell(t.kpiDz + dzMark, dzc?.valeur ?? null, dg, dzc?.annee)}
@@ -137,10 +137,10 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
-      <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "structure", label: sp.structure! }, { id: "finances", label: sp.finances! }, { id: "maroc", label: sp.maroc! },
+      <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, ...(c.primesIndex.base !== null || c.densiteIndex.base !== null ? [{ id: "evol", label: sp.evol! }] : []), { id: "structure", label: sp.structure! }, { id: "finances", label: sp.finances! }, ...(f.operateurs.years.length > 0 || f.distribution.agents ? [{ id: "reseau", label: sp.reseau! }] : []), { id: "maroc", label: sp.maroc! },
         ...(dz ? [{ id: "sinistres", label: sp.sinistres! }, { id: "algerie", label: sp.algerie! }, ...(dz.structure || dz.branches ? [{ id: "algbr", label: sp.algbr! }] : []), { id: "algtab", label: sp.algtab! }] : []), ...(dz && soc ? [{ id: "algsoc", label: sp.algsoc! }] : []), { id: "methode", label: sp.methode! }]}>
       <PageTab id="essentiel">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-testid="maroc-kpis">
+      <div className="grid gap-2 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4" data-testid="maroc-kpis">
         {three(fill(t.kpiPen, { y }), c.kpi.penTn, c.kpi.penMa, dk?.pen, "maroc-kpi-pen", 2)}
         {three(fill(t.kpiVie, { y }), c.kpi.vieTn, c.kpi.vieMa, dk?.personnes, "maroc-kpi-vie", 1, "*")}
         {three(fill(t.kpiTak, { y }), c.kpi.takTn, c.kpi.takMa, dk?.takaful, "maroc-kpi-tak", 2)}
@@ -150,11 +150,15 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
       <p className="mt-2 text-xs text-ink-2" data-testid="maroc-kpi-notes">{c.growth && <>{t.kpiGrowthNote} </>}{dk?.personnes && <>* {t.kpiDzPers}</>}
         {dk && [dk.pen, dk.personnes, dk.takaful].some((x) => x && x.annee !== y) && <> {t.kpiDzOld}</>}</p>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-6 sm:mt-8 lg:grid-cols-2">
         <PairChart locale={locale} level="same" why={t.cmp.pen} id="penetration" title={t.penTitle} sub={t.penSub} data={c.penetration} unit="%" digits={2} sector={sector} maroc={maroc} code="penetration" />
         <PairChart locale={locale} level="same" why={t.cmp.vie} id="vie" title={t.vieTitle} sub={t.vieSub} data={c.vie} unit="%" digits={1} sector={sector} maroc={maroc} code="primes_vie">
           {c.vieNonControlees.length > 0 && <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{fill(t.vieGap, { years: c.vieNonControlees.join(", ") })}</p>}
         </PairChart>
+      </div>
+      </PageTab>
+      {(c.primesIndex.base !== null || c.densiteIndex.base !== null) && <PageTab id="evol">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {c.primesIndex.base !== null && (
           <PairChart locale={locale} level="close" why={t.cmp.index} id="primes" title={fill(t.primesTitle, { y: c.primesIndex.base })} sub={fill(t.primesSub, { y: c.primesIndex.base })} data={c.primesIndex} unit="" digits={1} sector={sector} maroc={maroc} code="primes_total">
             <p className="mt-2 text-xs text-ink-2">{t.inflation}</p>
@@ -166,8 +170,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
           </PairChart>
         )}
       </div>
-
-      </PageTab>
+      </PageTab>}
       <PageTab id="structure">
       {c.structure && (
         <Card data-testid="maroc-structure">
@@ -225,6 +228,11 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
           {f.rendement.years.length > 0 && (
             <PairChart locale={locale} level="close" why={t.cmp.rend} id="rendement" title={t.rendTitle} sub={t.rendSub} data={f.rendement} unit="%" digits={1} sector={sector} maroc={maroc} code="placements_produits" />
           )}
+        </div>
+      </section>
+      </PageTab>
+      {(f.operateurs.years.length > 0 || f.distribution.agents) && <PageTab id="reseau">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {f.operateurs.years.length > 0 && (
             <PairChart locale={locale} level="close" why={t.cmp.op} id="operateurs" title={t.opTitle} sub={t.opSub} data={f.operateurs} unit="" digits={0} sector={sector} maroc={maroc} code="operateurs" />
           )}
@@ -256,8 +264,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
             </Card>
           )}
         </div>
-      </section>
-      </PageTab>
+      </PageTab>}
       <PageTab id="maroc">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {f.solidite.years.length > 0 && (

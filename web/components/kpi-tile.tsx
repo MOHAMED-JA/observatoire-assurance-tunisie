@@ -16,7 +16,7 @@ export function KpiTile({ locale, label, value, digits = 2, unit, asOf, change, 
   const d = getDict(locale);
   const text = fmtNumber(value, locale, digits);
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-panel transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-accent/40" data-testid={testId}>
+    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-4 shadow-panel sm:p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-accent/40" data-testid={testId}>
       <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-accent/70 via-accent/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       <p className="text-sm text-ink-2">{label}</p>
       {text === null ? (
@@ -24,7 +24,7 @@ export function KpiTile({ locale, label, value, digits = 2, unit, asOf, change, 
           {asOf ? t(d.naSince, { date: fmtDate(asOf, locale) ?? "" }) : d.na}
         </p>
       ) : (
-        <p className="tabular mt-2 font-display text-[1.75rem] font-medium leading-none tracking-tight" data-value={String(value)}>
+        <p className="tabular mt-2 font-display text-2xl font-medium sm:text-[1.75rem] leading-none tracking-tight" data-value={String(value)}>
           {text}{unit && <span className="ms-1 font-sans text-sm font-normal text-ink-2">{unit}</span>}
         </p>
       )}

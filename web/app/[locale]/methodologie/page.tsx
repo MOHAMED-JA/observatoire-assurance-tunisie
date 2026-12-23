@@ -5,7 +5,7 @@ import { sectionMeta } from "@/lib/seo";
 import { PageTitle } from "@/components/page-title";
 import { Prose, proseParts } from "@/components/prose";
 import { Card } from "@/components/ui/card";
-import { TBody, TD, TH, THead, TR, Table } from "@/components/ui/table";
+import { PagedTable } from "@/components/ui/paged-table";
 import { getActivity, getAnalysis, getMarket, getRates } from "@/lib/data";
 import { indicatorDefinition, posteDefinition, posteLabel, rateLabel, ratioLabel } from "@/lib/data-labels";
 import { fmtTarget, type SiteLocale } from "@/lib/format";
@@ -209,43 +209,34 @@ export default async function MethodPage({ params }: { params: Promise<{ locale:
   return (
     <>
       <PageTitle locale={locale} title={d.method.title} />
-      <PageTabs locale={locale} tabs={[...parts.map(({ id, label }) => ({ id, label })), { id: "definitions", label: sp.definitions! }, { id: "ratios", label: sp.ratios! }]}>
+      <PageTabs locale={locale} tabs={[...parts.map(({ id, label }) => ({ id, label })), { id: "definitions", label: sp.definitions! }, { id: "ratios", label: sp.ratios! }, { id: "postes", label: sp.postes! }]}>
       {parts.map((x) => <PageTab key={x.id} id={x.id}><Prose>{x.content}</Prose></PageTab>)}
       <PageTab id="definitions">
       <Card>
         <h2 className="mb-3 text-lg font-semibold">{d.method.defsTitle}</h2>
-        <Table>
-          <THead><TR><TH scope="col">{d.indicator}</TH><TH scope="col">{d.method.unit}</TH><TH scope="col">{d.method.definition}</TH></TR></THead>
-          <TBody>{defs.map((x) => <TR key={x.label}><TD className="font-medium">{x.label}</TD><TD>{x.unit}</TD><TD lang={x.def.lang} className="text-ink-2">{x.def.text}</TD></TR>)}</TBody>
-        </Table>
+        <PagedTable locale={locale} id="method-definitions" head={[d.indicator, d.method.unit, d.method.definition]}
+          rows={defs.map((x) => ({ key: x.label, cells: [x.label, x.unit, <span key="d" lang={x.def.lang} className="text-ink-2">{x.def.text}</span>] }))} />
       </Card>
       </PageTab>
       <PageTab id="ratios">
       <Card data-testid="method-analysis">
         <h2 className="mb-3 text-lg font-semibold">{d.analysis.title}</h2>
-        <Table>
-          <THead><TR><TH scope="col">{d.analysis.ratio}</TH><TH scope="col">{d.method.definition}</TH><TH scope="col">{d.analysis.target}</TH></TR></THead>
-          <TBody>
-            {analysis.ratios.map((r) => (
-              <TR key={r.code}>
-                <TD className="font-medium">{ratioLabel(r, locale)}</TD>
-                <TD lang="fr" className="tabular text-ink-2">
-                  {`(${r.numerateur.join(" + ")}${r.moins.length ? ` − ${r.moins.join(" − ")}` : ""}) ÷ ${r.coef !== "1" ? `${r.coef} × ` : ""}${r.denominateur.join(" + ")}`}
-                </TD>
-                <TD className="tabular">{fmtTarget(r.cible, locale) ?? "—"}</TD>
-              </TR>
-            ))}
-          </TBody>
-        </Table>
-        <Table className="mt-6">
-          <THead><TR><TH scope="col">{d.analysis.poste}</TH><TH scope="col">{d.analysis.definitionCol}</TH></TR></THead>
-          <TBody>
-            {Object.entries(analysis.postes).map(([k, p]) => {
-              const def = posteDefinition(k, p.definition, locale);
-              return <TR key={k}><TD className="font-medium">{k} · {posteLabel(k, p, locale)}</TD><TD lang={def.lang} className="text-ink-2">{def.text}</TD></TR>;
-            })}
-          </TBody>
-        </Table>
+        <PagedTable locale={locale} id="method-ratios" head={[d.analysis.ratio, d.method.definition, d.analysis.target]}
+          rows={analysis.ratios.map((r) => ({ key: r.code, cells: [
+            ratioLabel(r, locale),
+            <span key="f" lang="fr" className="text-ink-2">{`(${r.numerateur.join(" + ")}${r.moins.length ? ` − ${r.moins.join(" − ")}` : ""}) ÷ ${r.coef !== "1" ? `${r.coef} × ` : ""}${r.denominateur.join(" + ")}`}</span>,
+            fmtTarget(r.cible, locale) ?? "—",
+          ] }))} />
+      </Card>
+      </PageTab>
+      <PageTab id="postes">
+      <Card>
+        <h2 className="mb-3 text-lg font-semibold">{sp.postes}</h2>
+        <PagedTable locale={locale} id="method-postes" head={[d.analysis.poste, d.analysis.definitionCol]}
+          rows={Object.entries(analysis.postes).map(([k, p]) => {
+            const def = posteDefinition(k, p.definition, locale);
+            return { key: k, cells: [`${k} · ${posteLabel(k, p, locale)}`, <span key="d" lang={def.lang} className="text-ink-2">{def.text}</span>] };
+          })} />
       </Card>
       </PageTab>
       </PageTabs>

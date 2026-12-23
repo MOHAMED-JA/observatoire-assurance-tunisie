@@ -94,7 +94,7 @@ export function MarketMap({ locale, year, companies }: { locale: SiteLocale; yea
       </li>
     );
   };
-  const TOP = 10;
+  const TOP = 5;
 
   return (
     <div data-testid="market-map">

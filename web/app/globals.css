@@ -134,7 +134,7 @@ html { background: var(--page); color: var(--ink); scroll-padding-top: 5rem; -we
   }
 }
 :root[data-contrast="high"] .glass { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
-:root[data-contrast="high"] main p a, :root[data-contrast="high"] main li a, :root[data-contrast="high"] main td a { text-decoration: underline; text-underline-offset: 2px; }
+:root[data-contrast="high"] main p a, :root[data-contrast="high"] main li a:not(.nav-btn), :root[data-contrast="high"] main td a { text-decoration: underline; text-underline-offset: 2px; }
 :root[data-contrast="high"] :focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 2px; }
 
 /* Texte simplifié : lettres plus grandes, interlignes et espaces plus larges, explication « En clair » visible. */
