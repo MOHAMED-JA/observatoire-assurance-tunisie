@@ -3276,6 +3276,10 @@ test("détecteur : photo d'un document lue sur l'appareil, relue puis vérifiée
   const paper = await context.newPage();
   await paper.setContent('<body style="margin:0;background:#f4f1ea"><p style="margin:60px;width:900px;font:34px/1.6 Georgia,serif;color:#222">En 2025, le ratio combiné de la compagnie STAR est de 55 %.</p>');
   const buffer = await paper.screenshot({ clip: { x: 0, y: 0, width: 1020, height: 260 } });
+  // tableau quadrillé, photographié de travers (quart de tour) et à moitié dans l'ombre
+  await paper.setViewportSize({ width: 700, height: 1000 });
+  await paper.setContent('<body style="margin:0;background:#f4f1ea"><div style="position:absolute;transform-origin:0 0;transform:translate(640px,60px) rotate(90deg);font:32px/1.5 Georgia,serif;color:#222"><table border="1" cellpadding="12" style="border-collapse:collapse;width:860px"><tr><th>Compagnie<th>Ratio combiné 2025<tr><td>STAR<td>55,5 %<tr><td>COMAR<td>12,5 %</table></div><div style="position:fixed;inset:0;background:linear-gradient(100deg,rgba(0,0,0,.6),transparent 60%)"></div>');
+  const table = await paper.screenshot();
   await paper.close();
   const away: string[] = [];
   page.on("request", (r) => { if (!["GET", "HEAD"].includes(r.method()) || r.postDataBuffer() || !/^(blob:|data:|http:\/\/localhost)/.test(r.url())) away.push(r.url()); });
@@ -3291,5 +3295,10 @@ test("détecteur : photo d'un document lue sur l'appareil, relue puis vérifiée
   await axe(page);
   await page.getByTestId("fc-run").click();
   await expect(page.locator('[data-testid="fc-claim"][data-verdict="differs"]')).toHaveCount(1);
+  // chaque valeur du tableau est rapprochée de sa compagnie et de sa colonne
+  await page.getByTestId("photo-file").setInputFiles({ name: "tableau.png", mimeType: "image/png", buffer: table });
+  await expect(page.getByTestId("fc-text")).toHaveValue(/STAR\t55[,.]?5/, { timeout: 60_000 });
+  await page.getByTestId("fc-run").click();
+  await expect(page.locator('[data-testid="fc-claim"][data-verdict="differs"]')).toHaveCount(2);
   expect(errors).toEqual([]);
 });

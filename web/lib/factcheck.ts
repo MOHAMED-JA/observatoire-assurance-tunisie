@@ -147,7 +147,48 @@ export function factIndex(kb: Kb, extra: Extra): Map<string, Fact[]> {
 const BRANCH_ALIAS: Record<string, string> = { credit: "credit_export" };
 const same = (f: Fact, c: number | null, b: string | null) => f.c === c && (BRANCH_ALIAS[f.b ?? ""] ?? f.b ?? null) === (b ? BRANCH_ALIAS[b] ?? b : null);
 
+const CELL = /[^\t|]+/g;
+const VALUE = /^[-−+]?[\d  \u202f.,٠-٩٫٬]*[\d٠-٩]\s*(%|٪|mdt|m\s?dt|dt|م\.?د)?$/iu;
+const isYear = (s: string) => /^(19|20)\d{2}$/.test(s);
+interface Cell { s: string; at: number }
+const cellsOf = (line: string, at: number): Cell[] => [...line.matchAll(CELL)].map((m) => ({ s: m[0].trim(), at: at + m.index + m[0].length - m[0].trimStart().length })).filter((c) => c.s);
+
+/** Tableaux (cellules séparées par une tabulation ou « | ») : chaque valeur est relue avec le titre de sa colonne et celui de sa ligne. */
+function tables(text: string, one: (phrase: string) => Claim[], hasCompany: (s: string) => boolean): { claims: Claim[]; rest: string } {
+  const claims: Claim[] = [], chars = [...Array(text.length)].map((_, i) => text[i]!);
+  let head: Cell[] | null = null, title = "", at = 0;
+  for (const line of text.split("\n")) {
+    const cells = cellsOf(line, at), from = at;
+    at += line.length + 1;
+    if (cells.length < 2) { head = null; if (line.trim()) title = line.trim(); continue; }
+    const values = cells.slice(1).every((c) => VALUE.test(c.s) || /^[-—–/]$|^n\.?[ad]\.?$/i.test(c.s)) && !cells.slice(1).every((c) => isYear(c.s));
+    if (!values) { head = cells; }
+    // la première case de l'en-tête peut être vide : les colonnes s'alignent alors par la fin
+    else if (head && (head.length === cells.length || head.length === cells.length - 1)) {
+      const label = cells[0]!.s, shift = head.length - cells.length;
+      cells.slice(1).forEach((c, k) => {
+        const col = head![k + 1 + shift]!.s, unit = /%|٪/.test(c.s) || /\p{L}/u.test(c.s) ? "" : /(?<!\p{L})(mdt|m\.? ?dt|mtnd|millions?|م\.?د|مليون)(?!\p{L})/iu.test(`${col} ${label} ${title}`) ? " MDT" : /%/.test(col + label) ? " %" : /(?<!\p{L})(dt|dinars?|دينار)(?!\p{L})/iu.test(`${col} ${label} ${title}`) ? " DT" : "";
+        const clean = (x: string) => x.replace(/\([^)]*\)/g, " ").replace(/^\s*(parts?|share|الحصة|حصة)\s*(?=\d{4}|$)/i, "part de marché ").trim();
+        const known = hasCompany(`${col} ${label}`);
+        const rank = /^(rang|rank|الترتيب|المرتبة)/i.test(col);
+        const about = `${known ? "" : `${title.replace(/\([^)]*\)|\d+/g, " ")} `}${clean(rank ? col.replace(/^\P{Z}+/u, "") : col)} ${clean(label)}`;
+        const got = one(rank ? `${about} est le n° ${c.s}` : `${about} : ${c.s}${unit}`).at(-1);
+        if (got) claims.push({ ...got, start: c.at, end: c.at + c.s.length, raw: c.s });
+      });
+    } else continue;
+    for (let i = from; i < from + line.length; i++) chars[i] = " ";
+  }
+  return { claims, rest: chars.join("") };
+}
+
+/** Vérifie chaque nombre d'un texte : d'abord les tableaux, puis les phrases. */
 export function checkText(text: string, kb: Kb, index: Map<string, Fact[]>, en = false, now = new Date().getFullYear()): Claim[] {
+  if (!/[\t|]/.test(text)) return checkPhrases(text, kb, index, en, now);
+  const { claims, rest } = tables(text, (p) => checkPhrases(p, kb, index, en, now), (p) => parse(p, kb, now, en).companies.length > 0);
+  return [...claims, ...checkPhrases(rest, kb, index, en, now)].sort((a, b) => a.start - b.start);
+}
+
+function checkPhrases(text: string, kb: Kb, index: Map<string, Fact[]>, en: boolean, now: number): Claim[] {
   const t = latin(text), out: Claim[] = [];
   // phrases : point suivi d'un blanc, retour à la ligne, point-virgule (« 1.234 » et « M. » ne coupent pas un nombre)
   const cuts = [0, ...[...t.matchAll(/[!?؟;؛\n]+|\.(?=\s|$)/g)].map((m) => m.index + m[0].length), t.length];

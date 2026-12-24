@@ -146,7 +146,8 @@ Pages en français, arabe et anglais, sans nouvelle source ; textes dans `web/li
 - **Détecteur de faux chiffres** (`/verifier/`, `web/lib/factcheck.ts`) : chaque nombre d'un texte collé (fr, ar, en) est rapproché
   d'un fait publié : confirmé, ne correspond pas, invérifiable. Règles, sans IA ; le texte reste dans le navigateur.
   **Photo d'un document** : l'image est lue dans le navigateur (Tesseract.js, français, arabe, anglais, copié dans `public/ocr/` par
-  `scripts/copy-ocr.mjs`), le texte est proposé pour relecture, jamais vérifié sans elle ; la photo n'est ni envoyée ni gardée.
+  `scripts/copy-ocr.mjs`), ombres aplanies, quadrillages effacés et photos tournées redressées (`lib/photo-clean.ts`) ; le texte est proposé pour relecture, jamais vérifié
+  sans elle ; la photo n'est ni envoyée ni gardée. **Tableaux** (photo, ou copie d'Excel) : chaque valeur est lue avec sa ligne et sa colonne.
 - **Test de résistance** (`/resistance/`, `stress.ts`) : chocs réglables sur les comptes publiés ; le choc de sinistres ne porte que sur la non-vie.
 - **Calcul à rebours** (`/rebours/`, `goal.ts`) : rythme à tenir pour un rang, une part ou un ratio.
 - **Détective du marché** (`/detective/`, `detective.ts`) : neuf règles à seuils publiés ; un dossier n'est jamais une accusation.

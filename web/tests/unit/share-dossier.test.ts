@@ -4,6 +4,8 @@ import { cardFile, fitSize, wrapText } from "@/lib/share-card";
 import { DOSSIER_RATIOS, peersOf, signalsOf } from "@/lib/dossier";
 import { getShareDict } from "@/lib/i18n-share";
 import { getDossierDict } from "@/lib/i18n-dossier";
+import { eraseRules, flatten, skew } from "@/lib/photo-clean";
+import { cleanText, columns, doubtful, sureShare, targetScale } from "@/lib/photo-read";
 import { qrGrid, qrPath } from "@/lib/qr";
 import type { Analysis, Company, Market } from "@/lib/types";
 
@@ -68,5 +70,44 @@ describe("dossier de réunion", () => {
       expect(Object.keys(getShareDict(l)).sort()).toEqual(Object.keys(getShareDict("fr")).sort());
       expect(Object.keys(getDossierDict(l)).sort()).toEqual(Object.keys(getDossierDict("fr")).sort());
     }
+  });
+});
+
+describe("photo d'un document", () => {
+  const W = 200, H = 120, page = (f: (x: number, y: number) => number) => Uint8ClampedArray.from({ length: W * H }, (_, i) => f(i % W, Math.floor(i / W)));
+  it("aplanit une ombre sans effacer le texte", () => {
+    // papier de 240 à 80 de gauche à droite, un trait de lettre dans la partie sombre
+    const g = flatten(page((x, y) => { const paper = 240 - 0.8 * x; return x >= 150 && x < 153 && y > 50 && y < 60 ? paper * 0.3 : paper; }), W, H);
+    expect(g[100 * W + 10]!).toBeGreaterThan(225);
+    expect(g[100 * W + 190]!).toBeGreaterThan(225);
+    expect(g[55 * W + 151]!).toBeLessThan(110);
+  });
+  it("efface le quadrillage d'un tableau et garde les lettres et les virgules", () => {
+    const rule = (x: number, y: number) => y % 40 === 5 || x % 60 === 5, ink = (x: number, y: number) => x >= 20 && x < 24 && y >= 15 && y < 27;
+    const g = page((x, y) => (rule(x, y) || ink(x, y) ? 0 : 255));
+    expect(eraseRules(g, W, H)).toBe(true);
+    expect(g[5 * W + 100]).toBe(255);
+    expect(g[20 * W + 21]).toBe(0);
+    const plain = page((x, y) => (ink(x, y) ? 0 : 255));
+    expect(eraseRules(plain, W, H)).toBe(false);
+    expect(plain[20 * W + 21]).toBe(0);
+  });
+  it("mesure l'inclinaison des lignes", () => {
+    const lines = (deg: number) => page((x, y) => { const v = y - x * Math.tan((deg * Math.PI) / 180); return (((v % 20) + 20) % 20) < 7 && x % 9 < 6 ? 0 : 255; });
+    for (const d of [0, 4, -6]) expect(Math.abs(skew(lines(d), W, H) - d)).toBeLessThanOrEqual(0.5);
+    expect(skew(page(() => 255), W, H)).toBe(0);
+  });
+  it("signale les nombres mal lus et les virgules sans doute perdues", () => {
+    const w = (text: string, confidence = 95) => ({ text, confidence });
+    expect(doubtful([w("482,8"), w("11,4%"), w("318,2"), w("75%"), w("2025"), w("7,1", 40)])).toEqual(["75%", "7,1"]);
+    expect(doubtful([w("2025"), w("482,8"), w("114")])).toEqual(["114"]);
+    expect(doubtful([w("article"), w("56"), w("2016")])).toEqual([]);
+    expect(sureShare([w("abcd"), w("efgh", 10)])).toBe(0.5);
+    expect([targetScale(4800, 100), targetScale(2000, 100), targetScale(700, 100)]).toEqual([0.5, 1, 2]);
+    const at = (text: string, x0: number, x1: number) => ({ text, bbox: { x0, x1, y0: 0, y1: 20 } });
+    expect(columns([at("Primes", 0, 60), at("2025", 66, 100), at("482,8", 160, 200)])).toBe("Primes 2025\t482,8");
+    const down = (text: string, y0: number, y1: number) => ({ text, bbox: { x0: 0, x1: 20, y0, y1 } });
+    expect(columns([down("Primes", 0, 60), down("2025", 66, 100), down("482,8", 160, 200)])).toBe("Primes 2025\t482,8");
+    expect(cleanText("| STAR | 482,8 |\n—— \n\n Part  11 ")).toBe("STAR 482,8\nPart 11");
   });
 });

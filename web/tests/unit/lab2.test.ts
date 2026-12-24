@@ -45,6 +45,15 @@ describe("détecteur de faux chiffres", () => {
     expect(brief("En 2025, le ratio combiné de la compagnie STAR est de 55 %.")).toEqual(["differs:r:combine"]);
     expect(brief(`En 2025, les primes de la compagnie STAR sont de ${star.toFixed(0)} MDT.`)).toEqual(["match:ef:CA"]);
   });
+  it("tableaux : chaque valeur garde sa ligne, sa colonne et sa place", () => {
+    const t = `Classement\nCompagnie\tPrimes 2025 (MDT)\tPart 2025\tRang 2025\nSTAR\t${star.toFixed(1).replace(".", ",")}\t11,4 %\t1\nBIAT\t999,9\t7,5%\t2`;
+    const c = check(t);
+    expect(c.map((x) => `${x.company}:${x.metric}:${x.verdict}`)).toEqual(["5:ef:CA:match", "5:share:match", "5:share:match", "9:ef:CA:differs", "9:share:match", "9:share:match"]);
+    expect(c.every((x) => t.slice(x.start, x.end) === x.raw)).toBe(true);
+    // indicateurs en ligne, années en colonne, compagnie dans le titre
+    const f = check("STAR, états financiers\n\t2024\t2025\nRatio combiné\t104,4 %\t55 %");
+    expect(f.map((x) => [x.company, x.metric, x.year, x.verdict])).toEqual([[5, "r:combine", 2024, "match"], [5, "r:combine", 2025, "differs"]]);
+  });
   it("rang, évolution, part de marché et arabe", () => {
     expect(brief("STAR est le n° 1 du marché.")).toEqual(["match:share"]);
     expect(brief("GAT est le n° 1 du marché.")).toEqual(["differs:share"]);
