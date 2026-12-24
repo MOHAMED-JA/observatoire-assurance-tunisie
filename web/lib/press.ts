@@ -27,8 +27,9 @@ export function filterPress(items: PressItem[], f: PressFilter): PressItem[] {
   return items.filter((n) => !n.avis && pressOrg(n).toLowerCase() === f);
 }
 
-/** À la une : l'actualité la plus récente qui n'est pas un avis et qui a une photo ; à défaut, la plus récente. */
-export const headline = (items: PressItem[]): PressItem | undefined => items.find((n) => !n.avis && n.image) ?? items[0];
+/** À la une : la nouvelle la plus récente de la FTUSA ou du CGA, avec photo et hors avis ; à défaut, celle d'une société, puis la plus récente. */
+export const headline = (items: PressItem[]): PressItem | undefined =>
+  items.find((n) => !n.avis && n.image && pressOrg(n) !== "SOCIETES") ?? items.find((n) => !n.avis && n.image) ?? items[0];
 
 /** Titre dans la langue de la page quand l'éditeur l'a publié ainsi, sinon le titre d'origine (jamais une traduction). */
 export function pressTitle(n: PressItem, locale: SiteLocale): { text: string; lang: string } {

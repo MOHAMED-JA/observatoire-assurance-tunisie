@@ -3075,7 +3075,7 @@ test("page en onglets : un lien vers un onglet éloigné le montre dans la rang�
 
 test("actualités du secteur : article à la une, photos, filtres, lien vers l'éditeur, FR, AR et EN", async ({ page }) => {
   const items = load<{ titre: string; url: string; avis: boolean; image: string | null; source_id: string }[]>("actualites.json");
-  const une = items.find((n) => !n.avis && n.image)!;
+  const une = items.find((n) => !n.avis && n.image && n.source_id !== "societes_actualites")!;
   await page.goto("fr/");
   await expect(page.getByTestId("press-strip")).toContainText(une.titre);
   await page.getByTestId("press-strip").click();

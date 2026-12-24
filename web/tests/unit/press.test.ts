@@ -22,6 +22,9 @@ describe("actualités du secteur", () => {
   it("met à la une une vraie nouvelle avec photo, jamais un avis s'il y a mieux", () => {
     expect(headline(all)).toBe(cga);
     expect(headline([avis])).toBe(avis);
+    const co = item({ cle: "5", source_id: "societes_actualites" });
+    expect(headline([co, ...all])).toBe(cga);   // la FTUSA et le CGA passent avant les sociétés
+    expect(headline([co])).toBe(co);
     expect(headline([])).toBeUndefined();
   });
   it("prend le titre arabe publié, sinon le titre d'origine", () => {
