@@ -3000,86 +3000,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCES_SALIM_EFI300614.pdf",
    "sha256": "897158a68a6c30238b3604304d5adf18ee42111dab7b72b1dd6d9dba7bbee2ca",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261224122430/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCES_SALIM_EFI300614.pdf",
+   "archive_le": "2026-12-24T12:24:30Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/SALIM_EFI300613.pdf",
    "sha256": "9945381aac2d5fe46c5f2c25dd9343bc98b384aef7a89a45c4ff1d1f6f51a136",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261224122519/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/SALIM_EFI300613.pdf",
+   "archive_le": "2026-12-24T12:25:19Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCES_SALIM_EFI300612.pdf",
    "sha256": "6315afb4f74ad9ab7affafa11ab4d6ababb2708052844b9af5c3bb06c7540e4a",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261224122616/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCES_SALIM_EFI300612.pdf",
+   "archive_le": "2026-12-24T12:26:16Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/SALIM_EFI300611.pdf",
    "sha256": "64a87e10168bed2c56fa945cfc8b9dea756e0cbdf7b90b08110086f3c40d84ae",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/SALIM_EFI300610.pdf",
    "sha256": "8762065d51e71090ff27a7cf1218decb11dfa0063ffe6a1458d7841fce6a1232",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261224122913/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/SALIM_EFI300610.pdf",
+   "archive_le": "2026-12-24T12:29:13Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_mag_vie_efi30062026.pdf",
    "sha256": "2e7bd391a66e5230badfde717ae8cc1ef717c3b8c767a97236010900594f4609",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261224122957/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_mag_vie_efi30062026.pdf",
+   "archive_le": "2026-12-24T12:29:57Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_vie_efi300625.pdf",
    "sha256": "c86f804fadc73c7cc93e8fb6810cdbe0ff752886f84d2098cc7b1d7e6f4670b3",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251214134214/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_vie_efi300625.pdf",
+   "archive_le": "2025-12-14T13:42:14Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_vie_efi300624.pdf",
    "sha256": "0814b356455e3acc1cf07e3cbcd43ff17a0cf692f8f38eba40edb32c5dcd2cbf",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20251112114219/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_vie_efi300624.pdf",
+   "archive_le": "2025-11-12T11:42:19Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_vie_efi_30-06-2023.pdf",
    "sha256": "b1e981ad00ac3e74c3b9531e448fd2599b2d15945e4ae4bb4c3eb09ffbc0c809",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240715095328/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_vie_efi_30-06-2023.pdf",
+   "archive_le": "2024-07-15T09:53:28Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efi_30.06.2026.pdf",
    "sha256": "ccac62528f4754350200fa8457c5ccb501347b4b9707e85503f9437bce015f6c",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efi300625.pdf",
    "sha256": "36402b679e6e6c4c216ca920f2862d76778691c9eb7f3e47e5c339da03e4b5ad",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261224123350/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efi300625.pdf",
+   "archive_le": "2026-12-24T12:33:50Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efi300624.pdf",
    "sha256": "cfaf9eba8668f45172338a026452cc3daffee41314a0d8ab2b46b07011493c02",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250806091729/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efi300624.pdf",
+   "archive_le": "2025-08-06T09:17:29Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/star_efi300623.pdf",
@@ -7920,9 +7920,9 @@
   }
  ],
  "resume": {
-  "archive": 177,
-  "existant": 197,
-  "echec": 54,
-  "en_attente": 703
+  "archive": 183,
+  "existant": 201,
+  "echec": 56,
+  "en_attente": 691
  }
 }
