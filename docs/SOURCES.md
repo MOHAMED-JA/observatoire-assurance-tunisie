@@ -171,6 +171,16 @@ Vérifié le 23/12/2026. Collecte : `oat actualites` (et chaque collecte quotidi
   `web/public/actualites/`, source et lien. L'article complet n'est pas recopié : il se lit chez l'éditeur, qui garde
   ses droits (site de la FTUSA : « Tous droits réservés »). Ces contenus sont hors licence CC BY 4.0 et retirés sur demande.
 - **Titre arabe** : celui publié par le CGA, jamais une traduction. Actualités depuis 2023 ; un article lu n'est pas relu.
+- **Compagnies et courtiers** : nouvelles relevées à la main, seulement depuis le site ou la page officielle de la société, dans
+  `data/reference/actualites_societes.json` (mêmes règles : titre et extrait tels que publiés, photo réduite, lien).
+  Vérifié le 24/12/2026, label « Élu Service Client de l'Année 2027 » (ESCDA), cérémonie du 22/12/2026 :
+  [Lloyd Assurances](https://www.lloyd.com.tn/lloyd-assurances-elu-service-client-de-lannee-2027-pour-la-deuxieme-annee-consecutive/)
+  (catégorie Assurance) et [Al Baraka Assurances](https://www.albaraka-assurances.com/2026/12/22/al-baraka-assurances-escda/)
+  (catégorie Assurance takaful), [OLEA Tunisie](https://www.linkedin.com/posts/olea-tunisie_oleatunisie-escda2027-excellence-activity-7541449638545907713-xoQW)
+  (post public du 23/12/2026, catégorie Courtier en assurance et réassurance). Catégories recoupées avec le
+  [palmarès publié par Managers](https://managers.tn/2026/12/24/elu-service-client-de-lannee-2027-24-entreprises-tunisiennesdistinguees-et-un-ecart-qui-se-creuse/).
+  Le post d'OLEA ne contient qu'une vidéo : la photo du trophée vient de la page Facebook officielle « Élu Service
+  Client de l'Année Tunisie » (transmise par le responsable du projet le 24/12/2026), créditée sur la carte.
 
 ## S15 — CGA : rapports annuels du secteur ✅
 

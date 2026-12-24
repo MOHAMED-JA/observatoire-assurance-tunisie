@@ -1,18 +1,24 @@
 import type { SiteLocale } from "./format";
 
-/** Actualité publiée par la FTUSA ou le CGA (data/public/actualites.json) : l'article complet reste chez l'éditeur. */
+/** Actualité publiée par la FTUSA, le CGA, une compagnie ou un courtier (data/public/actualites.json) : l'article complet reste chez l'éditeur. */
 export interface PressItem {
-  source_id: "ftusa_actualites" | "cga_actualites"; cle: string; titre: string; titre_ar: string | null; langue: string;
+  source_id: "ftusa_actualites" | "cga_actualites" | "societes_actualites"; cle: string; titre: string; titre_ar: string | null; langue: string;
   date: string | null; extrait: string | null; url: string; image: string | null; largeur: number | null; hauteur: number | null; avis: boolean;
   /** instant de la première lecture par le collecteur */
   vu_le?: string;
+  /** compagnie ou courtier qui publie la nouvelle, et son site */
+  editeur?: string; site?: string;
+  /** la photo de la cérémonie vient d'un autre site que l'annonce */
+  credit_photo?: string;
 }
-export const PRESS_FILTERS = ["tout", "ftusa", "cga", "avis"] as const;
+export const PRESS_FILTERS = ["tout", "ftusa", "cga", "societes", "avis"] as const;
 export type PressFilter = (typeof PRESS_FILTERS)[number];
 
-export const pressOrg = (n: Pick<PressItem, "source_id">) => (n.source_id === "ftusa_actualites" ? "FTUSA" : "CGA");
+export const pressOrg = (n: Pick<PressItem, "source_id">) => (n.source_id === "ftusa_actualites" ? "FTUSA" : n.source_id === "cga_actualites" ? "CGA" : "SOCIETES");
+/** Nom affiché sur la carte : l'organisme, ou la compagnie qui publie. */
+export const pressName = (n: PressItem, org: Record<string, string>) => n.editeur ?? org[pressOrg(n)]!;
 /** Site de l'éditeur, affiché sur le lien. */
-export const pressSite = (n: Pick<PressItem, "source_id">) => (n.source_id === "ftusa_actualites" ? "ftusanet.org" : "cga.gov.tn");
+export const pressSite = (n: Pick<PressItem, "source_id" | "site">) => n.site ?? (n.source_id === "ftusa_actualites" ? "ftusanet.org" : "cga.gov.tn");
 
 /** « Avis » isole les consultations, appels d'offres et concours ; les autres filtres les laissent de côté, sauf « Tout ». */
 export function filterPress(items: PressItem[], f: PressFilter): PressItem[] {

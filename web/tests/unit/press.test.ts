@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fillsFrame, filterPress, headline, isRecent, pressTitle, type PressItem } from "@/lib/press";
+import { fillsFrame, filterPress, headline, isRecent, pressName, pressSite, pressTitle, type PressItem } from "@/lib/press";
 
 const item = (p: Partial<PressItem>): PressItem => ({ source_id: "ftusa_actualites", cle: "DEMO-TEST", titre: "DEMO-TEST", titre_ar: null, langue: "fr", date: "2026-12-23",
   extrait: null, url: "https://exemple.test/", image: "a.webp", largeur: 1200, hauteur: 800, avis: false, ...p });
@@ -11,6 +11,13 @@ describe("actualités du secteur", () => {
     expect(filterPress(all, "tout")).toHaveLength(3);
     expect(filterPress(all, "cga")).toEqual([cga]);
     expect(filterPress(all, "avis")).toEqual([avis]);
+  });
+  it("range à part les nouvelles des compagnies, sous leur nom et leur site", () => {
+    const co = item({ cle: "4", source_id: "societes_actualites", editeur: "DEMO-TEST SA", site: "exemple.test" });
+    expect(filterPress([...all, co], "societes")).toEqual([co]);
+    expect(filterPress([...all, co], "cga")).toEqual([cga]);
+    expect([pressName(co, {}), pressSite(co)]).toEqual(["DEMO-TEST SA", "exemple.test"]);
+    expect([pressName(cga, { CGA: "CGA" }), pressSite(cga)]).toEqual(["CGA", "cga.gov.tn"]);
   });
   it("met à la une une vraie nouvelle avec photo, jamais un avis s'il y a mieux", () => {
     expect(headline(all)).toBe(cga);

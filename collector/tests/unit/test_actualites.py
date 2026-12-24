@@ -8,6 +8,7 @@ import httpx
 import pytest
 from PIL import Image
 
+from oat import config
 from oat.alerts import Alerts
 from oat.collect_periodic import PeriodicCollector
 from oat.export import build_actualites
@@ -122,7 +123,7 @@ def test_collecte_photo_et_non_relecture(store, make_client, tmp_path):
 
     pc = PeriodicCollector(store, make_client(site), Alerts())
     assert [o.statut for o in pc.actualites(tmp_path)] == ["succes", "succes"]
-    items = build_actualites(store)
+    items = [i for i in build_actualites(store) if i["source_id"] != "societes_actualites"]
     une = items[0]
     assert une["date"] == "2026-12-23" and une["largeur"] == 1200 and (tmp_path / une["image"].split("/")[1]).exists()
     erp = next(i for i in items if i["cle"] == "489")
@@ -130,4 +131,16 @@ def test_collecte_photo_et_non_relecture(store, make_client, tmp_path):
     assert all(i["date"] >= "2023-01-01" for i in items)
     vues.clear()
     pc.actualites(tmp_path)
-    assert len(vues) == 3 and len(build_actualites(store)) == len(items)
+    assert len(vues) == 3 and store.conn.execute("SELECT COUNT(*) FROM actualites").fetchone()[0] == len(items)
+
+
+def test_nouvelles_de_societes(store):
+    """Nouvelles relevées sur le site officiel d'une société : présentes sans collecte, avec photo et lien."""
+    items = [i for i in build_actualites(store) if i["source_id"] == "societes_actualites"]
+    assert len({i["cle"] for i in items}) == len(items) >= 2
+    for i in items:
+        assert i["editeur"] and i["site"] in i["url"] and i["url"].startswith("https://") and i["avis"] is False
+        assert i["titre"] and i["extrait"] and len(i["extrait"]) <= ac.EXTRAIT_MAX + 2 and i["vu_le"][:10] >= i["date"]
+        if i["image"]:
+            photo = config.ACTUALITES_DIR.parent / i["image"]
+            assert ac.taille(photo.read_bytes()) == (i["largeur"], i["hauteur"])

@@ -36,8 +36,8 @@ function Fr() {
 
       <h2>Logos et marques</h2>
       <p>Les logos des sociétés d&apos;assurance sont repris de leurs sites officiels (adresse donnée par la CGA) ou, à défaut, du site de la FTUSA, et restent la propriété de leurs titulaires. Ils servent uniquement à identifier chaque société ; à défaut de logo vérifié, ses initiales sont affichées. Les logos du CGA et de la FTUSA, repris de leurs sites, accompagnent leurs propres publications.</p>
-      <h2>Actualités de la FTUSA et du CGA</h2>
-      <p>La rubrique Actualités du secteur reprend le titre, un court extrait et une photo réduite des nouvelles publiées par la FTUSA et le CGA, avec leur source et un lien vers l&apos;article complet. Ces textes et photos restent la propriété de leurs auteurs et ne sont pas couverts par la licence CC BY 4.0. Un contenu est retiré sur simple demande de son titulaire, par ticket sur le dépôt du projet.</p>
+      <h2>Actualités de la FTUSA, du CGA et des compagnies</h2>
+      <p>La rubrique Actualités du secteur reprend le titre, un court extrait et une photo réduite des nouvelles publiées par la FTUSA, le CGA et des compagnies ou courtiers, avec leur source et un lien vers l&apos;article complet. Ces textes et photos restent la propriété de leurs auteurs et ne sont pas couverts par la licence CC BY 4.0. Un contenu est retiré sur simple demande de son titulaire, par ticket sur le dépôt du projet.</p>
 
       <h2>Signaler une erreur</h2>
       <p>Les anomalies détectées automatiquement sont écartées et signalées à l&apos;éditeur. Si vous constatez une erreur, comparez avec le document source (lien sous chaque valeur).</p>
@@ -68,8 +68,8 @@ function Ar() {
 
       <h2>الشعارات والعلامات</h2>
       <p>شعارات شركات التأمين مأخوذة من مواقعها الرسمية (العنوان المذكور لدى الهيئة العامة للتأمين) أو، عند تعذّر ذلك، من موقع الجامعة التونسية لشركات التأمين، وتبقى ملكًا لأصحابها، ولا تُستعمل إلا للتعريف بكل شركة؛ وعند غياب شعار متحقَّق منه تُعرض الأحرف الأولى من اسمها.</p>
-      <h2>أخبار الجامعة والهيئة</h2>
-      <p>تعرض صفحة «أخبار القطاع» عنوان الأخبار التي تنشرها الجامعة التونسية لشركات التأمين والهيئة العامة للتأمين ومقتطفًا قصيرًا وصورة مصغّرة، مع المصدر ورابط المقال الكامل. وتبقى هذه النصوص والصور ملكًا لأصحابها ولا تشملها رخصة CC BY 4.0. ويُسحب أي محتوى بمجرد طلب من صاحبه عبر مستودع المشروع.</p>
+      <h2>أخبار الجامعة والهيئة والشركات</h2>
+      <p>تعرض صفحة «أخبار القطاع» عنوان الأخبار التي تنشرها الجامعة التونسية لشركات التأمين والهيئة العامة للتأمين وبعض الشركات والوسطاء ومقتطفًا قصيرًا وصورة مصغّرة، مع المصدر ورابط المقال الكامل. وتبقى هذه النصوص والصور ملكًا لأصحابها ولا تشملها رخصة CC BY 4.0. ويُسحب أي محتوى بمجرد طلب من صاحبه عبر مستودع المشروع.</p>
 
       <h2>إعادة الاستعمال</h2>
       <p>تُنشر معطيات المرصد ورسومه ونصوصه بالرخصة <a href="https://creativecommons.org/licenses/by/4.0/deed.ar">CC BY 4.0</a>؛ صيغ الاستشهاد والملف الصحفي في صفحة <a href="../citer/">الاستشهاد بالمرصد</a>. يمكن تنزيل الجداول (CSV وXLSX). عند إعادة الاستعمال، يُرجى ذكر المصدر الأصلي المبيّن بجانب كل قيمة وذكر المرصد. المؤشرات الموسومة «محسوب» ينتجها المرصد وفق الصيغ المبيّنة في صفحة المنهجية.</p>
@@ -106,8 +106,8 @@ function En() {
 
       <h2>Logos and trademarks</h2>
       <p>The logos of the insurance companies are taken from their official websites (address given by the CGA) or, failing that, from the FTUSA website, and remain the property of their owners. They are used only to identify each company; when no logo could be verified, its initials are shown. The CGA and FTUSA logos, taken from their websites, accompany their own publications.</p>
-      <h2>News from the FTUSA and the CGA</h2>
-      <p>The Sector news page shows the title, a short excerpt and a reduced photo of the news published by the FTUSA and the CGA, with the source and a link to the full article. These texts and photos remain the property of their authors and are not covered by the CC BY 4.0 licence. Any content is removed on simple request from its owner, through a ticket on the project repository.</p>
+      <h2>News from the FTUSA, the CGA and insurers</h2>
+      <p>The Sector news page shows the title, a short excerpt and a reduced photo of the news published by the FTUSA, the CGA and some insurers or brokers, with the source and a link to the full article. These texts and photos remain the property of their authors and are not covered by the CC BY 4.0 licence. Any content is removed on simple request from its owner, through a ticket on the project repository.</p>
 
       <h2>Reporting an error</h2>
       <p>Anomalies detected automatically are set aside and reported to the publisher. If you notice an error, compare with the source document (link under each value).</p>

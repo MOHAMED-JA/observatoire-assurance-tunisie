@@ -6,7 +6,7 @@ import { Pager } from "./ui/pager";
 import { fmtDayLong, type SiteLocale } from "@/lib/format";
 import { getPressDict } from "@/lib/i18n-press";
 import { ORG_LOGOS } from "@/lib/news";
-import { PRESS_FILTERS, fillsFrame, filterPress, headline, isRecent, pressOrg, pressSite, pressTitle, type PressFilter, type PressItem } from "@/lib/press";
+import { PRESS_FILTERS, fillsFrame, filterPress, headline, isRecent, pressName, pressOrg, pressSite, pressTitle, type PressFilter, type PressItem } from "@/lib/press";
 import { cn } from "@/lib/utils";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -16,7 +16,7 @@ const PAGE = 6;
 /** Photo de l'éditeur, décorative (le titre la décrit) ; sans photo, le logo de l'organisme. */
 export function PressPhoto({ item, eager, className }: { item: PressItem; eager?: boolean; className?: string }) {
   const fill = fillsFrame(item);
-  const src = `${BASE}/${item.image ?? ORG_LOGOS[pressOrg(item)]!.logo}`;
+  const src = `${BASE}/${item.image ?? ORG_LOGOS[pressOrg(item)]?.logo ?? "favicon.svg"}`;
   return (
     <div className={cn("relative overflow-hidden bg-surface-2", className)}>
       {/* photo verticale ou affiche : entière, sur un fond flou tiré d'elle-même */}
@@ -35,7 +35,7 @@ function Meta({ item, locale, now }: { item: PressItem; locale: SiteLocale; now:
   return (
     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-2">
       <span className={cn("rounded-full px-2.5 py-1 font-semibold text-ink", org === "FTUSA"
-        ? "bg-[color-mix(in_oklab,var(--series-2)_18%,transparent)]" : "bg-[color-mix(in_oklab,var(--series-3)_18%,transparent)]")}>{t.org[org]}</span>
+        ? "bg-[color-mix(in_oklab,var(--series-2)_18%,transparent)]" : org === "SOCIETES" ? "bg-[color-mix(in_oklab,var(--series-1)_18%,transparent)]" : "bg-[color-mix(in_oklab,var(--series-3)_18%,transparent)]")}>{pressName(item, t.org)}</span>
       {item.date && <time dateTime={item.date} className="tabular">{fmtDayLong(item.date, locale)}</time>}
       {item.avis && <span className="inline-flex items-center gap-1"><Megaphone size={13} aria-hidden />{t.notice}</span>}
       {now && isRecent(item.date, now) && <span className="rounded-full bg-accent px-2.5 py-1 font-semibold text-accent-ink">{t.isNew}</span>}
@@ -60,6 +60,7 @@ function Article({ item, locale, now, lead }: { item: PressItem; locale: SiteLoc
           </a>
         </H>
         {item.extrait && <p lang={item.langue} dir={item.langue === "ar" ? "rtl" : "ltr"} className={cn("text-sm leading-relaxed text-ink-2", lead ? "line-clamp-4 md:line-clamp-6" : "line-clamp-3 max-sm:hidden")}>{item.extrait}</p>}
+        {item.credit_photo && <p className="text-xs text-ink-2">{t.photo.replace("{s}", item.credit_photo)}</p>}
         <p aria-hidden className={cn("mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent", !lead && "max-sm:hidden")}>
           {t.read.replace("{s}", pressSite(item))}<ArrowUpRight size={15} className="rtl:-scale-x-100" />
         </p>
@@ -68,7 +69,7 @@ function Article({ item, locale, now, lead }: { item: PressItem; locale: SiteLoc
   );
 }
 
-/** Actualités de la FTUSA et du CGA : un article à la une, puis des cartes par pages de six. */
+/** Actualités de la FTUSA, du CGA et des compagnies : un article à la une, puis des cartes par pages de six. */
 export function PressWall({ locale, items }: { locale: SiteLocale; items: PressItem[] }) {
   const t = getPressDict(locale);
   const [f, setF] = useState<PressFilter>("tout");

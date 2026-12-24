@@ -189,6 +189,7 @@ export const SOURCES_EN: Record<string, string> = {
   ftusa_rapport: "FTUSA: annual market report",
   ftusa_reglementation: "FTUSA: institutional framework, common notes, agreements and tariffs",
   ftusa_secteur: "FTUSA: premiums by company, penetration rate and premium per capita",
+  societes_actualites: "Insurers and brokers: news from their official websites",
   ins_ipc: "INS: consumer price index",
   jibaya_codes: "jibaya.tn (Ministry of Finance): personal and corporate income tax code, common notes",
   jort_lapresse: "JORT: finance laws posted online by La Presse (unofficial copy)",

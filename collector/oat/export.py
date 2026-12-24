@@ -101,11 +101,16 @@ def build_rates(store: Store) -> dict[str, Any]:
 
 
 def build_actualites(store: Store) -> list[dict[str, Any]]:
-    """Actualités de la FTUSA et du CGA, la plus récente d'abord."""
-    return [{**dict(r), "avis": bool(r["avis"])} for r in store.conn.execute(
+    """Actualités de la FTUSA et du CGA, et nouvelles de compagnies ou de courtiers relevées à la main sur leur site
+    officiel (data/reference/actualites_societes.json), la plus récente d'abord."""
+    lues = [{**dict(r), "avis": bool(r["avis"])} for r in store.conn.execute(
         """SELECT source_id, cle, titre, titre_ar, langue, date, extrait, url, image, largeur, hauteur, avis,
                   date_collecte AS vu_le
-           FROM actualites ORDER BY date DESC, source_id DESC, cle DESC""")]
+           FROM actualites""")]
+    societes = json.loads((config.DATA_DIR / "reference" / "actualites_societes.json").read_text("utf-8"))
+    lues += [{"source_id": "societes_actualites", "titre_ar": None, "langue": "fr", "avis": False, **a}
+             for a in societes["actualites"]]
+    return sorted(lues, key=lambda a: (a["date"], a["source_id"], a["cle"]), reverse=True)
 
 
 def export_public(store: Store, target: Path, now: datetime | None = None,

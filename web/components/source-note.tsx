@@ -20,6 +20,7 @@ export const SOURCE_LABELS: Record<string, Record<SiteLocale, string>> = {
   cga_rapports: { fr: "CGA", ar: "الهيئة العامة للتأمين", en: "CGA" },
   cga_actualites: { fr: "CGA", ar: "الهيئة العامة للتأمين", en: "CGA" },
   ftusa_actualites: { fr: "FTUSA", ar: "الجامعة التونسية لشركات التأمين", en: "FTUSA" },
+  societes_actualites: { fr: "Compagnies et courtiers", ar: "الشركات والوسطاء", en: "Insurers and brokers" },
   cga_agents: { fr: "CGA, rapport annuel", ar: "الهيئة العامة للتأمين، التقرير السنوي", en: "CGA, annual report" },
   cga_reglementation: { fr: "CGA, cadre légal", ar: "الهيئة العامة للتأمين، الإطار القانوني", en: "CGA, legal framework" },
   ftusa_reglementation: { fr: "FTUSA, cadre institutionnel", ar: "الجامعة التونسية لشركات التأمين، الإطار التشريعي", en: "FTUSA, institutional framework" },
