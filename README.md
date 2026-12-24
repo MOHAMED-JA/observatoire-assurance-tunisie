@@ -478,7 +478,7 @@ Chaque valeur exportée porte : source, URL du document, date de publication, da
 - **Téléphone et tablette** : barre d'onglets en bas (Accueil, Marché, Compagnies, Analyse, Plus) ; « Plus » ouvre une
   feuille qui liste toutes les autres rubriques, réunies en douze espaces avec une courte description (Échap ou le
   bouton Fermer la referme).
-- **Grand écran** : barre de navigation en haut et grand menu « Rubriques » : les douze espaces avec leurs pages,
+- **Grand écran** : barre de navigation en haut et grand menu « Rubriques » (`components/mega-menu.tsx`) : les douze espaces en liste, les pages de l'espace choisi en cartes,
   puis les outils avancés.
 - **Pied de page** : les mêmes espaces, plus « À propos des données », et la dernière collecte réussie.
 - **Apparence** : par défaut claire ou sombre selon le réglage du système ; le bouton « Apparence » de l'en-tête

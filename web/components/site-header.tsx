@@ -2,22 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Search } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Search } from "lucide-react";
+import { useEffect, useState } from "react";
 import { BrandMark } from "./brand";
 import { CommandPalette, type PaletteCompany } from "./command-palette";
 import { LanguageMenu } from "./language-menu";
+import { MegaMenu } from "./mega-menu";
 import { InstallButton } from "./pwa";
 import { TabBar } from "./tab-bar";
 import { ThemeMenu } from "./theme-menu";
 import type { SiteLocale } from "@/lib/format";
 import type { SiteDict } from "@/lib/i18n";
 import { getSpacesDict } from "@/lib/i18n-spaces";
-import { BAR_SPACES, BAR_WIDE_ONLY, NAV_TOOLS, PATHS, SPACES, localeHref, navKeyOf, spaceOf, stripLocale, type SpaceId } from "@/lib/nav";
-import { NAV_ICONS, SPACE_ICONS } from "@/lib/nav-icons";
+import { BAR_SPACES, BAR_WIDE_ONLY, PATHS, SPACES, localeHref, navKeyOf, spaceOf, stripLocale, type SpaceId } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
-type HeaderDict = Pick<SiteDict, "nav" | "site" | "siteShort" | "siteCountry" | "menu" | "ui" | "tabBar" | "theme" | "navGroups">;
+type HeaderDict = Pick<SiteDict, "nav" | "site" | "siteShort" | "siteCountry" | "menu" | "ui" | "tabBar" | "theme" | "navGroups" | "navDesc">;
 
 export function SiteHeader({ locale, d, companies }: { locale: SiteLocale; d: HeaderDict; companies: PaletteCompany[] }) {
   const pathname = usePathname() ?? `/${locale}/`;
@@ -66,35 +66,8 @@ export function SiteHeader({ locale, d, companies }: { locale: SiteLocale; d: He
           {item(PATHS.home, d.nav.home, rest === "")}
           {item(PATHS.video, d.nav.video, key === "video")}
           {BAR_SPACES.map((id) => item(PATHS[entry(id)], sd.names[id], space === id && key !== "video", BAR_WIDE_ONLY.includes(id) ? "hidden 2xl:inline-block" : undefined))}
-          <MegaMenu label={d.navGroups.all} active={(!!key || !!space) && key !== "home" && key !== "video" && (!inBar(space) || BAR_WIDE_ONLY.includes(space!))} key={pathname}>
-            <div className="grid gap-x-4 gap-y-1 md:grid-cols-3 xl:grid-cols-4">
-              {SPACES.filter((x) => x.id !== "home").map((x) => {
-                const Icon = SPACE_ICONS[x.id], on = space === x.id;
-                return (
-                  <section key={x.id} className={cn("rounded-xl p-3", on && "bg-accent-soft")}>
-                    <Link href={localeHref(locale, PATHS[x.keys[0]])} className="group flex items-center gap-3">
-                      <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-surface-2 text-accent transition-colors group-hover:bg-accent group-hover:text-accent-ink"><Icon size={18} /></span>
-                      <h2 className="font-semibold group-hover:text-accent">{sd.names[x.id]}</h2>
-                    </Link>
-                    <ul className="mt-1.5 flex flex-wrap gap-x-3 ps-12">
-                      {(x.keys.length > 1 ? x.keys : []).map((k) => (
-                        <li key={k}><Link href={localeHref(locale, PATHS[k])} aria-current={key === k ? "page" : undefined}
-                          className={cn("inline-flex min-h-7 items-center text-sm hover:text-accent hover:underline", key === k ? "font-medium text-accent" : "text-ink-2")}>{sd.short[k] ?? d.nav[k]}</Link></li>
-                      ))}
-                      {x.keys.length === 1 && <li className="text-sm leading-7 text-ink-2">{sd.desc[x.id]}</li>}
-                    </ul>
-                  </section>
-                );
-              })}
-            </div>
-            <section aria-labelledby="menu-tools" className="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-line px-3 pt-3">
-              <h2 id="menu-tools" className="text-sm font-semibold">{sd.tools}</h2>
-              {NAV_TOOLS.map((k) => {
-                const Icon = NAV_ICONS[k];
-                return <Link key={k} href={localeHref(locale, PATHS[k])} aria-current={key === k ? "page" : undefined} className="inline-flex min-h-8 items-center gap-1.5 text-sm text-ink-2 hover:text-accent"><Icon size={14} aria-hidden />{d.nav[k]}</Link>;
-              })}
-            </section>
-          </MegaMenu>
+          <MegaMenu key={pathname} locale={locale} d={d} rest={rest} space={space} current={key}
+            active={(!!key || !!space) && key !== "home" && key !== "video" && (!inBar(space) || BAR_WIDE_ONLY.includes(space!))} />
         </nav>
         <div className="ms-auto flex shrink-0 items-center gap-0.5 sm:gap-1 xl:gap-0.5">
           <button type="button" onClick={() => setPaletteOpen(true)} data-testid="search-open"
@@ -118,35 +91,5 @@ export function SiteHeader({ locale, d, companies }: { locale: SiteLocale; d: He
     </header>
     <TabBar locale={locale} d={{ nav: d.nav, tabBar: d.tabBar }} rest={rest} />
     </>
-  );
-}
-
-/** Grand menu « Rubriques » du grand écran : les espaces et leurs rubriques, puis les outils avancés.
- *  S'ouvre au clic, se ferme avec Échap, un clic à l'extérieur ou en changeant de page. */
-function MegaMenu({ label, active, children }: { label: string; active: boolean; children: React.ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); ref.current?.querySelector("button")?.focus(); } };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
-  }, [open]);
-  return (
-    <div ref={ref}>
-      <button type="button" aria-expanded={open} aria-controls="menu-plus" onClick={() => setOpen((v) => !v)} data-testid="nav-more"
-        className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm transition-colors cursor-pointer",
-          active || open ? "bg-accent-soft font-medium text-accent" : "text-ink-2 hover:bg-surface-2 hover:text-ink")}>
-        {label}<ChevronDown size={14} aria-hidden className={cn("transition-transform", open && "rotate-180")} />
-      </button>
-      {open && (
-        <div id="menu-plus" data-testid="mega-menu"
-          className="pop-in absolute inset-x-4 top-full z-50 mt-2 max-h-[calc(100dvh-6rem)] space-y-3 overflow-y-auto rounded-2xl border border-line bg-surface p-4 shadow-panel">
-          {children}
-        </div>
-      )}
-    </div>
   );
 }

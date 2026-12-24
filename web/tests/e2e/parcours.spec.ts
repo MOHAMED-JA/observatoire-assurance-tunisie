@@ -584,15 +584,25 @@ test("grand menu « Rubriques » (grand écran) : toutes les rubriques par thèm
   await expect(menu).toBeVisible();
   // douze espaces (l'accueil est dans la barre), avec leurs pages, puis les outils avancés
   const spaces = SPACES.filter((x) => x.id !== "home");
-  await expect(menu.getByRole("heading")).toHaveCount(spaces.length + 1);
-  for (const g of ["Marché", "Comparer", "Prévoir", "Réglementation", "Assistant"]) await expect(menu.getByRole("heading", { name: g, exact: true })).toBeVisible();
-  for (const k of [...spaces.flatMap((x) => [...x.keys]), ...NAV_TOOLS]) await expect(menu.locator(`a[href="/fr/${PATHS[k]}"]`).first()).toBeVisible();
+  await expect(menu.getByRole("tab")).toHaveCount(spaces.length);
+  for (const x of spaces) {
+    await menu.locator(`#espace-${x.id}`).click();
+    for (const k of x.keys) await expect(menu.locator(`a[href="/fr/${PATHS[k]}"]`)).toBeVisible();
+  }
+  for (const k of NAV_TOOLS) await expect(menu.locator(`a[href="/fr/${PATHS[k]}"]`)).toBeVisible();
   await axe(page);
+  // flèches du clavier et survol
+  await page.keyboard.press("ArrowDown");
+  await expect(menu.getByRole("tab", { name: "Marché" })).toBeFocused();
+  await expect(menu.getByRole("heading", { name: "Marché", exact: true })).toBeVisible();
+  await menu.getByRole("tab", { name: "Réglementation" }).hover();
+  await expect(menu.getByRole("link", { name: /Lois de finances/ })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(menu).toHaveCount(0);
   await expect(page.getByTestId("nav-more")).toBeFocused();
   await page.getByTestId("nav-more").click();
-  await menu.getByRole("link", { name: "Tunisie, Maroc, Algérie" }).click();
+  await menu.getByRole("tab", { name: "Marché" }).click();
+  await menu.getByRole("link", { name: /^Tunisie, Maroc, Algérie/ }).click();
   await expect(page).toHaveURL(/\/fr\/maroc\/$/);
   await expect(page.getByTestId("mega-menu")).toHaveCount(0);
   await expect(page.locator("header").getByRole("link", { name: "Marché" })).toHaveClass(/text-accent/);

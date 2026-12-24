@@ -9,6 +9,7 @@ export interface SpacesDict {
   /** libellés courts des onglets ; à défaut, le nom de la rubrique */
   short: Partial<Record<Key, string>>;
   reg: Record<"list" | "code-essentiel/" | "lois-de-finances/" | "comparer/" | "search", string>;
+  regDesc: Record<"code-essentiel/" | "lois-de-finances/" | "comparer/", string>;
   /** titres des pages qui réunissent deux anciennes rubriques */
   pages: Record<"duel" | "fan", string>;
   tools: string; tabsLabel: string; menu: string;
@@ -30,6 +31,7 @@ const fr: SpacesDict = {
     detective: "Détective", fan: "Projections et scénarios", stock: "Sociétés cotées", news: "Publications", calendar: "Calendrier", learn: "Glossaire et exercices",
     assistant: "Poser une question", factcheck: "Vérifier un texte" },
   reg: { list: "Textes et codes", "code-essentiel/": "L'essentiel du code", "lois-de-finances/": "Lois de finances", "comparer/": "Comparer deux versions", search: "Recherche par le sens" },
+  regDesc: { "code-essentiel/": "Les dispositions à retenir", "lois-de-finances/": "Les articles qui touchent l'assurance", "comparer/": "Ce qui a changé dans un texte" },
   pages: { duel: "Comparer les compagnies", fan: "Projections et scénarios" },
   tools: "Outils avancés", tabsLabel: "Pages de l'espace {s}", menu: "Menu",
   pager: { prev: "Page précédente", next: "Page suivante", page: "Page {p} sur {n}" },
@@ -56,6 +58,7 @@ const ar: SpacesDict = {
     fan: "إسقاطات وسيناريوهات", stock: "الشركات المدرجة", news: "المنشورات", calendar: "الرزنامة", learn: "معجم وتمارين",
     assistant: "اطرح سؤالًا", factcheck: "تحقّق من نص" },
   reg: { list: "النصوص والمجلات", "code-essentiel/": "أهم ما في المجلة", "lois-de-finances/": "قوانين المالية", "comparer/": "مقارنة صيغتين", search: "البحث حسب المعنى" },
+  regDesc: { "code-essentiel/": "الأحكام التي يجب معرفتها", "lois-de-finances/": "الفصول التي تهمّ التأمين", "comparer/": "ما الذي تغيّر في النص" },
   pages: { duel: "مقارنة الشركات", fan: "إسقاطات وسيناريوهات" },
   tools: "أدوات متقدمة", tabsLabel: "صفحات قسم {s}", menu: "القائمة",
   pager: { prev: "الصفحة السابقة", next: "الصفحة التالية", page: "الصفحة {p} من {n}" },
@@ -82,6 +85,7 @@ const en: SpacesDict = {
     detective: "Detective", fan: "Projections and scenarios", stock: "Listed companies", news: "Publications", calendar: "Calendar", learn: "Glossary and exercises",
     assistant: "Ask a question", factcheck: "Check a text" },
   reg: { list: "Texts and codes", "code-essentiel/": "Code essentials", "lois-de-finances/": "Finance acts", "comparer/": "Compare two versions", search: "Search by meaning" },
+  regDesc: { "code-essentiel/": "The provisions to remember", "lois-de-finances/": "The articles that affect insurance", "comparer/": "What changed in a text" },
   pages: { duel: "Compare companies", fan: "Projections and scenarios" },
   tools: "Advanced tools", tabsLabel: "Pages in {s}", menu: "Menu",
   pager: { prev: "Previous page", next: "Next page", page: "Page {p} of {n}" },
