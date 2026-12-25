@@ -1,6 +1,27 @@
 {
  "rapports": [
   {
+   "slug": "cga-2025",
+   "source_id": "cga_rapports",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2025",
+   "annee": 2025,
+   "url": "https://drive.google.com/file/d/14_FsyDgfnFVuwslAF6iFWH21nn563ZVf/view?usp=sharing",
+   "nb_pages": 110,
+   "lisible": true,
+   "fichier": "rapports/cga-2025.json",
+   "synthese": [
+    {
+     "page": 25,
+     "texte": "Pour ce qui est de la catégorie d’assurance vie et capitalisation, les primes nettes ont continué d'enregistrer un taux de croissance significatif, dépassant les 16%, contre plus de 20% fin 2024 et contrairement à l’année 2023 qui a été caractérisée par une forte baisse du taux d'évolution des primes à environ 5,7% par rapport à l'année 2022."
+    },
+    {
+     "page": 26,
+     "texte": "En 2ième position, vient la branche d'assurance maladie avec une part de marché de 15,1% et un volume total des primes nettes de 641 MD (et un taux de croissance de 10,4% contre 9,7% l’année précédente (et près de 14% en 2023)."
+    }
+   ],
+   "date_collecte": "2026-12-25T12:09:34Z"
+  },
+  {
    "slug": "ftusa-2025",
    "source_id": "ftusa_rapport",
    "titre": "Rapport annuel de la FTUSA – exercice 2025",
