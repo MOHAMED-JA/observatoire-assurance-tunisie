@@ -1,5 +1,20 @@
 [
  {
+  "source_id": "cga_actualites",
+  "cle": "491",
+  "titre": "Rapport annuel du secteur des assurances 2025",
+  "titre_ar": "التّقرير السّنوي 2025",
+  "langue": "fr",
+  "date": "2026-12-25",
+  "extrait": null,
+  "url": "https://www.cga.gov.tn/index.php?id=144&L=0&tx_ttnews%5Btt_news%5D=491&cHash=c077b81671169b049ea25e19985cda57",
+  "image": "actualites/cga-227445a98850.webp",
+  "largeur": 801,
+  "hauteur": 532,
+  "avis": false,
+  "vu_le": "2026-12-25T22:16:33Z"
+ },
+ {
   "source_id": "societes_actualites",
   "titre_ar": null,
   "langue": "fr",

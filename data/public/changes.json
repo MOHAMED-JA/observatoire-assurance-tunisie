@@ -4,6 +4,15 @@
    "type": "rapport",
    "titre": "CGA – Rapport annuel du secteur des assurances 2025",
    "company_id": null,
+   "url": "https://drive.google.com/file/d/14_FsyDgfnFVuwslAF6iFWH21nn563ZVf/view?usp=drive_link",
+   "date": "2026-12-25",
+   "date_collecte": "2026-12-25T22:15:22Z",
+   "source_id": "cga_rapports"
+  },
+  {
+   "type": "rapport",
+   "titre": "CGA – Rapport annuel du secteur des assurances 2025",
+   "company_id": null,
    "url": "https://drive.google.com/file/d/14_FsyDgfnFVuwslAF6iFWH21nn563ZVf/view?usp=sharing",
    "date": null,
    "date_collecte": "2026-12-25T12:08:54Z",
@@ -4167,16 +4176,6 @@
    "annee": 2018,
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efd311218.pdf",
    "date": "2019-04-08",
-   "date_collecte": "2026-12-17T21:05:48Z",
-   "source_id": "cmf_etats",
-   "lu": true
-  },
-  {
-   "type": "etats",
-   "company_id": 4,
-   "annee": 2018,
-   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_salim_efd311218.pdf",
-   "date": "2019-04-05",
    "date_collecte": "2026-12-17T21:05:48Z",
    "source_id": "cmf_etats",
    "lu": true

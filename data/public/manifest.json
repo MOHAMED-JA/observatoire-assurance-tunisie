@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-25T12:23:05Z",
+ "genere_le": "2026-12-25T22:24:38Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -10,8 +10,8 @@
   },
   {
    "nom": "actualites.json",
-   "octets": 30184,
-   "sha256": "f6524bb7ef3447e399ba1055d0c95508ec3edebaca6df888b3a9d08b7bb93a41"
+   "octets": 30671,
+   "sha256": "bcf8f3fc4cf3d38fc8f0efc78239e4a7c66d2c696f4660fac84b95a702c961ac"
   },
   {
    "nom": "agents.json",
@@ -30,8 +30,8 @@
   },
   {
    "nom": "changes.json",
-   "octets": 313040,
-   "sha256": "5e2958dddde3564596a07792cc1af9ab3d104b9f3f1ebec2ced197b4963711a3"
+   "octets": 313058,
+   "sha256": "945287c0c0d74b7ad262850f5900e6c146b1f84d895df57238e0c1aff2bbc694"
   },
   {
    "nom": "companies.json",
@@ -41,7 +41,7 @@
   {
    "nom": "lois_finances.json",
    "octets": 394736,
-   "sha256": "b58de78d5eb09274ef32234e43d00877ac4b2065629a6380226e7e7ca8e0c5d9"
+   "sha256": "bae7033f9c11f12bb8c08b464205016edee4b6164d77ddbda873598b6041c9c8"
   },
   {
    "nom": "market.json",
@@ -56,7 +56,7 @@
   {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "067bbd7bff4e25b219156457e612b9c6318aa1116f5a4868424f809fd819c0ef"
+   "sha256": "fd7d0ea970e27e2bdac70f0f60769522d3dd15f9cfd5237fb2e2c20959862cb2"
   },
   {
    "nom": "millesimes.json",
@@ -65,13 +65,13 @@
   },
   {
    "nom": "news.json",
-   "octets": 62501,
-   "sha256": "a3e2d035ba571899589303157b8636fb4a3bb1045ef434e7ebddfc3e3816716f"
+   "octets": 62841,
+   "sha256": "449230c75610c9ca63e60bbad79d3b9d9c01303662edf8ea436a7bfdc43f10ff"
   },
   {
    "nom": "preuves.json",
-   "octets": 376462,
-   "sha256": "ee3bbbe0cac263ba41ecd5c53a15c6150720e5ae18035c32251d4f21d80f2c89"
+   "octets": 378456,
+   "sha256": "1b3cb3e721c21ed2324d65c4aa45342a6eada74dffa488db0c6e3bef82ebdab0"
   },
   {
    "nom": "publications.json",
@@ -85,18 +85,18 @@
   },
   {
    "nom": "rates.json",
-   "octets": 23079,
-   "sha256": "fba5385a5114998caa822d0771c10f31890e07daa51872a963238d41c6b0af73"
+   "octets": 23453,
+   "sha256": "271deceb3fc60fc7f2cc86340c465ef6444613bae650cd460a329393ea06b76e"
   },
   {
    "nom": "reglementation.json",
    "octets": 335208,
-   "sha256": "2e48c5e9b43318c03e8f4110343ec6c62298fb5e1e8108d25a5d018bacd109cd"
+   "sha256": "2d37b2a173ff27d513c0bf0bdcda3e493d53a85d0261dd85f3572686206c11de"
   },
   {
    "nom": "sources.json",
-   "octets": 38648,
-   "sha256": "653ae9dd801c5477282269e5a3f68073f37cb5d761cbf9c1d52db6aae1100917"
+   "octets": 38754,
+   "sha256": "11e167f12dc42117a4e6669eadecf8e1dcedb4ba6e59e3e81a916613a7daa792"
   }
  ]
 }
