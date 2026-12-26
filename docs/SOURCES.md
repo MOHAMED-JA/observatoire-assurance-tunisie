@@ -183,9 +183,12 @@ Vérifié le 23/12/2026. Collecte : `oat actualites` (et chaque collecte quotidi
   Client de l'Année Tunisie » (transmise par le responsable du projet le 24/12/2026), créditée sur la carte.
 - **Document publié avec autorisation** : [newsletter « Assurance Vie et Protection Sociale » n° 1, décembre 2026](https://drive.google.com/file/d/1XASl_bTQTCaJTTJbo9MnPIWI9q-2EF-I/view),
   SL ADVISORY (Skander LAHRIZI, directeur de la publication). Accord écrit de l'auteur reçu par le responsable du projet
-  le 26/12/2026, pour ce numéro. Copie intégrale et non modifiée : `web/public/documents/sl-advisory-newsletter-01-2026-12.pdf`
+  le 26/12/2026, étendu par l'auteur à toutes ses publications à venir (confirmé le même jour par le responsable du projet). Copie intégrale et non modifiée : `web/public/documents/sl-advisory-newsletter-01-2026-12.pdf`
   (SHA-256 `273d69f4471fe7792b2a9e45a355156afce17779df55b01a70cd4b5541340b43`).
   © SL ADVISORY – Tous droits réservés : hors licence CC BY 4.0. Ses chiffres n'alimentent pas les données de l'observatoire.
+  Numéro suivant : déposer le PDF non modifié dans `web/public/documents/`, sa couverture (WebP, 1200 × 800) dans
+  `web/public/actualites/`, ajouter une entrée dans `data/reference/actualites_societes.json` avec `auteur`, `document`,
+  `pages` et `droits`, puis `oat export`. Retrait immédiat si l'auteur le demande.
 
 ## S15 — CGA : rapports annuels du secteur ✅
 
