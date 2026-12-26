@@ -341,7 +341,8 @@ varie légèrement d'une machine Linux à l'autre, et c'est l'environnement de l
   La fiabilité est vérifiée sur le passé : la projection est refaite depuis chaque année avec les seules données connues
   alors, et la page affiche la part des valeurs réelles tombées dans la zone à 80 % et l'écart moyen de la médiane.
 - **Vidéo du mois** (`/video-du-mois/`, FR/AR, vidéo en français, juste après l'accueil dans la barre et les onglets
-  mobiles) : chaque 1er du mois, le workflow « Vidéo du mois » fabrique une vidéo 16:9 d'environ trois minutes et demie.
+  mobiles) : chaque 1er du mois, et dès qu'un nouveau rapport ou trimestre change les chiffres (`web/scripts/video-outdated.mjs`, vérifié
+  à chaque publication du site), le workflow « Vidéo du mois » fabrique une vidéo 16:9 d'environ trois minutes et demie.
   Le site calcule le scénario (`/video/scenario.json`), une scène par sujet : primes du secteur, parts de marché, branches,
   automobile, vie, santé, rentabilité, dernier trimestre des assureurs cotés, carte des agents, comparaison avec le Maroc et
   l'Algérie, taux et inflation, publications officielles du mois (ou, s'il n'y en a pas, les dernières parues, dites comme

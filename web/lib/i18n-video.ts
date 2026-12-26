@@ -16,7 +16,7 @@ const fr = {
   script: "Texte de la voix off",
   sources: "Sources des chiffres",
   how: "Comment est-elle fabriquée ?",
-  howText: "Chaque 1er du mois, un robot GitHub Actions reconstruit le site sur les données du jour, calcule le scénario (rien n'est inventé : une scène sans donnée est retirée), capture de vraies pages du site, enregistre la voix avec Piper (modèle libre « tom »), dessine chaque image puis assemble le tout avec ffmpeg. Le fichier se télécharge depuis cette page (12 derniers mois). Gratuit, sans service payant.",
+  howText: "Chaque 1er du mois, et dès qu'un nouveau rapport change les chiffres, un robot GitHub Actions reconstruit le site sur les données du jour, calcule le scénario (rien n'est inventé : une scène sans donnée est retirée), capture de vraies pages du site, enregistre la voix avec Piper (modèle libre « tom »), dessine chaque image puis assemble le tout avec ffmpeg. Le fichier se télécharge depuis cette page (12 derniers mois). Gratuit, sans service payant.",
   lang: "",
 };
 type Dict = typeof fr;
@@ -35,7 +35,7 @@ const ar: Dict = {
   script: "نصّ التعليق الصوتي",
   sources: "مصادر الأرقام",
   how: "كيف يُنتج؟",
-  howText: "في اليوم الأول من كل شهر، يعيد روبوت GitHub Actions بناء الموقع على معطيات اليوم، ويحسب السيناريو (لا شيء مختلق: يُحذف كل مشهد بلا معطيات)، ويلتقط صفحات حقيقية من الموقع، ويسجّل الصوت ببرنامج Piper (نموذج حرّ)، ويرسم كل صورة ثم يجمعها ببرنامج ffmpeg. يمكن تنزيل الملف من هذه الصفحة (آخر 12 شهرًا). مجاني ودون أي خدمة مدفوعة.",
+  howText: "في اليوم الأول من كل شهر، وكلما صدر تقرير جديد يغيّر الأرقام، يعيد روبوت GitHub Actions بناء الموقع على معطيات اليوم، ويحسب السيناريو (لا شيء مختلق: يُحذف كل مشهد بلا معطيات)، ويلتقط صفحات حقيقية من الموقع، ويسجّل الصوت ببرنامج Piper (نموذج حرّ)، ويرسم كل صورة ثم يجمعها ببرنامج ffmpeg. يمكن تنزيل الملف من هذه الصفحة (آخر 12 شهرًا). مجاني ودون أي خدمة مدفوعة.",
   lang: "الفيديو باللغة الفرنسية، مع ترجمة نصّية فرنسية.",
 };
 
@@ -54,7 +54,7 @@ const en: Dict = {
   script: "Text of the voice-over (in French)",
   sources: "Sources of the figures",
   how: "How is it made?",
-  howText: "On the 1st of each month, a GitHub Actions robot rebuilds the site on the day's data, works out the script (nothing is invented: a scene without data is dropped), captures real pages of the site, records the voice with Piper (free “tom” model), draws each frame, then assembles everything with ffmpeg. The file can be downloaded from this page (last 12 months). Free, with no paid service.",
+  howText: "On the 1st of each month, and whenever a new report changes the figures, a GitHub Actions robot rebuilds the site on the day's data, works out the script (nothing is invented: a scene without data is dropped), captures real pages of the site, records the voice with Piper (free “tom” model), draws each frame, then assembles everything with ffmpeg. The file can be downloaded from this page (last 12 months). Free, with no paid service.",
   lang: "The video is in French, with French subtitles.",
 };
 

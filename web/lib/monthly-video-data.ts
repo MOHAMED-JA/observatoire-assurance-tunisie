@@ -158,8 +158,8 @@ export function videoScenario(now = new Date(process.env.VIDEO_DATE ?? Date.now(
     top: bars && lastYear ? { annee: lastYear, url: bars.url, page: bars.page, societes: bars.bars.map((b) => ({ nom: companyName(b.nom), part: b.part, couleur: b.couleur })) } : null,
     branches: branches(), auto: auto(), vie: vie(), sante: sante(), resultats: resultats(), trimestre: trimestre(), agents: agents(), maghreb: maghreb(),
     rates, tauxHistorique, reglementation: reglementation(),
-    events: getChanges().evenements.map((e) => ({ type: e.type, nom: e.company_id !== null && names.has(e.company_id) ? companyName(names.get(e.company_id)!) : e.source_id.toUpperCase(),
-      annee: e.annee ?? null, trimestre: e.trimestre ?? null, publie: e.date, url: e.url })),
+    events: getChanges().evenements.map((e) => ({ organisme: e.company_id === null, type: e.type, nom: e.company_id !== null && names.has(e.company_id) ? companyName(names.get(e.company_id)!) : e.source_id.split("_")[0]!.toUpperCase(),
+      annee: e.annee ?? (Number(e.titre?.match(/\b20\d\d\b/)?.[0]) || null), trimestre: e.trimestre ?? null, publie: e.date, url: e.url })),
     feature: { key, titre: d.nav[key], desc: d.navDesc[key as keyof typeof d.navDesc] ?? "", path: PATHS[key] },
     sourceId: sec?.source_id ?? "ftusa_secteur",
   }, now, SITE_URL);

@@ -18,7 +18,8 @@ export interface VideoInput {
   penetration: { annee: number; valeur: number; url: string; page: number | null } | null;  // % du PIB
   top: { annee: number; url: string; page: number | null; societes: { nom: string; part: number; couleur: string }[] } | null;
   rates: { code: string; libelle: string; valeur: number; date: string; url: string }[];
-  events: { type: string; nom: string; annee: number | null; trimestre: number | null; publie: string | null; url: string }[];
+  /** organisme : publication du CGA ou de la FTUSA, pas d'une compagnie */
+  events: { organisme?: boolean; type: string; nom: string; annee: number | null; trimestre: number | null; publie: string | null; url: string }[];
   /** primes par habitant (dinars) et concentration du dernier exercice */
   parHabitant?: { annee: number; valeur: number } | null;
   concentration?: { cr3: number; hhi: number; societes: number } | null;
@@ -120,7 +121,7 @@ export function buildScenario(input: VideoInput, now: Date, siteUrl: string): Vi
   const libelle = `${MOIS[Number(mois.slice(5, 7)) - 1]} ${mois.slice(0, 4)}`;
   const scenes: VideoScene[] = [];
   const sources = new Map<string, string>();
-  const noms = [...(input.top?.societes ?? []), ...(input.trimestre?.lignes ?? []), ...(input.sante?.premiere ? [input.sante.premiere] : [])].map((x) => x.nom);
+  const noms = [...(input.top?.societes ?? []), ...(input.trimestre?.lignes ?? []), ...(input.sante?.premiere ? [input.sante.premiere] : []), { nom: "FTUSA" }].map((x) => x.nom);
   const add = (id: string, chapitre: string, voix: string, contenu: Contenu) => scenes.push({ id, chapitre, voix, texte: readable(voix, noms), ...contenu });
   const tuile = (libelle: string, valeur: number | null | undefined, decimales: number, unite: string, note: string): Tuile[] =>
     (valeur === null || valeur === undefined ? [] : [{ libelle, valeur, decimales, unite, note }]);
@@ -281,12 +282,17 @@ export function buildScenario(input: VideoInput, now: Date, siteUrl: string): Vi
   const label = (e: VideoInput["events"][number]) => e.type === "indicateurs" && e.trimestre && e.annee
     ? `les indicateurs du ${ORDINAUX[e.trimestre - 1]} trimestre ${e.annee}` : `les ${TYPES[e.type] ?? e.type}${e.annee ? ` ${e.annee}` : ""}`;
   const groupsOf = (evs: typeof dated) => {
-    const g = new Map<string, { n: number; label: string; date: string }>();
-    for (const e of evs) { const k = label(e); const x = g.get(k) ?? { n: 0, label: k, date: e.publie! }; x.n++; g.set(k, x); }
-    return [...g.values()].sort((x, y) => y.n - x.n);
+    const g = new Map<string, { n: number; label: string; date: string; organisme: string | null }>();
+    for (const e of evs) {
+      const organisme = e.organisme ? e.nom : null;
+      const l = organisme ? `son rapport annuel${e.annee ? ` ${e.annee}` : ""}` : label(e), k = `${organisme ?? ""}|${l}`;
+      const x = g.get(k) ?? { n: 0, label: l, date: e.publie!, organisme }; x.n++; g.set(k, x);
+    }
+    return [...g.values()].sort((x, y) => Number(!!y.organisme) - Number(!!x.organisme) || y.n - x.n);   // CGA et FTUSA d'abord
   };
-  const phrase = (x: { n: number; label: string }) => `${x.n} ${x.n > 1 ? "compagnies ont" : "compagnie a"} publié ${x.label}`;
-  const short = (e: VideoInput["events"][number]) => `${e.nom} — ${e.type === "indicateurs" && e.trimestre ? `indicateurs T${e.trimestre} ${e.annee}` : `${TYPES[e.type] ?? e.type}${e.annee ? ` ${e.annee}` : ""}`}`;
+  const phrase = (x: { n: number; label: string; organisme: string | null }) => x.organisme ? `${x.organisme === "FTUSA" ? "la Ftusa" : `le ${spokenName(x.organisme)}`} a publié ${x.label}` : `${x.n} ${x.n > 1 ? "compagnies ont" : "compagnie a"} publié ${x.label}`;
+  const short = (e: VideoInput["events"][number]) => `${e.nom} — ${e.organisme ? `rapport annuel${e.annee ? ` ${e.annee}` : ""}`
+    : e.type === "indicateurs" && e.trimestre ? `indicateurs T${e.trimestre} ${e.annee}` : `${TYPES[e.type] ?? e.type}${e.annee ? ` ${e.annee}` : ""}`}`;
   if (inMonth.length) {
     add("nouveautes", "Les publications du mois", `Ce mois-ci, ${list(groupsOf(inMonth).slice(0, 3).map(phrase))}.`,
       { type: "liste", sur: "Nouveautés du mois", titre: `${inMonth.length} publication${inMonth.length > 1 ? "s" : ""} officielle${inMonth.length > 1 ? "s" : ""}`, lignes: inMonth.slice(0, 6).map(short), capture: "nouveautes", source: null });

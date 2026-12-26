@@ -1,6 +1,6 @@
 name: Vidéo du mois
 
-# Le 1er de chaque mois : vidéo 16:9 d'environ trois minutes et demie (marché, branches, rentabilité, trimestres, agents, Maghreb,
+# Le 1er de chaque mois, et dès qu'un nouveau rapport change les chiffres (relance par deploy.yml, scripts/video-outdated.mjs) : vidéo 16:9 d'environ trois minutes et demie (marché, branches, rentabilité, trimestres, agents, Maghreb,
 # taux, publications, réglementation, une page à découvrir), fabriquée à partir du site construit sur les données du jour. Voix off Piper (modèle libre
 # fr_FR-tom-medium), musique synthétisée par le code, assemblage ffmpeg : aucun service payant.
 # Fiche, miniature, sous-titres et texte : web/public/videos/ (versionnés). MP4 : version GitHub « video-AAAA-MM » en brouillon

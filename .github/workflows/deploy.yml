@@ -22,6 +22,8 @@ jobs:
   construire:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    outputs:
+      video: ${{ steps.video.outputs.refaire }}
     defaults:
       run:
         working-directory: web
@@ -65,6 +67,9 @@ jobs:
           NEXT_TELEMETRY_DISABLED: "1"
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - name: La vidéo du mois est-elle dépassée par un nouveau rapport ?
+        id: video
+        run: node scripts/video-outdated.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/out
@@ -88,3 +93,16 @@ jobs:
     steps:
       - id: deploiement
         uses: actions/deploy-pages@v4
+
+  # Un nouveau rapport annuel ou trimestriel est arrivé : la vidéo est refaite sans attendre le 1er du mois,
+  # puis le site est republié à la fin de « Vidéo du mois ». Pas de relance après la vidéo elle-même (aucune boucle).
+  video:
+    needs: [construire, publier]
+    if: needs.construire.outputs.video == 'oui' && !(github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Vidéo du mois')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run video-du-mois.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

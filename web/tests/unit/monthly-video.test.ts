@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildScenario, coveredMonth, dateNote, featureOfMonth, readable, spoken, spokenName, type VideoInput } from "@/lib/monthly-video";
+// @ts-expect-error script de publication sans déclaration de types
+import { newSources } from "../../scripts/video-outdated.mjs";
 
 // DEMO-TEST : chiffres inventés pour les tests, jamais publiés sur le site
 const base: VideoInput = {
@@ -76,5 +78,17 @@ describe("vidéo du mois : scénario", () => {
     expect(s.scenes.map((x) => x.id)).toEqual(["intro", "nouveautes", "decouvrir", "outro"]);
     const n = s.scenes.find((x) => x.id === "nouveautes")!;
     expect(n.voix).toBe("Aucune publication officielle datée de ce mois-ci. Les dernières, en octobre 2026 : 2 compagnies ont publié les indicateurs du troisième trimestre 2026.");
+  });
+  it("rapport du CGA ou de la FTUSA : l'organisme est nommé, jamais compté comme une compagnie", () => {
+    const cga = { organisme: true, type: "rapport", nom: "CGA", annee: 2025, trimestre: null, publie: "2026-12-25", url: "https://exemple.test/" };
+    const s = buildScenario({ ...base, events: [...base.events, cga, { ...cga, nom: "FTUSA" }] }, new Date("2026-12-26T00:00:00Z"), "https://exemple.test/");
+    const n = s.scenes.find((x) => x.id === "nouveautes")!;
+    expect(n.texte).toBe("Ce mois-ci, le CGA a publié son rapport annuel 2025 et la FTUSA a publié son rapport annuel 2025.");
+    expect(JSON.stringify(n)).toContain("CGA — rapport annuel 2025");
+  });
+  it("la vidéo est à refaire dès qu'une source plus récente apparaît", () => {
+    const src = (...l: string[]) => ({ sources: l.map((libelle) => ({ libelle })) });
+    expect(newSources(src("CGA, agents d'assurance 2025", "1 euro (BCT)"), src("CGA, agents d'assurance 2024", "1 euro (BCT)"))).toEqual(["CGA, agents d'assurance 2025"]);
+    expect(newSources(src("1 euro (BCT)"), src("1 euro (BCT)", "FTUSA, primes du secteur 2025"))).toEqual([]);
   });
 });
