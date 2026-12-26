@@ -6,11 +6,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:16:43Z",
-  "dernier_succes": "2026-12-25T22:16:43Z",
+  "derniere_verification": "2026-12-26T11:40:47Z",
+  "dernier_succes": "2026-12-26T11:40:47Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:40:37Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:16:33Z",
     "rien_de_neuf",
@@ -105,11 +110,6 @@
     "2026-12-18T11:14:07Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T08:24:02Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -120,11 +120,16 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:10:52Z",
-  "dernier_succes": "2026-12-25T22:10:52Z",
+  "derniere_verification": "2026-12-26T11:35:40Z",
+  "dernier_succes": "2026-12-26T11:35:40Z",
   "derniere_publication": "2026-12-24",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:35:29Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:10:42Z",
     "succes",
@@ -219,11 +224,6 @@
     "2026-12-18T11:09:21Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T07:45:23Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -234,11 +234,16 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:10:42Z",
-  "dernier_succes": "2026-12-25T22:10:42Z",
+  "derniere_verification": "2026-12-26T11:35:29Z",
+  "dernier_succes": "2026-12-26T11:35:29Z",
   "derniere_publication": "2026-12-25",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:35:25Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:10:40Z",
     "succes",
@@ -333,11 +338,6 @@
     "2026-12-18T11:09:13Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T07:45:21Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -348,11 +348,16 @@
   "frequence": "evenementielle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:11:12Z",
-  "dernier_succes": "2026-12-25T22:11:12Z",
+  "derniere_verification": "2026-12-26T11:35:58Z",
+  "dernier_succes": "2026-12-26T11:35:58Z",
   "derniere_publication": "2026-11-30",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:35:49Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:11:02Z",
     "rien_de_neuf",
@@ -447,11 +452,6 @@
     "2026-12-18T11:09:38Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T07:45:43Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -462,11 +462,16 @@
   "frequence": "mensuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:11:02Z",
-  "dernier_succes": "2026-12-25T22:11:02Z",
+  "derniere_verification": "2026-12-26T11:35:49Z",
+  "dernier_succes": "2026-12-26T11:35:49Z",
   "derniere_publication": "2026-11-30",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:35:40Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:10:52Z",
     "rien_de_neuf",
@@ -561,11 +566,6 @@
     "2026-12-18T11:09:24Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T07:45:33Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -630,11 +630,16 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:13:54Z",
-  "dernier_succes": "2026-12-25T22:13:54Z",
+  "derniere_verification": "2026-12-26T11:38:42Z",
+  "dernier_succes": "2026-12-26T11:38:42Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:36:18Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:11:32Z",
     "rien_de_neuf",
@@ -729,11 +734,6 @@
     "2026-12-18T11:10:08Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T07:46:14Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -744,11 +744,16 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:16:33Z",
-  "dernier_succes": "2026-12-25T22:16:33Z",
+  "derniere_verification": "2026-12-26T11:40:37Z",
+  "dernier_succes": "2026-12-26T11:40:37Z",
   "derniere_publication": "2026-12-25",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:40:17Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:15:34Z",
     "succes",
@@ -793,11 +798,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:16:33Z",
-  "dernier_succes": "2026-12-25T22:16:33Z",
+  "derniere_verification": "2026-12-26T11:40:37Z",
+  "dernier_succes": "2026-12-26T11:40:37Z",
   "derniere_publication": "2025-12-31",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:40:37Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:16:33Z",
     "rien_de_neuf",
@@ -892,11 +902,6 @@
     "2026-12-18T11:14:07Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T08:23:57Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -907,11 +912,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:15:32Z",
-  "dernier_succes": "2026-12-25T22:15:32Z",
+  "derniere_verification": "2026-12-26T11:40:16Z",
+  "dernier_succes": "2026-12-26T11:40:16Z",
   "derniere_publication": "2026-12-25",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:40:04Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:15:11Z",
     "succes",
@@ -1004,11 +1014,6 @@
    ],
    [
     "2026-12-18T11:13:54Z",
-    "rien_de_neuf",
-    0
-   ],
-   [
-    "2026-12-18T07:49:52Z",
     "rien_de_neuf",
     0
    ]
@@ -1114,11 +1119,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:14:39Z",
-  "dernier_succes": "2026-12-25T22:14:39Z",
+  "derniere_verification": "2026-12-26T11:39:30Z",
+  "dernier_succes": "2026-12-26T11:39:30Z",
   "derniere_publication": "2025-12-31",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:38:53Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:14:06Z",
     "rien_de_neuf",
@@ -1213,11 +1223,6 @@
     "2026-12-18T11:12:44Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T07:48:47Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -1228,11 +1233,16 @@
   "frequence": "evenementielle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:15:10Z",
-  "dernier_succes": "2026-12-25T22:15:10Z",
+  "derniere_verification": "2026-12-26T11:40:02Z",
+  "dernier_succes": "2026-12-26T11:40:02Z",
   "derniere_publication": "2026-12-11",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:39:51Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:15:00Z",
     "rien_de_neuf",
@@ -1327,11 +1337,6 @@
     "2026-12-18T11:13:39Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T07:49:40Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -1342,11 +1347,26 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:14:06Z",
-  "dernier_succes": "2026-12-25T22:14:06Z",
+  "derniere_verification": "2026-12-26T11:38:53Z",
+  "dernier_succes": "2026-12-26T11:38:53Z",
   "derniere_publication": "2026-09-09",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:38:42Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-26T11:38:42Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-26T11:38:42Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:13:54Z",
     "rien_de_neuf",
@@ -1431,21 +1451,6 @@
     "2026-12-23T19:52:22Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-23T19:52:22Z",
-    "rien_de_neuf",
-    0
-   ],
-   [
-    "2026-12-23T12:12:55Z",
-    "rien_de_neuf",
-    0
-   ],
-   [
-    "2026-12-23T12:12:55Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -1456,11 +1461,16 @@
   "frequence": "trimestrielle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:14:41Z",
-  "dernier_succes": "2026-12-25T22:14:41Z",
+  "derniere_verification": "2026-12-26T11:39:31Z",
+  "dernier_succes": "2026-12-26T11:39:31Z",
   "derniere_publication": "2026-10-21",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:39:30Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:14:39Z",
     "rien_de_neuf",
@@ -1555,11 +1565,6 @@
     "2026-12-18T11:13:18Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T07:49:18Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -1570,11 +1575,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:15:00Z",
-  "dernier_succes": "2026-12-25T22:15:00Z",
+  "derniere_verification": "2026-12-26T11:39:51Z",
+  "dernier_succes": "2026-12-26T11:39:51Z",
   "derniere_publication": "2025-12-31",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:39:31Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:14:41Z",
     "rien_de_neuf",
@@ -1669,11 +1679,6 @@
     "2026-12-18T11:13:21Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T07:49:21Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -1708,11 +1713,16 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:16:44Z",
-  "dernier_succes": "2026-12-25T22:16:44Z",
+  "derniere_verification": "2026-12-26T11:40:50Z",
+  "dernier_succes": "2026-12-26T11:40:50Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:40:47Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:16:43Z",
     "rien_de_neuf",
@@ -1807,11 +1817,6 @@
     "2026-12-18T21:22:56Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T11:14:18Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -1822,11 +1827,16 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:15:34Z",
-  "dernier_succes": "2026-12-25T22:15:34Z",
+  "derniere_verification": "2026-12-26T11:40:17Z",
+  "dernier_succes": "2026-12-26T11:40:17Z",
   "derniere_publication": "2026-12-23",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:40:16Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:15:32Z",
     "rien_de_neuf",
@@ -1871,11 +1881,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:15:11Z",
-  "dernier_succes": "2026-12-25T22:15:11Z",
+  "derniere_verification": "2026-12-26T11:40:04Z",
+  "dernier_succes": "2026-12-26T11:40:04Z",
   "derniere_publication": "2025-12-31",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:40:02Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:15:10Z",
     "rien_de_neuf",
@@ -1970,11 +1985,6 @@
     "2026-12-18T11:13:50Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T07:49:50Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -2034,11 +2044,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:16:33Z",
-  "dernier_succes": "2026-12-25T22:16:33Z",
+  "derniere_verification": "2026-12-26T11:40:37Z",
+  "dernier_succes": "2026-12-26T11:40:37Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:40:37Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:16:33Z",
     "rien_de_neuf",
@@ -2133,11 +2148,6 @@
     "2026-12-18T11:14:07Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T08:24:00Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -2148,11 +2158,16 @@
   "frequence": "mensuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:11:32Z",
-  "dernier_succes": "2026-12-25T22:11:32Z",
+  "derniere_verification": "2026-12-26T11:36:18Z",
+  "dernier_succes": "2026-12-26T11:36:18Z",
   "derniere_publication": "2026-12-05",
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:35:58Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:11:12Z",
     "rien_de_neuf",
@@ -2247,11 +2262,6 @@
     "2026-12-18T11:09:47Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T07:45:53Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -2310,7 +2320,7 @@
   "url": "https://www.lapresse.tn/news-sitemap.xml",
   "frequence": "quotidienne",
   "statut": "ok",
-  "couleur": "vert",
+  "couleur": "orange",
   "derniere_verification": "2026-12-22T07:29:53Z",
   "dernier_succes": "2026-12-22T07:29:53Z",
   "derniere_publication": null,
@@ -2350,11 +2360,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-25T22:16:33Z",
-  "dernier_succes": "2026-12-25T22:16:33Z",
+  "derniere_verification": "2026-12-26T11:40:37Z",
+  "dernier_succes": "2026-12-26T11:40:37Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-26T11:40:37Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-25T22:16:33Z",
     "rien_de_neuf",
@@ -2447,11 +2462,6 @@
    ],
    [
     "2026-12-18T11:14:07Z",
-    "rien_de_neuf",
-    0
-   ],
-   [
-    "2026-12-18T07:50:04Z",
     "rien_de_neuf",
     0
    ]

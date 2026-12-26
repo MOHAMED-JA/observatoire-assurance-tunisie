@@ -2069,16 +2069,16 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/LLOYD_EFD311209.pdf",
    "sha256": "7b2ac590c53be3c7c96ecc64bceb5342e7c362bd5cd25dbf5ee1be5c0fd76884",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261226114121/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/LLOYD_EFD311209.pdf",
+   "archive_le": "2026-12-26T11:41:21Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMI_EFD311208.pdf",
    "sha256": "d0b809f3663c69c9e18ab873c35d546983a4d3dab16175b304981331d12fa41e",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261226114234/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMI_EFD311208.pdf",
+   "archive_le": "2026-12-26T11:42:34Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASSURANCES_BIAT_EFD311208.pdf",
@@ -3126,72 +3126,72 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efi300618.pdf",
    "sha256": "058d9917c313dc0ee4f63f41525d589a894061a6e65091b57cce9fb9c85e4fc1",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261226114317/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efi300618.pdf",
+   "archive_le": "2026-12-26T11:43:17Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efi300617.pdf",
    "sha256": "29e9c6fd3b94abb4511c2ddcd4e7faf7fff68a5beb0fc76048c05a59dfcca79e",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efi300616.pdf",
    "sha256": "64b5a1b5de089e4be400a234f5321a4ed2c59f4cca4a7df403cbde2e10a4c6a5",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20160910123245/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_efi300616.pdf",
+   "archive_le": "2016-09-10T12:32:45Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300615.pdf",
    "sha256": "819c5535a515947c33c43e99439a4a2eeb8f0b00aae1e5566b8ecf20b0253281",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261226114527/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300615.pdf",
+   "archive_le": "2026-12-26T11:45:27Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300614.pdf",
    "sha256": "042aba39da74eeee47d356ce6925a3b166b539207f1754b5c1db09db3e01a852",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300613.pdf",
    "sha256": "16e6e22833a504da8061cd464737ff5806e451fb8a4ad24ce47e427bf7feedb5",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300612.pdf",
    "sha256": "ec5e00a22621c17ab892ab0b95d040c13c4a052faeb16d220f0adf4649c7567f",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261226114945/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300612.pdf",
+   "archive_le": "2026-12-26T11:49:45Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300611.pdf",
    "sha256": "86aa34aa28d5c37e164f6c7d1f1877b34ff7fda01eab6d205dbf840e5fbe8ca9",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261226115025/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300611.pdf",
+   "archive_le": "2026-12-26T11:50:25Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300610.pdf",
    "sha256": "861479b51e06834492923a2143ec889f148fcdd20f750478679ad6e74e241803",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261226115115/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300610.pdf",
+   "archive_le": "2026-12-26T11:51:15Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300609.pdf",
    "sha256": "c167285a5df2cb05b9a9e026378823ef69681439d5bf41c153861f46b0738631",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261226115159/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300609.pdf",
+   "archive_le": "2026-12-26T11:51:59Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300608.pdf",
@@ -7927,9 +7927,9 @@
   }
  ],
  "resume": {
-  "archive": 209,
-  "existant": 206,
-  "echec": 31,
-  "en_attente": 686
+  "archive": 217,
+  "existant": 207,
+  "echec": 32,
+  "en_attente": 676
  }
 }
