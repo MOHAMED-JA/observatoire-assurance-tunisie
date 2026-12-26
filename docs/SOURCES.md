@@ -502,6 +502,19 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
 - Les PDF bruts ne sont pas stockés (≈ 90 Mo) : URL, empreinte SHA-256 et date de collecte suffisent à retrouver
   la source ; le texte extrait est conservé compressé dans `reg_textes`.
 
+### Relectures vérifiées à l'œil (26/12/2026)
+
+Le PDF français de la **circulaire n° 1/2017** (tarif de la responsabilité civile automobile) affiche les bons montants
+(94, 110, 140, 170, 220, 264 DT pour l'usage affaires), mais le texte caché dans le fichier en contient d'autres (49, 111,
+191, 171, 221, 269) : le site a publié ces chiffres faux jusqu'au 26/12/2026. Dans la **décision du 8 mai 2019 sur le
+bonus-malus**, l'OCR ne lisait pas les deux tableaux de pourcentages.
+
+- Les passages concernés ont été relus sur l'image des pages et notés dans `data/reference/relectures.json` (texte erroné,
+  texte relu, motif, date). Les montants du tarif ont été recoupés avec la version arabe signée du même texte.
+- `oat/relectures.py` les applique à l'export, seulement si le PDF est celui qui a été relu (même SHA-256) et si chaque
+  passage erroné est trouvé une seule fois ; sinon rien n'est changé et l'écart est signalé dans le journal.
+- La page du texte affiche « Montants des tableaux relus à l'œil sur l'image du PDF officiel », avec la date.
+
 ### Comparaison de versions d'un texte (22/12/2026)
 
 - Page `/reglementation/comparer/`. Aucune nouvelle collecte : elle compare des copies déjà lues.

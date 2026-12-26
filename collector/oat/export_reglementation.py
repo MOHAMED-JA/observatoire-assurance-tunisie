@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
-from oat import textes, versions_textes
+from oat import relectures, textes, versions_textes
 from oat.db import Store
 from oat.sources import reglementation as rg
 
@@ -206,14 +206,14 @@ def build_reglementation(store: Store, textes_dir: Path, now: datetime | None = 
     groups: dict[str, list[dict[str, Any]]] = {}
     for row in store.reg_rows():
         contenu = row.get("contenu") or {}
-        blocs = list(contenu.get("blocs") or [])
         modifs = list(contenu.get("modificatifs") or [])
+        blocs, relu_le = relectures.appliquer(list(contenu.get("blocs") or []), str(row["url"]), row.get("sha256"))
         ref = _reference(row, blocs)
         key = ref.cle or f"url:{row['url']}"
         groups.setdefault(key, []).append({
             "row": row, "ref": ref, "blocs": blocs, "source_id": row["source_id"], "url": row["url"],
             "langue": row["langue"], "lisible": bool(row["lisible"] and blocs), "nb_blocs": len(blocs),
-            "modificatifs": modifs, "version": _version(row, ref, modifs),
+            "modificatifs": modifs, "version": _version(row, ref, modifs), "relu_le": relu_le,
         })
     for key in [k for k, g in groups.items() if len(g) > 1 and k.split(":")[-1].startswith("art")]:
         separes = _separer(groups[key])
@@ -264,6 +264,8 @@ def build_reglementation(store: Store, textes_dir: Path, now: datetime | None = 
                 "lisible": best["lisible"], "motif": None if best["lisible"] else (row["motif"] or "vide"),
                 # texte reconnu par OCR (document numérisé) : erreurs de reconnaissance possibles, le PDF fait foi
                 "ocr": bool(best["lisible"] and row["motif"] == "ocr"),
+                # passages relus à l'œil sur l'image du PDF (data/reference/relectures.json)
+                **({"relu_le": best["relu_le"]} if best["lisible"] and best["relu_le"] else {}),
                 "pages": row["pages"], "nb_articles": sum(1 for b in best["blocs"] if b.get("t") == "a"),
                 "nb_caracteres": sum(len(str(b.get("x", ""))) for b in best["blocs"]),
                 "version": best["version"], "modificatifs": best["modificatifs"],

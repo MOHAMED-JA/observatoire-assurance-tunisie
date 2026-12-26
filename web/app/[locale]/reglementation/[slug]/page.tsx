@@ -169,6 +169,7 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
                 </a>
               </p>
               {v.ocr && <p className="text-ink-2">{r.ocrNote}</p>}
+              {v.relu_le && <p className="text-ink-2" data-testid="reg-relu">{t(r.reluNote, { date: fmtDate(v.relu_le, locale) ?? "" })}</p>}
               {!v.fichier && v.motif && <p className="text-ink-2">{r.notText[v.motif] ?? r.notText.erreur}</p>}
               <p className="text-xs text-ink-2">{t(r.collectedOn, { date: fmtDate(v.date_collecte, locale) ?? "" })}</p>
             </Card>

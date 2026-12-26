@@ -282,6 +282,8 @@ export interface RegVersion {
   motif: string | null; pages: number | null; nb_articles: number; nb_caracteres: number;
   /** texte reconnu par OCR (document numérisé) : erreurs de reconnaissance possibles */
   ocr?: boolean;
+  /** date de relecture à l'œil des tableaux de chiffres (data/reference/relectures.json) */
+  relu_le?: string;
   /** base : « source » (mise à jour annoncée), « modificatifs » (dernier texte modificatif cité), « texte » (année du texte) */
   version: { annee: number | null; date: string | null; base: string | null };
   modificatifs: RegAmendment[]; date_collecte: string;

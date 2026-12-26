@@ -1,0 +1,69 @@
+{
+ "note": "Passages de textes officiels relus à l'œil sur l'image du PDF, quand le texte extrait du fichier est faux. Une relecture ne s'applique qu'au fichier relu (sha256) et si le passage erroné est trouvé une seule fois : voir collector/oat/relectures.py.",
+ "textes": [
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Circulaire_MF_n___01_2017_du_28_fevrier_Tarif_RC_Auto.pdf",
+   "sha256": "84e3a54ef14d6b4e5de16dfe2bda3694fdb6b5543f3aebb781e1f3766ca8ac2d",
+   "relu_le": "2026-12-26",
+   "motif": "Le texte contenu dans le PDF donne d'autres montants (49, 111, 191…) que ceux qui s'affichent sur la page (94, 110, 140…). Montants relus sur l'image des pages 3 et 4 et confirmés par la version arabe signée.",
+   "remplacements": [
+    {
+     "avant": "En DT Puissance fiscale du moteur Tarif (Hors Taxes) 02 Chevaux 49 De 3 à 4 chevaux 111 5 à 6 chevaux 191 De 7 à 10 chevaux 171 De 11 à 14 chevaux 221 15 chevaux et plus 269",
+     "apres": "Puissance fiscale du moteur : tarif hors taxes, en DT\n02 chevaux : 94\nDe 3 à 4 chevaux : 110\n5 à 6 chevaux : 140\nDe 7 à 10 chevaux : 170\nDe 11 à 14 chevaux : 220\n15 chevaux et plus : 264"
+    },
+    {
+     "avant": "En DT Puissance fiscale du moteur Tarif (Hors Taxes) 02 Chevaux 191 De 3 à 4 chevaux 171 5 à 6 chevaux 219 De 7 à 10 chevaux 262 De 11 à 14 chevaux 333 15 chevaux et plus 911 B-",
+     "apres": "Puissance fiscale du moteur : tarif hors taxes, en DT\n02 chevaux : 145\nDe 3 à 4 chevaux : 171\n5 à 6 chevaux : 214\nDe 7 à 10 chevaux : 262\nDe 11 à 14 chevaux : 338\n15 chevaux et plus : 405\nB-"
+    },
+    {
+     "avant": "En DT Tarif (Hors Taxes)\nPrime de base 257 Prime 21 pour chaque tonne supplémentaire dont le supplémentaire poids total dépasse 3,5 tonnes",
+     "apres": "Tarif hors taxes, en DT\nPrime de base : 257\nPrime supplémentaire : 21 pour chaque tonne supplémentaire dont le poids total dépasse 3,5 tonnes"
+    },
+    {
+     "avant": "En DT Tarif (Hors Taxes)\nPrime de base 250 Prime 4 pour chaque tonne supplémentaire dont la supplémentaire charge utile dépasse 3,5 tonnes",
+     "apres": "Tarif hors taxes, en DT\nPrime de base : 250\nPrime supplémentaire : 4 pour chaque tonne supplémentaire dont la charge utile dépasse 3,5 tonnes"
+    },
+    {
+     "avant": "En DT Puissance fiscale du moteur Tarif (Hors Taxes) 02 Chevaux 39 De 3 à 4 chevaux 97 5 à 6 chevaux 122 De 7 à 10 chevaux 111 De 11 à 14 chevaux 193 15 chevaux et plus 232 B-",
+     "apres": "Puissance fiscale du moteur : tarif hors taxes, en DT\n02 chevaux : 84\nDe 3 à 4 chevaux : 97\n5 à 6 chevaux : 122\nDe 7 à 10 chevaux : 150\nDe 11 à 14 chevaux : 193\n15 chevaux et plus : 232\nB-"
+    },
+    {
+     "avant": "En DT Tarif (Hors Taxes)\nPrime de base Le tarif relatif aux véhicules destinés à un usage agricole d'un poids brut n'excédant pas 3,5 tonnes Prime 13 pour chaque tonne supplémentaire supplémentaire dont la charge utile dépasse 3,5 tonnes",
+     "apres": "Tarif hors taxes, en DT\nPrime de base : le tarif relatif aux véhicules destinés à un usage agricole d'un poids brut n'excédant pas 3,5 tonnes\nPrime supplémentaire : 13 pour chaque tonne supplémentaire dont la charge utile dépasse 3,5 tonnes"
+    },
+    {
+     "avant": "En DT Type de Véhicule Tarif (Hors Taxes)\nType I Avec roues en caoutchouc 92 Avec chenilles 31 Type II 117 Type III Avec roues en caoutchouc 39 Avec chenilles 14 Type IV 177",
+     "apres": "Type de véhicule : tarif hors taxes, en DT\nType I, avec roues en caoutchouc : 42\nType I, avec chenilles : 31\nType II : 117\nType III, avec roues en caoutchouc : 84\nType III, avec chenilles : 59\nType IV : 177"
+    },
+    {
+     "avant": "En DT Tarif (Hors Taxes)\nInférieur ou égal à 125 CC 62 Supérieur à 125 CC 168",
+     "apres": "Tarif hors taxes, en DT\nInférieur ou égal à 125 CC : 62\nSupérieur à 125 CC : 168"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ftusanet.org/wp-content/uploads/2023/10/Bonus-Malus-8-5-2019.pdf",
+   "sha256": "a0daba5aa203e3a62108e3c7e0f4c403f0ba8f687e81993e99bf43fe58f09a2c",
+   "relu_le": "2026-12-26",
+   "motif": "La reconnaissance automatique (OCR) n'a pas su lire les deux tableaux de pourcentages. Classes et pourcentages relus sur l'image de la page 2.",
+   "remplacements": [
+    {
+     "avant": "القسم النسبة المائوية لقسط التأمين — أو معلوم الاشتراك — 90 11",
+     "apres": "القسم: النسبة المائوية لقسط التأمين أو معلوم الاشتراك"
+    },
+    {
+     "avant": "90 10 90 9 90 8 90 7 90 6 90 5 90 4 90 3 0 2 0 1",
+     "apres": "القسم 11: 350 %\nالقسم 10: 300 %\nالقسم 9: 250 %\nالقسم 8: 200 %\nالقسم 7: 160 %\nالقسم 6: 140 %\nالقسم 5: 120 %\nالقسم 4: 100 %\nالقسم 3: 90 %\nالقسم 2: 80 %\nالقسم 1: 70 %"
+    },
+    {
+     "avant": "القسم النسبة المائوية لقسط التأمين — أ شتراك — 7 0 90 — 6 9000",
+     "apres": "القسم: النسبة المائوية لقسط التأمين أو معلوم الاشتراك"
+    },
+    {
+     "avant": "5 900 4 900 3 9000 2 0؟9 90 1",
+     "apres": "القسم 7: 200 %\nالقسم 6: 170 %\nالقسم 5: 150 %\nالقسم 4: 120 %\nالقسم 3: 100 %\nالقسم 2: 90 %\nالقسم 1: 80 %"
+    }
+   ]
+  }
+ ]
+}

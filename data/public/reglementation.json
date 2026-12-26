@@ -1,5 +1,5 @@
 {
- "date_export": "2026-12-26T20:16:28+00:00",
+ "date_export": "2026-12-26T21:43:17+00:00",
  "themes": {
   "code_assurances": {
    "fr": "Code des assurances",
@@ -4950,9 +4950,10 @@
      "lisible": true,
      "motif": null,
      "ocr": false,
+     "relu_le": "2026-12-26",
      "pages": 4,
      "nb_articles": 6,
-     "nb_caracteres": 4089,
+     "nb_caracteres": 4173,
      "version": {
       "annee": 2017,
       "date": null,
@@ -10209,9 +10210,10 @@
      "lisible": true,
      "motif": null,
      "ocr": true,
+     "relu_le": "2026-12-26",
      "pages": 5,
      "nb_articles": 13,
-     "nb_caracteres": 4801,
+     "nb_caracteres": 4971,
      "version": {
       "annee": null,
       "date": null,

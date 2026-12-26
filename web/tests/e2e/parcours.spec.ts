@@ -917,6 +917,15 @@ test("lois de finances : articles qui touchent l'assurance et comparaison articl
   expect(errors).toEqual([]);
 });
 
+test("réglementation : tableaux relus à l'œil (tarif auto, bonus-malus)", async ({ page }) => {
+  await page.goto("/fr/reglementation/circulaire-2017-1/?langue=fr");
+  await expect(page.getByTestId("reg-relu")).toContainText("26/12/2026");
+  await expect(page.getByText("5 à 6 chevaux : 140").first()).toBeVisible();
+  await page.goto("/ar/reglementation/loi-1992-24-art1-texte2/");
+  await expect(page.getByTestId("reg-relu")).toBeVisible();
+  await expect(page.getByText("القسم 8: 200 %").first()).toBeVisible();
+});
+
 test("réglementation : l'essentiel du code des assurances", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/reglementation/");

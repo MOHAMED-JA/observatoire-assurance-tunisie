@@ -451,6 +451,7 @@ export const en: Dict = {
     otherLang: "Available in {lang} only.",
     ocrBadge: "Read by OCR",
     ocrNote: "Scanned document: its text was recognised automatically (OCR, free Tesseract software). Reading errors are possible; the official PDF prevails.",
+    reluNote: "Table amounts checked by eye against the image of the official PDF on {date}: the text read automatically gave wrong figures.",
     keyTitle: "Provision to remember",
     keyRead: "Read article {n} in the text",
     keyPub: "Publication",
