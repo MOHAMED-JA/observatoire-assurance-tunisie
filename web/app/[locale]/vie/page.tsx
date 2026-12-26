@@ -72,7 +72,7 @@ export default async function ViePage({ params }: { params: Promise<{ locale: Si
     <div className="space-y-6" data-testid="vie-page">
       <PageTitle locale={locale} title={t.title} intro={fill(t.intro, { from })} />
 
-      <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "epargne", label: sp.epargne! }, { id: "compagnies", label: sp.parts! }, { id: "detail", label: sp.detail! }]}>
+      <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "epargne", label: sp.epargne! }, { id: "compagnies", label: sp.compagnies! }, { id: "detail", label: sp.detail! }]}>
         <PageTab id="essentiel" className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <KpiTile locale={locale} testId="vie-kpi-primes" label={fill(t.kpi.primes, { y })} value={last.v.primes_emises} digits={1} unit={unitM(locale)}
