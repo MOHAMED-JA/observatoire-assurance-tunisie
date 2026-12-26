@@ -48,7 +48,7 @@ export default async function SantePage({ params }: { params: Promise<{ locale: 
     <div className="space-y-6" data-testid="sante-page">
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
 
-      <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "compagnies", label: sp.parts! }, { id: "detail", label: sp.methode! }]}>
+      <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "compagnies", label: sp.compagnies! }, { id: "detail", label: sp.methode! }]}>
         <PageTab id="essentiel" className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <KpiTile locale={locale} testId="sante-kpi-primes" label={fill(t.kpi.primes, { y: lastYear ?? "" })} value={lastPrimes} digits={1} unit={unitM(locale)}
