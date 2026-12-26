@@ -20,17 +20,17 @@ Côté comptes, le rendement des fonds propres du secteur est de 16,7 % en 2025
 
 Sur les 9 premiers mois de 2026, les 6 assureurs cotés en bourse totalisent 1 335 millions de dinars de primes, en hausse de 11,9 % sur un an. La plus forte progression est celle de BH Assurance : 25,5 %.
 
-Le réseau compte 1 163 agents d'assurance en 2024, soit 42 de plus qu'en 2023. Tunis arrive en tête avec 331 agents, devant Sfax et Sousse.
+Le réseau compte 1 171 agents d'assurance en 2025, soit 8 de plus qu'en 2024. Tunis arrive en tête avec 331 agents, devant Sfax et Sousse.
 
 L'assurance pèse 2,47 % du PIB tunisien, contre 3,7 % au Maroc et 0,51 % en Algérie, chiffre 2024.
 
 Le taux directeur de la Banque centrale est à 7 %. L'inflation est à 5,6 % sur un an.
 
-Aucune publication officielle datée de ce mois-ci. Les dernières, en octobre 2026 : 7 compagnies ont publié les indicateurs du troisième trimestre 2026.
+Ce mois-ci, le CGA a publié son rapport annuel 2025.
 
 Côté réglementation, la loi de finances 2027 compte 100 articles, dont 3 touchent l'assurance. Le site réunit 233 textes, avec recherche par mot.
 
-À découvrir sur le site : Projections en éventail. Estimations et leur incertitude.
+À découvrir sur le site : Benchmark. Indicateurs clés comparés.
 
 Toutes les données et leurs sources sont sur l'Observatoire Assurance Tunisie. L'accès est libre et gratuit.
 
@@ -43,7 +43,7 @@ Sources :
 - FTUSA, branche santé 2025 : https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf
 - CMF, états financiers 2025 : https://mohamed-ja.github.io/observatoire-assurance-tunisie/fr/analyse/
 - CMF, indicateurs trimestriels T3 2026 : https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/assurances_mag_indic_3eme_trim_2026.pdf
-- CGA, agents d'assurance 2024 : https://drive.google.com/file/d/1p9lNuly9JRxA9sxxRVWWKWTK29LcbLMY/view?usp=sharing
+- CGA, agents d'assurance 2025 : https://drive.google.com/file/d/14_FsyDgfnFVuwslAF6iFWH21nn563ZVf/view?usp=sharing
 - FTUSA, pénétration 2025 : https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf
 - Comparaison avec le Maroc et l'Algérie : https://mohamed-ja.github.io/observatoire-assurance-tunisie/fr/maroc/
 - Taux directeur (BCT) : https://www.bct.gov.tn/bct/siteprod/indicateurs.jsp

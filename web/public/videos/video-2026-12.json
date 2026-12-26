@@ -2,13 +2,13 @@
   "mois": "2026-12",
   "libelle": "décembre 2026",
   "titre": "L'assurance en Tunisie — décembre 2026",
-  "genere_le": "2026-12-22T17:15:21.146Z",
+  "genere_le": "2026-12-26T20:22:40.411Z",
   "periode": {
     "du": "2026-12-01",
-    "au": "2026-12-22"
+    "au": "2026-12-26"
   },
-  "duree_s": 212.9,
-  "taille_o": 35439244,
+  "duree_s": 207.2,
+  "taille_o": 35864948,
   "fichier": "video-2026-12.mp4",
   "voix": [
     "L'assurance en Tunisie : le point de décembre 2026, d'après les chiffres officiels.",
@@ -21,12 +21,12 @@
     "La santé, surtout des contrats de groupe pour les salariés, pèse 641 millions de dinars, en hausse de 10,4 % sur un an. STAR en est le premier assureur, avec 21,4 % des primes de la branche.",
     "Côté comptes, le rendement des fonds propres du secteur est de 16,7 % en 2025, sur 19 sociétés. Le ratio combiné est de 100 % : les primes couvrent tout juste les sinistres et les frais.",
     "Sur les 9 premiers mois de 2026, les 6 assureurs cotés en bourse totalisent 1 335 millions de dinars de primes, en hausse de 11,9 % sur un an. La plus forte progression est celle de BH Assurance : 25,5 %.",
-    "Le réseau compte 1 163 agents d'assurance en 2024, soit 42 de plus qu'en 2023. Tunis arrive en tête avec 331 agents, devant Sfax et Sousse.",
+    "Le réseau compte 1 171 agents d'assurance en 2025, soit 8 de plus qu'en 2024. Tunis arrive en tête avec 331 agents, devant Sfax et Sousse.",
     "L'assurance pèse 2,47 % du PIB tunisien, contre 3,7 % au Maroc et 0,51 % en Algérie, chiffre 2024.",
     "Le taux directeur de la Banque centrale est à 7 %. L'inflation est à 5,6 % sur un an.",
-    "Aucune publication officielle datée de ce mois-ci. Les dernières, en octobre 2026 : 7 compagnies ont publié les indicateurs du troisième trimestre 2026.",
+    "Ce mois-ci, le CGA a publié son rapport annuel 2025.",
     "Côté réglementation, la loi de finances 2027 compte 100 articles, dont 3 touchent l'assurance. Le site réunit 233 textes, avec recherche par mot.",
-    "À découvrir sur le site : Projections en éventail. Estimations et leur incertitude.",
+    "À découvrir sur le site : Benchmark. Indicateurs clés comparés.",
     "Toutes les données et leurs sources sont sur l'Observatoire Assurance Tunisie. L'accès est libre et gratuit."
   ],
   "chapitres": [
@@ -39,11 +39,11 @@
       "titre": "Au programme"
     },
     {
-      "debut_s": 12.7,
+      "debut_s": 12.6,
       "titre": "Le marché"
     },
     {
-      "debut_s": 30.2,
+      "debut_s": 30.3,
       "titre": "Parts de marché"
     },
     {
@@ -51,51 +51,51 @@
       "titre": "Les branches"
     },
     {
-      "debut_s": 63.6,
+      "debut_s": 63.5,
       "titre": "Assurance automobile"
     },
     {
-      "debut_s": 81.5,
+      "debut_s": 81.7,
       "titre": "Assurance vie"
     },
     {
-      "debut_s": 97.4,
+      "debut_s": 97.6,
       "titre": "Assurance santé"
     },
     {
-      "debut_s": 111.7,
+      "debut_s": 112,
       "titre": "La rentabilité"
     },
     {
-      "debut_s": 125.4,
+      "debut_s": 125.9,
       "titre": "L'année en cours"
     },
     {
-      "debut_s": 142.4,
+      "debut_s": 142.6,
       "titre": "Le réseau d'agents"
     },
     {
-      "debut_s": 155.4,
+      "debut_s": 155.5,
       "titre": "Tunisie, Maroc, Algérie"
     },
     {
-      "debut_s": 166.4,
+      "debut_s": 166.6,
       "titre": "Repères économiques"
     },
     {
-      "debut_s": 174.9,
-      "titre": "Les dernières publications"
+      "debut_s": 175.1,
+      "titre": "Les publications du mois"
     },
     {
-      "debut_s": 186.9,
+      "debut_s": 182.1,
       "titre": "La réglementation"
     },
     {
-      "debut_s": 198.3,
+      "debut_s": 193.6,
       "titre": "À découvrir"
     },
     {
-      "debut_s": 205.3,
+      "debut_s": 200.1,
       "titre": "Pour aller plus loin"
     }
   ],
@@ -133,8 +133,8 @@
       "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/assurances_mag_indic_3eme_trim_2026.pdf"
     },
     {
-      "libelle": "CGA, agents d'assurance 2024",
-      "url": "https://drive.google.com/file/d/1p9lNuly9JRxA9sxxRVWWKWTK29LcbLMY/view?usp=sharing"
+      "libelle": "CGA, agents d'assurance 2025",
+      "url": "https://drive.google.com/file/d/14_FsyDgfnFVuwslAF6iFWH21nn563ZVf/view?usp=sharing"
     },
     {
       "libelle": "FTUSA, pénétration 2025",
