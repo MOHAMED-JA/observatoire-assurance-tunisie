@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { fillsFrame, filterPress, headline, isRecent, pressName, pressSite, pressTitle, type PressItem } from "@/lib/press";
 
@@ -24,6 +26,8 @@ describe("actualités du secteur", () => {
     expect(headline([avis])).toBe(avis);
     const co = item({ cle: "5", source_id: "societes_actualites" });
     expect(headline([co, ...all])).toBe(cga);   // la FTUSA et le CGA passent avant les sociétés
+    const f = item({ cle: "6", date: "2026-12-01" });
+    expect(headline([cga, f])).toBe(f);   // la FTUSA garde la une, même si le CGA a publié après elle
     expect(headline([co])).toBe(co);
     expect(headline([])).toBeUndefined();
   });
@@ -40,5 +44,18 @@ describe("actualités du secteur", () => {
     expect(isRecent("2026-12-23", new Date("2026-12-24T10:00:00Z"))).toBe(true);
     expect(isRecent("2026-12-23", new Date("2026-12-31T10:00:00Z"))).toBe(false);
     expect(isRecent(null, new Date())).toBe(false);
+  });
+});
+
+describe("documents publiés avec autorisation", () => {
+  it("le fichier est en ligne, l'auteur et ses droits sont indiqués, l'original est lié", () => {
+    const items: PressItem[] = JSON.parse(readFileSync(resolve(__dirname, "../../../data/public/actualites.json"), "utf8"));
+    const docs = items.filter((n) => n.document);
+    expect(docs.length).toBeGreaterThan(0);
+    for (const n of docs) {
+      expect(existsSync(resolve(__dirname, "../../public", n.document!))).toBe(true);
+      expect(n.auteur && n.pages && n.droits?.startsWith("©") && n.url.startsWith("https://")).toBeTruthy();
+    }
+    expect(headline(items)?.source_id).not.toBe("societes_actualites");
   });
 });

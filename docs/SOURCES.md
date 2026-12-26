@@ -181,6 +181,11 @@ Vérifié le 23/12/2026. Collecte : `oat actualites` (et chaque collecte quotidi
   [palmarès publié par Managers](https://managers.tn/2026/12/24/elu-service-client-de-lannee-2027-24-entreprises-tunisiennesdistinguees-et-un-ecart-qui-se-creuse/).
   Le post d'OLEA ne contient qu'une vidéo : la photo du trophée vient de la page Facebook officielle « Élu Service
   Client de l'Année Tunisie » (transmise par le responsable du projet le 24/12/2026), créditée sur la carte.
+- **Document publié avec autorisation** : [newsletter « Assurance Vie et Protection Sociale » n° 1, décembre 2026](https://drive.google.com/file/d/1XASl_bTQTCaJTTJbo9MnPIWI9q-2EF-I/view),
+  SL ADVISORY (Skander LAHRIZI, directeur de la publication). Accord écrit de l'auteur reçu par le responsable du projet
+  le 26/12/2026, pour ce numéro. Copie intégrale et non modifiée : `web/public/documents/sl-advisory-newsletter-01-2026-12.pdf`
+  (SHA-256 `273d69f4471fe7792b2a9e45a355156afce17779df55b01a70cd4b5541340b43`).
+  © SL ADVISORY – Tous droits réservés : hors licence CC BY 4.0. Ses chiffres n'alimentent pas les données de l'observatoire.
 
 ## S15 — CGA : rapports annuels du secteur ✅
 

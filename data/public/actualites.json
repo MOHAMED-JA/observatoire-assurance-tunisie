@@ -1,5 +1,27 @@
 [
  {
+  "source_id": "societes_actualites",
+  "titre_ar": null,
+  "langue": "fr",
+  "avis": false,
+  "cle": "sl-advisory-newsletter-1",
+  "editeur": "SL ADVISORY",
+  "site": "drive.google.com",
+  "titre": "Newsletter Assurance Vie et Protection Sociale – N° 1, décembre 2026",
+  "date": "2026-12-26",
+  "extrait": "Financement de la protection sociale en Tunisie et au Maroc, assurance vie tunisienne en progression, nouveaux risques sous l'œil des superviseurs : le fil du mois.",
+  "url": "https://drive.google.com/file/d/1XASl_bTQTCaJTTJbo9MnPIWI9q-2EF-I/view",
+  "image_url": null,
+  "image": "actualites/societes-1b262ced271e.webp",
+  "largeur": 1200,
+  "hauteur": 800,
+  "vu_le": "2026-12-26T19:39:31Z",
+  "auteur": "Skander LAHRIZI",
+  "document": "documents/sl-advisory-newsletter-01-2026-12.pdf",
+  "pages": 7,
+  "droits": "© SL ADVISORY – Tous droits réservés. Reproduit avec l'aimable autorisation de l'auteur."
+ },
+ {
   "source_id": "cga_actualites",
   "cle": "491",
   "titre": "Rapport annuel du secteur des assurances 2025",

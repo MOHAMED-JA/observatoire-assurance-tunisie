@@ -55,14 +55,23 @@ function Article({ item, locale, now, lead }: { item: PressItem; locale: SiteLoc
         <Meta item={item} locale={locale} now={now} />
         <H className={cn("text-balance font-semibold leading-snug", lead ? "font-display text-lg md:text-2xl md:leading-tight" : "line-clamp-4 text-[0.95rem] sm:text-base")}>
           {/* toute la carte ouvre l'article chez son éditeur */}
-          <a href={item.url} target="_blank" rel="noopener" lang={title.lang} dir={title.lang === "ar" ? "rtl" : "ltr"} className="block after:absolute after:inset-0 focus-visible:outline-none">
+          <a href={item.document ? `${BASE}/${item.document}` : item.url} target="_blank" rel="noopener" lang={title.lang} dir={title.lang === "ar" ? "rtl" : "ltr"} className="block after:absolute after:inset-0 focus-visible:outline-none">
             {title.text}<span className="sr-only" lang={locale}> {t.newTab}</span>
           </a>
         </H>
         {item.extrait && <p lang={item.langue} dir={item.langue === "ar" ? "rtl" : "ltr"} className={cn("text-sm leading-relaxed text-ink-2", lead ? "line-clamp-4 md:line-clamp-6" : "line-clamp-3 max-sm:hidden")}>{item.extrait}</p>}
         {item.credit_photo && <p className="text-xs text-ink-2">{t.photo.replace("{s}", "")}<bdi lang="fr">{item.credit_photo}</bdi></p>}
-        <p aria-hidden className={cn("mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent", !lead && "max-sm:hidden")}>
-          {t.read.replace("{s}", pressSite(item))}<ArrowUpRight size={15} className="rtl:-scale-x-100" />
+        {item.droits && (
+          <div data-testid="press-rights" className="flex flex-col gap-1 text-xs leading-relaxed text-ink">
+            {item.auteur && <p>{t.by}<bdi lang="fr" className="font-semibold">{item.auteur}</bdi></p>}
+            <p lang="fr" dir="ltr" className="rtl:text-right">{item.droits}</p>
+            <a href={item.url} target="_blank" rel="noopener" className="relative z-10 inline-flex min-h-6 items-center self-start text-accent underline underline-offset-2">
+              {t.original}<span className="sr-only"> {t.newTab}</span>
+            </a>
+          </div>
+        )}
+        <p aria-hidden className={cn("mt-auto inline-flex items-center gap-1 pt-1 text-sm font-medium text-accent", !lead && !item.document && "max-sm:hidden")}>
+          {item.document ? t.readDoc.replace("{n}", String(item.pages)) : t.read.replace("{s}", pressSite(item))}<ArrowUpRight size={15} className="rtl:-scale-x-100" />
         </p>
       </div>
     </article>

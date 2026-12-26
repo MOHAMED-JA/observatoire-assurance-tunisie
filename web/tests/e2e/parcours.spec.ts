@@ -7,6 +7,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import path from "node:path";
+import type { PressItem } from "../../lib/press";
 
 type Rates = Record<string, { derniere: { valeur: string } | null }>;
 type Companies = { id: number; nom: string; cle: string; type: string | null; cotee: boolean | null;
@@ -3075,7 +3076,7 @@ test("page en onglets : un lien vers un onglet éloigné le montre dans la rang�
 
 test("actualités du secteur : article à la une, photos, filtres, lien vers l'éditeur, FR, AR et EN", async ({ page }) => {
   const items = load<{ titre: string; url: string; avis: boolean; image: string | null; source_id: string }[]>("actualites.json");
-  const une = items.find((n) => !n.avis && n.image && n.source_id !== "societes_actualites")!;
+  const une = items.find((n) => !n.avis && n.image && n.source_id === "ftusa_actualites")!;
   await page.goto("fr/");
   await expect(page.getByTestId("press-strip")).toContainText(une.titre);
   await page.getByTestId("press-strip").click();
@@ -3084,6 +3085,13 @@ test("actualités du secteur : article à la une, photos, filtres, lien vers l'�
   const img = page.getByTestId("press-lead").locator("img");
   await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(300);
   await expect(page.getByTestId("press-card")).toHaveCount(Math.min(6, items.length - 1));
+  // document publié avec autorisation : fichier complet, auteur, droits et lien vers l'original
+  const doc = load<PressItem[]>("actualites.json").find((n) => n.document)!;
+  await page.getByTestId("press-societes").click();
+  const carte = page.getByTestId("press-lead").or(page.getByTestId("press-card")).filter({ hasText: doc.titre });
+  await expect(carte.getByTestId("press-rights")).toContainText(doc.droits!);
+  await expect(carte.getByTestId("press-rights").getByRole("link")).toHaveAttribute("href", doc.url);
+  expect((await page.request.get((await carte.getByRole("link").first().getAttribute("href"))!)).status()).toBe(200);
   await page.getByTestId("press-avis").click();
   await expect(page).toHaveURL(/source=avis/);
   await expect(page.getByTestId("press-avis")).toHaveAttribute("aria-pressed", "true");
