@@ -425,9 +425,14 @@ class PeriodicCollector(Collector):
                 store.store_raw(sid, page)
                 rep = cga_actualites.parse_report_page(page.text(), link)
                 titre = f"CGA – {rep.titre}"
-                if store.add_news(titre=titre, source_id=sid, url=rep.url_document,
-                                  date_=rep.date_publication.isoformat() if rep.date_publication else None,
-                                  categorie="publication"):
+                paru = rep.date_publication.isoformat() if rep.date_publication else None
+                # rapport déjà relevé, sans date, sur la page « Rapports annuels » : l'annonce lui donne sa date
+                if paru and store.conn.execute(
+                        "UPDATE news SET date=? WHERE source_id=? AND titre=? AND date IS NULL",
+                        (paru, sid, titre)).rowcount:
+                    store.conn.commit()
+                elif store.add_news(titre=titre, source_id=sid, url=rep.url_document,
+                                  date_=paru, categorie="publication"):
                     added += 1
                     if known:
                         self.alerts.add("info", sid, f"nouveau rapport annuel du CGA : {rep.titre} — "

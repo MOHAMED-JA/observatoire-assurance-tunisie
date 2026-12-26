@@ -8,7 +8,7 @@ import { Thresholds } from "./thresholds";
 import { DataTable, type Column } from "./data-table";
 import { Select } from "./ui/select";
 import { ViewPanel, ViewTabs } from "./view-tabs";
-import { eventDay, eventTitle, isNewSince, readFollowed, writeFollowed } from "@/lib/changes";
+import { eventDay, eventLang, eventTitle, isNewSince, readFollowed, writeFollowed } from "@/lib/changes";
 import { takeVisit } from "@/lib/visit";
 import { colon, pctSign, fmtDate, fmtDateTime, fmtNumber, fmtPeriod, pctChange, toNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
@@ -140,7 +140,7 @@ export function UpdatesExplorer({ locale, data, companies }: { locale: Locale; d
                         {mine && <Star size={12} className="fill-current text-[var(--series-3)]" aria-label={t.following} />}
                       </p>
                       <a href={e.url} target="_blank" rel="noopener" className="group mt-0.5 inline-flex items-start gap-1 font-medium leading-snug text-ink hover:text-accent hover:underline">
-                        <span>{eventTitle(e, c?.nom, locale)}</span>
+                        <span lang={eventLang(e)}>{eventTitle(e, c?.nom, locale)}</span>
                         <span className="sr-only"> — {t.open}</span>
                         <ArrowUpRight size={14} className="mt-0.5 shrink-0 opacity-60 group-hover:opacity-100" aria-hidden />
                       </a>

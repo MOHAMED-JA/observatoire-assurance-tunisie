@@ -7,6 +7,12 @@ export function eventDay(e: ChangeEvent): string {
   return e.date ?? (e.date_collecte ?? "").slice(0, 10);
 }
 
+/** Langue d'un titre repris tel quel du document ; indéfinie quand la phrase est écrite dans la langue de la page. */
+export function eventLang(e: ChangeEvent): "fr" | "ar" | undefined {
+  if (!e.titre || ["indicateurs", "etats", "etats_semestre"].includes(e.type)) return undefined;
+  return /[\u0600-\u06FF]/.test(e.titre) ? "ar" : "fr";
+}
+
 export function eventTitle(e: ChangeEvent, companyName: string | undefined, locale: Locale): string {
   const t = getPlusDict(locale).updates;
   const a = String(e.annee ?? "");

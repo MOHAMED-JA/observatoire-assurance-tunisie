@@ -112,6 +112,17 @@ def test_market_concentration() -> None:
     assert market_concentration({}) == ({}, Decimal(0))
 
 
+def test_rapport_cga_deja_releve_sans_date(store: Store, make_client) -> None:  # type: ignore[no-untyped-def]
+    """Rapport lu sans date sur la page « Rapports annuels », puis annoncé avec un autre lien : une seule ligne."""
+    pc, _ = collector(store, make_client)
+    titre = "CGA – Rapport annuel du secteur des assurances 2024"
+    store.add_news(titre=titre, source_id="cga_rapports", url="https://exemple.test/DEMO-TEST", date_=None,
+                   categorie="publication")
+    assert pc.cga_rapports().added == 16
+    rows = store.conn.execute("SELECT date, url FROM news WHERE titre=?", (titre,)).fetchall()
+    assert [(r["date"], r["url"]) for r in rows] == [("2026-02-10", "https://exemple.test/DEMO-TEST")]
+
+
 def test_reports_and_listing_status(store: Store, make_client, tmp_path: Path) -> None:  # type: ignore[no-untyped-def]
     pc, alerts = collector(store, make_client)
     pc.cga()                                     # référentiel des sociétés (CGA)
