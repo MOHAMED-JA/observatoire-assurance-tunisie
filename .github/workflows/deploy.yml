@@ -103,6 +103,9 @@ jobs:
     permissions:
       actions: write
     steps:
-      - run: gh workflow run video-du-mois.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Relancer la vidéo, sauf si elle est déjà en cours ou en attente
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/video-du-mois.yml/runs?per_page=10" --jq '[.workflow_runs[]|select(.status!="completed")]|length')
+          if [ "$n" -gt 0 ]; then echo "Vidéo déjà en cours."; else gh workflow run video-du-mois.yml --repo "$GITHUB_REPOSITORY" --ref main; fi
         env:
           GH_TOKEN: ${{ github.token }}

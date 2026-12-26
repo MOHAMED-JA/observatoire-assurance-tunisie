@@ -38,8 +38,8 @@ export function pressTitle(n: PressItem, locale: SiteLocale): { text: string; la
   return locale === "ar" && n.titre_ar ? { text: n.titre_ar, lang: "ar" } : { text: n.titre, lang: n.langue };
 }
 
-/** Une photo de paysage remplit son cadre ; une affiche, la couverture d'un document ou un avis numérisé reste entier. */
-export const fillsFrame = (n: PressItem) => !n.avis && !n.document && (n.largeur ?? 0) / (n.hauteur || 1) >= 1.2;
+/** Une photo de paysage remplit son cadre ; une affiche, une couverture ou un avis numérisé reste entier. */
+export const fillsFrame = (n: PressItem) => !n.avis && (n.largeur ?? 0) / (n.hauteur || 1) >= 1.2;
 
 /** Publié depuis moins de `days` jours (dates du calendrier de Tunis). */
 export function isRecent(date: string | null, now: Date, days = 7): boolean {

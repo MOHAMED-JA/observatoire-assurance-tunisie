@@ -48,8 +48,8 @@ function Article({ item, locale, now, lead }: { item: PressItem; locale: SiteLoc
   return (
     <article data-testid={lead ? "press-lead" : "press-card"}
       className={cn("group relative overflow-hidden rounded-2xl border border-line bg-surface shadow-panel transition-colors focus-within:border-accent hover:border-accent",
-        lead ? "grid md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : "flex flex-col max-sm:grid max-sm:grid-cols-[7.5rem_minmax(0,1fr)]")}>
-      <PressPhoto item={item} eager={lead} className={lead ? "aspect-[16/10] md:aspect-auto md:min-h-[21rem]" : "max-sm:min-h-32 sm:aspect-[16/10]"} />
+        lead ? "grid md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : cn("flex flex-col", !item.document && "max-sm:grid max-sm:grid-cols-[7.5rem_minmax(0,1fr)]"))}>
+      <PressPhoto item={item} eager={lead} className={lead ? "aspect-[16/10] md:aspect-auto md:min-h-[21rem]" : item.document ? "aspect-[16/10]" : "max-sm:min-h-32 sm:aspect-[16/10]"} />
       <div className={cn("flex min-w-0 flex-1 flex-col", lead ? "justify-center gap-3 p-5 md:p-7" : "gap-2 p-3.5 sm:p-4")}>
         {lead && <p className="text-xs font-semibold text-accent">{t.headline}</p>}
         <Meta item={item} locale={locale} now={now} />
@@ -59,7 +59,7 @@ function Article({ item, locale, now, lead }: { item: PressItem; locale: SiteLoc
             {title.text}<span className="sr-only" lang={locale}> {t.newTab}</span>
           </a>
         </H>
-        {item.extrait && <p lang={item.langue} dir={item.langue === "ar" ? "rtl" : "ltr"} className={cn("text-sm leading-relaxed text-ink-2", lead ? "line-clamp-4 md:line-clamp-6" : "line-clamp-3 max-sm:hidden")}>{item.extrait}</p>}
+        {item.extrait && <p lang={item.langue} dir={item.langue === "ar" ? "rtl" : "ltr"} className={cn("text-sm leading-relaxed text-ink-2", lead ? "line-clamp-4 md:line-clamp-6" : cn("line-clamp-3", !item.document && "max-sm:hidden"))}>{item.extrait}</p>}
         {item.credit_photo && <p className="text-xs text-ink-2">{t.photo.replace("{s}", "")}<bdi lang="fr">{item.credit_photo}</bdi></p>}
         {item.droits && (
           <div data-testid="press-rights" className="flex flex-col gap-1 text-xs leading-relaxed text-ink">
