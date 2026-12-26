@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # republier le site quand la vidéo a été relancée par le robot
 
 concurrency:
   group: collecte   # même file que la collecte : jamais deux enregistrements simultanés sur main
@@ -91,3 +92,9 @@ jobs:
             gh release create "$TAG" "video-out/$TAG.mp4" "public/videos/$TAG.jpg" "public/videos/$TAG.vtt" \
               --title "$titre" --notes-file "public/videos/$TAG.txt" --target main --draft
           fi
+      # GitHub n'émet pas « workflow_run » pour une exécution lancée par le robot : le site est alors republié explicitement.
+      - name: Republier le site (vidéo relancée par le robot)
+        if: github.event_name == 'workflow_dispatch' && github.actor == 'github-actions[bot]'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main -f apres_video=true

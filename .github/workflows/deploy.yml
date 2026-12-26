@@ -10,6 +10,11 @@ on:
     branches: [main]
     paths: ["web/**", "data/public/**", ".github/workflows/deploy.yml"]
   workflow_dispatch:
+    inputs:
+      apres_video:
+        description: "Lancé par « Vidéo du mois » : publier sans relancer la vidéo"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -95,17 +100,18 @@ jobs:
         uses: actions/deploy-pages@v4
 
   # Un nouveau rapport annuel ou trimestriel est arrivé : la vidéo est refaite sans attendre le 1er du mois,
-  # puis le site est republié à la fin de « Vidéo du mois ». Pas de relance après la vidéo elle-même (aucune boucle).
+  # puis « Vidéo du mois » republie elle-même le site (apres_video). Pas de relance après la vidéo elle-même (aucune boucle).
   video:
     needs: [construire, publier]
-    if: needs.construire.outputs.video == 'oui' && !(github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Vidéo du mois')
+    if: needs.construire.outputs.video == 'oui' && !inputs.apres_video && !(github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Vidéo du mois')
     runs-on: ubuntu-latest
     permissions:
       actions: write
     steps:
-      - name: Relancer la vidéo, sauf si elle est déjà en cours ou en attente
+      - name: Relancer la vidéo, sauf si elle est en cours, en attente ou refaite depuis le début de cette publication
         run: |
-          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/video-du-mois.yml/runs?per_page=10" --jq '[.workflow_runs[]|select(.status!="completed")]|length')
-          if [ "$n" -gt 0 ]; then echo "Vidéo déjà en cours."; else gh workflow run video-du-mois.yml --repo "$GITHUB_REPOSITORY" --ref main; fi
+          debut=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/video-du-mois.yml/runs?per_page=10" --jq "[.workflow_runs[]|select(.status!=\"completed\" or (.conclusion==\"success\" and .updated_at>\"$debut\"))]|length")
+          if [ "$n" -gt 0 ]; then echo "Vidéo déjà en cours ou refaite."; else gh workflow run video-du-mois.yml --repo "$GITHUB_REPOSITORY" --ref main; fi
         env:
           GH_TOKEN: ${{ github.token }}
