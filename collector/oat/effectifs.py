@@ -65,6 +65,7 @@ def lire(pages: list[str], annee: int) -> Lecture:
         out.page = i + 1
         t_emp = vals_tot[idx] if 0 <= idx < len(vals_tot) else None
         out.total = int(t_emp) if t_emp is not None else None
+        incompletes: list[tuple[str, int]] = []             # lignes aux cases vides : (clé, dernière valeur)
         for j, ln in enumerate(lignes):
             if ln.upper().startswith("TOTAL"):
                 break
@@ -72,9 +73,12 @@ def lire(pages: list[str], annee: int) -> Lecture:
             if not m:
                 continue
             toks = NOMBRE.findall(ln[m.end():])
+            nom = re.sub(r"\s*\(\*\)$", "", m.group(1).strip())
             if len(toks) != n_tot:
+                dernier = _nombre(toks[-1]) if toks and "," not in toks[-1] else None
+                if not avec_agents and len(toks) > n_tot // 2 and dernier is not None and NOM.match(nom):
+                    incompletes.append((_cle(nom), int(dernier)))
                 continue
-            nom = m.group(1).strip()
             if not nom:                                     # « (4) 39,016 … » : le nom est sur la ligne voisine
                 voisins = [x for x in (lignes[j + 1] if j + 1 < len(lignes) else "", lignes[j - 1]) if NOM.match(x)]
                 nom = voisins[0] if voisins else ""
@@ -84,6 +88,10 @@ def lire(pages: list[str], annee: int) -> Lecture:
             if v is None:
                 continue                                    # société sans activité cette année
             out.effectifs[_cle(nom)] = int(v)
+        # société aux indicateurs provisoires non publiés (cases vides) : son effectif, dernière valeur de la ligne,
+        # n'est retenu que si la somme retombe alors exactement sur le total publié
+        if incompletes and sum(out.effectifs.values()) + sum(v for _, v in incompletes) == out.total:
+            out.effectifs.update(incompletes)
         break
     if out.page is None:
         out.problemes.append("tableau des principaux indicateurs par compagnie introuvable")

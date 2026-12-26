@@ -34,6 +34,9 @@ EXPERTS_TXT = re.compile(N + r"\s+experts\s+et\s+" + N + r"\s+commissaires\s+d.a
 AGENTS_ANX = re.compile(r"AGENTS\s+D.ASSURANCE\s*:\s*" + N)
 COURTIERS_ANX = re.compile(r"COURTIERS\s+(?:EN|D.)\s*ASSURANCE\s*:\s*" + N)
 PRODUCTEURS_ANX = re.compile(r"PRODUCTEURS\s+D.ASSURANCE\s+VIE\s*:\s*" + N)
+# rapport 2025 : une puce par métier, les commissaires d'avaries sur la page suivante
+EXPERTS_PUCE = re.compile(r"-\s*" + N + r"\s+experts\s+en\s+assurance", re.I)
+COMMISSAIRES_PUCE = re.compile(r"-\s*" + N + r"\s+commissaires\s+d.avaries", re.I)
 CHAMPS = ("agents", "courtiers", "producteurs_vie", "experts", "commissaires_avaries")
 
 
@@ -69,6 +72,11 @@ def lire(pages: list[str], annee: int) -> Lecture:
             if mm:
                 texte["experts"] = (_n(mm.group(1)), i)
                 texte["commissaires_avaries"] = (_n(mm.group(2)), i)
+            for champ, rx in (("experts", EXPERTS_PUCE), ("commissaires_avaries", COMMISSAIRES_PUCE)):
+                for j, bloc in ((i, p[m.end():]), (i + 1, pages[i] if i < len(pages) else "")):
+                    mm = rx.search(bloc)
+                    if mm and champ not in texte:
+                        texte[champ] = (_n(mm.group(1)), j)
         for champ, rx in (("agents", AGENTS_ANX), ("courtiers", COURTIERS_ANX), ("producteurs_vie", PRODUCTEURS_ANX)):
             mm = rx.search(p)
             if mm and champ not in annexe:

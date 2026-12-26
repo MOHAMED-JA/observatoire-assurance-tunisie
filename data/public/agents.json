@@ -3425,12 +3425,14 @@
     "agents": 1171,
     "courtiers": 70,
     "producteurs_vie": 102,
-    "experts": null,
-    "commissaires_avaries": null,
+    "experts": 1213,
+    "commissaires_avaries": 100,
     "pages": {
      "agents": 21,
      "courtiers": 21,
      "producteurs_vie": 21,
+     "experts": 21,
+     "commissaires_avaries": 22,
      "total": 21
     },
     "problemes": []

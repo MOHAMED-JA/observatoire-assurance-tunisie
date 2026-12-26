@@ -666,6 +666,15 @@ def _read_section(lines: list[str], page: int, exercice: int | None, ocr: bool =
     if not checked:
         return None
     totals = [k for k, nm in enumerate(names) if nm and branche(nm) is None]
+    # dernière colonne sans en-tête « Total » mais égale, élément par élément, à la somme des précédentes (société
+    # d'une seule branche : la colonne est imprimée deux fois) : c'est le total, à ne pas additionner
+    if not totals and n > 1 and len(checked) == n and all(
+            abs(sum((checked[k].get(e, Decimal(0)) for k in range(n - 1)), Decimal(0)) - v) <= 1
+            for e, v in checked[n - 1].items()):
+        names = [re.sub(r" \(1\)$", "", nm) if n == 2 else nm for nm in names[:-1]] + ["Total"]
+        ex.columns = names
+        totals = [n - 1]
+        ex.notes.append("dernière colonne égale à la somme des autres : lue comme colonne Total")
     total_k = totals[-1] if totals else None
     # somme des catégories = total : sinon une colonne a été mal rattachée, la lecture est écartée
     if total_k is not None and total_k in checked:

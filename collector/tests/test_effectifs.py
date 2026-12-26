@@ -49,3 +49,12 @@ def test_somme_differente_du_total_exercice_ecarte(tmp_path: Path) -> None:
     assert out[2019].effectifs == {} and "écarté" in out[2019].problemes[0]
     assert out[2019].url == "https://x/r.pdf"
     assert "introuvable" in out[2010].problemes[0]
+
+
+def test_societe_aux_indicateurs_provisoires() -> None:
+    """Rapport 2025 : cases vides pour une société ; son effectif n'est retenu que si le total publié est atteint."""
+    lignes = "STAR  431,210  302,832  23,077  560\nCTAMA (*)  234,040  31,400  293\n"
+    lec = lire([TETE + lignes + "TOTAL  665,250  302,832  54,477  853\n"], 2025)
+    assert lec.problemes == [] and lec.effectifs == {"STAR": 560, "CTAMA": 293}
+    ecart = lire([TETE + lignes + "TOTAL  665,250  302,832  54,477  900\n"], 2025)
+    assert ecart.effectifs == {} and ecart.problemes

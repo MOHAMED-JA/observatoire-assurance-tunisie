@@ -184,3 +184,13 @@ def test_lecture_ocr_prudente() -> None:
     assert (auto["facq"], auto["fadm"]) == (Decimal(4_000_000), Decimal(6_000_000))
     assert "com" not in auto and "ced" not in auto
     assert any("OCR" in n for n in ex.notes)
+
+
+def test_branche_unique_imprimee_deux_fois() -> None:
+    """Société d'une seule branche : la seconde colonne, au même intitulé, est le total et ne s'additionne pas."""
+    auto = DEMO["AUTO"]
+    texte = _table({"CREDIT A": auto, "CREDIT B": auto}, total=False).replace("CREDIT A", " Caution").replace(
+        "CREDIT B", " Caution")
+    ex = annexes.extract(texte, 2025)
+    assert ex.columns == ["Caution", "Total"]
+    assert ex.branches["rds"]["pe"] == ex.branches["total"]["pe"] == Decimal(50_000_000)
