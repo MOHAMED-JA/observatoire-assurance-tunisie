@@ -12,10 +12,10 @@ const piece = (x: number, y: number, R: number, s = "DT") => o(x, y, R, "#d99a2b
 const prixEt = (x: number, y: number, s: string, c: string) => l(`M${x} ${y + 34}V${y + 56}`, C.encre, 2.5) + r(x - 48, y, 96, 38, c, 8) + t(x, y + 26, 22, s, "#fff");
 
 export const SCENES: Record<string, () => string> = {
-  // la pharmacie de Salma, une nuit de février
+  // la pharmacie d'Ameni, une nuit de février
   utilite: () => fond(C.bleuNuit) + lune(690, 62, C.bleuNuit) + etoiles([[60, 50], [150, 84], [230, 36], [570, 48], [630, 118], [748, 130], [90, 140]]) + sol(280, "#182636")
     + maison(112, 140, 128, 140, { fen: [[24, 30], [64, 30]], porte: 24, nuit: true }) + maison(562, 160, 124, 120, { dome: true, fen: [[70, 30]], porte: 22, nuit: true })
-    + fumee(320, 80, 1) + r(240, 88, 322, 192, "#f4efe6") + r(232, 78, 338, 14, "#fff") + r(240, 104, 322, 40, C.olive) + t(401, 132, 25, "Pharmacie Salma", "#fff")
+    + fumee(320, 80, 1) + r(240, 88, 322, 192, "#f4efe6") + r(232, 78, 338, 14, "#fff") + r(240, 104, 322, 40, C.olive) + t(401, 132, 25, "Pharmacie Ameni", "#fff")
     + r(262, 160, 158, 96, "#ffb347") + flamme(322, 256, 1) + l("M341 160V256M262 208H420", "#f4efe6", 5, 'stroke-linecap="butt"') + r(450, 160, 76, 120, C.bleu) + r(460, 170, 56, 54, "#ffd08a") + o(516, 238, 3.5, C.soleil),
   // vingt bateaux, un seul perdu : cinq sur cent
   risque: () => fond(C.ciel) + soleil(652, 58) + nuage(70, 26, 0.75) + nuage(420, 18, 0.55) + r(0, 118, 800, 212, C.mer) + p("M0 118H210L176 98C120 84 60 88 0 96Z", C.sable) + maison(36, 62, 40, 36, { fen: [[8, 8]] }) + maison(84, 56, 34, 34, { dome: true })

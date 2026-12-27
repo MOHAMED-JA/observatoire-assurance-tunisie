@@ -1,17 +1,22 @@
 /** Chapitre 18 : la comptabilité de l'assurance. */
 import { atelier, calcul, chapitre, CODE, empile, erreur, etapes, exo, FICTIF, h3, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
 import { CONTRAT as D, tenir } from "@/lib/cours/ecritures";
+import { combine, combler, fonds } from "@/lib/cours/takaful";
 import { dt, nb } from "@/lib/cours/typo";
 import { numero } from "./plan";
 
 const R = tenir(D), n1 = (x: number) => nb(x, 1);
 const CLES = [["Service production", 400_000, 0.7, 0.3, 0, 0], ["Service sinistres", 300_000, 0, 0, 1, 0], ["Informatique", 200_000, 0.3, 0.4, 0.25, 0.05], ["Placements", 100_000, 0, 0, 0, 1]] as const;
 const DEST = [2, 3, 4, 5].map((k) => CLES.reduce((s, c) => s + c[1] * (c[k] as number), 0));
+/** Le fonds du chapitre 13, et l'entreprise qui le gère. */
+const F = { cotisations: 10_000_000, wakala: 0.28, sinistres: 5_600_000, provisions: 600_000, retakaful: 300_000, placements: 500_000, moudharaba: 0.2 };
+const E = { capital: 5_000_000, charges: 2_300_000, resteDu: 400_000 }, K = combine(F, E), W = fonds(F), PRET = combler(400_000, W.equilibrage).pret;
+const m = (x: number) => (x / 1e6).toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 export function comptabilite() {
   return chapitre("comptabilite", {
     chapeau: "Un contrat signé, une prime encaissée, un accident : chaque événement laisse une trace dans les comptes. Ce chapitre suit un seul contrat, de la signature au 31 décembre, écriture par écriture.",
-    objectifs: ["situer les six normes comptables du secteur ;", "enregistrer une prime, une commission et un sinistre ;", "passer les écritures de fin d'année ;", "comprendre les charges par destination ;", "vérifier qu'un petit bilan est équilibré."],
+    objectifs: ["situer les six normes comptables du secteur ;", "enregistrer une prime, une commission et un sinistre ;", "passer les écritures de fin d'année ;", "comprendre les charges par destination ;", "lire les comptes d'une compagnie takaful ;", "vérifier qu'un petit bilan est équilibré."],
     ouverture: {
       titre: "La caisse est pleine, et l'on perd de l'argent",
       blocs: [
@@ -23,7 +28,7 @@ export function comptabilite() {
     },
     sections: [
       section("normes", "Six normes, neuf classes",
-        p("Toutes les entreprises tunisiennes suivent le système comptable des entreprises. L'assurance y ajoute ses propres règles, car elle vend d'abord et connaît ses coûts ensuite. Six normes sectorielles, de NC 26 à NC 31, s'appliquent depuis les comptes de 2001. Deux autres, approuvées en 2018, traitent du takaful."),
+        p("Toutes les entreprises tunisiennes suivent le système comptable des entreprises. L'assurance y ajoute ses propres règles, car elle vend d'abord et connaît ses coûts ensuite. Six normes sectorielles, de NC 26 à NC 31, s'appliquent depuis les comptes de 2001. Deux autres, NCT 43 et NCT 44, approuvées en 2018, traitent du takaful ; elles ont leur section plus loin."),
         tableau("Le rôle de chaque norme", ["Norme", "Sujet", "La question à laquelle elle répond"], [["NC 26", "États financiers", "Quels tableaux faut-il publier ?"], ["NC 27", "Contrôle interne et plan de comptes", "Qui enregistre, qui vérifie, dans quel compte ?"], ["NC 28", "Revenus", "Quand une prime devient-elle un revenu ?"], ["NC 29", "Provisions techniques", "Combien doit-on aux assurés ?"], ["NC 30", "Charges techniques", "Quand et où inscrire un sinistre ou une dépense ?"], ["NC 31", "Placements", "À quelle valeur les inscrire ?"]], { largeurs: [14, 34, 52] }),
         p("Le [[plan-comptable]] range les comptes en neuf classes. Remarquez la classe 3 : les provisions techniques ont leur propre famille. Dans une usine, la classe 3 contient les stocks. L'assureur, lui, stocke des promesses."),
         tableau("Les neuf classes du plan comptable de l'assurance", ["Classe", "Contenu", "Où la retrouve-t-on ?"], [["1", "Capitaux permanents", "passif du bilan"], ["2", "Placements", "actif du bilan"], ["3", "Provisions techniques", "passif du bilan"], ["4", "Comptes de tiers et de régularisation", "actif ou passif"], ["5", "Autres actifs, dont la banque", "actif du bilan"], ["6", "Charges par destination", "résultat"], ["7", "Produits", "résultat"], ["8", "Comptes spéciaux", "suivi à part"], ["9", "Charges par nature", "soldée à chaque arrêté des comptes"]], { largeurs: [12, 48, 40], note: "Norme NC 27, annexe 1. Une compagnie détient aussi des provisions cédées aux réassureurs, présentées à l'actif du bilan." }),
@@ -74,6 +79,21 @@ export function comptabilite() {
           ["Quelle belle année", "Les primes encaissées paieront surtout les accidents de l'année suivante."],
           ["Je regarde la prime acquise", "La hausse des ventes gonfle d'abord la provision, puis, mois après mois, le revenu."]),
       ),
+      section("takaful", "Le takaful : deux comptabilités, un bilan",
+        p(`Une compagnie takaful gère deux caisses (chapitre ${numero("takaful")}) : le fonds des adhérents et le sien. Chacune a donc ses comptes. L'arrêté du 27 mars 2018 a approuvé deux normes pour ces compagnies : **NCT 43**, la présentation des états financiers, et **NCT 44**, le contrôle interne et l'organisation comptable. Elles s'appliquent depuis les comptes de 2018. Pour tout ce qu'elles ne règlent pas, les normes NC 26 à NC 31 restent valables.`),
+        loi("Des comptes séparés", "Règlement du CGA n° 1 de 2022, article 2", "reglement-2022-1", "La compagnie takaful tient séparément :", ["un compte pour le **capital des actionnaires** et ses placements ;", "un compte, ou plusieurs, pour le **takaful familial**, c'est-à-dire la vie et la capitalisation ;", "un compte, ou plusieurs, pour le **takaful général**, c'est-à-dire les autres branches."]),
+        tableau("Ce que publie une compagnie takaful", ["État", "Ce qu'il montre"], [["Bilan combiné", "Trois colonnes : le fonds des adhérents, l'entreprise, le total"], ["Surplus ou déficit du fonds familial", "Le résultat des adhérents, pour la vie"], ["Surplus ou déficit du fonds général", "Le résultat des adhérents, pour les autres branches"], ["État de résultat de l'entreprise", "Le résultat des actionnaires : commissions gagnées moins charges"], ["Flux de trésorerie combiné", "L'argent entré et sorti, caisse par caisse"], ["Variation des actifs nets du fonds", "Réserve d'équilibrage, surplus distribué, prêt non remboursé"]], { largeurs: [40, 60], note: "D'après les états financiers 2025 de Zitouna Takaful et d'At-Takafulia, établis selon la norme NCT 43." }),
+        h3("La même commission, écrite deux fois"),
+        p(`Reprenons le fonds du chapitre ${numero("takaful")} : 10 millions de dinars de cotisations, une wakala de 28 %, une moudharaba de 100 000 DT. Ce que le fonds dépense, l'entreprise le gagne.`),
+        tableau("La wakala et la moudharaba dans les deux comptabilités", ["Compte", "Classe", "Débit", "Crédit"], [["Fonds : charge de wakala", "6", nb(W.commission), ""], ["Fonds : charge de moudharaba", "6", nb(W.partGestion), ""], ["Fonds : dette envers l'entreprise", "4", "", nb(K.commissions)], ["Entreprise : créance sur le fonds", "4", nb(K.commissions), ""], ["Entreprise : commission wakala", "7", "", nb(W.commission)], ["Entreprise : commission moudharaba", "7", "", nb(W.partGestion)]], { droite: [2, 3], largeurs: [48, 12, 20, 20], note: "Exemple fictif, en dinars, hors TVA. Intitulés simplifiés." }),
+        p(`Le prêt sans intérêt suit la même logique. L'année où il manque ${dt(PRET)} au fonds, l'argent quitte la banque de l'entreprise et entre dans celle du fonds. L'entreprise inscrit une créance, sans aucun intérêt. Le fonds suit ce prêt parmi ses actifs nets, sur une ligne à part, jusqu'au remboursement.`),
+        h3("Lire un bilan combiné"),
+        p(`L'entreprise a apporté ${nb(E.capital)} DT de capital et dépensé ${nb(E.charges)} DT. À la clôture, le fonds lui doit encore ${nb(E.resteDu)} DT de commissions.`),
+        tableau("Le bilan combiné de l'exemple", ["", "Fonds", "Entreprise", "Combiné"], [["Banque et placements", m(K.banqueFonds), m(K.banqueEntreprise), m(K.banqueFonds + K.banqueEntreprise)], ["Créance sur le fonds", "", m(E.resteDu), m(E.resteDu)], ["**Total de l'actif**", m(K.totalFonds), m(K.totalEntreprise), m(K.totalFonds + K.totalEntreprise)], ["Surplus du fonds", m(K.surplus), "", m(K.surplus)], ["Capital", "", m(E.capital), m(E.capital)], ["Résultat de l'entreprise", "", m(K.resultat), m(K.resultat)], ["Provisions techniques", m(F.provisions), "", m(F.provisions)], ["Dette envers l'entreprise", m(E.resteDu), "", m(E.resteDu)], ["Total du passif", m(K.passifFonds), m(K.passifEntreprise), m(K.passifFonds + K.passifEntreprise)]], { droite: [1, 2, 3], total: true, note: "Exemple fictif, en millions de dinars, avant impôt. La dette du fonds et la créance de l'entreprise figurent toutes les deux dans le total, comme dans les comptes publiés." }),
+        p(`Il y a donc **deux résultats** : ${nb(K.surplus)} DT de surplus pour les adhérents et ${nb(K.resultat)} DT de bénéfice pour les actionnaires. Les additionner n'a pas de sens, car ils n'ont pas le même propriétaire.`),
+        tableau("Deux compagnies réelles, fin 2025", ["Millions de dinars", "Zitouna Takaful", "At-Takafulia"], [["Actif du fonds des adhérents", m(401_193_629), m(177_159_790)], ["Actif de l'entreprise", m(86_014_479), m(42_161_959)], ["Total combiné", m(487_208_108), m(219_321_749)], ["Actifs nets des adhérents", m(8_980_029), m(4_654_992)], ["Capitaux propres des actionnaires", m(74_990_248), m(34_928_876)], ["Surplus des fonds, 2025", m(1_792_332), m(2_884_335)], ["Résultat net de l'entreprise, 2025", m(7_379_895), m(1_596_242)]], { droite: [1, 2], largeurs: [44, 28, 28], note: "Données réelles : états financiers au 31 décembre 2025, publiés par le CMF. Surplus d'At-Takafulia après une modification comptable de 3,0 millions de dinars." }),
+        p("Dernière différence, précisée dans les notes d'At-Takafulia : aucune clé de répartition ne peut partager une dépense entre les deux caisses. Dès l'origine, une charge appartient au fonds ou à l'entreprise. Les frais de gestion du fonds restent à la charge de l'entreprise. C'est justement ce que la wakala rémunère."),
+      ),
       section("controle", "Qui vérifie ?",
         p("Le conseil d'administration arrête les comptes. Les [[commissaire-comptes|commissaires aux comptes]] les examinent. Ils remettent aussi un rapport au CGA dans les six mois après la clôture, et doivent lui signaler immédiatement tout fait dangereux pour la compagnie ou les assurés."),
         loi("Publier", "Code des assurances, article 60", "code-assurances", undefined, ["Le compte rendu annuel et ses états parviennent au CGA **au plus tard le 31 juillet**.", "Le bilan, les résultats et les flux de trésorerie sont publiés au Journal officiel et dans deux quotidiens au moins, dont un en langue arabe."]),
@@ -87,6 +107,7 @@ export function comptabilite() {
       "Brut, cessions, net : trois colonnes, trois informations.",
       "Les frais se classent par destination, selon une clé contrôlable.",
       "Si l'actif et le passif diffèrent, une écriture manque.",
+      "Takaful : un bilan combiné, mais deux résultats, celui des adhérents et celui des actionnaires.",
     ],
     exercices: [
       exo("La prime totale", "Prime hors taxe : 2 000 DT, taxe de 12 %, commission de 15 % calculée hors taxe. Combien le client paie-t-il ? Combien l'agent transfère-t-il ?", [["Prime totale", 2_240, "DT"], ["Transféré", 1_940, "DT"]], `2 000 + 240 = **${dt(2_240)}**.`, `Commission : 300 DT. 2 240 − 300 = **${dt(1_940)}**.`),
@@ -94,11 +115,16 @@ export function comptabilite() {
       exo("La commission reportée", "Une commission de 292 DT a été payée pour un contrat d'un an. Il reste 150 jours au 31 décembre. Quelle part reporter ?", [["Commission reportée", 120, "DT"]], `292 × 150 ÷ 365 = **${dt(120)}**.`),
       exo("Trouver le chiffre manquant", "Actif : banque 5 200 DT, frais reportés 300 DT. Passif : primes non acquises 3 100 DT, sinistres à payer 1 900 DT. Quel est le résultat ?", [["Résultat", 500, "DT"]], `5 200 + 300 = 5 500. 5 500 − 3 100 − 1 900 = **${dt(500)}**.`),
       exo("Une clé de répartition", "Le loyer coûte 180 000 DT. La production occupe 45 % de la surface, les sinistres 35 %, le reste sert à l'administration. Combien revient à l'administration ?", [["Administration", 36_000, "DT"]], `100 % − 45 % − 35 % = 20 %. 180 000 × 20 % = **${dt(36_000)}**.`),
+      exo("Deux résultats", "Un fonds takaful reçoit 6 000 000 DT de cotisations. Wakala : 25 %. Sinistres : 3 500 000 DT. Provisions : 400 000 DT. Placements : 300 000 DT, moudharaba de 20 %. L'entreprise dépense 1 300 000 DT. Quel est le surplus du fonds ? Et le résultat de l'entreprise, avant impôt ?", [["Surplus du fonds", 840_000, "DT"], ["Résultat de l'entreprise", 260_000, "DT"]], "Wakala : 1 500 000. Moudharaba : 300 000 × 20 % = 60 000.", `Fonds : 6 000 000 + 300 000 − 3 500 000 − 400 000 − 1 500 000 − 60 000 = **${dt(840_000)}**.`, `Entreprise : 1 500 000 + 60 000 − 1 300 000 = **${dt(260_000)}**.`),
     ],
     sources: [
       source("Normes comptables de l'assurance", "NC 26 à NC 31, arrêté du 26 juin 2000", "reglementation/norme-26"),
       source("Plan de comptes et contrôle interne", "norme NC 27, annexe 1", "reglementation/norme-27"),
       source("Revenus et charges", "normes NC 28 et NC 30", "reglementation/norme-28"),
+      source("Normes comptables du takaful", "NCT 43 et NCT 44, arrêté du 27 mars 2018, d'après les états financiers qui les appliquent"),
+      source("Comptes séparés du takaful", "règlement du CGA n° 1 de 2022", "reglementation/reglement-2022-1"),
+      source("Zitouna Takaful", "états financiers 2025, publiés par le CMF", "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/zitouna_takaful_efd311225.pdf"),
+      source("At-Takafulia", "états financiers 2025, publiés par le CMF", "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attakafulia_efd311225.pdf"),
       CODE("articles 60 et 61"),
     ],
   });

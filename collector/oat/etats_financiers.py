@@ -25,7 +25,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
 
-# Préfixes de codes NCT 26 ; l'ordre compte (PRNV avant PRV, etc.). Takaful (NCT 41 à 43) : PRG/CHG/RTG
+# Préfixes de codes NCT 26 ; l'ordre compte (PRNV avant PRV, etc.). Takaful (NCT 43) : PRG/CHG/RTG
 # (fonds des adhérents, takaful général) et PRF/CHF/RTF (takaful familial).
 # Le code peut être imprimé avec des espaces (« AC 1 », « PRV 2 1 ») : on les retire.
 _CODE = re.compile(r"^\s{0,24}(AC|CP|PA|PRNV|CHNV|RTNV|PRNT|CHNT|RTNT|PRV|CHV|RTV|PRG|CHG|RTG|PRF|CHF|RTF)"

@@ -129,7 +129,7 @@ export function vie(m: Marche) {
       exo("La valeur actuelle", "On vous promet 10 816 DT dans deux ans. Le taux est de 4 %. Quelle est la valeur actuelle ?", [["Valeur actuelle", 10_000, "DT"]], `10 816 ÷ (1,04 × 1,04) = 10 816 ÷ 1,0816 = **${dt(10_000)}**.`),
       exo("Une garantie d'un an", "Sur 100 000 assurés du même âge, 200 meurent dans l'année. Capital : 52 000 DT, payé en fin d'année. Taux : 4 %. Quelle est la prime pure ?", [["Prime pure", 100, "DT"]], `52 000 ÷ 1,04 = 50 000. 50 000 × 200 ÷ 100 000 = **${dt(100)}**.`),
       exo("Une année de provision", "Provision au début de l'année : 9 000 DT. Prime : 1 000 DT. Taux : 5 %. On néglige les décès. Quelle est la provision en fin d'année ?", [["Provision", 10_500, "DT"]], `(9 000 + 1 000) × 1,05 = **${dt(10_500)}**.`),
-      exo("Racheter ou non ?", "Salma a payé deux primes annuelles d'un contrat mixte. Elle ne peut plus payer. La loi lui garantit-elle la réduction ? Combien de primes annuelles lui manque-t-il ?", [["Primes manquantes", 1, ""]], "Non : l'article 41 exige au moins trois primes annuelles. Il lui en manque **une**. Le rachat, lui, doit être accordé si elle le demande."),
+      exo("Racheter ou non ?", "Ameni a payé deux primes annuelles d'un contrat mixte. Elle ne peut plus payer. La loi lui garantit-elle la réduction ? Combien de primes annuelles lui manque-t-il ?", [["Primes manquantes", 1, ""]], "Non : l'article 41 exige au moins trois primes annuelles. Il lui en manque **une**. Le rachat, lui, doit être accordé si elle le demande."),
     ],
     sources: [
       CODE("articles 34 à 47"),

@@ -10,6 +10,7 @@ import { CHAPITRES } from "@/content/cours";
 import { lireChapitre, MARCHE, PDF_COURS } from "@/content/cours/edition";
 import { IDS, numero, voisins } from "@/content/cours/plan";
 import { BRANCHES_MARCHE, COMPAGNIES25, PENETRATION, PRIMES_PAYS } from "@/lib/cours/pays2025";
+import { combine, fonds } from "@/lib/cours/takaful";
 import { TERMES } from "@/lib/cours/termes";
 import type { Bloc, Chapitre } from "@/lib/cours/types";
 
@@ -133,6 +134,20 @@ describe("cours : chiffres de l'édition", () => {
     const { total, ...branches } = BRANCHES_MARCHE;
     for (const k of [0, 1]) expect(Object.values(branches).reduce((x, b) => x + b[k]!, 0)).toBeCloseTo(total[k]!, 0);
   });
+});
+
+it("takaful : le bilan combiné s'équilibre, colonne par colonne", () => {
+  const f = { cotisations: 10_000_000, wakala: 0.28, sinistres: 5_600_000, provisions: 600_000, retakaful: 300_000, placements: 500_000, moudharaba: 0.2 };
+  const k = combine(f, { capital: 5_000_000, charges: 2_300_000, resteDu: 400_000 });
+  expect(k.totalFonds).toBeCloseTo(k.passifFonds, 6);
+  expect(k.totalEntreprise).toBeCloseTo(k.passifEntreprise, 6);
+  expect(k.surplus).toBeCloseTo(1_100_000, 6);
+  expect(k.resultat).toBeCloseTo(600_000, 6);
+  const x = fonds({ cotisations: 6e6, wakala: 0.25, sinistres: 3.5e6, provisions: 4e5, retakaful: 0, placements: 3e5, moudharaba: 0.2 });
+  expect(x.excedent).toBeCloseTo(840_000, 6);
+  expect(x.commission + x.partGestion - 1_300_000).toBeCloseTo(260_000, 6);
+  // totaux publiés (CMF, 31/12/2025) : fonds + entreprise = combiné, à un dinar d'arrondi près
+  for (const [a, b, t] of [[401_193_629, 86_014_479, 487_208_108], [177_159_790, 42_161_959, 219_321_749]]) expect(Math.abs(a! + b! - t!)).toBeLessThanOrEqual(1);
 });
 
 it("le PDF publié contient la couverture et les annexes", () => {

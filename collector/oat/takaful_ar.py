@@ -1,6 +1,6 @@
 """États financiers takaful publiés en arabe (Al Baraka / الأمانة تكافل) : conversion au modèle codé français.
 
-Les états arabes suivent le modèle des NCT 41 à 43 avec des codes arabes (« أصل 3 » pour AC3, « خصم 3 » pour PA3,
+Les états arabes suivent le modèle de la NCT 43 avec des codes arabes (« أصل 3 » pour AC3, « خصم 3 » pour PA3,
 « مال ذاتي 6 » pour CP6, « أرعو 1 » pour PRG1, « أعع 1 » pour CHF1…). Le texte se lit de droite à gauche : code à
 droite, montants à gauche, colonnes dans l'ordre inverse du modèle français. Chaque ligne codée est réécrite
 « AC3 … montants » avec les colonnes remises dans l'ordre français (fonds des adhérents, opérateur, combiné de N

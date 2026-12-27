@@ -69,7 +69,7 @@ export function metiers() {
           ["Je le dis dans l'heure", "Un paiement peut être rappelé. Une erreur signalée devient une procédure améliorée."]),
       ),
       section("fin", "Pour finir",
-        p("Souvenez-vous de Salma, au premier chapitre : une nuit de février, sa pharmacie brûle, et elle ne possède pas de quoi la reconstruire. Depuis, vous avez vu comment des inconnus réunissent cette somme, qui la calcule, qui la garde, qui la vérifie."),
+        p("Souvenez-vous d'Ameni, au premier chapitre : une nuit de février, sa pharmacie brûle, et elle ne possède pas de quoi la reconstruire. Depuis, vous avez vu comment des inconnus réunissent cette somme, qui la calcule, qui la garde, qui la vérifie."),
         p("Les formules changeront. Les lois aussi. L'idée, elle, tient en une phrase : **beaucoup de gens acceptent de perdre un peu, pour qu'aucun d'eux ne perde tout.** Votre métier sera de tenir cette promesse, un dossier après l'autre."),
         p("Bienvenue dans l'assurance."),
       ),

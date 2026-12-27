@@ -19,19 +19,19 @@ export function utilite(m: Marche) {
     chapeau: "Payer une petite somme certaine pour ne pas risquer une grande perte : l'idée tient en une ligne. Ses effets vont bien au-delà du chèque versé après un incendie.",
     objectifs: ["dire ce qu'est une assurance, avec les mots de la loi ;", "expliquer pourquoi on accepte de payer plus que la perte moyenne ;", "citer les assurances obligatoires en Tunisie ;", "montrer comment l'assurance aide le crédit, le commerce et l'épargne ;", "lire un taux de pénétration et une prime par habitant."],
     ouverture: {
-      titre: "La pharmacie de Salma",
+      titre: "La pharmacie d'Ameni",
       blocs: [
-        p(`Salma a ouvert sa pharmacie à Nabeul il y a trois ans. Le stock, les rayonnages, le matériel et la caisse valent ${dt(pharma.valeur)}. À la banque, elle a ${dt(pharma.epargne)} d'épargne. Une nuit de février, un court-circuit met le feu à la réserve. Au matin, il ne reste rien.`),
-        p(`Deux suites sont possibles. Sans contrat, Salma perd sa pharmacie, son épargne ne couvre qu'une petite partie des dégâts et elle doit encore rembourser son prêt. Avec un contrat à ${dt(pharma.prime)} par an, elle déclare le sinistre, reçoit de quoi racheter son stock et rouvre au printemps.`),
-        p("Entre ces deux histoires, il y a une signature et moins de trois dinars par jour. Ce chapitre explique ce que Salma a vraiment acheté, pourquoi le prix lui convient alors qu'elle n'aura sans doute jamais d'incendie, et ce que tout un pays y gagne."),
+        p(`Ameni a ouvert sa pharmacie à Nabeul il y a trois ans. Le stock, les rayonnages, le matériel et la caisse valent ${dt(pharma.valeur)}. À la banque, elle a ${dt(pharma.epargne)} d'épargne. Une nuit de février, un court-circuit met le feu à la réserve. Au matin, il ne reste rien.`),
+        p(`Deux suites sont possibles. Sans contrat, Ameni perd sa pharmacie, son épargne ne couvre qu'une petite partie des dégâts et elle doit encore rembourser son prêt. Avec un contrat à ${dt(pharma.prime)} par an, elle déclare le sinistre, reçoit de quoi racheter son stock et rouvre au printemps.`),
+        p("Entre ces deux histoires, il y a une signature et moins de trois dinars par jour. Ce chapitre explique ce qu'Ameni a vraiment acheté, pourquoi le prix lui convient alors qu'elle n'aura sans doute jamais d'incendie, et ce que tout un pays y gagne."),
       ],
       note: FICTIF,
     },
     sections: [
       section("definition", "Transférer un risque contre un prix",
         def("assurance", "Un contrat par lequel une personne paie une prime pour que l'assureur lui verse une prestation si un événement prévu au contrat se réalise."),
-        p("Trois mots portent cette définition. La **prime** est certaine : Salma la paie chaque année, feu ou pas. L'**événement** est incertain : personne ne sait s'il arrivera, ni quand. La **prestation** est une promesse : elle n'est due que si l'événement arrive et si le contrat le couvre."),
-        p("L'assurance ne supprime donc pas le risque. Elle n'éteint aucun feu et n'évite aucun accident. Elle change la personne qui en supporte les conséquences financières. Avant la signature, c'est Salma ; après, c'est la compagnie."),
+        p("Trois mots portent cette définition. La **prime** est certaine : Ameni la paie chaque année, feu ou pas. L'**événement** est incertain : personne ne sait s'il arrivera, ni quand. La **prestation** est une promesse : elle n'est due que si l'événement arrive et si le contrat le couvre."),
+        p("L'assurance ne supprime donc pas le risque. Elle n'éteint aucun feu et n'évite aucun accident. Elle change la personne qui en supporte les conséquences financières. Avant la signature, c'est Ameni ; après, c'est la compagnie."),
         loi("La définition légale", "Code des assurances, articles 1 et 4", "code-assurances", "L'article 1 définit le contrat d'assurance par cet échange : l'assureur fournit une prestation en argent à l'assuré ou au bénéficiaire quand le risque se réalise, en contrepartie d'une prime ou d'une cotisation. L'article 4 ajoute que toute personne qui a un intérêt légitime à la conservation d'une chose peut la faire assurer."),
         p("Cinq personnes peuvent apparaître dans un contrat, et la même personne joue souvent plusieurs rôles. Quand un père assure sa voiture, il est à la fois souscripteur et assuré. Quand une entreprise assure la santé de ses salariés, les rôles se séparent."),
         tableau("Qui est qui dans un contrat", ["Rôle", "Ce qu'il fait", "Dans une entreprise qui assure la santé de ses salariés"], [
@@ -43,18 +43,18 @@ export function utilite(m: Marche) {
         ], { largeurs: [22, 33, 45] }),
       ),
       section("choix", "Pourquoi payer plus que la perte moyenne ?",
-        p(`Faisons le calcul de Salma. Parmi mille commerces comme le sien, ${nb(feux)} brûlent chaque année en moyenne. Sa perte moyenne est donc bien plus faible que la valeur de sa pharmacie.`),
-        calcul("Le compte de Salma", `Une chance sur ${nb(1 / pharma.chance)} de tout perdre dans l'année, pour un bien de ${dt(pharma.valeur)}.`, [
+        p(`Faisons le calcul d'Ameni. Parmi mille commerces comme le sien, ${nb(feux)} brûlent chaque année en moyenne. Sa perte moyenne est donc bien plus faible que la valeur de sa pharmacie.`),
+        calcul("Le compte d'Ameni", `Une chance sur ${nb(1 / pharma.chance)} de tout perdre dans l'année, pour un bien de ${dt(pharma.valeur)}.`, [
           ["Perte moyenne par an", `${nb(pharma.valeur)} × ${pct(pharma.chance)}`, dt(attendu), true],
           ["Prime demandée", "tarif de la compagnie", dt(pharma.prime)],
           ["Écart", `${nb(pharma.prime)} − ${nb(attendu)}`, dt(pharma.prime - attendu)],
-        ], `Chaque année, Salma paie ${dt(pharma.prime - attendu)} de plus que sa perte moyenne. Cet écart paie le travail de la compagnie et sa marge de sécurité.`),
-        p(`Est-ce une mauvaise affaire ? Regardez ce qui lui reste au lendemain d'un incendie, puis au lendemain d'une année calme. La perte moyenne de ${dt(attendu)} n'arrivera jamais : dans la réalité, Salma perd ${dt(0)} ou ${dt(pharma.valeur)}. Or ${dt(pharma.valeur)}, elle ne les a pas.`),
-        barres("Le contrat coûte un peu chaque année et évite la ruine", { alt: "Épargne de Salma en fin d'année.", unite: "DT", items: [
+        ], `Chaque année, Ameni paie ${dt(pharma.prime - attendu)} de plus que sa perte moyenne. Cet écart paie le travail de la compagnie et sa marge de sécurité.`),
+        p(`Est-ce une mauvaise affaire ? Regardez ce qui lui reste au lendemain d'un incendie, puis au lendemain d'une année calme. La perte moyenne de ${dt(attendu)} n'arrivera jamais : dans la réalité, Ameni perd ${dt(0)} ou ${dt(pharma.valeur)}. Or ${dt(pharma.valeur)}, elle ne les a pas.`),
+        barres("Le contrat coûte un peu chaque année et évite la ruine", { alt: "Épargne d'Ameni en fin d'année.", unite: "DT", items: [
           { nom: "Année calme, sans contrat", v: pharma.epargne, c: "cout" }, { nom: "Année calme, avec contrat", v: pharma.epargne - pharma.prime, c: "prix" },
           { nom: "Incendie, sans contrat", v: pharma.epargne - pharma.valeur, c: "cout", fort: true }, { nom: "Incendie, avec contrat", v: pharma.epargne - pharma.prime, c: "prix", fort: true },
         ] }, { note: "Épargne en fin d'année, avec un départ à 20 000 DT. Exemple fictif : le contrat rembourse ici la totalité des biens." }),
-        p("Avec le contrat, les deux années se ressemblent. C'est exactement ce que Salma achète : un résultat connu d'avance. Les économistes parlent d'[[aversion-risque]]. La plupart des gens préfèrent une petite perte certaine à une petite chance de tout perdre, même si la première coûte un peu plus cher en moyenne."),
+        p("Avec le contrat, les deux années se ressemblent. C'est exactement ce qu'Ameni achète : un résultat connu d'avance. Les économistes parlent d'[[aversion-risque]]. La plupart des gens préfèrent une petite perte certaine à une petite chance de tout perdre, même si la première coûte un peu plus cher en moyenne."),
         h3("Ce qu'il faut assurer, et ce qu'il vaut mieux garder"),
         p("Ce raisonnement donne une règle simple. Un risque mérite un contrat quand il est rare et que sa conséquence dépasse ce que l'on peut payer soi-même. Un téléphone rayé, une vitre cassée ou un petit accrochage coûtent peu : on peut les garder à sa charge et économiser sur la prime."),
         tableau("Faut-il assurer ce risque ?", ["", "Perte supportable", "Perte insupportable"], [
@@ -95,7 +95,7 @@ export function utilite(m: Marche) {
           ["Incendie des entreprises", "Les exploitants d'une industrie, d'un commerce ou d'un hôtel", "Loi n° 80-88, article 29"],
           ["Transport à l'importation", "Les importateurs de marchandises", "Loi n° 80-88, article 30"],
         ], { largeurs: [27, 43, 30], note: "Liste non exhaustive : d'autres textes imposent une assurance à certaines professions ou activités." }),
-        p(`Salma n'avait donc pas le choix : une pharmacie est un commerce, et l'assurance incendie y est obligatoire. L'amende prévue par la loi n° 80-88 va de ${nb(100)} à ${dt(1000)}, et double en cas de récidive.`),
+        p(`Ameni n'avait donc pas le choix : une pharmacie est un commerce, et l'assurance incendie y est obligatoire. L'amende prévue par la loi n° 80-88 va de ${nb(100)} à ${dt(1000)}, et double en cas de récidive.`),
         loi("Et si je roule sans assurance ?", "Code des assurances, article 115", "code-assurances", "Le contrevenant risque une amende de 100 à 1 000 DT et un emprisonnement de seize jours à trois mois, ou l'une de ces deux peines. L'amende est doublée en cas de récidive. S'il blesse quelqu'un, le fonds de garantie des victimes peut indemniser le blessé, puis se retourner contre lui."),
         p(`Une obligation n'a de sens que si chacun peut trouver un assureur. Le code prévoit donc un recours en cas de refus : le bureau central de tarification pour l'automobile (chapitre ${numero("prime")}), et le ministre chargé des Finances pour l'incendie et le transport à l'importation.`),
       ),

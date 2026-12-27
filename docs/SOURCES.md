@@ -312,7 +312,7 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
   UIB Assurances 2025 en quarantaine, bilans seuls pour Zitouna Takaful, At-Takafulia, Tunis Re (colonnes des
   états techniques non standard) et GAT 2024, rien pour COTUNACE, Al Baraka, AMI 2023, BNA 2024 et UIB 2024 (scannés ou en arabe).
 - **États takaful (version 13 de l'extraction, décembre 2026)** : les états de surplus ou déficit des fonds des
-  adhérents (NCT 41 à 43) sont lus. Fonds général (codes PRG/CHG, assimilé au non-vie) et fonds familial (PRF/CHF,
+  adhérents (NCT 43) sont lus. Fonds général (codes PRG/CHG, assimilé au non-vie) et fonds familial (PRF/CHF,
   assimilé à la vie) : contributions acquises et émises, charge de sinistres (sinistres + variation des autres
   provisions techniques), bruts et nets. Les deux états doivent être lus, et le net de chaque ligne doit égaler
   brut + cessions ; sinon rien n'est retenu (cas réel : At-Takafulia 2023, cessions imprimées mais net = brut). Le
@@ -1533,3 +1533,9 @@ en fin de chapitre, avec la page.
   sans image extérieure. Personnages et enseignes sont imaginaires. Polices : Bricolage Grotesque et Source Serif 4 (licence OFL).
 - **Termes arabes** : ceux des textes officiels ; à défaut, termes d'usage, signalés par un point dans le lexique du PDF.
 - **Tarif automobile** : dernier barème publié par le CGA que nous ayons trouvé.
+- **Comptabilité takaful (chapitre 18)** : arrêté du ministre des finances du 27 mars 2018 (NCT 43 et NCT 44). Le texte
+  des deux normes n'a pas pu être lu : le lien de l'Ordre des experts-comptables (oect.org.tn) renvoie 404 et
+  legislation.tn refuse la lecture automatique (non contournée). La section s'appuie donc sur ce qui a été lu : le
+  règlement du CGA n° 1 de 2022, les états financiers 2025 de Zitouna Takaful et d'At-Takafulia publiés par le CMF, et
+  la note du cabinet CKT (cktaudit.com) pour la date d'application (exercices ouverts à compter du 1er janvier 2018).
+  Les écritures sont des exemples fictifs aux intitulés simplifiés ; aucun numéro de paragraphe n'est cité.

@@ -64,6 +64,7 @@ export function takaful(m: Marche) {
           ["Provision d'équilibrage", "1 100 000 × 30 %", dt(R.equilibrage)], ["Excédent distribuable", "1 100 000 − 330 000", dt(R.distribuable), true], ["Taux de distribution", "770 000 ÷ 10 000 000", pct(taux)], ["Pour Lotfi, qui cotise 900 DT", "900 × 7,7 %", dt(900 * taux), true],
         ], "Ici, la distribution est proportionnelle à la cotisation. D'autres méthodes excluent ceux qui ont eu un sinistre ; le comité charaïque donne son avis sur la règle."),
         p("La mise en réserve de 30 % cesse d'être obligatoire quand la provision atteint la moitié des cotisations de l'année : ici, 5 000 000 DT."),
+        loi("Distribuer, et dans quel délai", "Règlement du CGA n° 1 de 2022, articles 3 à 5", "reglement-2022-1", undefined, ["Le surplus se calcule **séparément** pour le takaful familial (vie et capitalisation) et le takaful général (tout le reste). Un fonds ne comble pas le déficit d'un autre.", "Après la mise en réserve, **50 % au moins** du reliquat reviennent aux adhérents, sauf accord préalable du CGA pour distribuer moins.", "La distribution a lieu **dans l'année** qui suit l'approbation des comptes."]),
         atelier("takaful", "Gérer un fonds pendant un an", "Cherchez le montant de sinistres qui fait disparaître l'excédent."),
       ),
       section("deficit", "Et si le fonds est vide ?",
@@ -88,6 +89,7 @@ export function takaful(m: Marche) {
           ["CGA", "Autorité publique", "Solvabilité, contrats, protection des adhérents"],
         ], { largeurs: [22, 38, 40] }),
         liste("Une compagnie ne peut pas exercer **à la fois** le takaful et l'assurance classique.", "Un agent ne peut pas présenter les deux.", "Le portefeuille ne peut être transféré qu'à une autre compagnie takaful.", "Le recours à un réassureur classique est une exception, soumise à l'accord du comité."),
+        p(`Ces deux caisses ont aussi leurs propres comptes. Le chapitre ${numero("comptabilite")} montre comment les écrire et comment lire le bilan d'une compagnie takaful.`),
         p("Du côté des placements, pas d'obligations à intérêt. Les fonds vont vers des [[sukuk]], des immeubles, des actions de sociétés admises et des dépôts dans des banques islamiques. Le choix est plus étroit, et le chapitre " + numero("placements") + " en donne les règles."),
       ),
       section("marche", "Le takaful en Tunisie",
@@ -114,6 +116,7 @@ export function takaful(m: Marche) {
     sources: [
       CODE("articles 201 à 217"),
       source("Plafonds des commissions", "arrêté de la ministre des finances du 15 mars 2022 (texte arabe)", "reglementation/arrete-2022-03-15"),
+      source("Répartition du surplus", "règlement du CGA n° 1 de 2022, 24 juin 2022", "reglementation/reglement-2022-1"),
       source("Parts de marché", "CGA, rapport annuel", "marche"),
     ],
   });
