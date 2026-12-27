@@ -824,5 +824,127 @@ export const CALCULS: Record<string, FicheCalcul> = {
       phrase: "Un capital assuré se **revalorise**, sinon la garantie s'éteint sans bruit.",
     };
   }),
+  inventaire: fiche({ meubles: 26_000, appareils: 20_000, linge: 14_000, capital: 45_000, vol: 12_000 }, [
+    { id: "meubles", nom: "Meubles et décoration", min: 1_000, max: 80_000, pas: 1_000, lire: argent },
+    { id: "appareils", nom: "Électroménager, écrans, téléphones", min: 0, max: 50_000, pas: 500, lire: argent },
+    { id: "linge", nom: "Vêtements, linge, objets de valeur", min: 0, max: 50_000, pas: 500, lire: argent },
+    { id: "capital", nom: "Capital écrit au contrat", min: 5_000, max: 180_000, pas: 1_000, lire: argent },
+    { id: "vol", nom: "Dommage subi", min: 500, max: 60_000, pas: 500, lire: argent },
+  ], ({ meubles, appareils, linge, capital, vol }) => {
+    const valeur = meubles + appareils + linge, perte = Math.min(vol, valeur), part = Math.min(1, capital / valeur), ind = perte * part;
+    return {
+      lignes: [
+        { nom: "Valeur réelle du contenu", calcul: "somme des trois groupes", montant: argent(valeur) },
+        { nom: "Part assurée", calcul: part < 1 ? `${nb(capital)} ÷ ${nb(valeur)}` : "capital suffisant", montant: pct(part, 0) },
+        { nom: "Indemnité, avant franchise", calcul: `${nb(perte)} × ${pct(part, 0)}`, montant: argent(ind), fort: true },
+        { nom: "Perte non remboursée", calcul: "dommage − indemnité", montant: argent(perte - ind) },
+      ],
+      phrase: part < 1 ? `Le capital est trop bas de **${argent(valeur - capital)}**. Si le contrat prévoit la règle proportionnelle, chaque sinistre sera réduit.` : "Le capital couvre tout le contenu. Refaites ce compte après chaque achat important.",
+    };
+  }),
+  accident: fiche({ revenu: 1_500, mois: 3, taux: 0.15, capital: 60_000, jour: 25 }, [
+    { id: "revenu", nom: "Revenu par mois", min: 500, max: 6_000, pas: 100, lire: argent },
+    { id: "mois", nom: "Mois d'arrêt", min: 1, max: 12, pas: 1, lire: (v) => nb(v) },
+    { id: "taux", nom: "Taux d'invalidité", min: 0, max: 1, pas: 0.05, lire: (v) => pct(v, 0) },
+    { id: "capital", nom: "Capital d'invalidité assuré", min: 0, max: 200_000, pas: 5_000, lire: argent },
+    { id: "jour", nom: "Indemnité par jour", min: 0, max: 100, pas: 5, lire: argent },
+  ], ({ revenu, mois, taux, capital, jour }) => {
+    const perte = revenu * mois, jours = mois * 30 - 7, ij = jours * jour, inv = capital * taux, total = ij + inv;
+    return {
+      lignes: [
+        { nom: "Revenu perdu pendant l'arrêt", calcul: `${nb(mois)} × ${nb(revenu)}`, montant: argent(perte) },
+        { nom: "Indemnités journalières", calcul: `${nb(jours)} jours × ${nb(jour)}`, montant: argent(ij) },
+        { nom: "Capital d'invalidité", calcul: `${nb(capital)} × ${pct(taux, 0)}`, montant: argent(inv) },
+        { nom: "Versé par le contrat", calcul: `${nb(Math.round(ij))} + ${nb(Math.round(inv))}`, montant: argent(total), fort: true },
+      ],
+      phrase: ij < perte ? `Pendant l'arrêt, il manque **${argent(perte - ij)}**, sans compter ce que verse la caisse. Le capital d'invalidité, lui, sert à la suite.` : "Les indemnités dépassent le revenu perdu : une indemnité plus basse coûterait moins cher.",
+      barres: { alt: "Revenu perdu et sommes versées.", unite: "DT", items: [{ nom: "Revenu perdu", v: perte, c: "cout" }, { nom: "Indemnités journalières", v: ij, c: "prix" }, { nom: "Capital d'invalidité", v: inv, c: "cie" }] },
+    };
+  }),
+  litige: fiche({ enjeu: 9_000, chance: 0.7, frais: 2_500, plafond: 3_000 }, [
+    { id: "enjeu", nom: "Somme en jeu", min: 500, max: 50_000, pas: 500, lire: argent },
+    { id: "chance", nom: "Chance de gagner", min: 0.1, max: 0.95, pas: 0.05, lire: (v) => pct(v, 0) },
+    { id: "frais", nom: "Frais du dossier", min: 200, max: 10_000, pas: 100, lire: argent },
+    { id: "plafond", nom: "Plafond de la garantie", min: 500, max: 10_000, pas: 500, lire: argent },
+  ], ({ enjeu, chance, frais, plafond }) => {
+    const gain = enjeu * chance, seul = gain - frais, prise = Math.min(frais * 0.9, plafond), avec = gain - (frais - prise);
+    return {
+      lignes: [
+        { nom: "Gain espéré", calcul: `${nb(enjeu)} × ${pct(chance, 0)}`, montant: argent(gain) },
+        { nom: "Résultat espéré sans garantie", calcul: `${nb(Math.round(gain))} − ${nb(frais)}`, montant: argent(seul), fort: seul < 0 },
+        { nom: "Frais payés par l'assureur", calcul: "90 % des frais, dans la limite du plafond", montant: argent(prise) },
+        { nom: "Résultat espéré avec garantie", calcul: `${nb(Math.round(gain))} − ${nb(Math.round(frais - prise))}`, montant: argent(avec), fort: seul >= 0 },
+      ],
+      phrase: seul < 0 ? (avec > 0 ? "Seul, on renoncerait. Avec la garantie, l'affaire peut être menée." : "Même avec la garantie, les frais dépassent le gain espéré : mieux vaut négocier.") : `L'affaire se défend dans les deux cas. En cas d'échec, vous perdriez **${argent(frais)}** sans garantie, et ${argent(frais - prise)} avec elle.`,
+    };
+  }),
+  voyage: fiche({ nuits: 12, nuit: 2_500, operation: 14_000, plafond: 30_000 }, [
+    { id: "nuits", nom: "Nuits à l'hôpital", min: 1, max: 40, pas: 1, lire: (v) => nb(v) },
+    { id: "nuit", nom: "Prix d'une nuit, en euros", min: 200, max: 6_000, pas: 100, lire: (v) => nb(v) },
+    { id: "operation", nom: "Opération, en euros", min: 0, max: 60_000, pas: 1_000, lire: (v) => nb(v) },
+    { id: "plafond", nom: "Plafond du contrat, en euros", min: 30_000, max: 200_000, pas: 10_000, lire: (v) => nb(v) },
+  ], ({ nuits, nuit, operation, plafond }) => {
+    const total = nuits * nuit + operation, reste = Math.max(0, total - plafond);
+    return {
+      lignes: [
+        { nom: "Facture", calcul: `${nb(nuits)} × ${nb(nuit)} + ${nb(operation)}`, montant: `${nb(total)} €` },
+        { nom: "Payé par le contrat", calcul: "dans la limite du plafond", montant: `${nb(total - reste)} €` },
+        { nom: "Reste à payer", calcul: reste ? `${nb(total)} − ${nb(plafond)}` : "sous le plafond", montant: `${nb(reste)} €`, fort: true },
+      ],
+      phrase: reste ? `Il manque **${nb(reste)} euros**. Demandez le prix d'un plafond plus haut avant de partir.` : "Le plafond suffit. Essayez avec vingt nuits, ou avec un prix de nuit plus élevé.",
+    };
+  }),
+  dependance: fiche({ heures: 4, prix: 8, vie: 600, pension: 850, epargne: 40_000 }, [
+    { id: "heures", nom: "Heures d'aide par jour", min: 0, max: 24, pas: 1, lire: (v) => nb(v) },
+    { id: "prix", nom: "Prix d'une heure", min: 3, max: 25, pas: 1, lire: argent },
+    { id: "vie", nom: "Autres dépenses du mois", min: 200, max: 3_000, pas: 50, lire: argent },
+    { id: "pension", nom: "Pension du mois", min: 0, max: 5_000, pas: 50, lire: argent },
+    { id: "epargne", nom: "Épargne disponible", min: 0, max: 300_000, pas: 5_000, lire: argent },
+  ], ({ heures, prix, vie, pension, epargne }) => {
+    const aide = heures * prix * 30, manque = aide + vie - pension, mois = manque > 0 ? epargne / manque : 0;
+    return {
+      lignes: [
+        { nom: "Aide à domicile", calcul: `${nb(heures)} × ${nb(prix)} × 30`, montant: argent(aide) },
+        { nom: manque > 0 ? "Manque chaque mois" : "Reste chaque mois", calcul: `${nb(aide)} + ${nb(vie)} − ${nb(pension)}`, montant: argent(Math.abs(manque)), fort: true },
+        { nom: "Durée de l'épargne", calcul: manque > 0 ? `${nb(epargne)} ÷ ${nb(manque)}` : "l'épargne n'est pas entamée", montant: manque > 0 ? `${nb(Math.floor(mois))} mois` : "illimitée" },
+      ],
+      phrase: manque <= 0 ? "La pension suffit. Augmentez les heures d'aide pour voir où l'équilibre se rompt." : `L'épargne tient environ **${nb(mois / 12, 1)} an${mois >= 24 ? "s" : ""}**, sans intérêts ni hausse des prix.`,
+    };
+  }),
+  besoin: fiche({ revenu: 1_000, ans: 12, dettes: 20_000, epargne: 15_000, caisse: 32_000 }, [
+    { id: "revenu", nom: "Revenu à remplacer par mois", min: 200, max: 6_000, pas: 100, lire: argent },
+    { id: "ans", nom: "Années à couvrir", min: 1, max: 25, pas: 1, lire: (v) => nb(v) },
+    { id: "dettes", nom: "Dettes non assurées", min: 0, max: 200_000, pas: 5_000, lire: argent },
+    { id: "epargne", nom: "Épargne", min: 0, max: 200_000, pas: 5_000, lire: argent },
+    { id: "caisse", nom: "Capital décès de la caisse", min: 0, max: 100_000, pas: 1_000, lire: argent },
+  ], ({ revenu, ans, dettes, epargne, caisse }) => {
+    const besoin = revenu * 12 * ans + dettes, acquis = epargne + caisse, capital = Math.max(0, besoin - acquis);
+    return {
+      lignes: [
+        { nom: "Revenu à remplacer", calcul: `${nb(revenu)} × 12 × ${nb(ans)}`, montant: argent(revenu * 12 * ans) },
+        { nom: "Besoins de la famille", calcul: `revenu + ${nb(dettes)} de dettes`, montant: argent(besoin) },
+        { nom: "Ressources déjà acquises", calcul: `${nb(epargne)} + ${nb(caisse)}`, montant: argent(acquis) },
+        { nom: "Capital à assurer", calcul: "besoins − ressources", montant: argent(capital), fort: true },
+      ],
+      phrase: capital ? `Dans cinq ans, le besoin aura baissé : il restera moins d'années à couvrir. Ce calcul se refait donc régulièrement.` : "Les ressources suffisent : une assurance décès n'est pas prioritaire ici.",
+      barres: { alt: "Besoins, ressources et capital à assurer.", unite: "DT", items: [{ nom: "Besoins", v: besoin, c: "cout" }, { nom: "Ressources", v: acquis, c: "cie" }, { nom: "À assurer", v: capital, c: "prix" }] },
+    };
+  }),
+  deuxpays: fiche({ ici: 6, ailleurs: 8, salaire: 1_000 }, [
+    { id: "ici", nom: "Années cotisées en Tunisie", min: 1, max: 30, pas: 1, lire: (v) => nb(v) },
+    { id: "ailleurs", nom: "Années cotisées à l'étranger", min: 0, max: 35, pas: 1, lire: (v) => nb(v) },
+    { id: "salaire", nom: "Salaire moyen en Tunisie", min: 500, max: 3_000, pas: 50, lire: argent },
+  ], ({ ici, ailleurs, salaire }) => {
+    const total = (ici + ailleurs) * 12, ouvert = total >= 120, taux = ouvert ? Math.min(80, 40 + Math.floor((total - 120) / 3) * 0.5) : 0, theorique = (salaire * taux) / 100;
+    return {
+      lignes: [
+        { nom: "Mois cotisés en tout", calcul: `(${nb(ici)} + ${nb(ailleurs)}) × 12`, montant: nb(total) },
+        { nom: "Taux théorique", calcul: ouvert ? "40 % à 120 mois, + 0,5 par trimestre" : "moins de 120 mois", montant: `${nb(taux, 1)} %` },
+        { nom: "Pension théorique", calcul: `${nb(salaire)} × ${nb(taux, 1)} %`, montant: argent(theorique) },
+        { nom: "Part tunisienne", calcul: `× ${nb(ici)} ÷ ${nb(ici + ailleurs)}`, montant: argent((theorique * ici) / (ici + ailleurs)), fort: true },
+      ],
+      phrase: ouvert ? `La carrière totale ouvre le droit${ici < 10 ? ", alors que les années tunisiennes seules ne donneraient pas une pension complète" : ""}. L'autre pays calcule sa propre part. Modèle simplifié.` : "Même additionnées, les périodes ne donnent pas une pension complète. D'autres règles existent sous 120 mois : demandez à la CNSS.",
+    };
+  }),
   //SUITE
 };

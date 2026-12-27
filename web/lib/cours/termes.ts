@@ -214,6 +214,19 @@ export const TERMES = {
   "rc-produits": { fr: "responsabilité civile produits", ar: "المسؤولية المدنية عن المنتجات", en: "product liability" },
   "pret-grosse-aventure": { fr: "prêt à la grosse aventure", ar: "قرض المخاطرة البحرية", en: "bottomry loan", usage: true },
   "cession-legale": { fr: "cession légale", ar: "الإسناد القانوني", en: "compulsory cession" },
+  "valeur-neuf": { fr: "valeur à neuf", ar: "القيمة بالجديد", en: "replacement cost", usage: true },
+  "rc-chef-famille": { fr: "responsabilité civile familiale", ar: "المسؤولية المدنية لرب الأسرة", en: "personal liability", usage: true },
+  assistance: { fr: "assistance", ar: "المساعدة", en: "assistance" },
+  rapatriement: { fr: "rapatriement", ar: "الإعادة إلى الوطن", en: "repatriation", usage: true },
+  "carte-internationale": { fr: "carte internationale d'assurance", ar: "بطاقة التأمين الدولية", en: "international motor insurance card" },
+  "assurance-frontiere": { fr: "assurance frontière", ar: "التأمين الحدودي", en: "border insurance" },
+  "individuelle-accident": { fr: "individuelle accident", ar: "التأمين الفردي ضد الحوادث", en: "personal accident insurance", usage: true },
+  "protection-juridique": { fr: "protection juridique", ar: "الحماية القانونية", en: "legal expenses insurance" },
+  "defense-recours": { fr: "défense et recours", ar: "الدفاع والرجوع", en: "defence and recourse", usage: true },
+  "seuil-intervention": { fr: "seuil d'intervention", ar: "عتبة التدخل", en: "claim threshold", usage: true },
+  dependance: { fr: "dépendance", ar: "فقدان الاستقلالية", en: "long-term care needs", usage: true },
+  "tierce-personne": { fr: "assistance d'une tierce personne", ar: "الاستعانة بشخص آخر", en: "third-party care" },
+  "rente-education": { fr: "rente d'éducation", ar: "إيراد التعليم", en: "education annuity", usage: true },
 } as const satisfies Record<string, TermeCours>;
 
 export type IdTerme = keyof typeof TERMES;
