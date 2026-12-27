@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { BookOpen, ChevronRight, FileText, RotateCcw, Search } from "lucide-react";
 import { sourceLabel } from "./source-note";
+import { getRegChanges } from "@/lib/reg-changes";
 import { Badge } from "./ui/badge";
 import { Select } from "./ui/select";
 import { fmtDate, type Locale } from "@/lib/format";
@@ -133,6 +134,9 @@ export function RegulationList({ locale, data }: { locale: Locale; data: Regleme
                         <span className="mt-0.5 block font-medium leading-snug text-pretty" lang={docTitleLang(doc, locale)}>{docTitle(doc, locale)}</span>
                         <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-2">
                           <LangChips doc={doc} locale={locale} />
+                          {doc.modifie_depuis && (
+                            <Badge className="border-warning/60 bg-warning/20 text-ink" data-testid="reg-changed">{getRegChanges(locale).badge[doc.modifie_depuis.statut]}</Badge>
+                          )}
                           <span>{themeLabel(doc.theme)}</span>
                           <span>· {srcs.map((s) => sourceLabel(s, locale)).join(", ")}</span>
                           {y && <span>· {t(r.versionOf, { y })}</span>}

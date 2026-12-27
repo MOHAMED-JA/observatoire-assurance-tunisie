@@ -5,7 +5,9 @@ import { sectionMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, FileText, GitCompareArrows, Pin } from "lucide-react";
+import { Moved } from "@/components/moved";
 import { PageTitle } from "@/components/page-title";
+import { RegOutdated } from "@/components/reg-outdated";
 import { sourceLabel } from "@/components/source-note";
 import { TextReader } from "@/components/text-reader";
 import { Badge } from "@/components/ui/badge";
@@ -42,19 +44,23 @@ function machineTranslations(doc: RegDocument): Partial<Record<"fr" | "ar", Mach
 }
 
 export function generateStaticParams() {
-  const docs = getReglementation().documents ?? [];
+  const { documents, anciennes_adresses } = getReglementation();
+  const slugs = [...(documents ?? []).map((doc) => doc.slug), ...Object.keys(anciennes_adresses ?? {})];
   // un export statique exige au moins un paramètre
-  return docs.length ? docs.map((doc) => ({ slug: doc.slug })) : [{ slug: "aucun" }];
+  return slugs.length ? slugs.map((slug) => ({ slug })) : [{ slug: "aucun" }];
 }
 
 function findDoc(slug: string): RegDocument | undefined {
   return getReglementation().documents?.find((doc) => doc.slug === slug);
 }
+/** Page actuelle d'un texte dont l'adresse a changé (référence mieux lue, copies réunies). */
+const movedTo = (slug: string): string | undefined => getReglementation().anciennes_adresses?.[slug];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const doc = findDoc(slug);
+  const to = movedTo(slug), doc = findDoc(to ?? slug);
   if (!doc) return {};
+  if (to) return { title: docTitle(doc, locale), robots: { index: false, follow: true } };
   const title = docTitle(doc, locale);
   return sectionMeta(locale, "regulation", title, `${title}. ${getDict(locale).regulation.shareDescription}`, `${slug}/`);
 }
@@ -128,6 +134,8 @@ function summaryOf(doc: RegDocument, locale: Locale) {
 
 export default async function RegulationDocPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
   const { locale, slug } = await params;
+  const to = movedTo(slug);
+  if (to) return <Moved locale={locale} to={`${PATHS.regulation}${to}/`} depth={2} />;
   const doc = findDoc(slug);
   if (!doc) notFound();
   const d = getDict(locale);
@@ -169,7 +177,7 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
                 </a>
               </p>
               {v.ocr && <p className="text-ink-2">{r.ocrNote}</p>}
-              {v.relu_le && <p className="text-ink-2" data-testid="reg-relu">{t(r.reluNote, { date: fmtDate(v.relu_le, locale) ?? "" })}</p>}
+              {v.relu_le && <p className="text-ink-2" data-testid="reg-relu">{t(v.relu_integral ? r.reluIntegral : r.reluNote, { date: fmtDate(v.relu_le, locale) ?? "" })}</p>}
               {!v.fichier && v.motif && <p className="text-ink-2">{r.notText[v.motif] ?? r.notText.erreur}</p>}
               <p className="text-xs text-ink-2">{t(r.collectedOn, { date: fmtDate(v.date_collecte, locale) ?? "" })}</p>
             </Card>
@@ -177,6 +185,7 @@ export default async function RegulationDocPage({ params }: { params: Promise<{ 
         })}
       </div>
 
+      <RegOutdated doc={doc} locale={locale} blocksOf={blocksOf} />
       <KeyProvisions doc={doc} locale={locale} />
       {doc.slug === CODE_SLUG && (
         <p className="mb-6 text-sm">

@@ -21,7 +21,7 @@ export interface Provision {
 }
 
 /** Loi de finances 2025, article 18 : le fonds de garantie devient un compte du Trésor. */
-export const LF2025 = { slug: "loi-2024-48-art3", num: "18", extrait: "تلغى أحكام الفصول 172 ومن 174 إلى 176 من مجلة التأمين" };
+export const LF2025 = { slug: "loi-2024-48-art1", num: "18", extrait: "تلغى أحكام الفصول 172 ومن 174 إلى 176 من مجلة التأمين" };
 
 export const PROVISIONS: Provision[] = [
   {

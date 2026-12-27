@@ -917,13 +917,39 @@ test("lois de finances : articles qui touchent l'assurance et comparaison articl
   expect(errors).toEqual([]);
 });
 
-test("réglementation : tableaux relus à l'œil (tarif auto, bonus-malus)", async ({ page }) => {
+test("réglementation : textes relus sur l'image du PDF (tarif auto, bonus-malus), ancienne adresse gardée", async ({ page }) => {
   await page.goto("/fr/reglementation/circulaire-2017-1/?langue=fr");
-  await expect(page.getByTestId("reg-relu")).toContainText("26/12/2026");
+  await expect(page.getByTestId("reg-relu").first()).toContainText("Passages relus sur l'image du PDF officiel");
   await expect(page.getByText("5 à 6 chevaux : 140").first()).toBeVisible();
-  await page.goto("/ar/reglementation/loi-1992-24-art1-texte2/");
+  // l'adresse publiée avant que la référence du texte soit bien lue mène au même texte, avec les choix du lien
+  await page.goto("/ar/reglementation/loi-1992-24-art1-texte2/?langue=ar");
+  await expect(page).toHaveURL(/\/ar\/reglementation\/decision-2019-05-08\/\?langue=ar$/);
   await expect(page.getByTestId("reg-relu")).toBeVisible();
   await expect(page.getByText("القسم 8: 200 %").first()).toBeVisible();
+});
+
+test("réglementation : un texte modifié ou abrogé depuis l'annonce et mène à la version à jour", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/reglementation/arrete-2001-02-27-art1/");
+  const note = page.getByTestId("reg-outdated");
+  await expect(note).toContainText("Ce texte a changé depuis");
+  await expect(note.getByTestId("reg-changes").locator("li")).toHaveCount(8);
+  await expect(note).toContainText("Article 8 bis : ajouté par l'arrêté du 5 janvier 2009");
+  await axe(page);
+  await note.getByRole("link", { name: "Lire la version à jour : Article 31", exact: true }).click();
+  await expect(page).toHaveURL(/\/fr\/reglementation\/code-assurances\/\?langue=fr#/);
+  await expect(page.locator(`[id="${decodeURIComponent(new URL(page.url()).hash.slice(1))}"]`)).toContainText("Point 5 modifié par art 1er de l’arrêté du 1er mars 2016");
+  // texte abrogé, en arabe : la page le dit et mène au texte qui l'a remplacé
+  await page.goto("/ar/reglementation/circulaire-2007-2/");
+  await expect(note).toHaveAttribute("data-statut", "abroge");
+  await axe(page);
+  await note.getByRole("link").click();
+  await expect(page).toHaveURL(/\/ar\/reglementation\/decision-2019-05-08\/\?langue=ar#art-15$/);
+  await expect(page.locator("#art-15")).toBeInViewport();
+  // la liste le signale aussi
+  await page.goto("/fr/reglementation/?q=2007&type=circulaire");
+  await expect(page.getByTestId("reg-changed").first()).toHaveText("Abrogé");
+  expect(errors).toEqual([]);
 });
 
 test("réglementation : l'essentiel du code des assurances", async ({ page }) => {

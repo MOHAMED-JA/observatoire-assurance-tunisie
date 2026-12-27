@@ -282,8 +282,8 @@ export interface RegVersion {
   motif: string | null; pages: number | null; nb_articles: number; nb_caracteres: number;
   /** texte reconnu par OCR (document numérisé) : erreurs de reconnaissance possibles */
   ocr?: boolean;
-  /** date de relecture à l'œil des tableaux de chiffres (data/reference/relectures.json) */
-  relu_le?: string;
+  /** date de relecture sur l'image du PDF : de quelques passages, ou du texte entier si `relu_integral` (data/reference/relectures.json) */
+  relu_le?: string; relu_integral?: boolean;
   /** base : « source » (mise à jour annoncée), « modificatifs » (dernier texte modificatif cité), « texte » (année du texte) */
   version: { annee: number | null; date: string | null; base: string | null };
   modificatifs: RegAmendment[]; date_collecte: string;
@@ -299,6 +299,18 @@ export interface RegDocument {
   dispositions?: RegDisposition[];
   /** Comparaisons article par article avec une version plus ancienne du même texte */
   comparaisons?: import("./versions").RegComparison[];
+  /** Changements faits au texte depuis la copie que publie la source (data/reference/textes_modifies.json) */
+  modifie_depuis?: { statut: "modifie" | "abroge"; changements: RegChange[] };
+}
+export interface RegChange {
+  /** article touché (null : tout le texte) ; pour une abrogation, article du texte qui abroge */
+  article: string | null; nature: "remplace" | "modifie" | "complete" | "ajoute" | "abroge";
+  acte: { type: string; numero?: string; date?: string };
+  /** copies auxquelles le changement manque */
+  langues: ("fr" | "ar")[];
+  precision?: Record<"fr" | "ar" | "en", string>; du?: Record<"fr" | "ar" | "en", string>;
+  /** page du texte à jour et, par langue, position du passage dans ce texte */
+  dans: string; blocs: Partial<Record<"fr" | "ar", number>>;
 }
 export interface RegDisposition {
   langue: "fr" | "ar"; num: string; bloc: number | null; etiquette: Record<"fr" | "ar", string>;
@@ -308,6 +320,8 @@ export interface Reglementation {
   date_export: string;
   themes: Record<string, { fr: string; ar: string }>;
   documents: RegDocument[];
+  /** pages publiées autrefois -> page du même texte aujourd'hui */
+  anciennes_adresses?: Record<string, string>;
   codes_manquants: { code: string; fr: string; ar: string }[];
   nb_doublons: number;
 }
