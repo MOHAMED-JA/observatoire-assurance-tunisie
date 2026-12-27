@@ -2125,23 +2125,23 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/LLOYD_TUNISIEN_EFD311208.pdf",
    "sha256": "0a5e9ca7f57b53d0c21d80b44921568f4ba54c69f2b74eb7e6322c2c90c9f44f",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261226210956/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/LLOYD_TUNISIEN_EFD311208.pdf",
+   "archive_le": "2026-12-26T21:09:56Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/SOCIETE_ASSURANCES_BIAT_EFD311207.pdf",
    "sha256": "bdb1f2ad9a8401aec3bb03e107997d947cc57df9fe3077cf878c96d335e1e8b8",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20260907001430/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/SOCIETE_ASSURANCES_BIAT_EFD311207.pdf",
+   "archive_le": "2026-09-07T00:14:30Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD311207.pdf",
    "sha256": "04d72daa41ed99e8191f31894f66de973ada01906d2c697d2d2f2333edb40d0e",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261226211056/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD311207.pdf",
+   "archive_le": "2026-12-26T21:10:56Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/Assurances_Maghrebia_EFD311207.pdf",
@@ -3196,65 +3196,65 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300608.pdf",
    "sha256": "188607c6039a416e2120ca368318b1a422f904a9374d831e280640efefe9416e",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261226211133/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300608.pdf",
+   "archive_le": "2026-12-26T21:11:33Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300607.pdf",
    "sha256": "4381f9f969068b5d789b7c214ea7d92d7711b477576e3a38f0c51fbe13563eb5",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261226211252/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI300607.pdf",
+   "archive_le": "2026-12-26T21:12:52Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_EFI3006_2006.pdf",
    "sha256": "2a4b86eb57811a3ec29946c85d88caf19183cc573906676ff70503c58e6d2b0c",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240812163340/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/star_EFI3006_2006.pdf",
+   "archive_le": "2024-08-12T16:33:40Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI3006_2005.pdf",
    "sha256": "051d0fd5a685e01931ebdcf7efa68a540904688dc539e49d6805bf1298e2768b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250523021119/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI3006_2005.pdf",
+   "archive_le": "2025-05-23T02:11:19Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI3006_2004.pdf",
    "sha256": "705a5b3a24c63a3514a9162e43276a87405d909107a1a29fdfc1aa81f79294d8",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250524005526/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI3006_2004.pdf",
+   "archive_le": "2025-05-24T00:55:26Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI3006_2003.pdf",
    "sha256": "455b4e21284b24fd2737ed85167df9ecb345ccf407c4f85d9b34fc7738d37cdf",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260209184913/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFI3006_2003.pdf",
+   "archive_le": "2026-02-09T18:49:13Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_efi30062026.pdf",
    "sha256": "f6eb252ce427109e2ad3df5fc11a15b88f967e3477aa8543bb2a72e2ca9e45f1",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261227115239/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/tunis_re_efi30062026.pdf",
+   "archive_le": "2026-12-27T11:52:39Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efi300625.pdf",
    "sha256": "e9861fe55bae06f89649aea278ab8846569bba86c6abb3d29c1808e7c8cc1d93",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261226211752/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efi300625.pdf",
+   "archive_le": "2026-12-26T21:17:52Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efi300624.pdf",
    "sha256": "ccc9f18091e755244823ee6d379f2d5c91f48e66e1dd4cff60793257086e1cf5",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250804185408/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efi300624.pdf",
+   "archive_le": "2025-08-04T18:54:08Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efi300623.pdf",
@@ -7927,9 +7927,9 @@
   }
  ],
  "resume": {
-  "archive": 217,
-  "existant": 207,
-  "echec": 32,
-  "en_attente": 676
+  "archive": 219,
+  "existant": 217,
+  "echec": 29,
+  "en_attente": 667
  }
 }
