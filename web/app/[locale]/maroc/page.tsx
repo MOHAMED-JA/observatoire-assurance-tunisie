@@ -149,6 +149,7 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                 const x = fx.vers(k, n, dv);
                 return <span key={dv} className="mt-0.5 block text-sm" data-devise={dv} data-value={x}><span className="tabular font-medium">{pct(x, 1)}</span><span className="ms-1 text-xs text-ink-2">{dv === "usd" ? "$" : "€"}</span></span>;
               })}
+              {devises && v?.organisme === "FMI" && <span className="mt-0.5 block text-[0.7rem] text-ink-2">({t.fmi})</span>}
             </li>
           );
         })}
@@ -175,8 +176,8 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
         {dk && [dk.pen, dk.personnes, dk.takaful].some((x) => x && x.annee !== y) && <> {t.kpiDzOld}</>}</p>
       <p className="mt-1 text-xs text-ink-2" data-testid="maroc-kpi-pib-notes">{t.kpiPibNote}{pib.tn?.provisoire && pib.ma?.provisoire && <> {fill(t.kpiPibProv, { y })}</>} {t.kpiPibSources}{" "}
         {pays.filter((p) => p.v).map(({ k, nom, v }, i) => (
-          <span key={k}>{i > 0 && ", "}<a className="underline" href={v!.url} target="_blank" rel="noopener noreferrer">{nom} ({{ tn: "INS", ma: "HCP", dz: "ONS" }[k]}, {v!.annee}{v!.page ? `, p. ${v!.page}` : ""})</a></span>
-        ))}.</p>
+          <span key={k}>{i > 0 && ", "}<a className="underline" href={v!.url} target="_blank" rel="noopener noreferrer">{nom} ({{ tn: "INS", ma: "HCP", dz: v!.organisme === "FMI" ? t.fmi : "ONS" }[k]}, {v!.annee}{v!.page ? `, p. ${v!.page}` : ""})</a></span>
+        ))}.{pib.dz?.organisme === "FMI" && <> {fill(t.kpiFmi, { y: pib.dz.annee })}</>}</p>
       {fx && <p className="mt-1 text-xs text-ink-2" data-testid="maroc-kpi-fx">{fill(t.kpiFx, { date: fmtDate(fx.date, locale) ?? fx.date, usd: pct(fx.usd, 4), eur: pct(fx.eur, 4), mad: pct(fx.mad * 10, 4), dzd: pct(fx.dzd * 10, 4) })}{" "}
         <a className="underline" href={fx.url} target="_blank" rel="noopener noreferrer">{t.kpiFxSource}</a>.</p>}
 
@@ -435,14 +436,14 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
                 <Chart kind="line" locale={locale} categories={dz.penetration.years.map(String)} unit="%" digits={2} ariaLabel={t.dz.penTitle}
                   series={[{ name: t.tn, data: dz.penetration.tn, slot: 0 }, { name: t.ma, data: dz.penetration.ma, slot: 1 }, { name: t.dz.name, data: dz.penetration.dz, slot: 2 }]} />
                 <Cmp locale={locale} id="dz-penetration" level="close" why={t.cmp.dzPen} />
-                <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.penNote}</p>
+                <p className="mt-2 text-xs text-ink-2"><Badge variant="calc">{d.calculated}</Badge>{" "}{t.dz.penNote}{pib.dz?.organisme === "FMI" && <> {fill(t.kpiFmi, { y: pib.dz.annee })}</>}</p>
                 <ChartTable summary={d.showTable} caption={t.dz.penTitle} exportLabel={d.exportLabel} filename="tunisie-maroc-algerie-penetration"
                   columns={[{ label: d.year }, { label: `${t.tn} (%)`, numeric: true }, { label: `${t.ma} (%)`, numeric: true }, { label: `${t.dz.name} (%)`, numeric: true }]}
                   rows={dz.penetration.years.map((yr, i) => [{ raw: yr, text: String(yr) }, ...[dz.penetration.tn, dz.penetration.ma, dz.penetration.dz].map((s) => ({ raw: s[i] ?? null, text: pct(s[i], 2) }))])} />
                 <Sources locale={locale} sector={sector} maroc={maroc} code="penetration" />
                 <SourceNote locale={locale} sourceId="cna_algerie" url={pageUrl(dz.rows.at(-1)!.url, dz.rows.at(-1)!.page)} page={dz.rows.at(-1)!.page} />
                 {[...new Map(dz.rows.filter((r) => r.pibSource).map((r) => [r.pibSource!.url, r.pibSource!])).values()].map((src) => (
-                  <SourceNote key={src.url} locale={locale} sourceId="ons_algerie" url={pageUrl(src.url, src.page)} page={src.page} />
+                  <SourceNote key={src.url} locale={locale} sourceId={src.organisme === "FMI" ? "fmi_algerie" : "ons_algerie"} url={src.page === null ? src.url : pageUrl(src.url, src.page)} page={src.page ?? undefined} />
                 ))}
               </Card>
             )}

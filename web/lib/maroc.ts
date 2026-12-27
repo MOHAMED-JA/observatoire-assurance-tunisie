@@ -27,8 +27,8 @@ export interface Maroc {
 export interface AlgerieAnnee {
   annee: number; dommages: number; personnes: number; takaful?: number; marche_direct: number; acceptations: number;
   re_takaful?: number; total: number; note: number; url: string; page: number; revise: boolean;
-  /** PIB nominal de l'ONS (millions de DA) et pénétration calculée = total / PIB, en % */
-  pib_md?: number; pib_source?: { edition: string; url: string; page: number }; penetration?: number;
+  /** PIB nominal de l'ONS, à défaut du FMI (`organisme`), (millions de DA) et pénétration calculée = total / PIB, en % */
+  pib_md?: number; pib_source?: { edition: string; url: string; page: number | null; organisme?: "FMI" }; penetration?: number;
   /** tableau relu par OCR (note 2013, couche texte brouillée) */
   ocr?: boolean;
   /** production des assurances de dommages par branche (même note que le tableau 1), en DA */
@@ -307,8 +307,8 @@ export function dzKpi(m: Maroc, y: number, from?: number, to?: number) {
 }
 
 /** PIB nominal et primes de l'exercice du taux de pénétration, en milliards de la monnaie de chaque pays (jamais
- *  convertis). Tunisie : INS et FTUSA ; Maroc : HCP et ACAPS ; Algérie : ONS et CNA, dernier exercice dont le PIB est publié. */
-export interface PibCell { annee: number; pibMds: number; primesMds: number | null; provisoire: boolean; url: string; page: number | null }
+ *  convertis). Tunisie : INS et FTUSA ; Maroc : HCP et ACAPS ; Algérie : ONS (à défaut FMI) et CNA, dernier exercice dont le PIB est publié. */
+export interface PibCell { annee: number; pibMds: number; primesMds: number | null; provisoire: boolean; url: string; page: number | null; organisme?: "FMI" }
 export function pibKpi(sector: Sector | undefined, m: Maroc, y: number): Record<"tn" | "ma" | "dz", PibCell | null> {
   const tn = sector?.penetration_ins?.find((r) => r.annee === y);
   const ma = m.pib?.annees.find((r) => r.annee === y);
@@ -318,7 +318,7 @@ export function pibKpi(sector: Sector | undefined, m: Maroc, y: number): Record<
   return {
     tn: tn ? { annee: y, pibMds: Number(tn.pib_md) / 1000, primesMds: Number(tn.primes_md) / 1000, provisoire: tn.pib_statut !== "definitif", url: tn.pib_url, page: tn.pib_page } : null,
     ma: ma ? { annee: y, pibMds: ma.valeur_mdh / 1000, primesMds: primesMa === undefined ? null : primesMa / 1000, provisoire: ma.statut !== "definitif", url: ma.url, page: ma.page } : null,
-    dz: dz ? { annee: dz.annee, pibMds: dz.pib_md! / 1000, primesMds: dz.total / 1e9, provisoire: false, url: dz.pib_source!.url, page: dz.pib_source!.page } : null,
+    dz: dz ? { annee: dz.annee, pibMds: dz.pib_md! / 1000, primesMds: dz.total / 1e9, provisoire: false, url: dz.pib_source!.url, page: dz.pib_source!.page, ...(dz.pib_source!.organisme ? { organisme: dz.pib_source!.organisme } : {}) } : null,
   };
 }
 

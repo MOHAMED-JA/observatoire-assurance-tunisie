@@ -1486,7 +1486,14 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   « Les comptes économiques, base 2001 » (tableau « Évolution du PIB (en valeurs courantes) suivant les deux bases de
   2001 à 2022 », ligne « PIB base 2001 », en milliards de DA, page 12) et « Les comptes économiques de 2021 à 2024 »
   (tableau « Produit Intérieur Brut et ses emplois », en millions de DA, page 18). La publication la plus récente
-  l'emporte (2021 et 2022 révisés). 2025 : pas encore publié.
+  l'emporte (2021 et 2022 révisés). 2025 : pas encore publié (vérifié le 27/12/2026 ; seuls les deux premiers trimestres
+  le sont).
+- **Complément du FMI pour 2025** (27/12/2026) : 37 389 milliards de DA, communiqué n° 26/290 du 21/09/2026
+  (https://www.imf.org/en/news/articles/2026/09/21/pr26290-algeria-imf-concludes-2026-aiv-consultation). Le site du FMI
+  refuse la lecture automatique (403) : aucune collecte, valeur saisie dans `data/reference/pib_fmi.json` d'après les
+  extraits du moteur de recherche. Recoupement : la même ligne donne 33 679 (2023) et 36 104 (2024), soit les PIB de l'ONS
+  arrondis. Le chiffre est affiché avec la mention « FMI », cède la place à l'ONS dès sa parution et disparaît si l'ONS révise
+  2023 ou 2024.
 - **Accès** : le site de l'ONS n'envoie pas son certificat intermédiaire. Le certificat public « Sectigo Public Server
   Authentication CA DV R36 » (téléchargé sur crt.sectigo.com, adresse indiquée dans le certificat du site) est fourni
   au client (`collector/oat/certs/`) ; la chaîne reste vérifiée jusqu'à la racine du système, jamais désactivée.

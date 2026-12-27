@@ -251,7 +251,7 @@ export function buildScenario(input: VideoInput, now: Date, siteUrl: string): Vi
     const autres = mg.pays.filter((p) => p.nom !== "Tunisie" && p.serie.length).map((p) => ({ nom: p.nom, ...p.serie.at(-1)! }));
     const le = (n: string) => (/^[AEIOUÉ]/.test(n) ? `en ${n}` : `au ${n}`);
     add("maghreb", "Tunisie, Maroc, Algérie", `L'assurance pèse ${spoken(input.penetration.valeur, 2)} pour cent du PIB tunisien, contre ${list(autres.map((p) => `${spoken(p.valeur, 2)} pour cent ${le(p.nom)}${p.annee === input.penetration!.annee ? "" : `, chiffre ${p.annee}`}`))}.`,
-      { type: "lignes", sur: "Maghreb", titre: "Primes d'assurance en % du PIB", unite: "%", annees, source: "FTUSA, ACAPS, CNA et ONS",
+      { type: "lignes", sur: "Maghreb", titre: "Primes d'assurance en % du PIB", unite: "%", annees, source: "FTUSA, ACAPS, CNA, ONS et FMI",
         pays: mg.pays.map((p) => ({ nom: p.nom, valeurs: annees.map((y) => p.serie.find((x) => x.annee === y)?.valeur ?? null) })) });
     sources.set("Comparaison avec le Maroc et l'Algérie", mg.url);
   }

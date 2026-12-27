@@ -32,6 +32,7 @@ export const SOURCE_LABELS: Record<string, Record<SiteLocale, string>> = {
   ftusa_rapport: { fr: "FTUSA", ar: "الجامعة التونسية لشركات التأمين", en: "FTUSA" },
   ftusa_secteur: { fr: "FTUSA, rapport annuel", ar: "الجامعة التونسية لشركات التأمين، التقرير السنوي", en: "FTUSA, annual report" },
   acaps_maroc: { fr: "ACAPS (Maroc)", ar: "هيئة مراقبة التأمينات والاحتياط الاجتماعي (المغرب)", en: "ACAPS (Morocco)" },
+  fmi_algerie: { fr: "FMI, PIB de l'Algérie (communiqué de septembre 2026)", ar: "صندوق النقد الدولي، الناتج المحلي للجزائر (بيان سبتمبر 2026)", en: "IMF, GDP of Algeria (September 2026 press release)" },
   ons_algerie: { fr: "ONS (Algérie), comptes économiques", ar: "الديوان الوطني للإحصائيات (الجزائر)، الحسابات الاقتصادية", en: "ONS (Algeria), economic accounts" },
   cna_algerie: { fr: "CNA (Algérie), note de conjoncture", ar: "المجلس الوطني للتأمينات (الجزائر)، مذكرة الظرف", en: "CNA (Algeria), market note" },
   cna_chiffres: { fr: "CNA (Algérie), « L'assurance algérienne en chiffres »", ar: "المجلس الوطني للتأمينات (الجزائر)، «التأمين الجزائري بالأرقام»", en: "CNA (Algeria), “L'assurance algérienne en chiffres”" },

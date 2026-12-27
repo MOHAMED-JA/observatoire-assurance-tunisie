@@ -7,7 +7,7 @@ from decimal import Decimal
 import pytest
 
 from oat import algerie_cna, pib_ons
-from oat.pib_ons import EDITIONS, load, merge, parse_pib
+from oat.pib_ons import EDITIONS, load, load_complet, merge, parse_pib
 from oat.sources import StructureChanged
 
 BASE_2001 = """                   Evolution du PIB (en valeurs courantes) suivant les deux bases de 2001 à 2022
@@ -63,6 +63,26 @@ def test_publication_recente_et_penetration(tmp_path):
     with pytest.raises(ValueError):
         load(p)
     assert load(tmp_path / "absent.json") is None
+
+
+def test_fmi_complete_les_exercices_absents_de_l_ons(tmp_path):
+    def ecrire(nom, contenu):
+        p = tmp_path / nom
+        p.write_text(json.dumps(contenu), "utf-8")
+        return p
+    ligne = {"edition": "e", "url": "https://www.ons.dz/a.pdf", "page": 18}
+    ons = {"valeurs": {"2024": {**ligne, "valeur_md": "36103525"}}}
+    fmi = {"recoupement_ons": {"2024": "36104000"},
+           "valeurs": {"2025": {"valeur_md": "37389000", "edition": "f", "url": "https://www.imf.org/x"}}}
+    f = ecrire("fmi.json", fmi)
+    v = load_complet(ecrire("ons.json", ons), f)["valeurs"]
+    assert v["2025"]["organisme"] == "FMI" and "organisme" not in v["2024"]
+    # l'ONS publie 2025 : son chiffre l'emporte
+    ons["valeurs"]["2025"] = {**ligne, "valeur_md": "37500000"}
+    assert load_complet(ecrire("ons.json", ons), f)["valeurs"]["2025"]["valeur_md"] == "37500000"
+    # série de l'ONS révisée : le FMI n'est plus retenu
+    ons = {"valeurs": {"2024": {**ligne, "valeur_md": "36900000"}}}
+    assert "2025" not in load_complet(ecrire("ons.json", ons), f)["valeurs"]
 
 
 def test_client_ons_avec_certificat_intermediaire():

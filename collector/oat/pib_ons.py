@@ -28,6 +28,7 @@ from oat.sources import StructureChanged
 
 INTERMEDIAIRE = Path(__file__).parent / "certs" / "sectigo-dv-r36.pem"
 REFERENCE_PATH = config.DATA_DIR / "reference" / "pib_ons.json"
+FMI_PATH = config.DATA_DIR / "reference" / "pib_fmi.json"  # complément tenu à la main (voir load_complet)
 
 # (libellé, adresse, titre du tableau, ligne lue, unité en millions de DA), de la plus ancienne à la plus récente
 EDITIONS: list[tuple[str, str, str, str, Decimal]] = [
@@ -132,3 +133,23 @@ def load(path: Path = REFERENCE_PATH) -> dict[str, Any] | None:
         if not v["url"].startswith("https://www.ons.dz/") or not 1_000_000 < Decimal(v["valeur_md"]) < 1_000_000_000:
             raise ValueError(f"PIB ONS incohérent pour {y}")
     return ref
+
+
+def load_complet(path: Path = REFERENCE_PATH, fmi_path: Path = FMI_PATH) -> dict[str, Any] | None:
+    """PIB de l'ONS, complété par celui du FMI pour les seuls exercices que l'ONS n'a pas publiés (`organisme` : FMI).
+
+    Le FMI n'est retenu que si ses valeurs des exercices communs (`recoupement_ons`) égalent celles de l'ONS, arrondies
+    au milliard de DA : même base, même définition."""
+    ref = load(path)
+    if ref is None or not fmi_path.exists():
+        return ref
+    fmi: dict[str, Any] = json.loads(fmi_path.read_text("utf-8"))
+    for y, v in fmi["recoupement_ons"].items():
+        ons = ref["valeurs"].get(y)
+        if ons is None or abs(Decimal(ons["valeur_md"]) - Decimal(v)) > 500:
+            return ref  # l'ONS a révisé sa série : le chiffre du FMI n'est plus comparable
+    for y, v in fmi["valeurs"].items():
+        if not v["url"].startswith("https://www.imf.org/") or not 1_000_000 < Decimal(v["valeur_md"]) < 1_000_000_000:
+            raise ValueError(f"PIB FMI incohérent pour {y}")
+    ajout = {y: {**v, "page": None, "organisme": "FMI"} for y, v in fmi["valeurs"].items() if y not in ref["valeurs"]}
+    return {**ref, "valeurs": {**ref["valeurs"], **ajout}}

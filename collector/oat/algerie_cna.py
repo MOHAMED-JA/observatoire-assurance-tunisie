@@ -525,7 +525,8 @@ def public(ref: dict[str, Any] | None, pib: dict[str, Any] | None = None) -> dic
         if y in pibs:
             md = Decimal(pibs[y]["valeur_md"])
             row["pib_md"] = float(md)
-            row["pib_source"] = {"edition": pibs[y]["edition"], "url": pibs[y]["url"], "page": pibs[y]["page"]}
+            row["pib_source"] = {"edition": pibs[y]["edition"], "url": pibs[y]["url"], "page": pibs[y]["page"],
+                                 **({"organisme": pibs[y]["organisme"]} if "organisme" in pibs[y] else {})}
             row["penetration"] = float(round(Decimal(row["total"]) / (md * 1_000_000) * 100, 2))
         annees.append(row)
     out: dict[str, Any] = {"source": ref["source"], "unite": ref["unite"], "methode": ref["methode"],

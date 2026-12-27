@@ -1372,7 +1372,15 @@
      "url": "https://cna.dz/wp-content/uploads/2026/03/NC-T4-2025-1.pdf",
      "page": 7,
      "estime": false
-    }
+    },
+    "pib_md": 37389000.0,
+    "pib_source": {
+     "edition": "FMI, communiqué n° 26/290 (21 septembre 2026)",
+     "url": "https://www.imf.org/en/news/articles/2026/09/21/pr26290-algeria-imf-concludes-2026-aiv-consultation",
+     "page": null,
+     "organisme": "FMI"
+    },
+    "penetration": 0.54
    }
   ],
   "pib_source": "Office National des Statistiques (Algérie), comptes économiques, base 2001"

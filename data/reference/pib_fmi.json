@@ -1,0 +1,14 @@
+{
+ "source": "Fonds monétaire international (FMI), consultation de 2026 au titre de l'article IV avec l'Algérie",
+ "unite": "millions de DA, prix courants",
+ "methode": "Complément de l'ONS : utilisé seulement pour un exercice dont l'ONS n'a pas publié le PIB, et remplacé dès que l'ONS le publie. Ligne « PIB, prix courants » du tableau du communiqué n° 26/290 (en milliards de DA : 33 679 en 2023, 36 104 en 2024, 37 389 en 2025). Le site du FMI refuse la lecture automatique : valeur relevée par le moteur de recherche et recoupée avec l'ONS, dont les PIB de 2023 et 2024 sont identiques une fois arrondis.",
+ "verifie_le": "2026-12-27",
+ "recoupement_ons": {"2023": "33679000", "2024": "36104000"},
+ "valeurs": {
+  "2025": {
+   "valeur_md": "37389000",
+   "edition": "FMI, communiqué n° 26/290 (21 septembre 2026)",
+   "url": "https://www.imf.org/en/news/articles/2026/09/21/pr26290-algeria-imf-concludes-2026-aiv-consultation"
+  }
+ }
+}

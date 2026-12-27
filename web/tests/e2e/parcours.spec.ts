@@ -2181,6 +2181,8 @@ test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, source
       // une source par publication de l'ONS utilisée (série base 2001, puis comptes 2021-2024)
       const ons = page.getByTestId("algerie-penetration").getByRole("link", { name: /ONS/, includeHidden: true });
       await expect(ons).toHaveCount(2);
+      if ((dz.annees.at(-1) as { pib_source?: { organisme?: string } }).pib_source?.organisme === "FMI")
+        await expect(page.getByTestId("algerie-penetration").getByRole("link", { name: /FMI/, includeHidden: true })).toHaveAttribute("href", /^https:\/\/www\.imf\.org\//);
       for (const l of await ons.all()) await expect(l).toHaveAttribute("href", /^https:\/\/www\.ons\.dz\/.*#page=\d+$/);
     }
     await expect(page.getByTestId("algerie-tableau").locator("tbody tr")).toHaveCount(dz.annees.length);

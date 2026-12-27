@@ -76,6 +76,6 @@ def build_maroc(store: Store) -> dict[str, Any]:
         # PIB nominal (HCP), en millions de dirhams
         "pib": pib_hcp.public(pib_hcp.load()),
         # Algérie (CNA) : montants en dinars algériens, comparés par indices et parts seulement
-        "algerie": algerie_cna.public(algerie_cna.load(), pib_ons.load()),
+        "algerie": algerie_cna.public(algerie_cna.load(), pib_ons.load_complet()),
         "algerie_societes": algerie_societes.public(algerie_societes.load()),
     }
