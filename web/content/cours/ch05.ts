@@ -73,7 +73,6 @@ export function chapitre5(auto: AutoAnnee[]): Chapitre {
   return {
   id: "prime",
   numero: numero("prime"),
-  strates: [{ nom: "Sinistres", v: PRIX.pure, c: "pure" }, { nom: "Sécurité", v: PRIX.securite, c: "secu" }, { nom: "Frais", v: PRIX.frais, c: "frais" }, { nom: "Bénéfice", v: PRIX.benefice, c: "gain" }, { nom: "Taxe", v: PRIX.taxe, c: "taxe" }],
   partie: "Les bases",
   titre: "Le calcul de la prime",
   chapeau: "L'assureur fixe son prix avant de connaître son coût. Voici comment il s'y prend, de la première statistique au dernier millime de la quittance.",

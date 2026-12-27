@@ -1,11 +1,12 @@
 // Cours en PDF : rendu React → HTML autonome (styles et polices compris) → Chromium.
 // Usage : node scripts/cours/construire.mjs <dossier de sortie> [chapitres…]
-// PDF du site : node scripts/cours/construire.mjs public/documents, puis effacer public/documents/cours-assurance-tunisie.html
+// PDF et dessins du site (public/cours) : node scripts/cours/construire.mjs public/documents, puis effacer public/documents/cours-assurance-tunisie.html
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { rolldown } from "rolldown";
+import sharp from "sharp";
 import { flotter } from "./flottants.mjs";
 
 const racine = resolve(import.meta.dirname, "../.."), sortie = resolve(process.argv[2] ?? "out/cours");
@@ -14,12 +15,12 @@ mkdirSync(sortie, { recursive: true });
 const police = (famille, poids, fichier, style = "normal") =>
   `@font-face{font-family:"${famille}";font-style:${style};font-weight:${poids};src:url(data:font/woff2;base64,${readFileSync(join(racine, "node_modules", fichier)).toString("base64")}) format("woff2")}`;
 const S = (p, s = "normal") => `@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-${p}-${s}.woff2`;
-const R = (p, s = "normal") => `@fontsource/ibm-plex-serif/files/ibm-plex-serif-latin-${p}-${s}.woff2`;
+const V = (f, s = "normal") => `@fontsource-variable/${f}/files/${f}-latin-wght-${s}.woff2`;
 const polices = [
-  police("Unbounded Variable", "200 900", "@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2"),
+  police("Bricolage Grotesque Variable", "200 800", V("bricolage-grotesque")),
   ...[400, 500, 600].map((p) => police("IBM Plex Sans", p, S(p))),
   ...[400, 600].map((p) => police("IBM Plex Sans Arabic", p, `@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-${p}-normal.woff2`)),
-  ...[400, 600].map((p) => police("IBM Plex Serif", p, R(p))), police("IBM Plex Serif", 400, R(400, "italic"), "italic"),
+  police("Source Serif 4", "200 900", V("source-serif-4")), police("Source Serif 4", "200 900", V("source-serif-4", "italic"), "italic"),
 ].join("\n");
 const css = ["cours.css", "papier.css"].map((f) => readFileSync(join(racine, "components/cours", f), "utf8")).join("\n");
 
@@ -29,7 +30,7 @@ const b = await rolldown({
 });
 const module = join(racine, "node_modules/.cours/papier.mjs");
 await b.write({ file: module, format: "esm" });
-const { pages } = await import(`${pathToFileURL(module).href}?${Date.now()}`);
+const { pages, SCENES } = await import(`${pathToFileURL(module).href}?${Date.now()}`);
 const seuls = process.argv.slice(3).filter((a) => !a.startsWith("--"));
 const { html: corps, css: courants, chapitres } = pages(seuls.length ? seuls : undefined);
 const nom = seuls.length ? seuls.join("-") : "cours-assurance-tunisie";
@@ -46,9 +47,23 @@ if (manquantes.length) throw new Error(`Polices non chargées : ${manquantes}`);
 let suivante = seuls.length ? 1 : 4;
 const debuts = {};
 for (const [i, ch] of chapitres.entries()) {
-  const { avis, pages: composees } = await page.evaluate(flotter, { largeur: 170, hauteur: 262, seuil: 26, i });
+  // plusieurs réglages à peine différents (corps, interligne, espace avant l'essentiel) : on garde celui qui laisse le moins de vides
+  const essais = [];
+  for (const corps of [10, 9.9, 9.8, 9.7]) for (const ligne of [14.1, 13.9, 13.7]) for (const fin of [8, 5.5]) essais.push({ corps, ligne, fin });
+  const poser = (r) => page.evaluate(({ i, corps, ligne, fin }) => {
+    const e = document.querySelectorAll(".c-papier")[i];
+    e.dataset.brut === undefined ? (window.brut ??= {}, window.brut[i] = e.innerHTML, e.dataset.brut = "") : (e.innerHTML = window.brut[i]);
+    e.style.cssText = `--corps:${corps}pt;--ligne:${ligne}pt;--fin:${fin}mm`;
+  }, { i, ...r });
+  const composer = () => page.evaluate(flotter, { largeur: 170, hauteur: 262, seuil: 26, i });
+  const note = ({ pages: p, mal }, { corps, ligne, fin }) => p.length * 45 + mal.length * 80 + p.slice(0, -1).reduce((s, x) => s + Math.max(0, x.blanc - 25) * 1.5, 0)
+    + Math.max(0, p.at(-1).blanc - 150) + (10 - corps) * 30 + (14.1 - ligne) * 20 + (8 - fin);
+  let choix;
+  for (const r of essais) { await poser(r); const n = note(await composer(), r); if (!choix || n < choix.n) choix = { n, r }; }
+  await poser(choix.r);
+  const { avis, mal, pages: composees } = await composer();
   const blancs = composees.map((p, k) => [k + 2, p.blanc]).filter(([k, b]) => b > 45 && k <= composees.length);
-  console.log(`${ch.n}. ${ch.titre} : p. ${suivante}, ${composees.length + 1} pages${blancs.length ? ` ; blancs : ${blancs.map(([k, b]) => `p. ${k} ${b} mm`).join(", ")}` : ""}`);
+  console.log(`${ch.n}. ${ch.titre} : p. ${suivante}, ${composees.length + 1} pages${blancs.length ? ` ; blancs : ${blancs.map(([k, b]) => `p. ${k} ${b} mm`).join(", ")}` : ""}${mal.length ? ` ; notes de marge à revoir : ${mal.join(" | ")}` : ""} (${choix.r.corps}/${choix.r.ligne} pt, dernière page : ${262 - composees.at(-1).blanc} mm)`);
   if (process.argv.includes("--detail")) console.log([...avis, ...composees.map((p, k) => `p. ${k + 2} (blanc ${p.blanc} mm) ${p.blocs}`)].join("\n"));
   debuts[ch.n] = suivante;
   suivante += composees.length + 1;
@@ -57,6 +72,17 @@ for (const [i, ch] of chapitres.entries()) {
 if (!seuls.length) Object.assign(debuts, { formulaire: suivante, lexique: suivante + 1 });
 await page.evaluate((d) => { for (const e of document.querySelectorAll("[data-page]")) e.textContent = d[e.dataset.page]; }, debuts);
 await page.pdf({ path: join(sortie, `${nom}.pdf`), printBackground: true, preferCSSPageSize: true, tagged: true, outline: true, timeout: 0 });
+// dessins du site : une image par chapitre, rendue avec les mêmes polices que le PDF
+if (!seuls.length) {
+  const dossier = join(racine, "public/cours");
+  mkdirSync(dossier, { recursive: true });
+  const atelier = await nav.newPage({ viewport: { width: 800, height: 330 }, deviceScaleFactor: 2 });
+  for (const [id, dessin] of Object.entries(SCENES)) {
+    await atelier.setContent(`<style>${polices}body{margin:0}svg{display:block}</style><svg width="800" height="330" viewBox="0 0 800 330">${dessin()}</svg>`);
+    await atelier.evaluate(() => document.fonts.ready);
+    await sharp(await atelier.screenshot()).webp({ quality: 88, effort: 6, smartSubsample: true }).toFile(join(dossier, `${id}.webp`));
+  }
+}
 await nav.close();
 const total = (readFileSync(join(sortie, `${nom}.pdf`), "latin1").match(/\/Type\s*\/Page\b/g) ?? []).length;
 if (!seuls.length) console.log(`Formulaire : p. ${debuts.formulaire} ; lexique : p. ${debuts.lexique} ; ${total} pages en tout`);

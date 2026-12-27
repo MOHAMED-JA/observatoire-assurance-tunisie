@@ -11,7 +11,6 @@ const PRIX = obligation(1_000, 0.06, 0.08, 5), ANNUITE = PRIX - 1_000 / 1.08 ** 
 
 export function placements() {
   return chapitre("placements", {
-    strates: [{ nom: "État et monétaire", v: 53, c: "pure" }, { nom: "Dépôts", v: 16, c: "secu" }, { nom: "Fonds", v: 10, c: "frais" }, { nom: "Actions", v: 9, c: "cout" }, { nom: "Autres", v: 12, c: "taxe" }],
     chapeau: "Entre la prime et le sinistre, l'argent travaille. Mais il est promis à quelqu'un : la loi dit donc où la compagnie peut le placer, et jusqu'à quelle limite. Ce chapitre ouvre le catalogue officiel.",
     objectifs: ["expliquer pourquoi l'assureur place des milliards ;", "lire le catalogue des actifs admis, avec ses planchers et ses plafonds ;", "calculer un taux de couverture ;", "mesurer l'effet d'une hausse des taux sur une obligation ;", "distinguer valeur comptable et valeur de marché."],
     ouverture: {

@@ -16,7 +16,6 @@ export function sinistre(m: Marche) {
   const val = (c: string) => m.dernier(`indemnisations_marche.${c}`).v;
   const an = m.dernier("indemnisations_marche.total").annee, total = val("total");
   return chapitre("sinistre", {
-    strates: [{ nom: "Dommage", v: 50, c: "cout" }, { nom: "Vétusté", v: 20, c: "taxe" }, { nom: "Franchise", v: 10, c: "gain" }, { nom: "Indemnité", v: 20, c: "pure" }],
     chapeau: "Le sinistre est le moment où la promesse devient de l'argent. Voici le trajet d'un dossier, et le calcul exact du chèque.",
     objectifs: ["déclarer un sinistre complet, dans les délais ;", "suivre un dossier de l'ouverture au paiement ;", "calculer une vétusté, une franchise et une règle proportionnelle ;", "appliquer ces corrections dans le bon ordre ;", "comprendre un refus et y répondre."],
     ouverture: {

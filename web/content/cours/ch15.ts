@@ -17,7 +17,6 @@ export function reassurance() {
   const taux = COMPTE25.map((b) => ({ nom: b.nom, v: (b.cedees / b.emises) * 100 })).sort((a, b) => b.v - a.v);
   const T = TOTAL25, inc = COMPTE25.find((b) => b.nom === "Incendie")!;
   return chapitre("reassurance", {
-    strates: [{ nom: "Conservé", v: 45, c: "pure" }, { nom: "Quote-part", v: 25, c: "secu" }, { nom: "Excédent", v: 18, c: "gain" }, { nom: "Catastrophe", v: 12, c: "cout" }],
     chapeau: "Qui assure l'assureur ? Une usine à quarante millions de dinars peut brûler ce soir. La compagnie qui l'a assurée dort pourtant tranquille, parce qu'elle a partagé ce risque bien avant l'incendie.",
     objectifs: ["expliquer pourquoi une compagnie cède des primes ;", "calculer un quote-part et sa commission ;", "appliquer un excédent de plein ;", "faire jouer un excédent de sinistre ;", "lire un solde de réassurance."],
     ouverture: {

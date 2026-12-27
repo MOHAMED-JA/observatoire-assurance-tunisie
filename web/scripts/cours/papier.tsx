@@ -1,6 +1,7 @@
 /** Le cours en HTML statique, pour l'impression en PDF (voir construire.mjs). */
 import { renderToStaticMarkup } from "react-dom/server";
 import { ChapitreCours } from "@/components/cours/chapitre";
+import { Scene } from "@/components/cours/scenes/scene";
 import { lireChapitre } from "@/content/cours/edition";
 import { numero, PLAN } from "@/content/cours/plan";
 import { TERMES } from "@/lib/cours/termes";
@@ -9,11 +10,10 @@ import { typo } from "@/lib/cours/typo";
 
 const Couverture = () => (
   <section className="cours c-couverture">
-    <p>Observatoire Assurance Tunisie</p>
+    <Scene id="couverture" />
     <h1>Cours d’assurance</h1>
-    <p className="c-sous-titre">{typo("Du premier contrat aux comptes de la compagnie : le métier expliqué pas à pas, avec les textes et les chiffres de la Tunisie.")}</p>
-    <div className="c-tours" aria-hidden="true">{PLAN.map((p, i) => <div key={p.titre}>{p.chapitres.map((c, k) => <i key={c.id} className={`c-f-${["pure", "secu", "frais", "gain"][(i + k) % 4]}`} />)}</div>)}</div>
-    <p className="c-public">{typo("Pour les étudiants et les nouveaux professionnels du secteur. 24 chapitres, avec exemples chiffrés, exercices et corrigés. Données arrêtées au 27 décembre 2026. Édition gratuite, licence CC BY 4.0.")}</p>
+    <p className="c-sous-titre">{typo("Du premier contrat aux comptes de la compagnie. 24 chapitres, avec les textes et les chiffres de la Tunisie.")}</p>
+    <p className="c-public"><b>Observatoire Assurance Tunisie</b><span>{typo("Données arrêtées au 27 décembre 2026. Édition gratuite, licence CC BY 4.0.")}</span></p>
   </section>
 );
 
@@ -23,12 +23,14 @@ const Table = ({ ids }: { ids: string[] }) => (
     {PLAN.map((p, i) => (
       <div key={p.titre}>
         <h3>{typo(`Partie ${i + 1} : ${p.titre}`)}</h3>
-        <ol>{p.chapitres.filter((c) => ids.includes(c.id)).map((c) => <li key={c.id}><a href={`#ch-${numero(c.id)}`}><span>{numero(c.id)}</span><b>{typo(c.titre)}</b><i data-page={numero(c.id)} /></a><p>{typo(c.x)}</p></li>)}</ol>
+        <ol>{p.chapitres.filter((c) => ids.includes(c.id)).map((c) => <li key={c.id}><Scene id={c.id} /><a href={`#ch-${numero(c.id)}`}><span>{numero(c.id)}</span><b>{typo(c.titre)}</b><i data-page={numero(c.id)} /></a><p>{typo(c.x)}</p></li>)}</ol>
       </div>
     ))}
     <div><h3>Annexes</h3><ol><li><a href="#formulaire"><span /><b>Formulaire</b><i data-page="formulaire" /></a><p>{typo("Les formules du cours sur une page.")}</p></li><li><a href="#lexique"><span /><b>Lexique</b><i data-page="lexique" /></a><p>{typo("Les termes techniques en français, en arabe et en anglais.")}</p></li></ol></div>
   </section>
 );
+
+export { SCENES } from "@/components/cours/scenes/scenes";
 
 /** Formules expliquées dans le texte ou dans un exemple, sans encadré à elles. */
 const AUTRES: [string, string, string][] = [
@@ -69,7 +71,7 @@ export function pages(seuls?: string[]): { html: string; css: string; chapitres:
   return {
     html: renderToStaticMarkup(<>{!seuls && <><Couverture /><Table ids={ids} /></>}{chs.map((ch) => <ChapitreCours key={ch.id} ch={ch} papier />)}{!seuls && <Annexes chs={chs} />}</>),
     // chaque chapitre a son en-tête courant : une page nommée par chapitre
-    css: chs.map((ch) => `#ch-${ch.numero}{--p:chap${ch.numero}}#ch-${ch.numero} :is(.c-corps,.c-essentiel,.c-exercices,.c-corriges,.c-sources){page:chap${ch.numero}}@page chap${ch.numero}{@top-left{content:"Chapitre ${ch.numero}\\2003 ${typo(ch.titre)}";font:500 7.6pt/1 "IBM Plex Sans";color:#44506b;vertical-align:middle}@top-right{content:counter(page);font:600 8.5pt/1 "IBM Plex Sans";color:#0b1630;vertical-align:middle}}`).join("\n"),
+    css: chs.map((ch) => `#ch-${ch.numero}{--p:chap${ch.numero}}#ch-${ch.numero} :is(.c-corps,.c-essentiel,.c-exercices,.c-corriges,.c-sources){page:chap${ch.numero}}@page chap${ch.numero}{@top-left{content:"Chapitre ${ch.numero}\\2003 ${typo(ch.titre)}";font:500 7.6pt/1 "IBM Plex Sans";color:#4a5b6b;vertical-align:middle}@top-right{content:counter(page);font:600 8.5pt/1 "IBM Plex Sans";color:#22313f;vertical-align:middle}}`).join("\n"),
     chapitres: chs.map((ch) => ({ id: ch.id, n: ch.numero, titre: ch.titre })),
   };
 }

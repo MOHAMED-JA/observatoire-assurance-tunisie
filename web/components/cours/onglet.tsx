@@ -1,3 +1,4 @@
+import "@fontsource-variable/bricolage-grotesque/wght.css";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ArrowRight, Download } from "lucide-react";

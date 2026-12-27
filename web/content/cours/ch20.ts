@@ -12,7 +12,6 @@ const SRC = "Comptes 2025 d'ASTREE publiés par le CMF ; calculs de l'Observatoi
 
 export function ratios() {
   return chapitre("ratios", {
-    strates: [{ nom: "Sinistres", v: 68, c: "cout" }, { nom: "Frais", v: 18, c: "frais" }, { nom: "Solde", v: 14, c: "gain" }],
     chapeau: "Un ratio est une division. Sa difficulté n'est pas le calcul : c'est de savoir ce que l'on met en haut, ce que l'on met en bas, et ce que le résultat ne dit pas.",
     objectifs: ["calculer le S/P, le taux de frais et le ratio combiné ;", "distinguer le brut et le net de réassurance ;", "décomposer la rentabilité des capitaux propres ;", "repérer un ratio trompeur ;", "comparer deux compagnies honnêtement."],
     ouverture: {

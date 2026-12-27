@@ -49,6 +49,20 @@ export function flotter({ largeur, hauteur, seuil, i = 0 }) {
     if (manque > 0 && H - (dessus ? dessus.bas + 8 : 0) >= pm.h + 4) m.style.marginTop = `${-manque}px`;
     avis.push(`note de marge « ${m.textContent.slice(0, 30)} » : ${place(m).p0 === ph.p0 ? "remontée" : `reste page ${place(m).p0 + 2} (place ${Math.round(libre / MM)} mm)`}`);
   }
+  // blanc de bas de page : réparti entre les blocs de la page, 7 mm au plus à chaque endroit ; la page suivante ne bouge pas
+  const blocs = [...cadre.querySelectorAll(".c-section, .c-section > .c-bloc")].filter((e) => e.getClientRects().length);
+  const fin = Math.max(...blocs.map((e) => place(e).p1)), encadre = (e) => !!e && e.matches(".c-section, .c-b-calcul, .c-b-loi, .c-b-erreur, .c-b-definition, .c-b-formule, .c-b-figure, .c-b-tableau, .c-b-h3");
+  for (let k = 0; k < fin; k++) {
+    const ici = blocs.filter((e) => e.matches(".c-bloc") && place(e).p1 === k), blanc = H - Math.max(0, ...ici.map((e) => place(e).bas), ...marges.map(place).filter((q) => q.p1 === k).map((q) => q.bas));
+    if (blanc < 12 * MM || !ici.length) continue;
+    const endroits = blocs.filter((e) => { const q = place(e); return q.p0 === k && q.haut > 12 * MM && (encadre(e) || encadre(voisin(e, "previousElementSibling"))) && !voisin(e, "previousElementSibling")?.matches(".c-b-h3, h2"); });
+    const plus = Math.min(7 * MM, (blanc - 5 * MM) / endroits.length);
+    for (const e of endroits) e.style.marginTop = `${parseFloat(getComputedStyle(e).marginTop) + plus}px`;
+  }
+  // une note remontée dont le paragraphe ouvre finalement une page dépasserait sur la page précédente : elle redescend
+  for (const m of marges) if (place(m).haut < 0) m.style.marginTop = "";
+  // notes de marge encore coupées, ou séparées de leur paragraphe
+  const mal = marges.filter((m) => { const q = place(m), hote = m.parentElement.matches(".c-bloc") ? m.parentElement : voisin(m, "previousElementSibling") ?? m.parentElement, h = place(hote); return q.p0 !== q.p1 || q.p0 < h.p0 || q.p0 > h.p1 || q.bas > H + 1; }).map((m) => m.textContent.slice(0, 40));
   const pages = [];
   for (const e of cadre.querySelectorAll(".c-section > h2, .c-bloc, .c-essentiel, .c-exercices > h2, .c-exercice, .c-corriges > h2, .c-corriges li, .c-sources li, .c-sources p")) {
     if (!e.getClientRects().length) continue;
@@ -61,5 +75,5 @@ export function flotter({ largeur, hauteur, seuil, i = 0 }) {
   }
   corps.append(...cadre.children);
   cadre.remove();
-  return { avis, pages: pages.map((p) => ({ blanc: Math.round((H - p.bas) / MM), blocs: p.blocs.join(" · ") })) };
+  return { avis, mal, pages: pages.map((p) => ({ blanc: Math.round((H - p.bas) / MM), blocs: p.blocs.join(" · ") })) };
 }

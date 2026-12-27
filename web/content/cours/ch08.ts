@@ -14,7 +14,6 @@ export function auto(m: Marche) {
   const primes = m.serie("primes_nettes_marche.auto"), total = m.serie("primes_nettes_marche.total");
   const der = primes.at(-1)!, tot = total.find((x) => x.annee === der.annee)!.v;
   return chapitre("auto", {
-    strates: [{ nom: "Responsabilité civile", v: 46, c: "pure" }, { nom: "Dommages", v: 28, c: "cout" }, { nom: "Vol, incendie", v: 16, c: "taxe" }, { nom: "Assistance", v: 10, c: "gain" }],
     chapeau: "Première branche du marché, première raison d'entrer dans une agence, première source de litiges. Qui maîtrise l'automobile maîtrise la moitié du métier.",
     objectifs: ["séparer la garantie obligatoire des garanties facultatives ;", "remplir un constat amiable sans piège ;", "savoir qui paie après une collision ;", "chiffrer l'indemnité d'une famille après un décès ;", "lire le compte technique de la branche."],
     ouverture: {

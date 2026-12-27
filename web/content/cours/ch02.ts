@@ -18,7 +18,6 @@ export function risque(m: Marche) {
   const f = frequences(1_000, b.p, 11), reperes = Array.from({ length: 40 }, (_, i) => 25 * (i + 1));
   const loi = binomiale(b.n, b.p);
   return chapitre("risque", {
-    strates: [{ nom: "Bateaux 1 à 40", v: 40, c: "pure" }, { nom: "41 à 70", v: 30, c: "secu" }, { nom: "71 à 95", v: 25, c: "frais" }, { nom: "Perdus", v: 5, c: "cout" }],
     chapeau: "Personne ne sait si votre maison brûlera cette année. Mais sur dix mille maisons, on sait à peu près combien brûleront. Toute l'assurance repose sur cette différence.",
     objectifs: ["décrire un risque par sa fréquence et sa gravité ;", "calculer une perte moyenne et un écart-type ;", "expliquer la loi des grands nombres avec vos mots ;", "dire quand un risque peut être assuré, et quand il ne le peut pas ;", "reconnaître l'antisélection et l'accumulation."],
     ouverture: {

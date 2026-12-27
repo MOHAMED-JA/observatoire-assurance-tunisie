@@ -16,7 +16,6 @@ export function distribution(m: Marche) {
   if (d.annee !== 2025 || d.agents !== 1171) throw new Error("distribution : le texte cite les chiffres 2025, à relire");
   const acq = COMPTE25.map((b) => ({ nom: b.nom, v: (b.acquisition / b.emises) * 100 })).sort((x, y) => y.v - x.v);
   return chapitre("distribution", {
-    strates: [{ nom: "Agents", v: 48, c: "pure" }, { nom: "Courtiers", v: 18, c: "secu" }, { nom: "Banques", v: 24, c: "gain" }, { nom: "Numérique", v: 10, c: "frais" }],
     chapeau: "Personne ne se réveille avec l'envie d'acheter une assurance. Quelqu'un doit expliquer, comparer, rassurer, puis répondre au téléphone le jour de l'accident.",
     objectifs: ["distinguer agent, courtier, producteur et banque ;", "savoir pour qui chacun travaille ;", "calculer une commission et le résultat d'une agence ;", "conduire un entretien de vente honnête ;", "mesurer la fidélité d'un portefeuille."],
     ouverture: {

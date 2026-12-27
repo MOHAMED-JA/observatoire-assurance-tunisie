@@ -15,7 +15,6 @@ if (RUPTURE !== 8) throw new Error("Chapitre 21 : l'année de rupture du texte n
 
 export function solvabilite() {
   return chapitre("solvabilite", {
-    strates: [{ nom: "Marge exigée", v: 25, c: "cout" }, { nom: "Marge libre", v: 75, c: "secu" }],
     chapeau: "Les provisions paient les sinistres que l'on attend. Mais qui paie ceux que personne n'attendait ? La loi exige une réserve de plus : la marge de solvabilité.",
     objectifs: ["distinguer provisions et marge de solvabilité ;", "calculer la marge exigée en non-vie et en vie ;", "calculer la marge constituée ;", "mesurer l'effet de la réassurance et de la croissance ;", "savoir ce que peut faire l'autorité de contrôle."],
     ouverture: {

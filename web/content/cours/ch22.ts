@@ -15,7 +15,6 @@ export function marche(m: Marche) {
   const pr = m.primes.filter((x) => x.annee <= 2025), a = pr[0]!, z = pr.at(-1)!, ans = z.annee - a.annee, taux = tcam(a.v, z.v, ans);
   const pen = m.penetration.filter((x) => x.annee <= 2025), pa = pen[0]!, pz = pen.at(-1)!;
   return chapitre("marche", {
-    strates: [{ nom: "Automobile", v: 39, c: "pure" }, { nom: "Vie", v: 32, c: "secu" }, { nom: "Santé", v: 15, c: "gain" }, { nom: "Le reste", v: 14, c: "frais" }],
     chapeau: `${nb(z.v / 1000, 1)} milliards de dinars de primes, vingt-trois assureurs, trois grandes branches. Derrière ces totaux, le marché change de visage, lentement et sûrement. Apprenons à le voir bouger.`,
     objectifs: ["mesurer une croissance sur une longue période ;", "trouver d'où vient la hausse d'une année ;", "distinguer grandir et gagner des parts ;", "expliquer l'écart entre deux rapports ;", "rédiger une note de marché en cinq phrases."],
     ouverture: {

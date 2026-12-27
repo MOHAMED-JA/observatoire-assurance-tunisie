@@ -1529,5 +1529,7 @@ en fin de chapitre, avec la page.
   `astree2025.ts` et `pays2025.ts` : le cours commente ces valeurs et ne suit pas la collecte.
 - **Exemples fictifs** : personnes, compagnies et montants inventés pour l'explication, marqués « chiffres fictifs ». La
   table de mortalité du chapitre 12 est une table d'école, construite pour le cours.
+- **Dessins** : la couverture et les 24 scènes sont dessinées par le code du projet (`web/components/cours/scenes/`),
+  sans image extérieure. Personnages et enseignes sont imaginaires. Polices : Bricolage Grotesque et Source Serif 4 (licence OFL).
 - **Termes arabes** : ceux des textes officiels ; à défaut, termes d'usage, signalés par un point dans le lexique du PDF.
 - **Tarif automobile** : dernier barème publié par le CGA que nous ayons trouvé.

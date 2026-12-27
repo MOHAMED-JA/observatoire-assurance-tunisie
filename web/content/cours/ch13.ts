@@ -16,7 +16,6 @@ export function takaful(m: Marche) {
   if (parts.length !== 3) throw new Error("takaful : trois sociétés attendues");
   const somme = parts.reduce((s, x) => s + x.part, 0);
   return chapitre("takaful", {
-    strates: [{ nom: "Sinistres", v: 56, c: "cout" }, { nom: "Wakala", v: 28, c: "frais" }, { nom: "Provisions", v: 9, c: "secu" }, { nom: "Excédent", v: 7, c: "gain" }],
     chapeau: "Même route, même voiture, même accident, mais une autre question : à qui appartient l'argent qui reste à la fin de l'année ?",
     objectifs: ["expliquer le takaful sans jargon à un client ;", "séparer les deux caisses : adhérents et actionnaires ;", "calculer une commission wakala et une part de moudharaba ;", "répartir un excédent selon la loi tunisienne ;", "traiter un déficit par le prêt sans intérêt."],
     ouverture: {

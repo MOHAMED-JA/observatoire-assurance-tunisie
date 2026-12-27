@@ -10,7 +10,6 @@ const DEST = [2, 3, 4, 5].map((k) => CLES.reduce((s, c) => s + c[1] * (c[k] as n
 
 export function comptabilite() {
   return chapitre("comptabilite", {
-    strates: [{ nom: "Prime émise", v: 40, c: "pure" }, { nom: "Provisions", v: 34, c: "secu" }, { nom: "Sinistres", v: 16, c: "cout" }, { nom: "Frais", v: 10, c: "frais" }],
     chapeau: "Un contrat signé, une prime encaissée, un accident : chaque événement laisse une trace dans les comptes. Ce chapitre suit un seul contrat, de la signature au 31 décembre, écriture par écriture.",
     objectifs: ["situer les six normes comptables du secteur ;", "enregistrer une prime, une commission et un sinistre ;", "passer les écritures de fin d'année ;", "comprendre les charges par destination ;", "vérifier qu'un petit bilan est équilibré."],
     ouverture: {

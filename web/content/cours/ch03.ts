@@ -14,7 +14,6 @@ export function acteurs(m: Marche) {
   const cr3 = trois.reduce((a, x) => a + x.part, 0), hhi = parts.reduce((a, x) => a + x.part ** 2, 0);
   const prem = inter[0]!, der = inter.at(-1)!;
   return chapitre("acteurs", {
-    strates: [{ nom: "Assurés", v: 50, c: "pure" }, { nom: "Agents", v: 24, c: "frais" }, { nom: "Compagnies", v: 16, c: "gain" }, { nom: "Réassureurs", v: 10, c: "taxe" }],
     chapeau: "Derrière une simple attestation d'assurance, une dizaine de métiers travaillent ensemble. Savoir qui fait quoi évite de frapper à la mauvaise porte.",
     objectifs: ["dire qui porte le risque, qui vend, qui évalue et qui contrôle ;", "distinguer un agent, un courtier et un producteur ;", "expliquer le rôle du réassureur ;", "décrire les pouvoirs du CGA ;", "calculer une part de marché et un indice de concentration."],
     ouverture: {

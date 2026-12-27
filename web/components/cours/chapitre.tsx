@@ -2,8 +2,9 @@ import type { Bloc, Chapitre } from "@/lib/cours/types";
 import { typo } from "@/lib/cours/typo";
 import { BlocCours, ExercicePapier, termesDuBloc } from "./blocs";
 import { Exercices } from "./exercices";
-import { BandePrix, Strates } from "./figures/strates";
 import { SITE, riche, titre } from "./inline";
+import { ImageScene } from "./scenes/image";
+import { Scene } from "./scenes/scene";
 import { Sommaire } from "./sommaire";
 
 const Liste = ({ xs }: { xs: string[] }) => <ul>{xs.map((x, i) => <li key={i}>{riche(x)}</li>)}</ul>;
@@ -20,13 +21,12 @@ export function ChapitreCours({ ch, papier = false }: { ch: Chapitre; papier?: b
     <article className={`cours ${papier ? "c-papier" : "c-ecran"}`} lang="fr" id={papier ? `ch-${ch.numero}` : undefined}>
       <header className="c-ouverture">
         <div className="c-bandeau">
+          <div className="c-image">{papier ? <Scene id={ch.id} /> : <ImageScene id={ch.id} tout />}</div>
           <div className="c-titre">
-            <p className="c-partie">{typo(ch.partie)}</p>
-            <p className="c-numero"><span>Chapitre </span>{ch.numero}</p>
+            <p className="c-numero">{typo(`Chapitre ${ch.numero}, partie « ${ch.partie} »`)}</p>
             <h1>{typo(ch.titre)}</h1>
             <p className="c-chapeau">{riche(ch.chapeau)}</p>
           </div>
-          {papier ? <Strates e={ch.strates} w={250} h={499} corps={10.5} /> : <><Strates e={ch.strates} w={320} h={420} corps={14} debord={2000} /><BandePrix e={ch.strates} /></>}
         </div>
         <div className="c-entree">
           <div className="c-histoire">

@@ -183,7 +183,8 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Com
   Contenu : `web/content/cours/` ; calculs : `web/lib/cours/` ; affichage : `web/components/cours/`. Le cours est une
   **édition** : ses phrases commentent les chiffres figés de `content/cours/donnees.json` et ne suivent pas la collecte
   quotidienne. Après une modification, refaire le PDF depuis `web/` : `node scripts/cours/construire.mjs public/documents`,
-  puis effacer le fichier `.html` créé à côté. Les tests (`tests/unit/cours.test.ts`) contrôlent la numérotation, les
+  puis effacer le fichier `.html` créé à côté. Les dessins d'ouverture sont du code (`components/cours/scenes/`) : la même
+  commande en tire les images du site (`web/public/cours/<id>.webp`). Les tests (`tests/unit/cours.test.ts`) contrôlent la numérotation, les
   renvois, les articles cités, les corrigés et les chiffres.
 - **Glossaire** de 29 termes (prime émise et acquise, S/P, ratio combiné, provisions techniques, ROE, réassurance,
   marge de solvabilité, takaful, HHI, pénétration…), avec recherche sans accents ni casse ou par sigle. Chaque terme

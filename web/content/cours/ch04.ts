@@ -10,7 +10,6 @@ const total = cumul.a + cumul.b;
 
 export function contrat() {
   return chapitre("contrat", {
-    strates: [{ nom: "Générales", v: 60, c: "pure" }, { nom: "Particulières", v: 24, c: "frais" }, { nom: "Avenants", v: 10, c: "gain" }, { nom: "Quittance", v: 6, c: "taxe" }],
     chapeau: "Un contrat d'assurance se lit rarement avant le sinistre, et toujours après. Apprenez à le lire dans le bon ordre : dix minutes suffisent.",
     objectifs: ["reconnaître les documents qui composent un contrat ;", "distinguer une garantie, une exclusion et une déchéance ;", "déclarer un risque correctement et mesurer le prix d'une erreur ;", "suivre la vie d'un contrat, de la signature à la résiliation ;", "ne manquer aucun délai."],
     ouverture: {

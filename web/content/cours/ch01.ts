@@ -16,7 +16,6 @@ export function utilite(m: Marche) {
   const total = ind("total"), parJour = total / 365;
   const pib = der.v / (pen.v / 100);
   return chapitre("utilite", {
-    strates: [{ nom: "Stock", v: 95, c: "pure" }, { nom: "Rayonnages", v: 40, c: "frais" }, { nom: "Matériel", v: 30, c: "gain" }, { nom: "Caisse", v: 15, c: "taxe" }],
     chapeau: "Payer une petite somme certaine pour ne pas risquer une grande perte : l'idée tient en une ligne. Ses effets vont bien au-delà du chèque versé après un incendie.",
     objectifs: ["dire ce qu'est une assurance, avec les mots de la loi ;", "expliquer pourquoi on accepte de payer plus que la perte moyenne ;", "citer les assurances obligatoires en Tunisie ;", "montrer comment l'assurance aide le crédit, le commerce et l'épargne ;", "lire un taux de pénétration et une prime par habitant."],
     ouverture: {

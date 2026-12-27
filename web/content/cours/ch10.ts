@@ -20,7 +20,6 @@ export function incendie(m: Marche) {
   const inc = m.dernier("primes_nettes_marche.incendie"), div = m.dernier("primes_nettes_marche.risques_divers"), tot = m.dernier("primes_nettes_marche.total");
   const ced = FTUSA25.cessions.filter((c) => ["Incendie", "Risques divers", "Automobile"].includes(c.nom)).map((c) => ({ nom: c.nom, v: (c.cedees / c.emises) * 100, c: (c.nom === "Automobile" ? "prix" : "cie") as "prix" | "cie" }));
   return chapitre("incendie", {
-    strates: [{ nom: "Bâtiment", v: 40, c: "pure" }, { nom: "Machines", v: 27, c: "secu" }, { nom: "Stocks", v: 17, c: "cout" }, { nom: "Exploitation", v: 16, c: "gain" }],
     chapeau: "Une maison, un magasin, une usine, un chantier : ici, l'assureur ne vend pas un tarif, il visite, il mesure et il imagine le pire.",
     objectifs: ["déclarer les bons capitaux, poste par poste ;", "chiffrer une sous-assurance avant qu'elle ne coûte cher ;", "indemniser une perte d'exploitation ;", "expliquer la garantie décennale à un promoteur ;", "comprendre pourquoi ces branches vivent de la réassurance."],
     ouverture: {

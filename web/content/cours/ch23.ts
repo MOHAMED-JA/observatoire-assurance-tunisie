@@ -11,7 +11,6 @@ const ligne = (s: readonly number[]) => [s[0]!, s[1]!, s[2]!, s[3]! + s[4]!];
 
 export function maghreb() {
   return chapitre("maghreb", {
-    strates: [{ nom: "Maroc", v: 56, c: "secu" }, { nom: "Tunisie", v: 37, c: "pure" }, { nom: "Algérie", v: 7, c: "cout" }],
     chapeau: "Trois pays voisins, trois monnaies, trois histoires. Les comparer apprend beaucoup, à une condition : ne comparer que ce qui est comparable.",
     objectifs: ["choisir des indicateurs qui traversent les frontières ;", "situer la Tunisie face à ses deux voisins ;", "utiliser un indice base 100 ;", "chercher les causes d'un écart ;", "refuser une comparaison trompeuse."],
     ouverture: {

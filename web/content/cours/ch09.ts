@@ -19,7 +19,6 @@ const ren = renouveler(G);
 export function sante(m: Marche) {
   const pr = m.serie("primes_nettes_marche.sante").slice(-5), deb = pr[0]!, fin = pr.at(-1)!;
   return chapitre("sante", {
-    strates: [{ nom: "Pharmacie", v: 34, c: "pure" }, { nom: "Consultations", v: 22, c: "secu" }, { nom: "Hospitalisation", v: 24, c: "cout" }, { nom: "Optique, dentaire", v: 20, c: "gain" }],
     chapeau: "C'est la branche que les salariés utilisent le plus et celle qui rapporte le moins aux compagnies. Les deux faits sont liés.",
     objectifs: ["expliquer le rôle de la CNAM et celui du contrat de groupe ;", "calculer un remboursement et le reste à charge ;", "mesurer le S/P d'une entreprise cliente ;", "proposer un renouvellement chiffré et défendable ;", "comprendre pourquoi la branche perd de l'argent."],
     ouverture: {

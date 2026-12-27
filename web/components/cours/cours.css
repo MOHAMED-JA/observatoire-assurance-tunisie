@@ -48,14 +48,10 @@
 .c-temps { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.7em; color: var(--ink-2); margin-top: 0.3em; }
 .c-temps i { flex: 1; height: 1px; background: var(--ink-2); margin-right: -1.15em; } .c-temps svg { width: 0.65em; height: 0.8em; fill: none; stroke: var(--ink-2); stroke-width: 1.4; }
 
-.c-strates text { fill: var(--night-ink); font-family: var(--c-sans, inherit); } .c-strates line { stroke: var(--night-ink-2); stroke-width: 0.75; opacity: 0.6; }
-.c-bandeau { background: var(--night); color: var(--night-ink); }
-.c-bandeau .c-f-pure { fill: #3f8ef0; } .c-bandeau .c-f-secu { fill: #a5ccff; } .c-bandeau .c-f-frais { fill: #12b89f; } .c-bandeau .c-f-gain { fill: #9fe9dc; } .c-bandeau .c-f-taxe { fill: #a9b8d8; }
 
 /* Figures génériques */
 .c-t-cie { stroke: var(--c-cie); } .c-t-taxe { stroke: var(--c-taxe); } .c-e-taxe { border-color: var(--c-taxe) !important; background: color-mix(in srgb, var(--c-taxe) 10%, var(--surface)); } .c-f-cie { fill: var(--c-cie); background: var(--c-cie); }
 .c-dans { fill: #fff; font-weight: 600; } .c-f-taxe + .c-dans, .c-f-secu + .c-dans { fill: var(--ink); }
-.c-bandeau .c-f-cout { fill: #ff9a5c; }
 .c-etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45em; }
 .c-etapes.c-cote { grid-template-columns: repeat(auto-fit, minmax(9.5em, 1fr)); }
 .c-etapes li { display: flex; align-items: baseline; gap: 0.8em; padding: 0.55em 0.85em; border-radius: 0.35em; border: 1.5px solid; break-inside: avoid; }

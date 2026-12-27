@@ -12,7 +12,6 @@ const VIE_ENGAGEMENT = V.provisions + V.participation, VIE_FRAIS = V.exploitatio
 
 export function comptes() {
   return chapitre("comptes", {
-    strates: [{ nom: "Placements", v: 79, c: "secu" }, { nom: "Créances", v: 8, c: "cout" }, { nom: "Autres actifs", v: 7, c: "frais" }, { nom: "Réassureurs", v: 6, c: "taxe" }],
     chapeau: "Cinquante-quatre pages de chiffres, des codes étranges, des colonnes entières. Pourtant, dix minutes suffisent pour savoir si une compagnie va bien. Ce chapitre vous montre où regarder, sur de vrais comptes.",
     objectifs: ["situer les sept pièces d'un rapport annuel ;", "lire l'actif, puis le passif ;", "suivre la prime jusqu'au résultat technique ;", "passer du résultat technique au résultat net ;", "repérer un boni ou un mali dans les notes."],
     ouverture: {

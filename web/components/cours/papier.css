@@ -2,46 +2,43 @@
 @page { size: A4; margin: 20mm 20mm 15mm; }
 @page ouverture { margin: 0; }
 :root {
-  --page: #fff; --surface: #fff; --surface-2: #eef3fa; --ink: #0b1630; --ink-2: #44506b; --line: #cfd8e6; --grid: #dbe3ee; --axis: #8592aa;
-  --accent: #1550e0; --night: #0a1a3f; --night-2: #13285a; --night-ink: #f1f5fd; --night-ink-2: #b4c2df;
-  --series-1: #1a6fd0; --series-2: #d4540f; --series-3: #00907a;
-  --c-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", sans-serif;
+  --page: #fff; --surface: #fff; --surface-2: #e9f4f9; --ink: #22313f; --ink-2: #4a5b6b; --line: #d3dfe7; --grid: #dde7ed; --axis: #8797a5;
+  --accent: #2a66ac; --corail: #c73f2b; --brume: #e9f4f9; --soleil: #f7c548;
+  --series-1: #2a6fc4; --series-2: #e0482f; --series-3: #0b8f86;
+  --c-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", sans-serif; --c-titre: "Bricolage Grotesque Variable", sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { margin: 0; }
-.c-papier { font: 400 9.7pt/13.9pt "IBM Plex Serif", serif; font-feature-settings: "kern", "liga"; hyphens: none; }
+.c-papier { font: 400 var(--corps, 10pt)/var(--ligne, 14.1pt) "Source Serif 4", serif; font-feature-settings: "kern", "liga"; hyphens: none; }
 .c-papier p, .c-papier ul, .c-papier ol, .c-papier dl, .c-papier figure { margin: 0; padding: 0; }
 .c-papier p { orphans: 2; widows: 2; }
 .c-papier a { color: inherit; text-decoration: none; }
 .c-papier h1, .c-papier h2, .c-papier h3, .c-papier h4 { margin: 0; break-after: avoid; font-family: var(--c-sans); font-weight: 600; }
 
-/* Ouverture : une page entière */
-.c-papier .c-ouverture { page: ouverture; height: 297mm; break-after: page; position: relative; }
-.c-papier .c-bandeau { height: 142mm; position: relative; }
-.c-papier .c-titre { position: absolute; left: 20mm; top: 26mm; width: 116mm; }
-.c-papier .c-partie { font: 500 9.5pt/1.3 var(--c-sans); color: var(--night-ink-2); }
-.c-papier .c-numero { font: 500 9.5pt/1.3 var(--c-sans); color: var(--night-ink-2); margin-top: 0.5mm; }
-.c-papier h1 { font: 700 27pt/1.16 "Unbounded Variable"; letter-spacing: -0.015em; margin: 20mm 0 8mm; text-wrap: balance; }
-.c-papier .c-chapeau { font: 400 12.6pt/18pt "IBM Plex Serif"; text-wrap: pretty; }
-.c-papier .c-strates { position: absolute; right: 0; bottom: 0; width: 66.2mm; height: 132mm; }
-.c-papier .c-entree { padding: 14mm 20mm 0; }
-.c-papier .c-histoire { width: 122mm; }
-.c-papier .c-histoire h2, .c-papier .c-section > h2, .c-papier .c-exercices > h2, .c-papier .c-corriges > h2 { font: 600 12pt/16.4pt "Unbounded Variable"; letter-spacing: -0.015em; text-wrap: balance; }
-.c-papier .c-histoire h2 { margin-bottom: 3.5mm; }
-.c-papier .c-avis { position: absolute; left: 20mm; bottom: 17mm; width: 122mm; padding-top: 3mm; border-top: 0.5pt solid var(--axis); font: 400 8.2pt/11.8pt var(--c-sans); color: var(--ink-2); }
-.c-papier .c-objectifs { position: absolute; left: 149mm; top: 156.8mm; width: 41mm; font: 400 8.6pt/12pt var(--c-sans); }
-.c-papier .c-origine { position: absolute; left: 149mm; bottom: 17mm; width: 41mm; padding-top: 3mm; border-top: 0.5pt solid var(--axis); font: 400 8.2pt/11.8pt var(--c-sans); color: var(--ink-2); } .c-papier .c-origine b { display: block; font-weight: 600; color: var(--ink); } .c-papier .c-origine a { display: block; color: var(--accent); }
-.c-papier .c-objectifs h2 { font-size: 8.6pt; line-height: 12pt; margin-bottom: 2mm; }
-.c-papier .c-objectifs li { list-style: none; padding: 1.7mm 0; border-top: 0.5pt solid var(--line); }
+/* Ouverture : une page entière, le dessin en tête */
+.c-papier .c-ouverture { page: ouverture; height: 297mm; break-after: page; position: relative; overflow: hidden; }
+.c-scene { display: block; width: 100%; height: auto; }
+.c-papier .c-titre { padding: 9mm 20mm 0; }
+.c-papier .c-numero { font: 600 11pt/14pt var(--c-titre); color: var(--corail); }
+.c-papier h1 { font: 800 32pt/35pt var(--c-titre); letter-spacing: -0.03em; margin: 0.8mm 0 3mm; text-wrap: balance; }
+.c-papier .c-chapeau { font: 400 12.8pt/18pt "Source Serif 4"; max-width: 158mm; text-wrap: pretty; }
+.c-papier .c-entree { display: grid; grid-template-columns: 117mm 46mm; column-gap: 7mm; align-items: start; padding: 9mm 20mm 0; }
+.c-papier .c-histoire h2, .c-papier .c-section > h2, .c-papier .c-exercices > h2, .c-papier .c-corriges > h2 { font: 700 15pt/18.6pt var(--c-titre); letter-spacing: -0.018em; text-wrap: balance; }
+.c-papier .c-histoire h2 { margin-bottom: 2.4mm; }
+.c-papier .c-avis { position: absolute; left: 20mm; bottom: 13mm; width: 117mm; font: 400 8.2pt/11.6pt var(--c-sans); color: var(--ink-2); }
+.c-papier .c-objectifs { background: var(--brume); border-radius: 3.5mm; padding: 4.2mm 4mm 2.6mm; font: 400 8.8pt/12pt var(--c-sans); }
+.c-papier .c-objectifs h2 { font: 700 10.4pt/13pt var(--c-titre); margin-bottom: 1.4mm; }
+.c-papier .c-objectifs li { list-style: none; padding: 1.3mm 0; }
+.c-papier .c-origine { position: absolute; left: 144mm; bottom: 13mm; width: 46mm; font: 400 8.2pt/11.6pt var(--c-sans); color: var(--ink-2); } .c-papier .c-origine b { display: block; font-weight: 600; color: var(--ink); } .c-papier .c-origine a { display: block; color: var(--accent); }
 
 /* Corps : le texte à gauche, les traductions en marge */
 .c-papier .c-corps, .c-papier .c-essentiel, .c-papier .c-exercices, .c-papier .c-corriges, .c-papier .c-sources { page: var(--p); }
 .c-papier .c-corps { width: 122mm; }
 .c-papier .c-section + .c-section { margin-top: 8mm; }
-.c-papier .c-section > h2 { margin-bottom: 2.6mm; padding-left: 12.5mm; position: relative; }
-.c-papier .c-section > h2 .c-n-section { position: absolute; left: 0; color: var(--accent); }
-.c-papier h3 { font-size: 10.4pt; line-height: 14.4pt; margin-top: 1.5mm; }
+.c-papier .c-section > h2 { margin-bottom: 2.6mm; padding-left: 13.5mm; position: relative; }
+.c-papier .c-section > h2 .c-n-section { position: absolute; left: 0; color: var(--corail); }
+.c-papier h3 { font: 700 11.4pt/14.6pt var(--c-titre); letter-spacing: 0.004em; margin-top: 1.5mm; }
 .c-papier .c-bloc { margin-bottom: 2.3mm; }
 .c-papier .c-b-h3 { margin-bottom: 1mm; break-after: avoid; }
 .c-papier .c-marge { float: right; clear: right; width: 41mm; margin: 0.4mm -48mm 3mm 0; font: 400 8pt/11pt var(--c-sans); break-inside: avoid; }
@@ -54,24 +51,24 @@ body { margin: 0; }
 
 /* Encadrés : une forme par rôle */
 .c-papier .c-etiquette { font: 600 7.8pt/11pt var(--c-sans); color: var(--ink-2); display: flex; justify-content: space-between; } .c-papier .c-etiquette span { font-weight: 400; }
-.c-papier h4 { font-size: 10.6pt; line-height: 14.4pt; margin: 0.3mm 0 1.4mm; }
+.c-papier h4 { font: 700 11.4pt/14.8pt var(--c-titre); letter-spacing: 0.004em; margin: 0.3mm 0 1.4mm; }
 .c-papier .c-calcul, .c-papier .c-loi, .c-papier .c-erreur, .c-papier .c-definition, .c-papier .c-formule, .c-papier .c-figure, .c-papier .c-tableau { break-inside: avoid; }
 .c-papier :is(.c-b-calcul, .c-b-loi, .c-b-erreur, .c-b-definition, .c-b-formule, .c-b-figure, .c-b-tableau) { margin-top: 3.8mm; margin-bottom: 4.4mm; }
-.c-papier .c-definition { background: var(--c-teinte); border-radius: 1.5mm; padding: 3.2mm 4mm; } .c-papier .c-definition b { font-family: var(--c-sans); font-weight: 600; margin-right: 1.5mm; }
-.c-papier .c-formule { border: solid var(--ink); border-width: 0.6pt 0; padding: 2.8mm 0; text-align: center; font: 500 12.4pt/1.3 var(--c-sans); } .c-papier .c-formule i { font-style: normal; color: var(--accent); margin: 0 1.2mm; }
-.c-papier .c-calcul { padding: 2.6mm 4mm 2.8mm; border: 0.5pt solid #bfd0ea; border-radius: 1mm; background: #fbfdff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15'%3E%3Cpath d='M15 0H0V15' fill='none' stroke='%23dce7f7' stroke-width='.7'/%3E%3C/svg%3E"); }
+.c-papier .c-definition { background: var(--brume); border-radius: 3mm; padding: 3.2mm 4.5mm; } .c-papier .c-definition b { font-family: var(--c-sans); font-weight: 600; margin-right: 1.5mm; }
+.c-papier .c-formule { background: #fdf1cc; border-radius: 3mm; padding: 3.2mm 4mm; text-align: center; font: 500 12.4pt/1.3 var(--c-sans); } .c-papier .c-formule i { font-style: normal; font-weight: 600; color: var(--corail); margin: 0 1.2mm; }
+.c-papier .c-calcul { padding: 2.6mm 4mm 2.8mm; border: 0.75pt solid #a9c8e2; border-radius: 3mm; background: #fbfdff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15'%3E%3Cpath d='M15 0H0V15' fill='none' stroke='%23dfeaf4' stroke-width='.7'/%3E%3C/svg%3E"); }
 .c-papier .c-calcul dl { font: 400 9pt/13.4pt var(--c-sans); margin: 1.6mm 0; font-variant-numeric: tabular-nums; }
-.c-papier .c-calcul dl > div { display: grid; grid-template-columns: 42mm 1fr auto; column-gap: 3mm; padding: 0.55mm 0; border-top: 0.5pt solid #bfd0ea; } .c-papier .c-calcul dl > div:last-child { border-bottom: 0.5pt solid #bfd0ea; }
+.c-papier .c-calcul dl > div { display: grid; grid-template-columns: 42mm 1fr auto; column-gap: 3mm; padding: 0.55mm 0; border-top: 0.5pt solid #b9d0e3; } .c-papier .c-calcul dl > div:last-child { border-bottom: 0.5pt solid #b9d0e3; }
 .c-papier .c-calcul dl:last-child { margin-bottom: 0.8mm; } .c-papier .c-calcul dt, .c-papier .c-calcul dd { margin: 0; } .c-papier .c-calcul dd:last-child { text-align: right; } .c-papier .c-op { color: var(--ink-2); }
 .c-papier .c-res dt, .c-papier .c-res dd:last-child { font-weight: 600; }
-.c-papier .c-loi { border-top: 2.4pt double var(--ink); border-bottom: 0.5pt solid var(--ink); padding: 2.4mm 0 2.8mm; } .c-papier .c-ref { font: 400 8pt/11pt var(--c-sans); color: var(--ink-2); margin-top: 1.6mm; }
-.c-papier .c-erreur { background: var(--c-alerte); border-radius: 1.5mm; padding: 2.8mm 4mm 3.4mm; } .c-papier .c-erreur .c-etiquette { color: #9c3a06; }
+.c-papier .c-loi { background: #f8ecd3; border-radius: 3mm; padding: 2.8mm 4.5mm 3.2mm; } .c-papier .c-ref { font: 400 8pt/11pt var(--c-sans); color: var(--ink-2); margin-top: 1.6mm; }
+.c-papier .c-erreur { background: #fde9e4; border-radius: 3mm; padding: 2.8mm 4.5mm 3.6mm; } .c-papier .c-erreur .c-etiquette { color: #a8301d; }
 .c-papier .c-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 2.6mm; font: 400 8.8pt/12.6pt var(--c-sans); }
-.c-papier .c-duo > div { background: var(--surface); border-radius: 1mm; padding: 2.2mm 2.8mm 2.6mm; } .c-papier .c-duo .c-op { color: var(--ink); font-weight: 600; margin: 0.6mm 0; }
+.c-papier .c-duo > div { background: var(--surface); border-radius: 2mm; padding: 2.2mm 2.8mm 2.6mm; } .c-papier .c-duo .c-op { color: var(--ink); font-weight: 600; margin: 0.6mm 0; }
 .c-papier .c-verdict { display: flex; align-items: center; gap: 1.2mm; font-weight: 600; } .c-papier .c-verdict svg { width: 3.4mm; height: 3.4mm; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.c-papier .c-faux .c-verdict { color: #a83c06; } .c-papier .c-juste .c-verdict { color: #00725f; }
+.c-papier .c-faux .c-verdict { color: #a8301d; } .c-papier .c-juste .c-verdict { color: #066b64; }
 
-.c-papier figcaption { font: 500 9.2pt/12.8pt var(--c-sans); margin-bottom: 2.4mm; text-wrap: pretty; } .c-papier figcaption span { color: var(--accent); font-weight: 600; margin-right: 1mm; }
+.c-papier figcaption { font: 700 10.6pt/13.6pt var(--c-titre); margin-bottom: 2.2mm; text-wrap: pretty; } .c-papier figcaption span { color: var(--corail); margin-right: 1mm; }
 .c-papier .c-note { font: 400 7.9pt/11pt var(--c-sans); color: var(--ink-2); margin-top: 2mm; }
 .c-papier .c-legende { font: 400 8pt/11pt var(--c-sans); margin-bottom: 2mm; } .c-papier .c-cycle { font: 400 8.6pt/12pt var(--c-sans); } .c-papier .c-etape { padding: 0.45em 0.8em; }
 .c-papier table { width: 100%; border-collapse: collapse; font: 400 8.6pt/12.2pt var(--c-sans); font-variant-numeric: tabular-nums; }
@@ -81,33 +78,30 @@ body { margin: 0; }
 .c-papier .c-total tbody tr:last-child > * { font-weight: 600; border-bottom: 0.8pt solid var(--ink); }
 
 /* Fin de chapitre */
-.c-papier .c-essentiel { clear: both; margin-top: 8mm; background: var(--night); color: var(--night-ink); border-radius: 1.5mm; padding: 4mm 6mm 4mm; break-inside: avoid; width: 170mm; }
-.c-papier .c-essentiel h2 { font: 600 12pt/16.4pt "Unbounded Variable"; margin-bottom: 2mm; }
-.c-papier .c-essentiel ul { columns: 2; column-gap: 8mm; font: 400 8.9pt/12.6pt var(--c-sans); } .c-papier .c-essentiel li { list-style: none; break-inside: avoid; padding: 1.3mm 0; border-top: 0.5pt solid rgb(180 194 223 / 0.45); }
-.c-papier .c-exercices { clear: both; margin-top: 8mm; width: 170mm; } .c-papier .c-exercices ol { columns: 2; column-gap: 8mm; font: 400 8.7pt/12.3pt var(--c-sans); } .c-papier .c-exercices > h2 { margin-bottom: 3mm; }
+.c-papier .c-essentiel { clear: both; margin-top: var(--fin, 8mm); background: #fdeab3; border-radius: 4mm; padding: 4.4mm 6.5mm 4mm; break-inside: avoid; width: 170mm; }
+.c-papier .c-essentiel h2 { font: 700 15pt/18.6pt var(--c-titre); letter-spacing: -0.018em; margin-bottom: 1.6mm; }
+.c-papier .c-essentiel ul { columns: 2; column-gap: 8mm; font: 400 8.9pt/12.6pt var(--c-sans); } .c-papier .c-essentiel li { list-style: none; break-inside: avoid; padding: 1.3mm 0; border-top: 0.6pt solid #dfbf60; }
+.c-papier .c-exercices { clear: both; margin-top: var(--fin, 8mm); width: 170mm; } .c-papier .c-exercices ol { columns: 2; column-gap: 8mm; font: 400 8.7pt/12.3pt var(--c-sans); } .c-papier .c-exercices > h2 { margin-bottom: 3mm; }
 .c-papier .c-exercice { list-style: none; break-inside: avoid; margin-bottom: 3.2mm; }
-.c-papier :is(.c-exercices, .c-corriges) h3 { font-size: 9.2pt; line-height: 12.8pt; margin-top: 0; padding-left: 6.5mm; position: relative; } .c-papier :is(.c-exercices, .c-corriges) h3 span { position: absolute; left: 0; color: var(--accent); }
+.c-papier :is(.c-exercices, .c-corriges) h3 { font-size: 10pt; line-height: 12.8pt; margin-top: 0; padding-left: 6.5mm; position: relative; } .c-papier :is(.c-exercices, .c-corriges) h3 span { position: absolute; left: 0; color: var(--corail); }
 .c-papier .c-champs { display: flex; flex-wrap: wrap; gap: 0.4mm 4mm; font: 400 8.4pt/13.6pt var(--c-sans); margin-top: 0.4mm; } .c-papier .c-champs i { display: inline-block; width: 13mm; border-bottom: 0.8pt dotted var(--ink-2); margin: 0 0.8mm; }
-.c-papier .c-corriges { clear: both; margin-top: 5mm; width: 170mm; } .c-papier .c-corriges ol { columns: 2; column-gap: 8mm; margin-top: 2mm; } .c-papier .c-corriges li { list-style: none; break-inside: avoid; margin-bottom: 2.4mm; font: 400 8.3pt/11.7pt var(--c-sans); } .c-papier .c-corriges h3 { font-size: 8.5pt; line-height: 11.7pt; }
-.c-papier .c-sources { break-inside: avoid; margin-top: 5mm; width: 170mm; font: 400 7.5pt/10.4pt var(--c-sans); color: var(--ink-2); } .c-papier .c-sources h2 { font-size: 9pt; color: var(--ink); margin-bottom: 1.2mm; } .c-papier .c-sources ul { columns: 3; column-gap: 6mm; } .c-papier .c-sources li { list-style: none; break-inside: avoid; margin-bottom: 0.8mm; } .c-papier .c-sources b { font-weight: 600; color: var(--ink); } .c-papier .c-sources p { margin-top: 1.5mm; }
+.c-papier .c-corriges { clear: both; margin-top: 5mm; width: 170mm; } .c-papier .c-corriges ol { columns: 2; column-gap: 8mm; margin-top: 2mm; } .c-papier .c-corriges li { list-style: none; break-inside: avoid; margin-bottom: 2.4mm; font: 400 8.3pt/11.7pt var(--c-sans); } .c-papier .c-corriges h3 { font-size: 9.2pt; line-height: 11.9pt; }
+.c-papier .c-sources { break-inside: avoid; margin-top: 5mm; width: 170mm; font: 400 7.5pt/10.4pt var(--c-sans); color: var(--ink-2); } .c-papier .c-sources h2 { font: 700 10pt/13pt var(--c-titre); color: var(--ink); margin-bottom: 1.2mm; } .c-papier .c-sources ul { columns: 3; column-gap: 6mm; } .c-papier .c-sources li { list-style: none; break-inside: avoid; margin-bottom: 0.8mm; } .c-papier .c-sources b { font-weight: 600; color: var(--ink); } .c-papier .c-sources p { margin-top: 1.5mm; }
 .c-papier .c-etapes { font: 400 8.6pt/12pt var(--c-sans); } .c-papier .c-triangle { overflow: visible; }
 
 /* Couverture et table des matières */
-.c-couverture { page: ouverture; break-after: page; height: 297mm; position: relative; overflow: hidden; background: var(--night); color: var(--night-ink); padding: 26mm 20mm 0; }
-.c-couverture p, .c-couverture h1 { margin: 0; } .c-couverture > p:first-child { font: 500 10.5pt/1.3 var(--c-sans); color: var(--night-ink-2); }
-.c-couverture h1 { font: 700 44pt/1.1 "Unbounded Variable"; letter-spacing: -0.02em; margin: 20mm 0 9mm; }
-.c-couverture .c-sous-titre { font: 400 14.5pt/21pt "IBM Plex Serif"; width: 128mm; text-wrap: pretty; }
-.c-couverture .c-public { position: absolute; left: 20mm; top: 158mm; width: 74mm; font: 400 9.5pt/14pt var(--c-sans); color: var(--night-ink-2); text-wrap: pretty; }
-/* une tour par partie, un étage par chapitre */
-.c-tours { position: absolute; right: 0; bottom: 0; display: flex; align-items: flex-end; gap: 1mm; } .c-tours > div { display: flex; flex-direction: column; gap: 0.5mm; width: 25mm; } .c-tours i { display: block; height: 18mm; }
-.c-tours > div:nth-child(4) i { height: 34mm; } .c-tours > div:nth-child(1) i { height: 11mm; } .c-tours > div:nth-child(2) i { height: 17mm; }
-.c-table { page: table; break-after: page; font: 400 8.8pt/12.4pt var(--c-sans); }
-.c-table h2 { font: 700 20pt/1.2 "Unbounded Variable"; letter-spacing: -0.015em; margin: 0 0 6mm; } .c-table h3 { font: 600 11pt/15pt var(--c-sans); color: var(--accent); margin: 0 0 1.5mm; break-after: avoid; }
-.c-table > div { margin-bottom: 6mm; } .c-table > div:nth-of-type(3) { break-before: page; } .c-table ol { margin: 0; padding: 0; list-style: none; } .c-table li { break-inside: avoid; border-top: 0.5pt solid var(--line); padding: 1.7mm 0; }
-.c-table a { display: grid; grid-template-columns: 10mm 1fr auto; font-size: 10.4pt; line-height: 14.4pt; color: inherit; text-decoration: none; } .c-table a span { color: var(--accent); font-weight: 600; } .c-table a b { font-weight: 600; } .c-table a i { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; } .c-table p { margin: 0 14mm 0 10mm; color: var(--ink-2); }
-@page annexe { @top-left { content: "Annexes"; font: 500 7.6pt/1 "IBM Plex Sans"; color: #44506b; vertical-align: middle; } @top-right { content: counter(page); font: 600 8.5pt/1 "IBM Plex Sans"; color: #0b1630; vertical-align: middle; } }
-.c-annexe { page: annexe; break-before: page; font: 400 8.6pt/12.2pt var(--c-sans); } .c-annexe h2 { font: 700 20pt/1.2 "Unbounded Variable"; letter-spacing: -0.015em; margin: 0 0 3mm; } .c-annexe p { margin: 0 0 5mm; color: var(--ink-2); max-width: 122mm; }
+.c-couverture { page: ouverture; break-after: page; height: 297mm; position: relative; overflow: hidden; } .c-couverture p, .c-couverture h1 { margin: 0; }
+.c-couverture h1 { position: absolute; top: 17mm; left: 0; right: 0; text-align: center; font: 800 60pt/1 var(--c-titre); letter-spacing: -0.035em; }
+.c-couverture .c-sous-titre { font: 500 19pt/26pt var(--c-titre); letter-spacing: -0.012em; padding: 12mm 20mm 0; max-width: 178mm; text-wrap: balance; }
+.c-couverture .c-public { position: absolute; left: 20mm; right: 20mm; bottom: 13mm; display: flex; justify-content: space-between; align-items: baseline; font: 400 9pt/13pt var(--c-sans); color: var(--ink-2); } .c-couverture .c-public b { font: 700 11.5pt/14pt var(--c-titre); color: var(--ink); }
+.c-table { page: table; break-after: page; font: 400 8.6pt/11.8pt var(--c-sans); }
+.c-table h2 { font: 800 28pt/1.1 var(--c-titre); letter-spacing: -0.03em; margin: 0 0 5mm; } .c-table h3 { font: 700 13pt/16pt var(--c-titre); color: var(--corail); margin: 0 0 2mm; break-after: avoid; }
+.c-table > div { margin-bottom: 6mm; } .c-table > div:nth-of-type(3) { break-before: page; } .c-table ol { margin: 0; padding: 0; list-style: none; }
+.c-table li { break-inside: avoid; display: grid; grid-template-columns: 27mm 1fr; column-gap: 5mm; align-content: center; min-height: 13.6mm; } .c-table li + li { margin-top: 2mm; } .c-table .c-scene { grid-row: 1 / span 2; width: 27mm; height: 13.6mm; border-radius: 1.6mm; }
+.c-table li:not(:has(svg)) { min-height: 0; } .c-table li:not(:has(svg)) > * { grid-column: 2; }
+.c-table a { align-self: end; display: grid; grid-template-columns: 8.5mm 1fr auto; font: 700 11.4pt/14.4pt var(--c-titre); color: inherit; text-decoration: none; } .c-table a span { color: var(--corail); } .c-table a b { font-weight: 700; } .c-table a i { font-style: normal; font-variant-numeric: tabular-nums; } .c-table p { margin: 0 14mm 0 8.5mm; color: var(--ink-2); }
+@page annexe { @top-left { content: "Annexes"; font: 500 7.6pt/1 "IBM Plex Sans"; color: #4a5b6b; vertical-align: middle; } @top-right { content: counter(page); font: 600 8.5pt/1 "IBM Plex Sans"; color: #22313f; vertical-align: middle; } }
+.c-annexe { page: annexe; break-before: page; font: 400 8.6pt/12.2pt var(--c-sans); } .c-annexe h2 { font: 800 28pt/1.1 var(--c-titre); letter-spacing: -0.03em; margin: 0 0 3mm; } .c-annexe p { margin: 0 0 5mm; color: var(--ink-2); max-width: 122mm; }
 .c-annexe table { width: 100%; border-collapse: collapse; } .c-annexe tr { break-inside: avoid; } .c-annexe :is(th, td) { text-align: left; vertical-align: baseline; font-weight: 400; padding: 1mm 4mm 1mm 0; border-bottom: 0.5pt solid var(--line); } .c-annexe tbody th { font-weight: 600; } .c-annexe thead th { font-weight: 600; border-bottom: 0.8pt solid var(--ink); }
-#formulaire td:first-child { color: var(--accent); font-weight: 600; width: 10mm; } #formulaire :is(th, td) { font-size: 9.6pt; line-height: 13.6pt; padding-block: 1.9mm; } #formulaire th { width: 52mm; }
+#formulaire td:first-child { color: var(--corail); font-weight: 600; width: 10mm; } #formulaire :is(th, td) { font-size: 9.6pt; line-height: 13.6pt; padding-block: 1.9mm; } #formulaire th { width: 52mm; }
 #lexique td[lang="ar"], #lexique thead th:nth-child(3) { text-align: right; } #lexique td[lang="ar"] { font-size: 9.6pt; line-height: 13.6pt; } #lexique :is(td, th):last-child { text-align: right; padding-right: 0; width: 12mm; color: var(--ink-2); }
-.c-tours .c-f-pure { background: #3f8ef0; } .c-tours .c-f-secu { background: #a5ccff; } .c-tours .c-f-frais { background: #12b89f; } .c-tours .c-f-gain { background: #9fe9dc; }

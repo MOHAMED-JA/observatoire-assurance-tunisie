@@ -17,7 +17,6 @@ export function vie(m: Marche) {
   const primes = m.dernier("primes_nettes_marche.vie"), tot = m.dernier("primes_nettes_marche.total");
   const pm = [...m.vie.filter((a) => a.annee < 2025 && a.valeurs.provision_mathematique != null).map((a) => ({ annee: a.annee, v: a.valeurs.provision_mathematique! })), { annee: 2025, v: V.provisionMathematique[2] }];
   return chapitre("vie", {
-    strates: [{ nom: "Épargne", v: 46, c: "pure" }, { nom: "Retraite", v: 22, c: "secu" }, { nom: "Décès", v: 20, c: "cout" }, { nom: "Intérêts", v: 12, c: "gain" }],
     chapeau: "Ici, on ne répare rien. On promet une somme, à une date ou à un événement, et on calcule aujourd'hui ce qu'il faut mettre de côté pour tenir parole dans vingt ans.",
     objectifs: ["choisir entre décès, épargne et retraite ;", "lire une table de mortalité ;", "calculer une valeur actuelle et une prime pure ;", "suivre une provision mathématique année après année ;", "expliquer rachat, réduction et avantage fiscal."],
     ouverture: {

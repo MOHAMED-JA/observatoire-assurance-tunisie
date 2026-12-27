@@ -6,7 +6,6 @@ const EFFECTIFS = [["MAE", 602], ["STAR", 560], ["COMAR", 383], ["Lloyd Tunisien
 
 export function metiers() {
   return chapitre("metiers", {
-    strates: [{ nom: "Vendre", v: 30, c: "pure" }, { nom: "Gérer", v: 35, c: "secu" }, { nom: "Calculer", v: 20, c: "gain" }, { nom: "Contrôler", v: 15, c: "frais" }],
     chapeau: "On n'entre presque jamais dans l'assurance par vocation. On y arrive par un stage, une annonce, un cousin. Et souvent, on y reste. Voici pourquoi, et par quelle porte entrer.",
     objectifs: ["situer les grands métiers et leur quotidien ;", "choisir une porte d'entrée selon son profil ;", "connaître les conditions de la carte professionnelle ;", "préparer un entretien d'embauche ;", "organiser ses cent premiers jours."],
     ouverture: {

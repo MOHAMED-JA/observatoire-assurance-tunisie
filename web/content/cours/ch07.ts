@@ -10,7 +10,6 @@ export function droit(m: Marche) {
   const docs = (m.lire("reglementation") as { documents: { type: string }[] }).documents;
   const n = (...t: string[]) => docs.filter((d) => t.includes(d.type)).length;
   return chapitre("droit", {
-    strates: [{ nom: "Lois et code", v: 34, c: "pure" }, { nom: "Décrets", v: 24, c: "secu" }, { nom: "Arrêtés", v: 24, c: "frais" }, { nom: "Règlements", v: 18, c: "gain" }],
     chapeau: "Personne ne connaît tous les textes par cœur. Les professionnels savent où chercher, dans quel ordre, et comment lire un article sans se tromper.",
     objectifs: ["classer une loi, un décret, un arrêté et un règlement du CGA ;", "vous repérer dans le code des assurances ;", "lire un article avec une méthode en cinq questions ;", "citer les assurances obligatoires ;", "vérifier qu'un texte est toujours en vigueur."],
     ouverture: {

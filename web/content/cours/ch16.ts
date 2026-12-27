@@ -12,7 +12,6 @@ const RESTE = CONTRATS.map((c) => Math.round(ppna(c[2], c[3]))), PPNA = RESTE.re
 
 export function provisions() {
   return chapitre("provisions", {
-    strates: [{ nom: "Autres", v: 3, c: "frais" }, { nom: "Mathématique", v: 51, c: "pure" }, { nom: "Sinistres à payer", v: 37, c: "cout" }, { nom: "Primes non acquises", v: 9, c: "secu" }],
     chapeau: "Le 31 décembre, à minuit, la caisse est pleine. Presque rien de cet argent n'appartient à la compagnie. Ce chapitre apprend à compter ce qu'elle doit, y compris pour des accidents dont personne ne lui a encore parlé.",
     objectifs: ["calculer une provision pour primes non acquises ;", "évaluer un sinistre à payer dossier par dossier ;", "construire un triangle et en tirer les IBNR ;", "savoir quand ajouter une provision pour risques en cours ;", "reconnaître une provision insuffisante."],
     ouverture: {

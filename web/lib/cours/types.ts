@@ -32,12 +32,8 @@ export interface Reponse { label: string; valeur: number; unite: "DT" | "%" | "M
 export interface Exercice { titre: string; enonce: string; reponses: Reponse[]; corrige: string[] }
 export interface Source { titre: string; detail: string; url?: string }
 
-/** Étage du dessin d'ouverture : hauteurs proportionnelles à de vrais nombres du chapitre. */
-export interface Etage { nom: string; v: number; c: "pure" | "secu" | "frais" | "gain" | "taxe" | "cout" }
-
 export interface Chapitre {
   id: string;
-  strates: Etage[];
   numero: number;
   partie: string;
   titre: string;

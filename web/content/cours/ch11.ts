@@ -13,7 +13,6 @@ const NAV = avarieCommune([8_000_000, 1_200_000, 800_000], [0, 0, 300_000], 200_
 export function transport(m: Marche) {
   const tr = m.dernier("primes_nettes_marche.transport"), cr = m.dernier("primes_nettes_marche.credit_export"), ag = m.dernier("primes_nettes_marche.agricole"), tot = m.dernier("primes_nettes_marche.total");
   return chapitre("transport", {
-    strates: [{ nom: "Transport", v: 58, c: "pure" }, { nom: "Crédit", v: 24, c: "gain" }, { nom: "Agricole", v: 18, c: "cout" }],
     chapeau: "Trois petites branches par la taille, trois grandes par l'utilité : sans elles, pas d'importation sereine, pas d'exportation à crédit, pas de prêt au céréalier.",
     objectifs: ["calculer la valeur assurée d'une marchandise ;", "distinguer avarie particulière et avarie commune ;", "répartir une avarie commune entre les intéressés ;", "suivre une facture impayée jusqu'à l'indemnité ;", "expliquer à un agriculteur ce que couvre la grêle."],
     ouverture: {
