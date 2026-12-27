@@ -12,6 +12,7 @@ import { IDS, numero, voisins } from "@/content/cours/plan";
 import { BRANCHES_MARCHE, COMPAGNIES25, PENETRATION, PRIMES_PAYS } from "@/lib/cours/pays2025";
 import { combine, fonds } from "@/lib/cours/takaful";
 import { TERMES } from "@/lib/cours/termes";
+import { niveau, note } from "@/lib/cours/vigilance";
 import type { Bloc, Chapitre } from "@/lib/cours/types";
 
 const chapitres: Chapitre[] = IDS.map(lireChapitre);
@@ -22,7 +23,7 @@ const json = (f: string) => JSON.parse(readFileSync(`public/textes/${f}`, "utf8"
 
 describe("cours : structure", () => {
   it("chaque chapitre du plan est rédigé, dans l'ordre", () => {
-    expect(IDS).toHaveLength(24);
+    expect(IDS).toHaveLength(25);
     expect(Object.keys(CHAPITRES).sort()).toEqual([...IDS].sort());
     chapitres.forEach((c, i) => { expect(c.id).toBe(IDS[i]); expect(c.numero).toBe(i + 1); });
     expect(voisins("utilite").avant).toBeUndefined();
@@ -41,7 +42,7 @@ describe("cours : structure", () => {
         const ns = new Set(chapitres.flatMap(blocs).flatMap((b) => (b.t === t ? [b.n] : [])));
         for (const m of brut.matchAll(new RegExp(`${genre} (\\d+\\.\\d+)`, "gi"))) expect(ns.has(m[1]!), `${c.id} : ${m[0]}`).toBe(true);
       }
-      for (const m of brut.matchAll(/chapitres? (\d+)(?!\d*\.)/g)) expect(Number(m[1]), `${c.id} : ${m[0]}`).toBeLessThanOrEqual(24);
+      for (const m of brut.matchAll(/chapitres? (\d+)(?!\d*\.)/g)) expect(Number(m[1]), `${c.id} : ${m[0]}`).toBeLessThanOrEqual(IDS.length);
     }
   });
 
@@ -150,8 +151,19 @@ it("takaful : le bilan combiné s'équilibre, colonne par colonne", () => {
   for (const [a, b, t] of [[401_193_629, 86_014_479, 487_208_108], [177_159_790, 42_161_959, 219_321_749]]) expect(Math.abs(a! + b! - t!)).toBeLessThanOrEqual(1);
 });
 
+it("vigilance : espèces, personne exposée et note décident du niveau", () => {
+  const n = note({ client: 1, produit: 2, canal: 2, zone: 1 });
+  expect(n).toBeCloseTo(1.5, 9);
+  expect(note({ client: 4, produit: 4, canal: 4, zone: 4 })).toBeCloseTo(4, 9);
+  expect(niveau({ note: n, especes: 4_999, ppe: false })).toBe("simplifiée");
+  expect(niveau({ note: n, especes: 5_000, ppe: false })).toBe("renforcée");
+  expect(niveau({ note: n, especes: 0, ppe: true })).toBe("renforcée");
+  expect(niveau({ note: 2, especes: 0, ppe: false })).toBe("normale");
+  expect(niveau({ note: 3, especes: 0, ppe: false })).toBe("renforcée");
+});
+
 it("le PDF publié contient la couverture et les annexes", () => {
   const f = readFileSync(`public/${PDF_COURS}`).toString("latin1");
   expect((f.match(/\/Type\s*\/Page\b/g) ?? []).length).toBeGreaterThan(150);
-  expect(numero("metiers")).toBe(24);
+  expect(numero("metiers")).toBe(25);
 });

@@ -107,7 +107,7 @@ export function droit(m: Marche) {
         h3("L'argent sale"),
         p("La loi organique n° 2015-26 oblige les compagnies et les intermédiaires à connaître leurs clients. Un contrat d'épargne payé en espèces puis racheté un mois plus tard peut servir à blanchir de l'argent. Le professionnel vérifie l'identité, cherche qui profite réellement du contrat, garde les pièces et signale toute opération suspecte à la Commission tunisienne des analyses financières. Il ne prévient jamais le client de ce signalement."),
         h3("Les données personnelles"),
-        p("Un dossier santé ou un procès-verbal d'accident contient ce qu'une personne a de plus intime. La loi organique n° 2004-63 protège ces données. En pratique : ne demandez que l'utile, ne laissez pas un bulletin de soins sur un bureau, n'envoyez pas un dossier médical par messagerie personnelle."),
+        p(`Un dossier santé ou un procès-verbal d'accident contient ce qu'une personne a de plus intime. La loi organique n° 2004-63 protège ces données. En pratique : ne demandez que l'utile, ne laissez pas un bulletin de soins sur un bureau, n'envoyez pas un dossier médical par messagerie personnelle. Le chapitre ${numero("conformite")} revient en détail sur ces deux lois.`),
         p("Un dernier conseil. Quand vous citez un texte, donnez son nom, son numéro, sa date et l'article. « La loi dit que… » n'a jamais convaincu personne. « L'article 17 du code des assurances exige une notice » clôt souvent la discussion."),
       ),
     ],

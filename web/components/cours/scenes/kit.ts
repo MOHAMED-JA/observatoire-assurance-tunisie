@@ -1,4 +1,4 @@
-/** Dessins du cours : pièces communes aux 24 scènes. Tout est tracé ici, sans image extérieure ; chaque pièce rend un fragment SVG. */
+/** Dessins du cours : pièces communes aux scènes. Tout est tracé ici, sans image extérieure ; chaque pièce rend un fragment SVG. */
 export const C = {
   encre: "#22313f", ciel: "#cfe8f3", brume: "#e9f4f9", bleu: "#2f6fb7", bleuNuit: "#24364b", corail: "#e8543f", soleil: "#f7c548", olive: "#6f9155", feuille: "#5c7f46",
   sable: "#f3dfb8", dune: "#e9cf9f", mer: "#6fb3cf", ecume: "#a9d6e6", route: "#5a6570", chaux: "#fff", ombre: "#e3ecf2", creme: "#f7ede0", bois: "#a9764a", boisF: "#7a5a3c", gris: "#9fb0bf", grisF: "#5d7084",

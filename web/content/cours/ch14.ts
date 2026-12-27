@@ -58,7 +58,7 @@ export function distribution(m: Marche) {
       ),
       section("vendre", "Conduire une vente honnête",
         p("Une bonne vente ne commence pas par un tarif. Elle commence par des questions."),
-        p("Avant même de proposer, il faut savoir à qui l'on vend. La loi contre le blanchiment et le financement du terrorisme oblige à identifier le client et le bénéficiaire réel, à se méfier des versements inhabituels et à garder les documents. L'assurance vie est la plus exposée, parce qu'elle permet de faire entrer puis sortir de grosses sommes."),
+        p(`Avant même de proposer, il faut savoir à qui l'on vend. La loi contre le blanchiment et le financement du terrorisme oblige à identifier le client et le bénéficiaire réel, à se méfier des versements inhabituels et à garder les documents. L'assurance vie est la plus exposée, parce qu'elle permet de faire entrer puis sortir de grosses sommes. Le chapitre ${numero("conformite")} donne les seuils et la marche à suivre.`),
         etapes("Un entretien en cinq temps", { etapes: [
           { t: "Écouter", x: "« Racontez-moi : qui conduit, où dort la voiture, que transportez-vous ? »", c: "prix" },
           { t: "Reformuler", x: "« Si je comprends bien, une semaine sans camionnette vous coûterait cher. »", c: "prix" },

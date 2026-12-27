@@ -5,6 +5,7 @@ import { couvrir } from "@/lib/cours/placements";
 import { auDela } from "@/lib/cours/hasard";
 import { chainLadder } from "@/lib/cours/provisions";
 import { plein, quotePart, xl } from "@/lib/cours/reassurance";
+import { niveau, note, POIDS, SEUIL_ESPECES } from "@/lib/cours/vigilance";
 import { fonds, MOUDHARABA_MAX, WAKALA_MAX } from "@/lib/cours/takaful";
 import { l, primesPures } from "@/lib/cours/viager";
 import { avarieCommune, sousAssurance } from "@/lib/cours/biens";
@@ -339,6 +340,26 @@ export const CALCULS: Record<string, FicheCalcul> = {
         { nom: "Couverture", calcul: `${nb(reste, 1)} ÷ ${nb(e.nonVie, 1)}`, montant: `${nb(reste / e.nonVie, 2)} fois`, fort: true },
       ],
       phrase: reste <= 0 ? "La perte a tout emporté : il ne reste rien pour tenir les promesses." : reste < e.nonVie ? "La marge est insuffisante : le CGA demandera un plan de redressement." : reste < 1.5 * e.nonVie ? "La compagnie respecte la loi, avec peu d'air." : "La compagnie peut absorber une autre mauvaise surprise.",
+    };
+  }),
+  conformite: fiche({ client: 2, produit: 3, canal: 2, especes: 3_000, ppe: 0 }, [
+    { id: "client", nom: "Risque du client", min: 1, max: 4, pas: 1, lire: (v) => `${nb(v)} sur 4` },
+    { id: "produit", nom: "Risque du produit", min: 1, max: 4, pas: 1, lire: (v) => `${nb(v)} sur 4` },
+    { id: "canal", nom: "Risque du réseau de vente", min: 1, max: 4, pas: 1, lire: (v) => `${nb(v)} sur 4` },
+    { id: "especes", nom: "Total payé en espèces", min: 0, max: 20_000, pas: 500, lire: argent },
+    { id: "ppe", nom: "Personne politiquement exposée", min: 0, max: 1, pas: 1, lire: (v) => (v ? "oui" : "non") },
+  ], ({ client, produit, canal, especes, ppe }) => {
+    const n = note({ client, produit, canal, zone: 1 }), niv = niveau({ note: n, especes, ppe: ppe === 1 }), cash = especes >= SEUIL_ESPECES;
+    return {
+      lignes: [
+        { nom: "Note du dossier", calcul: `${client} × ${pct(POIDS.client)} + ${produit} × ${pct(POIDS.produit)} + ${canal} × ${pct(POIDS.canal)} + 1 × ${pct(POIDS.zone)}`, montant: `${nb(n, 1)} sur 4` },
+        { nom: "Espèces", calcul: `seuil : ${nb(SEUIL_ESPECES)} DT`, montant: cash ? "seuil atteint" : "sous le seuil" },
+        { nom: "Personne exposée", calcul: "accord de la direction", montant: ppe ? "exigé" : "non exigé" },
+        { nom: "Vigilance", calcul: "le plus sévère l'emporte", montant: niv, fort: true },
+      ],
+      phrase: (niv === "renforcée"
+        ? (ppe ? "La personne est exposée" : cash ? "Les espèces suffisent à décider" : "La note atteint 3") + " : on demande l'origine des fonds et l'on suit le contrat de près."
+        : niv === "normale" ? "Identité, activité, but du contrat : les vérifications habituelles suffisent." : "Le risque est faible : les vérifications s'allègent, elles ne disparaissent pas.") + " Un **soupçon**, lui, ne se note pas : il se transmet à la conformité. Client en Tunisie ; poids et seuil de 3 fictifs.",
     };
   }),
   marche: fiche({ vie: 0.14, reste: 0.08, pib: 0.07 }, [

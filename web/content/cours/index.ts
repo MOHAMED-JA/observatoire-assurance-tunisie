@@ -22,9 +22,10 @@ import { comptabilite } from "./ch18";
 import { comptes } from "./ch19";
 import { ratios } from "./ch20";
 import { solvabilite } from "./ch21";
-import { marche } from "./ch22";
-import { maghreb } from "./ch23";
-import { metiers } from "./ch24";
+import { conformite } from "./ch22";
+import { marche } from "./ch23";
+import { maghreb } from "./ch24";
+import { metiers } from "./ch25";
 
 /** Chapitres rédigés. Chacun reçoit les données de l'édition (donnees.json) : ses phrases commentent ces chiffres-là, elles ne doivent donc pas suivre la collecte. */
 export const CHAPITRES: Record<string, (m: Marche) => Chapitre> = {
@@ -45,6 +46,7 @@ export const CHAPITRES: Record<string, (m: Marche) => Chapitre> = {
   comptes,
   ratios,
   solvabilite,
+  conformite,
   marche,
   maghreb,
   metiers,

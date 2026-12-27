@@ -85,7 +85,7 @@ export function solvabilite() {
           ["La solidité se lit dans les capitaux propres", "Ils restent quand toutes les promesses sont tenues."]),
         liste("**Capital minimum** d'une société anonyme : 10 millions de dinars, versés en entier.", "**3 millions** pour une société qui ne pratique qu'une seule catégorie d'assurance.", "**Fonds commun d'une mutuelle** : au moins 1,5 million de dinars."),
         p("Ces trois seuils sont ceux des articles 54 et 57 du code. Ils ouvrent la porte du métier ; la marge de solvabilité, elle, se vérifie toute la vie."),
-        p(`La partie consacrée à la compagnie s'achève ici. Le chapitre ${numero("marche")} change d'échelle : après une compagnie, le marché entier.`),
+        p(`Le CGA contrôle de l'extérieur. Mais une compagnie doit d'abord se contrôler elle-même : c'est le rôle de la conformité, au chapitre ${numero("conformite")}.`),
       ),
     ],
     essentiel: [

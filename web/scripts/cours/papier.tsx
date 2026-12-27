@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { ChapitreCours } from "@/components/cours/chapitre";
 import { Scene } from "@/components/cours/scenes/scene";
 import { lireChapitre } from "@/content/cours/edition";
-import { numero, PLAN } from "@/content/cours/plan";
+import { NB_CHAPITRES, numero, PLAN } from "@/content/cours/plan";
 import { TERMES } from "@/lib/cours/termes";
 import type { Chapitre } from "@/lib/cours/types";
 import { typo } from "@/lib/cours/typo";
@@ -12,7 +12,7 @@ const Couverture = () => (
   <section className="cours c-couverture">
     <Scene id="couverture" />
     <h1>Cours d’assurance</h1>
-    <p className="c-sous-titre">{typo("Du premier contrat aux comptes de la compagnie. 24 chapitres, avec les textes et les chiffres de la Tunisie.")}</p>
+    <p className="c-sous-titre">{typo(`Du premier contrat aux comptes de la compagnie. ${NB_CHAPITRES} chapitres, avec les textes et les chiffres de la Tunisie.`)}</p>
     <p className="c-public"><b>Observatoire Assurance Tunisie</b><span>{typo("Données arrêtées au 27 décembre 2026. Édition gratuite, licence CC BY 4.0.")}</span></p>
   </section>
 );

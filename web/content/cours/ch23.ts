@@ -1,90 +1,98 @@
-/** Chapitre 23 : Tunisie, Algérie, Maroc. */
-import { atelier, calcul, chapitre, empile, erreur, exo, h3, lignes, liste, p, reel, section, source, tableau } from "@/lib/cours/rediger";
-import { PENETRATION as P, PRIMES_PAYS as R, STRUCTURE, tcam } from "@/lib/cours/pays2025";
+/** Chapitre 23 : le marché tunisien. */
+import { atelier, barres, chapitre, empile, erreur, etapes, exo, h3, lignes, liste, p, reel, section, source, tableau } from "@/lib/cours/rediger";
+import type { Marche } from "@/lib/cours/marche";
+import { BRANCHES_MARCHE as B, COMPAGNIES25, STRUCTURE, tcam } from "@/lib/cours/pays2025";
+import { COMPTE25, TOTAL25 as T } from "@/lib/cours/secteur2025";
 import { nb, pct } from "@/lib/cours/typo";
 import { numero } from "./plan";
 
-const base = (v: readonly number[]) => v.map((x) => (100 * x) / v[0]!), fin = (v: readonly number[]) => v.at(-1)!;
-const T = { tn: tcam(R.tn[0], fin(R.tn), 10), ma: tcam(R.ma[0], fin(R.ma), 10), dz: tcam(R.dz[0], fin(R.dz), 10) };
-const parts = [{ nom: "Vie", c: "cie" as const }, { nom: "Automobile", c: "prix" as const }, { nom: "Santé", c: "cout" as const }, { nom: "Autres", c: "taxe" as const }];
-const ligne = (s: readonly number[]) => [s[0]!, s[1]!, s[2]!, s[3]! + s[4]!];
+const HAUSSE = B.total[1] - B.total[0], gain = (k: keyof typeof B) => B[k][1] - B[k][0], evol = (a: number, b: number) => b / a - 1;
+const NOMS: [keyof typeof B, string][] = [["vie", "Assurance vie"], ["auto", "Automobile"], ["sante", "Santé"], ["incendie", "Incendie"], ["divers", "Risques divers"], ["autres", "Transport, crédit, agricole…"]];
+const GROUPES = [["STAR", 482.8, 431.2], ["Maghrebia et Maghrebia Vie", 294.0 + 143.0, 268.6 + 128.4], ["COMAR et Hayett", 282.3 + 134.2, 270.6 + 112.3], ["GAT et GAT Vie", 289.9 + 89.6, 259.8 + 72.4], ["Assurances BIAT", 318.2, 279.6]] as const;
+const D = (x: number) => (100 * x) / T.acquises;
 
-export function maghreb() {
-  return chapitre("maghreb", {
-    chapeau: "Trois pays voisins, trois monnaies, trois histoires. Les comparer apprend beaucoup, à une condition : ne comparer que ce qui est comparable.",
-    objectifs: ["choisir des indicateurs qui traversent les frontières ;", "situer la Tunisie face à ses deux voisins ;", "utiliser un indice base 100 ;", "chercher les causes d'un écart ;", "refuser une comparaison trompeuse."],
+export function marche(m: Marche) {
+  const pr = m.primes.filter((x) => x.annee <= 2025), a = pr[0]!, z = pr.at(-1)!, ans = z.annee - a.annee, taux = tcam(a.v, z.v, ans);
+  const pen = m.penetration.filter((x) => x.annee <= 2025), pa = pen[0]!, pz = pen.at(-1)!;
+  return chapitre("marche", {
+    chapeau: `${nb(z.v / 1000, 1)} milliards de dinars de primes, vingt-trois assureurs, trois grandes branches. Derrière ces totaux, le marché change de visage, lentement et sûrement. Apprenons à le voir bouger.`,
+    objectifs: ["mesurer une croissance sur une longue période ;", "trouver d'où vient la hausse d'une année ;", "distinguer grandir et gagner des parts ;", "expliquer l'écart entre deux rapports ;", "rédiger une note de marché en cinq phrases."],
     ouverture: {
-      titre: "Le graphique qui ne voulait rien dire",
+      titre: "Le meilleur commercial de l'année",
       blocs: [
-        p("Yasmine prépare une conférence à Casablanca. Elle trace trois barres : la Tunisie à 4,2, le Maroc à 64, l'Algérie à 200. Des milliards, tous. Le graphique est superbe."),
-        p("Un collègue s'arrête derrière elle. « Des milliards de quoi ? » De dinars tunisiens, de dirhams et de dinars algériens. Yasmine efface ses barres. Elle venait de comparer des mètres, des kilos et des litres."),
-        p("Elle aurait pu tout convertir en dollars. Mais à quel taux ? Celui du jour, celui de l'année, celui d'il y a dix ans ? Il existe une meilleure idée : choisir des mesures **qui n'ont pas de monnaie**."),
+        p("Janvier, réunion annuelle. Karim affiche son graphique avec fierté : les ventes de son équipe ont augmenté de 7 %. Il attend les félicitations."),
+        p("Au fond de la salle, la directrice pose une question. « Et le marché ? » Silence. Quelqu'un cherche dans le rapport : plus **11,1 %**. Karim regarde de nouveau sa courbe. Elle monte toujours. Mais il vient de comprendre que son équipe a reculé."),
+        p("Un chiffre seul flatte ou inquiète sans raison. Pour savoir ce qu'il vaut, il faut le marché en face."),
       ],
-      note: "Yasmine est un personnage imaginaire. Les données des trois pays sont réelles : FTUSA et CGA pour la Tunisie, ACAPS pour le Maroc, CNA et ONS pour l'Algérie.",
+      note: "Karim est un personnage imaginaire. Toutes les données du marché, dans ce chapitre, sont réelles et sourcées.",
     },
     sections: [
-      section("mesures", "Des mesures sans monnaie",
-        p("Un pourcentage, un indice ou un nombre de compagnies se lit de la même façon à Tunis, à Alger et à Rabat."),
-        tableau("Quatre mesures qui voyagent bien", ["Mesure", "Ce qu'elle compare", "Sa limite"], [["Pénétration", "les primes et la richesse du pays", "Le PIB peut être révisé plusieurs années après"], ["Part d'une branche", "la structure des marchés", "Les branches ne portent pas toujours le même nom"], ["Taux annuel moyen", "les rythmes de croissance", "L'inflation diffère d'un pays à l'autre"], ["Concentration", "la forme de la concurrence", "Le nombre de marchés séparés compte aussi"]], { largeurs: [22, 36, 42] }),
-        p("Il faut encore vérifier les définitions. L'Algérie publie les **assurances de personnes** en un seul bloc : vie, décès, accidents, maladie, assistance. La Tunisie et le Maroc isolent la vie. Mettre ces deux chiffres côte à côte serait une erreur ; nous ne le ferons pas."),
+      section("temps", "Vingt-deux ans en une courbe",
+        lignes("Les primes ont été multipliées par sept", { alt: "Primes totales du marché tunisien, de 2003 à 2025.", unite: "MD", dec: 0, min: 0, x: pr.map((x) => x.annee), series: [{ nom: "Primes émises", c: "prix", v: pr.map((x) => x.v) }] }, { source: "FTUSA, rapports annuels, en millions de dinars courants." }),
+        p("Diviser la dernière valeur par la première donne 7,2. Pour obtenir un rythme annuel, on ne divise pas par vingt-deux : la croissance s'applique chaque année sur un montant déjà grandi. On utilise le [[taux-moyen]]."),
+        reel("Le taux annuel moyen", "Primes de 2003 et de 2025.", [["Multiplication", `${nb(z.v, 1)} ÷ ${nb(a.v, 1)}`, nb(z.v / a.v, 2)], ["Racine 22e", "7,24 puissance 1/22", nb(1 + taux, 3)], ["Taux annuel moyen", "", pct(taux, 1), true]], "Vérification : 1,094 multiplié par lui-même vingt-deux fois redonne environ 7,2."),
+        p(`Une partie de cette hausse vient de l'inflation : tout a coûté plus cher. Pour l'écarter, on compare les primes à la richesse du pays, elle aussi en dinars du moment. C'est le taux de pénétration. Il est passé de ${nb(pa.v, 2)} % en ${pa.annee} à ${nb(pz.v, 2)} % en ${pz.annee} : le progrès est réel, et beaucoup plus lent.`),
       ),
-      section("penetration", "Le poids de l'assurance",
-        lignes("Le Maroc devant, la Tunisie progresse, l'Algérie recule", { alt: "Taux de pénétration de l'assurance dans les trois pays, 2015 à 2024.", unite: "%", dec: 1, min: 0, x: [...P.annees], series: [{ nom: "Maroc", c: "cie", v: [...P.ma] }, { nom: "Tunisie", c: "prix", v: [...P.tn] }, { nom: "Algérie", c: "cout", v: [...P.dz] }] }, { source: "FTUSA, ACAPS ; Algérie : primes du CNA rapportées au PIB de l'ONS, calcul de l'Observatoire." }),
-        p(`En 2024, dernière année connue pour les trois pays, le Maroc consacre ${nb(fin(P.ma), 1)} % de sa richesse à l'assurance, la Tunisie ${nb(fin(P.tn), 2)} % et l'Algérie ${nb(fin(P.dz), 2)} %. En 2025, le Maroc reste à 3,7 % et la Tunisie passe à 2,47 %. Depuis 2020, l'écart se réduit, lentement.`),
-        p("Attention à la lecture algérienne. Le PIB y dépend beaucoup du prix du pétrole et du gaz. Quand ce prix monte, la richesse gonfle d'un coup et le taux de pénétration baisse, même si les Algériens s'assurent autant qu'avant."),
+      section("moteurs", "D'où vient la croissance ?",
+        p(`En 2025, le marché gagne ${nb(HAUSSE, 1)} millions de dinars. Qui les apporte ? On calcule la hausse de chaque branche, puis sa part dans la hausse totale : c'est sa [[contribution]].`),
+        tableau("Les moteurs de 2025", ["Branche", "2024", "2025", "Hausse", "Évolution", "Contribution"], [...NOMS.map(([k, nom]) => [nom, nb(B[k][0], 1), nb(B[k][1], 1), nb(gain(k), 1), pct(evol(B[k][0], B[k][1]), 1), pct(gain(k) / HAUSSE, 0)]), ["Total", nb(B.total[0], 1), nb(B.total[1], 1), nb(HAUSSE, 1), pct(evol(B.total[0], B.total[1]), 1), "100 %"]], { droite: [1, 2, 3, 4, 5], total: true, largeurs: [30, 13, 13, 13, 14, 17], note: "FTUSA et CGA, rapports annuels 2025, en millions de dinars. Contributions arrondies." }),
+        p(`L'assurance vie pèse moins du tiers du marché, et elle apporte ${pct(gain("vie") / HAUSSE, 0)} de sa hausse. L'automobile, plus lourde, en apporte ${pct(gain("auto") / HAUSSE, 0)}. Une branche contribue beaucoup quand elle est grande, quand elle va vite, ou les deux.`),
+        empile("En dix ans, la vie a gagné treize points", { alt: "Répartition des affaires directes en 2015 et 2025.", unite: "%", dec: 0, parts: [{ nom: "Vie", c: "cie" }, { nom: "Automobile", c: "prix" }, { nom: "Santé", c: "cout" }, { nom: "Autres", c: "taxe" }], rows: ([["2015", STRUCTURE.tn2015], ["2025", STRUCTURE.tn]] as const).map(([nom, s]) => ({ nom, v: [s[0], s[1], s[2], s[3] + s[4]] })) }, { source: "FTUSA, calculs de l'Observatoire, en % des affaires directes." }),
+        p("L'automobile grandit toujours en dinars, mais recule en part. Les deux phrases sont vraies ensemble. Au niveau mondial, la vie dépasse 40 % des primes, rappelle le CGA : la transition tunisienne n'est donc pas terminée."),
       ),
-      section("rythme", "Qui va le plus vite ?",
-        p("Pour comparer des rythmes, on ramène chaque pays à 100 la même année. C'est l'[[indice-base]] : chacun n'est comparé qu'à lui-même."),
-        lignes("En dix ans, la Tunisie a grandi le plus vite", { alt: "Primes des trois pays, base 100 en 2015.", unite: "", dec: 0, min: 0, x: [...R.annees], series: [{ nom: "Tunisie", c: "prix", v: base(R.tn) }, { nom: "Maroc", c: "cie", v: base(R.ma) }, { nom: "Algérie", c: "cout", v: base(R.dz) }] }, { source: "FTUSA, ACAPS, CNA ; primes en monnaie locale courante, 2015 = 100." }),
-        reel("Le rythme annuel moyen, de 2015 à 2025", "Chaque pays dans sa monnaie.", [["Tunisie", "(4 242,6 ÷ 1 678,2)", pct(T.tn, 1)], ["Maroc", "(64 127 ÷ 30 421)", pct(T.ma, 1)], ["Algérie", "(200,5 ÷ 131,2)", pct(T.dz, 1)]], "Rapport entre parenthèses, puis racine dixième, comme au chapitre précédent. Inflation comprise."),
-        p("La Tunisie est-elle championne ? Prudence. Ces montants contiennent la hausse des prix, qui n'a pas été la même partout. Une croissance de 9 % avec 6 % d'inflation ne vaut pas mieux qu'une croissance de 5 % avec 2 %."),
-        calcul("Enlever l'inflation", "Deux pays imaginaires.", [["Pays A", "1,09 ÷ 1,06 − 1", "2,8 %"], ["Pays B", "1,05 ÷ 1,02 − 1", "2,9 %"]], "B progresse un peu plus vite que A, alors que son taux affiché est presque deux fois plus faible."),
+      section("parts", "Grandir ou gagner des parts",
+        p("La [[part-marche]] est le poids d'une compagnie dans le total. Elle ne progresse que si la compagnie va **plus vite que le marché**."),
+        tableau("Les dix premières compagnies en 2025", ["Compagnie", "Primes, MD", "Évolution", "Part 2025", "Écart de part"], COMPAGNIES25.map(([nom, v, w]) => { const e = 100 * (v / B.total[1] - w / B.total[0]); return [nom, nb(v, 1), pct(v / w - 1, 1), pct(v / B.total[1], 1), `${e < 0 ? "−" : "+"} ${nb(Math.abs(e), 2)}`]; }), { droite: [1, 2, 3, 4], note: "CGA, rapport annuel 2025, annexe 1 ; parts calculées par l'Observatoire. Écart en points de pourcentage. Marché : + 11,1 %." }),
+        p("Plusieurs compagnies ont vendu davantage et perdu du terrain. C'est la situation de Karim. Ce n'est pas forcément une faute : une compagnie peut refuser des contrats mal payés. Le chapitre " + numero("ratios") + " permet de trancher."),
+        barres("Regroupées, les compagnies sœurs changent le classement", { alt: "Primes 2025 après regroupement avec la compagnie vie du même groupe.", unite: "MD", dec: 0, items: GROUPES.map(([nom, v]) => ({ nom, v, c: "cie" as const })) }, { source: "CGA, rapport annuel 2025, annexe 1. Addition simple des primes de la compagnie et de sa sœur spécialisée en vie." }),
+        p("Certains groupes logent la vie dans une société séparée, d'autres vendent tout sous une seule enseigne. Comparer l'une avec l'autre sans les regrouper désavantage les premiers."),
+        h3("Le bon marché"),
+        p("Une part se calcule aussi dans une branche. La COTUNACE représente 0,3 % du marché total. Dans l'assurance crédit et export, elle en détient plus de la moitié. Avant d'écrire « petite compagnie », demandez-vous : petite sur **quel marché** ?"),
       ),
-      section("structure", "Ce que chaque pays assure",
-        empile("Au Maroc, la vie pèse presque la moitié du marché", { alt: "Répartition des affaires directes en 2025.", unite: "%", dec: 0, parts, rows: [{ nom: "Maroc", v: ligne(STRUCTURE.ma) }, { nom: "Tunisie", v: ligne(STRUCTURE.tn) }, { nom: "Tunisie en 2015", v: ligne(STRUCTURE.tn2015) }] }, { source: "FTUSA, ACAPS ; regroupement commun de l'Observatoire, en % des affaires directes." }),
-        p("Le graphique contient trois lignes, et la troisième est la plus parlante : la Tunisie d'aujourd'hui s'est rapprochée de la structure marocaine. En dix ans, sa part de vie est passée de 18 à 32 %."),
-        p("En Algérie, l'automobile représente 42 % des affaires directes en 2025, et l'ensemble des assurances de personnes 12 %. Même avec une définition plus large, ce bloc reste donc loin de la seule assurance vie de ses voisins."),
-        h3("Chercher les causes"),
-        p("Un écart se constate en une minute. L'expliquer demande plus de soin. Trois pistes sérieuses :"),
-        liste("**L'épargne.** Au Maroc, l'épargne en dirhams forme à elle seule 23,6 milliards de primes en 2025, plus que l'automobile.", "**Le partage avec le secteur public.** Au Maroc, les compagnies vendent l'assurance des accidents du travail : 2,9 milliards de dirhams. En Tunisie, ce risque relève de la CNSS depuis 1995.", "**Les réseaux.** Au Maroc, quinze banques distribuent des assurances, à côté de 1 625 agents et 530 courtiers."),
-        p("Remarquez les mots « pistes sérieuses ». Une coïncidence n'est pas une cause. Pour conclure, il faudrait suivre les mêmes ménages ou mesurer l'effet d'une réforme, avant et après."),
+      section("resultat", "Le marché gagne-t-il de l'argent ?",
+        reel("Cent dinars de prime acquise en 2025", "Ensemble du marché, vie et non-vie.", [["Prestations et provisions", "3 162,6 ÷ 4 167,9", `− ${nb(D(T.prestations), 1)}`], ["Frais", "991,8 ÷ 4 167,9", `− ${nb(D(T.frais), 1)}`], ["Placements, nets", "699,6 ÷ 4 167,9", `+ ${nb(D(T.financier), 1)}`], ["Réassurance", "288,8 ÷ 4 167,9", `− ${nb(D(-T.reassurance), 1)}`], ["Résultat technique", "424,4 ÷ 4 167,9", nb(D(T.technique), 1), true]], "FTUSA, rapport annuel 2025. Placements : après participation des assurés aux bénéfices."),
+        barres("L'automobile et la vie portent le résultat du marché", { alt: "Résultat technique du marché par branche en 2025.", unite: "MD", dec: 1, items: [...COMPTE25].sort((x, y) => y.technique - x.technique).map((x) => ({ nom: x.nom, v: x.technique, c: x.technique < 0 ? "cout" as const : "prix" as const })) }, { source: "FTUSA, rapport annuel 2025, après réassurance et produits financiers." }),
+        p(`Au total, le marché dégage ${nb(T.technique, 1)} millions de résultat technique et ${nb(T.resultat, 1)} millions de résultat net.`),
       ),
-      section("concurrence", "Des marchés plus ou moins concentrés",
-        tableau("La concurrence en trois chiffres", ["", "Tunisie, 2024", "Maroc, 2024", "Algérie, dommages, 2022"], [["Compagnies", "23", "20", "14"], ["Part des trois premières", "25,6 %", "47,6 %", "52,8 %"], ["Indice de concentration", "593", "1 160", "1 287"]], { droite: [1, 2, 3], largeurs: [28, 22, 22, 28], note: "CGA, ACAPS, CNA ; calculs de l'Observatoire. Algérie : dernière année lisible, assurances de dommages seulement." }),
-        p("Le marché tunisien est le plus dispersé des trois. Pour l'assuré, c'est du choix et des prix disputés. Pour les compagnies, c'est une question de taille : il faut répartir l'informatique, les experts et la réassurance sur un portefeuille plus petit."),
-        p("Un indicateur complète l'image marocaine. La rentabilité des capitaux propres du secteur y atteint 11,2 % en 2025, après 9,9 % en 2024. Pour la Tunisie, le résultat net de 404 millions, rapporté à 2 210 millions de fonds propres, donne 18,3 %. Même calcul ? Pas certain : chaque autorité a sa façon de mesurer les fonds propres. **Ne rangez donc pas ces deux nombres dans un classement.**"),
+      section("sources", "Deux rapports, deux chiffres",
+        p("Le CGA annonce un résultat technique de 383 millions en 2025. La FTUSA en annonce 424. Qui se trompe ? Personne. Le CGA précise qu'il laisse de côté la CTAMA, dont les comptes n'étaient pas encore approuvés. La FTUSA présente l'ensemble du marché."),
+        etapes("Avant de citer un chiffre", { etapes: [
+          { t: "Le périmètre", x: "Combien de compagnies ? La réassurance est-elle comprise ?", c: "prix" },
+          { t: "La définition", x: "Primes émises, nettes, acquises ? Avec ou sans acceptations ?", c: "cie" },
+          { t: "La date", x: "Chiffre provisoire ou définitif ? A-t-il été révisé l'année suivante ?", c: "cout" },
+          { t: "La source", x: "Le document d'origine et sa page, jamais seulement un article qui le cite.", c: "prix" },
+        ] }),
+        p("L'Observatoire applique cette discipline : chaque valeur y renvoie au document et à la page d'où elle vient. Quand une donnée manque, il écrit « non disponible » au lieu de deviner."),
       ),
-      section("lecons", "Ce que la comparaison nous apprend",
-        p("Comparer ne sert pas à distribuer des médailles. Cela sert à poser de meilleures questions chez soi."),
-        tableau("Trois questions pour la Tunisie", ["Constat", "Question"], [["La vie grandit et reste sous le niveau marocain", "Quels produits d'épargne manquent encore aux ménages ?"], ["La santé pèse davantage qu'au Maroc, et elle perd de l'argent", "Comment équilibrer cette branche sans exclure ?"], ["Beaucoup de compagnies, peu de très grandes", "Des regroupements sont-ils souhaitables, et pour qui ?"]], { largeurs: [46, 54] }),
-        p("Le Maroc a aussi vendu 2,8 millions de contrats de micro-assurance en 2025 : de petites garanties, à petit prix, pour des familles que l'assurance classique n'atteint pas. L'idée mérite d'être étudiée."),
-        atelier("maghreb", "Combien d'années pour rejoindre le Maroc ?", "Réglez le rythme de progression de la pénétration tunisienne."),
-        erreur("Convertir trop vite", "« En dollars, le marché de ce pays a chuté de 20 %. »",
-          ["Les gens s'assurent moins", "La monnaie locale a peut-être perdu 25 % face au dollar."],
-          ["Je regarde d'abord en monnaie locale", "Puis en part du PIB. Le dollar vient en dernier, et la date du taux est indiquée."]),
-        p(`Vous savez maintenant lire un contrat, un compte et un marché. Il reste la question la plus personnelle : quelle place y prendre ? C'est le chapitre ${numero("metiers")}.`),
+      section("note", "Écrire une note de marché",
+        p("Un directeur lit cinq phrases, rarement cinquante. Voici un modèle, rempli avec les données de ce chapitre."),
+        liste("**Le fait** : le marché atteint 4 243 millions de dinars en 2025, en hausse de 11,1 %.", "**Le moteur** : l'assurance vie apporte 45 % de cette hausse.", "**La comparaison** : c'est un peu plus que la moyenne des cinq dernières années, 10,6 %.", "**La nuance** : une partie vient de l'inflation ; la pénétration ne gagne que 0,02 point.", "**La question** : notre compagnie a-t-elle suivi la vie, ou seulement l'automobile ?"),
+        atelier("marche", "Projetez le marché en 2030", "Choisissez les rythmes de la vie, du reste du marché et de l'économie."),
+        erreur("Confondre pourcentage et point", "La part de la vie passe de 30,1 % à 31,5 %.",
+          ["Elle augmente de 1,4 %", "Ce serait passer de 30,1 % à 30,5 % environ."],
+          ["Elle augmente de 1,4 point", "Un point est l'écart entre deux pourcentages. En pourcentage, la hausse est de près de 5 %."]),
+        p(`Reste à savoir si 2,47 % de pénétration, c'est beaucoup ou peu. Les voisins donnent une première réponse, au chapitre ${numero("maghreb")}.`),
       ),
     ],
     essentiel: [
-      "Entre pays, comparez des taux, des parts et des indices.",
-      "Pénétration 2024 : Maroc 3,7 %, Tunisie 2,45 %, Algérie 0,51 %.",
-      "La base 100 compare chacun à lui-même.",
-      "Une hausse en monnaie courante contient l'inflation.",
-      "Vérifiez que les mots désignent la même chose partout.",
-      "Un écart constaté n'est pas encore une explication.",
+      "Une évolution se compare toujours à celle du marché.",
+      "Le taux annuel moyen se calcule avec une racine, pas une division.",
+      "Contribution : la part d'une branche dans la hausse totale.",
+      "On gagne des parts en allant plus vite que le marché.",
+      "Deux rapports diffèrent souvent par leur périmètre.",
+      "Un point n'est pas un pour cent.",
     ],
     exercices: [
-      exo("Base 100", "Les primes d'un pays passent de 40 à 58 milliards. Quel est l'indice d'arrivée, base 100 au départ ?", [["Indice", 145, ""]], "58 ÷ 40 × 100 = **145**."),
-      exo("Croissance réelle", "Les primes augmentent de 8,12 % et les prix de 6 %. Quelle est la croissance réelle ?", [["Croissance réelle", 2, "%"]], "1,0812 ÷ 1,06 = 1,02, soit **2 %**."),
-      exo("Pénétration", "Primes : 60 milliards. PIB : 1 600 milliards. Quel est le taux de pénétration, avec deux décimales ?", [["Pénétration", 3.75, "%"]], "60 ÷ 1 600 = **3,75 %**."),
-      exo("Quand le PIB gonfle", "Primes : 100, PIB : 10 000. L'année suivante, les primes gagnent 5 % et le PIB 25 %. Quel est le nouveau taux de pénétration, avec deux décimales ?", [["Pénétration", 0.84, "%"]], "105 ÷ 12 500 = **0,84 %**, contre 1 % auparavant : les primes ont pourtant augmenté."),
-      exo("Trois premières compagnies", "Leurs primes : 24, 18 et 12 MD. Le marché : 120 MD. Quelle est leur part cumulée ?", [["Part", 45, "%"]], "(24 + 18 + 12) ÷ 120 = 54 ÷ 120 = **45 %**."),
+      exo("Le taux annuel moyen", "Une compagnie passe de 100 à 121 MD de primes en deux ans. Quel est son taux annuel moyen ?", [["Taux", 10, "%"]], "√1,21 = 1,10, soit **10 %** par an."),
+      exo("La contribution", "Le marché gagne 50 MD. La santé passe de 80 à 92 MD. Quelle est sa contribution à la hausse ?", [["Contribution", 24, "%"]], "12 ÷ 50 = **24 %**."),
+      exo("Karim et le marché", "L'équipe vend 42,8 MD, soit 7 % de plus. Le marché passe de 400 à 444 MD. Quelles étaient sa part avant et sa part après ?", [["Part avant", 10, "%"], ["Part après", 9.6, "%"]], "Ventes de l'an passé : 42,8 ÷ 1,07 = 40. 40 ÷ 400 = **10 %**.", "42,8 ÷ 444 = **9,6 %** : 0,4 point perdu, malgré la hausse."),
+      exo("Points et pourcentages", "Une part de marché passe de 8 % à 10 %. De combien de points ? De quel pourcentage ?", [["Pourcentage", 25, "%"]], "Deux points. 10 ÷ 8 − 1 = **25 %**."),
+      exo("Pénétration", "Primes : 4 500 MD. PIB : 180 000 MD. Quel est le taux de pénétration ?", [["Pénétration", 2.5, "%"]], "4 500 ÷ 180 000 = **2,5 %**."),
     ],
     sources: [
-      source("Maroc", "ACAPS, situation du secteur des assurances 2015-2025 et données par compagnie 2024", "https://www.acaps.ma"),
-      source("Algérie", "CNA, notes de conjoncture du quatrième trimestre et chiffres par société ; ONS, comptes économiques", "https://cna.dz"),
-      source("Tunisie", "FTUSA et CGA, rapports annuels 2025", "marche"),
-      source("Comparaison complète", "page Tunisie, Maroc et Algérie de l'Observatoire", "maroc"),
+      source("Primes, branches et résultats", "FTUSA, rapports annuels 2005 à 2025", "marche"),
+      source("Primes par compagnie et structure du marché", "CGA, rapport annuel 2025, p. 24 à 36", "concentration"),
+      source("Toutes les séries", "données ouvertes de l'Observatoire", "donnees"),
     ],
   });
 }

@@ -37,6 +37,7 @@ export const PLAN: PartiePlan[] = [
       { id: "comptes", titre: "Lire les comptes", x: "Bilan, comptes techniques, état de résultat d'une compagnie tunisienne." },
       { id: "ratios", titre: "Les ratios", x: "S/P, frais, ratio combiné, ROE : ce qu'ils disent et ce qu'ils cachent.", calculs: "tous les ratios, sur des comptes publiés" },
       { id: "solvabilite", titre: "Solvabilité et contrôle", x: "Ce que la loi exige pour qu'une compagnie tienne ses promesses.", calculs: "marge de solvabilité" },
+      { id: "conformite", titre: "La conformité et le contrôle interne", x: "Connaître le client, déclarer un soupçon, protéger les données, contrôler sans bloquer.", calculs: "bénéficiaire effectif, seuils, note de risque" },
     ],
   },
   {

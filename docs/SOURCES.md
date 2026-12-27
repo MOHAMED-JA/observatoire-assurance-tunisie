@@ -1544,7 +1544,7 @@ Aucune nouvelle source : ces pages relisent les données déjà documentées plu
 - Mes chiffres : le fichier du visiteur n'est ni envoyé ni enregistré.
 
 ## Usage dérivé — cours d'assurance (`/apprendre/cours/`) ✅ (27/12/2026)
-Aucune nouvelle source de données : les 24 chapitres relisent les sources déjà documentées plus haut et citent les leurs
+Aucune nouvelle source de données : les 25 chapitres relisent les sources déjà documentées plus haut et citent les leurs
 en fin de chapitre, avec la page.
 - **Textes** : code des assurances, arrêtés, circulaires et règlements du CGA de la rubrique Réglementation ; chaque
   encadré « Ce que dit la loi » mène au texte.
@@ -1553,10 +1553,16 @@ en fin de chapitre, avec la page.
   `astree2025.ts` et `pays2025.ts` : le cours commente ces valeurs et ne suit pas la collecte.
 - **Exemples fictifs** : personnes, compagnies et montants inventés pour l'explication, marqués « chiffres fictifs ». La
   table de mortalité du chapitre 12 est une table d'école, construite pour le cours.
-- **Dessins** : la couverture et les 24 scènes sont dessinées par le code du projet (`web/components/cours/scenes/`),
+- **Dessins** : la couverture et les 25 scènes sont dessinées par le code du projet (`web/components/cours/scenes/`),
   sans image extérieure. Personnages et enseignes sont imaginaires. Polices : Bricolage Grotesque et Source Serif 4 (licence OFL).
 - **Termes arabes** : ceux des textes officiels ; à défaut, termes d'usage, signalés par un point dans le lexique du PDF.
 - **Tarif automobile** : dernier barème publié par le CGA que nous ayons trouvé.
+- **Conformité (chapitre 22)** : textes du CGA et loi n° 2015-26 de la rubrique Réglementation ; les articles 99, 103,
+  108, 110, 127 et 140 ont été relus dans la version arabe modifiée en 2019. S'ajoute la loi organique n° 2004-63
+  (données personnelles), lue sur le site de l'INS
+  (https://www.ins.tn/sites/default/files/2020-04/Loi%2063-2004%20Fr.pdf). État de la réforme (projet n° 95/2025) :
+  Business News, 18/02/2026, et allAfrica, 21/05/2026 ; aucune source ne confirme une adoption. Les poids et les seuils
+  de la note de risque sont un exemple du cours, le CGA n'impose pas de méthode.
 - **Comptabilité takaful (chapitre 18)** : arrêté du ministre des finances du 27 mars 2018 (NCT 43 et NCT 44). Le texte
   des deux normes n'a pas pu être lu : le lien de l'Ordre des experts-comptables (oect.org.tn) renvoie 404 et
   legislation.tn refuse la lecture automatique (non contournée). La section s'appuie donc sur ce qui a été lu : le
