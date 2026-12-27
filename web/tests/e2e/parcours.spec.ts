@@ -3357,12 +3357,12 @@ test("détecteur : photo d'un document lue sur l'appareil, relue puis vérifiée
   expect(errors).toEqual([]);
 });
 
-test("cours : onglet, plan des 37 chapitres, PDF, navigation, avis en arabe et en anglais", async ({ page }) => {
+test("cours : onglet, plan des 44 chapitres, PDF, navigation, avis en arabe et en anglais", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("fr/apprendre/");
   await expect(page.locator("#partie-tab-cours")).toHaveAttribute("aria-selected", "true");
   const plan = page.locator("#plan");
-  await expect(plan.getByRole("link")).toHaveCount(37);
+  await expect(plan.getByRole("link")).toHaveCount(44);
   const pdf = page.getByTestId("cours-pdf");
   expect(await pdf.textContent()).toMatch(/\d{3} pages, \d+ Mo/);
   const r = await page.request.get((await pdf.getAttribute("href"))!);

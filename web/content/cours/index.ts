@@ -31,6 +31,13 @@ import { climat } from "./climat";
 import { metiers } from "./ch25";
 import { responsabilites } from "./responsabilites";
 import { emprunteur } from "./emprunteur";
+import { habitation } from "./habitation";
+import { voyage } from "./voyage";
+import { accidentsvie } from "./accidentsvie";
+import { protectionjuridique } from "./protectionjuridique";
+import { handicap } from "./handicap";
+import { etapesvie } from "./etapesvie";
+import { frontieres } from "./frontieres";
 import { produit } from "./produit";
 import { grandrisque } from "./grandrisque";
 import { actuariat } from "./actuariat";
@@ -52,6 +59,13 @@ export const CHAPITRES: Record<string, (m: Marche) => Chapitre> = {
   vie,
   emprunteur,
   takaful,
+  habitation,
+  voyage,
+  accidentsvie,
+  protectionjuridique,
+  handicap,
+  etapesvie,
+  frontieres,
   distribution,
   produit,
   reassurance,

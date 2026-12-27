@@ -29,6 +29,18 @@ export const PLAN: PartiePlan[] = [
     ],
   },
   {
+    titre: "La vie quotidienne", x: "La maison, les voyages, les accidents et les grandes étapes : l'assurance vue par les familles.",
+    chapitres: [
+      { id: "habitation", titre: "L'assurance habitation", x: "Le feu, l'eau, le vol et la facture du voisin.", calculs: "inventaire, vétusté, responsabilité" },
+      { id: "voyage", titre: "Voyage et assistance", x: "Visa, hôpital à l'étranger, rapatriement, carte orange.", calculs: "plafond et reste à payer" },
+      { id: "accidentsvie", titre: "Les accidents de la vie", x: "Quand personne n'est responsable : capital, indemnité journalière et caisse.", calculs: "capital d'invalidité, indemnité journalière" },
+      { id: "protectionjuridique", titre: "La protection juridique", x: "Faire valoir ses droits sans se ruiner.", calculs: "gain espéré, seuil et plafond" },
+      { id: "handicap", titre: "Handicap et dépendance", x: "Les droits, le coût de l'aide, l'avenir d'un enfant.", calculs: "pension majorée, budget d'aide" },
+      { id: "etapesvie", titre: "Les étapes d'une vie", x: "Mariage, enfant, divorce, retraite, héritage : que changer, et quand.", calculs: "capital décès, pension CNSS" },
+      { id: "frontieres", titre: "Vivre entre deux pays", x: "Tunisiens à l'étranger, étrangers en Tunisie : voiture, maison, retraite.", calculs: "carrière partagée" },
+    ],
+  },
+  {
     titre: "La compagnie", x: "Ce qui se passe derrière le contrat.",
     chapitres: [
       { id: "distribution", titre: "La distribution", x: "Agents, courtiers, banques, vente en ligne.", calculs: "commissions" },
