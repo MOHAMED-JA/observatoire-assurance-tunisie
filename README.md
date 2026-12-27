@@ -177,6 +177,14 @@ test vérifie qu'aucun indicateur publié n'est sans explication).
 ## Apprendre l'assurance (18/12/2026)
 
 Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Comprendre ») :
+- **Cours** (27/12/2026) : 24 chapitres en français, du premier contrat aux comptes de la compagnie, avec exemples
+  chiffrés, figures, simulateurs, exercices corrigés et textes tunisiens ; termes techniques traduits en arabe et en
+  anglais. Une page par chapitre (`/apprendre/cours/<id>/`) et un PDF complet (`web/public/documents/cours-assurance-tunisie.pdf`).
+  Contenu : `web/content/cours/` ; calculs : `web/lib/cours/` ; affichage : `web/components/cours/`. Le cours est une
+  **édition** : ses phrases commentent les chiffres figés de `content/cours/donnees.json` et ne suivent pas la collecte
+  quotidienne. Après une modification, refaire le PDF depuis `web/` : `node scripts/cours/construire.mjs public/documents`,
+  puis effacer le fichier `.html` créé à côté. Les tests (`tests/unit/cours.test.ts`) contrôlent la numérotation, les
+  renvois, les articles cités, les corrigés et les chiffres.
 - **Glossaire** de 29 termes (prime émise et acquise, S/P, ratio combiné, provisions techniques, ROE, réassurance,
   marge de solvabilité, takaful, HHI, pénétration…), avec recherche sans accents ni casse ou par sigle. Chaque terme
   donne sa formule, renvoie à la rubrique du site où il est utilisé et aux termes liés. Certains termes ont un

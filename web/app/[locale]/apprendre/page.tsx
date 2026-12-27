@@ -3,6 +3,7 @@ import { PageTab, PageTabs } from "@/components/page-tabs";
 import { getSpacesDict } from "@/lib/i18n-spaces";
 import { sectionMeta } from "@/lib/seo";
 import { Exercices, Glossaire, type Exemple } from "@/components/apprendre";
+import { OngletCours } from "@/components/cours/onglet";
 import { PageTitle } from "@/components/page-title";
 import { GLOSSAIRE, poolExercices } from "@/lib/apprendre";
 import { companyName } from "@/lib/company-name";
@@ -72,7 +73,8 @@ export default async function ApprendrePage({ params }: { params: Promise<{ loca
   return (
     <>
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
-      <PageTabs locale={locale} tabs={[{ id: "glossaire", label: sp.glossaire! }, { id: "exercices", label: sp.exercices! }]}>
+      <PageTabs locale={locale} tabs={[{ id: "cours", label: sp.cours! }, { id: "glossaire", label: sp.glossaire! }, { id: "exercices", label: sp.exercices! }]}>
+        <PageTab id="cours"><OngletCours locale={locale} /></PageTab>
         <PageTab id="glossaire"><Glossaire termes={GLOSSAIRE} exemples={exemples(locale)} nav={getDict(locale).nav as Record<string, string>} locale={locale} /></PageTab>
         <PageTab id="exercices"><Exercices pool={pool} locale={locale} /></PageTab>
       </PageTabs>

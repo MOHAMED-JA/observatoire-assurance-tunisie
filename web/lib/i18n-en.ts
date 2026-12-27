@@ -24,7 +24,7 @@ export const en: Dict = {
     press: "FTUSA, CGA, insurers and brokers", news: "CMF filings and reports", calendar: "Next deadlines, delays by company", updates: "Change log, feeds", regulation: "Codes, laws, circulars",
     report: "A PDF summary every month", video: "The month in a few minutes", assistant: "Questions in plain language", builder: "Your own charts",
     sql: "Query the data", simulator: "Inflation, rates, claims", fan: "Estimates and their uncertainty", presentation: "Full-screen slides", control: "Live wall display",
-    vintage: "Figures as first published", story: "The story of the sector", time: "Every curve, year by year", graph: "Companies, groups and laws linked", learn: "Glossary and exercises",
+    vintage: "Figures as first published", story: "The story of the sector", time: "Every curve, year by year", graph: "Companies, groups and laws linked", learn: "Full course, glossary and exercises",
     search: "Find an idea by its meaning", api: "JSON, CSV and Parquet", cite: "CC BY 4.0 licence, citations, press kit", proofs: "SHA-256 fingerprints, archives",
     method: "Calculations and conventions", sources: "Where every figure comes from", legal: "Terms of use",
   },

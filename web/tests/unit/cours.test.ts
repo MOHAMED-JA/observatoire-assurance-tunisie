@@ -1,0 +1,142 @@
+import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { CALCULS } from "@/components/cours/ateliers/calculs";
+import { ChapitreCours } from "@/components/cours/chapitre";
+import { estJuste } from "@/components/cours/exercices";
+import donnees from "@/content/cours/donnees.json";
+import { CHAPITRES } from "@/content/cours";
+import { lireChapitre, MARCHE, PDF_COURS } from "@/content/cours/edition";
+import { IDS, numero, voisins } from "@/content/cours/plan";
+import { BRANCHES_MARCHE, COMPAGNIES25, PENETRATION, PRIMES_PAYS } from "@/lib/cours/pays2025";
+import { TERMES } from "@/lib/cours/termes";
+import type { Bloc, Chapitre } from "@/lib/cours/types";
+
+const chapitres: Chapitre[] = IDS.map(lireChapitre);
+const blocs = (c: Chapitre): Bloc[] => [...c.ouverture.blocs, ...c.sections.flatMap((s) => s.blocs)];
+const rendu = (c: Chapitre, papier: boolean) => renderToStaticMarkup(createElement(ChapitreCours, { ch: c, papier }));
+const texte = (h: string) => h.replace(/<[^>]+>/g, " ");
+const json = (f: string) => JSON.parse(readFileSync(`public/textes/${f}`, "utf8")) as { blocs: { t: string; num?: string; x?: string }[] };
+
+describe("cours : structure", () => {
+  it("chaque chapitre du plan est rédigé, dans l'ordre", () => {
+    expect(IDS).toHaveLength(24);
+    expect(Object.keys(CHAPITRES).sort()).toEqual([...IDS].sort());
+    chapitres.forEach((c, i) => { expect(c.id).toBe(IDS[i]); expect(c.numero).toBe(i + 1); });
+    expect(voisins("utilite").avant).toBeUndefined();
+    expect(voisins("metiers").apres).toBeUndefined();
+    expect(voisins("risque").avant!.id).toBe("utilite");
+  });
+
+  it("figures et tableaux numérotés sans trou, renvois du texte valides", () => {
+    for (const c of chapitres) {
+      for (const t of ["figure", "tableau"] as const) {
+        const ns = blocs(c).flatMap((b) => (b.t === t ? [b.n] : []));
+        expect(ns, `${c.id} ${t}`).toEqual(ns.map((_, i) => `${c.numero}.${i + 1}`));
+      }
+      const brut = JSON.stringify(c);
+      for (const [genre, t] of [["figure", "figure"], ["tableau", "tableau"]] as const) {
+        const ns = new Set(chapitres.flatMap(blocs).flatMap((b) => (b.t === t ? [b.n] : [])));
+        for (const m of brut.matchAll(new RegExp(`${genre} (\\d+\\.\\d+)`, "gi"))) expect(ns.has(m[1]!), `${c.id} : ${m[0]}`).toBe(true);
+      }
+      for (const m of brut.matchAll(/chapitres? (\d+)(?!\d*\.)/g)) expect(Number(m[1]), `${c.id} : ${m[0]}`).toBeLessThanOrEqual(24);
+    }
+  });
+
+  it("termes : connus, traduits une seule fois par chapitre", () => {
+    for (const c of chapitres) {
+      const html = rendu(c, false);
+      for (const m of JSON.stringify(c).matchAll(/\[\[([a-z][^\]|["]*)[\]|]/g)) expect(m[1]! in TERMES, `${c.id} : ${m[1]}`).toBe(true);
+      const mots = [...html.matchAll(/class="c-mot"[^>]*>(.*?)<\/p>/g)].map((m) => m[1]);
+      expect(new Set(mots).size, c.id).toBe(mots.length);
+    }
+    for (const [id, t] of Object.entries(TERMES)) expect(/[\u0600-\u06ff]/.test(t.ar) && Boolean(t.fr && t.en), id).toBe(true);
+  });
+
+  it("aucune marque de mise en forme ni valeur manquante dans le texte affiché, à l'écran comme sur papier", () => {
+    for (const c of chapitres) for (const papier of [false, true]) {
+      const t = texte(rendu(c, papier));
+      expect(t.match(/.{0,40}(\*\*|\[\[|\]\]|undefined|NaN|Infinity|\[object).{0,20}/)?.[0], c.id).toBeUndefined();
+      // 50,709 % : un pourcentage du texte n'a jamais trois décimales (tables de mortalité et taux de prime exceptés)
+      if (!["vie", "prime"].includes(c.id)) expect(t.match(/.{0,40}\d{2},\d{3}\s?%/)?.[0], c.id).toBeUndefined();
+    }
+  });
+
+  it("chaque simulateur cité existe et calcule sur ses valeurs de départ", () => {
+    for (const c of chapitres) {
+      const html = rendu(c, false);
+      for (const b of blocs(c)) if (b.t === "atelier") {
+        expect(html, `${c.id} : ${b.id}`).toContain(`id="atelier-${b.id}"`);
+        const f = CALCULS[b.id];
+        if (f) for (const bout of ["depart", "min", "max"] as const) {
+          const v = Object.fromEntries(f.champs.map((x) => [x.id, bout === "depart" ? f.depart[x.id]! : x[bout]]));
+          expect(JSON.stringify(f.calcul(v)), `${b.id} ${bout}`).not.toMatch(/NaN|Infinity|undefined|∞/);
+        }
+      }
+    }
+  });
+});
+
+describe("cours : exercices", () => {
+  it("la réponse attendue figure dans le corrigé, et la saisir donne « Juste »", () => {
+    for (const c of chapitres) {
+      expect(c.exercices.length, c.id).toBeGreaterThanOrEqual(4);
+      for (const e of c.exercices) {
+        const gras = [...e.corrige.join(" ").matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1]!);
+        const lettres: Record<string, string> = { un: "1", une: "1", deux: "2", trois: "3", quatre: "4", cinq: "5", six: "6", sept: "7", huit: "8", neuf: "9", dix: "10" };
+        const nombres = [...gras, ...e.corrige].flatMap((g) => [...(g.match(/[−-]?\d[\d\s\u202f\u00a0]*(?:,\d+)?/g) ?? []), ...(g.toLowerCase().match(/\p{L}+/gu) ?? []).flatMap((w) => lettres[w] ?? [])]);
+        for (const r of e.reponses) expect(nombres.some((n) => estJuste(n.replace("−", "-"), r)), `${c.id} / ${e.titre} / ${r.label} = ${r.valeur} ; corrigé : ${e.corrige.join(" ")}`).toBe(true);
+      }
+    }
+  });
+});
+
+describe("cours : sources", () => {
+  const code = json("code-assurances.fr.json").blocs;
+  const slugs = new Set((JSON.parse(readFileSync("../data/public/reglementation.json", "utf8")) as { documents: { slug: string }[] }).documents.map((d) => d.slug));
+
+  it("chaque encadré de loi mène à un texte publié sur le site", () => {
+    for (const c of chapitres) for (const b of blocs(c)) if (b.t === "loi") expect(slugs.has(b.texte), `${c.id} : ${b.texte}`).toBe(true);
+  });
+
+  it("chaque article du code cité existe", () => {
+    // certains articles modifiés n'ont pas leur propre bloc : leur titre est dans le texte
+    const tout = code.map((b) => `${b.num ? `\nArticle ${b.num}\n` : "\n"}${b.x ?? ""}`).join("");
+    const absents: string[] = [];
+    for (const c of chapitres) for (const b of blocs(c)) if (b.t === "loi" && b.ref.startsWith("Code des assurances")) {
+      for (const m of b.ref.matchAll(/\d+(?: bis| ter)?/g)) if (!new RegExp(`Art(?:icle|\\.)\\s*${m[0]}(?!\\d| bis| ter)`, "i").test(tout)) absents.push(`${c.id} : ${m[0]}`);
+    }
+    expect(absents).toEqual([]);
+  });
+});
+
+describe("cours : chiffres de l'édition", () => {
+  const d = donnees as unknown as { market: { secteur: { parts: { societes: { libelle: string; primes_dt: string }[] }[] } }; maroc: { penetration: Record<string, number>; primes: Record<string, number>; algerie: { annee: number; total: number; penetration?: number | null }[] } };
+
+  it("primes et pénétration des trois pays", () => {
+    PRIMES_PAYS.annees.forEach((a, i) => {
+      expect(MARCHE.primes.find((x) => x.annee === a)!.v).toBeCloseTo(PRIMES_PAYS.tn[i]!, 3);
+      expect(d.maroc.primes[a], `Maroc ${a}`).toBe(PRIMES_PAYS.ma[i]);
+      expect(d.maroc.algerie.find((x) => x.annee === a)!.total / 1e9).toBeCloseTo(PRIMES_PAYS.dz[i]!, 2);
+    });
+    PENETRATION.annees.forEach((a, i) => {
+      expect(MARCHE.penetration.find((x) => x.annee === a)!.v).toBeCloseTo(PENETRATION.tn[i]!, 2);
+      expect(d.maroc.penetration[a]).toBeCloseTo(PENETRATION.ma[i]!, 2);
+      expect(d.maroc.algerie.find((x) => x.annee === a)!.penetration).toBeCloseTo(PENETRATION.dz[i]!, 2);
+    });
+  });
+
+  it("compagnies et branches", () => {
+    const s = d.market.secteur.parts[0]!.societes.map((x) => Number(x.primes_dt) / 1e6).sort((a, b) => b - a);
+    COMPAGNIES25.forEach(([nom, v], i) => expect(Math.abs(s[i]! - v), nom).toBeLessThan(0.06));
+    const { total, ...branches } = BRANCHES_MARCHE;
+    for (const k of [0, 1]) expect(Object.values(branches).reduce((x, b) => x + b[k]!, 0)).toBeCloseTo(total[k]!, 0);
+  });
+});
+
+it("le PDF publié contient la couverture et les annexes", () => {
+  const f = readFileSync(`public/${PDF_COURS}`).toString("latin1");
+  expect((f.match(/\/Type\s*\/Page\b/g) ?? []).length).toBeGreaterThan(150);
+  expect(numero("metiers")).toBe(24);
+});

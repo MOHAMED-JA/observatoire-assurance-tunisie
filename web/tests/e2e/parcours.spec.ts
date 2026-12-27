@@ -2508,7 +2508,7 @@ test("apprendre : exercices sur les chiffres réels, correction, score et glossa
   await page.getByTestId("ap-search").fill("hhi");
   await expect(page.getByTestId("ap-term-hhi").getByTestId("ap-source")).toHaveAttribute("href", /ftusanet\.org.*#page=\d+/);
   await axe(page);
-  await page.goto("/ar/apprendre/");
+  await page.goto("/ar/apprendre/?onglet=glossaire");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByTestId("ap-question")).toHaveCount(5);
   await page.getByTestId("ap-search").fill("التكافلي");
@@ -3344,4 +3344,64 @@ test("détecteur : photo d'un document lue sur l'appareil, relue puis vérifiée
   await page.getByTestId("fc-run").click();
   await expect(page.locator('[data-testid="fc-claim"][data-verdict="differs"]')).toHaveCount(2);
   expect(errors).toEqual([]);
+});
+
+test("cours : onglet, plan des 24 chapitres, PDF, navigation, avis en arabe et en anglais", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("fr/apprendre/");
+  await expect(page.locator("#partie-tab-cours")).toHaveAttribute("aria-selected", "true");
+  const plan = page.locator("#plan");
+  await expect(plan.getByRole("link")).toHaveCount(24);
+  const pdf = page.getByTestId("cours-pdf");
+  expect(await pdf.textContent()).toMatch(/1\d\d pages, \d+ Mo/);
+  const r = await page.request.get((await pdf.getAttribute("href"))!);
+  expect(r.status()).toBe(200);
+  expect(r.headers()["content-type"]).toContain("pdf");
+  await axe(page);
+  await plan.getByRole("link", { name: "Le calcul de la prime" }).click();
+  await expect(page).toHaveURL(/\/fr\/apprendre\/cours\/prime\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Le calcul de la prime");
+  await axe(page);
+  await page.locator('a[rel="next"]').click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Le sinistre");
+  for (const [l, mot] of [["ar", "بالفرنسية"], ["en", "written in French"]] as const) {
+    await page.goto(`${l}/apprendre/`);
+    await expect(page.getByTestId("cours")).toContainText(mot);
+    await page.goto(`${l}/apprendre/cours/utilite/`);
+    await expect(page.getByTestId("cours-francais")).toContainText(mot);
+    await expect(page.locator("article.cours")).toHaveAttribute("lang", "fr");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/fr\/apprendre\/cours\/utilite\/$/);
+    await axe(page);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("cours : exercice corrigé et gardé, simulateur qui réagit", async ({ page }) => {
+  await page.goto("fr/apprendre/cours/utilite/");
+  const ex = page.getByTestId("exercice-1");
+  await ex.locator("input").first().fill("1");
+  await ex.locator('button[type="submit"]').click();
+  await expect(ex).toContainText("À revoir");
+  await page.reload();
+  await expect(ex.locator("input").first()).toHaveValue("1");
+  const atelier = page.locator('[id^="atelier-"]').first();
+  const curseur = atelier.locator('input[type="range"]').first();
+  const avant = await atelier.innerText();
+  await curseur.focus();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  expect(await atelier.innerText()).not.toBe(avant);
+});
+
+test("cours : aucun chapitre ne déborde sur un petit téléphone, clair et sombre accessibles", async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("fr/apprendre/");
+  const liens = await page.locator("#plan a").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+  for (const [i, url] of liens.entries()) {
+    await page.emulateMedia({ colorScheme: i % 2 ? "dark" : "light" });
+    await page.goto(url);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), url).toBeLessThanOrEqual(0);
+    await axe(page);
+  }
 });

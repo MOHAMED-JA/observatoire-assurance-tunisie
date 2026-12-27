@@ -1,0 +1,65 @@
+/** Plan du cours, seule source de la numérotation des chapitres. */
+export interface ChapitrePlan { id: string; titre: string; x: string; calculs?: string; }
+export interface PartiePlan { titre: string; x: string; chapitres: ChapitrePlan[] }
+
+export const PLAN: PartiePlan[] = [
+  {
+    titre: "Les bases", x: "Ce qu'il faut savoir avant d'ouvrir un premier dossier.",
+    chapitres: [
+      { id: "utilite", titre: "À quoi sert l'assurance", x: "Protéger une famille, garantir un prêt, financer un pays." },
+      { id: "risque", titre: "Le risque et la mutualisation", x: "Pourquoi un groupe est prévisible quand une personne ne l'est pas.", calculs: "loi des grands nombres, moyenne et écart-type" },
+      { id: "acteurs", titre: "Les acteurs du secteur", x: "Compagnies, agents, courtiers, réassureurs, experts, CGA, FTUSA : qui fait quoi." },
+      { id: "contrat", titre: "Le contrat d'assurance", x: "Garanties, exclusions, délais : lire une police sans rien manquer." },
+      { id: "prime", titre: "Le calcul de la prime", x: "De la première statistique au dernier millime de la quittance.", calculs: "prime pure, chargements, bonus-malus, franchise, prorata" },
+      { id: "sinistre", titre: "Le sinistre et l'indemnisation", x: "De la déclaration au règlement, étape par étape.", calculs: "vétusté, règle proportionnelle, plafonds" },
+      { id: "droit", titre: "Le cadre juridique", x: "Code des assurances, décrets, arrêtés, règlements du CGA : quel texte dit quoi, et comment le retrouver." },
+    ],
+  },
+  {
+    titre: "Les branches", x: "Chaque branche a ses garanties, ses chiffres et ses pièges.",
+    chapitres: [
+      { id: "auto", titre: "Automobile", x: "Responsabilité civile, dommages, constat amiable, indemnisation des blessés.", calculs: "barème corporel, coût d'un sinistre" },
+      { id: "sante", titre: "Santé (groupe maladie)", x: "Le contrat d'entreprise, le bulletin de soins et le complément à la CNAM.", calculs: "remboursement, S/P d'un groupe" },
+      { id: "incendie", titre: "Incendie et risques divers", x: "Habitation, commerce, usine, chantier, responsabilité.", calculs: "capitaux assurés, sous-assurance" },
+      { id: "transport", titre: "Transport, crédit, agricole", x: "Une cargaison, une facture impayée, une récolte." },
+      { id: "vie", titre: "Assurance vie", x: "Décès, épargne, retraite et capitalisation.", calculs: "table de mortalité, valeur actuelle, provision mathématique" },
+      { id: "takaful", titre: "Takaful", x: "Le fonds des participants, l'opérateur et le partage de l'excédent.", calculs: "wakala, moudharaba, excédent" },
+    ],
+  },
+  {
+    titre: "La compagnie", x: "Ce qui se passe derrière le contrat.",
+    chapitres: [
+      { id: "distribution", titre: "La distribution", x: "Agents, courtiers, banques, vente en ligne.", calculs: "commissions" },
+      { id: "reassurance", titre: "La réassurance", x: "Comment une compagnie s'assure à son tour.", calculs: "quote-part, excédent de plein, excédent de sinistre" },
+      { id: "provisions", titre: "Les provisions techniques", x: "L'argent mis de côté pour les sinistres à venir, même ceux que personne n'a encore déclarés.", calculs: "primes non acquises, sinistres à payer, IBNR par triangle (chain ladder)" },
+      { id: "placements", titre: "Les placements", x: "Le catalogue officiel des actifs admis, avec ses minimums et ses plafonds.", calculs: "répartition d'un portefeuille, couverture des provisions" },
+      { id: "comptabilite", titre: "La comptabilité de l'assurance", x: "Les normes NC 26 à NC 31, et les écritures d'une prime, d'un sinistre et d'une provision." },
+      { id: "comptes", titre: "Lire les comptes", x: "Bilan, comptes techniques, état de résultat d'une compagnie tunisienne." },
+      { id: "ratios", titre: "Les ratios", x: "S/P, frais, ratio combiné, ROE : ce qu'ils disent et ce qu'ils cachent.", calculs: "tous les ratios, sur des comptes publiés" },
+      { id: "solvabilite", titre: "Solvabilité et contrôle", x: "Ce que la loi exige pour qu'une compagnie tienne ses promesses.", calculs: "marge de solvabilité" },
+    ],
+  },
+  {
+    titre: "Le secteur", x: "La Tunisie en chiffres, ses voisins et vos débuts.",
+    chapitres: [
+      { id: "marche", titre: "Le marché tunisien", x: "Primes, branches et parts de marché, avec les données de l'Observatoire." },
+      { id: "maghreb", titre: "Comparaison au Maghreb", x: "Tunisie, Algérie et Maroc, à définitions égales." },
+      { id: "metiers", titre: "Les métiers et l'avenir", x: "Souscripteur, gestionnaire de sinistres, actuaire, inspecteur : le quotidien et les débouchés." },
+    ],
+  },
+];
+
+const ORDRE = PLAN.flatMap((p) => p.chapitres.map((c) => c.id));
+export const NB_CHAPITRES = ORDRE.length;
+/** Numéro d'un chapitre, ou du suivant dans la liste s'il n'est pas au plan ; les renvois du texte passent par lui et suivent donc le plan. */
+export const numero = (...ids: string[]): number => {
+  const id = ids.find((x) => ORDRE.includes(x));
+  if (!id) throw new Error(`Chapitre inconnu : ${ids.join(", ")}`);
+  return ORDRE.indexOf(id) + 1;
+};
+const LISTE = PLAN.flatMap((p) => p.chapitres.map((c) => ({ partie: p.titre, c })));
+export const partieDe = (id: string): string => LISTE[numero(id) - 1]!.partie;
+export const planDe = (id: string): ChapitrePlan => LISTE[numero(id) - 1]!.c;
+/** Chapitres voisins, pour passer de l'un à l'autre. */
+export const voisins = (id: string): { avant?: ChapitrePlan; apres?: ChapitrePlan } => ({ avant: LISTE[numero(id) - 2]?.c, apres: LISTE[numero(id)]?.c });
+export const IDS: readonly string[] = ORDRE;

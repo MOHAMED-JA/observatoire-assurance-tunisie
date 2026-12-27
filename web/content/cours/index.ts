@@ -1,0 +1,51 @@
+import { autoParVehicule } from "@/lib/cours/auto";
+import type { Chapitre } from "@/lib/cours/types";
+import type { Marche } from "@/lib/cours/marche";
+import { chapitre5 } from "./ch05";
+import { utilite } from "./ch01";
+import { risque } from "./ch02";
+import { acteurs } from "./ch03";
+import { contrat } from "./ch04";
+import { sinistre } from "./ch06";
+import { droit } from "./ch07";
+import { auto } from "./ch08";
+import { sante } from "./ch09";
+import { incendie } from "./ch10";
+import { transport } from "./ch11";
+import { vie } from "./ch12";
+import { takaful } from "./ch13";
+import { distribution } from "./ch14";
+import { reassurance } from "./ch15";
+import { provisions } from "./ch16";
+import { placements } from "./ch17";
+import { comptabilite } from "./ch18";
+import { comptes } from "./ch19";
+import { ratios } from "./ch20";
+import { solvabilite } from "./ch21";
+import { marche } from "./ch22";
+import { maghreb } from "./ch23";
+import { metiers } from "./ch24";
+
+/** Chapitres rédigés. Chacun reçoit les données de l'édition (donnees.json) : ses phrases commentent ces chiffres-là, elles ne doivent donc pas suivre la collecte. */
+export const CHAPITRES: Record<string, (m: Marche) => Chapitre> = {
+  utilite, risque, acteurs, contrat,
+  prime: (m) => chapitre5(autoParVehicule(m.auto)),
+  sinistre, droit,
+  auto,
+  sante,
+  incendie,
+  transport,
+  vie,
+  takaful,
+  distribution,
+  reassurance,
+  provisions,
+  placements,
+  comptabilite,
+  comptes,
+  ratios,
+  solvabilite,
+  marche,
+  maghreb,
+  metiers,
+};

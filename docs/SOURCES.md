@@ -1518,3 +1518,16 @@ Aucune nouvelle source : ces pages relisent les données déjà documentées plu
 - Jeu : si le montant des placements manque pour le dernier exercice, le précédent est repris et l'année est affichée.
 - `/llms.txt`, `/llms-full.txt`, `/ia/*.md` : mêmes chiffres en texte, avec exercice, document et page.
 - Mes chiffres : le fichier du visiteur n'est ni envoyé ni enregistré.
+
+## Usage dérivé — cours d'assurance (`/apprendre/cours/`) ✅ (27/12/2026)
+Aucune nouvelle source de données : les 24 chapitres relisent les sources déjà documentées plus haut et citent les leurs
+en fin de chapitre, avec la page.
+- **Textes** : code des assurances, arrêtés, circulaires et règlements du CGA de la rubrique Réglementation ; chaque
+  encadré « Ce que dit la loi » mène au texte.
+- **Chiffres réels** : FTUSA et CGA (rapports 2025 et antérieurs), états financiers d'ASTREE au 31/12/2025 (CMF), ACAPS,
+  CNA et ONS. Copie figée au 27/12/2026 dans `web/content/cours/donnees.json`, `web/lib/cours/secteur2025.ts`,
+  `astree2025.ts` et `pays2025.ts` : le cours commente ces valeurs et ne suit pas la collecte.
+- **Exemples fictifs** : personnes, compagnies et montants inventés pour l'explication, marqués « chiffres fictifs ». La
+  table de mortalité du chapitre 12 est une table d'école, construite pour le cours.
+- **Termes arabes** : ceux des textes officiels ; à défaut, termes d'usage, signalés par un point dans le lexique du PDF.
+- **Tarif automobile** : dernier barème publié par le CGA que nous ayons trouvé.
