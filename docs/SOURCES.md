@@ -1590,3 +1590,16 @@ en fin de chapitre, avec la page.
 - **Provisions sur créances** (chapitre 18, section 18.5) : décision du CGA n° 1 du 1er décembre 2021, articles 2 à 8, version française
   numérisée relue à l'œil ; exercices ouverts à partir du 1er janvier 2022. Taux dans `web/lib/cours/creances.ts`.
 - **Recherche du cours** : index construit à la publication (`/cours-recherche.json`), aucun envoi des mots saisis.
+
+## Usage dérivé — cours : vie d'une agence, coassurance et impôt en assurance vie ✅ (27/12/2026)
+
+- **Avenants et ristournes** (5.10) : code des assurances, articles 8, 9 et 19 ; note commune n° 16/2018 (taxe des primes restituées,
+  déduite du mois ou reportée) ; traité de nomination type, article 15 (restitution de la commission).
+- **Paiement fractionné** (5.11) : code des assurances, article 11 (« une fraction de prime ») ; traité type, article 8. Les majorations sont fictives.
+- **Feuille de caisse** (14.5) : traité type, articles 8, 9, 15 et 16, page 9 relue sur l'image ; retenue de 10 %, code de l'IRPP et de l'IS
+  2026, article 52, I, a. **Impayé** (14.6) : code des assurances, articles 11, 14, 15 et 41. La lettre est un modèle du cours ; les relances avant
+  et après l'échéance sont des conseils. **Mois complet** (14.7) : exemple fictif, taux réels.
+- **Coassurance** (15.6) : norme comptable NC 28, paragraphes 6, 7, 15 et 25 ; terme arabe « التأمين المشترك » des statuts types. Aucun article du
+  code ne l'organise ; la commission d'apérition est un usage, son taux est fictif.
+- **Assurance vie et impôt** (12.7) : code de l'IRPP et de l'IS, édition 2026, articles 38, 39 et 44 ; notes communes n° 1/2021 et n° 20 sur la loi
+  n° 2017-66. Calculs dans `web/lib/cours/agence.ts`, barème contrôlé contre les taux effectifs imprimés dans le code.

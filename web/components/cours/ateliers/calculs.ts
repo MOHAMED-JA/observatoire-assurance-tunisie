@@ -1,6 +1,7 @@
 import { exigence } from "@/lib/cours/solvabilite";
 import { ASTREE } from "@/lib/cours/astree2025";
 import { CONTRAT, tenir } from "@/lib/cours/ecritures";
+import { avenant, deduireVie, fractionner, reverser } from "@/lib/cours/agence";
 import { provisionner } from "@/lib/cours/creances";
 import { versNette, versTtc } from "@/lib/cours/prime";
 import { couvrir } from "@/lib/cours/placements";
@@ -288,6 +289,84 @@ export const CALCULS: Record<string, FicheCalcul> = {
         { nom: "Retour à la prime nette", calcul: `${nb(ttc, 3)} ÷ ${nb(1 + taux, 2)} − ${nb(accessoires)}`, montant: dt(versNette(ttc, { taux, accessoires })) },
       ],
       phrase: taux ? `Le client paie **${dt(ttc)}**. L'assureur garde ${dt(base)} et verse ${dt(base * taux)} à l'État.` : "Contrat exonéré : la prime TTC est égale à la prime nette, plus les accessoires.",
+    };
+  }),
+  avenant: fiche({ ancienne: 1_200, nouvelle: 1_565, jours: 100 }, [
+    { id: "ancienne", nom: "Ancienne prime annuelle", min: 100, max: 5_000, pas: 5, lire: (v) => dt(v) },
+    { id: "nouvelle", nom: "Nouvelle prime annuelle", min: 0, max: 5_000, pas: 5, lire: (v) => dt(v) },
+    { id: "jours", nom: "Jours restants", min: 1, max: 365, pas: 1, lire: (v) => nb(v) },
+  ], ({ ancienne, nouvelle, jours }) => {
+    const a = avenant(ancienne, nouvelle, jours, 0.2), rend = a.nette < 0, m = (x: number) => dt(Math.abs(x));
+    return {
+      lignes: [
+        { nom: rend ? "Prime nette rendue" : "Prime nette ajoutée", calcul: `${nb(Math.abs(nouvelle - ancienne))} × ${jours} ÷ 365`, montant: m(a.nette) },
+        { nom: "TUA", calcul: "12 %", montant: m(a.taxe) },
+        { nom: rend ? "Le client reçoit" : "Le client paie", calcul: "prime + TUA", montant: m(a.ttc), fort: true },
+        { nom: rend ? "L'agent restitue" : "Commission de l'agent", calcul: "20 % de la prime nette", montant: m(a.commission) },
+      ],
+      phrase: a.nette === 0 ? "Même prix : un avenant sans prime." : rend ? `Ristourne : la compagnie rend **${m(a.ttc)}** au client.` : `Le client ajoute **${m(a.ttc)}** pour les ${jours} jours restants.`,
+    };
+  }),
+  fraction: fiche({ annuelle: 1_200, majoration: 0.05 }, [
+    { id: "annuelle", nom: "Prime nette annuelle", min: 100, max: 10_000, pas: 50, lire: (v) => dt(v) },
+    { id: "majoration", nom: "Majoration si l'on fractionne", min: 0, max: 0.1, pas: 0.01, lire: (v) => pct(v, 0) },
+  ], ({ annuelle, majoration }) => {
+    const [un, deux, quatre] = [1, 2, 4].map((n) => fractionner(annuelle, n, majoration)) as [ReturnType<typeof fractionner>, ReturnType<typeof fractionner>, ReturnType<typeof fractionner>];
+    return {
+      lignes: [
+        { nom: "En une fois", calcul: `${nb(annuelle)} × 1,12`, montant: dt(un.echeance) },
+        { nom: "En deux fois", calcul: "chaque échéance", montant: dt(deux.echeance) },
+        { nom: "En quatre fois", calcul: "chaque échéance", montant: dt(quatre.echeance), fort: true },
+        { nom: "Coût du fractionnement", calcul: "sur l'année, TUA comprise", montant: dt(quatre.surcout) },
+      ],
+      phrase: majoration ? `Quatre paiements coûtent **${dt(quatre.surcout)}** de plus sur l'année.` : "Sans majoration, le total de l'année ne change pas.",
+    };
+  }),
+  feuille: fiche({ encaisse: 11_200, taux: 0.15 }, [
+    { id: "encaisse", nom: "Encaissé TTC, contrats à 12 %", min: 0, max: 112_000, pas: 560, lire: (v) => dt(v) },
+    { id: "taux", nom: "Taux de commission", min: 0.05, max: 0.3, pas: 0.01, lire: (v) => pct(v, 0) },
+  ], ({ encaisse, taux }) => {
+    const nette = encaisse / 1.12, com = nette * taux, r = reverser(encaisse, com);
+    return {
+      lignes: [
+        { nom: "Primes nettes", calcul: `${nb(encaisse)} ÷ 1,12`, montant: dt(nette) },
+        { nom: "Commission brute", calcul: `${nb(nette, 0)} × ${pct(taux, 0)}`, montant: dt(com) },
+        { nom: "Retenue à la source", calcul: "10 % de la commission", montant: dt(r.retenue) },
+        { nom: "À verser à la compagnie", calcul: "encaissé − commission + retenue", montant: dt(r.versement), fort: true },
+      ],
+      phrase: `L'agent garde **${dt(r.net)}** ; la retenue sera déduite de son impôt annuel.`,
+    };
+  }),
+  coassurance: fiche({ prime: 40_000, sinistre: 300_000, part: 0.5, aperition: 0.05 }, [
+    { id: "prime", nom: "Prime nette", min: 5_000, max: 200_000, pas: 5_000, lire: argent },
+    { id: "sinistre", nom: "Sinistre", min: 0, max: 5_000_000, pas: 50_000, lire: argent },
+    { id: "part", nom: "Part de l'apériteur", min: 0.1, max: 0.9, pas: 0.05, lire: (v) => pct(v, 0) },
+    { id: "aperition", nom: "Commission d'apérition", min: 0, max: 0.1, pas: 0.01, lire: (v) => pct(v, 0) },
+  ], ({ prime, sinistre, part, aperition }) => {
+    const autres = prime * (1 - part), com = autres * aperition;
+    return {
+      lignes: [
+        { nom: "Prime de l'apériteur", calcul: `${nb(prime)} × ${pct(part, 0)}`, montant: argent(prime * part) },
+        { nom: "Commission reçue des autres", calcul: `${nb(autres, 0)} × ${pct(aperition, 0)}`, montant: argent(com) },
+        { nom: "Sinistre payé par l'apériteur", calcul: `${nb(sinistre)} × ${pct(part, 0)}`, montant: argent(sinistre * part), fort: true },
+        { nom: "Sinistre payé par les autres", calcul: "le reste, chacun pour sa part", montant: argent(sinistre * (1 - part)) },
+      ],
+      phrase: `Si les autres ne paient pas, il manque **${argent(sinistre * (1 - part))}** au client : l'apériteur ne les remplace pas.`,
+    };
+  }),
+  fiscvie: fiche({ revenu: 40_000, primes: 3_000 }, [
+    { id: "revenu", nom: "Revenu imposable de l'année", min: 6_000, max: 150_000, pas: 1_000, lire: (v) => dt(v) },
+    { id: "primes", nom: "Primes d'assurance vie", min: 0, max: 100_000, pas: 500, lire: (v) => dt(v) },
+  ], ({ revenu, primes }) => {
+    const r = deduireVie(revenu, primes);
+    return {
+      lignes: [
+        { nom: "Impôt sans contrat", calcul: `barème sur ${nb(revenu)}`, montant: dt(r.sans) },
+        { nom: "Impôt après déduction", calcul: `barème sur ${nb(revenu - r.deduit)}`, montant: dt(r.calcule) },
+        { nom: "Impôt minimum", calcul: "45 % de l'impôt sans contrat", montant: dt(r.minimum) },
+        { nom: "Économie d'impôt", calcul: "sans contrat − impôt à payer", montant: dt(r.gain), fort: true },
+      ],
+      phrase: r.limite ? `L'impôt minimum bloque l'économie à **${dt(r.gain)}** : verser plus ne la fera plus monter.` : `Pour ${dt(primes)} épargnés, l'État rend **${dt(r.gain)}**, si le contrat dure huit ans.`,
     };
   }),
   creances: fiche({ annee: 300_000, precedente: 120_000, ancienne: 40_000, contentieux: 30_000, intermediaires: 15_000 }, ([

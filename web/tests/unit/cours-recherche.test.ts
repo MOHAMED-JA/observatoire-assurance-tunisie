@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { indexCours } from "@/content/cours/recherche";
 import { chercher, preparer } from "@/lib/cours/recherche";
+import { avenant, deduireVie, fractionner, impot, reverser } from "@/lib/cours/agence";
 import { provisionner } from "@/lib/cours/creances";
 import { versNette, versTtc } from "@/lib/cours/prime";
 
@@ -20,6 +21,7 @@ describe("recherche dans le cours", () => {
     for (const q of ["prime TTC", "TUA", "exonérées TUA", "comment calculer la prime TTC", "taux de TUA pour chaque branche"]) expect(premiers(q), q).toContain("prime#ttc");
     for (const q of ["arriérés", "arrieres", "ARRIÉRÉ", "provisions sur créances", "مستحقات", "premium arrears"]) expect(premiers(q), q).toContain("comptabilite#arrieres");
     expect(premiers("franchise")).toContain("prime#franchise");
+    for (const [q, s] of [["ristourne", "prime#avenant"], ["paiement fractionné", "prime#fractionner"], ["bordereau", "distribution#feuille"], ["retenue à la source", "distribution#feuille"], ["mise en demeure lettre", "distribution#recouvrement"], ["coassurance", "reassurance#coassurance"], ["apériteur", "reassurance#coassurance"], ["impôt assurance vie", "vie#fiscalite"], ["التأمين المشترك", "reassurance#coassurance"]] as const) expect(premiers(q), q).toContain(s);
     expect(premiers("blanchiment")[0]).toMatch(/^conformite#/);
     expect(premiers("IBNR")[0]).toMatch(/^provisions#/);
   });
@@ -30,6 +32,32 @@ describe("recherche dans le cours", () => {
     const r = chercher(index, "franchise zzzzqq");
     expect(r.proches).toBe(true);
     expect(r.trouvailles.length).toBeGreaterThan(0);
+  });
+});
+
+describe("vie d'une agence et impôt du souscripteur", () => {
+  it("avenant et ristourne sont symétriques", () => {
+    const plus = avenant(1_200, 1_565, 100, 0.2), moins = avenant(1_565, 1_200, 100, 0.2);
+    expect(plus.ttc).toBeCloseTo(112, 9);
+    expect(moins.ttc + plus.ttc).toBeCloseTo(0, 9);
+    expect(moins.commission).toBeCloseTo(-20, 9);
+  });
+  it("les échéances redonnent le total de l'année", () => {
+    for (const n of [1, 2, 4]) { const f = fractionner(1_200, n, 0.05); expect(f.echeance * n).toBeCloseTo(f.ttc, 9); }
+    expect(fractionner(1_200, 1, 0.05).surcout).toBe(0);
+  });
+  it("versement : la compagnie, l'agent et le Trésor se partagent tout l'encaissement", () => {
+    const r = reverser(11_200, 1_500);
+    expect(r).toEqual({ retenue: 150, net: 1_350, versement: 9_850 });
+    expect(r.versement + r.net).toBe(11_200);
+  });
+  it("barème : taux effectifs publiés à l'article 44 du code", () => {
+    for (const [revenu, taux] of [[5_000, 0], [10_000, 7.5], [20_000, 16.25], [30_000, 20.83], [40_000, 23.88], [50_000, 26.3], [70_000, 29.64]] as const) expect((impot(revenu) / revenu) * 100).toBeCloseTo(taux, 1);
+  });
+  it("déduction vie : plafond de 100 000 DT et impôt minimum de 45 %", () => {
+    expect(deduireVie(40_000, 3_000)).toMatchObject({ gain: 990, limite: false });
+    expect(deduireVie(40_000, 25_000)).toMatchObject({ avec: 4_297.5, limite: true });
+    expect(deduireVie(500_000, 150_000).deduit).toBe(100_000);
   });
 });
 

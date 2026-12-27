@@ -1,6 +1,6 @@
 /** Chapitre 15 : la réassurance. */
 import type { Marche } from "@/lib/cours/marche";
-import { atelier, barres, calcul, chapitre, CODE, empile, erreur, etapes, exo, FICTIF, formule, h3, liste, p, reel, section, source, tableau } from "@/lib/cours/rediger";
+import { atelier, barres, calcul, chapitre, CODE, def, empile, erreur, etapes, exo, FICTIF, formule, h3, liste, p, reel, section, source, tableau } from "@/lib/cours/rediger";
 import { plein, quotePart, stopLoss, xl } from "@/lib/cours/reassurance";
 import { COMPTE25, TOTAL25 } from "@/lib/cours/secteur2025";
 import { dt, nb, pct } from "@/lib/cours/typo";
@@ -67,6 +67,25 @@ export function reassurance() {
           ["Le réassureur paiera", "S'il fait faillite ou conteste, la compagnie doit quand même toute l'indemnité à l'assuré."],
           ["Je choisis et je surveille mes réassureurs", "Plusieurs signatures, une bonne notation, des dépôts ou des lettres de garantie."]),
       ),
+      section("coassurance", "La coassurance : se partager le client",
+        p("Un hôtel de 60 millions de dinars, c'est trop pour une seule compagnie. Il y a la réassurance. Il y a aussi une autre voie : signer **à plusieurs**. C'est la [[coassurance]]."),
+        def("coassurance", "Plusieurs assureurs garantissent le même risque, par le même contrat. Chacun prend un pourcentage, et ne répond que de sa part."),
+        p("L'une des compagnies mène la danse : l'[[aperiteur]]. Il fixe les conditions, parle au client, gère les sinistres et informe les autres. Il est souvent payé pour ce travail par une petite commission, prise sur la part des autres."),
+        tableau("L'hôtel, à trois", ["Compagnie", "Part", "Prime nette", "Sinistre de 300 000 DT"], [["Alpha, apériteur", "50 %", nb(20_000), nb(150_000)], ["Bêta", "30 %", nb(12_000), nb(90_000)], ["Gamma", "20 %", nb(8_000), nb(60_000)], ["Total", "100 %", nb(40_000), nb(300_000)]], { droite: [1, 2, 3], total: true, note: "Exemple fictif, en dinars." }),
+        calcul("Ce que gagne l'apériteur", "Commission d'apérition de 5 %, fixée entre les trois compagnies.", [["Prime des deux autres", "12 000 + 8 000", dt(20_000)], ["Commission", "20 000 × 5 %", dt(1_000), true]]),
+        p("Et si Gamma ne peut pas payer ses 60 000 DT ? Alpha et Bêta **ne paient pas à sa place**. Le client supporte ce manque. La solidité de chaque compagnie compte donc autant que le prix."),
+        tableau("Coassurance ou réassurance ?", ["", "Coassurance", "Réassurance"], [
+          ["**Qui le client connaît-il ?**", "Toutes les compagnies du contrat", "Une seule : la sienne"],
+          ["**Qui lui doit l'indemnité ?**", "Chacune, pour sa part", "Son assureur, pour le tout"],
+          ["**Si l'une ne paie pas ?**", "Le client perd cette part", "Son assureur paie quand même"],
+          ["**Comment lire le contrat ?**", "La liste des parts y figure", "Rien n'y apparaît"],
+        ], { largeurs: [30, 36, 34] }),
+        erreur("Déclarer le sinistre une fois et attendre 300 000 DT d'Alpha", "« C'est l'apériteur, il paiera tout. »",
+          ["Alpha doit 300 000 DT", "L'apériteur gère le dossier. Il ne garantit pas les autres."],
+          ["Alpha doit 150 000 DT", "Le client reçoit trois parts. Un mandat écrit peut confier à l'apériteur le soin de les réunir."]),
+        p(`Ne confondez pas non plus avec deux contrats séparés sur le même bien : c'est un cumul d'assurances (chapitre ${numero("contrat")}). L'agent, lui, doit savoir que sa commission peut baisser quand la compagnie fait appel à des coassureurs : le traité type le prévoit.`),
+        atelier("coassurance", "Partagez un gros contrat", "Choisissez les parts et voyez ce que chacun encaisse et paie."),
+      ),
       section("tunisie", "Ce que cède le marché tunisien",
         barres("L'incendie cède plus de 80 % de ses primes, la vie 5 %", { alt: "Taux de cession par branche.", unite: "%", dec: 1, items: taux.map((x) => ({ nom: x.nom, v: x.v, c: "prix" as const })) }, { source: "Données réelles, 2025, affaires directes. FTUSA, rapport annuel, p. 30." }),
         p("La logique saute aux yeux. L'automobile et la santé sont faites de milliers de petits sinistres : la mutualisation suffit. L'incendie, le transport et les risques divers concentrent des capitaux énormes sur peu de contrats : il faut partager."),
@@ -82,6 +101,7 @@ export function reassurance() {
       "Quote-part : même pourcentage sur tout, avec commission.",
       "Excédent de plein : taux cédé = (capital − plein) ÷ capital.",
       "Excédent de sinistre : le réassureur paie entre la priorité et la portée.",
+      "Coassurance : chacun ne doit que sa part ; l'apériteur gère, il ne garantit pas les autres.",
       "Vérifier sa capacité **avant** d'accepter ; au-delà, placer une facultative.",
       "En 2025, le marché tunisien cède 15 % de ses primes directes, et l'incendie 81 %.",
     ],
@@ -90,9 +110,11 @@ export function reassurance() {
       exo("Le plein", "Plein de 500 000 DT. Un entrepôt est assuré pour 4 000 000 DT, dans la limite du traité. Quel est le taux de cession ? Un feu coûte 800 000 DT : que garde la compagnie ?", [["Taux de cession", 87.5, "%"], ["Part conservée", 100_000, "DT"]], `3 500 000 ÷ 4 000 000 = **${pct(0.875, 1)}**.`, `800 000 × 12,5 % = **${dt(100_000)}**.`),
       exo("La priorité", "Traité : 4 millions en excédent de 600 000 DT. Que paie le réassureur pour un sinistre de 500 000 DT ? de 3 millions ? de 6 millions ?", [["Sinistre de 500 000", 0, "DT"], ["Sinistre de 3 millions", 2.4 * M, "DT"], ["Sinistre de 6 millions", 4 * M, "DT"]], "Le premier reste sous la priorité : **0**.", `3 000 000 − 600 000 = **${dt(2.4 * M)}**.`, `6 000 000 − 600 000 = 5 400 000, limité à **${dt(4 * M)}**.`),
       exo("La capacité", "Plein de 2 millions, traité de 6 pleins. Un complexe hôtelier vaut 20 millions. Quelle somme faut-il placer en facultative ?", [["Facultative", 6 * M, "DT"]], `Capacité : 2 + 6 × 2 = 14 millions. 20 − 14 = **${dt(6 * M)}**.`),
+      exo("Trois assureurs", "Une usine est assurée en coassurance : A 60 %, B 25 %, C 15 %. Un incendie coûte 800 000 DT. Que doit B ? C ne peut pas payer : combien le client reçoit-il de A et B ?", [["Part de B", 200_000, "DT"], ["Reçu de A et B", 680_000, "DT"]], `800 000 × 25 % = **${dt(200_000)}**.`, `800 000 × (60 % + 25 %) = **${dt(680_000)}**. Les 120 000 DT de C manquent.`),
       exo("Le taux de cession", "Une branche émet 40 millions de primes et en cède 26. Quel est le taux de cession ? Combien garde-t-elle ?", [["Taux de cession", 65, "%"], ["Primes conservées", 14, "MD"]], `26 ÷ 40 = **${pct(0.65)}**.`, "40 − 26 = **14 millions**."),
     ],
     sources: [
+      source("Coassurance et apériteur", "norme comptable NC 28, paragraphes 6, 7, 15 et 25 ; traité de nomination type, article 15", "reglementation/norme-28"),
       CODE("articles 10 et 48"),
       source("Cessions, commissions et solde par branche", "FTUSA, rapport annuel 2025, p. 28 à 33 et 85", "marche"),
       source("Tunis Re", "FTUSA, rapport annuel 2025, p. 32 et 33"),

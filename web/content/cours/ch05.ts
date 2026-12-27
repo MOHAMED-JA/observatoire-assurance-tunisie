@@ -8,6 +8,7 @@ import { enLettres, liste, type AutoAnnee } from "@/lib/cours/auto";
 import { dt, montant, nb, pct } from "@/lib/cours/typo";
 import type { Bloc, Chapitre } from "@/lib/cours/types";
 import { atelier, calcul, erreur, exo, formule, h3, liste as puces, loi, p, tableau } from "@/lib/cours/rediger";
+import { avenant, fractionner } from "@/lib/cours/agence";
 import { numero } from "./plan";
 
 /** Ce chapitre porte ses numéros à la main. */
@@ -30,6 +31,9 @@ export const AMAL = quittance(TARIF_5CV, coefficient(8));
 export const KARIM = quittance(TARIF_5CV, coefficient(1));
 /** Assurance d'un appartement (exemple fictif), taxe réelle. */
 const HAB = { nette: 250, accessoires: 10, taux: 0.12 }, HAB_TTC = versTtc(HAB.nette, HAB);
+/** Avenants et fractionnement (exemples fictifs). */
+const AV = { ancienne: 1_200, nouvelle: 1_565, jours: 100 }, PLUS = avenant(AV.ancienne, AV.nouvelle, AV.jours, 0.2), MOINS = avenant(730, 0, 150, 0.2);
+const FR = [fractionner(1_200, 1, 0), fractionner(1_200, 2, 0.03), fractionner(1_200, 4, 0.05)];
 const AMAL27 = quittance(TARIF_5CV, coefficient(8), 2027), KARIM27 = quittance(TARIF_5CV, coefficient(1), 2027);
 
 /** Deux parcours sur quatorze ans : aucun accident, ou un seul accident matériel la quatrième année. */
@@ -363,6 +367,48 @@ export function chapitre5(auto: AutoAnnee[]): Chapitre {
         { t: "p", x: "Pendant la [[suspension]], le contrat existe encore mais ne paie plus aucun sinistre. Si l'assuré règle son retard, la garantie reprend le lendemain. Sinon, l'assureur peut choisir la [[resiliation]] ou réclamer la prime en justice." },
       ],
     },
+    {
+      id: "avenant", n: "5.10", titre: "Quand le contrat change : avenant et ristourne",
+      blocs: [
+        p("Un contrat vit. Le client achète une machine, déménage ou vend son magasin. On ne refait pas tout : on signe un avenant, et on corrige la prime **pour les jours qui restent**."),
+        tab("5.7", tableau("Trois avenants, trois effets", ["Ce qui change", "Effet sur la prime", "Document"], [
+          ["Le risque ou le capital augmente", "Le client paie un complément", "Quittance d'avenant"],
+          ["Le risque ou le capital baisse", "La compagnie rend une partie : c'est la [[ristourne]]", "Quittance négative, ou avoir"],
+          ["Un détail change : adresse, nom", "Aucun effet sur le prix", "Avenant sans prime"],
+        ], { largeurs: [34, 42, 24] })),
+        formule("Prime d'avenant", "×", "écart de prime sur un an", "jours restants ÷ 365"),
+        calcul("Le menuisier achète une machine", `Prime incendie : ${dt(AV.ancienne)} par an. Avec la machine : ${dt(AV.nouvelle)}. Il reste ${AV.jours} jours. L'agent gagne 20 %.`, [["Écart sur un an", "1 565 − 1 200", dt(365)], ["Pour 100 jours", "365 × 100 ÷ 365", dt(PLUS.nette)], ["TUA", "100 × 12 %", dt(PLUS.taxe)], ["Le client paie", "100 + 12", dt(PLUS.ttc), true], ["Commission de l'agent", "100 × 20 %", dt(PLUS.commission)]]),
+        p("Et dans l'autre sens ? Tout s'inverse : la prime, la taxe **et la commission**."),
+        calcul("La boutique ferme", "Prime incendie : 730 DT par an. Le contrat s'arrête à 150 jours de la fin, et la compagnie rend la part non courue.", [["Prime nette rendue", "730 × 150 ÷ 365", dt(-MOINS.nette)], ["TUA rendue", "300 × 12 %", dt(-MOINS.taxe)], ["Le client reçoit", "300 + 36", dt(-MOINS.ttc), true], ["L'agent restitue", "300 × 20 %", dt(-MOINS.commission)]], "La compagnie ne perd pas les 36 DT : elle les déduit de la TUA du mois."),
+        loi("L'agent rend sa part", "Traité de nomination type des agents d'assurances, article 15", "traite-de-nomination-type-fdba74", "Pour toute ristourne accordée à l'assuré, l'agent restitue la commission correspondante déjà perçue. Une participation aux bénéfices ou une bonification pour absence de sinistre ne lui coûte rien."),
+        erreur("Rendre la prime sans la taxe", "« La taxe est partie à l'État, on ne peut plus la rendre. »",
+          ["Rendre 300 DT", "Le client a payé la taxe sur une protection qu'il n'aura pas."],
+          ["Rendre 336 DT", "La compagnie déduit les 36 DT de sa déclaration du mois. Si elle n'a pas assez de primes ce mois-là, elle reporte le reste."]),
+        p("Attention : une ristourne n'est pas toujours due. Elle l'est dans les cas prévus par la loi, vus à la section 5.9. Pour un départ volontaire en cours d'année, lisez le contrat : certains gardent la prime entière, ou rendent moins que le prorata."),
+        atelier("avenant", "Calculez un avenant", "Montez ou baissez la nouvelle prime. Sous l'ancienne, l'avenant devient une ristourne."),
+      ],
+    },
+    {
+      id: "fractionner", n: "5.11", titre: "Payer en plusieurs fois",
+      blocs: [
+        p("1 344 DT en une fois, c'est beaucoup pour un petit commerce. La compagnie peut accepter un [[fractionnement|paiement fractionné]] : deux fois par an, ou quatre. Le contrat reste **annuel**. Seul le paiement est découpé."),
+        p("Ce service a souvent un prix, car la compagnie attend son argent et émet plusieurs quittances. La majoration est écrite dans le contrat. La loi ne fixe pas de taux."),
+        tab("5.8", tableau("La même assurance, trois façons de payer", ["En dinars", "En 1 fois", "En 2 fois", "En 4 fois"], [
+          ["Majoration, exemple fictif", "0 %", "3 %", "5 %"],
+          ["Prime nette de l'année", ...FR.map((x) => nb(x.nette))],
+          ["TUA, 12 %", ...FR.map((x) => nb(x.ttc - x.nette))],
+          ["Total de l'année", ...FR.map((x) => nb(x.ttc))],
+          ["Chaque échéance", ...FR.map((x) => nb(x.echeance))],
+        ], { droite: [1, 2, 3], note: "Exemple fictif : prime nette annuelle de 1 200 DT, hors contribution au fonds de garantie des assurés." })),
+        p(`Payer en quatre fois coûte ici ${dt(FR[2]!.surcout)} de plus. En échange, le client sort ${dt(FR[2]!.echeance)} par trimestre au lieu de ${nb(FR[0]!.ttc)} d'un coup.`),
+        puces("**La taxe** suit la quittance : elle est due quand la prime est émise. Une quittance par trimestre, une taxe par trimestre.", "**Le fonds de garantie des assurés** se paie une seule fois par an, avec la première échéance (dès 2027).", "**La comptabilité** compte la prime de l'année entière, même si le client paie par morceaux."),
+        loi("Une échéance oubliée suffit", "Code des assurances, article 11", "code-assurances", "L'article vise la prime **ou une fraction de la prime**. Un seul trimestre impayé permet donc d'envoyer la mise en demeure, puis de suspendre la garantie."),
+        erreur("Accorder un délai de son propre chef", "« Payez la moitié aujourd'hui, le reste à la fin du mois. » L'agent n'a prévenu personne.",
+          ["Rendre service", "Sans autorisation de la compagnie, la prime reste définitivement à la charge de l'agent."],
+          ["Demander l'accord, puis l'écrire", "Le fractionnement figure au contrat, avec ses dates et ses montants."]),
+        atelier("fraction", "Découpez une prime", "Comparez le confort d'une petite échéance et le coût sur l'année."),
+      ],
+    },
   ],
   essentiel: [
     "La prime est fixée avant que le coût soit connu. Elle s'appuie sur les statistiques d'un groupe, jamais sur une prédiction individuelle.",
@@ -371,10 +417,14 @@ export function chapitre5(auto: AutoAnnee[]): Chapitre {
     "Les frais et le bénéfice sont des parts du prix de vente : on divise par ce qui reste, on n'ajoute pas un pourcentage.",
     "Un prix par classe de risque évite l'antisélection. Le bonus-malus corrige ensuite ce prix selon les accidents causés.",
     "Prime TTC = (prime nette + accessoires) × 1,12. Pour revenir, on enlève les sommes fixes, puis on divise par 1,12.",
+    "Avenant : on corrige la prime pour les jours restants. Une ristourne rend la prime, la taxe et la commission.",
+    "Payer en plusieurs fois ne raccourcit pas le contrat ; une seule échéance impayée peut suspendre la garantie.",
     "TUA : 6 % pour la navigation maritime et aérienne, 12 % pour les autres risques, rien pour la vie, l'agricole et l'export.",
     "La franchise baisse la prime. Quand un contrat s'arrête en cours de route, la prime des jours restants se calcule au prorata.",
   ],
   exercices: [
+    exo("Un avenant en cours d'année", "Un restaurant paie 2 000 DT nets par an. Il agrandit sa salle : la prime annuelle passe à 2 730 DT. Il reste 200 jours. Quelle prime nette ajouter ? Combien paie le client avec la TUA de 12 % ?", [["Prime nette", 400, "DT"], ["À payer", 448, "DT"]], `(2 730 − 2 000) × 200 ÷ 365 = **${dt(400)}**.`, `400 × 1,12 = **${dt(448)}**.`),
+    exo("Quatre échéances", "Prime nette annuelle : 3 000 DT. La compagnie accepte quatre paiements avec une majoration de 4 %. TUA : 12 %. Combien vaut chaque échéance ?", [["Échéance", 873.6, "DT"]], "Prime majorée : 3 000 × 1,04 = 3 120 DT.", `3 120 ÷ 4 × 1,12 = 780 × 1,12 = **${dt(873.6)}**.`),
     exo("Du TTC à la prime nette", "Une boutique a payé 1 344 DT, toutes taxes comprises, pour son assurance incendie de 2026. Il n'y a pas d'accessoires. Quelle est la prime nette ? Combien l'État reçoit-il ?", [["Prime nette", 1_200, "DT"], ["TUA", 144, "DT"]], `L'incendie est taxé à 12 % : 1 344 ÷ 1,12 = **${dt(1_200)}**.`, `1 344 − 1 200 = **${dt(144)}**.`),
     exo("Trois contrats, trois taux", "Un client signe trois contrats de 500 DT nets chacun : l'assurance de son bateau contre les risques de la navigation maritime, son contrat d'épargne et son assurance incendie. Combien paie-t-il en tout, hors contributions fixes ?", [["Total TTC", 1_590, "DT"]], "Navigation : 500 × 1,06 = 530. Épargne : exonérée, 500. Incendie : 500 × 1,12 = 560.", `530 + 500 + 560 = **${dt(1_590)}**.`),
     {
@@ -427,6 +477,7 @@ export function chapitre5(auto: AutoAnnee[]): Chapitre {
     { titre: "Bonus-malus", detail: "décision du 8 mai 2019, articles 1 à 9 (en arabe)", url: `${T}decision-2019-05-08/` },
     { titre: "Taxe unique sur les assurances", detail: "code des droits d'enregistrement et de timbre, édition 2026, articles 144 à 149" },
     { titre: "Taux, exonérations et date de la taxe", detail: "note commune n° 16 de 2018 ; note commune n° 2 de 2008 pour l'agricole et la pêche", url: `${T}note-commune-16-loi-2017-66/` },
+    { titre: "Ristourne, délai de paiement et agent", detail: "traité de nomination type FTUSA et SNAGAT, 1er octobre 2015, articles 8 et 15", url: `${T}traite-de-nomination-type-fdba74/` },
     { titre: "Contribution de 1 % non facturable", detail: "loi de finances 2025, loi n° 2024-48 du 9 décembre 2024 (fonds de protection sociale des ouvrières agricoles)" },
     { titre: "Fonds de garantie des victimes", detail: "loi de finances 2025, loi n° 2024-48 du 9 décembre 2024, article 18" },
     { titre: "Contributions par attestation", detail: "décret n° 2006-2336 du 28 août 2006, article 3 ; loi n° 82-91, article 153, modifié par la loi de finances 2020" },

@@ -15,6 +15,7 @@ const VIDES = new Set("de la le les des du et en a au aux un une l d pour par su
 const SENS: Record<string, string[]> = {
   tua: ["taxe unique"], ttc: ["prime totale", "toutes taxes comprises"], ht: ["hors taxe", "prime nette"], rc: ["responsabilite civile"], ppna: ["primes non acquises", "prime non acquise"], psap: ["sinistres a payer"], sap: ["sinistres a payer"],
   arriere: ["impaye"], impaye: ["arriere"], retard: ["arriere", "impaye"], exonere: ["exoneration"], exoneration: ["exonere"], blanchiment: ["soupcon"], kyc: ["connaissance du client", "beneficiaire effectif"], maladie: ["sante"], voiture: ["automobile"], auto: ["automobile"], commercant: ["commerce"],
+  echeancier: ["fractionne"], mensualite: ["fractionne"], echelonne: ["fractionne"], remboursement: ["ristourne"], bordereau: ["feuille de caisse"], irpp: ["impot sur le revenu"], defiscalisation: ["avantage fiscal", "deduction"], relance: ["recouvrement"],
 };
 export interface Mot { mot: string; formes: string[] }
 

@@ -2,6 +2,8 @@
 import type { Marche } from "@/lib/cours/marche";
 import { atelier, barres, calcul, chapitre, CODE, erreur, etapes, exo, FICTIF, formule, h3, lignes, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
 import { COMPTE25 } from "@/lib/cours/secteur2025";
+import { avenant, reverser } from "@/lib/cours/agence";
+import { versTtc } from "@/lib/cours/prime";
 import { dt, nb, pct } from "@/lib/cours/typo";
 import { numero } from "./plan";
 
@@ -11,6 +13,15 @@ const LIGNES = [
 /** Commissions de l'agence par branche, et indemnité du traité type (article 22) : 125 % auto et groupe, 235 % autres risques, épargne vie exclue. */
 const [cAuto, cSante, cDivers, cVie] = LIGNES.map((x) => x.prime * x.taux) as [number, number, number, number];
 const C = { auto: cAuto, sante: cSante, divers: cDivers, vie: cVie }, INDEMNITE = 1.25 * (cAuto + cSante) + 2.35 * cDivers;
+/** Feuille de caisse d'une semaine et mois d'octobre (exemples fictifs, taux de taxe réels). */
+const FEUILLE = [{ nom: "Incendie, dépôt", nette: 1_000, ttc: versTtc(1_000, { taux: 0.12 }), taux: 0.2 }, { nom: "Santé, une entreprise", nette: 5_000, ttc: versTtc(5_000, { taux: 0.12 }), taux: 0.08 }, { nom: "Automobile, un transporteur", nette: 1_000, ttc: versTtc(1_000, { taux: 0.12, victimes: 0.02, fixes: 0.8 }), taux: 0.12 }];
+const FN = FEUILLE.reduce((s, x) => s + x.nette, 0), FT = FEUILLE.reduce((s, x) => s + x.ttc, 0), FC = FEUILLE.reduce((s, x) => s + x.nette * x.taux, 0), FR = reverser(FT, FC);
+const MOIS = (() => {
+  const vente = { nette: 2_000, ttc: versTtc(2_000, { taux: 0.12, accessoires: 20 }), com: 400 }, plus = avenant(1_200, 1_565, 100, 0.2), moins = avenant(730, 0, 150, 0.2);
+  const ttc = vente.ttc + plus.ttc + moins.ttc, com = vente.com + plus.commission + moins.commission;
+  return { vente, plus, moins, ttc, com, r: reverser(ttc, com) };
+})();
+if (Math.abs(FR.versement - 7212.8) > 1e-6 || Math.abs(MOIS.r.versement - 1714.4) > 1e-6) throw new Error("Chapitre 14 : les feuilles de caisse ne correspondent plus au texte.");
 const PRIMES = LIGNES.reduce((s, x) => s + x.prime, 0), COM = LIGNES.reduce((s, x) => s + x.prime * x.taux, 0), CHARGES = 78_000;
 
 export function distribution(m: Marche) {
@@ -20,7 +31,7 @@ export function distribution(m: Marche) {
   const acq = COMPTE25.map((b) => ({ nom: b.nom, v: (b.acquisition / b.emises) * 100 })).sort((x, y) => y.v - x.v);
   return chapitre("distribution", {
     chapeau: "Personne ne se réveille avec l'envie d'acheter une assurance. Quelqu'un doit expliquer, comparer, rassurer, puis répondre au téléphone le jour de l'accident.",
-    objectifs: ["distinguer agent, courtier, producteur et banque ;", "savoir pour qui chacun travaille ;", "calculer une commission et le résultat d'une agence ;", "lire un traité de nomination et une convention de courtage ;", "conduire un entretien de vente honnête ;", "mesurer la fidélité d'un portefeuille."],
+    objectifs: ["distinguer agent, courtier, producteur et banque ;", "savoir pour qui chacun travaille ;", "calculer une commission et le résultat d'une agence ;", "lire un traité de nomination et une convention de courtage ;", "remplir une feuille de caisse et suivre un impayé ;", "conduire un entretien de vente honnête ;", "mesurer la fidélité d'un portefeuille."],
     ouverture: {
       titre: "La vitrine de Nour",
       blocs: [
@@ -102,6 +113,71 @@ export function distribution(m: Marche) {
           ["Encaisser, inscrire, verser", "Le même jour sur le compte professionnel, puis à la compagnie dans le délai signé."]),
         p(`Comment la compagnie vérifie-t-elle tout cela ? Elle envoie quelqu'un compter. C'est l'inspection, au chapitre ${numero("conformite")}.`),
       ),
+      section("feuille", "La feuille de caisse et la commission nette",
+        p("Nour a encaissé des primes toute la semaine. Combien garder, combien verser ? La réponse tient sur un document : la [[feuille-caisse|feuille de caisse]], que beaucoup appellent bordereau."),
+        loi("Les règles du calcul", "Traité de nomination type, article 15", "traite-de-nomination-type-fdba74", undefined, [
+          "La commission se calcule sur la prime **nette de tous impôts et taxes**.",
+          "Les accessoires n'en donnent que si un accord particulier le prévoit.",
+          "L'agent peut retenir sa commission, **et rien d'autre**, sur ce qu'il a encaissé.",
+          "Un acompte ne donne pas droit à commission, sauf accord.",
+        ]),
+        p("Un détail surprend toujours les débutants : la [[retenue-source]]. La compagnie paie une commission, elle doit donc en prélever **10 %** pour l'État. Ce n'est pas un impôt en plus. C'est une avance sur l'impôt annuel de l'agent, prouvée par un certificat de retenue."),
+        tableau("La feuille de caisse d'une semaine", ["Quittance encaissée", "Prime nette", "Payé par le client", "Taux", "Commission"], [
+          ...FEUILLE.map((x) => [x.nom, nb(x.nette), nb(x.ttc), pct(x.taux, 0), nb(x.nette * x.taux)]), ["Total", nb(FN), nb(FT), "", nb(FC)],
+        ], { droite: [1, 2, 3, 4], total: true, note: "Exemple fictif, en dinars. La quittance automobile est une responsabilité civile : 14 % de prélèvements et 0,800 DT (chapitre " + numero("prime") + ")." }),
+        calcul("Que verse Nour à la compagnie ?", "", [["Encaissé", "somme des quittances", dt(FT)], ["Commission brute", "sur les primes nettes", `− ${dt(FC)}`], ["Retenue à la source", "720 × 10 %", `+ ${dt(FR.retenue)}`], ["À verser", "7 860,800 − 720 + 72", dt(FR.versement), true], ["Commission nette de Nour", "720 − 72", dt(FR.net)]], "La compagnie verse les 72 DT au Trésor et remet le certificat à Nour. Tant que son cautionnement n'est pas complet, un dixième des commissions est prélevé en plus."),
+        erreur("Calculer la commission sur le TTC", "« Le client a payé 5 600 DT pour la santé, à 8 % cela fait 448 DT. »",
+          ["5 600 × 8 % = 448 DT", "On touche une commission sur l'argent de l'État."],
+          ["5 000 × 8 % = 400 DT", "La base est la prime nette. L'inspection repère cette erreur en premier."]),
+        atelier("feuille", "Remplissez la feuille de caisse", "Changez l'encaissement et le taux. Le montant à verser se met à jour."),
+      ),
+      section("recouvrement", "Une prime impayée, pas à pas",
+        p("Le [[recouvrement]] fait peur aux débutants. Pourtant, chaque étape a une date et un responsable. Le premier geste n'est pas une menace, c'est un appel."),
+        tableau("Qui fait quoi, et quand ?", ["Quand ?", "Qui ?", "Quoi ?"], [
+          ["15 jours avant", "L'agence", "Appel ou message : montant, date, moyens de paiement"],
+          ["Échéance", "L'agence", "Encaisser, remettre la quittance"],
+          ["+ 7 jours", "L'agence", "Relance écrite, ton cordial"],
+          ["+ 1 ou 3 mois", "L'agence", "Rendre la quittance impayée : 1 mois en auto des particuliers, 3 mois ailleurs"],
+          ["Jour J", "La compagnie", "**Mise en demeure** par lettre recommandée avec accusé de réception"],
+          ["J + 20", "", "La garantie est **suspendue**"],
+          ["J + 30", "La compagnie", "Elle peut **résilier**, ou agir en justice"],
+          ["Avant 2 ans", "La compagnie", "Agir ou écrire : ensuite, la dette est prescrite"],
+        ], { largeurs: [20, 20, 60], note: "Les relances avant et après l'échéance sont des conseils du cours. Les autres délais viennent du code des assurances, articles 11, 14 et 15, et du traité type, article 8." }),
+        h3("Une lettre qui tient devant le juge"),
+        loi("Trois mentions obligatoires", "Code des assurances, article 11", "code-assurances", undefined, ["Dire clairement qu'il s'agit d'une **mise en demeure**.", "Rappeler la **date d'échéance** de la prime.", "**Recopier le texte de l'article 11**."]),
+        p("Voici un modèle court, à faire valider par le service juridique de la compagnie."),
+        p("_« Objet : mise en demeure de payer. Madame, Monsieur, votre prime de 817,600 DT, contrat n° 000, est arrivée à échéance le 1er mars 2027 et reste impayée. La présente lettre vaut mise en demeure. Sans paiement, la garantie sera suspendue vingt jours après l'envoi de cette lettre. Dix jours plus tard, nous pourrons résilier le contrat ou agir en justice. Si vous avez déjà payé, contactez-nous avec votre reçu. Texte de l'article 11 du code des assurances : (à recopier en entier). »_"),
+        p("Envoyez-la au **dernier domicile connu**, et gardez l'accusé de réception. Sans preuve d'envoi, la garantie n'est pas suspendue : un sinistre resterait à payer."),
+        calcul("Les dates d'un impayé", "Prime nette de 730 DT, contrat du 1er mars 2027. Lettre envoyée le 1er avril.", [["Suspension", "1er avril + 20 jours", "21 avril"], ["Résiliation possible", "21 avril + 10 jours", "1er mai"], ["Jours écoulés", "31 en mars, 30 en avril", "61 jours"], ["Prime réclamée, au plus", "730 × 61 ÷ 365", dt(122), true]], "Après la résiliation, l'assureur ne peut plus réclamer la prime des jours qui ne sont pas couverts. À la prime nette s'ajoute la taxe."),
+        p("Le client paie enfin ? La garantie reprend **le lendemain** du paiement. Le sinistre survenu pendant la suspension, lui, n'est pas couvert."),
+        erreur("Poursuivre un client en assurance vie", "« Il n'a pas payé sa prime d'épargne : envoyons le dossier à l'avocat. »",
+          ["Agir comme en automobile", "L'article 41 l'interdit : en assurance vie, la compagnie ne peut pas exiger la prime."],
+          ["Résilier ou réduire le contrat", `Le chapitre ${numero("vie")} explique la réduction et le rachat.`]),
+      ),
+      section("mois", "Un mois complet dans l'agence de Nour",
+        p("Rassemblons tout. Octobre 2026, quatre semaines, quatre dossiers en assurance incendie. Prenez un crayon : chaque ligne utilise une règle du cours."),
+        h3("Semaine 1 : une vente"),
+        p("Une boutique signe. Prime nette de 2 000 DT, accessoires de 20 DT, TUA de 12 %. Nour gagne 20 % de la prime nette et rien sur les accessoires."),
+        h3("Semaine 2 : un avenant"),
+        p("Un menuisier ajoute une machine. L'avenant vaut 100 DT nets pour les 100 jours qui restent."),
+        h3("Semaine 3 : une ristourne"),
+        p("Une boutique ferme. La compagnie rend 300 DT nets, avec la taxe. Nour restitue sa commission."),
+        h3("Semaine 4 : un silence"),
+        p("Un renouvellement de 1 000 DT nets, soit 1 120 DT TTC, n'est pas payé. Nour appelle, puis écrit. Rien n'est encaissé : pas de commission."),
+        tableau("Octobre, ligne par ligne", ["Opération", "Prime nette", "Encaissé TTC", "Commission"], [
+          ["Vente", nb(MOIS.vente.nette), nb(MOIS.vente.ttc, 3), nb(MOIS.vente.com)], ["Avenant", nb(MOIS.plus.nette), nb(MOIS.plus.ttc, 3), nb(MOIS.plus.commission)], ["Ristourne", nb(MOIS.moins.nette), nb(MOIS.moins.ttc, 3), nb(MOIS.moins.commission)], ["Impayé", "1 000", "0", "0"], ["Total encaissé", "", nb(MOIS.ttc, 3), nb(MOIS.com)],
+        ], { droite: [1, 2, 3], total: true, note: "Exemple fictif, en dinars." }),
+        calcul("La clôture du mois", "Nour prépare son versement.", [["Encaissé", "2 262,400 + 112 − 336", dt(MOIS.ttc)], ["Commission brute", "400 + 20 − 60", `− ${dt(MOIS.com)}`], ["Retenue à la source", "360 × 10 %", `+ ${dt(MOIS.r.retenue)}`], ["À verser", "2 038,400 − 360 + 36", dt(MOIS.r.versement), true]]),
+        h3("Et l'impayé, dans les comptes ?"),
+        p(`Il devient un arriéré. Le chapitre ${numero("comptabilite")} donne la règle ; la voici appliquée aux 1 120 DT du client.`),
+        tableau("Que devient cette créance ?", ["Situation", "Comptes de", "Taux", "Provision"], [
+          ["Le client n'a pas payé", "2026", "0 %", "0"], ["Toujours rien un an plus tard", "2027", "20 %", nb(224)], ["Toujours rien deux ans plus tard", "2028", "100 %", nb(1_120)], ["Nour a gardé la quittance plus de trois mois, sans accord", "2026 ou 2027", "100 %", nb(1_120)],
+        ], { droite: [2, 3], largeurs: [48, 18, 14, 20], note: "En dinars. Dans le dernier cas, la dette passe au nom de l'agent : elle est provisionnée en entier dès les premiers comptes qui la constatent." }),
+        etapes("La clôture en cinq vérifications", { etapes: [
+          { t: "La caisse", x: "Le solde du compte professionnel égale les encaissements.", c: "prix" }, { t: "Les quittances", x: "Chacune est payée, rendue, ou encore dans son délai.", c: "taxe" },
+          { t: "Les commissions", x: "Calculées sur le net, ristournes déduites.", c: "cie" }, { t: "Le versement", x: "Envoyé à la date prévue, avec la feuille de caisse.", c: "prix" }, { t: "Les relances", x: "Une date et un nom pour chaque impayé.", c: "cout" },
+        ] }),
+      ),
       section("vendre", "Conduire une vente honnête",
         p("Une bonne vente ne commence pas par un tarif. Elle commence par des questions."),
         p(`Avant même de proposer, il faut savoir à qui l'on vend. La loi contre le blanchiment et le financement du terrorisme oblige à identifier le client et le bénéficiaire réel, à se méfier des versements inhabituels et à garder les documents. L'assurance vie est la plus exposée, parce qu'elle permet de faire entrer puis sortir de grosses sommes. Le chapitre ${numero("conformite")} donne les seuils et la marche à suivre.`),
@@ -131,6 +207,8 @@ export function distribution(m: Marche) {
       "Commission = prime nette × taux ; elle est déjà comprise dans la prime.",
       "Les primes encaissées appartiennent à la compagnie : y toucher coûte la carte.",
       "L'agent signe un traité de nomination type, le courtier une convention avec chaque compagnie.",
+      "À verser = encaissé − commission + retenue à la source de 10 %.",
+      "Impayé : relancer, mettre en demeure, suspendre à 20 jours, résilier à 30.",
       "Écouter, reformuler, proposer, vérifier, suivre.",
       "La fidélité d'un portefeuille vaut plus qu'une campagne de publicité.",
     ],
@@ -141,11 +219,15 @@ export function distribution(m: Marche) {
       exo("Le bon canal", "Un hôtel veut comparer les offres de six compagnies. Un agent représente deux compagnies. Combien d'offres l'agent ne pourra-t-il pas présenter ? Quel intermédiaire convient mieux ?", [["Offres manquantes", 4, ""]], "6 − 2 = **4**. Le courtier convient mieux : il est mandaté par le client et n'est pas tenu dans le choix des compagnies."),
       exo("Vendre deux fois mieux", "Une agence a 1 000 clients et 1 200 contrats. La commission moyenne est de 90 DT par contrat. Combien gagne-t-elle de plus si elle passe à 1,5 contrat par client ?", [["Commission supplémentaire", 27_000, "DT"]], `1 000 × 1,5 = 1 500 contrats, soit 300 de plus. 300 × 90 = **${dt(27_000)}**.`),
       exo("Le cautionnement", "Un agent a encaissé 720 000 DT de primes l'an dernier. Il rend ses comptes toutes les semaines. Quel est le plafond de son cautionnement ?", [["Plafond", 15_000, "DT"]], "Plafond mensuel : 720 000 ÷ 12 = 60 000 DT.", `Chaque semaine, il baisse des trois quarts : 60 000 × 25 % = **${dt(15_000)}**.`),
+      exo("Le versement de la semaine", "Un agent a encaissé 11 200 DT TTC pour des contrats incendie, taxés à 12 % et sans accessoires. Sa commission est de 15 %. Combien verse-t-il à la compagnie ?", [["À verser", 9_850, "DT"]], "Primes nettes : 11 200 ÷ 1,12 = 10 000 DT. Commission : 10 000 × 15 % = 1 500 DT. Retenue : 1 500 × 10 % = 150 DT.", `11 200 − 1 500 + 150 = **${dt(9_850)}**.`),
+      exo("Trop tôt pour suspendre ?", "Une mise en demeure part le 5 juin. Un incendie détruit le magasin le 20 juin. La prime n'est toujours pas payée. Combien de jours se sont écoulés ? À partir de combien de jours la garantie aurait-elle été suspendue ?", [["Jours écoulés", 15, "jours"], ["Suspension après", 20, "jours"]], "Du 5 au 20 juin : **15** jours. La suspension commence **20** jours après l'envoi.", "La garantie joue donc encore : le sinistre est couvert, même si la prime reste due."),
       exo("L'indemnité de départ", "Un agent part à la retraite. Ses commissions annuelles moyennes sont de 40 000 DT en automobile et de 20 000 DT en incendie, sur des contrats à tacite reconduction. Quelle indemnité reçoit-il ? Combien le jour de la signature ?", [["Indemnité", 97_000, "DT"], ["À la signature", 48_500, "DT"]], "40 000 × 125 % = 50 000 DT ; 20 000 × 235 % = 47 000 DT.", `Total : **${dt(97_000)}**, dont la moitié à la signature : **${dt(48_500)}**.`),
     ],
     sources: [
       CODE("articles 69 à 78"),
       source("Traité de nomination type", "FTUSA et SNAGAT, 1er octobre 2015, articles 3, 8 à 11 et 15 à 23", "reglementation/traite-de-nomination-type-fdba74"),
+      source("Impayé et prescription", "code des assurances, articles 11, 14, 15 et 41", "reglementation/code-assurances"),
+      source("Retenue à la source sur les commissions", "code de l'IRPP et de l'IS, édition 2026, articles 52 et 55", "reglementation/code-irpp-is"),
       source("Approbation du traité type", "décision du ministre des Finances du 31 décembre 2015", "reglementation/arrete-1992-9-art1"),
       source("Relation entre courtiers et sociétés", "règlement du CGA n° 2 du 24 juin 2022", "reglementation/reglement-2022-2"),
       source("Créances sur les intermédiaires", "décision du CGA n° 1 du 1er décembre 2021, articles 3, 4 et 8", "reglementation/decision-2021-1"),
