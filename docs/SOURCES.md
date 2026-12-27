@@ -1603,3 +1603,6 @@ en fin de chapitre, avec la page.
   code ne l'organise ; la commission d'apérition est un usage, son taux est fictif.
 - **Assurance vie et impôt** (12.7) : code de l'IRPP et de l'IS, édition 2026, articles 38, 39 et 44 ; notes communes n° 1/2021 et n° 20 sur la loi
   n° 2017-66. Calculs dans `web/lib/cours/agence.ts`, barème contrôlé contre les taux effectifs imprimés dans le code.
+- **Impôt et créances impayées** (18.5) : code de l'IRPP et de l'IS, édition 2026, article 12, paragraphe 4 (action en justice, 50 % du bénéfice
+  imposable, état détaillé, réintégration la troisième année) et article 48. Le procès-verbal de carence n'est cité ni par ces articles ni par la
+  décision du CGA n° 1/2021 : le tableau est une lecture du cours, signalée comme telle.

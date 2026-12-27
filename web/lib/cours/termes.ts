@@ -36,6 +36,7 @@ export const TERMES = {
   recouvrement: { fr: "recouvrement", ar: "الاستخلاص", en: "premium collection" },
   coassurance: { fr: "coassurance", ar: "التأمين المشترك", en: "co-insurance" },
   aperiteur: { fr: "apériteur", ar: "المؤمن الرئيسي", en: "lead insurer", usage: true },
+  "pv-carence": { fr: "procès-verbal de carence", ar: "محضر عدم وجود ما يحجز", en: "bailiff's report of no assets", usage: true },
   "taxe-unique": { fr: "taxe unique sur les assurances", ar: "المعلوم الوحيد على التأمين", en: "insurance premium tax" },
   "fonds-victimes": { fr: "fonds de garantie des victimes", ar: "صندوق ضمان ضحايا حوادث المرور", en: "road victims' guarantee fund" },
   "fonds-assures": { fr: "fonds de garantie des assurés", ar: "صندوق ضمان المؤمن لهم", en: "policyholders' guarantee fund" },

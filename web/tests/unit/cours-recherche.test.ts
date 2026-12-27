@@ -21,7 +21,7 @@ describe("recherche dans le cours", () => {
     for (const q of ["prime TTC", "TUA", "exonérées TUA", "comment calculer la prime TTC", "taux de TUA pour chaque branche"]) expect(premiers(q), q).toContain("prime#ttc");
     for (const q of ["arriérés", "arrieres", "ARRIÉRÉ", "provisions sur créances", "مستحقات", "premium arrears"]) expect(premiers(q), q).toContain("comptabilite#arrieres");
     expect(premiers("franchise")).toContain("prime#franchise");
-    for (const [q, s] of [["ristourne", "prime#avenant"], ["paiement fractionné", "prime#fractionner"], ["bordereau", "distribution#feuille"], ["retenue à la source", "distribution#feuille"], ["mise en demeure lettre", "distribution#recouvrement"], ["coassurance", "reassurance#coassurance"], ["apériteur", "reassurance#coassurance"], ["impôt assurance vie", "vie#fiscalite"], ["التأمين المشترك", "reassurance#coassurance"]] as const) expect(premiers(q), q).toContain(s);
+    for (const [q, s] of [["ristourne", "prime#avenant"], ["paiement fractionné", "prime#fractionner"], ["bordereau", "distribution#feuille"], ["retenue à la source", "distribution#feuille"], ["mise en demeure lettre", "distribution#recouvrement"], ["coassurance", "reassurance#coassurance"], ["PV de carence", "comptabilite#arrieres"], ["procès-verbal de carence", "comptabilite#arrieres"], ["apériteur", "reassurance#coassurance"], ["impôt assurance vie", "vie#fiscalite"], ["التأمين المشترك", "reassurance#coassurance"]] as const) expect(premiers(q), q).toContain(s);
     expect(premiers("blanchiment")[0]).toMatch(/^conformite#/);
     expect(premiers("IBNR")[0]).toMatch(/^provisions#/);
   });
