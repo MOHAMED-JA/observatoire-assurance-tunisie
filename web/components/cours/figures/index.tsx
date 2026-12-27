@@ -6,6 +6,7 @@ import { jours } from "@/lib/cours/prime";
 import { dt, nb } from "@/lib/cours/typo";
 import { FigBarres, FigColonnes, FigEmpile, FigEtapes, FigLignes, FigTriangle, lire } from "./generiques";
 import { FigAuto, FigClasses, FigCycle, FigEtages, FigFranchise, FigImpaye, FigParcours, FigProrata, FigSurface } from "./ch05";
+import { FigFrise, FigMatrice, FigPlanUsine } from "./metier";
 import type { Cadre } from "./outils";
 
 export interface DessinProps extends Cadre { data?: unknown; actif?: number | null; onActif?: (i: number | null) => void }
@@ -50,5 +51,8 @@ export const FIGURES: Record<string, FigureCours> = {
   },
   etapes: { dessin: (p) => <FigEtapes data={p.data as T.Etapes} /> },
   triangle: { dessin: (p) => <FigTriangle data={p.data as T.Triangle} /> },
+  matrice: { dessin: (p) => <FigMatrice {...p} data={p.data as T.Matrice} /> },
+  frise: { dessin: (p) => <FigFrise data={p.data as T.Frise} /> },
+  "plan-usine": { dessin: (p) => <FigPlanUsine {...p} alt={(p.data as { alt: string }).alt} /> },
   impaye: { dessin: (p) => <FigImpaye {...p} /> },
 };

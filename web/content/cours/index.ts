@@ -29,6 +29,14 @@ import { marche } from "./ch23";
 import { maghreb } from "./ch24";
 import { climat } from "./climat";
 import { metiers } from "./ch25";
+import { responsabilites } from "./responsabilites";
+import { emprunteur } from "./emprunteur";
+import { produit } from "./produit";
+import { grandrisque } from "./grandrisque";
+import { actuariat } from "./actuariat";
+import { valorisation } from "./valorisation";
+import { risques } from "./risques";
+import { histoire } from "./histoire";
 import { examen } from "./examen";
 
 /** Chapitres rédigés. Chacun reçoit les données de l'édition (donnees.json) : ses phrases commentent ces chiffres-là, elles ne doivent donc pas suivre la collecte. */
@@ -39,20 +47,28 @@ export const CHAPITRES: Record<string, (m: Marche) => Chapitre> = {
   auto,
   sante,
   incendie,
+  responsabilites,
   transport,
   vie,
+  emprunteur,
   takaful,
   distribution,
+  produit,
   reassurance,
+  grandrisque,
   provisions,
+  actuariat,
   placements,
   comptabilite,
   comptes,
   ratios,
   solvabilite,
+  risques,
+  valorisation,
   conformite,
   fraude,
   numerique,
+  histoire,
   marche,
   maghreb,
   climat,

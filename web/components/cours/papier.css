@@ -87,7 +87,7 @@ body { margin: 0; }
 .c-papier .c-champs { display: flex; flex-wrap: wrap; gap: 0.4mm 4mm; font: 400 8.4pt/13.6pt var(--c-sans); margin-top: 0.4mm; } .c-papier .c-champs i { display: inline-block; width: 13mm; border-bottom: 0.8pt dotted var(--ink-2); margin: 0 0.8mm; }
 .c-papier .c-corriges { clear: both; margin-top: 5mm; width: 170mm; } .c-papier .c-corriges ol { columns: 2; column-gap: 8mm; margin-top: 2mm; } .c-papier .c-corriges li { list-style: none; break-inside: avoid; margin-bottom: 2.4mm; font: 400 8.3pt/11.7pt var(--c-sans); } .c-papier .c-corriges h3 { font-size: 9.2pt; line-height: 11.9pt; }
 .c-papier .c-sources { break-inside: avoid; margin-top: 5mm; width: 170mm; font: 400 7.5pt/10.4pt var(--c-sans); color: var(--ink-2); } .c-papier .c-sources h2 { font: 700 10pt/13pt var(--c-titre); color: var(--ink); margin-bottom: 1.2mm; } .c-papier .c-sources ul { columns: 3; column-gap: 6mm; } .c-papier .c-sources li { list-style: none; break-inside: avoid; margin-bottom: 0.8mm; } .c-papier .c-sources b { font-weight: 600; color: var(--ink); } .c-papier .c-sources p { margin-top: 1.5mm; }
-.c-papier .c-etapes { font: 400 8.6pt/12pt var(--c-sans); } .c-papier .c-triangle { overflow: visible; }
+.c-papier :is(.c-etapes, .c-frise) { font: 400 8.6pt/12pt var(--c-sans); } .c-papier .c-triangle { overflow: visible; }
 
 /* Couverture et table des matières */
 .c-couverture { page: ouverture; break-after: page; height: 297mm; position: relative; overflow: hidden; } .c-couverture p, .c-couverture h1 { margin: 0; }

@@ -1,4 +1,4 @@
-/** Calculs viagers du chapitre 12, sur une table d'école (loi de Makeham simplifiée) : elle n'est pas une table réglementaire. */
+/** Calculs viagers, sur une table d'école (loi de Makeham simplifiée) : elle n'est pas une table réglementaire. */
 export const AGE_MIN = 20, AGE_MAX = 100;
 const q0 = (x: number) => Math.min(1, 0.0005 + 0.00002 * 1.1 ** x);
 /** Survivants à chaque âge, arrondis à l'unité comme dans une table publiée ; 100 000 à 40 ans. */

@@ -1,4 +1,4 @@
-/** Branche automobile ramenée à un véhicule (chapitre 5, figure 5.4). Source : market.json → auto (rapports de la FTUSA). */
+/** Branche automobile ramenée à un véhicule. Source : market.json → auto (rapports de la FTUSA). */
 import { autoRows, type AutoBranch } from "../auto-branch";
 
 export interface AutoAnnee { annee: number; prime: number; cout: number; sp: number; frais: number }

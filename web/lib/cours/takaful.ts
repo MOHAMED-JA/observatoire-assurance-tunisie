@@ -10,7 +10,7 @@ export function fonds(f: Fonds, pret = 0, dejaMis = 0) {
 }
 /** Déficit : la provision d'équilibrage d'abord, le prêt sans intérêt ensuite. */
 export const combler = (deficit: number, equilibrage: number) => ({ puise: Math.min(deficit, equilibrage), pret: Math.max(0, deficit - equilibrage) });
-/** Bilan combiné d'une année (chapitre 18) : le fonds et l'entreprise tiennent chacun leurs comptes, puis on additionne les deux colonnes. */
+/** Bilan combiné d'une année : le fonds et l'entreprise tiennent chacun leurs comptes, puis on additionne les deux colonnes. */
 export interface Entreprise { capital: number; charges: number; resteDu: number }
 export function combine(f: Fonds, e: Entreprise) {
   const r = fonds(f), commissions = r.commission + r.partGestion, verse = commissions - e.resteDu, resultat = commissions - e.charges;

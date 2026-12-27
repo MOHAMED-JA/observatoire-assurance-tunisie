@@ -24,7 +24,7 @@ const json = (f: string) => JSON.parse(readFileSync(`public/textes/${f}`, "utf8"
 
 describe("cours : structure", () => {
   it("chaque chapitre du plan est rédigé, dans l'ordre", () => {
-    expect(IDS).toHaveLength(29);
+    expect(IDS).toHaveLength(37);
     expect(Object.keys(CHAPITRES).sort()).toEqual([...IDS].sort());
     chapitres.forEach((c, i) => { expect(c.id).toBe(IDS[i]); expect(c.numero).toBe(i + 1); });
     expect(voisins("utilite").avant).toBeUndefined();
@@ -100,7 +100,7 @@ describe("cours : sources", () => {
   const slugs = new Set((JSON.parse(readFileSync("../data/public/reglementation.json", "utf8")) as { documents: { slug: string }[] }).documents.map((d) => d.slug));
 
   it("chaque encadré de loi mène à un texte publié sur le site", () => {
-    for (const c of chapitres) for (const b of blocs(c)) if (b.t === "loi") expect(slugs.has(b.texte), `${c.id} : ${b.texte}`).toBe(true);
+    for (const c of chapitres) for (const b of blocs(c)) if (b.t === "loi" && !b.texte.startsWith("https://")) expect(slugs.has(b.texte), `${c.id} : ${b.texte}`).toBe(true);
   });
 
   it("chaque article du code cité existe", () => {
@@ -166,7 +166,7 @@ it("vigilance : espèces, personne exposée et note décident du niveau", () => 
 it("le PDF publié contient la couverture et les annexes", () => {
   const f = readFileSync(`public/${PDF_COURS}`).toString("latin1");
   expect((f.match(/\/Type\s*\/Page\b/g) ?? []).length).toBeGreaterThan(150);
-  expect(numero("examen")).toBe(29);
+  expect(numero("examen")).toBe(37);
 });
 
 describe("cours : examen", () => {

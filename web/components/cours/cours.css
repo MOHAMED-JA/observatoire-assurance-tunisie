@@ -63,3 +63,14 @@
 .c-triangle { overflow-x: auto; } .c-triangle table { width: 100%; border-collapse: separate; border-spacing: 2px; font-variant-numeric: tabular-nums; }
 .cours .c-triangle :is(th, td) { padding: 0.35em 0.55em; border: 0; text-align: right; white-space: nowrap; } .cours .c-triangle :is(tbody th, th:first-child) { text-align: left; font-weight: 600; }
 .c-vu { background: color-mix(in srgb, var(--c-prix) 14%, var(--surface)); } .c-estime { background: color-mix(in srgb, var(--c-cout) 16%, var(--surface)); font-weight: 600; }
+
+/* Figures « métier » : carte des risques, plan, frise */
+.c-m-faible { fill: color-mix(in srgb, var(--c-prix) 16%, var(--surface)); } .c-m-moyen { fill: color-mix(in srgb, #f2b91e 42%, var(--surface)); } .c-m-fort { fill: color-mix(in srgb, var(--c-cout) 40%, var(--surface)); }
+.c-m-pt { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5; } .c-m-n { fill: var(--surface); font-weight: 600; }
+.c-u-sol { fill: color-mix(in srgb, var(--c-prix) 6%, var(--surface)); stroke: var(--axis); } .c-u-feu { fill: color-mix(in srgb, var(--c-cout) 24%, var(--surface)); stroke: var(--ink); } .c-u-ok { fill: color-mix(in srgb, var(--c-prix) 24%, var(--surface)); stroke: var(--ink); }
+.c-u-mur { fill: var(--ink); } .c-u-porte { fill: var(--surface); stroke: var(--c-cout); stroke-width: 2.5; } .c-u-eau { fill: var(--c-prix); } .c-u-voie { fill: none; stroke: color-mix(in srgb, var(--ink-2) 28%, var(--surface)); stroke-linejoin: round; }
+.c-frise { list-style: none; margin: 0; padding: 0; } .c-frise li { display: grid; grid-template-columns: 6.6em 1fr; column-gap: 1.9em; padding-bottom: 0.85em; position: relative; break-inside: avoid; }
+.c-frise time { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; } .c-frise :is(b, span) { display: block; } .c-frise b { font-weight: 600; }
+.c-frise li::before { content: ""; position: absolute; left: 7.5em; top: 0.35em; width: 0.75em; height: 0.75em; border-radius: 50%; background: var(--fr); z-index: 1; } .c-frise li:not(:last-child)::after { content: ""; position: absolute; left: calc(7.875em - 1px); top: 0.7em; bottom: -0.4em; width: 2px; background: var(--axis); }
+.c-fr-prix { --fr: var(--c-prix); } .c-fr-cout { --fr: var(--c-cout); } .c-fr-cie { --fr: var(--c-cie); } .c-fr-taxe { --fr: var(--c-taxe); }
+@media screen and (max-width: 520px) { .c-frise { font-size: 0.9em; } .c-frise li { grid-template-columns: 4.4em 1fr; } .c-frise li::before { left: 5.3em; } .c-frise li:not(:last-child)::after { left: calc(5.675em - 1px); } }

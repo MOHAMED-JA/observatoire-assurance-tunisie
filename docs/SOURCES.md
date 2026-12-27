@@ -1544,7 +1544,7 @@ Aucune nouvelle source : ces pages relisent les données déjà documentées plu
 - Mes chiffres : le fichier du visiteur n'est ni envoyé ni enregistré.
 
 ## Usage dérivé — « Le Grand Livre de l'Assurance » (`/apprendre/cours/`) ✅ (27/12/2026)
-Aucune nouvelle source de données : les 29 chapitres relisent les sources déjà documentées plus haut et citent les leurs
+Aucune nouvelle source de données : les 37 chapitres relisent les sources déjà documentées plus haut et citent les leurs
 en fin de chapitre, avec la page. Sources propres au livre, citées sans être reprises en données :
 - **Fraude** : estimation du directeur exécutif de la FTUSA (10 % des indemnités, plus de 80 MD en 2023), Managers, 8 juillet 2024.
 - **Climat** : rapport de synthèse CGA, ministère des Finances et Banque mondiale sur les expositions financières de la
@@ -1554,6 +1554,17 @@ en fin de chapitre, avec la page. Sources propres au livre, citées sans être r
 - **Expert automobile** : convention expertise automobile de la FTUSA (17/12/1993, avenant n° 2 applicable depuis le
   1er juin 1999) et barème des honoraires (texte arabe scanné, sans date visible, fichier de 2012, en ligne sur
   ftusanet.org le 27/12/2026). Choix de lecture affichés : tranches successives, plafond sur les seuls honoraires.
+- **Emprunteur** : imprimés « temporaire décès » de la FTUSA (août 2018) ; convention APTBEF-FTUSA du 15 mai 2018, d'après
+  Atlas Magazine et Webmanagercenter.
+- **Responsabilités** : code des obligations et des contrats ; loi n° 2024-32 du 19 juin 2024 (JORT n° 75, texte arabe de
+  l'Assemblée des représentants du peuple, arp.tn, résumé par nos soins) ; loi n° 92-117 (FAOLEX) ; liste des assurances
+  obligatoires du rapport FTUSA 2015.
+- **Valorisation** : capitaux propres, résultats, PER, PBR et dividendes 2025 des sept sociétés cotées (Bourse de Tunis),
+  figés dans `web/lib/cours/bourse2025.ts`.
+- **Histoire** : Atlas Magazine, d'après J. Charbonnier, « Histoire de l'assurance en Tunisie » (Cérès, 2006) ; Encyclopedia.com
+  et Wikipédia pour les dates étrangères ; l'incertitude des dates anciennes est dite dans le texte.
+- **Actuariat** : méthodes de Bornhuetter-Ferguson (1972) et de Mack (1993) ; programme contrôlé par test sur le triangle de
+  Taylor et Ashe, dont les résultats sont publiés.
 - **Examen** : questions composées pour le livre ; chaque réponse renvoie à une section existante (contrôlé par test).
 - **Textes** : code des assurances, arrêtés, circulaires et règlements du CGA de la rubrique Réglementation ; chaque
   encadré « Ce que dit la loi » mène au texte.
@@ -1561,18 +1572,18 @@ en fin de chapitre, avec la page. Sources propres au livre, citées sans être r
   CNA et ONS. Copie figée au 27/12/2026 dans `web/content/cours/donnees.json`, `web/lib/cours/secteur2025.ts`,
   `astree2025.ts` et `pays2025.ts` : le cours commente ces valeurs et ne suit pas la collecte.
 - **Exemples fictifs** : personnes, compagnies et montants inventés pour l'explication, marqués « chiffres fictifs ». La
-  table de mortalité du chapitre 12 est une table d'école, construite pour le cours.
-- **Dessins** : la couverture et les 25 scènes sont dessinées par le code du projet (`web/components/cours/scenes/`),
+  table de mortalité du chapitre « Assurance vie » est une table d'école, construite pour le cours.
+- **Dessins** : la couverture et les 37 scènes sont dessinées par le code du projet (`web/components/cours/scenes/`),
   sans image extérieure. Personnages et enseignes sont imaginaires. Polices : Bricolage Grotesque et Source Serif 4 (licence OFL).
 - **Termes arabes** : ceux des textes officiels ; à défaut, termes d'usage, signalés par un point dans le lexique du PDF.
 - **Tarif automobile** : dernier barème publié par le CGA que nous ayons trouvé.
-- **Conformité (chapitre 22)** : textes du CGA et loi n° 2015-26 de la rubrique Réglementation ; les articles 99, 103,
+- **Conformité** : textes du CGA et loi n° 2015-26 de la rubrique Réglementation ; les articles 99, 103,
   108, 110, 127 et 140 ont été relus dans la version arabe modifiée en 2019. S'ajoute la loi organique n° 2004-63
   (données personnelles), lue sur le site de l'INS
   (https://www.ins.tn/sites/default/files/2020-04/Loi%2063-2004%20Fr.pdf). État de la réforme (projet n° 95/2025) :
   Business News, 18/02/2026, et allAfrica, 21/05/2026 ; aucune source ne confirme une adoption. Les poids et les seuils
   de la note de risque sont un exemple du cours, le CGA n'impose pas de méthode.
-- **Comptabilité takaful (chapitre 18)** : arrêté du ministre des finances du 27 mars 2018 (NCT 43 et NCT 44). Le texte
+- **Comptabilité takaful** : arrêté du ministre des finances du 27 mars 2018 (NCT 43 et NCT 44). Le texte
   des deux normes n'a pas pu être lu : le lien de l'Ordre des experts-comptables (oect.org.tn) renvoie 404 et
   legislation.tn refuse la lecture automatique (non contournée). La section s'appuie donc sur ce qui a été lu : le
   règlement du CGA n° 1 de 2022, les états financiers 2025 de Zitouna Takaful et d'At-Takafulia publiés par le CMF, et
@@ -1596,7 +1607,7 @@ en fin de chapitre, avec la page. Sources propres au livre, citées sans être r
   articles 144 à 149 ; notes communes n° 16/2018 (6 % et 12 %, primes émises depuis le 1er janvier 2018, date d'émission,
   annulations) et n° 2/2008 (agricole et pêche). Le tableau par branche range sous « autres risques » ce que la loi ne nomme pas.
 - **Contributions** : fonds de garantie des assurés, loi n° 2026-22, article 34 (3 DT, 30 DT, 3 DT par adhérent) ; 1 % non facturable, loi n° 2024-48.
-- **Provisions sur créances** (chapitre 18, section 18.5) : décision du CGA n° 1 du 1er décembre 2021, articles 2 à 8, version française
+- **Provisions sur créances** (chapitre « La comptabilité de l'assurance ») : décision du CGA n° 1 du 1er décembre 2021, articles 2 à 8, version française
   numérisée relue à l'œil ; exercices ouverts à partir du 1er janvier 2022. Taux dans `web/lib/cours/creances.ts`.
 - **Recherche du cours** : index construit à la publication (`/cours-recherche.json`), aucun envoi des mots saisis.
 

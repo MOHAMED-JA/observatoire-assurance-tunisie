@@ -1,4 +1,4 @@
-/** Provisions techniques du chapitre 16. */
+/** Provisions techniques. */
 /** Prime non acquise, au jour le jour : jours restants ÷ durée du contrat. */
 export const ppna = (prime: number, joursCourus: number, duree = 365) => (prime * (duree - joursCourus)) / duree;
 export interface Cadence { facteurs: number[]; complet: number[][]; ultimes: number[]; restes: number[]; total: number }

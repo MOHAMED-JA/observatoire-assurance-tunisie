@@ -13,6 +13,11 @@ export interface Empile { alt: string; unite: Unite; dec?: number; sansTotal?: b
 export interface Etapes { cote?: boolean; etapes: { t: string; x: string; c?: "prix" | "cout" | "cie" | "taxe"; quand?: string }[] }
 export interface Triangle { alt: string; coin: string; dec?: number; cols: string[]; rows: { nom: string; v: (number | null)[]; /** nombre de cases observées */ vus: number }[] }
 
+/** Carte des risques : f = probabilité, g = gravité, de 1 à 5. */
+export interface Matrice { alt: string; items: { nom: string; f: number; g: number }[] }
+/** Frise verticale : une date, un fait, son importance. */
+export interface Frise { alt: string; items: { an: string; t: string; x: string; c: "prix" | "cout" | "cie" | "taxe" }[] }
+
 /** Question de l'examen ; `revoir` : la section où trouver la réponse. */
 export interface Question { n: number; q: string; choix: string[]; bonne: number; pourquoi: string; revoir: { c: string; s: string; n: string; titre: string } }
 export interface Serie { id: string; titre: string; x: string; questions: Question[] }

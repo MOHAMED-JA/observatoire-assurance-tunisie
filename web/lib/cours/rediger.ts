@@ -1,6 +1,6 @@
 /** Petite grammaire pour écrire un chapitre. Les numéros des sections, figures et tableaux sont posés par `chapitre()`. */
 import { numero, partieDe, planDe } from "@/content/cours/plan";
-import type { Barres, Bloc, Chapitre, Colonnes, Empile, Etapes, Exercice, Lignes, Reponse, Section, Source, Triangle } from "./types";
+import type { Barres, Bloc, Chapitre, Colonnes, Empile, Etapes, Exercice, Frise, Lignes, Matrice, Reponse, Section, Source, Triangle } from "./types";
 
 type Note = { note?: string; source?: string };
 type T = Extract<Bloc, { t: "tableau" }>;
@@ -29,6 +29,9 @@ export const lignes = fig<Lignes>("lignes");
 export const empile = fig<Empile>("empile");
 export const etapes = fig<Etapes>("etapes");
 export const triangle = fig<Triangle>("triangle");
+export const matrice = fig<Matrice>("matrice");
+export const frise = fig<Frise>("frise");
+export const plan = fig<{ alt: string }>("plan-usine");
 
 export const section = (id: string, titre: string, ...blocs: Bloc[]): Section => ({ id, n: "", titre, blocs });
 /** Réponses : [libellé, valeur, unité]. */

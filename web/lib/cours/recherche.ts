@@ -17,6 +17,8 @@ const SENS: Record<string, string[]> = {
   arriere: ["impaye"], impaye: ["arriere"], retard: ["arriere", "impaye"], exonere: ["exoneration"], exoneration: ["exonere"], blanchiment: ["soupcon"], kyc: ["connaissance du client", "beneficiaire effectif"], maladie: ["sante"], voiture: ["automobile"], auto: ["automobile"], commercant: ["commerce"],
   echeancier: ["fractionne"], mensualite: ["fractionne"], echelonne: ["fractionne"], remboursement: ["ristourne"], bordereau: ["feuille de caisse"], irpp: ["impot sur le revenu"], defiscalisation: ["avantage fiscal", "deduction"], relance: ["recouvrement"],
   tromperie: ["fraude"], escroquerie: ["fraude"], arnaque: ["fraude"], triche: ["fraude"], plainte: ["reclamation"], contestation: ["reclamation", "litige"], parc: ["flotte"], inondation: ["crue"], crue: ["inondation"], tempete: ["catastrophe"], secheresse: ["calamite"], hacker: ["cyber"], piratage: ["cyber"], rancon: ["cyber"], ia: ["apprentissage automatique", "intelligence artificielle"], quiz: ["examen"], qcm: ["examen"], fissure: ["decennale"], chantier: ["construction"],
+  pret: ["credit", "emprunteur"], logement: ["pret", "habitation"], hypotheque: ["pret"], usine: ["industriel", "grand risque"], medecin: ["medical", "responsabilite"], clinique: ["medical", "sante"], avocat: ["responsabilite"], restaurant: ["restaurateur"],
+  stress: ["resistance"], cartographie: ["carte des risques"], alm: ["duration", "echeances"], per: ["multiple"], pbr: ["capitaux propres"], bourse: ["cotees"], action: ["bourse"], valorisation: ["valeur"], dividendes: ["dividende"], glm: ["multiplicatif"], date: ["histoire"], passe: ["histoire"], lancement: ["produit"],
 };
 export interface Mot { mot: string; formes: string[] }
 

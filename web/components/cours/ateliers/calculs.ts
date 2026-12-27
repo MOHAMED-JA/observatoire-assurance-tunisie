@@ -16,6 +16,7 @@ import { partager } from "@/lib/cours/corporel";
 import { renouveler } from "@/lib/cours/sante";
 import { indemniser } from "@/lib/cours/sinistre";
 import { auMoinsUneFois, calamite, detecter, entonnoir, EXPERTISE, expertise, ifrs17, parametrique, parc } from "@/lib/cours/suite";
+import { bornhuetter, credible, emprunteur, gordon, lancer, noter, placer, plafonds, portefeuille, PRODUIT, resister } from "@/lib/cours/metier";
 import { dt, nb, pct } from "@/lib/cours/typo";
 import type { Barres } from "@/lib/cours/types";
 import type { LigneCompte } from "./outils";
@@ -664,6 +665,163 @@ export const CALCULS: Record<string, FicheCalcul> = {
         { nom: "Total hors TVA", calcul: "somme des trois", montant: argent(x.total), fort: true },
       ],
       phrase: `La note représente **${pct(x.total / dommage, 1)}** du dommage. En cas de procès-verbal de carence, elle serait de **${argent(x.carence)}**.`,
+    };
+  }),
+  emprunteur: fiche({ pret: 120_000, taux: 0.1, ans: 20, age: 35 }, [
+    { id: "pret", nom: "Montant du prêt", min: 10_000, max: 400_000, pas: 5_000, lire: argent },
+    { id: "taux", nom: "Taux du prêt", min: 0.04, max: 0.15, pas: 0.005, lire: (v) => pct(v, 1) },
+    { id: "ans", nom: "Durée", min: 2, max: 25, pas: 1, lire: (v) => `${nb(v)} ans` },
+    { id: "age", nom: "Âge", min: 22, max: 55, pas: 1, lire: (v) => `${nb(v)} ans` },
+  ], (v) => {
+    const x = emprunteur(v), mi = Math.floor(v.ans / 2);
+    return {
+      lignes: [
+        { nom: "Annuité du prêt", calcul: `${nb(v.ans)} versements`, montant: argent(x.annuite) },
+        { nom: "Capital restant dû à mi-parcours", calcul: `après ${nb(mi)} an${mi > 1 ? "s" : ""}`, montant: argent(x.soldes[mi]!) },
+        { nom: "Prime unique d'école", calcul: "prime pure ÷ (1 − 25 %)", montant: argent(x.unique), fort: true },
+        { nom: "Rapportée au prêt", calcul: `${argent(x.unique)} ÷ ${argent(v.pret)}`, montant: pct(x.unique / v.pret, 1) },
+      ],
+      phrase: "L'**âge** et la **durée** pèsent plus que le taux. Table d'école : ce prix n'est le tarif d'aucune compagnie.",
+    };
+  }),
+  produit: fiche({ prime: 60, frequence: 0.08, contrats: 2_000 }, [
+    { id: "prime", nom: "Prime", min: 30, max: 150, pas: 1, lire: argent },
+    { id: "frequence", nom: "Fréquence des sinistres", min: 0.02, max: 0.25, pas: 0.01, lire: (v) => pct(v) },
+    { id: "contrats", nom: "Contrats vendus", min: 0, max: 15_000, pas: 250, lire: (v) => nb(v) },
+  ], ({ prime, frequence, contrats }) => {
+    const x = lancer({ ...PRODUIT, prime, frequence, contrats });
+    return {
+      lignes: [
+        { nom: "Sinistres par contrat", calcul: `${pct(frequence)} × ${argent(PRODUIT.cout)}`, montant: dt(x.sinistre) },
+        { nom: "Marge par contrat", calcul: "prime − commission − gestion − sinistres", montant: dt(x.marge) },
+        { nom: "Seuil", calcul: `${argent(PRODUIT.fixes)} ÷ marge`, montant: x.seuil ? `${nb(x.seuil)} contrats` : "jamais" },
+        { nom: "Résultat", calcul: "marge × contrats − frais fixes", montant: argent(x.resultat), fort: true },
+      ],
+      phrase: x.marge <= 0 ? "Chaque contrat perd de l'argent : **vendre plus aggrave la perte**." : x.resultat < 0 ? "Le produit est sain, mais il n'a pas encore payé son lancement." : "Le lancement est payé.",
+    };
+  }),
+  usine: fiche({ a: 2, b: 2, c: 1, d: 2, e: 3 }, (["a", "b", "c", "d", "e"] as const).map((id, i) => ({ id, nom: ["Construction", "Activité et procédés", "Protection contre le feu", "Prévention et entretien", "Voisinage et nature"][i]!, min: 1, max: 5, pas: 1, lire: (v: number) => `${nb(v)} sur 5` })), (v) => {
+    const notes = [v.a, v.b, v.c, v.d, v.e], x = noter(notes), k = placer(v.c === 1 ? 24 : 18, 2, 10);
+    return {
+      lignes: [
+        { nom: "Note pondérée", calcul: "poids × notes", montant: nb(x.note, 2) },
+        { nom: "Coefficient", calcul: "1 + (3 − note) × 15 %", montant: nb(x.coefficient, 3) },
+        { nom: "Prime hors taxes", calcul: `36 000 × ${nb(x.coefficient, 3)}`, montant: argent(36_000 * x.coefficient), fort: true },
+        { nom: "À placer hors traité", calcul: v.c === 1 ? "24 − 2 − 10" : "18 − 2 − 10", montant: `${nb(k.reste)} millions` },
+      ],
+      phrase: Math.min(...notes) === 1 ? "Une note de **1** suspend le dossier : on corrige ce défaut avant de parler du prix." : "Aucun défaut éliminatoire : le prix peut se discuter.",
+    };
+  }),
+  credibilite: fiche({ n: 270, observe: 0.6, marche: 0.75 }, [
+    { id: "n", nom: "Sinistres observés", min: 0, max: 1_500, pas: 10, lire: (v) => nb(v) },
+    { id: "observe", nom: "Ratio du client", min: 0.2, max: 1.5, pas: 0.01, lire: (v) => pct(v) },
+    { id: "marche", nom: "Ratio du marché", min: 0.4, max: 1.2, pas: 0.01, lire: (v) => pct(v) },
+  ], ({ n, observe, marche }) => {
+    const x = credible(observe, marche, n);
+    return {
+      lignes: [
+        { nom: "Poids du client, Z", calcul: `√(${nb(n)} ÷ 1 082)`, montant: nb(x.z, 2) },
+        { nom: "Part du client", calcul: `${nb(x.z, 2)} × ${pct(observe)}`, montant: pct(x.z * observe, 1) },
+        { nom: "Part du marché", calcul: `${nb(1 - x.z, 2)} × ${pct(marche)}`, montant: pct((1 - x.z) * marche, 1) },
+        { nom: "Ratio retenu", calcul: "somme des deux", montant: pct(x.retenu, 1), fort: true },
+      ],
+      phrase: x.z >= 1 ? "Assez de sinistres : on croit le client **entièrement**." : `On croit le client à **${pct(x.z, 0)}**, le marché fait le reste.`,
+    };
+  }),
+  bornhuetter: fiche({ paye: 1_400, sp: 0.7, facteur: 1.932 }, [
+    { id: "paye", nom: "Déjà payé", min: 200, max: 4_000, pas: 50, lire: (v) => nb(v) },
+    { id: "sp", nom: "Ratio attendu", min: 0.4, max: 1.2, pas: 0.01, lire: (v) => pct(v) },
+    { id: "facteur", nom: "Facteur jusqu'au terme", min: 1, max: 4, pas: 0.001, lire: (v) => nb(v, 3) },
+  ], ({ paye, sp, facteur }) => {
+    const reste = bornhuetter(3_600 * sp, facteur), cl = paye * facteur, bf = paye + reste;
+    return {
+      lignes: [
+        { nom: "Coût attendu", calcul: `3 600 × ${pct(sp)}`, montant: nb(3_600 * sp, 0) },
+        { nom: "Reste, Bornhuetter-Ferguson", calcul: `× (1 − 1 ÷ ${nb(facteur, 3)})`, montant: nb(reste, 0) },
+        { nom: "Coût final, Bornhuetter-Ferguson", calcul: "payé + reste", montant: nb(bf, 0), fort: true },
+        { nom: "Coût final, triangle", calcul: `${nb(paye)} × ${nb(facteur, 3)}`, montant: nb(cl, 0) },
+      ],
+      phrase: Math.abs(bf / cl - 1) < 0.05 ? "Les deux méthodes se tiennent à moins de 5 %." : `Écart de **${nb(Math.abs(cl - bf), 0)}** : cherchez ce que l'année a de particulier.`,
+    };
+  }),
+  resistance: fiche({ baisse: 0.25, derive: 0.05, crue: 30 }, [
+    { id: "baisse", nom: "Baisse des actions", min: 0, max: 0.6, pas: 0.01, lire: (v) => pct(v) },
+    { id: "derive", nom: "Provisions trop faibles de", min: 0, max: 0.3, pas: 0.01, lire: (v) => pct(v) },
+    { id: "crue", nom: "Coût de la crue", min: 0, max: 60, pas: 1, lire: (v) => `${nb(v)} millions` },
+  ], ({ baisse, derive, crue }) => {
+    const x = resister({ fp: 60, exige: 35, actions: 40, baisse, provisions: 120, derive, crue, retention: 4 });
+    return {
+      lignes: [
+        { nom: "Actions", calcul: `40 × ${pct(baisse)}`, montant: `− ${nb(x.a, 1)}` },
+        { nom: "Provisions", calcul: `120 × ${pct(derive)}`, montant: `− ${nb(x.p, 1)}` },
+        { nom: "Crue, part gardée", calcul: "4 millions au plus", montant: `− ${nb(x.c, 1)}` },
+        { nom: "Fonds propres après chocs", calcul: "60 − la somme", montant: `${nb(x.apres, 1)} millions`, fort: true },
+        { nom: "Couverture", calcul: `${nb(x.apres, 1)} ÷ 35`, montant: pct(x.taux, 0) },
+      ],
+      phrase: x.taux < 1 ? "La compagnie passe **sous l'exigence**. Le plan de secours s'applique." : x.taux < 1.3 ? "Elle respecte la loi, mais plus sa propre limite de 130 %." : "Elle tient au-dessus de sa limite de 130 %.",
+    };
+  }),
+  echeances: fiche({ ans: 3, taux: 0.04 }, [
+    { id: "ans", nom: "Durée des placements", min: 1, max: 10, pas: 1, lire: (v) => `${nb(v)} an${v > 1 ? "s" : ""}` },
+    { id: "taux", nom: "Taux ensuite", min: 0.01, max: 0.12, pas: 0.005, lire: (v) => pct(v, 1) },
+  ], ({ ans, taux }) => {
+    const debut = 100 / 1.07 ** 10, mi = debut * 1.07 ** ans, fin = mi * (1 + taux) ** (10 - ans), e = fin - 100;
+    return {
+      lignes: [
+        { nom: "Somme placée", calcul: "100 ÷ 1,07 puissance 10", montant: nb(debut, 2) },
+        { nom: `Après ${nb(ans)} an${ans > 1 ? "s" : ""} à 7 %`, calcul: `× 1,07 puissance ${nb(ans)}`, montant: nb(mi, 2) },
+        { nom: "Au bout de dix ans", calcul: `× ${nb(1 + taux, 3)} puissance ${nb(10 - ans)}`, montant: nb(fin, 2), fort: true },
+        { nom: "Écart avec la promesse", calcul: "− 100", montant: nb(e, 2) },
+      ],
+      phrase: ans === 10 ? "Placement et promesse ont la même date : **le taux futur ne change plus rien**." : e < -0.5 ? "Il manque de l'argent le jour venu : le placement était trop court." : e > 0.5 ? "Un gain, mais c'était un pari sur les taux." : "L'équilibre tient au hasard du taux.",
+    };
+  }),
+  valoriser: fiche({ benefice: 8, multiple: 7.9, croissance: 0.05, depart: 0.15 }, [
+    { id: "benefice", nom: "Bénéfice normal", min: 1, max: 20, pas: 0.5, lire: (v) => `${nb(v, 1)} millions` },
+    { id: "multiple", nom: "Multiple", min: 4, max: 24, pas: 0.1, lire: (v) => nb(v, 1) },
+    { id: "croissance", nom: "Croissance du dividende", min: 0, max: 0.11, pas: 0.005, lire: (v) => pct(v, 1) },
+    { id: "depart", nom: "Clients qui partent chaque année", min: 0.05, max: 0.4, pas: 0.01, lire: (v) => pct(v) },
+  ], ({ benefice, multiple, croissance, depart }) => {
+    const b = benefice * multiple, d = gordon(5, 0.13, croissance), f = 68 + portefeuille(2, 1 - depart, 0.12, 10).valeur, tous = [68, f, b, d];
+    return {
+      lignes: [
+        { nom: "Actif net corrigé", calcul: "60 + 12 − 4", montant: "68" },
+        { nom: "Avec le portefeuille", calcul: "68 + valeur des clients", montant: nb(f, 1) },
+        { nom: "Par les bénéfices", calcul: `${nb(benefice, 1)} × ${nb(multiple, 1)}`, montant: nb(b, 1) },
+        { nom: "Par les dividendes", calcul: `5 ÷ (13 % − ${pct(croissance, 1)})`, montant: nb(d, 1) },
+      ],
+      phrase: `La fourchette va de **${nb(Math.min(...tous), 1)}** à **${nb(Math.max(...tous), 1)}** millions.`,
+    };
+  }),
+  plafonds: fiche({ sinistre: 300, an: 500, x: 350, y: 120, z: 150 }, [
+    { id: "sinistre", nom: "Plafond par sinistre", min: 50, max: 1_000, pas: 10, lire: (v) => `${nb(v)} mille DT` },
+    { id: "an", nom: "Plafond par an", min: 50, max: 2_000, pas: 10, lire: (v) => `${nb(v)} mille DT` },
+    { id: "x", nom: "Première réclamation", min: 0, max: 1_000, pas: 10, lire: (v) => `${nb(v)} mille DT` },
+    { id: "y", nom: "Deuxième réclamation", min: 0, max: 1_000, pas: 10, lire: (v) => `${nb(v)} mille DT` },
+    { id: "z", nom: "Troisième réclamation", min: 0, max: 1_000, pas: 10, lire: (v) => `${nb(v)} mille DT` },
+  ], ({ sinistre, an, x, y, z }) => {
+    const r = [x, y, z], k = plafonds(r, sinistre, an);
+    return {
+      lignes: [
+        ...r.map((v, i) => ({ nom: `Réclamation ${i + 1}`, calcul: k.paye[i]! < v ? (k.paye[i] === sinistre ? "plafond par sinistre" : "plafond par an") : "payée en entier", montant: nb(k.paye[i]!) })),
+        { nom: "Payé par l'assureur", calcul: "somme des trois", montant: nb(k.total), fort: true },
+        { nom: "À la charge de l'assuré", calcul: `${nb(x + y + z)} − ${nb(k.total)}`, montant: nb(k.reste) },
+      ],
+      phrase: k.reste ? "Le reste sort de la poche de l'assuré. En milliers de dinars." : "Tout est payé : les plafonds suffisent.",
+    };
+  }),
+  dinar: fiche({ perte: 0.08, ans: 3 }, [
+    { id: "perte", nom: "Perte de valeur par an", min: 0, max: 0.2, pas: 0.005, lire: (v) => pct(v, 1) },
+    { id: "ans", nom: "Durée", min: 1, max: 75, pas: 1, lire: (v) => `${nb(v)} an${v > 1 ? "s" : ""}` },
+  ], ({ perte, ans }) => {
+    const v = 100 * (1 - perte) ** ans;
+    return {
+      lignes: [
+        { nom: "Départ", calcul: "pouvoir d'achat", montant: dt(100) },
+        { nom: `Après ${nb(ans)} an${ans > 1 ? "s" : ""}`, calcul: `100 × ${nb(1 - perte, 3)} puissance ${nb(ans)}`, montant: dt(v, 2), fort: true },
+        { nom: "Perte totale", calcul: `100 − ${nb(v, 2)}`, montant: pct(1 - v / 100, 1) },
+      ],
+      phrase: "Un capital assuré se **revalorise**, sinon la garantie s'éteint sans bruit.",
     };
   }),
   //SUITE

@@ -58,7 +58,7 @@ function Corps({ b, papier }: { b: Bloc; papier: boolean }) {
         <h4>{riche(b.titre)}</h4>
         {b.x && <p>{riche(b.x)}</p>}
         {b.items && <ul className="c-liste">{b.items.map((x, i) => <li key={i}>{riche(x)}</li>)}</ul>}
-        <p className="c-ref"><a href={`${SITE}/fr/reglementation/${b.texte}/`}>{typo(b.ref)}</a></p>
+        <p className="c-ref"><a href={b.texte.startsWith("http") ? b.texte : `${SITE}/fr/reglementation/${b.texte}/`}>{typo(b.ref)}</a></p>
       </section>
     );
     case "erreur": return (

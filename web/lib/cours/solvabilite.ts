@@ -11,7 +11,7 @@ export function exigence(n: NonVie = NUL_NV, v: Vie = NUL_V) {
 /** Marge constituée : article 58. */
 export const constituee = (x: { libere: number; nonLibere: number; reserves: number; report: number; pertes: number; incorporels: number }) =>
   x.libere + 0.5 * x.nonLibere + x.reserves + x.report - x.pertes - x.incorporels;
-/** Compagnie fictive du chapitre 21, en millions de dinars. */
+/** Compagnie fictive du chapitre « Solvabilité et contrôle », en millions de dinars. */
 export const JASMIN = {
   nonVie: { primes: 60, retenues: 0.6, sinistres: 44, netSinistres: 0.75 }, vie: { provisions: 90, netProvisions: 0.95, capitaux: 800, netCapitaux: 0.4 },
   fonds: { libere: 15, nonLibere: 5, reserves: 9, report: 1, pertes: 0, incorporels: 1.5 },

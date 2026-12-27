@@ -1,6 +1,6 @@
 /**
  * Comptes 2025 d'ASTREE, société cotée : états financiers arrêtés au 31 décembre 2025, publiés par le CMF, en dinars.
- * Exemple réel des chapitres 17 à 21. Les signes suivent le document : charges négatives.
+ * Exemple réel des chapitres sur les comptes. Les signes suivent le document : charges négatives.
  */
 export const URL_ASTREE = "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/astree_efd311225.pdf";
 export const ASTREE = {

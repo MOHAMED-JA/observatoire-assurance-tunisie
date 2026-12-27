@@ -1,0 +1,106 @@
+/** Chapitre d'histoire. Tunisie : Atlas Magazine, d'après J. Charbonnier (2006), et textes de la base. Monde : encyclopédies. */
+import { atelier, calcul, chapitre, colonnes, def, empile, erreur, exo, frise, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
+import { nb } from "@/lib/cours/typo";
+import { numero } from "./plan";
+
+const G = 1_000 * 1.2, PERTE = 100 - (100 * 0.92 * 0.92 * 0.92);
+if (G !== 1_200 || Math.abs(1.2 * 0.9 - 1.08) > 1e-9 || nb(PERTE, 1) !== "22,1") throw new Error("Histoire : les exemples ne correspondent plus au texte.");
+
+export function histoire() {
+  return chapitre("histoire", {
+    chapeau: "L'assurance n'a pas été inventée un beau matin. Des marchands, des marins, des paysans et un astronome l'ont bricolée pendant des siècles. Chacun a laissé une idée que vous utilisez encore.",
+    objectifs: ["situer les grandes inventions de l'assurance ;", "comprendre ce que chacune a résolu ;", "raconter la naissance du marché tunisien ;", "expliquer la cession légale et sa disparition ;", "lire une date ancienne avec prudence."],
+    ouverture: {
+      titre: "Le coffre de la grand-mère",
+      blocs: [
+        p("En vidant la maison de sa grand-mère à La Goulette, Selim trouve une boîte en fer. Dedans, une police d'assurance de 1951, à l'encre violette. Le nom de la compagnie n'existe plus."),
+        p("Il la montre à sa fille, qui travaille dans une agence. Elle sourit. « Regarde. Un assuré, une prime, une garantie, des exclusions, et une date. Je signe exactement la même chose tous les jours. »"),
+        p("Le papier a changé. Les questions, non. D'où viennent-elles ?"),
+      ],
+      note: "Famille fictive. Les dates de ce chapitre viennent des sources citées à la fin.",
+    },
+    sections: [
+      section("mer", "La mer, première école du risque",
+        p("Un bateau quitte le port avec toute la fortune d'un marchand. S'il coule, l'homme est ruiné. Comment lui permettre de dormir ? La première réponse fut un prêt."),
+        def("pret-grosse-aventure", "Un prêt accordé pour un voyage en mer. Si le navire arrive, le marchand rembourse avec un gros intérêt. S'il coule, il ne doit rien. L'ancêtre de l'assurance maritime."),
+        calcul("Où se cache la prime ?", "Un marchand emprunte 1 000 pièces. Au retour, il rend 1 200. Un prêt ordinaire lui coûterait 80. Exemple fictif.", [["Intérêt demandé", "1 200 − 1 000", "200 pièces"], ["Part d'un prêt ordinaire", "loyer de l'argent", "80 pièces"], ["Part du risque", "200 − 80", "120 pièces", true]], "Ces 120 pièces sont une prime d'assurance. Elle n'a pas encore de nom."),
+        p("On trouve déjà une idée voisine dans le code de Hammourabi, roi de Babylone, vers 1750 avant notre ère : celui qui emprunte pour commercer peut être libéré de sa dette si sa marchandise est perdue en route."),
+        p("Puis quelqu'un a séparé les deux morceaux. À quoi bon emprunter, si l'on veut seulement être protégé ? Un acte signé à Gênes en 1347, pour un navire allant à Majorque, est souvent cité comme le plus ancien contrat d'assurance maritime connu. Le mot « connu » compte : d'autres ont pu disparaître."),
+        tableau("Une idée se simplifie", ["", "Prêt à la grosse aventure", "Contrat d'assurance"], [["Quand paie-t-on le risque ?", "au retour, avec l'intérêt", "au départ, par une prime"], ["Qui apporte l'argent ?", "le prêteur, tout de suite", "l'assureur, seulement en cas de perte"], ["À qui cela sert-il ?", "à celui qui a besoin d'un prêt", "à tous"]], { largeurs: [32, 34, 34] }),
+      ),
+      section("feu", "Londres : un incendie, un café, une table",
+        p("En septembre 1666, Londres brûle pendant plusieurs jours. Des milliers de maisons disparaissent. Dans les années qui suivent, un promoteur, Nicholas Barbon, vend une protection contre l'incendie des maisons. Les sources placent son entreprise autour de 1680, avec quelques années d'écart selon les auteurs."),
+        p("À la même époque, des marins, des armateurs et des marchands se retrouvent dans le café d'Edward Lloyd. On en trouve la trace en 1688. On y boit, on y échange des nouvelles des navires, et chacun prend une part d'un risque en écrivant son nom sous le contrat. En anglais, _underwriter_ désigne toujours le souscripteur : celui qui écrit en dessous."),
+        empile("Écrire son nom sous le risque", { alt: "Partage d'un navire de cent livres entre quatre souscripteurs.", unite: "%", dec: 0, parts: [{ nom: "Premier nom", c: "prix" }, { nom: "Deuxième", c: "cie" }, { nom: "Troisième", c: "taxe" }, { nom: "Quatrième", c: "gain" }], rows: [{ nom: "Un seul navire", v: [40, 30, 20, 10] }] }, { note: `Exemple fictif. C'est la coassurance du chapitre ${numero("reassurance")}, avec une plume et une tasse de café.` }),
+        p("Il manquait encore un outil. Pour assurer une vie, il faut savoir combien de temps on vit. En 1693, l'astronome Edmond Halley, celui de la comète, publie une table de mortalité tirée des registres de la ville de Breslau."),
+        p(`Une ligne par âge, un nombre de survivants. C'est, dans son principe, la table que vous avez ouverte au chapitre ${numero("vie")}. Grâce à elle, le prix d'une rente devient un calcul et non plus un marchandage.`),
+        frise("Cinq dates pour une seule invention", { alt: "Frise des inventions de l'assurance dans le monde.", items: [
+          { an: "vers − 1750", t: "Babylone", x: "Une dette peut s'effacer si la marchandise est perdue.", c: "taxe" },
+          { an: "1347", t: "Gênes", x: "Un contrat maritime parmi les plus anciens connus : la garantie se sépare du prêt.", c: "prix" },
+          { an: "1666", t: "Le grand incendie de Londres", x: "Il fait naître l'assurance des maisons, vers 1680.", c: "cout" },
+          { an: "1688", t: "Le café de Lloyd", x: "On partage un même risque entre plusieurs noms.", c: "cie" },
+          { an: "1693", t: "La table de Halley", x: "La durée de la vie entre dans un calcul.", c: "prix" },
+        ] }, { note: "La première date est avant notre ère. Les espaces ne sont pas proportionnels au temps." }),
+      ),
+      section("arrivee", "Tunis, 1874 : les premiers guichets",
+        p("En Tunisie, l'histoire commence en 1874. La société Phénix Vie ouvre un bureau à Tunis. Quelques milliers d'Européens vivent alors dans le pays, italiens et maltais en majorité. Eux seuls s'assurent."),
+        p("Après l'installation du protectorat, les compagnies françaises arrivent l'une après l'autre. Entre 1886 et 1900, d'autres les suivent : américaines, britanniques, suisses, espagnole, italienne."),
+        colonnes("Près de deux cents assureurs pour un petit marché", { alt: "Nombre d'assureurs présents en Tunisie en 1919, 1929 et 1954.", unite: "", dec: 0, axe: "Année", items: [{ nom: "1919", v: 131, c: "prix" }, { nom: "1929", v: 202, c: "prix" }, { nom: "1954", v: 188, c: "cie" }] }, { source: "Atlas Magazine, d'après J. Charbonnier, « Histoire de l'assurance en Tunisie », 2006. Pour 1954, il s'agit des seuls assureurs étrangers." }),
+        p("La plupart n'avaient qu'un agent et une plaque sur une porte. Les décisions se prenaient à Paris, à Londres ou à Rome."),
+        p("Pendant ce temps, les agriculteurs s'organisent autrement. Personne ne veut assurer leurs récoltes ? Ils se garantissent entre eux. En 1912 naît la Caisse régionale d'assurance mutuelle « Tunis Assurances »."),
+        loi("Le texte des mutuelles agricoles", "Décret du 26 mars 1931", "decret-1931-03-26", "Ce décret sur les assurances mutuelles agricoles remplace ceux de 1912 et de 1913. Il a été modifié en 1955. La base réglementaire du site en donne le texte."),
+      ),
+      section("tunisien", "Un marché devient tunisien",
+        p("Après la Seconde Guerre mondiale, tout s'accélère : entre 1947 et 1954, les primes sont multipliées par six. Les premières compagnies tunisiennes apparaissent. À la veille de l'indépendance, elles tiennent un cinquième du marché."),
+        frise("De la première compagnie au premier code", { alt: "Frise de l'assurance en Tunisie.", items: [
+          { an: "1874", t: "Premier bureau", x: "Phénix Vie s'installe à Tunis.", c: "taxe" },
+          { an: "1912", t: "Mutualité agricole", x: "Création de « Tunis Assurances ».", c: "cie" },
+          { an: "1945", t: "Lloyd Tunisien", x: "Une compagnie locale, suivie d'Astrée en 1949.", c: "prix" },
+          { an: "1956", t: "Indépendance", x: "Entre 1956 et 1961, beaucoup de sociétés étrangères cèdent ou regroupent leurs contrats.", c: "cout" },
+          { an: "1958", t: "STAR", x: "Créée avec 50 % de capital public.", c: "prix" },
+          { an: "1968 à 1976", t: "Groupes privés", x: "Comar en 1968, le GAT en 1975, la CARTE en 1976.", c: "prix" },
+          { an: "1980", t: "Nouvelles obligations", x: "La loi de finances impose l'assurance incendie aux entreprises, et celle des marchandises importées.", c: "cout" },
+          { an: "1981", t: "Tunis Re", x: "Un réassureur tunisien ; la cession légale prend fin.", c: "cie" },
+          { an: "1992", t: "Le code des assurances", x: "Les règles dispersées entrent dans un seul texte.", c: "prix" },
+        ] }, { source: "Atlas Magazine, d'après J. Charbonnier (2006) ; loi n° 80-88 du 31 décembre 1980 ; loi n° 92-24 du 9 mars 1992." }),
+        p(`La suite, de 1994 à aujourd'hui, est une histoire de lois : construction, automobile, Comité Général des Assurances, takaful. Le chapitre ${numero("droit")} en donne les dates.`),
+        p("Notez la forme de cette histoire. D'abord des étrangers vendent à des étrangers. Puis des Tunisiens se protègent entre eux. Puis l'État entre au capital. Puis des groupes privés prennent le relais. Chaque étape a laissé des compagnies que l'on trouve encore dans le tableau du marché."),
+      ),
+      section("cession", "La cession légale, ou l'art de garder les primes au pays",
+        def("cession-legale", "Une part de chaque contrat que la loi oblige à céder à un réassureur désigné. L'État s'assure ainsi qu'une partie des primes reste dans le pays."),
+        p("De 1960 à 1980, chaque compagnie cède 10 % de ses affaires. La STAR gère cette part pour le compte de l'État."),
+        calcul("Dix dinars sur cent", "Une compagnie encaisse 2 millions de dinars de primes. Ses sinistres s'élèvent à 1,2 million. Exemple fictif, sans commission.", [["Primes cédées", "2 000 000 × 10 %", "200 000 DT"], ["Sinistres remboursés", "1 200 000 × 10 %", "120 000 DT"], ["Ce que garde le cessionnaire", "200 000 − 120 000", "80 000 DT", true]]),
+        p("Avantage : l'argent ne part pas chez un réassureur étranger, et le pays apprend le métier. Inconvénient : la compagnie cède une part de ses bons contrats comme des mauvais, qu'elle en ait besoin ou non. En 1981, Tunis Re prend le relais, et l'obligation disparaît."),
+        erreur("Confondre cession légale et réassurance ordinaire", "« Notre traité actuel nous oblige à céder, c'est donc une cession légale. »",
+          ["Un contrat oblige, donc c'est la loi", "Le traité est librement négocié : son taux, sa commission et sa durée se discutent."],
+          ["Regarder d'où vient l'obligation", "La cession légale naît d'un texte, au même taux pour tous. Le traité naît d'une signature."]),
+      ),
+      section("lecons", "Ce que l'histoire répète",
+        liste("**Une catastrophe crée une garantie.** Londres brûle, l'assurance incendie naît. Le climat pose aujourd'hui la même question.", "**Une mesure change le métier.** La table de Halley hier, les données de conduite demain.", "**Partager reste la réponse.** Quatre noms dans un café, trente réassureurs sur une centrale : même geste.", "**Les mots survivent.** Prime, police, avarie : vos dossiers parlent encore la langue des marins."),
+        p("L'histoire apprend aussi la patience. Une prime qui augmente de 8 % paraît triomphale. Si les prix montent de 8 % eux aussi, rien n'a bougé."),
+        calcul("Le piège des vieux dinars", "Le pouvoir d'achat de 100 DT quand il perd 8 % par an, trois ans de suite. Exemple fictif.", [["Après un an", "100 × 0,92", "92 DT"], ["Après trois ans", "100 × 0,92 × 0,92 × 0,92", "77,87 DT"], ["Perte", "100 − 77,87", "22,1 %", true]], "Un capital assuré en 1951, jamais revalorisé, ne vaut presque plus rien. Voilà pourquoi la police du coffre n'est plus qu'un souvenir."),
+        atelier("dinar", "Remonter le temps", "Choisissez une perte de valeur annuelle et un nombre d'années."),
+        p("Selim a encadré la police de sa grand-mère. Sa fille l'a accrochée dans l'agence, au-dessus de l'imprimante. Les clients demandent souvent si c'est vrai. Elle répond que oui, et que la date d'échéance est dépassée."),
+      ),
+    ],
+    essentiel: [
+      "Le prêt maritime contenait déjà une prime, sans la nommer.",
+      "1347 à Gênes, 1666 et 1688 à Londres, 1693 pour la table de Halley.",
+      "En Tunisie : premier bureau en 1874, mutualité agricole en 1912, STAR en 1958, Tunis Re en 1981, code en 1992.",
+      "Cession légale : 10 % imposés à tous, de 1960 à 1980.",
+      "Une date ancienne s'annonce avec sa source et son incertitude.",
+    ],
+    exercices: [
+      exo("La prime cachée", "Un marchand emprunte 5 000 pièces pour un voyage et en rendra 6 000. Un prêt sans risque lui coûterait 8 %. Quelle part de l'intérêt paie le risque ?", [["Prime", 600, ""]], "Intérêt total : 6 000 − 5 000 = 1 000. Prêt ordinaire : 5 000 × 8 % = 400.", "Risque : 1 000 − 400 = **600** pièces."),
+      exo("Le café de Lloyd", "Un navire vaut 800 livres. Trois noms ont pris 50 %, 30 % et 20 %. Il coule. Combien paie le deuxième ?", [["Deuxième", 240, ""]], "800 × 30 % = **240** livres."),
+      exo("La cession légale", "Primes : 3 millions de dinars. Sinistres : 2,4 millions. Cession de 10 %, sans commission. Que gagne le cessionnaire ?", [["Résultat", 60_000, "DT"]], "Primes cédées : 300 000. Sinistres à sa charge : 240 000.", "300 000 − 240 000 = **60 000 DT**."),
+      exo("Remettre dans l'ordre", "Combien d'années séparent la création de la STAR de celle de Tunis Re ? Et la création de Tunis Re du code des assurances ?", [["STAR à Tunis Re", 23, "ans"], ["Tunis Re au code", 11, "ans"]], "1981 − 1958 = **23** ans.", "1992 − 1981 = **11** ans."),
+    ],
+    sources: [
+      source("Atlas Magazine", "« Histoire du marché tunisien de l'assurance », d'après Jacques Charbonnier, « Histoire de l'assurance en Tunisie », Cérès Éditions, 2006. Lu le 27 décembre 2026", "https://atlas-mag.net/fr/articles/histoire-du-marche-tunisien-de-lassurance"),
+      source("Décret du 26 mars 1931", "assurances mutuelles agricoles", "reglementation/decret-1931-03-26"),
+      source("Loi n° 80-88 du 31 décembre 1980", "article 29 : incendie. L'article 30 porte sur les marchandises importées", "reglementation/loi-1980-88-art29"),
+      source("Histoire générale", "Encyclopedia.com et Wikipédia (« History of insurance »). Pour les dates anciennes, les auteurs ne sont pas toujours d'accord"),
+    ],
+  });
+}

@@ -1,0 +1,141 @@
+/** Chapitre sur les responsabilités professionnelles. Textes : code des obligations et des contrats, loi 92-117, loi 2024-32. */
+import { atelier, calcul, chapitre, CODE, def, empile, erreur, etapes, exo, formule, h3, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
+import { plafonds } from "@/lib/cours/metier";
+import { nb } from "@/lib/cours/typo";
+import { numero } from "./plan";
+
+const A = plafonds([350, 120, 150], 300, 500);
+if (A.paye.join() !== "300,120,80" || A.total !== 500 || A.reste !== 120) throw new Error("Responsabilités : les exemples ne correspondent plus au texte.");
+const COC = "code-obligations-contrats";
+
+export function responsabilites() {
+  return chapitre("responsabilites", {
+    chapeau: "Un plat mal conservé, un délai oublié, un plan mal calculé : personne n'a voulu de mal, et quelqu'un en souffre. L'assurance de responsabilité protège celui qui s'est trompé, et surtout celui qui n'y est pour rien.",
+    objectifs: ["trouver les trois éléments d'une responsabilité ;", "distinguer une faute, un accident et un échec ;", "savoir quels métiers doivent s'assurer ;", "lire un plafond par sinistre et un plafond par an ;", "reconnaître ce qu'une garantie ne paiera pas ;", "réagir correctement le jour d'une réclamation."],
+    ouverture: {
+      titre: "Le banquet du samedi",
+      blocs: [
+        p("Sabri tient un restaurant depuis onze ans. Un samedi de juillet, il sert un banquet de quarante couverts. Dans la nuit, le réfrigérateur était tombé en panne, puis reparti. Personne ne l'a remarqué."),
+        p("Le lundi, douze clients sont malades, dont un guitariste qui devait jouer trois soirs. Le téléphone sonne. « C'est la chaleur », répond Sabri. Le mardi, il reçoit une lettre."),
+        p("Il appelle son assureur. « Je n'ai rien fait exprès ! — Justement, lui dit-on. Si vous l'aviez fait exprès, nous ne pourrions rien pour vous. »"),
+      ],
+      note: "Personnes, établissements et montants fictifs. Les articles de loi sont réels.",
+    },
+    sections: [
+      section("trois", "Une faute, un dommage, un lien",
+        def("faute", "Ne pas faire ce que l'on devait faire, ou faire ce dont on devait s'abstenir, sans avoir voulu causer un dommage."),
+        loi("La règle générale", "Code des obligations et des contrats, article 83", COC, "Chacun répond du dommage qu'il a causé par sa faute, lorsqu'il est établi que cette faute en est la cause directe."),
+        p("Trois éléments, donc. Il manque l'un des trois ? La responsabilité pour faute tombe."),
+        etapes("Le raisonnement du gestionnaire", { etapes: [
+          { t: "Y a-t-il eu une faute ?", x: "Le relevé de température montre la panne. Personne ne l'a lu.", c: "cout" },
+          { t: "Y a-t-il un dommage ?", x: "Douze malades, des soins, trois concerts annulés.", c: "cout" },
+          { t: "L'un a-t-il causé l'autre ?", x: "Les analyses trouvent la même bactérie dans le plat et chez les malades.", c: "prix" },
+        ] }),
+        def("lien-causalite", "Le lien de cause à effet entre une faute et un dommage. Être venu avant ne suffit pas : il faut avoir provoqué."),
+        p("Le treizième client, malade lui aussi, n'avait pas mangé le plat. Il avait une grippe. Faute, oui. Dommage, oui. Lien, non."),
+        h3("Quand la faute n'a pas à être prouvée"),
+        p("Dans certains cas, la loi facilite la tâche de la victime. C'est alors au responsable de se défendre."),
+        tableau("On répond aussi de ce que l'on garde", ["La source du dommage", "Qui répond", "Article"], [
+          ["Une chose : machine, enseigne, chaudière", "celui qui en a la garde", "96"], ["Un animal", "celui qui en a la garde", "94"], ["Un bâtiment qui s'écroule faute d'entretien", "le propriétaire, ou celui qui devait l'entretenir", "97"],
+        ], { largeurs: [44, 42, 14], note: "Code des obligations et des contrats. Chaque article prévoit des moyens de défense." }),
+        loi("Se dégager de la garde d'une chose", "Code des obligations et des contrats, article 96", COC, "Le gardien doit établir deux choses à la fois :", ["qu'il a fait tout le nécessaire pour empêcher le dommage ;", "que le dommage vient d'un cas fortuit, d'une force majeure, ou de la faute de la victime."]),
+      ),
+      section("montant", "Combien doit-on à la victime ?",
+        loi("Ce que comprend le dommage", "Code des obligations et des contrats, article 107", COC, "Les dommages, en cas de délit ou de quasi-délit, comprennent :", ["la perte réellement subie ;", "les dépenses nécessaires pour réparer les suites de l'acte ;", "les gains dont la victime est privée, dans la mesure normale."]),
+        formule("Indemnité", "+", "perte subie", "dépenses nécessaires", "gains manqués"),
+        calcul("Le guitariste du banquet", "Exemple fictif, sans le préjudice moral.", [["Guitare oubliée dans un taxi ce soir-là", "aucun lien avec le plat", "0 DT"], ["Soins et médicaments", "factures", "640 DT"], ["Trois concerts annulés", "3 × 450", "1 350 DT"], ["Frais qu'il n'a pas eus", "3 trajets × 30", "− 90 DT"], ["Total", "640 + 1 350 − 90", "1 900 DT", true]], "Deux corrections instructives. Le plat n'a pas fait perdre la guitare. Et des concerts annulés font aussi économiser le trajet."),
+        p("La règle a deux faces. La victime reçoit tout ce qu'elle a perdu. Elle ne reçoit rien de plus."),
+        h3("Plusieurs responsables"),
+        p("Et si le fournisseur avait livré une viande déjà avariée ? Quand plusieurs personnes ont causé le dommage ensemble, ou quand on ne peut pas départager leurs parts, elles sont tenues solidairement (articles 108 et 109). La victime peut demander la totalité à une seule. Les responsables règlent leurs comptes ensuite."),
+      ),
+      section("sante", "Le médecin et la clinique",
+        p("Une opération peut mal finir sans que personne n'ait mal travaillé. Depuis 2024, une loi tunisienne pose des mots précis sur ces situations."),
+        tableau("Quatre mots que l'on confond", ["Le terme de la loi", "Ce qu'il veut dire"], [
+          ["Faute médicale", "un manquement à une obligation dictée par les données de la science, selon les moyens disponibles, qui cause un dommage"],
+          ["Accident médical", "un événement survenu pendant un soin, avec un dommage anormal, et sans aucune faute"],
+          ["Échec thérapeutique", "le résultat espéré n'est pas atteint, malgré un traitement adapté"],
+          ["Faute grave", "l'indifférence à la sécurité du patient, avec un écart important par rapport aux règles de la science"],
+        ], { largeurs: [28, 72], note: "Résumé en français de l'article 3 de la loi n° 2024-32. Le texte arabe seul fait foi." }),
+        loi("Une assurance obligatoire", "Loi n° 2024-32 du 19 juin 2024, article 31", "https://arp.tn/document/download/104987", "Doivent souscrire un contrat couvrant leur responsabilité médicale, auprès d'une entreprise agréée en Tunisie :", ["les structures et établissements de santé privés ;", "les médecins de libre pratique ;", "les médecins du secteur public qui exercent à titre privé."]),
+        p("La même loi crée une voie amiable. Elle évite des années de procès, à condition de respecter le calendrier."),
+        etapes("La voie amiable, d'après la loi de 2024", { etapes: [
+          { t: "Demande à la commission régionale", x: "Présidée par un juge. Elle remet un reçu (articles 32 et 33).", c: "prix" },
+          { t: "Expertise par trois médecins au moins", x: "Dont un légiste et deux spécialistes du domaine (article 43).", c: "cie", quand: "3 mois" },
+          { t: "Accord écrit", x: "L'ensemble de la procédure tient en six mois, prolongeables de six (article 34).", c: "cie", quand: "6 mois" },
+          { t: "Paiement", x: "Au plus tard un an après que l'accord est devenu exécutoire (article 37).", c: "prix", quand: "1 an" },
+        ] }, { note: "Un accord signé ferme la porte du tribunal pour le même dommage, sauf aggravation (article 38)." }),
+        p("Tout ne s'indemnise pas. L'article 30 écarte trois cas, si l'expertise les établit : le dommage vient entièrement du patient, de l'évolution naturelle de la maladie, ou d'un échec thérapeutique."),
+        p("L'action a aussi ses délais : dix ans à partir du dommage, ou un an à partir du jour où la victime l'a connu (article 24). Pour les soins dentaires, dix ans deviennent trois."),
+        h3("Le dossier vaut mieux que la mémoire"),
+        p("Le soignant doit informer le patient à l'avance, en mots simples, et le noter dans le dossier médical (article 12). Un souscripteur attentif demande donc à voir un dossier type. Une ligne « patient informé des risques, le 12 mars » vaut mieux que dix témoins, six ans plus tard."),
+        p("Attention : la loi renvoie plusieurs points à des décrets et arrêtés. Avant de traiter un vrai dossier, vérifiez lesquels sont parus."),
+      ),
+      section("conseil", "L'avocat, l'architecte, ceux qui conseillent",
+        p("Ces métiers ne livrent pas un objet. Ils livrent une décision. Leur erreur ne blesse personne : elle fait perdre de l'argent."),
+        calcul("Une date oubliée", "Un avocat laisse passer un délai d'appel. L'affaire portait sur 80 000 DT. Les juristes estiment à 40 % les chances de gagner. Exemple fictif.", [["Ce que le client croit avoir perdu", "tout l'enjeu", "80 000 DT"], ["Ce qu'il a perdu, selon ce raisonnement", "80 000 × 40 %", "32 000 DT", true]], "Il n'a pas perdu un procès gagné. Il a perdu une chance de le gagner. C'est le juge qui apprécie, au cas par cas."),
+        p(`L'architecte, lui, porte deux responsabilités. Pour la solidité de l'ouvrage, une garantie particulière dure dix ans : le chapitre ${numero("incendie")} la décrit. Pour le reste, un métré faux ou un retard de plan, c'est sa responsabilité professionnelle ordinaire qui joue.`),
+        erreur("Croire que l'assurance garantit le résultat", "Un client refuse de payer un architecte : « Votre façade est laide. Voyez avec votre assureur. »",
+          ["Déclarer un sinistre", "L'assureur ne rembourse pas des honoraires, et ne refait pas un travail décevant."],
+          ["Chercher la faute et le dommage", "Une erreur de cote qui oblige à casser un mur : là, oui, il y a une faute, une dépense et un lien."]),
+      ),
+      section("produit", "Le restaurateur et l'industriel",
+        def("rc-produits", "La responsabilité de celui qui a fabriqué, importé ou vendu un produit, pour les dommages que ce produit cause après sa livraison."),
+        loi("Un produit doit être sûr", "Loi n° 92-117 du 7 décembre 1992, article 10", "https://faolex.fao.org/docs/pdf/Tun190410.pdf", "Selon cette loi de protection du consommateur, le dernier fournisseur répond du dommage causé par un produit qui n'est pas sûr, sauf s'il prouve qu'il n'y est pour rien. L'importateur y est tenu aussi. Une clause ne peut pas réduire cette responsabilité."),
+        p("Le producteur d'une sauce en vend 20 000 pots. Un lot est mal stérilisé. Voici ce que son contrat paie, et ce qu'il ne paie pas en général."),
+        tableau("Un lot défectueux, trois factures", ["La dépense", "Garantie habituelle", "Pourquoi"], [
+          ["Soigner les personnes malades", "oui, responsabilité civile produits", "c'est le dommage causé à autrui"],
+          ["Rappeler et détruire 20 000 pots", "seulement avec une extension « retrait »", "le dommage n'est pas encore arrivé"],
+          ["Refabriquer la sauce", "non", "c'est le coût normal du métier"],
+        ], { largeurs: [34, 34, 32], note: "Pratique courante des contrats. Seul le vôtre fait foi." }),
+        p("La deuxième ligne surprend tous les industriels. Retirer un produit coûte souvent plus cher que d'indemniser les malades. Et l'administration peut l'exiger. Un bon courtier pose la question avant, et note la réponse."),
+        h3("Ce qui réduit vraiment la prime"),
+        liste("Des **lots numérotés** : on rappelle 800 pots, et non 20 000.", "Des **températures relevées** et signées, deux fois par jour.", "Un **échantillon gardé** de chaque lot : il accuse, mais il innocente aussi.", "Les **contrats des fournisseurs**, avec leur propre attestation d'assurance."),
+      ),
+      section("garantie", "Lire la garantie",
+        loi("Le contrat qui paie la victime", "Code des assurances, articles 23 à 26", "code-assurances", "Quatre règles à garder en tête :", ["l'assureur garantit aussi les dommages causés par les personnes dont l'assuré répond (article 23) ;", "il n'est tenu que si la victime réclame (article 24) ;", "il supporte les frais du procès fait à son assuré (article 25) ;", "la victime peut agir directement contre lui, dans la limite de la garantie (article 26)."]),
+        calcul("Deux plafonds, trois réclamations", "Un cabinet médical est garanti à 300 000 DT par sinistre et 500 000 DT par an. En milliers de dinars.", [["Première réclamation : 350", "plafond par sinistre", "300"], ["Deuxième : 120", "en entier", "120"], ["Troisième : 150", "500 − 300 − 120", "80"], ["Payé par l'assureur", "300 + 120 + 80", "500", true], ["Reste à la charge du cabinet", "50 + 0 + 70", "120"]]),
+        empile("Le plafond annuel ne se voit qu'à la troisième réclamation", { alt: "Part payée par l'assureur et part restant au cabinet pour chaque réclamation.", unite: "", dec: 0, parts: [{ nom: "Assureur", c: "prix" }, { nom: "Cabinet", c: "cout" }], rows: [350, 120, 150].map((v, i) => ({ nom: `Réclamation ${i + 1}`, v: [A.paye[i]!, v - A.paye[i]!] })) }, { note: "En milliers de dinars. Exemple fictif." }),
+        atelier("plafonds", "Jusqu'où va la garantie ?", "Changez les plafonds et les réclamations."),
+        h3("La faute d'hier, la réclamation d'aujourd'hui"),
+        p("Un plan faux dessiné en 2024 peut provoquer un dommage en 2026, réclamé en 2027. Quel contrat paie ? Tout dépend de ce que le contrat retient : la date du fait, ou la date de la réclamation. En changeant d'assureur, il faut poser une seule question : « Qui paiera une réclamation reçue demain pour un travail d'hier ? » Si personne ne répond, il y a un trou."),
+        h3("Les métiers tenus de s'assurer"),
+        tableau("Quelques obligations professionnelles", ["Métier ou activité", "Texte cité par la FTUSA"], [
+          ["Agent immobilier", "loi n° 81-55"], ["Établissement sanitaire privé", "loi n° 91-63"], ["Structure sportive", "loi n° 94-104"], ["Transitaire", "loi n° 95-32"], ["Gestion des déchets", "loi n° 96-41"], ["Liquidateur, syndic de faillite", "loi n° 97-71"], ["Société professionnelle d'avocats", "loi n° 98-65"], ["Constructeur, architecte (garantie décennale)", "lois n° 94-9 et 94-10"],
+        ], { largeurs: [58, 42], note: "Extrait d'une liste publiée par la FTUSA dans son rapport 2015. Elle est plus longue ; vérifiez toujours le texte en vigueur." }),
+      ),
+      section("reagir", "Le jour où la lettre arrive",
+        p("Sabri a failli commettre les trois erreurs classiques dans la même matinée : nier, promettre, jeter. Voici ce que son assureur lui a fait faire."),
+        etapes("Les bons gestes", { etapes: [
+          { t: "Prendre des nouvelles des victimes", x: "Demander comment elles vont n'est pas reconnaître une faute.", c: "prix" },
+          { t: "Conserver les preuves", x: "Le plat, les relevés, les factures. Surtout celles qui gênent.", c: "cie" },
+          { t: "Déclarer dans les cinq jours ouvrés", x: "Même si l'on se croit innocent. Le délai général du code court dès que l'on sait.", c: "cout" },
+          { t: "Transmettre chaque lettre", x: "Sans répondre seul, sans proposer de somme.", c: "cout" },
+        ] }),
+        p(`Le délai et ses exceptions sont expliqués au chapitre ${numero("sinistre")}. Quant à l'action de la victime, l'article 115 du code des obligations et des contrats la ferme trois ans après qu'elle a connu le dommage et son auteur, et quinze ans après les faits dans tous les cas. Des lois spéciales, comme celle de 2024, fixent d'autres délais.`),
+        p("L'assureur a payé les douze clients. Sabri a gardé la franchise à sa charge, et acheté un thermomètre relié à son téléphone. Le guitariste est revenu en septembre. Il a joué, et il a mangé."),
+      ),
+    ],
+    essentiel: [
+      "Faute, dommage, lien : il faut les trois.",
+      "On répond aussi des choses, des animaux et des bâtiments que l'on garde.",
+      "Indemnité = perte subie + dépenses nécessaires + gains manqués.",
+      "Santé : la loi de 2024 distingue faute, accident médical et échec, et oblige le privé à s'assurer.",
+      "Soigner les victimes et rappeler un produit sont deux garanties différentes.",
+      "Lire les deux plafonds, et la date qui déclenche la garantie.",
+    ],
+    exercices: [
+      exo("L'enseigne", "Une enseigne tombe sur une voiture. Réparation : 2 800 DT. Le propriétaire de la voiture, taxi, perd quatre jours de travail à 120 DT net. Quelle est l'indemnité ?", [["Indemnité", 3_280, "DT"]], "Dépenses : 2 800. Gains manqués : 4 × 120 = 480.", "2 800 + 480 = **3 280 DT**. Le gardien de l'enseigne en répond (article 96), sauf s'il prouve les deux conditions du texte."),
+      exo("La chance perdue", "Un comptable oublie de déposer un dossier de subvention de 50 000 DT. Le client avait 30 % de chances de l'obtenir. Quel est le dommage, selon le raisonnement du chapitre ?", [["Dommage", 15_000, "DT"]], "50 000 × 30 % = **15 000 DT**."),
+      exo("Les deux plafonds", "Garantie : 200 000 DT par sinistre, 300 000 DT par an. Deux réclamations : 260 000 DT, puis 140 000 DT. Combien l'assureur paie-t-il en tout ? Combien reste-t-il au client ?", [["Assureur", 300_000, "DT"], ["Client", 100_000, "DT"]], "Première : 200 000. Deuxième : 300 000 − 200 000 = 100 000.", "Assureur : **300 000 DT**. Client : 400 000 − 300 000 = **100 000 DT**."),
+      exo("Le bon mot", "Un traitement adapté, bien conduit, n'a pas guéri le patient. Dans la loi de 2024, est-ce : 1. une faute médicale ; 2. un accident médical ; 3. un échec thérapeutique ?", [["Réponse", 3, ""]], "Réponse **3**. Le traitement était adapté et bien conduit : pas de faute. Aucun dommage anormal n'est survenu pendant le soin : pas d'accident. L'article 30 exclut l'indemnisation dans ce cas."),
+      exo("Le lot", "Un fabricant peut isoler le lot fautif : 800 pots, au lieu de 20 000. Le rappel coûte 6 DT par pot. Combien économise-t-il ?", [["Économie", 115_200, "DT"]], "20 000 − 800 = 19 200 pots. 19 200 × 6 = **115 200 DT**."),
+    ],
+    sources: [
+      source("Code des obligations et des contrats", "articles 82 à 115", `reglementation/${COC}`),
+      CODE("articles 23 à 26"),
+      source("Loi n° 2024-32 du 19 juin 2024", "droits des patients et responsabilité médicale. Journal officiel n° 75 du 20 juin 2024, texte arabe, publié par l'Assemblée des représentants du peuple. Résumé en français par nos soins", "https://arp.tn/document/download/104987"),
+      source("Loi n° 92-117 du 7 décembre 1992", "protection du consommateur, article 10", "https://faolex.fao.org/docs/pdf/Tun190410.pdf"),
+      source("FTUSA, rapport 2015", "liste des assurances obligatoires, pages 16 à 18"),
+    ],
+  });
+}
