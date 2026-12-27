@@ -1,6 +1,8 @@
 import { exigence } from "@/lib/cours/solvabilite";
 import { ASTREE } from "@/lib/cours/astree2025";
 import { CONTRAT, tenir } from "@/lib/cours/ecritures";
+import { provisionner } from "@/lib/cours/creances";
+import { versNette, versTtc } from "@/lib/cours/prime";
 import { couvrir } from "@/lib/cours/placements";
 import { auDela } from "@/lib/cours/hasard";
 import { chainLadder } from "@/lib/cours/provisions";
@@ -270,6 +272,38 @@ export const CALCULS: Record<string, FicheCalcul> = {
         { nom: "Taux de couverture", calcul: `${nb(c.retenu)} ÷ 100`, montant: pct(c.taux), fort: true },
       ],
       phrase: !c.etatSuffisant ? "Il manque des titres de l'État : le minimum est de **20 millions**." : c.taux < 1 ? `Il manque **${nb(100 - c.retenu)} millions** d'actifs admis.` : c.ecarte > 0 ? "Les provisions sont couvertes, mais une partie du portefeuille ne compte pas." : "Toutes les limites de ce modèle sont respectées et les provisions sont couvertes. Les plafonds par émetteur ne sont pas testés ici.",
+    };
+  }),
+  ttc: fiche({ nette: 250, accessoires: 10, taux: 0.12 }, [
+    { id: "nette", nom: "Prime nette", min: 50, max: 5_000, pas: 10, lire: (v) => dt(v) },
+    { id: "accessoires", nom: "Accessoires", min: 0, max: 50, pas: 1, lire: (v) => dt(v) },
+    { id: "taux", nom: "Taux de la TUA", min: 0, max: 0.12, pas: 0.06, lire: (v) => (v ? pct(v, 0) : "exonéré") },
+  ], ({ nette, accessoires, taux }) => {
+    const ttc = versTtc(nette, { taux, accessoires }), base = nette + accessoires;
+    return {
+      lignes: [
+        { nom: "Montant taxable", calcul: `${nb(nette)} + ${nb(accessoires)}`, montant: dt(base) },
+        { nom: "TUA", calcul: `${nb(base)} × ${pct(taux, 0)}`, montant: dt(base * taux) },
+        { nom: "Prime TTC", calcul: "montant taxable + TUA", montant: dt(ttc), fort: true },
+        { nom: "Retour à la prime nette", calcul: `${nb(ttc, 3)} ÷ ${nb(1 + taux, 2)} − ${nb(accessoires)}`, montant: dt(versNette(ttc, { taux, accessoires })) },
+      ],
+      phrase: taux ? `Le client paie **${dt(ttc)}**. L'assureur garde ${dt(base)} et verse ${dt(base * taux)} à l'État.` : "Contrat exonéré : la prime TTC est égale à la prime nette, plus les accessoires.",
+    };
+  }),
+  creances: fiche({ annee: 300_000, precedente: 120_000, ancienne: 40_000, contentieux: 30_000, intermediaires: 15_000 }, ([
+    ["annee", "Assurés, primes de l'année N"], ["precedente", "Assurés, année N − 1"], ["ancienne", "Assurés, N − 2 et avant"], ["contentieux", "Contentieux"], ["intermediaires", "Agents et courtiers"],
+  ] as const).map(([id, nom]) => ({ id, nom, min: 0, max: 500_000, pas: 5_000, lire: argent })), (v) => {
+    const r = provisionner(v), x = r.base ? r.total / r.base : 0;
+    return {
+      lignes: [
+        { nom: "Année N", calcul: `${nb(v.annee)} × 0 %`, montant: argent(0) },
+        { nom: "Année N − 1", calcul: `${nb(v.precedente)} × 20 %`, montant: argent(r.lignes.precedente) },
+        { nom: "N − 2 et avant", calcul: `${nb(v.ancienne)} × 100 %`, montant: argent(r.lignes.ancienne) },
+        { nom: "Contentieux", calcul: `${nb(v.contentieux)} × 100 %`, montant: argent(r.lignes.contentieux) },
+        { nom: "Agents et courtiers", calcul: `${nb(v.intermediaires)} × 100 %`, montant: argent(r.lignes.intermediaires) },
+        { nom: "Provision totale", calcul: "somme", montant: argent(r.total), fort: true },
+      ],
+      phrase: r.base ? `La compagnie compte comme perdus **${pct(x, 0)}** de ses créances.` : "Aucun arriéré : aucune provision.",
     };
   }),
   ecritures: fiche({ ecoules: 92, paye: 400, reste: 500 }, [

@@ -1,6 +1,7 @@
 // Cours en PDF : rendu React → HTML autonome (styles et polices compris) → Chromium.
 // Usage : node scripts/cours/construire.mjs <dossier de sortie> [chapitres…]
 // PDF et dessins du site (public/cours) : node scripts/cours/construire.mjs public/documents, puis effacer public/documents/cours-assurance-tunisie.html
+import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -84,6 +85,24 @@ if (!seuls.length) {
   }
 }
 await nav.close();
+// page de chaque section, pour la recherche du site
+if (!seuls.length) {
+  const plat = (s) => s.normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
+  const textes = execFileSync("pdftotext", [join(sortie, `${nom}.pdf`), "-"], { maxBuffer: 1e8 }).toString().split("\f");
+  const index = {};
+  for (const ch of chapitres) {
+    const fin = debuts[ch.n + 1] ?? debuts.formulaire;
+    let depart = debuts[ch.n] + 1; // la première page est l'ouverture
+    for (const s of ch.sections) {
+      // le numéro, dans la marge, n'est pas toujours extrait juste avant le titre
+      const trouver = (x) => { for (let k = depart; k < fin; k++) if (plat(textes[k - 1]).includes(plat(x))) return k; return fin; };
+      const avecNumero = trouver(s.n + s.titre), p = avecNumero < fin ? avecNumero : trouver(s.titre);
+      if (p >= fin) throw new Error(`Section introuvable dans le PDF : ${s.n} ${s.titre}`);
+      index[`${ch.id}#${s.id}`] = depart = p;
+    }
+  }
+  writeFileSync(join(racine, "content/cours/pages-pdf.json"), `${JSON.stringify(index, null, 1)}\n`);
+}
 const total = (readFileSync(join(sortie, `${nom}.pdf`), "latin1").match(/\/Type\s*\/Page\b/g) ?? []).length;
 if (!seuls.length) console.log(`Formulaire : p. ${debuts.formulaire} ; lexique : p. ${debuts.lexique} ; ${total} pages en tout`);
 if (seuls.length && total !== suivante - 1) console.log(`ATTENTION : ${total} pages imprimées, ${suivante - 1} prévues`);

@@ -2,13 +2,16 @@
 import {
   ATTESTATION, CONTRATS_FRANCHISE, SINISTRES_FRANCHISE, TARIF_RC, TARIF_RC_MARCHANDISES, coefficient, CLASSES_AUTRES,
   coutMoyen, dossiersAvecFranchise, etages, frequence, jours, parcours, primePure, purAvecFranchise, quittance, reduite, rembourse,
-  type AnneeConduite, type Groupe,
+  versNette, versTtc, type AnneeConduite, type Groupe,
 } from "@/lib/cours/prime";
 import { enLettres, liste, type AutoAnnee } from "@/lib/cours/auto";
 import { dt, montant, nb, pct } from "@/lib/cours/typo";
-import type { Chapitre } from "@/lib/cours/types";
+import type { Bloc, Chapitre } from "@/lib/cours/types";
+import { atelier, calcul, erreur, exo, formule, h3, liste as puces, loi, p, tableau } from "@/lib/cours/rediger";
 import { numero } from "./plan";
 
+/** Ce chapitre porte ses numéros à la main. */
+const tab = (n: string, b: Bloc): Bloc => (b.t === "tableau" ? { ...b, n } : b);
 const somme = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
 
 // ------------------------------------------------------------------ Exemples chiffrés du chapitre
@@ -25,6 +28,8 @@ const totalGraves = graves.n * graves.cout, totalLegers = legers.n * legers.cout
 export const TARIF_5CV = TARIF_RC[2].dt;
 export const AMAL = quittance(TARIF_5CV, coefficient(8));
 export const KARIM = quittance(TARIF_5CV, coefficient(1));
+/** Assurance d'un appartement (exemple fictif), taxe réelle. */
+const HAB = { nette: 250, accessoires: 10, taux: 0.12 }, HAB_TTC = versTtc(HAB.nette, HAB);
 const AMAL27 = quittance(TARIF_5CV, coefficient(8), 2027), KARIM27 = quittance(TARIF_5CV, coefficient(1), 2027);
 
 /** Deux parcours sur quatorze ans : aucun accident, ou un seul accident matériel la quatrième année. */
@@ -275,20 +280,57 @@ export function chapitre5(auto: AutoAnnee[]): Chapitre {
           ],
         },
         { t: "p", x: `À partir du 1er janvier 2027, une ligne de plus apparaît : la contribution au [[fonds-assures]], qui paie les indemnités à la place d'une compagnie insolvable. Elle est de ${dt(AMAL27.assures)} par an pour le contrat d'un particulier et de ${dt(30)} pour celui d'une entreprise. Le total passe à ${dt(AMAL27.total)} pour Ismail et à ${dt(KARIM27.total)} pour Chaker.` },
-        {
-          t: "tableau", n: "5.5", titre: "La taxe unique sur les assurances", cols: ["Taux", "Contrats concernés"],
-          rows: [
-            ["6 %", "Navigation maritime et aérienne"],
-            ["12 %", "Tous les autres risques : auto, santé, incendie, responsabilité civile…"],
-            ["Exonérés", "Vie, capitalisation et rentes ; risques agricoles et pêche ; marchandises et crédits à l'exportation ; assurance obligatoire de la construction de logements ; risques situés hors de Tunisie ; réassurance ; sociétés totalement exportatrices"],
-          ],
-          note: "Source : code des droits d'enregistrement et de timbre, édition 2026, articles 145 à 147.",
-        },
         { t: "loi", titre: "L'assureur peut-il refuser un conducteur ?", ref: "Code des assurances, articles 112, 113 et 113 bis", texte: "code-assurances", x: "Pour la responsabilité civile automobile, il est tenu d'assurer. Dix jours de silence valent refus, et le client peut alors saisir le [[bct]], qui fixe la prime. La compagnie qui refuse encore risque une amende de 5 000 à 30 000 DT. La même amende frappe celle qui n'accepte l'assurance obligatoire qu'avec des garanties en plus." },
       ],
     },
     {
-      id: "franchise", n: "5.7", titre: "La franchise : garder les petits sinistres",
+      id: "ttc", n: "5.7", titre: "De la prime nette à la prime TTC, et retour",
+      blocs: [
+        p("Au guichet, le client demande : « Combien je paie ? » Il parle de la prime **TTC**, toutes taxes comprises. À la compagnie, on parle de [[prime-nette]] : le même contrat, sans les taxes. Il faut savoir passer de l'une à l'autre dans les deux sens."),
+        puces("**Prime nette** : la part de l'assureur. On dit aussi prime hors taxes. C'est elle qui sert à calculer la commission.", "**[[accessoires|Accessoires]]** : des frais de contrat, parfois ajoutés. Ils sont taxés comme la prime.", "**TUA** : la [[taxe-unique]]. L'assureur l'encaisse et la verse à l'État.", "**Prime TTC** : tout ce que le client paie. On dit aussi prime totale."),
+        formule("Prime TTC", "×", "(prime nette + accessoires)", "(1 + taux de la TUA)"),
+        h3("Quel taux pour quelle branche ?"),
+        p("Il n'y a que trois réponses possibles : 12 %, 6 % ou rien. Ces taux valent pour les primes émises depuis le **1er janvier 2018** ; avant, c'était 10 % et 5 %."),
+        tab("5.5", tableau("La TUA, branche par branche", ["Branche", "Taux", "À savoir"], [
+          ["Automobile", "12 %", "La responsabilité civile paie aussi 2 % et 0,800 DT aux fonds publics"],
+          ["Santé (groupe maladie)", "12 %", ""],
+          ["Incendie, vol, habitation", "12 %", ""],
+          ["Responsabilité civile, accidents, risques divers", "12 %", ""],
+          ["Construction", "12 %", "**Exonérée** pour l'assurance obligatoire des logements"],
+          ["Transport par route", "12 %", ""],
+          ["Navigation maritime et aérienne", "6 %", "**Exonérées** : les marchandises à l'exportation"],
+          ["Crédit", "12 %", "**Exonéré** pour le crédit à l'exportation"],
+          ["Agricole et pêche", "Exonéré", "Auprès de toutes les compagnies depuis 2008"],
+          ["Vie, capitalisation, rentes", "Exonéré", ""],
+          ["Réassurance", "Exonérée", "La taxe a déjà été payée sur le contrat d'origine"],
+        ], { largeurs: [40, 16, 44], note: "Code des droits d'enregistrement et de timbre, édition 2026, articles 145 à 147. La loi fixe 12 % pour « les autres risques » : le tableau les range par branche. Le takaful suit les mêmes taux. La loi de finances 2027 ne les modifie pas." })),
+        p("Deux exonérations dépendent du client ou du lieu, pas de la branche : les contrats des **sociétés totalement exportatrices**, pour leur activité, et les **risques situés hors de Tunisie**."),
+        p("Un moyen de retenir la liste : l'État allège ce qu'il veut encourager. Épargner, cultiver, pêcher, exporter, construire des logements."),
+        h3("Dans le sens facile : de la prime nette au TTC"),
+        calcul("L'assurance d'un appartement", `Prime nette : ${dt(HAB.nette)}. Accessoires : ${dt(HAB.accessoires)}. Taux : 12 %.`, [["Montant taxable", "250 + 10", dt(260)], ["TUA", "260 × 12 %", dt(31.2)], ["Prime TTC", "260 + 31,200", dt(HAB_TTC), true]]),
+        h3("Dans l'autre sens : du TTC à la prime nette"),
+        p("Le client a payé 291,200 DT et vous cherchez la prime nette. On ne retire pas 12 % : on **divise par 1,12**. La taxe a été calculée sur la petite somme, pas sur la grande."),
+        tab("5.6", tableau("Une seule règle : multiplier à l'aller, diviser au retour", ["Taux", "Nette vers TTC", "TTC vers nette", "Pour 1 000 DT nets"], [["12 %", "× 1,12", "÷ 1,12", dt(1120)], ["6 %", "× 1,06", "÷ 1,06", dt(1060)], ["Exonéré", "× 1", "÷ 1", dt(1000)]], { droite: [3] })),
+        calcul("On remonte la quittance de l'appartement", "Quittance de 291,200 DT.", [["Sans la taxe", "291,200 ÷ 1,12", dt(260)], ["Sans les accessoires", "260 − 10", dt(versNette(HAB_TTC, HAB)), true]], "On retrouve la prime nette du départ. Faites toujours cette preuve : elle prend dix secondes."),
+        erreur("Retirer 12 % du TTC", "« 291,200 moins 12 %, cela fait 256,256. »",
+          ["291,200 × 0,88 = 256,256 DT", "Il manque 3,744 DT. Sur 1 000 contrats, l'erreur dépasse 3 700 DT."],
+          ["291,200 ÷ 1,12 = 260 DT", "La taxe vaut 12 % de 260, pas 12 % de 291,200."]),
+        h3("Le cas de l'automobile"),
+        p("En responsabilité civile automobile, deux pourcentages s'ajoutent : 12 % de taxe et 2 % pour les victimes, soit 14 %. Les 0,800 DT de l'attestation sont une somme fixe. On l'enlève donc **en premier**."),
+        calcul("La quittance de Chaker, à l'envers", `Il a payé ${dt(KARIM.total)} en 2026.`, [["Sans la somme fixe", `${nb(KARIM.total, 3)} − 0,800`, dt(KARIM.total - ATTESTATION)], ["Prime nette", `${nb(KARIM.total - ATTESTATION, 3)} ÷ 1,14`, dt(versNette(KARIM.total, { taux: 0.12, victimes: 0.02, fixes: ATTESTATION })), true]], "C'est bien la prime hors taxes du tableau 5.4."),
+        atelier("ttc", "Passez de la prime nette au TTC", "Changez la prime, les accessoires et le taux. La dernière ligne refait le chemin inverse."),
+        loi("La taxe n'attend pas le paiement", "Note commune n° 16 de 2018 sur la taxe unique sur les assurances", "note-commune-16-loi-2017-66", undefined, [
+          "La taxe est due sur les primes **émises** dans le mois, dès leur émission, **même si le client n'a pas encore payé**.",
+          "Si la prime est annulée ou rendue, elle se déduit des primes du mois, au taux qu'elle avait supporté.",
+        ]),
+        p(`Voilà pourquoi une prime impayée coûte deux fois : la compagnie n'a pas l'argent, et elle a déjà versé la taxe. Le chapitre ${numero("comptabilite")} montre comment ces arriérés entrent dans les comptes.`),
+        h3("Ce qui change le 1er janvier 2027"),
+        p("La contribution au [[fonds-assures]] s'ajoute à toutes les branches, sauf la vie et la capitalisation. Elle se paie une fois par an, à la signature ou au renouvellement : **3 DT** pour un particulier, **30 DT** pour une société, **3 DT par adhérent** dans un contrat de groupe. C'est aussi une somme fixe : pour revenir à la prime nette, enlevez-la avant de diviser."),
+        p("Tous les prélèvements ne se voient pas sur la quittance. Depuis 2025, la compagnie verse 1 % de ses primes pour la protection sociale des ouvrières agricoles, et la loi lui **interdit** de le facturer au client."),
+      ],
+    },
+    {
+      id: "franchise", n: "5.8", titre: "La franchise : garder les petits sinistres",
       blocs: [
         { t: "p", x: `La [[franchise]] est la part de chaque sinistre qui reste à la charge de l'assuré. Avec une franchise de ${dt(200)}, une réparation de ${dt(600)} est remboursée ${dt(400)}, et une réparation de ${dt(150)} ne l'est pas du tout. On la rencontre surtout dans les garanties de dommages : vol, incendie, dégâts au véhicule.` },
         { t: "p", x: `Prenons ${nb(CONTRATS_FRANCHISE)} contrats et leurs sinistres d'une année : ${liste(SINISTRES_FRANCHISE.map((s, i) => `${nb(s.n)} ${i ? "" : "sinistres "}de ${dt(s.cout)}`))}. Le total atteint ${dt(chargeFranchise)}, soit une prime pure de ${dt(purAvecFranchise(0))}. La figure 5.7 montre ce qu'elle devient quand chacun garde une partie des dégâts.` },
@@ -299,7 +341,7 @@ export function chapitre5(auto: AutoAnnee[]): Chapitre {
       ],
     },
     {
-      id: "temps", n: "5.8", titre: "Quand le contrat s'arrête plus tôt",
+      id: "temps", n: "5.9", titre: "Quand le contrat s'arrête plus tôt",
       blocs: [
         { t: "p", x: "Une prime annuelle achète 365 jours de protection. Chaque jour qui passe, l'assureur en gagne une part : c'est la [[prime-acquise]]. Le reste, la [[prime-non-acquise|prime non acquise]], couvre les jours à venir et ne lui appartient pas encore." },
         { t: "p", x: "Quand le contrat s'arrête plus tôt, le code prévoit dans plusieurs cas que cette part soit rendue : contrat résilié après une erreur de déclaration (article 8), baisse du risque que l'assureur refuse de répercuter sur le prix (article 9), bien détruit par un événement que le contrat ne couvre pas (article 19). Le partage se fait au nombre de jours, ou [[prorata]]." },
@@ -328,9 +370,13 @@ export function chapitre5(auto: AutoAnnee[]): Chapitre {
     "On monte ensuite les étages : marge de sécurité (prime de risque), frais et bénéfice (prime commerciale), taxes (prime totale).",
     "Les frais et le bénéfice sont des parts du prix de vente : on divise par ce qui reste, on n'ajoute pas un pourcentage.",
     "Un prix par classe de risque évite l'antisélection. Le bonus-malus corrige ensuite ce prix selon les accidents causés.",
+    "Prime TTC = (prime nette + accessoires) × 1,12. Pour revenir, on enlève les sommes fixes, puis on divise par 1,12.",
+    "TUA : 6 % pour la navigation maritime et aérienne, 12 % pour les autres risques, rien pour la vie, l'agricole et l'export.",
     "La franchise baisse la prime. Quand un contrat s'arrête en cours de route, la prime des jours restants se calcule au prorata.",
   ],
   exercices: [
+    exo("Du TTC à la prime nette", "Une boutique a payé 1 344 DT, toutes taxes comprises, pour son assurance incendie de 2026. Il n'y a pas d'accessoires. Quelle est la prime nette ? Combien l'État reçoit-il ?", [["Prime nette", 1_200, "DT"], ["TUA", 144, "DT"]], `L'incendie est taxé à 12 % : 1 344 ÷ 1,12 = **${dt(1_200)}**.`, `1 344 − 1 200 = **${dt(144)}**.`),
+    exo("Trois contrats, trois taux", "Un client signe trois contrats de 500 DT nets chacun : l'assurance de son bateau contre les risques de la navigation maritime, son contrat d'épargne et son assurance incendie. Combien paie-t-il en tout, hors contributions fixes ?", [["Total TTC", 1_590, "DT"]], "Navigation : 500 × 1,06 = 530. Épargne : exonérée, 500. Incendie : 500 × 1,12 = 560.", `530 + 500 + 560 = **${dt(1_590)}**.`),
     {
       titre: "La prime pure des commerces",
       enonce: `Une compagnie assure ${nb(vol.contrats)} commerces contre le vol. L'an dernier, elle a indemnisé ${nb(vol.sinistres)} vols pour ${dt(vol.charge)}. Calculez la fréquence, le coût moyen et la prime pure.`,
@@ -380,6 +426,8 @@ export function chapitre5(auto: AutoAnnee[]): Chapitre {
     { titre: "Tarif de la responsabilité civile automobile", detail: "circulaire du ministre des Finances n° 1/2017 du 28 février 2017, dernier barème publié par le CGA que nous ayons trouvé", url: `${T}circulaire-2017-1/` },
     { titre: "Bonus-malus", detail: "décision du 8 mai 2019, articles 1 à 9 (en arabe)", url: `${T}decision-2019-05-08/` },
     { titre: "Taxe unique sur les assurances", detail: "code des droits d'enregistrement et de timbre, édition 2026, articles 144 à 149" },
+    { titre: "Taux, exonérations et date de la taxe", detail: "note commune n° 16 de 2018 ; note commune n° 2 de 2008 pour l'agricole et la pêche", url: `${T}note-commune-16-loi-2017-66/` },
+    { titre: "Contribution de 1 % non facturable", detail: "loi de finances 2025, loi n° 2024-48 du 9 décembre 2024 (fonds de protection sociale des ouvrières agricoles)" },
     { titre: "Fonds de garantie des victimes", detail: "loi de finances 2025, loi n° 2024-48 du 9 décembre 2024, article 18" },
     { titre: "Contributions par attestation", detail: "décret n° 2006-2336 du 28 août 2006, article 3 ; loi n° 82-91, article 153, modifié par la loi de finances 2020" },
     { titre: "Fonds de garantie des assurés", detail: "loi de finances 2027, loi n° 2026-22 du 10 décembre 2026, article 34" },

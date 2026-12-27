@@ -9,6 +9,7 @@ import { fmtDate, numberFormat, type Locale } from "@/lib/format";
 import { getCoursDict } from "@/lib/i18n-cours";
 import { PATHS } from "@/lib/nav";
 import { PlanCours } from "./plan";
+import { RechercheCours } from "./recherche";
 import "./cours.css";
 import "./ecran.css";
 
@@ -45,6 +46,7 @@ export function OngletCours({ locale }: { locale: Locale }) {
         <LienPdf locale={locale} />
       </div>
       <p className="mt-3 text-sm text-ink-2">{t.edition.replace("{d}", fmtDate(EDITION, locale) ?? EDITION)}</p>
+      <div className="mt-8"><RechercheCours locale={locale} memoire /></div>
       <div className="mt-10"><PlanCours lien={(id) => adresseChapitre(locale, id)} /></div>
     </section>
   );

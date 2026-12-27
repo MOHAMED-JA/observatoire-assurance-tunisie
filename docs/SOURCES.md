@@ -1580,3 +1580,13 @@ en fin de chapitre, avec la page.
 - **Contrôle de gestion** : aucun texte ne l'impose ; section pédagogique, chiffres fictifs signalés.
 - **Répartition par gouvernorat** : l'annexe 2 des rapports du CGA ne la donne que pour les agents. Pour les courtiers,
   seul un effectif national est publié.
+
+## Usage dérivé — cours : prime TTC, TUA et provisions sur créances ✅ (27/12/2026)
+
+- **Taxe unique sur les assurances** (chapitre 5, section 5.7) : code des droits d'enregistrement et de timbre, édition 2026,
+  articles 144 à 149 ; notes communes n° 16/2018 (6 % et 12 %, primes émises depuis le 1er janvier 2018, date d'émission,
+  annulations) et n° 2/2008 (agricole et pêche). Le tableau par branche range sous « autres risques » ce que la loi ne nomme pas.
+- **Contributions** : fonds de garantie des assurés, loi n° 2026-22, article 34 (3 DT, 30 DT, 3 DT par adhérent) ; 1 % non facturable, loi n° 2024-48.
+- **Provisions sur créances** (chapitre 18, section 18.5) : décision du CGA n° 1 du 1er décembre 2021, articles 2 à 8, version française
+  numérisée relue à l'œil ; exercices ouverts à partir du 1er janvier 2022. Taux dans `web/lib/cours/creances.ts`.
+- **Recherche du cours** : index construit à la publication (`/cours-recherche.json`), aucun envoi des mots saisis.

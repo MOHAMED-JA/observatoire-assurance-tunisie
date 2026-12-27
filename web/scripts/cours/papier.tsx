@@ -65,13 +65,13 @@ const Annexes = ({ chs }: { chs: Chapitre[] }) => {
 };
 
 /** `seuls` : identifiants des chapitres à imprimer ; sans lui, tout le cours, avec couverture et table des matières. */
-export function pages(seuls?: string[]): { html: string; css: string; chapitres: { id: string; n: number; titre: string }[] } {
+export function pages(seuls?: string[]): { html: string; css: string; chapitres: { id: string; n: number; titre: string; sections: { id: string; n: string; titre: string }[] }[] } {
   const ids = PLAN.flatMap((p) => p.chapitres.map((c) => c.id)).filter((id) => !seuls || seuls.includes(id));
   const chs = ids.map(lireChapitre);
   return {
     html: renderToStaticMarkup(<>{!seuls && <><Couverture /><Table ids={ids} /></>}{chs.map((ch) => <ChapitreCours key={ch.id} ch={ch} papier />)}{!seuls && <Annexes chs={chs} />}</>),
     // chaque chapitre a son en-tête courant : une page nommée par chapitre
     css: chs.map((ch) => `#ch-${ch.numero}{--p:chap${ch.numero}}#ch-${ch.numero} :is(.c-corps,.c-essentiel,.c-exercices,.c-corriges,.c-sources){page:chap${ch.numero}}@page chap${ch.numero}{@top-left{content:"Chapitre ${ch.numero}\\2003 ${typo(ch.titre)}";font:500 7.6pt/1 "IBM Plex Sans";color:#4a5b6b;vertical-align:middle}@top-right{content:counter(page);font:600 8.5pt/1 "IBM Plex Sans";color:#22313f;vertical-align:middle}}`).join("\n"),
-    chapitres: chs.map((ch) => ({ id: ch.id, n: ch.numero, titre: ch.titre })),
+    chapitres: chs.map((ch) => ({ id: ch.id, n: ch.numero, titre: ch.titre, sections: ch.sections.map(({ id, n, titre }) => ({ id, n, titre: typo(titre) })) })),
   };
 }

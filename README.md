@@ -186,6 +186,9 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Com
   puis effacer le fichier `.html` créé à côté. Les dessins d'ouverture sont du code (`components/cours/scenes/`) : la même
   commande en tire les images du site (`web/public/cours/<id>.webp`). Les tests (`tests/unit/cours.test.ts`) contrôlent la numérotation, les
   renvois, les articles cités, les corrigés et les chiffres.
+  **Recherche par mots-clés** dans l'onglet Cours et dans chaque chapitre (`web/lib/cours/recherche.ts`) : accents, pluriels,
+  sigles, arabe et anglais. Après toute modification du cours, refaire le PDF : `scripts/cours/construire.mjs` met aussi à jour
+  les pages du PDF citées par la recherche (`web/content/cours/pages-pdf.json`).
 - **Glossaire** de 29 termes (prime émise et acquise, S/P, ratio combiné, provisions techniques, ROE, réassurance,
   marge de solvabilité, takaful, HHI, pénétration…), avec recherche sans accents ni casse ou par sigle. Chaque terme
   donne sa formule, renvoie à la rubrique du site où il est utilisé et aux termes liés. Certains termes ont un

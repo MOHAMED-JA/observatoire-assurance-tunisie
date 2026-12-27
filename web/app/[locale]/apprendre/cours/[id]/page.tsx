@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ChapitreCours } from "@/components/cours/chapitre";
 import { adresseChapitre, LienPdf } from "@/components/cours/onglet";
+import { RechercheCours } from "@/components/cours/recherche";
 import { lireChapitre } from "@/content/cours/edition";
 import { IDS, numero, planDe, voisins } from "@/content/cours/plan";
 import { typo } from "@/lib/cours/typo";
@@ -34,6 +35,7 @@ export default async function ChapitrePage({ params }: Props) {
         <Link href={`/${locale}/${PATHS.learn}`} className="inline-flex min-h-11 items-center gap-2 font-medium text-accent"><ArrowLeft size={18} aria-hidden className="rtl:rotate-180" />{t.tous}</Link>
         <LienPdf locale={locale} />
       </div>
+      <div className="mb-5 no-print"><RechercheCours locale={locale} /></div>
       {t.francais && <p className="mb-4 max-w-[70ch] text-base" data-testid="cours-francais">{t.francais}</p>}
       <div className="-mx-4 overflow-clip border-y border-line md:mx-0 md:rounded-2xl md:border-x" dir="ltr" data-testid="chapitre"><ChapitreCours ch={lireChapitre(id)} /></div>
       <nav aria-label={t.tous} className="mt-6 flex flex-wrap gap-3 no-print">

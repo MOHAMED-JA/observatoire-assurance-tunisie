@@ -105,3 +105,12 @@ export const jours = (debut: string, fin: string): number => Math.round((Date.pa
 export const rembourse = (prime: number, joursCourus: number, total = 365): number => (prime * (total - joursCourus)) / total;
 /** Indemnité réduite quand le risque a été mal déclaré de bonne foi (code des assurances, art. 8). */
 export const reduite = (indemnite: number, payee: number, due: number): number => (indemnite * payee) / due;
+
+// ---------------------------------------------------------------- De la prime nette à la prime TTC, et retour
+
+/** Taxe unique sur les assurances : code des droits d'enregistrement et de timbre 2026, art. 147. */
+export const TAUX_NAVIGATION = 0.06;
+/** `fixes` : sommes en dinars ajoutées telles quelles ; `victimes` : 2 % en responsabilité civile automobile. */
+export interface Ttc { taux: number; accessoires?: number; victimes?: number; fixes?: number }
+export const versTtc = (nette: number, { taux, accessoires = 0, victimes = 0, fixes = 0 }: Ttc): number => (nette + accessoires) * (1 + taux) + nette * victimes + fixes;
+export const versNette = (ttc: number, { taux, accessoires = 0, victimes = 0, fixes = 0 }: Ttc): number => (ttc - fixes - accessoires * (1 + taux)) / (1 + taux + victimes);

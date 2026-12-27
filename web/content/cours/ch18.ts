@@ -1,13 +1,17 @@
 /** Chapitre 18 : la comptabilité de l'assurance. */
-import { atelier, calcul, chapitre, CODE, empile, erreur, etapes, exo, FICTIF, h3, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
+import { atelier, calcul, chapitre, CODE, colonnes, empile, erreur, etapes, exo, FICTIF, h3, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
 import { CONTRAT as D, tenir } from "@/lib/cours/ecritures";
 import { combine, combler, fonds } from "@/lib/cours/takaful";
+import { provisionner } from "@/lib/cours/creances";
 import { dt, nb } from "@/lib/cours/typo";
 import { numero } from "./plan";
 
 const R = tenir(D), n1 = (x: number) => nb(x, 1);
 const CLES = [["Service production", 400_000, 0.7, 0.3, 0, 0], ["Service sinistres", 300_000, 0, 0, 1, 0], ["Informatique", 200_000, 0.3, 0.4, 0.25, 0.05], ["Placements", 100_000, 0, 0, 0, 1]] as const;
 const DEST = [2, 3, 4, 5].map((k) => CLES.reduce((s, c) => s + c[1] * (c[k] as number), 0));
+/** Créances fictives au 31 décembre 2026, déductions de l'article 5 faites. */
+const A = { annee: 300_000, precedente: 120_000, ancienne: 45_000 - 5_000, contentieux: 30_000, intermediaires: 18_000 - 3_000 }, PA = provisionner(A);
+if (PA.total !== 109_000) throw new Error("Chapitre 18 : la provision ne correspond plus au texte.");
 /** Le fonds du chapitre 13, et l'entreprise qui le gère. */
 const F = { cotisations: 10_000_000, wakala: 0.28, sinistres: 5_600_000, provisions: 600_000, retakaful: 300_000, placements: 500_000, moudharaba: 0.2 };
 const E = { capital: 5_000_000, charges: 2_300_000, resteDu: 400_000 }, K = combine(F, E), W = fonds(F), PRET = combler(400_000, W.equilibrage).pret;
@@ -16,7 +20,7 @@ const m = (x: number) => (x / 1e6).toLocaleString("fr-FR", { minimumFractionDigi
 export function comptabilite() {
   return chapitre("comptabilite", {
     chapeau: "Un contrat signé, une prime encaissée, un accident : chaque événement laisse une trace dans les comptes. Ce chapitre suit un seul contrat, de la signature au 31 décembre, écriture par écriture.",
-    objectifs: ["situer les six normes comptables du secteur ;", "enregistrer une prime, une commission et un sinistre ;", "passer les écritures de fin d'année ;", "comprendre les charges par destination ;", "lire les comptes d'une compagnie takaful ;", "vérifier qu'un petit bilan est équilibré."],
+    objectifs: ["situer les six normes comptables du secteur ;", "enregistrer une prime, une commission et un sinistre ;", "passer les écritures de fin d'année ;", "calculer la provision sur les arriérés de primes ;", "comprendre les charges par destination ;", "lire les comptes d'une compagnie takaful ;", "vérifier qu'un petit bilan est équilibré."],
     ouverture: {
       titre: "La caisse est pleine, et l'on perd de l'argent",
       blocs: [
@@ -55,6 +59,58 @@ export function comptabilite() {
         h3("La preuve par le bilan"),
         tableau("Un bilan pour un seul contrat", ["Actif", "DT", "Passif", "DT"], [["Banque", n1(R.banque), "Primes non acquises", n1(R.ppna)], ["Frais d'acquisition reportés", n1(R.far), "Sinistres à payer", n1(R.sap)], ["", "", "Résultat", `− ${n1(-R.brut)}`], ["Total", n1(R.banque + R.far), "Total", n1(R.ppna + R.sap + R.brut)]], { droite: [1, 3], total: true, largeurs: [34, 16, 34, 16], note: "Exemple fictif, en dinars. Les deux totaux sont égaux : aucune écriture n'a été oubliée." }),
         atelier("ecritures", "Tenez les comptes d'un contrat", "Changez la date de signature ou le coût du sinistre : le résultat et la banque se séparent."),
+      ),
+      section("arrieres", "Les arriérés : les primes que personne n'a payées",
+        p("Fin décembre, Dorra imprime une autre liste. Des contrats signés, des garanties données, et aucun argent reçu. Ce sont les [[arrieres]] : des primes **émises**, dont la date est passée, et qui restent impayées. En comptabilité, on les appelle des **créances** : de l'argent que l'on nous doit."),
+        p("Une créance est inscrite à l'actif du bilan, comme une richesse. Mais que vaut une prime impayée depuis trois ans ? Presque rien. La prudence oblige donc à compter la perte probable **avant** qu'elle soit certaine. C'est la [[provision-creances]]."),
+        erreur("Confondre deux provisions", "« Une provision, c'est pour payer les sinistres. »",
+          ["Un seul mot, une seule idée", "La provision pour sinistres mesure ce que la compagnie **doit** aux assurés."],
+          ["Regarder qui doit à qui", "La provision sur créances mesure ce que l'on **ne lui paiera peut-être pas**."]),
+        h3("Première question : qui doit l'argent ?"),
+        tableau("Deux débiteurs, deux traitements", ["", "L'assuré", "L'intermédiaire"], [
+          ["**De quoi s'agit-il ?**", "[[creances-assures|Le client]] n'a payé ni la compagnie, ni l'agent", "L'agent ou le courtier garde ou doit la somme"],
+          ["**Exemple**", "Une entreprise paie en retard", "L'agent a encaissé et n'a pas versé"],
+          ["**Attention**", "", "Un délai accordé sans l'accord de la compagnie, ou une quittance impayée non rendue à temps, devient aussi **sa** dette"],
+        ], { largeurs: [22, 34, 44], note: "Décision du CGA n° 1 de 2021, article 3." }),
+        h3("Deuxième question : depuis quand ?"),
+        p("On note N l'année des comptes. Pour les comptes de 2026, N − 1 est 2025 et N − 2 est 2024."),
+        loi("Les taux du CGA", "Décision du CGA n° 1 du 1er décembre 2021, article 4", "decision-2021-1", undefined, [
+          "Assuré, prime de l'année **N − 1** : **20 %**.",
+          "Assuré, prime de l'année **N − 2 ou plus ancienne** : **100 %**.",
+          "Prime en **contentieux**, c'est-à-dire devant la justice : **100 %**, ainsi que les autres primes du même contrat.",
+          "**Agent, courtier ou autre intermédiaire** : **100 %**, quelle que soit l'année.",
+          "Somme due par le signataire d'une **convention-cadre**, une banque par exemple, et non versée à la date prévue : **100 %**.",
+        ]),
+        p("**Depuis quand ?** Cette règle vaut pour les comptes des exercices ouverts à partir du **1er janvier 2022**. Elle a remplacé une décision de mars 2017."),
+        p("Et la prime de l'année N ? La décision ne fixe aucun taux pour elle : elle est récente, on espère l'encaisser."),
+        colonnes("Une prime impayée de 1 000 DT perd vite sa valeur", { alt: "Provision sur une prime impayée de 1 000 dinars : 0 la première année, 200 la deuxième, 1 000 la troisième.", unite: "DT", dec: 0, axe: "Année des comptes", items: [{ nom: "N", v: 0, c: "cie" }, { nom: "N − 1", v: 200, c: "taxe" }, { nom: "N − 2", v: 1000, c: "cout" }] }, { note: "Provision à inscrire selon l'année d'émission de la prime, assuré sans contentieux." }),
+        h3("Troisième question : sur quelle somme ?"),
+        p("Le taux ne s'applique pas toujours à la liste brute. L'article 5 permet de retirer :"),
+        liste("les **commissions** dues à l'intermédiaire, si elles sont inscrites au passif et payables seulement quand la prime est encaissée ;", "l'argent reçu **entre le 1er janvier et le 28 février** suivants, mais uniquement pour les créances provisionnées à 100 % ;", "ce que la compagnie doit au **même** client ou au même intermédiaire ;", "les créances **exceptionnelles**, très grosses et suivies une par une : elles ont leur propre note, approuvée par le conseil d'administration et les commissaires aux comptes."),
+        calcul("La liste de Dorra au 31 décembre 2026", "Assurés et agents, en dinars.", [
+          ["Assurés, primes de 2026", `${nb(A.annee)} × 0 %`, dt(0)],
+          ["Assurés, primes de 2025", `${nb(A.precedente)} × 20 %`, dt(PA.lignes.precedente)],
+          ["Assurés, 2024 et avant", "(45 000 − 5 000 reçus en janvier) × 100 %", dt(PA.lignes.ancienne)],
+          ["Contentieux", `${nb(A.contentieux)} × 100 %`, dt(PA.lignes.contentieux)],
+          ["Un agent", "(18 000 − 3 000 que la compagnie lui doit) × 100 %", dt(PA.lignes.intermediaires)],
+          ["Provision totale", "", dt(PA.total), true],
+        ], `Sur ${dt(PA.base)} de créances retenues, ${dt(PA.total)} sont comptés comme perdus par prudence.`),
+        erreur("Dater chaque prime séparément", "« Ce client doit 400 DT de 2024 et 500 DT de 2026. Je compte 100 % puis 0 %. »",
+          ["400 + 0 = 400 DT", "On regarde chaque quittance, comme si le client changeait chaque année."],
+          ["400 + 500 = 900 DT", "Pour un même contrat, l'ancienneté part de la **première prime impayée**. Ici 2024 : tout passe à 100 %."]),
+        h3("Quel effet sur le résultat ?"),
+        p("La provision se recalcule chaque année. Seule la **différence** touche le résultat. Si elle était de 90 000 DT l'an dernier et de 109 000 DT cette année, la charge est de 19 000 DT, pas de 109 000."),
+        tableau("Écriture du 31 décembre 2026", ["Compte", "Débit", "Crédit"], [["Dotation aux provisions sur créances, une charge", nb(PA.total - 90_000), ""], ["Provision pour dépréciation des créances, à l'actif en moins", "", nb(PA.total - 90_000)]], { droite: [1, 2], largeurs: [60, 20, 20], note: "Exemple fictif, en dinars. Intitulés simplifiés. Si le client paie enfin, on fait l'écriture inverse : c'est une reprise, donc un produit." }),
+        atelier("creances", "Calculez la provision sur créances", "Déplacez une somme d'une année à l'autre et regardez la provision grimper."),
+        h3("Éviter l'arriéré plutôt que le provisionner"),
+        etapes("La vie d'une prime impayée", { etapes: [
+          { t: "Avant l'échéance", x: "Rappeler le client. Le plus souvent, il a oublié.", c: "prix" },
+          { t: "Le jour même", x: "Encaisser au comptant. Pas de délai sans l'accord de la compagnie.", c: "prix" },
+          { t: "Impayé", x: "L'agent rend la quittance dans le délai du traité.", c: "taxe" },
+          { t: "Mise en demeure", x: "Garantie suspendue après 20 jours, résiliation possible 10 jours plus tard.", c: "cout" },
+          { t: "Contentieux", x: "Action en justice, et provision à 100 %.", c: "cout" },
+        ] }, { source: `Délais : code des assurances, article 11, et traité de nomination type (chapitre ${numero("distribution")}).` }),
+        p("Une compagnie peut aussi choisir la méthode simplifiée de la norme internationale IFRS 9. Si le résultat est plus faible que celui de la règle ci-dessus, elle doit obtenir l'accord préalable du CGA."),
       ),
       section("cession", "La part du réassureur",
         p(`La compagnie avait cédé 40 % de ce contrat, avec une commission de 30 % (chapitre ${numero("reassurance")}). La norme NC 26 demande trois colonnes : les opérations **brutes**, les **cessions**, les opérations **nettes**. On voit ainsi ce que la compagnie a fait, puis ce qui lui reste.`),
@@ -104,6 +160,7 @@ export function comptabilite() {
       "La prime est un revenu dès la prise d'effet, encaissée ou non, et sans la taxe.",
       "La prime non acquise et les sinistres à payer s'inscrivent au 31 décembre.",
       "Banque et résultat ne racontent pas la même histoire.",
+      "Arriérés des assurés : 20 % pour l'année N − 1, 100 % avant. Intermédiaires et contentieux : 100 %.",
       "Brut, cessions, net : trois colonnes, trois informations.",
       "Les frais se classent par destination, selon une clé contrôlable.",
       "Si l'actif et le passif diffèrent, une écriture manque.",
@@ -114,6 +171,8 @@ export function comptabilite() {
       exo("Le résultat d'un contrat", "Prime : 1 200 DT, dont 300 non acquis. Sinistre payé : 200 DT ; reste à payer : 250 DT. Commission de l'exercice : 135 DT. Quel est le résultat ?", [["Résultat", 315, "DT"]], "Prime acquise : 1 200 − 300 = 900.", `900 − 200 − 250 − 135 = **${dt(315)}**.`),
       exo("La commission reportée", "Une commission de 292 DT a été payée pour un contrat d'un an. Il reste 150 jours au 31 décembre. Quelle part reporter ?", [["Commission reportée", 120, "DT"]], `292 × 150 ÷ 365 = **${dt(120)}**.`),
       exo("Trouver le chiffre manquant", "Actif : banque 5 200 DT, frais reportés 300 DT. Passif : primes non acquises 3 100 DT, sinistres à payer 1 900 DT. Quel est le résultat ?", [["Résultat", 500, "DT"]], `5 200 + 300 = 5 500. 5 500 − 3 100 − 1 900 = **${dt(500)}**.`),
+      exo("Les arriérés", "Comptes de 2026. Des assurés doivent 80 000 DT de primes de 2026, 60 000 DT de 2025 et 25 000 DT de 2023. Un courtier doit 10 000 DT de 2026. Il n'y a ni contentieux ni déduction. Quelle provision faut-il inscrire ?", [["Provision", 47_000, "DT"]], "2026 : 0. 2025 : 60 000 × 20 % = 12 000. 2023 : 25 000 × 100 % = 25 000.", `Le courtier : 100 %, même pour 2026, soit 10 000. Total : 12 000 + 25 000 + 10 000 = **${dt(47_000)}**.`),
+      exo("Un paiement en février", "Une prime de 2024 de 8 000 DT est impayée au 31 décembre 2026. Le client verse 3 000 DT le 10 février 2027. Quelle provision faut-il inscrire dans les comptes de 2026 ?", [["Provision", 5_000, "DT"]], "La prime est de l'année N − 2 : taux de 100 %. Le versement a eu lieu avant le 28 février, on peut donc le déduire.", `(8 000 − 3 000) × 100 % = **${dt(5_000)}**.`),
       exo("Une clé de répartition", "Le loyer coûte 180 000 DT. La production occupe 45 % de la surface, les sinistres 35 %, le reste sert à l'administration. Combien revient à l'administration ?", [["Administration", 36_000, "DT"]], `100 % − 45 % − 35 % = 20 %. 180 000 × 20 % = **${dt(36_000)}**.`),
       exo("Deux résultats", "Un fonds takaful reçoit 6 000 000 DT de cotisations. Wakala : 25 %. Sinistres : 3 500 000 DT. Provisions : 400 000 DT. Placements : 300 000 DT, moudharaba de 20 %. L'entreprise dépense 1 300 000 DT. Quel est le surplus du fonds ? Et le résultat de l'entreprise, avant impôt ?", [["Surplus du fonds", 840_000, "DT"], ["Résultat de l'entreprise", 260_000, "DT"]], "Wakala : 1 500 000. Moudharaba : 300 000 × 20 % = 60 000.", `Fonds : 6 000 000 + 300 000 − 3 500 000 − 400 000 − 1 500 000 − 60 000 = **${dt(840_000)}**.`, `Entreprise : 1 500 000 + 60 000 − 1 300 000 = **${dt(260_000)}**.`),
     ],
@@ -121,11 +180,12 @@ export function comptabilite() {
       source("Normes comptables de l'assurance", "NC 26 à NC 31, arrêté du 26 juin 2000", "reglementation/norme-26"),
       source("Plan de comptes et contrôle interne", "norme NC 27, annexe 1", "reglementation/norme-27"),
       source("Revenus et charges", "normes NC 28 et NC 30", "reglementation/norme-28"),
+      source("Provisions sur créances", "décision du CGA n° 1 du 1er décembre 2021, articles 2 à 8, applicable aux exercices ouverts à partir du 1er janvier 2022 ; elle remplace la décision n° 24 de 2017", "reglementation/decision-2021-1"),
       source("Normes comptables du takaful", "NCT 43 et NCT 44, arrêté du 27 mars 2018, d'après les états financiers qui les appliquent"),
       source("Comptes séparés du takaful", "règlement du CGA n° 1 de 2022", "reglementation/reglement-2022-1"),
       source("Zitouna Takaful", "états financiers 2025, publiés par le CMF", "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/zitouna_takaful_efd311225.pdf"),
       source("At-Takafulia", "états financiers 2025, publiés par le CMF", "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attakafulia_efd311225.pdf"),
-      CODE("articles 60 et 61"),
+      CODE("articles 11, 43, 60 et 61"),
     ],
   });
 }

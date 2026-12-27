@@ -3387,6 +3387,29 @@ test("cours : onglet, plan des 25 chapitres, PDF, navigation, avis en arabe et e
   expect(errors).toEqual([]);
 });
 
+test("cours : recherche par mots-clés, du champ à la bonne section", async ({ page }) => {
+  await page.goto("fr/apprendre/#cours");
+  const r = page.getByTestId("cours-recherche"), champ = r.getByRole("textbox"), liens = r.getByTestId("cours-resultats").getByRole("listitem");
+  await champ.fill("arrieres");
+  await expect(liens.first()).toContainText("Les arriérés");
+  await expect(liens.first().locator("mark").first()).toBeVisible();
+  await expect(liens.first().getByRole("link", { name: /PDF, page \d+/ })).toHaveAttribute("href", /cours-assurance-tunisie\.pdf#page=\d+$/);
+  await axe(page);
+  await champ.fill("zzzzqq");
+  await expect(r.getByTestId("cours-total")).toContainText("Aucun résultat");
+  await r.getByRole("button", { name: "Effacer la recherche" }).click();
+  await r.getByRole("button", { name: "TUA" }).click();
+  await liens.getByRole("link", { name: /prime TTC/ }).first().click();
+  await expect(page).toHaveURL(/\/cours\/prime\/#ttc$/);
+  await expect(page.locator("#ttc")).toBeInViewport();
+  // le champ existe aussi dans le chapitre, et la recherche est retrouvée au retour
+  await page.getByTestId("cours-recherche").getByRole("textbox").fill("franchise");
+  await expect(page.getByTestId("cours-resultats").getByRole("listitem").first()).toContainText("franchise");
+  await page.goto("ar/apprendre/#cours");
+  await expect(page.getByTestId("cours-recherche").getByRole("textbox")).toHaveValue("franchise");
+  await axe(page);
+});
+
 test("cours : exercice corrigé et gardé, simulateur qui réagit", async ({ page }) => {
   await page.goto("fr/apprendre/cours/utilite/");
   const ex = page.getByTestId("exercice-1");

@@ -29,7 +29,7 @@ export function pageUrl(url: string, page: number): string {
   return /\.pdf($|\?)/i.test(url) ? `${url}#page=${page}` : url;
 }
 
-function Highlight({ text, words }: { text: string; words: string[] }) {
+export function Highlight({ text, words }: { text: string; words: string[] }) {
   if (!words.length) return <>{text}</>;
   const parts: React.ReactNode[] = [];
   // index des caractères : la décomposition NFKD peut allonger le texte, on travaille donc caractère par caractère
