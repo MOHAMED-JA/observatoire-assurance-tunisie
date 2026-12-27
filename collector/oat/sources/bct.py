@@ -92,9 +92,11 @@ def parse_indicateurs(html: str) -> tuple[date, list[ParsedRate]]:
 _FX_HEADING = re.compile(r"Marché des Changes interbancaire\s*\(Opérations en Compte", re.I)
 
 
-def parse_cours(html: str, wanted: tuple[str, ...] = ("EUR", "USD")) -> list[ParsedRate]:
+def parse_cours(html: str, wanted: tuple[str, ...] = ("EUR", "USD"),
+                optional: tuple[str, ...] = ("MAD", "DZD")) -> list[ParsedRate]:
     """Tableau « Cours moyens des devises cotées … marché des changes interbancaire (opérations en compte
-    et au comptant) ». Les cours sont ramenés à 1 unité de devise (la colonne Unité vaut 1, 10, 100…)."""
+    et au comptant) ». Les cours sont ramenés à 1 unité de devise (la colonne Unité vaut 1, 10, 100…).
+    Une devise `optional` absente un jour donné n'empêche pas la lecture des autres."""
     soup = _soup(html)
     for table in soup.find_all("table"):
         rows = table.find_all("tr")
@@ -110,14 +112,14 @@ def parse_cours(html: str, wanted: tuple[str, ...] = ("EUR", "USD")) -> list[Par
         out: list[ParsedRate] = []
         for tr in rows[1:]:
             cells = _cells(tr)
-            if len(cells) != 4 or cells[1] not in wanted:
+            if len(cells) != 4 or cells[1] not in (*wanted, *optional):
                 continue
             unit = parse_fr_number(cells[2])
             value = parse_fr_number(cells[3])
             if unit is None or value is None or unit == 0:
                 raise StructureChanged("bct_cours", f"ligne {cells[1]} illisible : {cells}")
             out.append(ParsedRate(f"FX_{cells[1]}", day, value / unit))
-        if {r.code for r in out} != {f"FX_{w}" for w in wanted}:
+        if not {f"FX_{w}" for w in wanted} <= {r.code for r in out}:
             raise StructureChanged("bct_cours", f"devises attendues absentes : {wanted}")
         return out
     raise StructureChanged("bct_cours", "tableau du marché interbancaire introuvable")

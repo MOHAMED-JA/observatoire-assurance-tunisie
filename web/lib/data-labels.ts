@@ -88,6 +88,8 @@ export const TAUX_EN: Record<string, string> = {
   TMM: "Average monthly money market rate (TMM)",
   FX_EUR: "Average interbank rate EUR/TND",
   FX_USD: "Average interbank rate USD/TND",
+  FX_MAD: "Average interbank rate MAD/TND",
+  FX_DZD: "Average interbank rate DZD/TND",
   IPC_GLISSEMENT: "Inflation (year-on-year consumer prices)",
   IPC_MENSUEL: "Monthly inflation (one-month change in consumer prices)",
 };
@@ -154,6 +156,8 @@ export const DEFINITION_EN: Record<string, string> = {
   TMM: "Monthly average of money market rates; benchmark for variable-rate loans.",
   FX_EUR: "Number of dinars for 1 euro, average rate on the interbank market (BCT).",
   FX_USD: "Number of dinars for 1 US dollar, average rate on the interbank market (BCT).",
+  FX_MAD: "Number of dinars for 1 Moroccan dirham, average rate on the interbank market (BCT).",
+  FX_DZD: "Number of Tunisian dinars for 1 Algerian dinar, average rate on the interbank market (BCT).",
   IPC_GLISSEMENT: "Change in the consumer price index over 12 months (INS, base 2015).",
   IPC_MENSUEL: "Change in the consumer price index compared with the previous month (INS).",
 };

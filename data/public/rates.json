@@ -1099,6 +1099,52 @@
    }
   ]
  },
+ "FX_MAD": {
+  "code": "FX_MAD",
+  "libelle_fr": "Cours moyen interbancaire MAD/TND",
+  "libelle_ar": "سعر صرف الدرهم المغربي بالدينار",
+  "unite": "TND",
+  "frequence": "quotidienne",
+  "definition": "Nombre de dinars pour 1 dirham marocain, cours moyen du marché interbancaire (BCT).",
+  "derniere": {
+   "date": "2026-12-24",
+   "valeur": "0.29986",
+   "source_id": "bct_cours",
+   "url_document": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
+   "date_publication": "2026-12-24",
+   "date_collecte": "2026-12-27T14:38:00Z"
+  },
+  "serie": [
+   {
+    "date": "2026-12-24",
+    "valeur": "0.29986",
+    "source_id": "bct_cours"
+   }
+  ]
+ },
+ "FX_DZD": {
+  "code": "FX_DZD",
+  "libelle_fr": "Cours moyen interbancaire DZD/TND",
+  "libelle_ar": "سعر صرف الدينار الجزائري بالدينار التونسي",
+  "unite": "TND",
+  "frequence": "quotidienne",
+  "definition": "Nombre de dinars tunisiens pour 1 dinar algérien, cours moyen du marché interbancaire (BCT).",
+  "derniere": {
+   "date": "2026-12-24",
+   "valeur": "0.02205",
+   "source_id": "bct_cours",
+   "url_document": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
+   "date_publication": "2026-12-24",
+   "date_collecte": "2026-12-27T14:38:00Z"
+  },
+  "serie": [
+   {
+    "date": "2026-12-24",
+    "valeur": "0.02205",
+    "source_id": "bct_cours"
+   }
+  ]
+ },
  "IPC_GLISSEMENT": {
   "code": "IPC_GLISSEMENT",
   "libelle_fr": "Inflation (glissement annuel de l'IPC)",

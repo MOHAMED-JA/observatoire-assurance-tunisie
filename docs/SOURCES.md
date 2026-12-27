@@ -50,6 +50,11 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 - **Format** : HTML, tableau « Monnaie / Sigle / Unité / Valeur », intitulé « Journée du 03/12/2026 ».
 - **Exemple relevé** : EUR (unité 1) = 3,302 TND · USD (unité 1) = 3,053 TND · JPY (unité 1000) = 18,983.
 - **Attention** : la colonne *Unité* varie (1, 10, 100, 1000). Il faut normaliser en TND pour 1 unité.
+- **Devises conservées** : EUR et USD (obligatoires), MAD et DZD depuis le 27/12/2026 (facultatives : leur absence un jour
+  donné ne bloque pas les autres). Codes `FX_EUR`, `FX_USD`, `FX_MAD`, `FX_DZD`, en TND pour 1 unité.
+- **Conversion du PIB** (page Tunisie, Maroc et Algérie) : montant local × cours de sa monnaie en TND ÷ cours du dollar ou de
+  l'euro en TND, aux derniers cours publiés, tous de la même journée. Valeur indicative : les organismes internationaux
+  convertissent au cours moyen de l'année.
 - Cours à terme 3 et 6 mois USD/EUR disponibles sur la même page.
 - **Flux RSS** : `flux_rss.jsp` → redirection 302 vers `http://www.bct.gov.tn/bct/siteprod/rss.xml` (HTTP simple) : utile pour la veille.
 
@@ -1473,7 +1478,7 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
 - **Stockage** : `data/reference/pib_hcp.json`, relu à chaque export. **Mise à jour** : `python -m oat.cli pib` (une note
   par an, en décembre ; ajouter l'adresse à `EDITIONS` dans `collector/oat/pib_hcp.py`).
 - **Usage** : `maroc.json` → `pib`. La page Tunisie, Maroc et Algérie affiche le PIB et les primes sous le taux de
-  pénétration, chacun dans la monnaie de son pays, sans conversion.
+  pénétration, chacun dans la monnaie de son pays, et le PIB aussi en dollars et en euros (cours BCT, voir S2).
 
 ## PIB nominal de l'Algérie (ONS, comptes économiques)
 

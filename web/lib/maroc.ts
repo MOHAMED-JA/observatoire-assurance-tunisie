@@ -1,6 +1,6 @@
 // Comparaison Tunisie-Maroc : grandeurs sans unité monétaire seulement (taux, parts, indices, concentration).
 // Les montants restent en dinars et en dirhams : aucune conversion à un taux de change choisi ici.
-import type { Agents, Analysis, Market, Sector } from "./types";
+import type { Agents, Analysis, Market, Rate, Sector } from "./types";
 
 export interface MarocSerie { unite: string; valeurs: Record<string, number>; non_controles: number[] }
 export interface MarocConcentration {
@@ -320,6 +320,19 @@ export function pibKpi(sector: Sector | undefined, m: Maroc, y: number): Record<
     ma: ma ? { annee: y, pibMds: ma.valeur_mdh / 1000, primesMds: primesMa === undefined ? null : primesMa / 1000, provisoire: ma.statut !== "definitif", url: ma.url, page: ma.page } : null,
     dz: dz ? { annee: dz.annee, pibMds: dz.pib_md! / 1000, primesMds: dz.total / 1e9, provisoire: false, url: dz.pib_source!.url, page: dz.pib_source!.page } : null,
   };
+}
+
+/** Derniers cours moyens interbancaires de la BCT, en dinars tunisiens pour 1 unité de devise, et conversion d'un
+ *  montant de chaque pays en dollars et en euros en passant par le dinar tunisien. null si un des quatre cours manque. */
+export interface PibFx { usd: number; eur: number; mad: number; dzd: number; date: string; url: string; vers: (k: "tn" | "ma" | "dz", v: number, devise: "usd" | "eur") => number }
+export function pibFx(rates: Record<string, Pick<Rate, "derniere"> | undefined>): PibFx | null {
+  const last = ["FX_USD", "FX_EUR", "FX_MAD", "FX_DZD"].map((c) => rates[c]?.derniere);
+  const [usd, eur, mad, dzd] = last.map((l) => Number(l?.valeur));
+  // quatre cours de la même journée, sinon la conversion mélangerait deux dates
+  if (![usd, eur, mad, dzd].every((v) => v !== undefined && v > 0) || new Set(last.map((l) => l!.date)).size !== 1) return null;
+  const tnd = { tn: 1, ma: mad!, dz: dzd! };
+  return { usd: usd!, eur: eur!, mad: mad!, dzd: dzd!, date: last[0]!.date, url: last[0]!.url_document ?? "",
+    vers: (k, v, devise) => (v * tnd[k]) / (devise === "usd" ? usd! : eur!) };
 }
 
 export function compareAlgerie(sector: Sector | undefined, m: Maroc) {

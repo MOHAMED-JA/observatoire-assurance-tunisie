@@ -2144,6 +2144,7 @@ test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, source
   // PIB et primes affichés sous le taux, chacun dans sa monnaie, avec les trois sources officielles
   for (const id of ["maroc-kpi-pib", "maroc-kpi-primes"]) await expect(page.getByTestId(id).locator("li")).toHaveCount(3);
   await expect(page.getByTestId("maroc-kpi-pib")).toContainText("DT");
+  for (const dv of ["usd", "eur"]) await expect(page.getByTestId("maroc-kpi-pib").locator(`[data-devise=${dv}]`)).toHaveCount(3);
   await expect(page.getByTestId("maroc-kpi-pib-notes").getByRole("link", { includeHidden: true })).toHaveCount(3);
   const [cy, conc] = Object.entries(maroc.concentration).at(-1)!;
   await expect(page.getByTestId("maroc-concentration")).toContainText(cy);

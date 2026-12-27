@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cagr, compareAlgerie, compareFinance, compareMaroc, compareSinistres, dzKpi, dzMotif, dzSocietes, dzStructure, indexPair, maStructure, pibKpi, type Maroc } from "@/lib/maroc";
+import { cagr, compareAlgerie, compareFinance, compareMaroc, compareSinistres, dzKpi, dzMotif, dzSocietes, dzStructure, indexPair, maStructure, pibFx, pibKpi, type Maroc } from "@/lib/maroc";
 import type { Market } from "@/lib/types";
 import { load } from "./load";
 
@@ -237,6 +237,17 @@ describe("PIB et primes derrière le taux de pénétration", () => {
     expect((k.ma!.primesMds! / k.ma!.pibMds) * 100).toBeCloseTo(3.7, 1);
     expect(k.dz!.annee).toBe(2024);
     expect((k.dz!.primesMds! / k.dz!.pibMds) * 100).toBeCloseTo(0.51, 2);
+  });
+  it("conversion en dollars et en euros par le dinar tunisien, aux derniers cours BCT d'une même journée", () => {
+    const l = (valeur: string, date = "2026-12-24") => ({ derniere: { date, valeur, source_id: "bct_cours", url_document: "https://www.bct.gov.tn/x", date_publication: date, date_collecte: date } });
+    const r = { FX_USD: l("3.1400"), FX_EUR: l("3.3263"), FX_MAD: l("0.29986"), FX_DZD: l("0.02205") };
+    const fx = pibFx(r)!;
+    expect(fx.vers("tn", 171.6421, "usd")).toBeCloseTo(54.66, 2);
+    expect(fx.vers("tn", 171.6421, "eur")).toBeCloseTo(51.6, 2);
+    expect(fx.vers("ma", 1720.201, "usd")).toBeCloseTo(164.27, 2);
+    expect(fx.vers("dz", 36103.525, "usd")).toBeCloseTo(253.53, 2);
+    expect(pibFx({ ...r, FX_DZD: undefined })).toBeNull();
+    expect(pibFx({ ...r, FX_MAD: l("0.3", "2026-12-23") })).toBeNull();
   });
   it("rien d'inventé quand le PIB de l'exercice manque", () => {
     expect(pibKpi(undefined, { series: {} } as unknown as Maroc, 2025)).toEqual({ tn: null, ma: null, dz: null });

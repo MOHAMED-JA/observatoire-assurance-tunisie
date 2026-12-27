@@ -32,6 +32,18 @@ def test_cours_unit_normalisation() -> None:
     assert rates["FX_JPY"].valeur < 1  # cours publié pour 1000 yens, ramené à 1 yen
 
 
+def test_cours_dirham_et_dinar_algerien() -> None:
+    html = read_latin1("bct/cours_2026-12-06.html")
+    rates = {r.code: r.valeur for r in bct.parse_cours(html)}
+    assert set(rates) == {"FX_EUR", "FX_USD", "FX_MAD", "FX_DZD"}
+    # publiés pour 10 unités, ramenés à 1 : ordres de grandeur du dirham et du dinar algérien
+    assert Decimal("0.2") < rates["FX_MAD"] < Decimal("0.4")
+    assert Decimal("0.01") < rates["FX_DZD"] < Decimal("0.04")
+    # leur absence ne bloque pas l'euro et le dollar
+    sans = {r.code for r in bct.parse_cours(html.replace("MAD", "XXX").replace("DZD", "YYY"))}
+    assert sans == {"FX_EUR", "FX_USD"}
+
+
 def test_tmm_series() -> None:
     rates = bct.parse_monthly_table(read_latin1("bct/tmm_2026-12-06.html"), "TMM", "Taux moyen du marché monétaire")
     by = {r.date: r.valeur for r in rates}

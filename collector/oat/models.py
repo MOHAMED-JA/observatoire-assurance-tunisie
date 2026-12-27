@@ -82,6 +82,18 @@ RATE_SPECS: dict[str, RateSpec] = {
             definition="Nombre de dinars pour 1 dollar US, cours moyen du marché interbancaire (BCT).",
         ),
         RateSpec(
+            code="FX_MAD", libelle_fr="Cours moyen interbancaire MAD/TND",
+            libelle_ar="سعر صرف الدرهم المغربي بالدينار", unite="TND", frequence="quotidienne",
+            borne_min=Decimal("0.1"), borne_max=Decimal("1"), variation_max=Decimal("0.03"),
+            definition="Nombre de dinars pour 1 dirham marocain, cours moyen du marché interbancaire (BCT).",
+        ),
+        RateSpec(
+            code="FX_DZD", libelle_fr="Cours moyen interbancaire DZD/TND",
+            libelle_ar="سعر صرف الدينار الجزائري بالدينار التونسي", unite="TND", frequence="quotidienne",
+            borne_min=Decimal("0.005"), borne_max=Decimal("0.1"), variation_max=Decimal("0.003"),
+            definition="Nombre de dinars tunisiens pour 1 dinar algérien, cours moyen du marché interbancaire (BCT).",
+        ),
+        RateSpec(
             code="IPC_GLISSEMENT", libelle_fr="Inflation (glissement annuel de l'IPC)",
             libelle_ar="نسبة التضخم (الانزلاق السنوي)", unite="%", frequence="mensuelle",
             borne_min=Decimal("-10"), borne_max=Decimal("50"), variation_max=Decimal("3"),

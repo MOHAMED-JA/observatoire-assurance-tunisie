@@ -120,11 +120,16 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-27T11:43:05Z",
-  "dernier_succes": "2026-12-27T11:43:05Z",
+  "derniere_verification": "2026-12-27T14:38:00Z",
+  "dernier_succes": "2026-12-27T14:38:00Z",
   "derniere_publication": "2026-12-24",
   "message": null,
   "historique": [
+   [
+    "2026-12-27T14:37:58Z",
+    "succes",
+    2
+   ],
    [
     "2026-12-27T11:42:55Z",
     "rien_de_neuf",
@@ -219,11 +224,6 @@
     "2026-12-19T10:38:26Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-18T21:18:05Z",
-    "succes",
-    2
    ]
   ]
  },
