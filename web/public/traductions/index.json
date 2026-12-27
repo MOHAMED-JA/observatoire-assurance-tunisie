@@ -271,6 +271,14 @@
   "segments_non_traduits": 0,
   "segments": 19
  },
+ "textes/decret-1954-02-18.ar.json": {
+  "fichier": "traductions/decret-1954-02-18.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-27T22:09:06Z",
+  "segments_non_traduits": 14,
+  "segments": 385
+ },
  "textes/decret-2007-1487-art1.fr.json": {
   "fichier": "traductions/decret-2007-1487-art1.fr-ar.json",
   "langue": "ar",
@@ -311,6 +319,14 @@
   "segments_non_traduits": 0,
   "segments": 27
  },
+ "textes/decret-loi-2022-79.fr.json": {
+  "fichier": "traductions/decret-loi-2022-79.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-27T22:13:54Z",
+  "segments_non_traduits": 89,
+  "segments": 485
+ },
  "textes/decret-sur-les-societes-mutualistes-jort-18-fevrie-9abc33.fr.json": {
   "fichier": "traductions/decret-sur-les-societes-mutualistes-jort-18-fevrie-9abc33.fr-ar.json",
   "langue": "ar",
@@ -335,6 +351,22 @@
   "segments_non_traduits": 3,
   "segments": 112
  },
+ "textes/guide-dorientation-destine-aux-parties-concernees--5072de.ar.json": {
+  "fichier": "traductions/guide-dorientation-destine-aux-parties-concernees--5072de.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-27T22:02:54Z",
+  "segments_non_traduits": 29,
+  "segments": 270
+ },
+ "textes/guide-dorientation-relatif-a-la-mise-en-uvre-des-s-e342b0.ar.json": {
+  "fichier": "traductions/guide-dorientation-relatif-a-la-mise-en-uvre-des-s-e342b0.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-27T22:07:11Z",
+  "segments_non_traduits": 27,
+  "segments": 295
+ },
  "textes/les-tarifs-cadres-des-frais-de-soin-des-victimes-d-57256d.fr.json": {
   "fichier": "traductions/les-tarifs-cadres-des-frais-de-soin-des-victimes-d-57256d.fr-ar.json",
   "langue": "ar",
@@ -350,6 +382,14 @@
   "genere_le": "2026-12-11T22:12:24Z",
   "segments_non_traduits": 14,
   "segments": 355
+ },
+ "textes/lignes-directrices-relatives-a-l-identification-a--da145d.fr.json": {
+  "fichier": "traductions/lignes-directrices-relatives-a-l-identification-a--da145d.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-27T21:57:00Z",
+  "segments_non_traduits": 29,
+  "segments": 446
  },
  "textes/lignes-directrices-relatives-a-la-methodologie-de--460327.fr.json": {
   "fichier": "traductions/lignes-directrices-relatives-a-la-methodologie-de--460327.fr-ar.json",
@@ -382,6 +422,22 @@
   "genere_le": "2026-12-27T12:14:28Z",
   "segments_non_traduits": 7,
   "segments": 319
+ },
+ "textes/loi-2020-46.fr.json": {
+  "fichier": "traductions/loi-2020-46.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-27T22:00:48Z",
+  "segments_non_traduits": 79,
+  "segments": 297
+ },
+ "textes/loi-2023-13.fr.json": {
+  "fichier": "traductions/loi-2023-13.fr-ar.json",
+  "langue": "ar",
+  "modele": "Helsinki-NLP/opus-mt-fr-ar",
+  "genere_le": "2026-12-27T22:19:20Z",
+  "segments_non_traduits": 101,
+  "segments": 469
  },
  "textes/medecins-ayant-le-certificat-daptitude-de-levaluat-2edd5d.fr.json": {
   "fichier": "traductions/medecins-ayant-le-certificat-daptitude-de-levaluat-2edd5d.fr-ar.json",
@@ -702,6 +758,14 @@
   "genere_le": "2026-12-11T14:45:52Z",
   "segments_non_traduits": 0,
   "segments": 15
+ },
+ "textes/reglement-2019-2.ar.json": {
+  "fichier": "traductions/reglement-2019-2.ar-fr.json",
+  "langue": "fr",
+  "modele": "Helsinki-NLP/opus-mt-ar-fr",
+  "genere_le": "2026-12-27T22:05:13Z",
+  "segments_non_traduits": 14,
+  "segments": 351
  },
  "textes/reglement-2025-3.ar.json": {
   "fichier": "traductions/reglement-2025-3.ar-fr.json",
