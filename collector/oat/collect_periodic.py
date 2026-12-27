@@ -938,7 +938,7 @@ class PeriodicCollector(Collector):
                 store.reg_seen(c.url, titre=c.titre, theme=c.theme, page_url=c.page_url, checked=True)
                 continue
             try:
-                ext = textes.extract_pdf(content, use_ocr=self.ocr_enabled)
+                ext = textes.extract_pdf(content, use_ocr=self.ocr_enabled, titre=c.titre)
             except Exception as exc:  # PDF corrompu ou non pris en charge : listé avec son lien
                 log.warning("lecture impossible de %s : %s", c.url, exc)
                 ext = textes.Extraction(langue=c.langue, lisible=False, motif="erreur")

@@ -16,6 +16,7 @@ from itertools import pairwise
 from typing import Any
 
 import pdfplumber
+from pdfminer.pdftypes import PDFStream, resolve1
 
 AR_CHAR = re.compile(r"[؀-ۿﭐ-﷿ﹰ-﻿]")
 LTR_CHAR = re.compile(r"[0-9A-Za-zÀ-ɏ]")
@@ -85,6 +86,7 @@ class Extraction:
     pages: int = 0
     lisible: bool = True
     motif: str | None = None
+    couche: bool = False  # texte posé par le scanner de l'émetteur sur l'image des pages (OCR non relu)
 
     @property
     def nb_articles(self) -> int:
@@ -122,6 +124,24 @@ def _bidi(tokens: list[str], digits: bool = True) -> str:
     return "".join(res)
 
 
+def _arabe_en_ligne_latine(tokens: list[str]) -> str:
+    """Un mot arabe cité dans une ligne française (« 8. Arrêt : التوقف ») y est lu de gauche à droite, donc à l'envers :
+    ses glyphes, et les mots d'une même expression, sont remis dans l'ordre."""
+    out: list[str] = []
+    i = 0
+    while i < len(tokens):
+        fin = i + 1
+        if AR_CHAR.search(tokens[i]):
+            for k in range(i + 1, len(tokens)):
+                if AR_CHAR.search(tokens[k]):
+                    fin = k + 1
+                elif not tokens[k].isspace():
+                    break
+        out += reversed(tokens[i:fin])
+        i = fin
+    return "".join(out)
+
+
 def _covered(space: dict[str, Any], glyphs: list[dict[str, Any]]) -> bool:
     """Espace posé sur une lettre (justification de certains PDF arabes) : ce n'est pas une séparation."""
     width = max(0.1, space["x1"] - space["x0"])
@@ -132,15 +152,43 @@ def _covered(space: dict[str, Any], glyphs: list[dict[str, Any]]) -> bool:
     return False
 
 
+def _est_signe(c: dict[str, Any]) -> bool:
+    """Voyelle ou chadda : signe posé sur une lettre, qui n'occupe pas de place à lui sur la ligne."""
+    return unicodedata.category(c["text"][0]) == "Mn"
+
+
+def _droite_a_gauche(chars: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Glyphes d'une ligne arabe dans l'ordre de lecture. Un alif glissé sous la lettre qui le précède (« را », « وا »)
+    ne garde le bon ordre que par son bord droit ; une chadda suit la lettre sur laquelle elle est posée."""
+    lettres = sorted((c for c in chars if not _est_signe(c)), key=lambda c: -c["x1"])
+    portees = [c for c in lettres if not c["text"].isspace() and c["text"] not in BIDI_MARKS]
+    signes: dict[int, list[dict[str, Any]]] = {}
+    seuls = []
+    for m in chars:
+        if not _est_signe(m):
+            continue
+        centre = (m["x0"] + m["x1"]) / 2
+        # certaines polices posent le signe juste au bord gauche de sa lettre
+        dessous = [c for c in portees if c["x0"] <= centre + m["size"] * 0.05 and centre <= c["x1"] + m["size"] * 0.3]
+        if dessous:
+            signes.setdefault(id(max(dessous, key=lambda c: c["x0"])), []).append(m)
+        else:
+            seuls.append(m)
+    ordre = [g for c in lettres for g in (c, *signes.get(id(c), ()))]
+    for m in seuls:  # aucune lettre dessous : le signe reste à sa place sur la ligne
+        ordre.insert(next((i for i, c in enumerate(ordre) if c["x1"] < m["x1"]), len(ordre)), m)
+    return ordre
+
+
 def _line_text(chars: list[dict[str, Any]], rtl: bool, explicit_spaces: bool = False,
                digits: bool = True) -> str:
     """Les glyphes sont pris un par un, dans l'ordre visuel : une ligature (لا، لأ) garde ainsi l'ordre logique
     de ses deux lettres, ce que l'extraction par mot inverse. Quand le PDF contient ses propres espaces, un
     écart entre deux glyphes n'en crée un que s'il est très large (texte justifié, lettres espacées)."""
-    ordered = sorted(chars, key=lambda c: -c["x0"] if rtl else c["x0"])
+    ordered = _droite_a_gauche(chars) if rtl else sorted(chars, key=lambda c: c["x0"])
     size = max((c["size"] for c in ordered), default=10.0)
     threshold = size * (1.0 if explicit_spaces else 0.25)
-    glyphs = [c for c in ordered if not c["text"].isspace() and c["text"] not in BIDI_MARKS]
+    glyphs = [c for c in ordered if not c["text"].isspace() and c["text"] not in BIDI_MARKS and not _est_signe(c)]
     if not explicit_spaces:
         gaps = sorted(max(0.0, (a["x0"] - b["x1"]) if rtl else (b["x0"] - a["x1"])) for a, b in pairwise(glyphs))
         wide = [g for g in gaps if g > threshold]
@@ -157,14 +205,17 @@ def _line_text(chars: list[dict[str, Any]], rtl: bool, explicit_spaces: bool = F
             if out and out[-1] != " " and not _covered(c, glyphs):
                 out.append(" ")
             continue
-        if prev is not None and out and out[-1] != " " and unicodedata.category(t[0]) != "Mn":
+        if _est_signe(c):  # l'écart avec la lettre suivante se mesure depuis la lettre, pas depuis son signe
+            out.append(t)
+            continue
+        if prev is not None and out and out[-1] != " ":
             gap = (prev["x0"] - c["x1"]) if rtl else (c["x0"] - prev["x1"])
             if gap > threshold:
                 out.append(" ")
         out.append(t)
         prev = c
     if not rtl:
-        return "".join(out)
+        return _arabe_en_ligne_latine(out)
     line = _bidi(out, digits)
     first = re.search(r"[()]", line)
     if first and first.group(0) == ")":  # parenthèses données dans leur forme visuelle
@@ -224,6 +275,8 @@ def _clean(s: str) -> str:
     s = unicodedata.normalize("NFKC", s).replace("ـ", "")  # tatouil (allongement décoratif)
     # marques de sens et caractères à usage privé (glyphes décoratifs de certaines polices arabes)
     s = "".join(ch for ch in s if ch not in BIDI_MARKS and unicodedata.category(ch) != "Co")
+    # la double voyelle finale est parfois dessinée avec un second alif : « أساساا » pour « أساسًا »
+    s = re.sub(r"(?<=[\u0621-\u064A])\u0627\u0627(?![\u0621-\u0652])", "\u0627\u064B", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -232,9 +285,51 @@ def _straight(c: dict[str, Any]) -> bool:
     return bool(abs(m[1]) < 0.05 * abs(m[0] or 1) and abs(m[2]) < 0.05 * abs(m[3] or 1))
 
 
+def _sur_sa_ligne(c: dict[str, Any]) -> dict[str, Any]:
+    """Hauteur du glyphe reprise de la ligne d'écriture, et non de la boîte annoncée par sa police : deux polices
+    différentes sur une même ligne (l'arabe en gras et son « 205 » en caractères latins) n'annoncent pas la même, et
+    certaines la donnent dans une autre unité (2 048 par cadratin au lieu de 1 000). Le nombre serait alors rangé sur
+    une ligne à part, puis pris pour un numéro de page."""
+    matrice = c.get("matrix")
+    if not matrice or "y1" not in c:
+        return c
+    return {**c, "top": c["top"] + (c["y1"] - matrice[5]) - 0.78 * c["size"]}
+
+
+# « Page 3138 — Journal Officiel de la République Tunisienne — 29 décembre 2015 — N° 104 »
+PIED_JORT = re.compile(r"الرائد الرسمي للجمهورية التونسية\s*[–—-]|Journal Officiel de la République Tunisienne\s*[–—-]",
+                       re.I)
+BANDEAU_JORT = re.compile(r"lois|d[ée]crets(?:-lois)?(?: et arr[êe]t[ée]s)?|القوانين|المراسيم|الأوامر(?: والقرارات)?",
+                          re.I)
+
+
+def _sans_habillage_jort(chars: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Retire ce que le Journal officiel imprime en travers des deux colonnes : le pied de page et, en tête d'une
+    partie, son nom en grands caractères (« lois », « décrets et arrêtés »). Lus avec les colonnes, ils seraient
+    coupés en deux et s'intercaleraient dans le texte (« lo Loi organique n° 2016-22 »), parfois juste avant un
+    « Article 61 » qui ne serait plus repéré."""
+    lignes = [ln for ln in _group_lines(chars) if any(not c["text"].isspace() for c in ln)]
+    if not lignes:
+        return chars
+    corps = sorted(c["size"] for c in chars)[len(chars) // 2]
+
+    def lue(ln: list[dict[str, Any]]) -> str:
+        txt = "".join(c["text"] for c in ln)
+        return _clean(_line_text(ln, len(AR_CHAR.findall(txt)) > len(LTR_CHAR.findall(txt)))) if len(txt) < 200 else ""
+
+    hors: set[int] = set()
+    lettres = [c["size"] for c in lignes[0] if not c["text"].isspace()]
+    if lettres and min(lettres) >= corps * 1.6 and BANDEAU_JORT.fullmatch(lue(lignes[0])):
+        hors |= {id(c) for c in lignes[0]}
+    pied = next((ln for ln in lignes[-2:] if PIED_JORT.search(lue(ln))), [])
+    hors |= {id(c) for c in pied}
+    return [c for c in chars if id(c) not in hors] if hors else chars
+
+
 def page_lines(page: Any, digits: bool = True) -> list[str]:
     # glyphes inclinés ou tournés : filigrane (« REPUBLIQUE TUNISIENNE » en diagonale), jamais le texte courant
-    chars = [c for c in page.chars if c.get("upright", True) and c["text"] and _straight(c)]
+    chars = [_sur_sa_ligne(c) for c in page.chars if c.get("upright", True) and c["text"] and _straight(c)]
+    chars = _sans_habillage_jort(chars)
     if not chars:
         return []
     full = "".join(c["text"] for c in chars)
@@ -251,7 +346,10 @@ def page_lines(page: Any, digits: bool = True) -> list[str]:
     for col in columns:
         for ln in _group_lines(col):
             txt = "".join(c["text"] for c in ln)
-            rtl = len(AR_CHAR.findall(txt)) > len(LTR_CHAR.findall(txt))
+            # les chiffres n'ont pas de sens propre : « و114 و140 منه » reste une ligne arabe ; « 2019. » rejeté seul à
+            # la ligne, ou « 8. Arrêt : التوقف » à moitié dans chaque langue, suit le sens de la page
+            arabes, latines = len(AR_CHAR.findall(txt)), sum(1 for ch in txt if ch.isalpha() and ch < "\u0250")
+            rtl = rtl_page if max(arabes, latines) < 2 * min(arabes, latines) + 1 else arabes > latines
             s = _clean(_line_text(ln, rtl, explicit, digits))
             if s:
                 out.append(s)
@@ -277,15 +375,49 @@ def _readable(text: str) -> bool:
     return hits >= max(3, len(words) * 0.03)
 
 
-def pdf_pages(content: bytes, digits: bool = True) -> tuple[list[list[str]], int]:
-    """Lignes de chaque page, dans l'ordre de lecture. Les pages-images restent vides. `digits=False` laisse les
-    chiffres des lignes arabes dans l'ordre donné par le PDF (certains producteurs les posent déjà à l'endroit)."""
+_INVISIBLE = re.compile(rb"(?<![\w.])3\s+Tr\b")  # mode de rendu 3 : texte présent dans le fichier mais jamais dessiné
+
+
+def _streams(page: Any) -> Iterable[bytes]:
+    """Contenu de la page et des formulaires qu'elle affiche (certains producteurs y rangent toute la page)."""
+    for s in page.page_obj.contents:
+        st = resolve1(s)
+        if isinstance(st, PDFStream):
+            yield st.get_data()
+    formes = resolve1((resolve1(page.page_obj.resources) or {}).get("XObject")) or {}
+    for x in formes.values():
+        st = resolve1(x)
+        if isinstance(st, PDFStream) and "Form" in str(st.attrs.get("Subtype")):
+            yield st.get_data()
+
+
+def scanner_layer(page: Any) -> bool:
+    """Page numérisée dont le scanner a reconnu les caractères : l'image couvre la page et le texte, invisible, est
+    posé dessus. Ce que le lecteur voit est l'image ; le texte est une reconnaissance automatique non relue."""
+    aire = float(page.width * page.height)
+    image = max((abs((i["x1"] - i["x0"]) * (i["bottom"] - i["top"])) for i in page.images), default=0.0)
+    if image < 0.6 * aire or len(page.chars) < MIN_CHARS_PAGE:
+        return False
+    return any(_INVISIBLE.search(d) for d in _streams(page))
+
+
+def _read_pages(content: bytes, digits: bool = True) -> tuple[list[list[str]], int, int]:
+    """Lignes de chaque page, nombre de pages et nombre de pages dont le texte vient d'un scanner."""
     pages: list[list[str]] = []
+    scanner = 0
     with pdfplumber.open(io.BytesIO(content)) as pdf:
         n = len(pdf.pages)
         for page in pdf.pages:
             pages.append(page_lines(page, digits))
+            scanner += scanner_layer(page)
             page.flush_cache()
+    return pages, n, scanner
+
+
+def pdf_pages(content: bytes, digits: bool = True) -> tuple[list[list[str]], int]:
+    """Lignes de chaque page, dans l'ordre de lecture. Les pages-images restent vides. `digits=False` laisse les
+    chiffres des lignes arabes dans l'ordre donné par le PDF (certains producteurs les posent déjà à l'endroit)."""
+    pages, n, _ = _read_pages(content, digits)
     return pages, n
 
 
@@ -308,12 +440,17 @@ def arabic_quality(text: str) -> str | None:
         return None
     if text.count("يي") / ar * 1000 > 5:
         return "police"
+    if text.count("ممم") >= 5:  # trait d'étirement rendu par un م : « قممانون الماليممة »
+        return "police"
     # glyphes permutés (ل rendu م) : « عمى » remplace « على », mot parmi les plus fréquents de la langue
     good, bad = len(re.findall(r"(?<!\S)على(?!\S)", text)), len(re.findall(r"(?<!\S)و?عمى(?!\S)", text))
     if bad >= 3 and bad * 3 >= good:
         return "police"
     tokens = re.findall(r"[\u0600-\u06FF]+", text)
     if tokens and sum(1 for t in tokens if len(t) == 1) / len(tokens) > 0.12:
+        return "police"
+    # « من » et « في » font un mot sur vingt : leur quasi-absence d'un long texte trahit des lettres perdues
+    if len(tokens) >= 500 and sum(1 for t in tokens if t in ("من", "في")) / len(tokens) < 0.008:
         return "police"
     return None
 
@@ -346,13 +483,35 @@ def strip_repeated(pages: list[list[str]]) -> list[str]:
     return out
 
 
-def extract_pdf(content: bytes, langue_hint: str | None = None, use_ocr: bool = False) -> Extraction:
+def _to_ocr(ext: Extraction, max_pages: int) -> bool:
+    """Texte à lire sur l'image des pages : aucun texte exploitable, texte laissé par le scanner de l'émetteur, ou
+    document dont la plupart des pages n'ont pas de texte (un long document reste tel quel : l'OCR serait tronqué)."""
+    if not ext.lisible:
+        return ext.motif in ("scan", "police")
+    return (ext.couche or ext.motif == "partiel") and ext.pages <= max_pages
+
+
+def langue_document(text: str, titre: str = "") -> str:
+    """Langue du texte : celle de la plupart de ses lettres, sauf quand l'intitulé et le début du document sont tous
+    deux dans l'autre langue (règlement en arabe suivi d'une annexe en français plus longue que lui)."""
+    if titre and detect_lang(titre) == detect_lang(text[:200]):
+        return detect_lang(titre)
+    return detect_lang(text)
+
+
+def extract_pdf(content: bytes, langue_hint: str | None = None, use_ocr: bool = False,
+                titre: str = "") -> Extraction:
     """Texte structuré d'un PDF. Avec `use_ocr`, un document numérisé (images) ou à la police mal encodée est lu
-    par OCR (Tesseract) : motif « ocr », le texte pouvant contenir des erreurs de reconnaissance."""
-    ext = _extract_pdf(content, langue_hint)
-    if use_ocr and not ext.lisible and ext.motif in ("scan", "police"):
+    par OCR (Tesseract) : motif « ocr », le texte pouvant contenir des erreurs de reconnaissance. Le texte qu'un
+    scanner a lui-même reconnu porte le même motif, même quand il ne peut pas être relu ici."""
+    ext = _extract_pdf(content, langue_hint, titre)
+    if ext.lisible and ext.couche:
+        ext.motif = "ocr"
+    if use_ocr:
         from oat import ocr
 
+        if not _to_ocr(ext, ocr.MAX_PAGES):
+            return ext
         lang = {"fr": "fra", "ar": "ara"}.get(langue_hint or "") if ext.motif == "police" else None
         pages, tlang = ocr.text_pages(content, lang)
         lines = strip_repeated(pages)
@@ -363,11 +522,11 @@ def extract_pdf(content: bytes, langue_hint: str | None = None, use_ocr: bool = 
     return ext
 
 
-def _extract_pdf(content: bytes, langue_hint: str | None = None) -> Extraction:
-    pages, n = pdf_pages(content)
+def _extract_pdf(content: bytes, langue_hint: str | None = None, titre: str = "") -> Extraction:
+    pages, n, scanner = _read_pages(content)
     lines = strip_repeated(pages)
     text = "\n".join(lines)
-    langue = langue_hint or detect_lang(text)
+    langue = langue_hint or langue_document(text, titre)
     if langue == "ar":
         score = year_plausibility(text)
         if score is not None and score < 0.7:
@@ -388,6 +547,7 @@ def _extract_pdf(content: bytes, langue_hint: str | None = None) -> Extraction:
         ext.lisible, ext.motif = False, "police"
         return ext
     ext.blocs = structure((("line", s) for s in lines), langue)
+    ext.couche = scanner * 2 >= filled
     if filled < n * 0.5:
         ext.motif = "partiel"
     return ext
@@ -635,7 +795,7 @@ CODE_TITLES = {
 
 _NUM = r"n\s*[°ºo]?\s*\.?\s*(\d{1,4})\s*([-/–_])\s*(\d{1,4})"
 _DATE_FR = r"(?:du|en\s+date\s+du)\s*(1\s*er|\d{1,2})\s+([a-zéû]+)\s+(\d{4})"
-_DATE_AR = r"(?:(?:ال)?مؤرخة?\s+في|بتاريخ)\s+(\d{1,2})\s+(\S+)\s+(\d{4})"
+_DATE_AR = r"(?:(?:ال)?مؤرخة?\s+في|بتاريخ)\s*(\d{1,2})\s+(\S+)\s+(\d{4})"
 _DATE_NUM = r"(?:du|en\s+date\s+du|مؤرخة?\s+في|بتاريخ|في)\s*(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})"
 _NUM_YEAR = r"n\s*[°ºo]?\s*\.?\s*(\d{1,4})\s+(?:pour\s+l.ann[ée]e|de\s+l.ann[ée]e|de|ann[ée]e)\s+(\d{4})"
 
@@ -706,11 +866,12 @@ def parse_reference(title: str, langue: str, body: str = "") -> Reference:
         if _VISA.match(line) or re.match(r"^\s*(?:le\s+pr[ée]sident|au\s+nom\s+du\s+peuple|باسم\s+الشعب)", line, re.I):
             break
         head.append(line)
-    for text in (title, " ".join(head)[:500]):
+    # l'intitulé se lit dans sa langue : le site du CGA présente en français des textes qui n'existent qu'en arabe
+    for text, lang in ((title, "ar" if AR_CHAR.search(title) else "fr"), (" ".join(head)[:500], langue)):
         text = _HARAKAT.sub("", _clean(text))
         if not text:
             continue
-        ref = _parse_ar(text) if langue == "ar" or detect_lang(text) == "ar" else _parse_fr(text)
+        ref = _parse_ar(text) if lang == "ar" or detect_lang(text) == "ar" else _parse_fr(text)
         if ref.type and (ref.numero is not None or ref.date) and (ref.annee is None or 1850 <= ref.annee <= 2035):
             return ref
     return Reference()
@@ -735,8 +896,9 @@ def _parse_fr(text: str) -> Reference:
         ny = re.search(_NUM_YEAR, tail[:90])
         if ny:
             return Reference(type=kind, numero=int(ny.group(1)), annee=int(ny.group(2)), date=date)
-        if dm and dm[0] < 70 and date:
-            return Reference(type=kind, annee=int(date[:4]) if date else None, date=date)
+        if dm and dm[0] < 70 and date:  # « Règlement n° 2 du 28 août 2019 » : l'année est celle de la date
+            seul = re.match(r"\W*(?:cga\W*)?n\s*[°ºo]\s*\.?\s*(\d{1,3})\s*$", tail[:dm[0]])
+            return Reference(type=kind, numero=int(seul.group(1)) if seul else None, annee=int(date[:4]), date=date)
     return Reference()
 
 
@@ -746,7 +908,7 @@ def _parse_ar(text: str) -> Reference:
     for _start, end, kind in hits:
         tail = text[end:end + 160]
         k = kind
-        if kind == "arrete" and re.search(r"الهيئة العامة للتأمين|لجنة التحاليل المالية|هيئة", tail[:60]):
+        if kind == "arrete" and re.search(r"الهيئة العامة للتأمين|لتحاليل المالية|هيئة", tail[:60]):
             k = "decision"
         dm = _find_date(tail, "ar")
         date = dm[1] if dm else None
@@ -775,7 +937,8 @@ _REF_FR = re.compile(
     r"d[ée]cret(?:\s+gouvernemental|\s+pr[ée]sidentiel)?|arr[êe]t[ée])\s*(?:n\s*[°º]?\s*)?(\d{2,4})\s*-\s*(\d{1,4})",
     re.I,
 )
-_AMEND_AR = re.compile(r"(نقح|أضيف|ألغي|تمم|عوض|أدرج|تنقيح|إضافة|إلغاء|إتمام)\w*")
+# « عوض بالقانون عدد … » (remplacé par), pas « يعوض الأمر عدد … » (il remplace) : ce texte-là est le plus ancien
+_AMEND_AR = re.compile(r"(?<![يت])(نقح|أضيف|ألغي|تمم|عوض|أدرج|تنقيح|إضافة|إلغاء|إتمام)\w*")
 _REF_AR = re.compile(
     r"(ق\s*\.\s*م|قانون\s+المالية|القانون(?:\s+الأساسي)?|قانون(?:\s+أساسي)?|الأمر(?:\s+الحكومي)?|أمر|المرسوم|مرسوم)"
     r"[^،؛()\n]{0,25}?عدد\s*(\d{1,4})(?:\s*لسنة\s*(\d{4}))?"

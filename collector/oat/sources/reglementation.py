@@ -334,14 +334,27 @@ def _title_from_file(url: str) -> str:
     return re.sub(r"[_]+", " ", name).strip()
 
 
+def _paragraphe(a: Tag) -> Tag | None:
+    return a.find_parent(["p", "li", "td"])
+
+
 def _link_title(a: Tag) -> str:
     """Intitulé d'un lien : son texte ; à défaut, le texte du paragraphe qui le porte."""
     t = _text(a)
     if len(t) >= 6:
         return t
-    parent = a.find_parent(["p", "li", "td"])
-    pt = _text(parent)
+    pt = _text(_paragraphe(a))
     return pt if len(pt) >= 6 and len(pt) < 400 else t
+
+
+_LIBELLE_LANGUE = re.compile(r"^\W*(?:ar|fr|arabe|عربي|فرنسي)\W*$", re.I)
+
+
+def _liens_egares(liens: list[tuple[Tag, str]]) -> set[str]:
+    """Documents liés par un simple mot de l'intitulé d'un autre document. Sur le site du CGA, le mot « CGA » de
+    « Règlement CGA n° 2-2022 » ouvre le règlement n° 1/2021 : l'intitulé du paragraphe n'est pas celui de ce lien."""
+    return {u for a, u in liens if 0 < len(_text(a)) < 6 and not _LIBELLE_LANGUE.match(_text(a))
+            and any(v != u and len(_text(b)) >= 6 for b, v in liens)}
 
 
 def parse_cga(html: str, rub: Rubrique) -> list[Candidat]:
@@ -353,12 +366,12 @@ def parse_cga(html: str, rub: Rubrique) -> list[Candidat]:
         raise StructureChanged(SID_CGA, f"zone de contenu absente : {rub.url}")
     page_title = _page_title(soup)
     found: dict[str, Candidat] = {}
-    for a in box.find_all("a", href=True):
-        href = str(a["href"]).strip()
-        url = urljoin(rub.url, href)
-        if download_url(url) is None or "index.php" in url:
-            continue
-        titre = _link_title(a)
+    liens = [(a, urljoin(rub.url, str(a["href"]).strip())) for a in box.find_all("a", href=True)]
+    liens = [(a, url) for a, url in liens if download_url(url) is not None and "index.php" not in url]
+    for a, url in liens:
+        parent = _paragraphe(a)
+        egares = _liens_egares([(b, u) for b, u in liens if parent is not None and _paragraphe(b) is parent])
+        titre = _text(a) if url in egares else _text(parent) if egares and len(_text(parent)) < 400 else _link_title(a)
         if url in found:
             if len(titre) > len(found[url].titre):
                 found[url].titre = titre

@@ -92,7 +92,8 @@ def test_export_lois_finances(store: Store, tmp_path: Path) -> None:
         store.reg_upsert(url=f"https://www.finances.gov.tn/demo/LF{year}.pdf", titre=f"قانون المالية لسنة {year}",
                          sha256=str(year), contenu={"blocs": [{"t": "p", "x": "نص"}], "modificatifs": [],
                                                     "lf": {"version": lf.LF_VERSION, "articles": arts}}, **base)
-    regl = {"documents": [{"slug": "loi-2099-99", "versions": {"ar": {"url": "https://www.finances.gov.tn/demo/LF2099.pdf"}}}]}
+    regl = {"documents": [{"slug": "loi-2099-99", "doublons": [],
+                           "versions": {"ar": {"url": "https://www.finances.gov.tn/demo/LF2099.pdf"}}}]}
     data = build_lois_finances(store, regl)
     assert [(x["annee"], x["nb_articles"], x["nb_assurance"], x["slug"]) for x in data["lois"]] == [
         (2099, 5, 2, "loi-2099-99"), (2098, 2, 0, None)]

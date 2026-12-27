@@ -108,6 +108,10 @@ def test_structure_arabic_ordinals() -> None:
     ("أمر عدد 1210 لسنة 2002 مؤرخ في 21 ماي 2002", "ar", "decret:2002:1210"),
     ("Arrêté du ministre des finances du 31 décembre 2015", "fr", "arrete:2015-12-31"),
     ("Circulaire n° 1/2019", "fr", "circulaire:2019:1"),
+    ("Règlement n° 2 du 28 août 2019", "fr", "reglement:2019:2"),
+    ("ترتيب عدد 01 لسنة 2021 مؤرخ في 11 فيفري 2022", "ar", "reglement:2021:1"),
+    ("قرار من وزير المالية مؤرخ في 27 فيفري 2001", "ar", "arrete:2001-02-27"),
+    ("مقرر اللجنة التونسية للتحاليل المالية عدد 2 لسنة 2017", "ar", "decision:2017:2"),
     ("Sans référence", "fr", None),
 ])
 def test_parse_reference(title: str, langue: str, cle: str | None) -> None:
@@ -142,6 +146,20 @@ def test_parse_cga_pages() -> None:
     inc = next(c for c in fr if c.url.endswith("8.2.2_assurance_incendie.pdf"))
     assert inc.titre == "Assurance incendie obligatoire" and inc.theme == "textes_application" and not inc.inline
     assert all(c.langue == "ar" and c.source_id == rg.SID_CGA for c in ar)
+
+
+def test_parse_cga_stray_link_inside_a_title() -> None:
+    """Page du CGA du 26/12/2026 : dans « Règlement CGA n°2-2022 », le mot « CGA » ouvre le règlement n° 1-2021."""
+    pdf = "fileadmin/contenus/pdf/"
+    html = (f'<title>CGA: Règlements</title><div id="content-left-column"><p class="bodytext">'
+            f'<a href="{pdf}Reglement_02-2022.pdf">Règlement </a>'
+            f'<a href="{pdf}Reglement_n1-2021_obligations_de_reporting-FR.pdf">CGA </a>'
+            f'<a href="{pdf}Reglement_02-2022.pdf">n°2-2022 du 24 Juin 2022 </a></p>'
+            f'<p><a href="{pdf}Arrete.pdf">Arrêté du 5 mars 2098</a> <a href="{pdf}ArreteArabe.pdf">Ar</a></p></div>')
+    titres = {c.url.rsplit("/", 1)[-1]: c.titre for c in rg.parse_cga(html, _rub("id=29", "fr"))}
+    assert titres["Reglement_02-2022.pdf"] == "Règlement CGA n°2-2022 du 24 Juin 2022"
+    assert "2022" not in titres["Reglement_n1-2021_obligations_de_reporting-FR.pdf"]
+    assert titres["ArreteArabe.pdf"].startswith("Arrêté du 5 mars 2098")  # « Ar » : le même texte en arabe
 
 
 def test_parse_cga_without_content_raises() -> None:
@@ -298,7 +316,7 @@ def test_presse_lf_collected_only_if_jort(store: Store, make_client,  # type: ig
     monkeypatch.setattr(rg, "DOCUMENTS_FIXES", [])
     calls: list[str] = []
     texts = iter(["مقال صحفي حول قانون المالية لسنة 2099", _JORT_TXT])
-    monkeypatch.setattr(textes, "extract_pdf", lambda content, use_ocr=False: textes.Extraction(
+    monkeypatch.setattr(textes, "extract_pdf", lambda content, use_ocr=False, titre="": textes.Extraction(
         langue="ar", blocs=[textes.Bloc("p", next(texts))]))
     alerts = Alerts()
     pc = PeriodicCollector(store, make_client(_handler(calls, presse=True)), alerts)
@@ -445,6 +463,91 @@ def test_distinct_texts_citing_the_same_law_are_split(store: Store, tmp_path: Pa
     docs = build_reglementation(store, tmp_path / "t")["documents"]
     assert sorted(d["slug"] for d in docs) == ["loi-1992-24-art1", "loi-1992-24-art1-texte2"]
     assert all(d["type"] == "autre" and d["annee"] is None and not d["doublons"] for d in docs)
+
+
+FR = [f"Article {i} – L'entreprise d'assurance verse {137 * i} dinars au fonds dans un délai de {i + 11} jours."
+      for i in range(1, 9)]
+AR = [f"الفصل {i} – تدفع مؤسسة التأمين {137 * i} دينارا إلى الصندوق في أجل {i + 11} يوما." for i in range(1, 9)]
+
+
+def _depose(store: Store, nom: str, langue: str, articles: list[str], titre: str = "Assurance",
+            tete: str = "Loi n° 2018-24 du 9 mars 2018") -> None:
+    corps = [{"t": "a", "num": a.split()[1], "x": a} for a in articles]
+    store.reg_upsert(url=f"https://www.cga.gov.tn/{nom}.pdf", titre=titre, sha256=nom, langue=langue,
+                     source_id=rg.SID_CGA, page_url="https://www.cga.gov.tn/p", theme="textes_application",
+                     date_source=None, pages=1, motif=None, lisible=True,
+                     contenu={"blocs": [{"t": "p", "x": tete}, *corps], "modificatifs": []})
+
+
+def test_two_languages_of_a_text_share_one_page(store: Store, tmp_path: Path) -> None:
+    """DEMO-TEST : la copie arabe commence à l'article 2, la française à l'article 1 ; mêmes montants, mêmes délais.
+    Un seul texte, une seule page, et l'adresse publiée auparavant mène toujours à lui."""
+    ar = "القانون عدد 24 لسنة 2018 المؤرخ في 9 مارس 2018"
+    _depose(store, "fr", "fr", FR)
+    _depose(store, "ar", "ar", AR[1:], tete=ar)
+    _depose(store, "autre", "ar", ["الفصل 3 – ينظر المجلس في المطالب المعروضة عليه كل ثلاثة أشهر."] * 8, tete=ar)
+    data = build_reglementation(store, tmp_path / "t")
+    pages = {d["slug"]: sorted(v["url"].rsplit("/", 1)[-1] for v in d["versions"].values()) for d in data["documents"]}
+    assert pages == {"loi-2018-24-art1": ["ar.pdf", "fr.pdf"], "loi-2018-24-art3": ["autre.pdf"]}
+    assert data["anciennes_adresses"] == {}
+
+    avant = {"documents": [{"slug": "loi-2018-24-art2", "doublons": [], "versions": {
+        "ar": {"url": "https://www.cga.gov.tn/ar.pdf"}}}], "anciennes_adresses": {"texte-1": "loi-2018-24-art2"}}
+    data = build_reglementation(store, tmp_path / "t", precedent=avant)
+    assert data["anciennes_adresses"] == {"loi-2018-24-art2": "loi-2018-24-art1", "texte-1": "loi-2018-24-art1"}
+    assert build_reglementation(store, tmp_path / "t", precedent=data)["anciennes_adresses"] == \
+        data["anciennes_adresses"]  # gardées aux exports suivants
+
+
+def test_same_file_behind_two_links_is_one_page(store: Store, tmp_path: Path) -> None:
+    """DEMO-TEST : la source donne le même PDF sur sa page en français et sur sa page en arabe. Une seule page, les deux
+    intitulés, et l'ancienne adresse mène à celle qui reste ; un autre fichier garde la sienne."""
+    base = {"source_id": rg.SID_FTUSA, "page_url": "https://www.ftusanet.org/t/", "theme": "tarifs", "pages": 6,
+            "date_source": None, "lisible": False, "motif": "scan", "contenu": None}
+    for nom, langue, titre, sha in (("a", "fr", "Convention DEMO-TEST", "1"), ("b", "ar", "اتفاقية تجريبية", "1"),
+                                    ("c", "fr", "Autre convention DEMO-TEST", "2")):
+        store.reg_upsert(url=f"https://www.ftusanet.org/{nom}.pdf", titre=titre, sha256=sha, langue=langue, **base)
+    avant = {"documents": [{"slug": "texte-b", "doublons": [],
+                            "versions": {"ar": {"url": "https://www.ftusanet.org/b.pdf"}}}]}
+    data = build_reglementation(store, tmp_path / "t", precedent=avant)
+    un, autre = sorted(data["documents"], key=lambda d: d["titres"]["fr"], reverse=True)
+    assert un["titres"] == {"fr": "Convention DEMO-TEST", "ar": "اتفاقية تجريبية"}
+    assert set(un["versions"]) == {"fr", "ar"} and set(autre["versions"]) == {"fr"}
+    assert data["anciennes_adresses"] == {"texte-b": un["slug"]}
+
+
+def test_titles_are_filed_under_their_own_language(store: Store, tmp_path: Path) -> None:
+    """Un intitulé français donné à un texte arabe reste un intitulé français."""
+    _depose(store, "a", "ar", AR, titre="Loi DEMO-TEST sur les fonds")
+    [doc] = build_reglementation(store, tmp_path / "t")["documents"]
+    assert doc["titres"] == {"fr": "Loi DEMO-TEST sur les fonds"} and set(doc["versions"]) == {"ar"}
+
+
+def test_an_address_never_changes_text(store: Store, tmp_path: Path) -> None:
+    """Une adresse déjà publiée pour un texte n'est pas donnée à un autre."""
+    _depose(store, "nouveau", "fr", FR)
+    avant = {"documents": [{"slug": "loi-2018-24-art1", "doublons": [], "versions": {
+        "fr": {"url": "https://www.cga.gov.tn/ancien.pdf"}}}]}
+    [doc] = build_reglementation(store, tmp_path / "t", precedent=avant)["documents"]
+    assert doc["slug"] != "loi-2018-24-art1"
+
+
+def test_version_and_date_of_a_text(store: Store, tmp_path: Path) -> None:
+    """DEMO-TEST : un texte ne peut pas être modifié par un texte plus ancien que lui ; un guide n'a pas l'année des
+    lois qu'il cite ; la date lue en tête du document complète un intitulé qui n'a que le numéro."""
+    cite = "Vu le code des assurances, modifié par la loi n° 2008-8 du 13 février 2008"
+    _depose(store, "a", "fr", FR, titre="Décret n° 2018-7", tete=f"Décret n° 2018-7 du 5 mars 2018\n{cite}")
+    _depose(store, "g", "fr", FR, titre="Guide pratique", tete=f"Guide des assurés.\n{cite}")
+    for u in ("a", "g"):
+        row = next(r for r in store.reg_rows() if r["url"].endswith(f"/{u}.pdf"))
+        store.reg_upsert(**{k: row[k] for k in ("url", "source_id", "page_url", "theme", "langue", "titre",
+                                                "date_source", "pages", "lisible", "motif")}, sha256=u + "2",
+                         contenu={**row["contenu"], "modificatifs": [{"type": "loi", "annee": 2008, "numero": 8}]})
+    docs = {d["type"]: d for d in build_reglementation(store, tmp_path / "t")["documents"]}
+    decret, guide = docs["decret"], docs["autre"]
+    assert decret["date"] == "2018-03-05" and decret["versions"]["fr"]["modificatifs"] == []
+    assert decret["versions"]["fr"]["version"] == {"annee": 2018, "date": "2018-03-05", "base": "texte"}
+    assert guide["versions"]["fr"]["version"]["annee"] is None
 
 
 def test_replaced_document_is_archived_and_compared(store: Store, tmp_path: Path) -> None:

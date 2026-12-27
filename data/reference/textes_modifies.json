@@ -1,0 +1,536 @@
+{
+ "note": "Textes dont la copie publiée par la source (FTUSA, CGA) n'a pas les changements faits depuis. Relevé dans le code des assurances du CGA, qui signale chaque changement, et lu le 26/12/2026. « langues » : copies auxquelles le changement manque. « repere » : passage du texte à jour, présent une seule fois, où mener le lecteur. « article » d'un texte abrogé : article du texte qui l'abroge. Voir collector/oat/textes_modifies.py.",
+ "textes": {
+  "arrete-2001-02-27-art1": {
+   "statut": "modifie",
+   "changements": [
+    {
+     "article": "5",
+     "nature": "remplace",
+     "acte": {
+      "type": "arrete",
+      "date": "2009-01-05"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "Article 5 (Abrogé et remplacé par l'arrêté du ministre des finances du 5 janvier 2009)",
+      "ar": "(نقح بقرار وزير المالية المؤرخ في 5 جانفي 2009)"
+     }
+    },
+    {
+     "article": "8",
+     "nature": "modifie",
+     "acte": {
+      "type": "arrete",
+      "date": "2009-01-05"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "(Paragraphe 2 modifié par l'arrêté du ministre des finances du 5 janvier 2009)",
+      "ar": "(نقحت الفقرة الثانية بقرار وزير المالية المؤرخ في 5 جانفي 2009"
+     }
+    },
+    {
+     "article": "8 bis",
+     "nature": "ajoute",
+     "acte": {
+      "type": "arrete",
+      "date": "2009-01-05"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "Article 8 bis (Ajouté par l'arrêté du ministre des finances du 5 janvier 2009)",
+      "ar": "(أضيف بقرار وزير المالية المؤرخ في 5 جانفي 2009)"
+     }
+    },
+    {
+     "article": "19",
+     "nature": "complete",
+     "acte": {
+      "type": "arrete",
+      "date": "2012-03-03"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "(Paragraphe 2 ajouté par art. premier de l'arrêté du ministre des finances du 3 mars 2012)",
+      "ar": "(أضيفت الفقرة الثانية بقرار من وزير المالية مؤرخ في 3 مارس 2012)"
+     }
+    },
+    {
+     "article": "25",
+     "nature": "complete",
+     "acte": {
+      "type": "arrete",
+      "date": "2011-06-06"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "(Ajouté par arrêté du 6 juin 2011)",
+      "ar": "(أضيف بمقتضى قرار وزير المالية المؤرخ في 6 جوان 2011)"
+     }
+    },
+    {
+     "article": "31",
+     "nature": "modifie",
+     "acte": {
+      "type": "arrete",
+      "date": "2016-03-01"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "(Point 5 modifié par art 1er de l’arrêté du 1er mars 2016)",
+      "ar": "(نقحت النقطة 5 بالقرار المؤرخ في 1 مارس 2016)"
+     }
+    },
+    {
+     "article": "31 bis",
+     "nature": "ajoute",
+     "acte": {
+      "type": "arrete",
+      "date": "2016-03-01"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "precision": {
+      "fr": "assurance takaful ; délai d'application prolongé de deux ans par l'arrêté du 28 octobre 2019",
+      "ar": "التأمين التكافلي؛ مُدّد أجل التطبيق بسنتين بالقرار المؤرخ في 28 أكتوبر 2019",
+      "en": "takaful insurance; time limit extended by two years by the order of 28 October 2019"
+     },
+     "repere": {
+      "fr": "Les provisions techniques des entreprises d'assurances takaful (1) sont représentées",
+      "ar": "(أضيف بالقرار المؤرخ في 1 مارس 2016).- يقع توظيف"
+     }
+    },
+    {
+     "article": "33",
+     "nature": "remplace",
+     "acte": {
+      "type": "arrete",
+      "date": "2005-03-28"
+     },
+     "langues": [
+      "ar"
+     ],
+     "repere": {
+      "fr": "Article 33 (Abrogé et remplacé par art. premier de l’arrêté du ministre des finances du 28 mars 2005)",
+      "ar": "(نقح بقرار وزير المالية المؤرخ في 28 مارس 2005)"
+     }
+    }
+   ]
+  },
+  "arrete-2001-07-31-art1": {
+   "statut": "abroge",
+   "changements": [
+    {
+     "article": "5",
+     "nature": "abroge",
+     "acte": {
+      "type": "arrete",
+      "date": "2005-10-03"
+     },
+     "langues": [
+      "fr"
+     ],
+     "repere": {
+      "fr": "Sont abrogées, les dispositions de l’arrêté du ministre des finances du 31 juillet 2001"
+     }
+    }
+   ]
+  },
+  "arrete-2001-11-22-art1": {
+   "statut": "modifie",
+   "changements": [
+    {
+     "article": "2 bis",
+     "nature": "ajoute",
+     "acte": {
+      "type": "arrete",
+      "date": "2016-03-01"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "precision": {
+      "fr": "mentions des contrats takaful",
+      "ar": "بيانات عقود التأمين التكافلي",
+      "en": "content of takaful contracts"
+     },
+     "repere": {
+      "fr": "(Ajouté par arrêté du 1er mars 2016) .- Les contrats d’assurances takaful",
+      "ar": "(أضيف بالقرار المؤرخ في 1 مارس 2016) .- تتضمن عقود التأمين التكافلي"
+     }
+    }
+   ]
+  },
+  "arrete-2006-04-12-art1": {
+   "statut": "modifie",
+   "changements": [
+    {
+     "article": "1",
+     "nature": "complete",
+     "acte": {
+      "type": "arrete",
+      "date": "2015-12-31"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "(Paragraphe 3 ajouté par arrêté du 31 décembre 2015)",
+      "ar": "(فقرة ثالثة أضيفت بالفصل 2 من القرار المؤرخ في 31 ديسمبر 2015)"
+     }
+    },
+    {
+     "article": "2",
+     "nature": "remplace",
+     "acte": {
+      "type": "arrete",
+      "date": "2015-12-31"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "(Modifié par arrêté du 31 décembre 2015)",
+      "ar": "(ألغيت وعوضت بالفصل الأول من القرار المؤرخ في 31 ديسمبر 2015"
+     }
+    },
+    {
+     "article": "3",
+     "nature": "complete",
+     "acte": {
+      "type": "arrete",
+      "date": "2015-12-31"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "(paragraphe 2 ajouté par arrêté du 31 décembre 2015)",
+      "ar": "(فقرة ثانية أضيفت بالفصل 2 من القرار المؤرخ في 31 ديسمبر 2015"
+     }
+    },
+    {
+     "article": "4 bis",
+     "nature": "ajoute",
+     "acte": {
+      "type": "arrete",
+      "date": "2015-12-31"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "A l’occasion de la souscription ou le renouvellement d’un contrat d’assurance des véhicules terrestres à moteur, les documents",
+      "ar": "(أضيفت بالفصل 2 من القرا المؤرخ في 31 ديسمبر 2015"
+     }
+    }
+   ]
+  },
+  "circulaire-2007-2": {
+   "statut": "abroge",
+   "changements": [
+    {
+     "article": "15",
+     "nature": "abroge",
+     "acte": {
+      "type": "decision",
+      "date": "2019-05-08"
+     },
+     "langues": [
+      "ar"
+     ],
+     "dans": "decision-2019-05-08",
+     "repere": {
+      "ar": "يلغي هذا المقرر منشور وزير المالية عدد 2007/2"
+     }
+    }
+   ]
+  },
+  "decret-1992-2258-art1": {
+   "statut": "modifie",
+   "changements": [
+    {
+     "article": null,
+     "nature": "modifie",
+     "acte": {
+      "type": "loi",
+      "numero": "2002-37",
+      "date": "2002-04-01"
+     },
+     "langues": [
+      "fr"
+     ],
+     "precision": {
+      "fr": "le Conseil supérieur des assurances s'appelle désormais Conseil national des assurances",
+      "ar": "أصبح المجلس الأعلى للتأمين يسمى المجلس الوطني للتأمين",
+      "en": "the Conseil supérieur des assurances is now called Conseil national des assurances"
+     },
+     "repere": {
+      "fr": "Les membres du Conseil National des Assurances sont désignés par arrêté",
+      "ar": "عوضت التسمية بموجب الفصل 6 من القانون عدد 37 لسنة 2002"
+     }
+    }
+   ]
+  },
+  "decret-1992-2259": {
+   "statut": "modifie",
+   "changements": [
+    {
+     "article": "1",
+     "nature": "remplace",
+     "acte": {
+      "type": "decret",
+      "numero": "2009-39",
+      "date": "2009-01-05"
+     },
+     "langues": [
+      "fr"
+     ],
+     "repere": {
+      "fr": "Article premier (Abrogé et remplacé par art. premier du décret n° 2009-39 du 5 janvier 2009)",
+      "ar": "(نقح بالأمر عدد 39 لسنة 2009 المؤرخ في 5 جانفي 2009).- تتركب"
+     }
+    },
+    {
+     "article": "5",
+     "nature": "remplace",
+     "acte": {
+      "type": "decret",
+      "numero": "2009-39",
+      "date": "2009-01-05"
+     },
+     "langues": [
+      "fr"
+     ],
+     "repere": {
+      "fr": "Article 5 (Abrogé et remplacé par art. premier du décret n° 2009-39 du 5 janvier 2009)",
+      "ar": "(نقح بالأمر عدد 39 لسنة 2009 المؤرخ في 5 جانفي 2009) .- تتولى"
+     }
+    }
+   ]
+  },
+  "decret-2006-2336-art1": {
+   "statut": "modifie",
+   "changements": [
+    {
+     "article": "7",
+     "nature": "complete",
+     "acte": {
+      "type": "decret",
+      "numero": "2016-1140"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "(Ajouté par art 1er Décret n° 2016-1140 du 26 août 2016)",
+      "ar": "(أضيفت بالفصل الأول من الأمر عدد 1140 لسنة 2016"
+     }
+    },
+    {
+     "article": "9",
+     "nature": "remplace",
+     "acte": {
+      "type": "decret",
+      "numero": "2007-275",
+      "date": "2007-02-12"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "Article 9 (Abrogé et remplacé par art. premier du décret n° 2007-275 du 12 février 2007)",
+      "ar": "(نقح بالأمر عدد 275 لسنة 2007 المؤرخ في 12 فيفري 2007"
+     }
+    }
+   ]
+  },
+  "decret-2006-873-art1": {
+   "statut": "modifie",
+   "changements": [
+    {
+     "article": "5",
+     "nature": "remplace",
+     "acte": {
+      "type": "decret",
+      "numero": "2015-880",
+      "date": "2015-07-23"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "(modifié par art 1er décret n° 2015-880 du 23 juillet 2015)",
+      "ar": "(ألغي وعوض بالفصل الأول من الأمر عدد 880 لسنة 2015 المؤرخ في 23 جويلية 2015("
+     }
+    }
+   ]
+  },
+  "loi-1994-9-art1": {
+   "statut": "modifie",
+   "changements": [
+    {
+     "article": "1",
+     "nature": "modifie",
+     "acte": {
+      "type": "decret",
+      "numero": "2010-3219",
+      "date": "2010-12-13"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "(Modifié par art. premier du décret n° 2010-3219 du 13 décembre 2010)",
+      "ar": "(نقحت بالفصل الأول من الأمر عدد 3219 لسنة 2010"
+     },
+     "du": {
+      "fr": "du décret n° 95-416 du 6 mars 1995",
+      "ar": "من الأمر عدد 416 لسنة 1995 المؤرخ في 6 مارس 1995",
+      "en": "of decree No. 95-416 of 6 March 1995"
+     }
+    },
+    {
+     "article": "3 bis",
+     "nature": "ajoute",
+     "acte": {
+      "type": "decret",
+      "numero": "2010-3219",
+      "date": "2010-12-13"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "Article 3 (bis) (Ajouté par art. 2 du décret n° 2010-3219 du 13 décembre 2010)",
+      "ar": "(أضيف بالفصل 2 من الأمر عدد 3219 لسنة 2010"
+     },
+     "du": {
+      "fr": "du décret n° 95-416 du 6 mars 1995",
+      "ar": "من الأمر عدد 416 لسنة 1995 المؤرخ في 6 مارس 1995",
+      "en": "of decree No. 95-416 of 6 March 1995"
+     }
+    },
+    {
+     "article": "10",
+     "nature": "complete",
+     "acte": {
+      "type": "decret",
+      "numero": "2010-3219",
+      "date": "2010-12-13"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "(Pragraphe 2 est complété par art. 3 du décret n° 2010-3219 du 13 décembre 2010)",
+      "ar": "(نقحت بالفصل 3 من الأمر عدد 3219 لسنة 2010"
+     },
+     "du": {
+      "fr": "du décret n° 95-416 du 6 mars 1995",
+      "ar": "من الأمر عدد 416 لسنة 1995 المؤرخ في 6 مارس 1995",
+      "en": "of decree No. 95-416 of 6 March 1995"
+     }
+    },
+    {
+     "article": "15",
+     "nature": "complete",
+     "acte": {
+      "type": "decret",
+      "numero": "2010-3219",
+      "date": "2010-12-13"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "(Ajouté par art 4 du décret n° 2010-3219 du 13 décembre 2010)",
+      "ar": "(أضيفت بالفصل 4 من الأمر عدد 3219 لسنة 2010"
+     },
+     "du": {
+      "fr": "du décret n° 95-416 du 6 mars 1995",
+      "ar": "من الأمر عدد 416 لسنة 1995 المؤرخ في 6 مارس 1995",
+      "en": "of decree No. 95-416 of 6 March 1995"
+     }
+    }
+   ]
+  },
+  "loi-2000-98-art35": {
+   "statut": "modifie",
+   "changements": [
+    {
+     "article": "2",
+     "nature": "remplace",
+     "acte": {
+      "type": "decret",
+      "numero": "2002-2123",
+      "date": "2002-09-23"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "repere": {
+      "fr": "Article 2 (Abrogé et remplacé par art. premier du décret n° 2002-2123 du 23 septembre 2002)",
+      "ar": "(نقح بالأمر عدد 2123 لسنة 2002 مؤرخ في 23 سبتمبر 2002)"
+     }
+    },
+    {
+     "article": "2",
+     "nature": "complete",
+     "acte": {
+      "type": "decret_gouvernemental",
+      "numero": "2018-1050",
+      "date": "2018-12-17"
+     },
+     "langues": [
+      "fr",
+      "ar"
+     ],
+     "precision": {
+      "fr": "paragraphe 2 (contribution des assurés), ajouté par le décret n° 2011-789 du 24 juin 2011, remplacé par le décret n° 2011-4651 du 6 décembre 2011, puis modifié",
+      "ar": "الفقرة الثانية (مساهمة المؤمن لهم)، أضيفت بالأمر عدد 789 لسنة 2011 المؤرخ في 24 جوان 2011 وعُوّضت بالأمر عدد 4651 لسنة 2011 المؤرخ في 6 ديسمبر 2011 ثم نُقّحت",
+      "en": "paragraph 2 (policyholders' contribution), added by decree No. 2011-789 of 24 June 2011, replaced by decree No. 2011-4651 of 6 December 2011, then amended"
+     },
+     "repere": {
+      "fr": "Modifié par décret gouvernemental n° 2018-1050 du 17 décembre 2018",
+      "ar": "وبالأمر الحكومي عدد 1050 لسنة 2018"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -122,6 +122,9 @@ def export_public(store: Store, target: Path, now: datetime | None = None,
     if textes_dir is None:
         textes_dir = config.TEXTES_DIR if target.resolve() == config.PUBLIC_DIR.resolve() else target / "textes"
     generated = now_iso()
+    # les pages déjà publiées : leurs adresses restent valables (redirection) quand un texte en change
+    publie = target / "reglementation.json"
+    precedent = json.loads(publie.read_text(encoding="utf-8")) if publie.exists() else None
     last_run = store.conn.execute(
         "SELECT MAX(fin) AS fin FROM collection_runs WHERE statut IN ('succes','rien_de_neuf','partiel')"
     ).fetchone()["fin"]
@@ -140,7 +143,7 @@ def export_public(store: Store, target: Path, now: datetime | None = None,
         "actualites.json": build_actualites(store),
         "analyse.json": build_analysis(store),
         "agents.json": build_agents(store),
-        "reglementation.json": (reglementation := build_reglementation(store, textes_dir, now)),
+        "reglementation.json": (reglementation := build_reglementation(store, textes_dir, now, precedent)),
         "lois_finances.json": build_lois_finances(store, reglementation, now),
         "publications.json": build_publications(store),
         "rapports.json": build_rapports(store),

@@ -19,15 +19,6 @@ def _rank(source_id: str) -> int:
     return SOURCE_RANK.get(source_id, 9)
 
 
-def _slugs(reglementation: dict[str, Any]) -> dict[str, str]:
-    """Adresse d'un document -> identifiant de sa page dans la rubrique réglementation."""
-    out: dict[str, str] = {}
-    for d in reglementation.get("documents", []):
-        for v in d.get("versions", {}).values():
-            out[str(v["url"])] = str(d["slug"])
-    return out
-
-
 def _article(a: dict[str, Any]) -> dict[str, Any]:
     return {**a, "cibles": [{"cle": c, "fr": lf.code_label(c)} for c in a.get("cibles", [])]}
 
@@ -35,7 +26,9 @@ def _article(a: dict[str, Any]) -> dict[str, Any]:
 def build_lois_finances(store: Store, reglementation: dict[str, Any], now: datetime | None = None
                         ) -> dict[str, Any]:
     now = now or datetime.now(UTC)
-    slugs = _slugs(reglementation)
+    from oat.export_reglementation import adresses
+
+    slugs = adresses(reglementation.get("documents", []))
     by_year: dict[int, dict[str, Any]] = {}
     for row in store.reg_rows():
         if row["theme"] != "lois_finances":

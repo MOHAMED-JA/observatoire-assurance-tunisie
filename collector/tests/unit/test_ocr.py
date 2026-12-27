@@ -80,6 +80,40 @@ def test_strict_mode_rejects_statements_without_every_control() -> None:
     assert any(p.startswith("OCR :") for p in extract(text, strict=True).problems)
 
 
+def _page(tmp_path: Path, colonnes: list[tuple[int, int]], cadre: bool = False) -> Path:
+    """Page de 1000 × 1400 : des lignes de texte (traits noirs) dans chaque colonne (bord gauche, bord droit)."""
+    from PIL import Image, ImageDraw
+
+    im = Image.new("L", (1000, 1400), "white")
+    d = ImageDraw.Draw(im)
+    for g, r in colonnes:
+        for y in range(210, 1200, 24):
+            d.rectangle((g, y, r, y + 10), fill="black")
+        if cadre:  # bord vertical d'un tableau, continu sur toute la hauteur
+            d.rectangle((g - 6, 150, g + 60, 1250), fill="black")
+    im.save(tmp_path / "p.png")
+    return tmp_path / "p.png"
+
+
+def test_page_du_journal_officiel_coupee_en_deux_colonnes(tmp_path: Path) -> None:
+    page = _page(tmp_path, [(60, 470), (530, 940)])
+    assert [f.name for f in ocr._colonnes(page, rtl=True)] == ["pd.png", "pg.png"]  # droite d'abord en arabe
+    assert [f.name for f in ocr._colonnes(page, rtl=False)] == ["pg.png", "pd.png"]
+
+
+def test_page_entiere_gardee(tmp_path: Path) -> None:
+    for colonnes, cadre in (([(60, 940)], False),          # une seule colonne
+                            ([(60, 470), (530, 600)], False),  # une marge de notes, pas une colonne
+                            ([(60, 470), (530, 940)], True)):  # un tableau
+        page = _page(tmp_path, colonnes, cadre)
+        assert ocr._colonnes(page, rtl=True) == [page]
+
+
+def test_pied_de_page_coupe_avec_la_page() -> None:
+    assert ocr._PIED.search("عدد 44 الرائد الرسمي للجمه") and ocr._PIED.search("ورية التونسية 31 ماي 2019 صفحة 1720")
+    assert not ocr._PIED.search("الفصل 4 – ينشر هذا القرار بالرائد الرسمي")
+
+
 @pytest.mark.skipif(not ocr.available(), reason="Tesseract (fra, ara) non installé")
 def test_real_ocr_of_a_rendered_page(tmp_path: Path) -> None:
     from PIL import Image, ImageDraw, ImageFont

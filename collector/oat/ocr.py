@@ -82,6 +82,55 @@ def guess_lang(text: str) -> str:
     return "ara" if letters and len(AR_CHAR.findall(text)) > letters * 0.4 else "fra"
 
 
+def _colonnes(png: Path, rtl: bool) -> list[Path]:
+    """Page du Journal officiel, composée sur deux colonnes : une image par colonne, dans l'ordre de lecture (la
+    colonne de droite d'abord en arabe). Sans cela Tesseract lit les lignes d'un bord à l'autre et mêle les deux
+    textes. La page est coupée si une bande blanche la traverse en son milieu et si ses deux moitiés sont du texte
+    courant : autant d'encre, et du blanc entre les lignes (le cadre d'un tableau, lui, marque toutes les rangées)."""
+    from PIL import Image
+
+    im = Image.open(png).convert("L")
+    corps = im.crop((0, round(im.height * 0.14), im.width, round(im.height * 0.86)))  # sans en-tête ni pied de page
+    encre = corps.point(lambda v: 255 if v < 128 else 0)
+    bandes = list(encre.resize((200, 1), Image.Resampling.BOX).tobytes())
+    blanc: list[int] = []
+    suite: list[int] = []
+    for b in range(80, 121):
+        suite = [*suite, b] if bandes[b] <= 1 else []
+        blanc = max(blanc, suite, key=len)
+    droite, gauche = sum(bandes[100:]) / 100, sum(bandes[:100]) / 100
+    if len(blanc) < 6 or min(droite, gauche) < 5 or min(droite, gauche) < 0.6 * max(droite, gauche):
+        return [png]
+    x = round((blanc[0] + blanc[-1] + 1) / 2 / 200 * im.width)
+    out = []
+    for nom, bord in (("d", (x, im.width)), ("g", (0, x))):
+        rangees = encre.crop((bord[0], 0, bord[1], corps.height)).resize((1, corps.height), Image.Resampling.BOX)
+        if sum(v > 3 for v in rangees.tobytes()) > 0.85 * corps.height:
+            return [png]
+        f = png.with_name(f"{png.stem}{nom}.png")
+        im.crop((bord[0], 0, bord[1], im.height)).save(f)
+        out.append(f)
+    return out if rtl else out[::-1]
+
+
+# pied de page du Journal officiel, coupé en deux avec la page : « عدد 44 الرائد الرسمي للجمه » et « ورية التونسية … »
+_PIED = re.compile(r"الرائد الرسمي للجمه|^\W*(?:هورية|ورية|رية|التونسية|تونسية|ونسية|نسية)\W.*\d{4}"
+                   r"|Journal Officiel de la R", re.I)
+
+
+def _lire(png: Path, lang: str) -> list[str]:
+    """Lignes reconnues d'une page, colonne après colonne."""
+    colonnes = _colonnes(png, lang == "ara")
+    out: list[str] = []
+    for col in colonnes:
+        lignes = [" ".join(s.split()) for s in _tesseract(col, lang).splitlines() if s.strip()]
+        if len(colonnes) == 2:
+            lignes = lignes[:-3] + [s for s in lignes[-3:] if not _PIED.search(s)]
+            col.unlink(missing_ok=True)
+        out += lignes
+    return out
+
+
 def text_pages(content: bytes, lang: str | None = None, max_pages: int = MAX_PAGES) -> tuple[list[list[str]], str]:
     """Lignes reconnues de chaque page et langue retenue (« fra » ou « ara »). Sans langue donnée, la première
     page est lue en français et en arabe, puis la langue dominante sert pour tout le document."""
@@ -98,8 +147,7 @@ def text_pages(content: bytes, lang: str | None = None, max_pages: int = MAX_PAG
                 continue
             if lang is None:
                 lang = guess_lang(_tesseract(png, "ara+fra"))
-            txt = _tesseract(png, lang)
-            pages.append([" ".join(s.split()) for s in txt.splitlines() if s.strip()])
+            pages.append(_lire(png, lang))
             png.unlink(missing_ok=True)
     return pages, lang or "fra"
 

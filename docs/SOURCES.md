@@ -502,18 +502,34 @@ elles les publient, c'est sur leur site (adresse donnée par la CGA, S16).
 - Les PDF bruts ne sont pas stockés (≈ 90 Mo) : URL, empreinte SHA-256 et date de collecte suffisent à retrouver
   la source ; le texte extrait est conservé compressé dans `reg_textes`.
 
-### Relectures vérifiées à l'œil (26/12/2026)
+### Textes relus sur l'image du PDF (26 et 27/12/2026)
 
-Le PDF français de la **circulaire n° 1/2017** (tarif de la responsabilité civile automobile) affiche les bons montants
-(94, 110, 140, 170, 220, 264 DT pour l'usage affaires), mais le texte caché dans le fichier en contient d'autres (49, 111,
-191, 171, 221, 269) : le site a publié ces chiffres faux jusqu'au 26/12/2026. Dans la **décision du 8 mai 2019 sur le
-bonus-malus**, l'OCR ne lisait pas les deux tableaux de pourcentages.
+Certains PDF affichent un texte juste mais en contiennent un autre, ou sont des documents numérisés que l'OCR lit mal.
+Exemple : la **circulaire n° 1/2017** (tarif de la responsabilité civile automobile) affiche 94, 110, 140 DT… alors que le
+texte caché du fichier français donne 49, 111, 191 : le site a publié ces chiffres faux jusqu'au 26/12/2026.
 
-- Les passages concernés ont été relus sur l'image des pages et notés dans `data/reference/relectures.json` (texte erroné,
-  texte relu, motif, date). Les montants du tarif ont été recoupés avec la version arabe signée du même texte.
-- `oat/relectures.py` les applique à l'export, seulement si le PDF est celui qui a été relu (même SHA-256) et si chaque
-  passage erroné est trouvé une seule fois ; sinon rien n'est changé et l'écart est signalé dans le journal.
-- La page du texte affiche « Montants des tableaux relus à l'œil sur l'image du PDF officiel », avec la date.
+- Les passages ou les textes entiers relus sont notés dans `data/reference/relectures.json` (motif, date, empreinte du
+  fichier) et `data/reference/textes_relus/`. `oat/relectures.py` ne les applique qu'au fichier relu (même SHA-256), et
+  seulement si chaque passage erroné est trouvé une seule fois ; sinon rien n'est changé et l'écart est signalé.
+- La page du texte annonce la relecture et sa date.
+- Note commune n° 5/2026 : les annexes (listes de codes douaniers, pages 6 à 41) ne sont pas reprises ; le texte le dit.
+- **Écart entre les deux versions de la circulaire n° 1/2017**, laissé tel quel : au-delà de 3,5 tonnes, transport pour des
+  tiers, la version arabe signée prévoit 4 DT par quintal (قنطار) de charge utile, la version française 4 DT par tonne ;
+  pour l'usage agricole, l'arabe compte le poids total et le français la charge utile.
+
+### Textes modifiés ou abrogés depuis la copie publiée (27/12/2026)
+
+- La FTUSA et le CGA gardent en ligne la version d'origine de textes modifiés depuis. Les changements signalés par le code
+  des assurances du CGA sont relevés dans `data/reference/textes_modifies.json` (11 textes). La page du texte les liste et
+  mène au passage à jour ; la liste des textes porte « Modifié depuis » ou « Abrogé ».
+- **Limite** : un changement que le code du CGA ne signale pas n'est pas annoncé.
+- Décret n° 2016-1140 : le jour diffère entre les versions française (26 août) et arabe (25 août) du code ; il n'est pas
+  donné.
+
+### Une page par texte, adresses conservées (27/12/2026)
+
+- Un même texte rangé sous deux références, ou un même fichier donné par deux liens, n'a plus qu'une page. L'ancienne
+  adresse renvoie à la nouvelle (`anciennes_adresses` dans `data/public/reglementation.json`).
 
 ### Comparaison de versions d'un texte (22/12/2026)
 

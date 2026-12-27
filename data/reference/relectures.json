@@ -1,5 +1,5 @@
 {
- "note": "Passages de textes officiels relus à l'œil sur l'image du PDF, quand le texte extrait du fichier est faux. Une relecture ne s'applique qu'au fichier relu (sha256) et si le passage erroné est trouvé une seule fois : voir collector/oat/relectures.py.",
+ "note": "Passages ou documents entiers relus sur l'image du PDF, quand le texte extrait du fichier est faux. « remplacements » corrige quelques passages ; « texte » renvoie au document entier relu, dans data/reference/textes_relus/. « extraits » ne garde d'une page du Journal officiel que les textes annoncés par la source. Rien ne s'applique à un autre fichier que celui qui a été relu (sha256), ni si un passage n'est pas trouvé une seule fois : voir collector/oat/relectures.py.",
  "textes": [
   {
    "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Circulaire_MF_n___01_2017_du_28_fevrier_Tarif_RC_Auto.pdf",
@@ -62,6 +62,277 @@
     {
      "avant": "5 900 4 900 3 9000 2 0؟9 90 1",
      "apres": "القسم 7: 200 %\nالقسم 6: 170 %\nالقسم 5: 150 %\nالقسم 4: 120 %\nالقسم 3: 100 %\nالقسم 2: 90 %\nالقسم 1: 80 %"
+    }
+   ]
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.4.pdf",
+   "sha256": "8818695900d310cfc0b4f1381508c5425a47ec7dd850892a2104983ba187fbe1",
+   "relu_le": "2026-12-26",
+   "motif": "Le PDF n'est lisible que sur l'image de ses 26 pages : le texte extrait était tronqué. Décret du 18 février 1954, arrêté du 26 mai 1961 et statuts types reconnus par OCR (deux lectures) puis comparés ligne à ligne à l'image de chaque page. Les fautes de l'original sont gardées (« 15 سبتمبر 1954 », « 24 جمادى الثانية 1373 (13 فيفري 1954) »…).",
+   "texte": "decret-1954-02-18-mutuelles.ar"
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/reglement_CGA_n___2023-01_2023.pdf",
+   "sha256": "eec4e93e7215b06eab9f30b40957944b40de137de2d8794aa046ea6fa28e2805",
+   "relu_le": "2026-12-26",
+   "motif": "Document numérisé : le texte posé par le scanner dans le PDF est plein de fautes. Texte entier reconnu de nouveau (Tesseract, deux lectures) puis comparé ligne à ligne à l'image de chaque page. Les deux formulaires annexés, à remplir, ne sont pas repris.",
+   "texte": "reglement-cga-2023-01.fr"
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Reglement_1_2020-Preparation_adoption_IFRS.pdf",
+   "sha256": "61b330c6ce6471cddb70874e3594d88e8ea636cd8fbb631373dca32baf636b03",
+   "relu_le": "2026-12-26",
+   "motif": "Document numérisé : le texte posé par le scanner dans le PDF est plein de fautes. Texte entier reconnu de nouveau (Tesseract, deux lectures) puis comparé ligne à ligne à l'image de chaque page.",
+   "texte": "decision-cga-2020-01.fr"
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/reglement1-2022-qqs_asspects_de_la_gestion_fin_Comptable_des_societes_Takaful.pdf",
+   "sha256": "a7d7d4231100f2aba37a069316c24d933591912dc38bf8ed63f8038919cd8fa6",
+   "relu_le": "2026-12-26",
+   "motif": "Document numérisé : le texte posé par le scanner dans le PDF est plein de fautes. Texte entier reconnu de nouveau (Tesseract, deux lectures) puis comparé ligne à ligne à l'image de chaque page.",
+   "texte": "reglement-cga-2022-01-takaful.fr"
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Reglement_02-2022.pdf",
+   "sha256": "9dacbcb65a67dc99bcde03f4604d7f9763ecebd7d998b0054070b1031bf36023",
+   "relu_le": "2026-12-26",
+   "motif": "Document numérisé : le texte posé par le scanner dans le PDF est plein de fautes. Texte entier reconnu de nouveau (Tesseract, deux lectures) puis comparé ligne à ligne à l'image de chaque page.",
+   "texte": "reglement-cga-2022-02.fr"
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Traite_de_Nomination-types_des_agents_d_assurance_AR.pdf",
+   "sha256": "5341bc3d6575695a99d9d266daab25c64cf7826f75dd765c34afcf62907359dc",
+   "relu_le": "2026-12-26",
+   "motif": "Le texte contenu dans le PDF donne d'autres numéros et d'autres années (« عدد 42 لسنة 2994 », « الفصل 87 ») que ceux qui s'affichent sur la page (loi n° 24 de 1992, article 78, 23 octobre et 31 décembre 2015). Relus sur l'image de la page.",
+   "remplacements": [
+    {
+     "avant": "عدد 42 لسنة 2994 المؤّرخ في 9 مارس 2994",
+     "apres": "عدد 24 لسنة 1992 المؤّرخ في 9 مارس 1992"
+    },
+    {
+     "avant": "الفصل 87 منها",
+     "apres": "الفصل 78 منها"
+    },
+    {
+     "avant": "بتاريخ 42 أكتوبر 4122",
+     "apres": "بتاريخ 23 أكتوبر 2015"
+    },
+    {
+     "avant": "المنصوص عليه بالفصل 87 من",
+     "apres": "المنصوص عليه بالفصل 78 من"
+    },
+    {
+     "avant": "تونس، في 22 ديسمبر 4122",
+     "apres": "تونس، في 31 ديسمبر 2015"
+    }
+   ]
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/95-35-887.pdf",
+   "sha256": "9ae1b979e3e3623cc073a9518eaae84bedd42a0be1bbce97a2611ef22d266b2b",
+   "relu_le": "2026-12-26",
+   "motif": "La page 1 (loi n° 95 de 1999) est faite d'images : elle manquait dans le texte extrait. Les pages 2 à 6 sont des pages du Journal officiel (n° 32 du 19 avril 2019 et n° 85 du 22 octobre 2019) où d'autres textes se mêlent. Repris à l'œil sur l'image des 6 pages : loi n° 95 de 1999, loi n° 36 de 2019 et décret gouvernemental n° 889 de 2019. Les textes sans rapport des mêmes pages (loi n° 35, décrets n° 887, 888, 890 et 891 de 2019) ne sont pas repris.",
+   "texte": "loi-1999-95-garantie-exportations.ar"
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Decret_N419__2019_Arabe.pdf",
+   "sha256": "298c4140e8964c3d43f8b06549180ac481858f8532317a4fb68c26e7cde3d090",
+   "relu_le": "2026-12-26",
+   "motif": "Page numérisée : l'OCR a sauté une ligne du titre, imprimé en bleu, du décret modificatif n° 457 du 31 mai 2019 et mal lu trois passages de ses articles 1 et 2. Relus sur l'image de la page 9.",
+   "remplacements": [
+    {
+     "avant": "أمر حكومي عدد 457 لسنة 9 مؤرخ في 31 ماي 2019 المؤرخ فى 17 ماي 2019 المتعلق",
+     "apres": "أمر حكومي عدد 457 لسنة 2019 مؤرخ في 31 ماي 2019 يتعلق بتنقيح وإتمام الأمر الحكومي عدد 419 لسنة 2019 المؤرخ في 17 ماي 2019 المتعلق"
+    },
+    {
+     "avant": "المؤرخ في 17 ماي 2019 المشار إليه الفصل 2 (القائمة الوطنية):",
+     "apres": "المؤرخ في 17 ماي 2019 المشار إليه أعلاه وتعوض بالأحكام التالية:\nالفصل 2 (القائمة الوطنية):"
+    },
+    {
+     "avant": "من هذا الفصل.2 من جانب واحد ومن دون إنذار مسبق للشخص أى الكيان المعني.",
+     "apres": "من هذا الفصل، من جانب واحد ومن دون إنذار مسبق للشخص أو الكيان المعني."
+    },
+    {
+     "avant": "الواردة بالفصل 8 من الأمر الحكومي عدد 9 لسنة 2019",
+     "apres": "الواردة بالفصل 8 من الأمر الحكومي عدد 419 لسنة 2019"
+    }
+   ]
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/8.2.7.pdf",
+   "sha256": "20f52edf6c06d221e07480a1c299e172cf83558949d0d02fe600a968f70d5273",
+   "relu_le": "2026-12-26",
+   "motif": "Page numérisée : l'OCR a mal lu l'année du titre (« 26 جوان 0 »), des dates et l'article 2. Texte entier repris à l'œil sur l'image de la page. La faute de l'original est gardée : la norme sur les revenus y porte le numéro 26 (version française : NC 28).",
+   "texte": "arrete-2000-06-26-normes-comptables.ar"
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/06/مذكرة-عامة-عدد-13-لسنة-2026.pdf",
+   "sha256": "3717c0a1f5997c4ee9be8fb4ba0b0572e3ac7fdeed5a1fe0aa294ef18b43e05b",
+   "relu_le": "2026-12-27",
+   "motif": "La police du PDF perd ou échange des lettres (« القناون عند 17 لسنة 2025 المنرخ ») et l'OCR change les taux de l'impôt sur la fortune (« 2005 » et « 901 » pour 0,5 % et 1 %). Les dix pages ont été relues sur leur image ; tous les nombres concordent avec ceux que contient le fichier.",
+   "texte": "note-commune-2026-13-impot-fortune.ar"
+  },
+  {
+   "url": "https://drive.google.com/file/d/1UFEEGphVNNI267a_5NgYWqclRIwEIVDO/view?usp=drive_link",
+   "sha256": "8a3af22141b0ebda3ff513d9743cd8939c7b7183abd2da2cfe2a850e2cebe222",
+   "relu_le": "2026-12-27",
+   "motif": "Les traits d'étirement d'un paragraphe et d'un mot sont enregistrés comme des alifs (« الإرشاااااااادي »). Relus sur l'image des pages 3 et 4.",
+   "remplacements": [
+    {
+     "avant": "حيث يقدم هذا الدليل الإرشاااااااادي توضااااااايحات ولرشاااااااادات دقيقة لكافة المؤساااااااساااااااات المالية والأعماااال والمهن غير الماااالياااة المحاااددة وجميع المعنيين بتنفياااذ القرارات الأممياااة الصاااااااااااااااادرة عن مجلس الأمن التاااابع للأمم المتحااادة والمتعلقاااة بمكاااافحاااة تمويااال الإرهااااب ومنع تمويااال انتشااااااااااااااار أسلحة الدمار الشامل.",
+     "apres": "حيث يقدم هذا الدليل الإرشادي توضيحات وإرشادات دقيقة لكافة المؤسسات المالية والأعمال والمهن غير المالية المحددة وجميع المعنيين بتنفيذ القرارات الأممية الصادرة عن مجلس الأمن التابع للأمم المتحدة والمتعلقة بمكافحة تمويل الإرهاب ومنع تمويل انتشار أسلحة الدمار الشامل."
+    },
+    {
+     "avant": "الاااااموقع",
+     "apres": "الموقع"
+    }
+   ]
+  },
+  {
+   "url": "https://drive.google.com/file/d/1UFEEGphVNNI267a_5NgYWqclRIwEIVDO/view?usp=sharing",
+   "sha256": "8a3af22141b0ebda3ff513d9743cd8939c7b7183abd2da2cfe2a850e2cebe222",
+   "relu_le": "2026-12-27",
+   "motif": "Les traits d'étirement d'un paragraphe et d'un mot sont enregistrés comme des alifs (« الإرشاااااااادي »). Relus sur l'image des pages 3 et 4.",
+   "remplacements": [
+    {
+     "avant": "حيث يقدم هذا الدليل الإرشاااااااادي توضااااااايحات ولرشاااااااادات دقيقة لكافة المؤساااااااساااااااات المالية والأعماااال والمهن غير الماااالياااة المحاااددة وجميع المعنيين بتنفياااذ القرارات الأممياااة الصاااااااااااااااادرة عن مجلس الأمن التاااابع للأمم المتحااادة والمتعلقاااة بمكاااافحاااة تمويااال الإرهااااب ومنع تمويااال انتشااااااااااااااار أسلحة الدمار الشامل.",
+     "apres": "حيث يقدم هذا الدليل الإرشادي توضيحات وإرشادات دقيقة لكافة المؤسسات المالية والأعمال والمهن غير المالية المحددة وجميع المعنيين بتنفيذ القرارات الأممية الصادرة عن مجلس الأمن التابع للأمم المتحدة والمتعلقة بمكافحة تمويل الإرهاب ومنع تمويل انتشار أسلحة الدمار الشامل."
+    },
+    {
+     "avant": "الاااااموقع",
+     "apres": "الموقع"
+    }
+   ]
+  },
+  {
+   "url": "https://jibaya.tn/wp-content/uploads/2026/03/مذكرة-عامة-عدد-05.pdf",
+   "sha256": "3b77055ef6dffc4e99ff93e0c11e1715511c11bce52b8a5ecf574b41d07b28f3",
+   "relu_le": "2026-12-27",
+   "motif": "La police du PDF perd des lettres et l'OCR change les taux (« 902,5 » pour 2,5 %). Les cinq pages de la note ont été relues sur leur image. Les annexes (pages 6 à 41, listes de codes douaniers) ne sont pas reprises : l'OCR n'en lit juste qu'une partie des codes ; le texte renvoie au PDF.",
+   "texte": "note-commune-2026-05-environnement.ar"
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/circulaire_2017.pdf",
+   "sha256": "3b0d3b3d3e8286c778dbfde950d83aa2414627e3a8cc9d415b0b0efbb1dbd90c",
+   "relu_le": "2026-12-27",
+   "texte": "circulaire-2017-1-tarif-rc-auto.ar",
+   "motif": "PDF numérisé : l'OCR perdait ou déformait les montants des tableaux."
+  }
+ ],
+ "extraits": [
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Decret2018_1.pdf",
+   "sha256": "e62c8f401c9cfdd232e40abdb67d40cf09db89f8bbac09040b7636ea3ea26029",
+   "motif": "Nominations avant le décret ; nomination et décret de naturalisation après sa signature.",
+   "passages": [
+    {
+     "titre": "Décret gouvernemental n° 2018-1 du 4 janvier 2018, portant sur les procédures de mise en œuvre des résolutions prises par les instances onusiennes compétentes liées à la répression du financement du terrorisme.",
+     "fin": "Par décret gouvernemental n° 2018-2 du 4 janvier 2018."
+    }
+   ]
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Decret2019_54Arabe.pdf",
+   "sha256": "e2862b511647e4b29be3fea1b12ff3d46bd30f9108b051416081e9dd60818d0d",
+   "motif": "Fin du décret gouvernemental précédent avant le titre ; nomination (décret n° 55) après la signature.",
+   "passages": [
+    {
+     "titre": "أمر حكومي عدد 54 لسنة 2019 مؤرخ في 21 جانفي 2019 يتعلّق بضبط آليات ومعايير تحديد المستفيد الحقيقي.",
+     "fin": "بمقتضى أمر حكومي عدد 55 لسنة 2019"
+    }
+   ]
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Loi2018_52Arabe.pdf",
+   "sha256": "c778a364dc8bab26ab2fa3627022cb1d05dca620de2d639451f17745eaecfe55",
+   "motif": "Articles 54 à 59 de la loi organique précédente (instance des droits de l'homme) avant le titre.",
+   "passages": [
+    {
+     "titre": "قانون عدد 52 لسنة 2018 مؤرخ في 29 أكتوبر 2018 يتعلق بالسجل الوطني للمؤسسات(1)."
+    }
+   ]
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Arrete_du_Ministre_des_Finances_en_date_du_24_juillet_2019_relative_a_la_modification_de_l_arrete_en_date_du_1er_mars_2016_portant_fixation_des_montants_prevus.pdf",
+   "sha256": "61ecc7b859f70e65b55ed093bf5969418faa7610b819cbe7937226a18fe404cc",
+   "motif": "Liste de noms d'un autre arrêté avant le titre ; ouverture d'un concours et nominations après la signature.",
+   "passages": [
+    {
+     "titre": "قرار من وزير المالية مؤرخ في 24 جويلية 2019 يتعلق بتنقيح القرار المؤرخ في 1 مارس 2016 المتعلق بتحديد المبالغ المنصوص عليها بالفصول 100 و107 و108 و114 و140 من القانون الأساسي عدد 26 لسنة 2015 المؤرخ في 7 أوت 2015 المتعلق بمكافحة الإرهاب ومنع غسل الأموال.",
+     "fin": "قرار من وزير المالية مؤرخ في 24 جويلية 2019 يتعلق بفتح مناظرة داخلية"
+    }
+   ]
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Arrete2022_2664_version_francaise.pdf",
+   "sha256": "12fcf0a911cd585d1c4ec207168bcd591bdc93f081ac115ed3ee31ae44725c4a",
+   "motif": "Début d'un arrêté du ministère de l'industrie après la signature.",
+   "passages": [
+    {
+     "titre": "Arrêté de la ministre des finances du 16 août 2022, portant nomination et renouvellement du mandat des membres du bureau central de tarification.",
+     "fin": "MINISTERE DE L’INDUSTRIE, DES MINES ET DE L’ENERGIE"
+    }
+   ]
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Arrete2022_2664Arabe.pdf",
+   "sha256": "d90811a5e4b3c8af80d0e7514e9a6caf7265259a4fab7ee32c0f4d6928cfb765",
+   "motif": "Début d'un arrêté du ministère de l'industrie après la signature.",
+   "passages": [
+    {
+     "titre": "قرار من وزيرة المالية مؤرخ في 16 أوت 2022 يتعلق بتعيين أعضاء وتجديد العضوية بالمكتب المركزي للتعريفة.",
+     "fin": "قرار من وزيرة الصناعة والمناجم والطاقة ووزير الداخلية"
+    }
+   ]
+  },
+  {
+   "url": "https://www.ftusanet.org/wp-content/uploads/2016/02/ATTESTATION-DASSURANCE.pdf",
+   "sha256": "e6aa8699614a33d305a1273beb43f6f85b30c84b6558447df762c5aa8a5b9d61",
+   "motif": "Nominations au ministère des finances avant le titre ; arrêté créant une commission budgétaire après la signature.",
+   "passages": [
+    {
+     "titre": "قرار من وزير المالية مؤرخ في 31 ديسمبر 2015 يتعلق بتنقيح قرار وزير المالية المؤرخ في 12 أفريل 2006 المتعلق بضبط شكل شهادة التأمين ومحتواها.",
+     "fin": "قرار من وزير المالية مؤرخ في 31 ديسمبر 2015 يتعلق بإحداث لجنة"
+    }
+   ]
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Assurance-Takaful.pdf",
+   "sha256": "72aef3717713fb495aa573bc8fed6ea9933bd850bac780b814d2825398c4f4f1",
+   "motif": "Nominations à la présidence du gouvernement avant le titre.",
+   "passages": [
+    {
+     "titre": "قرار من وزيرة المالية مؤرخ في 15 مارس 2022 يتعلق بضبط قاعدة احتساب عمولة الوكالة ونسبة المضاربة المنصوص عليهما بالفصل 205 من مجلة التأمين."
+    }
+   ]
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/comite_de_delivrance_des_permis-comite_de_delivrance_des_cartesprofessionnelles-1.pdf",
+   "sha256": "9397864b679cdfd67ffe5e32564a18f0f2c390de587f2894e2225984a8f70617",
+   "motif": "Le document du CGA réunit le décret et la nomination de deux membres de la commission en 2022 ; les autres nominations de la même page du Journal officiel ne sont pas reprises.",
+   "passages": [
+    {
+     "titre": "أمر عدد 2259 لسنة 1992 مؤرخ في 31 ديسمبر 1992 يضبط تركيبة وطرق تسيير اللجنة المنصوص عليها بالفصل 71 من مجلة التأمين.",
+     "fin": "بمقتضى قرار من وزيرة المالية مؤرخ في 15 مارس 2022."
+    },
+    {
+     "titre": "بمقتضى قرار من وزيرة المالية مؤرخ في 15 مارس 2022.",
+     "fin": "بمقتضى أمر رئاسي عدد 253 لسنة 2022"
+    }
+   ]
+  },
+  {
+   "url": "https://www.cga.gov.tn/fileadmin/contenus/pdf/Decret_N419__2019_Arabe.pdf",
+   "sha256": "298c4140e8964c3d43f8b06549180ac481858f8532317a4fb68c26e7cde3d090",
+   "motif": "Démission à la présidence de la République avant le titre ; nominations et autres décrets entre le décret n° 419 et celui qui le modifie.",
+   "passages": [
+    {
+     "titre": "أمر حكومي عدد 419 لسنة 2019 مؤرخ في 17 ماي 2019 يتعلق بضبط إجراءات تنفيذ القرارات الصادرة عن الهياكل الأممية المختصة المرتبطة بمنع تمويل الإرهاب ومنع تمويل انتشار أسلحة الدمار الشامل.",
+     "fin": "وزارة الشؤون الخارجية بمقتضى أمر حكومي عدد 420"
+    },
+    {
+     "titre": "أمر حكومي عدد 457 لسنة 9 مؤرخ في 31 ماي 2019 المؤرخ فى 17 ماي 2019 المتعلق بضبط إجراءات تنفيذ القرارات الصادرة عن الهياكل الأممية المختصة المرتبطة بمنع تمويل الإرهاب ومنع تمويل انتشار أسلحة الدمار الشامل."
     }
    ]
   }
