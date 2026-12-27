@@ -8,6 +8,9 @@ import { numero } from "./plan";
 const LIGNES = [
   { nom: "Automobile", prime: 600_000, taux: 0.12 }, { nom: "Santé", prime: 200_000, taux: 0.08 }, { nom: "Incendie et divers", prime: 150_000, taux: 0.2 }, { nom: "Vie", prime: 50_000, taux: 0.1 },
 ];
+/** Commissions de l'agence par branche, et indemnité du traité type (article 22) : 125 % auto et groupe, 235 % autres risques, épargne vie exclue. */
+const [cAuto, cSante, cDivers, cVie] = LIGNES.map((x) => x.prime * x.taux) as [number, number, number, number];
+const C = { auto: cAuto, sante: cSante, divers: cDivers, vie: cVie }, INDEMNITE = 1.25 * (cAuto + cSante) + 2.35 * cDivers;
 const PRIMES = LIGNES.reduce((s, x) => s + x.prime, 0), COM = LIGNES.reduce((s, x) => s + x.prime * x.taux, 0), CHARGES = 78_000;
 
 export function distribution(m: Marche) {
@@ -17,7 +20,7 @@ export function distribution(m: Marche) {
   const acq = COMPTE25.map((b) => ({ nom: b.nom, v: (b.acquisition / b.emises) * 100 })).sort((x, y) => y.v - x.v);
   return chapitre("distribution", {
     chapeau: "Personne ne se réveille avec l'envie d'acheter une assurance. Quelqu'un doit expliquer, comparer, rassurer, puis répondre au téléphone le jour de l'accident.",
-    objectifs: ["distinguer agent, courtier, producteur et banque ;", "savoir pour qui chacun travaille ;", "calculer une commission et le résultat d'une agence ;", "conduire un entretien de vente honnête ;", "mesurer la fidélité d'un portefeuille."],
+    objectifs: ["distinguer agent, courtier, producteur et banque ;", "savoir pour qui chacun travaille ;", "calculer une commission et le résultat d'une agence ;", "lire un traité de nomination et une convention de courtage ;", "conduire un entretien de vente honnête ;", "mesurer la fidélité d'un portefeuille."],
     ouverture: {
       titre: "La vitrine de Nour",
       blocs: [
@@ -56,6 +59,49 @@ export function distribution(m: Marche) {
         p("Ces frais comprennent les commissions et les autres coûts pour obtenir le contrat. Une petite prime demande autant de travail qu'une grande : son taux est donc plus élevé."),
         atelier("agence", "Ouvrez votre agence", "Trouvez le volume de primes qui fait vivre une équipe de trois personnes."),
       ),
+      section("traites", "Deux signatures : le traité de nomination et la convention",
+        p("Avant de vendre son premier contrat, un intermédiaire en signe un autre : le sien. L'agent signe un [[traite-nomination]], le courtier une [[convention-courtage]]. Ces pages décident de tout : qui garde l'argent, combien de jours, et ce qui se passe à la fin."),
+        h3("Le traité de nomination de l'agent"),
+        p("La loi impose un modèle commun. La FTUSA et le syndicat des agents, le SNAGAT, l'ont négocié ; le ministre des Finances l'a approuvé le 31 décembre 2015. Chaque compagnie ajoute ses dispositions particulières, comme les taux de commission. Elles ne peuvent pas réduire les droits du modèle."),
+        loi("Ce que Nour a signé", "Traité de nomination type des agents d'assurances, 1er octobre 2015", "traite-de-nomination-type-fdba74", undefined, [
+          "**Fidélité** : toute la production va à la compagnie. Pour en représenter une autre, il faut son accord ; elle répond dans le mois (article 3).",
+          "**Prime d'abord** : pas de premier contrat remis sans paiement comptant, sauf autorisation (article 8).",
+          "**Quittances impayées** : à rendre sous un mois pour l'automobile des particuliers, trois mois pour le reste. Après, l'agent peut les devoir lui-même (article 8).",
+          "**Compte à part** : les primes passent par un compte bancaire professionnel, que la compagnie peut consulter (articles 9 et 10).",
+          "**Départ** : chacun peut rompre avec un préavis de six mois (article 21).",
+        ]),
+        h3("Le cautionnement : une garantie, pas un droit d'entrée"),
+        p("L'agent encaisse l'argent d'un autre. La compagnie demande donc un [[cautionnement]] : espèces, titres, hypothèque, caution bancaire ou assurance caution. Le minimum est de 3 000 DT pour un débutant et de 5 000 DT pour un agent en exercice. Ensuite, un dixième des commissions s'y ajoute, jusqu'à un plafond calculé sur les primes encaissées l'année précédente."),
+        formule("Plafond mensuel", "÷", "primes encaissées", "12"),
+        p("Le plafond baisse quand l'argent circule vite : moitié moins si l'agent rend ses comptes tous les quinze jours, trois quarts de moins s'il les rend chaque semaine."),
+        calcul("Le cautionnement de Nour", `${dt(PRIMES)} de primes encaissées l'an dernier.`, [["Comptes rendus chaque mois", `${nb(PRIMES)} ÷ 12`, dt(Math.round(PRIMES / 12))], ["Tous les quinze jours", "moitié", dt(Math.round(PRIMES / 24))], ["Chaque semaine", "un quart", dt(Math.round(PRIMES / 48)), true]], "Rendre ses comptes chaque semaine libère plus de 62 000 DT. La discipline a un prix, et il est en faveur de l'agence."),
+        h3("Partir sans tout perdre"),
+        p("Le [[portefeuille]] appartient à la compagnie (article 78 du code). Un agent qui s'en va ne vend donc pas ses clients comme on vend un stock. Il a deux voies : présenter un successeur que la compagnie accepte, ou recevoir une [[indemnite-compensatrice]]."),
+        tableau("L'indemnité de Nour, au jour du départ", ["Branche", "Commission moyenne", "Coefficient", "Indemnité"], [["Automobile", nb(C.auto), "125 %", nb(C.auto * 1.25)], ["Santé de groupe", nb(C.sante), "125 %", nb(C.sante * 1.25)], ["Incendie et divers", nb(C.divers), "235 %", nb(C.divers * 2.35)], ["Épargne vie", nb(C.vie), "exclue", "0"], ["Total", "", "", nb(INDEMNITE)]], { droite: [1, 2, 3], total: true, note: "Exemple fictif, en dinars. Commission moyenne des deux derniers exercices, supposés identiques ; tous les contrats sont à tacite reconduction. Coefficients réels : traité type, article 22." }),
+        p(`La compagnie verse la moitié à la signature de l'accord, soit ${dt(INDEMNITE / 2)}, puis un quart à six mois et un quart à un an. En échange, l'agent ne présente plus d'assurances pendant trois ans. S'il décède, ses héritiers touchent l'indemnité ; ses proches sont prioritaires pour lui succéder, s'ils remplissent les conditions de la carte.`),
+        p("Un agent révoqué pour faute grave n'est pas dans ce cas. S'il juge la décision abusive, une commission de conciliation, où siègent des agents, examine d'abord le dossier."),
+        h3("La convention de courtage"),
+        p("Le courtier travaille pour son client. Pourquoi signer avec la compagnie ? Parce qu'elle lui confie souvent deux choses : encaisser les primes et payer des sinistres en son nom. Depuis 2022, un règlement du CGA encadre ce moment où l'argent change de mains."),
+        loi("Pas de courtier sans convention signée", "Règlement du CGA n° 2 du 24 juin 2022, articles 2 à 7", "reglement-2022-2", undefined, [
+          "La convention fixe les délais d'encaissement et de versement, la commission, la gestion des sinistres, **la fréquence des inspections** et la fin de la relation.",
+          "Les primes vont sur un compte professionnel dès leur encaissement, puis à la compagnie **sous 15 jours**, sauf autre accord.",
+          "Au-delà de **500 000 DT de primes** avec une compagnie, un compte lui est réservé.",
+          "Chaque trimestre, la compagnie envoie la liste des primes en retard ; le courtier répond **sous 10 jours**.",
+          "Conventions et pièces se gardent **au moins 10 ans**.",
+        ]),
+        tableau("Le traité et la convention, côte à côte", ["", "Traité de nomination", "Convention de courtage"], [
+          ["**Qui signe ?**", "L'agent et sa compagnie", "Le courtier et chaque compagnie"],
+          ["**Qui est représenté ?**", "La compagnie", "Le client ; la compagnie seulement pour l'argent qu'elle confie"],
+          ["**Modèle**", "Traité type obligatoire", "Texte libre, avec des clauses obligatoires"],
+          ["**Exclusivité**", "Oui, sauf accord", "Non"],
+          ["**Garantie**", "Cautionnement", "Non prévue par le règlement de 2022"],
+          ["**À la fin**", "Indemnité compensatrice possible", "Ce que la convention prévoit"],
+        ], { largeurs: [24, 36, 40] }),
+        erreur("Garder la prime « jusqu'à la fin du mois »", "« Le client m'a payé le 3. Je verserai avec le reste. »",
+          ["Un simple retard", "Passé le délai, la somme devient une dette de l'intermédiaire. La compagnie doit la provisionner à 100 %."],
+          ["Encaisser, inscrire, verser", "Le même jour sur le compte professionnel, puis à la compagnie dans le délai signé."]),
+        p(`Comment la compagnie vérifie-t-elle tout cela ? Elle envoie quelqu'un compter. C'est l'inspection, au chapitre ${numero("conformite")}.`),
+      ),
       section("vendre", "Conduire une vente honnête",
         p("Une bonne vente ne commence pas par un tarif. Elle commence par des questions."),
         p(`Avant même de proposer, il faut savoir à qui l'on vend. La loi contre le blanchiment et le financement du terrorisme oblige à identifier le client et le bénéficiaire réel, à se méfier des versements inhabituels et à garder les documents. L'assurance vie est la plus exposée, parce qu'elle permet de faire entrer puis sortir de grosses sommes. Le chapitre ${numero("conformite")} donne les seuils et la marche à suivre.`),
@@ -76,7 +122,7 @@ export function distribution(m: Marche) {
         p("Trouver un client coûte plus de temps que le garder. Deux chiffres suffisent pour suivre la santé d'une agence."),
         calcul("Le tableau de bord de Nour", "500 clients en janvier ; 440 d'entre eux ont renouvelé ; 680 contrats en tout.", [["Taux de fidélité", "440 ÷ 500", pct(0.88)], ["Contrats par client", "680 ÷ 500", nb(1.36, 2), true]], "Un client qui possède trois contrats part moins facilement qu'un client qui n'en a qu'un."),
         lignes("Dix points de fidélité changent tout en cinq ans", { alt: "Clients restants selon le taux de fidélité.", unite: "", dec: 0, axe: "Années", x: [0, 1, 2, 3, 4, 5], series: [{ nom: "Fidélité 90 %", c: "prix", v: [0, 1, 2, 3, 4, 5].map((k) => Math.round(500 * 0.9 ** k)) }, { nom: "Fidélité 80 %", c: "cout", v: [0, 1, 2, 3, 4, 5].map((k) => Math.round(500 * 0.8 ** k)) }] }, { source: "Calcul du cours : 500 clients au départ, aucun nouveau client." }),
-        p("Le [[portefeuille]] de l'agent, c'est-à-dire l'ensemble des contrats, appartient à la compagnie (article 78). Un agent qui s'en va ne vend donc pas ses clients. Il peut avoir droit à une indemnité compensatrice, calculée sur ses commissions."),
+        p("Cette fidélité compte jusqu'au dernier jour : l'indemnité de départ se calcule sur les commissions des contrats qui se renouvellent."),
       ),
     ],
     essentiel: [
@@ -84,6 +130,7 @@ export function distribution(m: Marche) {
       "La carte professionnelle et l'inscription au registre du CGA sont obligatoires.",
       "Commission = prime nette × taux ; elle est déjà comprise dans la prime.",
       "Les primes encaissées appartiennent à la compagnie : y toucher coûte la carte.",
+      "L'agent signe un traité de nomination type, le courtier une convention avec chaque compagnie.",
       "Écouter, reformuler, proposer, vérifier, suivre.",
       "La fidélité d'un portefeuille vaut plus qu'une campagne de publicité.",
     ],
@@ -93,9 +140,15 @@ export function distribution(m: Marche) {
       exo("La fidélité", "Une agence avait 800 clients. Un an après, 680 sont toujours là. Quel est le taux de fidélité ? Avec le même taux, combien en restera-t-il un an plus tard ?", [["Fidélité", 85, "%"], ["Clients restants", 578, ""]], `680 ÷ 800 = **${pct(0.85)}**.`, "680 × 85 % = **578**."),
       exo("Le bon canal", "Un hôtel veut comparer les offres de six compagnies. Un agent représente deux compagnies. Combien d'offres l'agent ne pourra-t-il pas présenter ? Quel intermédiaire convient mieux ?", [["Offres manquantes", 4, ""]], "6 − 2 = **4**. Le courtier convient mieux : il est mandaté par le client et n'est pas tenu dans le choix des compagnies."),
       exo("Vendre deux fois mieux", "Une agence a 1 000 clients et 1 200 contrats. La commission moyenne est de 90 DT par contrat. Combien gagne-t-elle de plus si elle passe à 1,5 contrat par client ?", [["Commission supplémentaire", 27_000, "DT"]], `1 000 × 1,5 = 1 500 contrats, soit 300 de plus. 300 × 90 = **${dt(27_000)}**.`),
+      exo("Le cautionnement", "Un agent a encaissé 720 000 DT de primes l'an dernier. Il rend ses comptes toutes les semaines. Quel est le plafond de son cautionnement ?", [["Plafond", 15_000, "DT"]], "Plafond mensuel : 720 000 ÷ 12 = 60 000 DT.", `Chaque semaine, il baisse des trois quarts : 60 000 × 25 % = **${dt(15_000)}**.`),
+      exo("L'indemnité de départ", "Un agent part à la retraite. Ses commissions annuelles moyennes sont de 40 000 DT en automobile et de 20 000 DT en incendie, sur des contrats à tacite reconduction. Quelle indemnité reçoit-il ? Combien le jour de la signature ?", [["Indemnité", 97_000, "DT"], ["À la signature", 48_500, "DT"]], "40 000 × 125 % = 50 000 DT ; 20 000 × 235 % = 47 000 DT.", `Total : **${dt(97_000)}**, dont la moitié à la signature : **${dt(48_500)}**.`),
     ],
     sources: [
       CODE("articles 69 à 78"),
+      source("Traité de nomination type", "FTUSA et SNAGAT, 1er octobre 2015, articles 3, 8 à 11 et 15 à 23", "reglementation/traite-de-nomination-type-fdba74"),
+      source("Approbation du traité type", "décision du ministre des Finances du 31 décembre 2015", "reglementation/arrete-1992-9-art1"),
+      source("Relation entre courtiers et sociétés", "règlement du CGA n° 2 du 24 juin 2022", "reglementation/reglement-2022-2"),
+      source("Créances sur les intermédiaires", "décision du CGA n° 1 du 1er décembre 2021, articles 3, 4 et 8", "reglementation/decision-2021-1"),
       source("Contrats collectifs et conventions bancaires", "règlement du CGA n° 3-2022", "reglementation/reglement-2022-3"),
       source("Lutte contre le blanchiment", "loi organique n° 2015-26 du 7 août 2015", "reglementation/loi-2015-26"),
       source("Réseau et répartition géographique", "CGA, rapports annuels, structure du marché et annexe 2", "agents"),

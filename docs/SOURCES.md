@@ -1569,3 +1569,14 @@ en fin de chapitre, avec la page.
   règlement du CGA n° 1 de 2022, les états financiers 2025 de Zitouna Takaful et d'At-Takafulia publiés par le CMF, et
   la note du cabinet CKT (cktaudit.com) pour la date d'application (exercices ouverts à compter du 1er janvier 2018).
   Les écritures sont des exemples fictifs aux intitulés simplifiés ; aucun numéro de paragraphe n'est cité.
+
+### Cours : traité de nomination, convention de courtage, audit, inspection, contrôle de gestion (27/12/2026)
+
+- **Traité de nomination type** (FTUSA et SNAGAT, 1er octobre 2015, 15 pages scannées) :
+  https://www.ftusanet.org/wp-content/uploads/2016/02/Trait%C3%A9-de-nomination-type.pdf, lu par OCR ; pages 10
+  (cautionnement) et 13 (indemnité, 125 % et 235 %) relues sur l'image. Approuvé par le ministre des Finances le 31/12/2015.
+- **Convention de courtage** : règlement du CGA n° 2/2022, comparé dans ses versions française et arabe.
+- **Créances sur les intermédiaires** : décision du CGA n° 1/2021. **Audit et inspection** : NCT 27, paragraphes 19 et 20.
+- **Contrôle de gestion** : aucun texte ne l'impose ; section pédagogique, chiffres fictifs signalés.
+- **Répartition par gouvernorat** : l'annexe 2 des rapports du CGA ne la donne que pour les agents. Pour les courtiers,
+  seul un effectif national est publié.

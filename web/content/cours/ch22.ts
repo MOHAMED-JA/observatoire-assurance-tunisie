@@ -7,13 +7,16 @@ import { numero } from "./plan";
 /** Le dossier de l'ouverture, noté de 1 à 4 sur les quatre axes. */
 const D = { client: 3, produit: 4, canal: 3, zone: 1 }, N = note(D);
 if (nb(N, 1) !== "3,1" || niveau({ note: N, especes: 0, ppe: false }) !== "renforcée") throw new Error("Chapitre 22 : la note du dossier ne correspond plus au texte.");
+/** Budget automobile fictif : contrats et prime moyenne, prévus puis réalisés. */
+const B = { n0: 40_000, p0: 500, n1: 38_000, p1: 520 };
+if (B.n1 * B.p1 - B.n0 * B.p0 !== -240_000 || (B.n1 - B.n0) * B.p0 + (B.p1 - B.p0) * B.n1 !== -240_000) throw new Error("Chapitre 22 : les écarts du budget ne correspondent plus au texte.");
 const INS = "https://www.ins.tn/sites/default/files/2020-04/Loi%2063-2004%20Fr.pdf";
 const T = (slug: string, x: string) => `[${x}](https://mohamed-ja.github.io/observatoire-assurance-tunisie/fr/reglementation/${slug}/)`;
 
 export function conformite() {
   return chapitre("conformite", {
     chapeau: "Une compagnie peut être rentable, bien réassurée, et se mettre en danger avec un seul dossier. La conformité veille à ce que l'argent, les données et les promesses circulent dans les règles.",
-    objectifs: ["situer la conformité parmi les fonctions de contrôle ;", "identifier un client et le bénéficiaire effectif ;", "choisir le bon niveau de vigilance ;", "savoir quoi faire, et quoi taire, devant une opération suspecte ;", "protéger les données personnelles d'un dossier."],
+    objectifs: ["situer la conformité parmi les fonctions de contrôle ;", "identifier un client et le bénéficiaire effectif ;", "choisir le bon niveau de vigilance ;", "savoir quoi faire, et quoi taire, devant une opération suspecte ;", "protéger les données personnelles d'un dossier ;", "distinguer audit, inspection et contrôle de gestion."],
     ouverture: {
       titre: "Vendredi, 16 h 40",
       blocs: [
@@ -163,6 +166,67 @@ export function conformite() {
         h3("Et ailleurs ?"),
         p("Ces règles ne sont pas une invention tunisienne. Un organisme intergouvernemental, le GAFI, publie des recommandations que chaque pays traduit dans ses lois. Il évalue ensuite les pays et publie ses listes. Un pays mal noté voit ses paiements internationaux contrôlés de plus près : la rigueur d'une agence de quartier compte donc aussi pour l'économie."),
       ),
+      section("audit", "Auditer, inspecter : aller voir sur place",
+        p("Un rapport peut être parfait et la caisse vide. À un moment, quelqu'un doit se déplacer, ouvrir le tiroir et compter. Quatre métiers contrôlent une compagnie, et on les confond souvent."),
+        tableau("Quatre contrôles à ne pas confondre", ["Qui ?", "Sa question", "Son terrain", "À qui il parle"], [
+          ["**Auditeur interne**", "Le système marche-t-il ?", "un processus entier, du début à la fin", "au comité d'audit"],
+          ["**Inspecteur**", "Cette agence est-elle en règle ?", "une agence, sa caisse, ses documents", "à la direction"],
+          ["**Contrôleur de gestion**", "Allons-nous vers l'objectif ?", "les chiffres de tous les mois", "aux directeurs"],
+          ["**Commissaire aux comptes**", "Les comptes sont-ils sincères ?", "les états financiers", "aux actionnaires"],
+        ], { largeurs: [25, 28, 28, 19], note: "Organisation courante ; les rattachements varient d'une compagnie à l'autre. L'inspecteur commercial, lui, anime les ventes : son métier est au chapitre " + numero("metiers") + "." }),
+        loi("Contrôler aussi le réseau", "Norme comptable tunisienne n° 27, paragraphes 19 et 20", "norme-27", undefined, [
+          "La compagnie se dote d'une **structure d'audit interne**, indépendante et compétente.",
+          "Elle charge l'audit, ou un **service d'inspection**, de suivre les risques nés des intermédiaires.",
+          "Trois vérifications : ils **paient** ce qu'ils doivent, ils **transmettent vite** contrats et sinistres, leurs informations sont **fiables**.",
+        ]),
+        h3("Une mission d'audit, du début à la fin"),
+        etapes("L'audit des sinistres automobiles", { etapes: [
+          { t: "Préparer", x: "Lire les procédures, chercher où une erreur coûterait cher, écrire le programme.", c: "prix" },
+          { t: "Tester", x: "Tirer 40 dossiers au hasard et refaire chaque contrôle, pièce en main.", c: "cie" },
+          { t: "Discuter", x: "Montrer les constats au service. Il répond, corrige ou conteste.", c: "taxe" },
+          { t: "Conclure", x: "Un constat, sa cause, son risque, une recommandation, un responsable, une date.", c: "cout" },
+          { t: "Suivre", x: "Revenir six mois plus tard. Une recommandation non suivie n'a servi à rien.", c: "prix" },
+        ] }, { note: "Exemple d'organisation proposé par le cours." }),
+        calcul("Ce que disent quarante dossiers", "Sur 40 dossiers tirés au sort parmi 2 400, 6 ont été payés sans rapport d'expert.", [["Taux d'anomalie", "6 ÷ 40", pct(0.15, 0)], ["Dossiers concernés, estimation", "2 400 × 15 %", nb(360), true]], "C'est un ordre de grandeur, pas une preuve : un autre tirage donnerait un autre chiffre. L'auditeur l'écrit dans son rapport."),
+        h3("Mardi, 8 h 15 : l'inspection d'une agence"),
+        p("L'inspectrice arrive avant les clients. L'agent ne l'attendait pas, et c'est normal. L'[[inspection]] est prévue par le traité de nomination : l'agent doit présenter ses livres, ses quittances, sa caisse et les relevés du compte professionnel (article 11). Pour un courtier, la convention en fixe la fréquence."),
+        p("Elle commence par l'argent, parce qu'il peut bouger dans l'heure."),
+        calcul("L'arrêté de caisse", "Primes de la compagnie, depuis le dernier compte rendu.", [["Primes encaissées", "quittances payées", dt(18_400)], ["Déjà versé à la compagnie", "relevé bancaire", `− ${dt(11_000)}`], ["L'agence devrait détenir", "18 400 − 11 000", dt(7_400)], ["Trouvé", "caisse 2 150 + banque 4 050", dt(6_200)], ["Écart", "7 400 − 6 200", dt(1_200), true]], "Il manque 1 200 DT. Un chèque pas encore crédité ? Une commission déjà retenue ? Un emprunt « pour deux jours » ? On cherche la pièce avant de chercher un coupable."),
+        p("Elle passe ensuite aux documents. L'agence a reçu 500 attestations automobiles, elle en a utilisé 462 : il doit en rester 38. Il y en a 36. Deux attestations perdues, ce sont peut-être deux voitures qui roulent avec un papier vrai et une assurance fausse."),
+        p("Elle regarde encore quatre points sensibles :"),
+        liste("Les quittances impayées gardées trop longtemps.", "Les contrats antidatés après un accident.", "Les déclarations de sinistre restées dans un tiroir.", "Les remises accordées sans autorisation."),
+        erreur("Accuser avant de compter", "« Il manque 1 200 dinars, c'est vous. »",
+          ["Conclure sur une impression", "Un rapport sans pièces ne vaut rien : le CGA ne donne pas suite à une demande de retrait d'agrément non justifiée."],
+          ["Écrire, montrer, écouter", "Compter à deux, joindre les pièces, noter la réponse de l'agent, dater et signer."]),
+        p("La suite dépend des faits. Une erreur se corrige. Une faute peut conduire à la suspension, puis à la révocation. Et si l'argent des primes a servi à des fins personnelles, le code prévoit le retrait de la carte professionnelle."),
+        p("Un dernier visiteur peut sonner à toutes les portes : le contrôleur du CGA. Assermenté, il vérifie sur place, à tout moment, la compagnie comme ses intermédiaires, et l'on ne peut pas lui opposer le secret professionnel (article 83 du code)."),
+      ),
+      section("gestion", "Le contrôle de gestion : tenir le cap",
+        def("controle-gestion", "Travail qui compare chaque mois ce que la compagnie avait prévu et ce qui arrive, explique l'écart et aide à décider."),
+        p("Le nom trompe. Ce contrôleur-là ne cherche pas de fraude. Il ressemble au navigateur d'un bateau : il ne tient pas la barre, il dit où l'on est, où l'on voulait être, et ce qu'il faudrait corriger. La décision de 2016 ne le cite pas parmi les quatre fonctions obligatoires, mais les directeurs ont besoin de lui chaque mois."),
+        etapes("Une année de contrôle de gestion", { etapes: [
+          { t: "Prévoir", x: "Chaque service propose son budget : contrats, prix, sinistres, frais.", c: "prix", quand: "Automne" },
+          { t: "Mesurer", x: "Chaque mois, le réalisé est placé à côté du prévu.", c: "cie", quand: "Chaque mois" },
+          { t: "Expliquer", x: "D'où vient l'écart : du nombre, du prix, d'un gros sinistre ?", c: "cout", quand: "Chaque mois" },
+          { t: "Corriger", x: "On agit, ou l'on révise la prévision.", c: "prix", quand: "Été" },
+        ] }, { note: "Exemple d'organisation proposé par le cours." }),
+        h3("Un petit écart peut cacher un grand problème"),
+        p("Le budget automobile prévoyait 20 millions de dinars de primes. L'année finit à 19,76 millions : 1,2 % de moins. Presque parfait ? On ouvre le chiffre en deux."),
+        tableau("Le budget automobile, prévu et réalisé", ["", "Prévu", "Réalisé", "Écart"], [["Contrats", nb(B.n0), nb(B.n1), `− ${nb(B.n0 - B.n1)}`], ["Prime moyenne", nb(B.p0), nb(B.p1), `+ ${nb(B.p1 - B.p0)}`], ["Primes", nb(B.n0 * B.p0), nb(B.n1 * B.p1), `− ${nb(B.n0 * B.p0 - B.n1 * B.p1)}`]], { droite: [1, 2, 3], total: true, note: "Exemple fictif, en nombre et en dinars." }),
+        formule("Écart de volume", "×", "(contrats réels − prévus)", "prime prévue"),
+        formule("Écart de prix", "×", "(prime réelle − prévue)", "contrats réels"),
+        calcul("Ce que cachait l'écart", "Deux forces contraires.", [["Écart de volume", "(38 000 − 40 000) × 500", `− ${dt(1_000_000)}`], ["Écart de prix", "(520 − 500) × 38 000", `+ ${dt(760_000)}`], ["Total", "760 000 − 1 000 000", `− ${dt(240_000)}`, true]], "Le prix a monté et 2 000 clients sont partis. La hausse a caché la fuite. Voilà la vraie information, et la bonne question pour lundi."),
+        h3("Le tableau de bord du directeur"),
+        p("Trop d'indicateurs tuent la décision. Cinq suffisent pour ouvrir une réunion."),
+        tableau("Cinq cadrans", ["Indicateur", "Calcul", "Ce qu'il annonce"], [
+          ["**S/P**", "charge de sinistres ÷ primes acquises", "le tarif suit-il le risque ?"],
+          ["**Taux de frais**", "frais ÷ primes", "la maison coûte-t-elle trop cher ?"],
+          ["**Fidélité**", "clients restés ÷ clients d'avant", "les clients sont-ils contents ?"],
+          ["**Délai de règlement**", "jours entre déclaration et paiement", "tient-on la promesse ?"],
+          ["**Primes en retard**", "primes impayées ÷ primes émises", "l'argent rentre-t-il ?"],
+        ], { largeurs: [24, 40, 36], note: `Les ratios sont expliqués au chapitre ${numero("ratios")}.` }),
+        p("Un écart n'est pas une faute. C'est une question. Si chaque écart rouge provoque une punition, les services apprennent vite à proposer des budgets trop faciles, et le tableau de bord devient vert pendant que la compagnie dérive."),
+      ),
       section("cas", "Cinq dossiers sur le bureau",
         p("Cachez la suite de chaque cas et décidez d'abord. Tous sont fictifs."),
         h3("1. Le contrat racheté trop vite"),
@@ -190,6 +254,7 @@ export function conformite() {
       "Un soupçon se déclare à la CTAF sans attendre, et jamais au client.",
       "Les pièces se gardent dix ans après la fin du contrat.",
       "Une donnée de santé ne se lit que si le métier l'exige.",
+      "L'audit juge un système, l'inspection une agence, le contrôle de gestion un écart au budget.",
     ],
     exercices: [
       exo("La part cachée", "Une cliente détient 5 % d'une société en direct, et 60 % d'une holding qui possède 45 % de cette même société. Quelle part détient-elle au total ? Est-elle bénéficiaire effectif ?", [["Part totale", 32, "%"]], "Part indirecte : 60 % × 45 % = 27 %.", "27 % + 5 % = **32 %**. C'est plus que 20 % : oui, elle est bénéficiaire effectif."),
@@ -198,9 +263,15 @@ export function conformite() {
       exo("La note du dossier", `Avec les poids du chapitre (client ${pct(POIDS.client)}, produit ${pct(POIDS.produit)}, réseau ${pct(POIDS.canal)}, zone ${pct(POIDS.zone)}), notez un dossier : client 1, produit 2, réseau 2, zone 1. Quel est le résultat ?`, [["Note", 1.5, ""]], "0,4 + 2 × 0,3 + 2 × 0,2 + 0,1 = 1,5.", "La note est de **1,5** sur 4 : le risque est faible."),
       exo("Jusqu'à quand ?", "Un contrat d'épargne signé en juin 2014 se termine en juin 2026. Jusqu'à quelle année au moins faut-il conserver le dossier ?", [["Année", 2036, ""]], "Le délai part de la fin du contrat, pas de sa signature.", "2026 + 10 = **2036**."),
       exo("Le silence d'une société", "Une société d'assurance décide volontairement de ne pas déclarer une opération suspecte de 180 000 DT. Quelle amende encourt-elle ?", [["Amende", 90_000, "DT"]], "L'article 136 prévoit la moitié du montant de l'opération.", `180 000 ÷ 2 = **${dt(90_000)}**. Ses dirigeants risquent en plus la prison.`),
+      exo("La caisse de l'agence", "Depuis le dernier compte rendu, une agence a encaissé 25 600 DT et versé 19 000 DT à la compagnie. L'inspecteur trouve 1 800 DT en caisse et 4 300 DT à la banque. Combien manque-t-il ?", [["Écart", 500, "DT"]], "Attendu : 25 600 − 19 000 = 6 600 DT. Trouvé : 1 800 + 4 300 = 6 100 DT.", `6 600 − 6 100 = **${dt(500)}**, à expliquer pièce en main.`),
+      exo("Volume ou prix ?", "Le budget prévoyait 10 000 contrats à 300 DT. L'année finit avec 11 000 contrats à 280 DT. Combien le volume a-t-il fait gagner ? Combien la baisse du prix a-t-elle fait perdre ?", [["Gain de volume", 300_000, "DT"], ["Perte de prix", 220_000, "DT"]], "Volume : (11 000 − 10 000) × 300 = **300 000 DT** gagnés.", "Prix : (300 − 280) × 11 000 = **220 000 DT** perdus. Au total, 80 000 DT de plus que prévu, mais des contrats vendus moins cher."),
     ],
     sources: [
       source("Bonnes règles de gouvernance", "décision du CGA n° 1 du 13 juillet 2016, articles 4, 7 à 13", "reglementation/decision-2016-1"),
+      source("Audit interne et inspection", "norme comptable tunisienne n° 27, paragraphes 19 et 20", "reglementation/norme-27"),
+      source("Inspection et sanctions des agents", "traité de nomination type, articles 11, 19 et 20", "reglementation/traite-de-nomination-type-fdba74"),
+      source("Retrait d'agrément des intermédiaires", "règlement du CGA n° 1 du 29 avril 2019, articles 2 et 3", "reglementation/reglement-2019-1"),
+      source("Contrôle du CGA", "code des assurances, articles 75, 82 et 83", "reglementation/code-assurances"),
       source("Mesures de vigilance", "règlement du CGA n° 2 du 28 août 2019, modifié le 27 juin 2025", "reglementation/reglement-2019-2"),
       source("Lutte contre le blanchiment", "loi organique n° 2015-26 du 7 août 2015, modifiée par la loi organique n° 2019-9, articles 107 à 140", "reglementation/loi-2015-26"),
       source("Bénéficiaire effectif", "décret gouvernemental n° 2019-54 du 21 janvier 2019", "reglementation/decret-2019-54"),
