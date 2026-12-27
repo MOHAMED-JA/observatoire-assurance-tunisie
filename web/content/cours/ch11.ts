@@ -86,7 +86,7 @@ export function transport(m: Marche) {
           ["Capital assuré", "10 × 4 000", dt(40_000)], ["Taux indemnisé", "35 % − 10 %", pct(0.25)], ["Indemnité", "40 000 × 25 %", dt(10_000), true],
         ], "L'expert passe souvent deux fois : juste après la grêle, puis avant la récolte."),
         p("Et la sécheresse ? Elle frappe tout le monde la même année : aucune mutualisation possible à l'échelle d'une région, comme on l'a vu au chapitre " + numero("risque") + ". Les compagnies privées la couvrent peu. L'État intervient par un fonds public d'indemnisation des dommages dus aux calamités naturelles, alimenté notamment par une taxe."),
-        p("Une piste se développe dans le monde : l'assurance **indicielle**. On ne mesure plus la perte de chaque champ, mais la pluie, par satellite. En dessous d'un seuil fixé à l'avance, tous les assurés de la zone sont payés, sans expert. C'est rapide et peu coûteux, avec un défaut : l'indice peut dire « il a plu » alors que votre champ est sec."),
+        p("Une piste se développe dans le monde : l'assurance **indicielle**. On ne mesure plus la perte de chaque champ, mais la pluie, par satellite. En dessous d'un seuil fixé à l'avance, tous les assurés de la zone sont payés, sans expert. C'est rapide et peu coûteux, avec un défaut : l'indice peut dire « il a plu » alors que votre champ est sec. Le chapitre " + numero("climat") + " en calcule un, et détaille le fonds public."),
       ),
       section("chiffres", "Les trois branches en chiffres",
         p(`En ${tr.annee}, le transport a rapporté ${nb(tr.v, 0)} millions de dinars, le crédit ${nb(cr.v, 1)} et l'agricole ${nb(ag.v, 1)}. Au total, ${pct((tr.v + cr.v + ag.v) / tot.v, 1)} des primes du marché.`),

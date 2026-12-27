@@ -177,7 +177,7 @@ test vérifie qu'aucun indicateur publié n'est sans explication).
 ## Apprendre l'assurance (18/12/2026)
 
 Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Comprendre ») :
-- **Cours** (27/12/2026) : 25 chapitres en français, du premier contrat aux comptes de la compagnie, avec exemples
+- **Le Grand Livre de l'Assurance** (onglet Cours, 27/12/2026) : 29 chapitres en français, du premier contrat aux comptes de la compagnie, avec exemples
   chiffrés, figures, simulateurs, exercices corrigés et textes tunisiens ; termes techniques traduits en arabe et en
   anglais. Une page par chapitre (`/apprendre/cours/<id>/`) et un PDF complet (`web/public/documents/cours-assurance-tunisie.pdf`).
   Contenu : `web/content/cours/` ; calculs : `web/lib/cours/` ; affichage : `web/components/cours/`. Le cours est une

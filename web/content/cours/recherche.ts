@@ -25,6 +25,8 @@ function morceaux(b: Bloc): string[] {
     case "tableau": return [b.titre, ...b.rows.map((r) => r.filter(Boolean).join(" : ")), b.note ?? ""];
     case "figure": return [b.titre, ...((b.data as { etapes?: { t: string; x: string }[] } | undefined)?.etapes ?? []).map((e) => `${e.t} : ${e.x}`), b.note ?? ""];
     case "atelier": return [`${b.titre} : ${b.x}`];
+    case "quiz": return b.questions.map((q) => `${q.q} ${q.choix[q.bonne]}. ${q.pourquoi}`);
+    case "bilan": return [];
   }
 }
 const FORTS = new Set<Bloc["t"]>(["h3", "definition", "formule"]);

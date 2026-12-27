@@ -7,7 +7,7 @@ import { ImageScene } from "./scenes/image";
 export function PlanCours({ lien }: { lien: (id: string) => string }) {
   return (
     <section className="c-plan" lang="fr" dir="ltr" id="plan" aria-labelledby="plan-titre">
-      <h2 id="plan-titre">Les {NB_CHAPITRES} chapitres du cours</h2>
+      <h2 id="plan-titre">Les {NB_CHAPITRES} chapitres du Grand Livre</h2>
       <p>{typo("Quatre parties, à lire dans l'ordre ou au besoin. Chaque chapitre a ses exemples, ses exercices corrigés et ses sources.")}</p>
       {PLAN.map((p, i) => (
         <section key={p.titre} className="c-partie-plan">

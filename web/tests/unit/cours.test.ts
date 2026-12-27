@@ -10,6 +10,7 @@ import { CHAPITRES } from "@/content/cours";
 import { lireChapitre, MARCHE, PDF_COURS } from "@/content/cours/edition";
 import { IDS, numero, voisins } from "@/content/cours/plan";
 import { BRANCHES_MARCHE, COMPAGNIES25, PENETRATION, PRIMES_PAYS } from "@/lib/cours/pays2025";
+import { auMoinsUneFois, calamite, detecter, expertise, ifrs17, parametrique } from "@/lib/cours/suite";
 import { combine, fonds } from "@/lib/cours/takaful";
 import { TERMES } from "@/lib/cours/termes";
 import { niveau, note } from "@/lib/cours/vigilance";
@@ -23,11 +24,11 @@ const json = (f: string) => JSON.parse(readFileSync(`public/textes/${f}`, "utf8"
 
 describe("cours : structure", () => {
   it("chaque chapitre du plan est rédigé, dans l'ordre", () => {
-    expect(IDS).toHaveLength(25);
+    expect(IDS).toHaveLength(29);
     expect(Object.keys(CHAPITRES).sort()).toEqual([...IDS].sort());
     chapitres.forEach((c, i) => { expect(c.id).toBe(IDS[i]); expect(c.numero).toBe(i + 1); });
     expect(voisins("utilite").avant).toBeUndefined();
-    expect(voisins("metiers").apres).toBeUndefined();
+    expect(voisins("examen").apres).toBeUndefined();
     expect(voisins("risque").avant!.id).toBe("utilite");
   });
 
@@ -165,5 +166,44 @@ it("vigilance : espèces, personne exposée et note décident du niveau", () => 
 it("le PDF publié contient la couverture et les annexes", () => {
   const f = readFileSync(`public/${PDF_COURS}`).toString("latin1");
   expect((f.match(/\/Type\s*\/Page\b/g) ?? []).length).toBeGreaterThan(150);
-  expect(numero("metiers")).toBe(25);
+  expect(numero("examen")).toBe(29);
+});
+
+describe("cours : examen", () => {
+  const ex = chapitres.find((c) => c.id === "examen")!, series = blocs(ex).flatMap((b) => (b.t === "quiz" ? [b] : [])), qs = series.flatMap((s) => s.questions);
+  it("cinquante questions, une seule bonne réponse, un renvoi vers une section qui existe", () => {
+    expect(series.map((s) => s.questions.length)).toEqual([10, 10, 10, 10, 10]);
+    expect(qs.map((q) => q.n)).toEqual(qs.map((_, i) => i + 1));
+    expect(new Set(qs.map((q) => q.q)).size).toBe(50);
+    for (const q of qs) {
+      expect(new Set(q.choix).size, q.q).toBe(3);
+      expect(q.choix[q.bonne], q.q).toBeTruthy();
+      expect(chapitres.find((c) => c.id === q.revoir.c)!.sections.find((s) => s.id === q.revoir.s)!.n).toBe(q.revoir.n);
+    }
+    // la place de la bonne réponse ne renseigne pas
+    for (const k of [0, 1, 2]) expect(Math.abs(qs.filter((q) => q.bonne === k).length - 50 / 3)).toBeLessThan(3);
+  });
+  it("sur papier, les questions sans réponse, puis les réponses à la fin", () => {
+    const t = rendu(ex, true);
+    expect(t.match(/c-b-question/g)).toHaveLength(50);
+    expect(t.indexOf("c-reponses")).toBeGreaterThan(t.lastIndexOf("c-question"));
+  });
+});
+
+it("note de l'expert automobile : barème de la FTUSA", () => {
+  expect(expertise(1_000, 15)).toMatchObject({ honoraires: 30, deplacement: 0, total: 55, carence: 30 });
+  expect(expertise(2_900, 120)).toMatchObject({ honoraires: 49, deplacement: 22, total: 96, carence: 52 });
+  expect(expertise(58_000, 0).honoraires).toBe(600);
+  expect(expertise(200_000, 0).honoraires).toBe(600);
+});
+
+it("suite : fraude, crue, fonds agricole, contrat pluie et IFRS 17", () => {
+  expect(detecter(1_000, 0.05, 0.8, 0.1)).toMatchObject({ vraies: 40, alertes: 95, total: 135 });
+  expect(auMoinsUneFois(100, 30)).toBeCloseTo(0.2603, 4);
+  expect(calamite(40_000, 0.5).indemnite).toBe(12_000);
+  expect(calamite(40_000, 0.24).indemnite).toBe(0);
+  expect(calamite(40_000, 0.25).indemnite).toBe(6_000);
+  expect([210, 140, 60].map((x) => parametrique(x, 200, 100, 20_000))).toEqual([0, 12_000, 20_000]);
+  expect(ifrs17(1_000, 800, 50, 3)).toEqual({ csm: 150, perte: 0, parAn: 50 });
+  expect(ifrs17(1_000, 1_000, 50, 3)).toEqual({ csm: 0, perte: 50, parAn: 0 });
 });

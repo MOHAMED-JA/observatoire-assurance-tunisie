@@ -5,6 +5,7 @@ import { typo } from "@/lib/cours/typo";
 import { ATELIERS } from "./ateliers";
 import { Calculette } from "./ateliers/calculette";
 import { FIGURES } from "./figures";
+import { Bilan, QuestionPapier, Quiz, ReponsesPapier } from "./examen";
 import { FigureEcran, Legende } from "./figure";
 import { Marge, riche, SITE, termesDe } from "./inline";
 
@@ -108,6 +109,8 @@ function Corps({ b, papier }: { b: Bloc; papier: boolean }) {
         {(b.note || b.source) && <p className="c-note">{riche(b.note ?? b.source!)}</p>}
       </figure>
     );
+    case "quiz": return <Quiz s={b} />;
+    case "bilan": return <Bilan series={b.series} />;
     case "atelier": { const A = ATELIERS[b.id]; return A ? <A titre={b.titre} x={b.x} /> : <Calculette id={b.id} titre={b.titre} x={b.x} />; }
   }
 }
@@ -115,6 +118,9 @@ function Corps({ b, papier }: { b: Bloc; papier: boolean }) {
 /** Un bloc du cours et ses traductions en marge. Sur papier, un simulateur devient un renvoi en marge vers le site. */
 export function BlocCours({ b, termes, papier }: { b: Bloc; termes: string[]; papier: boolean }) {
   if (b.t === "atelier" && papier) return <aside className="c-marge c-enligne"><p><b>À essayer en ligne</b>{typo(b.titre)}</p></aside>;
+  // un bloc par question : la page peut se couper entre deux questions
+  if (b.t === "quiz" && papier) return <>{b.questions.map((q) => <div key={q.n} className="c-bloc c-b-question"><QuestionPapier q={q} /></div>)}</>;
+  if (b.t === "bilan" && papier) return <>{b.series.map((s) => <div key={s.id} className="c-bloc c-b-reponses"><ReponsesPapier s={s} /></div>)}</>;
   return <div className={`c-bloc c-b-${b.t}`}><Marge ids={termes} /><Corps b={b} papier={papier} /></div>;
 }
 

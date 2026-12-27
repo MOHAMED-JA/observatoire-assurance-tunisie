@@ -1,6 +1,6 @@
 /** Chapitre 6 : le sinistre et l'indemnisation. */
 import type { Marche } from "@/lib/cours/marche";
-import { atelier, barres, calcul, chapitre, CODE, erreur, etapes, exo, FICTIF, formule, h3, lignes, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
+import { atelier, barres, calcul, chapitre, CODE, def, erreur, etapes, exo, FICTIF, formule, h3, lignes, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
 import { indemniser } from "@/lib/cours/sinistre";
 import { dt, nb, pct } from "@/lib/cours/typo";
 import { numero } from "./plan";
@@ -17,7 +17,7 @@ export function sinistre(m: Marche) {
   const an = m.dernier("indemnisations_marche.total").annee, total = val("total");
   return chapitre("sinistre", {
     chapeau: "Le sinistre est le moment où la promesse devient de l'argent. Voici le trajet d'un dossier, et le calcul exact du chèque.",
-    objectifs: ["déclarer un sinistre complet, dans les délais ;", "suivre un dossier de l'ouverture au paiement ;", "calculer une vétusté, une franchise et une règle proportionnelle ;", "appliquer ces corrections dans le bon ordre ;", "comprendre un refus et y répondre."],
+    objectifs: ["déclarer un sinistre complet, dans les délais ;", "suivre un dossier de l'ouverture au paiement ;", "calculer une vétusté, une franchise et une règle proportionnelle ;", "appliquer ces corrections dans le bon ordre ;", "comprendre un refus, et répondre à une réclamation."],
     ouverture: {
       titre: "« Je suis assuré, et il me manque sept mille dinars »",
       blocs: [
@@ -111,11 +111,41 @@ export function sinistre(m: Marche) {
           ["la mauvaise foi reprochée à l'assuré", "C'est à l'assureur de la prouver"],
         ], { largeurs: [40, 60] }),
         loi("Payer à l'heure", "Code des assurances, article 10", "code-assurances", "L'assureur doit exécuter sa prestation dans le délai convenu. S'il tarde, il doit des intérêts au taux légal. Il ne doit jamais plus que la somme assurée."),
-        h3("La fraude"),
-        p("Gonfler une facture, inventer un vol, dater un accident après la signature : la fraude fait monter la prime de tous. Les compagnies la recherchent avec des moyens simples : dates rapprochées, photos déjà utilisées, déclarations qui changent. L'assuré honnête n'a rien à craindre d'une question supplémentaire. Celui qui triche perd sa garantie et risque des poursuites."),
+        p(`Et si l'assureur soupçonne une fraude ? Il vérifie, il prouve, puis il décide. Le chapitre ${numero("fraude")} détaille chaque étape.`),
         h3("Combien le marché verse-t-il ?"),
         p(`En ${an}, les compagnies tunisiennes ont versé ${nb(total, 0)} millions de dinars d'indemnités et de prestations. Près de la moitié vient d'une seule branche.`),
         barres(`L'automobile reçoit ${pct(val("auto") / total, 0)} des indemnisations de ${an}`, { alt: "Indemnisations par branche.", unite: "MD", dec: 0, items: [["Automobile", "auto"], ["Vie", "vie"], ["Santé", "sante"], ["Incendie", "incendie"], ["Risques divers", "risques_divers"], ["Transport", "transport"], ["Agricole", "agricole"], ["Crédit et export", "credit_export"]].map(([nom, c]) => ({ nom: nom!, v: val(c!), c: "cout" as const })) }, { source: `Données réelles, en millions de dinars. CGA et FTUSA, rapports ${an}. Accidents du travail (anciens dossiers) et acceptations non représentés.` }),
+      ),
+      section("reclamation", "Recevoir une réclamation, et y répondre",
+        def("reclamation", "Le désaccord qu'un client exprime sur la façon dont on l'a traité. Une question n'en est pas une ; une colère polie, si."),
+        p("Pour cent clients mécontents, quelques-uns seulement écrivent. Les autres partent sans rien dire. Celui qui réclame rend donc service : il montre où cela fait mal, et il espère encore une solution."),
+        etapes("De la plainte à la réponse", { etapes: [
+          { t: "Recevoir", x: "Un numéro, une date, un nom. Le client sait qui s'occupe de lui.", c: "prix" },
+          { t: "Comprendre", x: "Relire tout le dossier, puis l'appeler : « Que souhaitez-vous ? »", c: "prix" },
+          { t: "Vérifier", x: "Une personne qui n'a pas traité le dossier le reprend.", c: "cie" },
+          { t: "Répondre", x: "Par écrit : les faits, le contrat, la décision, la suite.", c: "cie" },
+          { t: "Corriger", x: "Si l'erreur peut se répéter, on change la procédure.", c: "cout" },
+        ] }),
+        loi("Le CGA fixe la règle", "Règlement du CGA n° 2023-01 du 15 septembre 2023", "reglement-2023-1", undefined, ["Chaque compagnie a une **structure** chargée des réclamations, des procédures écrites et un interlocuteur désigné.", "Elle répond aux demandes du CGA sous **15 jours ouvrables** au plus, pièces à l'appui. Un refus est motivé.", "Elle lui adresse chaque année, avant la fin du premier trimestre, un rapport avec ses statistiques."]),
+        h3("Quand le client peut-il saisir le CGA ?"),
+        tableau("Recevable ou non ?", ["Situation", "Le CGA l'examine", "Pourquoi"], [
+          ["Refus maintenu après une réclamation écrite", "oui", "aucune solution amiable n'a été trouvée"],
+          ["Tiers blessé, sans réponse de la compagnie", "oui", "la victime d'un dommage peut saisir, elle aussi"],
+          ["Simple demande de renseignement", "non", "ce n'est pas un litige"],
+          ["Affaire déjà devant le juge", "non", "c'est au juge de trancher"],
+          ["Agent en conflit avec sa compagnie", "non", "c'est une relation commerciale"],
+        ], { largeurs: [42, 20, 38] }),
+        p("Le dossier se dépose au bureau d'ordre, contre un reçu. Il peut aussi partir par la poste, par télécopie ou par courriel, à bo.cga@cga.gov.tn. Il se compose d'un formulaire signé, un modèle pour la vie, un autre pour le reste, et de copies des pièces."),
+        h3("Un modèle de réponse"),
+        p("« Madame, vous nous avez écrit le 6 mai au sujet du dégât des eaux du 12 avril. Vous contestez la somme de 1 400 DT. J'ai repris votre dossier, que je n'avais pas traité. L'expert avait oublié le meuble de cuisine, dont vous joignez la facture. Nous ajoutons 620 DT, versés cette semaine. La peinture du salon reste écartée : elle n'a pas été touchée par l'eau, comme le montre la photo 3. Si vous n'êtes pas d'accord, vous pouvez demander une contre-expertise ou saisir le CGA. Je reste votre interlocuteur au numéro ci-dessous. »"),
+        p("Cinq idées, dans l'ordre : ce que j'ai compris, ce que j'ai vérifié, ce que j'accepte, ce que je refuse et pourquoi, ce que vous pouvez faire. Pas une formule de regret à la chaîne, pas un sigle."),
+        erreur("Répondre au ton plutôt qu'au fond", "Le courrier est désagréable. Le gestionnaire est vexé.",
+          ["« Votre courrier est inacceptable »", "Le client n'a toujours pas sa réponse. Le litige vient de changer de taille."],
+          ["« Vous attendez depuis 47 jours, voici où en est votre dossier »", "Le fait qui fâche est reconnu, et la réponse suit."]),
+        calcul("Compter pour comprendre", "Une compagnie reçoit 240 réclamations dans l'année pour 60 000 contrats. 96 portent sur un délai.", [
+          ["Pour 1 000 contrats", "240 ÷ 60", "4 réclamations", true], ["Part des délais", "96 ÷ 240", "40 %"],
+        ], "Quatre réclamations pour mille contrats, ce n'est ni bien ni mal. Mais si quatre sur dix parlent d'attente, on sait par où commencer. Et si le chiffre tombe à zéro, méfiez-vous : personne n'enregistre plus rien."),
+        p("Le temps joue contre le client : une réclamation orale n'arrête pas la prescription. Une lettre recommandée, oui. L'agent honnête le lui dit."),
       ),
     ],
     essentiel: [
@@ -125,6 +155,7 @@ export function sinistre(m: Marche) {
       "Un capital sous-évalué réduit l'indemnité, même pour un petit dommage.",
       "Ordre habituel : vétusté, règle proportionnelle, franchise, plafond.",
       "Un refus doit être motivé et se conteste par écrit.",
+      "Une bonne réponse dit ce que l'on accepte, ce que l'on refuse, pourquoi, et la suite.",
     ],
     exercices: [
       exo("La vétusté d'un réfrigérateur", "Un réfrigérateur professionnel neuf coûte 5 000 DT. Il a 3 ans, pour une durée de vie de 12 ans. Quel est le taux de vétusté ? Quelle est la valeur d'usage ?", [["Vétusté", 25, "%"], ["Valeur d'usage", 3_750, "DT"]], `3 ÷ 12 = **${pct(0.25)}**.`, `5 000 × ${pct(0.75)} = **${dt(3_750)}**.`),
@@ -132,7 +163,8 @@ export function sinistre(m: Marche) {
       exo("Trois franchises", "Le dommage est de 6 000 DT. Calculez l'indemnité avec : une franchise absolue de 500 DT ; une franchise de 10 %, minimum 500 DT ; une franchise relative de 500 DT.", [["Absolue", 5_500, "DT"], ["10 %", 5_400, "DT"], ["Relative", 6_000, "DT"]], `6 000 − 500 = **${dt(5_500)}**.`, `10 % de 6 000 = 600, au-dessus du minimum : 6 000 − 600 = **${dt(5_400)}**.`, `6 000 dépasse 500 : rien n'est déduit, **${dt(6_000)}**.`),
       exo("Le dossier complet", "Une machine neuve vaut 40 000 DT, sa vétusté est de 20 %. Capital assuré 90 000 DT, valeur réelle 100 000 DT. Franchise fixe de 800 DT, plafond de 25 000 DT. Que verse l'assureur ?", [["Avant plafond", 28_000, "DT"], ["Versement", 25_000, "DT"]], `40 000 × 80 % = 32 000. 32 000 × 90 % = 28 800. 28 800 − 800 = **${dt(28_000)}**.`, `Le plafond s'applique : **${dt(25_000)}**.`),
       exo("Le recours", "Une compagnie paie 9 200 DT à son assuré, qui a gardé 800 DT de franchise. Le responsable, identifié, rembourse la totalité du dommage. Combien revient à la compagnie ? Et à l'assuré ?", [["Compagnie", 9_200, "DT"], ["Assuré", 800, "DT"]], `Dommage total : 9 200 + 800 = 10 000 DT.`, `La compagnie récupère ce qu'elle a versé, **${dt(9_200)}**. L'assuré récupère sa franchise, **${dt(800)}**.`),
+      exo("Le tableau des réclamations", "Une compagnie a 45 000 contrats et 270 réclamations, dont 81 sur les délais. Combien de réclamations pour 1 000 contrats ? Quelle part porte sur les délais ?", [["Pour 1 000", 6, ""], ["Délais", 30, "%"]], "270 ÷ 45 = **6**.", "81 ÷ 270 = **30 %**."),
     ],
-    sources: [CODE("articles 7, 8, 10, 16, 17, 21, 79 et 81"), source("Indemnisations du marché", `CGA et FTUSA, rapports ${an}`, "marche"), source("Ordre des calculs", "usage professionnel ; le contrat peut en fixer un autre")],
+    sources: [CODE("articles 7, 8, 10, 15, 16, 17, 21, 79 et 81"), source("Réclamations", "CGA, règlement n° 2023-01 du 15 septembre 2023, articles 2 à 7", "reglementation/reglement-2023-1"), source("Indemnisations du marché", `CGA et FTUSA, rapports ${an}`, "marche"), source("Ordre des calculs", "usage professionnel ; le contrat peut en fixer un autre")],
   });
 }

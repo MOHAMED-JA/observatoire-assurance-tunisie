@@ -15,6 +15,7 @@ import { avarieCommune, sousAssurance } from "@/lib/cours/biens";
 import { partager } from "@/lib/cours/corporel";
 import { renouveler } from "@/lib/cours/sante";
 import { indemniser } from "@/lib/cours/sinistre";
+import { auMoinsUneFois, calamite, detecter, entonnoir, EXPERTISE, expertise, ifrs17, parametrique, parc } from "@/lib/cours/suite";
 import { dt, nb, pct } from "@/lib/cours/typo";
 import type { Barres } from "@/lib/cours/types";
 import type { LigneCompte } from "./outils";
@@ -520,6 +521,149 @@ export const CALCULS: Record<string, FicheCalcul> = {
     return {
       lignes: n.map(([nom, v, calculs]) => ({ nom, calcul: calculs, montant: `${nb(v, 1)} / 10`, fort: v === max })),
       phrase: tete.length > 2 ? "Vos goûts sont équilibrés : essayez un stage dans deux services différents." : `Première piste : **${tete.map((x) => x[0].toLowerCase()).join(" ou ")}**. Un jeu pour réfléchir, pas un test d'orientation.`,
+    };
+  }),
+  detecteur: fiche({ taux: 0.05, reperees: 0.8, fausses: 0.1 }, [
+    { id: "taux", nom: "Part réelle de fraude", min: 0.01, max: 0.3, pas: 0.01, lire: (v) => pct(v) },
+    { id: "reperees", nom: "Fraudes repérées", min: 0.1, max: 1, pas: 0.05, lire: (v) => pct(v) },
+    { id: "fausses", nom: "Honnêtes signalés à tort", min: 0, max: 0.3, pas: 0.01, lire: (v) => pct(v) },
+  ], ({ taux, reperees, fausses }) => {
+    const d = detecter(1_000, taux, reperees, fausses);
+    return {
+      lignes: [
+        { nom: "Vraies fraudes signalées", calcul: `1 000 × ${pct(taux)} × ${pct(reperees)}`, montant: nb(d.vraies, 0) },
+        { nom: "Honnêtes signalés", calcul: `${nb(1_000 - d.fraudes)} × ${pct(fausses)}`, montant: nb(d.alertes, 0) },
+        { nom: "Fraudes manquées", calcul: `${nb(d.fraudes, 0)} − ${nb(d.vraies, 0)}`, montant: nb(d.manquees, 0) },
+        { nom: "Fiabilité d'une alerte", calcul: "vraies fraudes ÷ dossiers signalés", montant: pct(d.fiabilite, 0), fort: true },
+      ],
+      phrase: d.fiabilite < 0.5 ? "Un dossier signalé est **plus souvent honnête que frauduleux**. Vérifiez avant de décider." : "Une alerte tombe juste plus d'une fois sur deux. Elle reste un signe, pas une preuve.",
+      barres: { alt: "Dossiers signalés.", unite: "", dec: 0, items: [{ nom: "Vraies fraudes", v: d.vraies, c: "cout" }, { nom: "Fausses alertes", v: d.alertes, c: "prix" }] },
+    };
+  }),
+  entonnoir: fiche({ visites: 20_000, devis: 0.15, signature: 0.08, budget: 9_600 }, [
+    { id: "visites", nom: "Visiteurs", min: 1_000, max: 100_000, pas: 1_000, lire: (v) => nb(v) },
+    { id: "devis", nom: "Demandent un prix", min: 0.02, max: 0.5, pas: 0.01, lire: (v) => pct(v) },
+    { id: "signature", nom: "Signent ensuite", min: 0.01, max: 0.4, pas: 0.01, lire: (v) => pct(v) },
+    { id: "budget", nom: "Budget de la campagne", min: 1_000, max: 50_000, pas: 100, lire: argent },
+  ], ({ visites, devis, signature, budget }) => {
+    const e = entonnoir(visites, devis, signature, budget);
+    return {
+      lignes: [
+        { nom: "Demandes de prix", calcul: `${nb(visites)} × ${pct(devis)}`, montant: nb(e.devis) },
+        { nom: "Contrats", calcul: `× ${pct(signature)}`, montant: nb(e.contrats, e.contrats < 10 ? 1 : 0) },
+        { nom: "Coût d'un contrat", calcul: `${nb(budget)} ÷ ${nb(e.contrats, e.contrats < 10 ? 1 : 0)}`, montant: argent(e.cout), fort: true },
+      ],
+      phrase: "Doubler les signatures divise le coût par deux, sans un visiteur de plus. Souvent, une question plus claire y suffit.",
+    };
+  }),
+  coefficients: fiche({ base: 0.1, age: 1.5, zone: 1.2, usage: 1.1 }, [
+    { id: "base", nom: "Fréquence de base", min: 0.02, max: 0.3, pas: 0.01, lire: (v) => pct(v) },
+    { id: "age", nom: "Coefficient d'âge", min: 0.7, max: 2, pas: 0.05, lire: (v) => nb(v, 2) },
+    { id: "zone", nom: "Coefficient de zone", min: 0.7, max: 1.6, pas: 0.05, lire: (v) => nb(v, 2) },
+    { id: "usage", nom: "Coefficient d'usage", min: 0.8, max: 1.6, pas: 0.05, lire: (v) => nb(v, 2) },
+  ], ({ base, age, zone, usage }) => {
+    const k = age * zone * usage, f = Math.min(1, base * k);
+    return {
+      lignes: [
+        { nom: "Coefficient total", calcul: `${nb(age, 2)} × ${nb(zone, 2)} × ${nb(usage, 2)}`, montant: nb(k, 2) },
+        { nom: "Fréquence estimée", calcul: `${pct(base)} × ${nb(k, 2)}`, montant: pct(f, 1) },
+        { nom: "Prime pure", calcul: `2 000 × ${pct(f, 1)}`, montant: argent(2_000 * f), fort: true },
+      ],
+      phrase: base * k > 1 ? "Le produit dépasse 100 % : le modèle n'a plus de sens. Des coefficients qui se multiplient doivent être surveillés." : `La prime est multipliée par **${nb(k, 2)}** par rapport au conducteur moyen.`,
+    };
+  }),
+  crue: fiche({ retour: 100, annees: 30 }, [
+    { id: "retour", nom: "Période de retour", min: 10, max: 500, pas: 10, lire: (v) => `${nb(v)} ans` },
+    { id: "annees", nom: "Années passées sur place", min: 1, max: 100, pas: 1, lire: (v) => `${nb(v)} ans` },
+  ], ({ retour, annees }) => {
+    const q = auMoinsUneFois(retour, annees);
+    return {
+      lignes: [
+        { nom: "Chance d'y échapper une année", calcul: `1 − 1 ÷ ${nb(retour)}`, montant: pct(1 - 1 / retour, 1) },
+        { nom: `Chance d'y échapper ${nb(annees)} ans`, calcul: `puissance ${nb(annees)}`, montant: pct(1 - q, 1) },
+        { nom: "Être touché au moins une fois", calcul: `100 % − ${pct(1 - q, 1)}`, montant: pct(q, 1), fort: true },
+      ],
+      phrase: `Environ **${nb(q * 100)} chances sur 100** de vivre cette crue. Aucune année passée au sec ne change le calcul des suivantes.`,
+    };
+  }),
+  calamite: fiche({ valeur: 40_000, degats: 0.5 }, [
+    { id: "valeur", nom: "Production déclarée", min: 5_000, max: 300_000, pas: 1_000, lire: argent },
+    { id: "degats", nom: "Part détruite", min: 0, max: 1, pas: 0.01, lire: (v) => pct(v) },
+  ], ({ valeur, degats }) => {
+    const c = calamite(valeur, degats);
+    return {
+      lignes: [
+        { nom: "Contribution", calcul: `${nb(valeur)} × 2,5 %`, montant: argent(c.contribution) },
+        { nom: "Dommage", calcul: `${nb(valeur)} × ${pct(degats)}`, montant: argent(c.dommage) },
+        { nom: "Aide calculée", calcul: c.indemnite ? `${nb(c.dommage)} × 60 %` : "sous le seuil de 25 %", montant: argent(c.indemnite), fort: true },
+        { nom: "Perte qui reste", calcul: `${nb(c.dommage)} − ${nb(c.indemnite)}`, montant: argent(c.dommage - c.indemnite) },
+      ],
+      phrase: c.indemnite ? "Cette aide suppose un décret qui reconnaît la calamité, et assez d'argent dans le fonds." : "Sous 25 % de dégâts, le fonds ne verse rien.",
+    };
+  }),
+  pluie: fiche({ pluie: 140, seuil: 200, sortie: 100, capital: 20_000 }, [
+    { id: "pluie", nom: "Pluie tombée", min: 0, max: 400, pas: 5, lire: (v) => `${nb(v)} mm` },
+    { id: "seuil", nom: "Début du paiement, sous", min: 160, max: 350, pas: 5, lire: (v) => `${nb(v)} mm` },
+    { id: "sortie", nom: "Paiement total, sous", min: 20, max: 150, pas: 5, lire: (v) => `${nb(v)} mm` },
+    { id: "capital", nom: "Capital", min: 5_000, max: 100_000, pas: 1_000, lire: argent },
+  ], ({ pluie, seuil, sortie, capital }) => {
+    const v = parametrique(pluie, seuil, sortie, capital), part = v / capital;
+    return {
+      lignes: [
+        { nom: "Pluie manquante", calcul: pluie < seuil ? `${nb(seuil)} − ${nb(pluie)}` : "aucune", montant: `${nb(Math.max(0, seuil - pluie))} mm` },
+        { nom: "Part payée", calcul: part >= 1 ? "maximum" : part > 0 ? `${nb(seuil - pluie)} ÷ ${nb(seuil - sortie)}` : "rien", montant: pct(part, 0) },
+        { nom: "Versement", calcul: `${nb(capital)} × ${pct(part, 0)}`, montant: argent(v), fort: true },
+      ],
+      phrase: v ? "Le contrat paie sans regarder votre champ. Tant mieux si la station a raison pour vous." : "Le contrat ne paie rien, même si votre récolte est perdue. C'est le risque de base.",
+    };
+  }),
+  flotte: fiche({ prime: 42_000, sinistres: 105_300, vise: 0.7, prevention: 0 }, [
+    { id: "prime", nom: "Prime actuelle", min: 10_000, max: 200_000, pas: 1_000, lire: argent },
+    { id: "sinistres", nom: "Sinistres sur trois ans", min: 10_000, max: 400_000, pas: 100, lire: argent },
+    { id: "vise", nom: "S/P visé", min: 0.5, max: 0.85, pas: 0.01, lire: (v) => pct(v) },
+    { id: "prevention", nom: "Baisse attendue des sinistres", min: 0, max: 0.4, pas: 0.05, lire: (v) => pct(v) },
+  ], ({ prime, sinistres, vise, prevention }) => {
+    const primes = 117_000, x = parc(prime, sinistres, primes, vise, prevention), sans = parc(prime, sinistres, primes, vise);
+    return {
+      lignes: [
+        { nom: "S/P sur trois ans", calcul: `${nb(sinistres)} ÷ ${nb(primes)}`, montant: pct(sans.sp, 1) },
+        { nom: "S/P après prévention", calcul: `× ${pct(1 - prevention)}`, montant: pct(x.sp, 1) },
+        { nom: "Prime corrigée", calcul: `${nb(prime)} × ${pct(x.sp, 1)} ÷ ${pct(vise)}`, montant: argent(x.prime), fort: true },
+        { nom: "Gain de la prévention", calcul: "contre la prime sans elle", montant: argent(sans.prime - x.prime) },
+      ],
+      phrase: x.prime > prime ? `La prime devrait monter de **${argent(x.prime - prime)}**. Comparez ce montant au prix d'un plan de prévention.` : `La prime pourrait baisser de **${argent(prime - x.prime)}**. C'est le moment de négocier.`,
+    };
+  }),
+  ifrs: fiche({ primes: 1_000, flux: 800, risque: 50, annees: 3 }, [
+    { id: "primes", nom: "Primes attendues, en milliers", min: 200, max: 3_000, pas: 10, lire: (v) => nb(v) },
+    { id: "flux", nom: "Dépenses attendues, en milliers", min: 100, max: 3_000, pas: 10, lire: (v) => nb(v) },
+    { id: "risque", nom: "Ajustement pour le risque", min: 0, max: 300, pas: 5, lire: (v) => nb(v) },
+    { id: "annees", nom: "Durée", min: 1, max: 20, pas: 1, lire: (v) => `${nb(v)} an${v > 1 ? "s" : ""}` },
+  ], ({ primes, flux, risque, annees }) => {
+    const x = ifrs17(primes, flux, risque, annees);
+    return {
+      lignes: [
+        { nom: "Primes moins dépenses", calcul: `${nb(primes)} − ${nb(flux)}`, montant: nb(primes - flux) },
+        { nom: "Marge de service", calcul: x.perte ? "elle ne peut pas être négative" : `${nb(primes - flux)} − ${nb(risque)}`, montant: nb(x.csm), fort: !x.perte },
+        { nom: "Bénéfice montré par an", calcul: `${nb(x.csm)} ÷ ${nb(annees)}`, montant: nb(x.parAn, 1) },
+        { nom: "Perte immédiate", calcul: x.perte ? `${nb(flux)} + ${nb(risque)} − ${nb(primes)}` : "aucune", montant: nb(x.perte), fort: x.perte > 0 },
+      ],
+      phrase: x.perte ? "Le groupe est **onéreux** : la perte s'inscrit dès aujourd'hui." : "Le bénéfice attend au passif et apparaît peu à peu. Calcul simplifié, sans intérêt.",
+    };
+  }),
+  expertise: fiche({ dommage: 2_900, km: 120 }, [
+    { id: "dommage", nom: "Dommage évalué", min: 100, max: 80_000, pas: 100, lire: argent },
+    { id: "km", nom: "Trajet, aller et retour", min: 0, max: 600, pas: 5, lire: (v) => `${nb(v)} km` },
+  ], ({ dommage, km }) => {
+    const x = expertise(dommage, km);
+    return {
+      lignes: [
+        { nom: "Ouverture du dossier", calcul: "forfait", montant: argent(EXPERTISE.dossier) },
+        { nom: "Honoraires", calcul: x.brut > x.honoraires ? `${argent(x.brut)}, ramenés au plafond` : dommage > 1_000 ? `1 000 × 3 % + ${nb(dommage - 1_000)} × 1 %` : `${nb(dommage)} × 3 %`, montant: argent(x.honoraires) },
+        { nom: "Déplacement", calcul: km <= 15 ? "compris dans l'ouverture" : km <= 100 ? `${nb(km - 15)} × 0,200` : `85 × 0,200 + ${nb(km - 100)} × 0,250`, montant: argent(x.deplacement) },
+        { nom: "Total hors TVA", calcul: "somme des trois", montant: argent(x.total), fort: true },
+      ],
+      phrase: `La note représente **${pct(x.total / dommage, 1)}** du dommage. En cas de procès-verbal de carence, elle serait de **${argent(x.carence)}**.`,
     };
   }),
   //SUITE

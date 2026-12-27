@@ -13,7 +13,13 @@ export interface Empile { alt: string; unite: Unite; dec?: number; sansTotal?: b
 export interface Etapes { cote?: boolean; etapes: { t: string; x: string; c?: "prix" | "cout" | "cie" | "taxe"; quand?: string }[] }
 export interface Triangle { alt: string; coin: string; dec?: number; cols: string[]; rows: { nom: string; v: (number | null)[]; /** nombre de cases observées */ vus: number }[] }
 
+/** Question de l'examen ; `revoir` : la section où trouver la réponse. */
+export interface Question { n: number; q: string; choix: string[]; bonne: number; pourquoi: string; revoir: { c: string; s: string; n: string; titre: string } }
+export interface Serie { id: string; titre: string; x: string; questions: Question[] }
+
 export type Bloc =
+  | ({ t: "quiz" } & Serie)
+  | { t: "bilan"; series: Serie[] }
   | { t: "p"; x: string }
   | { t: "h3"; x: string }
   | { t: "liste"; items: string[] }

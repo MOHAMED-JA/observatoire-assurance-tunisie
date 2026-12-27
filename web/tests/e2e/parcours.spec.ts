@@ -3357,12 +3357,12 @@ test("détecteur : photo d'un document lue sur l'appareil, relue puis vérifiée
   expect(errors).toEqual([]);
 });
 
-test("cours : onglet, plan des 25 chapitres, PDF, navigation, avis en arabe et en anglais", async ({ page }) => {
+test("cours : onglet, plan des 29 chapitres, PDF, navigation, avis en arabe et en anglais", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("fr/apprendre/");
   await expect(page.locator("#partie-tab-cours")).toHaveAttribute("aria-selected", "true");
   const plan = page.locator("#plan");
-  await expect(plan.getByRole("link")).toHaveCount(25);
+  await expect(plan.getByRole("link")).toHaveCount(29);
   const pdf = page.getByTestId("cours-pdf");
   expect(await pdf.textContent()).toMatch(/\d{3} pages, \d+ Mo/);
   const r = await page.request.get((await pdf.getAttribute("href"))!);
@@ -3408,6 +3408,29 @@ test("cours : recherche par mots-clés, du champ à la bonne section", async ({ 
   await page.goto("ar/apprendre/#cours");
   await expect(page.getByTestId("cours-recherche").getByRole("textbox")).toHaveValue("franchise");
   await axe(page);
+});
+
+test("cours : examen corrigé question par question, score gardé, sections à relire", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("fr/apprendre/cours/examen/");
+  const serie = page.getByTestId("quiz-bases").locator("> li"), bilan = page.getByTestId("examen-bilan");
+  await expect(bilan).toContainText("Aucune réponse");
+  await serie.nth(0).getByRole("radio", { name: /À partager entre beaucoup/ }).check();
+  await expect(serie.nth(0)).toHaveAttribute("data-verdict", "juste");
+  await serie.nth(3).getByRole("radio", { name: /La compagnie/ }).check();
+  await expect(serie.nth(3)).toContainText("La bonne réponse est C.");
+  await page.reload();
+  await expect(bilan).toContainText("1 sur 50");
+  await expect(bilan).toContainText("Une section à relire");
+  await axe(page);
+  await page.setViewportSize({ width: 320, height: 700 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await bilan.locator('a[href^="../"]').click();
+  await expect(page).toHaveURL(/\/cours\/acteurs\/#intermediaires$/);
+  await page.goBack();
+  await bilan.getByRole("button", { name: "Effacer mes réponses" }).click();
+  await expect(bilan).toContainText("Aucune réponse");
+  expect(errors).toEqual([]);
 });
 
 test("cours : exercice corrigé et gardé, simulateur qui réagit", async ({ page }) => {

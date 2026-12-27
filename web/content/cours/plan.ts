@@ -38,14 +38,18 @@ export const PLAN: PartiePlan[] = [
       { id: "ratios", titre: "Les ratios", x: "S/P, frais, ratio combiné, ROE : ce qu'ils disent et ce qu'ils cachent.", calculs: "tous les ratios, sur des comptes publiés" },
       { id: "solvabilite", titre: "Solvabilité et contrôle", x: "Ce que la loi exige pour qu'une compagnie tienne ses promesses.", calculs: "marge de solvabilité" },
       { id: "conformite", titre: "La conformité et le contrôle interne", x: "Connaître le client, déclarer un soupçon, protéger les données, contrôler sans bloquer.", calculs: "bénéficiaire effectif, seuils, note de risque" },
+      { id: "fraude", titre: "La fraude à l'assurance", x: "Repérer un signe, vérifier, prouver, décider, sans jamais accuser à tort.", calculs: "coût par contrat, fiabilité d'une alerte, gain d'une vérification" },
+      { id: "numerique", titre: "Le numérique et l'intelligence artificielle", x: "Vente en ligne, déclaration par photo, tarifs, modèles, cyber : ce qu'on leur confie, et leurs limites.", calculs: "entonnoir de vente, prix par coefficients, arrêt d'activité" },
     ],
   },
   {
-    titre: "Le secteur", x: "La Tunisie en chiffres, ses voisins et vos débuts.",
+    titre: "Le secteur", x: "La Tunisie en chiffres, ses voisins, son climat et vos débuts.",
     chapitres: [
       { id: "marche", titre: "Le marché tunisien", x: "Primes, branches et parts de marché, avec les données de l'Observatoire." },
       { id: "maghreb", titre: "Comparaison au Maghreb", x: "Tunisie, Algérie et Maroc, à définitions égales." },
+      { id: "climat", titre: "Climat et catastrophes naturelles", x: "Crues, séismes, sécheresse : pourquoi c'est difficile à assurer, et qui paie.", calculs: "période de retour, fonds des calamités, contrat paramétrique" },
       { id: "metiers", titre: "Les métiers et l'avenir", x: "Souscripteur, gestionnaire de sinistres, actuaire, inspecteur : le quotidien et les débouchés." },
+      { id: "examen", titre: "L'examen final", x: "Cinquante questions, cinq problèmes, et la liste de ce qu'il faut relire." },
     ],
   },
 ];

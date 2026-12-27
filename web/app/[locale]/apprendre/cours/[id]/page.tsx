@@ -19,7 +19,7 @@ export const generateStaticParams = () => IDS.map((id) => ({ id }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, id } = await params;
-  const c = planDe(id), site = getDict(locale).site, titre = typo(`${c.titre} : cours d'assurance, chapitre ${numero(id)}`);
+  const c = planDe(id), site = getDict(locale).site, titre = typo(`${c.titre} : Le Grand Livre de l'Assurance, chapitre ${numero(id)}`);
   const path = `${PATHS.learn}cours/${id}/`;
   // texte français dans les trois langues du menu : une seule adresse de référence
   return { title: titre, ...shareMeta(locale, `${titre} · ${site}`, typo(c.x), path, site, ogImage("learn", locale)), alternates: { canonical: `${SITE_URL}/fr/${path}` } };

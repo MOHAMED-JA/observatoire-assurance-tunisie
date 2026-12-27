@@ -1,5 +1,5 @@
 /** Chapitre 18 : la comptabilité de l'assurance. */
-import { atelier, calcul, chapitre, CODE, colonnes, empile, erreur, etapes, exo, FICTIF, h3, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
+import { atelier, calcul, chapitre, CODE, colonnes, def, empile, erreur, etapes, exo, FICTIF, h3, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
 import { CONTRAT as D, tenir } from "@/lib/cours/ecritures";
 import { combine, combler, fonds } from "@/lib/cours/takaful";
 import { provisionner } from "@/lib/cours/creances";
@@ -170,6 +170,31 @@ export function comptabilite() {
         tableau("Deux compagnies réelles, fin 2025", ["Millions de dinars", "Zitouna Takaful", "At-Takafulia"], [["Actif du fonds des adhérents", m(401_193_629), m(177_159_790)], ["Actif de l'entreprise", m(86_014_479), m(42_161_959)], ["Total combiné", m(487_208_108), m(219_321_749)], ["Actifs nets des adhérents", m(8_980_029), m(4_654_992)], ["Capitaux propres des actionnaires", m(74_990_248), m(34_928_876)], ["Surplus des fonds, 2025", m(1_792_332), m(2_884_335)], ["Résultat net de l'entreprise, 2025", m(7_379_895), m(1_596_242)]], { droite: [1, 2], largeurs: [44, 28, 28], note: "Données réelles : états financiers au 31 décembre 2025, publiés par le CMF. Surplus d'At-Takafulia après une modification comptable de 3,0 millions de dinars." }),
         p("Dernière différence, précisée dans les notes d'At-Takafulia : aucune clé de répartition ne peut partager une dépense entre les deux caisses. Dès l'origine, une charge appartient au fonds ou à l'entreprise. Les frais de gestion du fonds restent à la charge de l'entreprise. C'est justement ce que la wakala rémunère."),
       ),
+      section("ifrs17", "Et la norme internationale IFRS 17 ?",
+        p("Une compagnie de Tunis, une autre de Paris, une autre de Singapour : comment comparer leurs bénéfices, si chacune compte à sa façon ? La norme IFRS 17 répond à cette question. Publiée en 2017, elle s'applique dans de nombreux pays depuis le 1er janvier 2023."),
+        h3("L'idée, en une phrase"),
+        p("**On ne gagne pas de l'argent en signant un contrat, on en gagne en protégeant le client, jour après jour.** Si l'on attend un bénéfice, on le garde en réserve et on le montre peu à peu. Si l'on attend une perte, on la montre tout de suite."),
+        def("csm", "Le bénéfice attendu d'un groupe de contrats, mis de côté au départ et reconnu au fil de la couverture."),
+        calcul("Un groupe de contrats de trois ans", "En milliers de dinars. Les clients versent 1 000. On attend 800 de sinistres et de frais. On ajoute 50 pour l'incertitude. Pour simplifier, on ignore les intérêts.", [
+          ["Argent que l'on attend de dépenser", "sinistres et frais", "800"], ["Ajustement pour le risque", "prix de l'incertitude", "50"], ["Bénéfice attendu", "1 000 − 800 − 50", "150", true], ["Bénéfice montré chaque année", "150 ÷ 3", "50"],
+        ], "Le jour de la signature, le bénéfice affiché est nul. Les 150 attendent au passif, sous le nom de marge de service contractuelle."),
+        empile("La même prime, découpée en trois", { alt: "Composition du passif au départ.", unite: "", dec: 0, parts: [{ nom: "Dépenses attendues", c: "cout" }, { nom: "Ajustement pour le risque", c: "taxe" }, { nom: "Marge de service", c: "gain" }], rows: [{ nom: "Au départ", v: [800, 50, 150] }] }, { note: "Exemple fictif, en milliers de dinars." }),
+        p("Et si les dépenses attendues montent à 1 000 ? Il manque 50. La marge ne peut pas devenir négative : ces 50 passent en perte **immédiatement**. On dit que le contrat est [[contrat-onereux|onéreux]]. Aucune compagnie ne peut donc cacher un mauvais tarif jusqu'à l'année suivante."),
+        atelier("ifrs", "La marge ou la perte ?", "Changez la prime et les dépenses attendues. Cherchez le point où la marge disparaît."),
+        h3("Ce qui change par rapport aux règles tunisiennes"),
+        tableau("Deux façons de compter", ["Question", "Règles tunisiennes", "IFRS 17"], [
+          ["Quel revenu ?", "La prime émise, corrigée de la prime non acquise", "Le service rendu dans l'année"],
+          ["Quels sinistres ?", "Montant estimé, sans actualisation", "Valeur d'aujourd'hui des paiements futurs"],
+          ["Et l'incertitude ?", "Dans la prudence des estimations", "Un montant séparé, expliqué en annexe"],
+          ["Le bénéfice attendu ?", "Il apparaît au fil des primes acquises", "Une ligne à part, au passif"],
+          ["Une perte attendue ?", "Provision pour risques en cours", "En perte dès qu'elle est connue, groupe par groupe"],
+        ], { largeurs: [22, 38, 40], note: "Présentation simplifiée." }),
+        p("Pour les contrats d'un an, comme l'automobile, la norme accepte une méthode plus simple, proche de la prime non acquise que vous connaissez. Le grand changement touche surtout les contrats longs, et d'abord la vie. Une dernière règle interdit de mélanger des contrats vendus à plus d'un an d'écart : les bonnes années ne peuvent plus masquer les mauvaises."),
+        h3("Où en est la Tunisie ?"),
+        loi("Se préparer", "Décision du CGA n° 1 du 19 juin 2020", "decision-2020-1", "Le CGA a demandé aux compagnies concernées un plan d'action, puis une étude d'impact du passage aux normes internationales."),
+        p("Le passage aux normes internationales, prévu à l'origine pour les comptes consolidés de 2021, a pris du retard pour les contrats d'assurance. Dans ses comptes consolidés 2025, Assurances Maghrebia écrit que l'application d'IFRS 17 en Tunisie est **reportée à une date qui n'est pas encore publiée**. En attendant, elle applique l'ancienne norme IFRS 4, qui permet de garder les règles tunisiennes."),
+        p("La norme ne change ni les sinistres ni l'argent en banque. Elle change le moment où l'on voit le bénéfice. Pour y arriver, il faut des données par groupe de contrats, des actuaires et des comptables qui travaillent ensemble, et des outils nouveaux. Autant commencer avant la date."),
+      ),
       section("controle", "Qui vérifie ?",
         p("Le conseil d'administration arrête les comptes. Les [[commissaire-comptes|commissaires aux comptes]] les examinent. Ils remettent aussi un rapport au CGA dans les six mois après la clôture, et doivent lui signaler immédiatement tout fait dangereux pour la compagnie ou les assurés."),
         loi("Publier", "Code des assurances, article 60", "code-assurances", undefined, ["Le compte rendu annuel et ses états parviennent au CGA **au plus tard le 31 juillet**.", "Le bilan, les résultats et les flux de trésorerie sont publiés au Journal officiel et dans deux quotidiens au moins, dont un en langue arabe."]),
@@ -185,6 +210,7 @@ export function comptabilite() {
       "Brut, cessions, net : trois colonnes, trois informations.",
       "Les frais se classent par destination, selon une clé contrôlable.",
       "Si l'actif et le passif diffèrent, une écriture manque.",
+      "IFRS 17 : un bénéfice attendu se montre peu à peu, une perte attendue tout de suite.",
       "Takaful : un bilan combiné, mais deux résultats, celui des adhérents et celui des actionnaires.",
     ],
     exercices: [
@@ -197,6 +223,7 @@ export function comptabilite() {
       exo("Un paiement en février", "Une prime de 2024 de 8 000 DT est impayée au 31 décembre 2026. Le client verse 3 000 DT le 10 février 2027. Quelle provision faut-il inscrire dans les comptes de 2026 ?", [["Provision", 5_000, "DT"]], "La prime est de l'année N − 2 : taux de 100 %. Le versement a eu lieu avant le 28 février, on peut donc le déduire.", `(8 000 − 3 000) × 100 % = **${dt(5_000)}**.`),
       exo("Une clé de répartition", "Le loyer coûte 180 000 DT. La production occupe 45 % de la surface, les sinistres 35 %, le reste sert à l'administration. Combien revient à l'administration ?", [["Administration", 36_000, "DT"]], `100 % − 45 % − 35 % = 20 %. 180 000 × 20 % = **${dt(36_000)}**.`),
       exo("Deux résultats", "Un fonds takaful reçoit 6 000 000 DT de cotisations. Wakala : 25 %. Sinistres : 3 500 000 DT. Provisions : 400 000 DT. Placements : 300 000 DT, moudharaba de 20 %. L'entreprise dépense 1 300 000 DT. Quel est le surplus du fonds ? Et le résultat de l'entreprise, avant impôt ?", [["Surplus du fonds", 840_000, "DT"], ["Résultat de l'entreprise", 260_000, "DT"]], "Wakala : 1 500 000. Moudharaba : 300 000 × 20 % = 60 000.", `Fonds : 6 000 000 + 300 000 − 3 500 000 − 400 000 − 1 500 000 − 60 000 = **${dt(840_000)}**.`, `Entreprise : 1 500 000 + 60 000 − 1 300 000 = **${dt(260_000)}**.`),
+      exo("La marge d'un groupe", "Un groupe de contrats de quatre ans rapporte 2 000 000 DT de primes. On attend 1 640 000 DT de dépenses et l'on ajoute 80 000 DT pour le risque. Quelle est la marge de service ? Combien en montre-t-on chaque année ?", [["Marge", 280_000, "DT"], ["Par an", 70_000, "DT"]], `2 000 000 − 1 640 000 − 80 000 = **${dt(280_000)}**.`, `280 000 ÷ 4 = **${dt(70_000)}**.`),
     ],
     sources: [
       source("Normes comptables de l'assurance", "NC 26 à NC 31, arrêté du 26 juin 2000", "reglementation/norme-26"),
@@ -208,6 +235,8 @@ export function comptabilite() {
       source("Comptes séparés du takaful", "règlement du CGA n° 1 de 2022", "reglementation/reglement-2022-1"),
       source("Zitouna Takaful", "états financiers 2025, publiés par le CMF", "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/zitouna_takaful_efd311225.pdf"),
       source("At-Takafulia", "états financiers 2025, publiés par le CMF", "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/attakafulia_efd311225.pdf"),
+      source("Passage aux normes internationales", "CGA, décision n° 1 du 19 juin 2020", "reglementation/decision-2020-1"),
+      source("IFRS 17 : principes et report en Tunisie", "Assurances Maghrebia, états financiers consolidés IFRS 2025, notes", "https://tunis-stockexchange.com/sites/default/files/2026-05/assurances_mag_ifrs_efc311225.pdf"),
       CODE("articles 11, 43, 60 et 61"),
     ],
   });

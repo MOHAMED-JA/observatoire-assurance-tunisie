@@ -11,8 +11,8 @@ import { typo } from "@/lib/cours/typo";
 const Couverture = () => (
   <section className="cours c-couverture">
     <Scene id="couverture" />
-    <h1>Cours d’assurance</h1>
-    <p className="c-sous-titre">{typo(`Du premier contrat aux comptes de la compagnie. ${NB_CHAPITRES} chapitres, avec les textes et les chiffres de la Tunisie.`)}</p>
+    <h1>Le Grand Livre de l’Assurance</h1>
+    <p className="c-sous-titre">{typo(`Tout le métier, avec les textes et les chiffres de la Tunisie. ${NB_CHAPITRES} chapitres, du premier contrat aux comptes de la compagnie.`)}</p>
     <p className="c-public"><b>Observatoire Assurance Tunisie</b><span>{typo("Données arrêtées au 27 décembre 2026. Édition gratuite, licence CC BY 4.0.")}</span></p>
   </section>
 );
@@ -26,7 +26,7 @@ const Table = ({ ids }: { ids: string[] }) => (
         <ol>{p.chapitres.filter((c) => ids.includes(c.id)).map((c) => <li key={c.id}><Scene id={c.id} /><a href={`#ch-${numero(c.id)}`}><span>{numero(c.id)}</span><b>{typo(c.titre)}</b><i data-page={numero(c.id)} /></a><p>{typo(c.x)}</p></li>)}</ol>
       </div>
     ))}
-    <div><h3>Annexes</h3><ol><li><a href="#formulaire"><span /><b>Formulaire</b><i data-page="formulaire" /></a><p>{typo("Les formules du cours sur une page.")}</p></li><li><a href="#lexique"><span /><b>Lexique</b><i data-page="lexique" /></a><p>{typo("Les termes techniques en français, en arabe et en anglais.")}</p></li></ol></div>
+    <div><h3>Annexes</h3><ol><li><a href="#formulaire"><span /><b>Formulaire</b><i data-page="formulaire" /></a><p>{typo("Toutes les formules du livre.")}</p></li><li><a href="#lexique"><span /><b>Lexique</b><i data-page="lexique" /></a><p>{typo("Les termes techniques en français, en arabe et en anglais.")}</p></li></ol></div>
   </section>
 );
 

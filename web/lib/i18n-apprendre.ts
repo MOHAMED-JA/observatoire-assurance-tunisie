@@ -3,7 +3,7 @@ import type { SiteLocale } from "./format";
 
 const fr = {
   title: "Apprendre l'assurance",
-  intro: "Un cours complet, les mots du secteur expliqués simplement avec des exemples tirés des chiffres publiés, puis des exercices de calcul sur les vrais états financiers des compagnies.",
+  intro: "« Le Grand Livre de l'Assurance », les mots du secteur expliqués simplement avec des exemples tirés des chiffres publiés, puis des exercices de calcul sur les vrais états financiers des compagnies.",
   glossaire: "Glossaire",
   glossaireIntro: "Cherchez un mot, un sigle (S/P, ROE, HHI…) ou une idée. Chaque terme renvoie à la rubrique du site où il est utilisé.",
   chercher: "Chercher dans le glossaire",
@@ -109,7 +109,7 @@ const ar: Dict = {
 
 const en: Dict = {
   title: "Learn about insurance",
-  intro: "A full course (in French), the words of the sector explained simply with examples taken from the published figures, then calculation exercises on the companies' real financial statements.",
+  intro: "“The Great Book of Insurance” (in French), the words of the sector explained simply with examples taken from the published figures, then calculation exercises on the companies' real financial statements.",
   glossaire: "Glossary",
   glossaireIntro: "Look up a word, an abbreviation (ROE, HHI…) or an idea. Each term links to the section of the site where it is used.",
   chercher: "Search the glossary",

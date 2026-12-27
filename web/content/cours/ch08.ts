@@ -1,21 +1,26 @@
 /** Chapitre 8 : l'assurance automobile. */
 import type { Marche } from "@/lib/cours/marche";
-import { atelier, barres, calcul, chapitre, CODE, erreur, etapes, exo, FICTIF, h3, lignes, liste, loi, p, reel, section, source, tableau } from "@/lib/cours/rediger";
+import { atelier, barres, calcul, chapitre, CODE, colonnes, def, erreur, etapes, exo, FICTIF, formule, h3, lignes, liste, loi, p, reel, section, source, tableau } from "@/lib/cours/rediger";
 import { moral, partager } from "@/lib/cours/corporel";
 import { BRANCHE25 } from "@/lib/cours/secteur2025";
+import { expertise, parc } from "@/lib/cours/suite";
 import { dt, nb, pct } from "@/lib/cours/typo";
 import { numero } from "./plan";
 
 const REVENU = 18_000, SMIG = 6_000;
 const part = partager(true, 3, true), mor = moral(true, 3, 2);
 const A = BRANCHE25.auto;
+const PARC = { sans: parc(42_000, 105_300, 117_000, 0.7), avec: parc(42_000, 105_300, 117_000, 0.7, 0.2) };
+if (Math.round(PARC.sans.prime) !== 54_000 || Math.round(PARC.avec.prime) !== 43_200) throw new Error("Chapitre 8 : le parc ne correspond plus au texte.");
+const SELMA = expertise(2_900, 120);
+if (SELMA.honoraires !== 49 || SELMA.deplacement !== 22 || SELMA.total !== 96) throw new Error("Chapitre 8 : la note de l'expert ne correspond plus au texte.");
 
 export function auto(m: Marche) {
   const primes = m.serie("primes_nettes_marche.auto"), total = m.serie("primes_nettes_marche.total");
   const der = primes.at(-1)!, tot = total.find((x) => x.annee === der.annee)!.v;
   return chapitre("auto", {
     chapeau: "Première branche du marché, première raison d'entrer dans une agence, première source de litiges. Qui maîtrise l'automobile maîtrise la moitié du métier.",
-    objectifs: ["séparer la garantie obligatoire des garanties facultatives ;", "remplir un constat amiable sans piège ;", "savoir qui paie après une collision ;", "chiffrer l'indemnité d'une famille après un décès ;", "lire le compte technique de la branche."],
+    objectifs: ["séparer la garantie obligatoire des garanties facultatives ;", "remplir un constat amiable sans piège ;", "savoir qui paie après une collision ;", "suivre la mission d'un expert et calculer ses honoraires ;", "chiffrer l'indemnité d'une famille après un décès ;", "tarifer et suivre une flotte de véhicules ;", "lire le compte technique de la branche."],
     ouverture: {
       titre: "Rond-point de Bizerte, 7 h 40",
       blocs: [
@@ -67,6 +72,51 @@ export function auto(m: Marche) {
           ["Si la compagnie reprend l'épave", "valeur vénale", dt(12_000), true], ["Si l'assuré garde l'épave", "12 000 − 2 500", dt(9_500), true],
         ], "Dans les deux cas, l'assuré retrouve 12 000 DT de valeur. Une franchise éventuelle reste à déduire."),
       ),
+      section("expertise", "L'expert automobile : sa mission, ses honoraires",
+        p("Au garage, une femme en gilet orange tourne autour de la voiture de Selma. Elle photographie le choc, la plaque, le compteur, le numéro de châssis. Puis elle s'accroupit et montre le longeron plié. C'est l'experte. Elle ne vend rien, ne répare rien, et ne décide pas qui a tort."),
+        p("Deux questions l'occupent. **Combien coûte la réparation ?** Et **ces dégâts viennent-ils bien de cet accident ?** Une portière rayée du mauvais côté ne passera pas."),
+        etapes("De l'ordre de mission au rapport", { etapes: [
+          { t: "L'ordre de mission", x: "L'assureur désigne l'expert et joint le constat. Les délais partent de ce jour.", c: "cie" },
+          { t: "La visite", x: "Point de choc, état général, compteur, photos avec la plaque visible.", c: "prix" },
+          { t: "Le constat préliminaire", x: "Au-dessus de 2 000 DT, il part sous dix jours chez l'assureur du responsable.", c: "prix" },
+          { t: "Les travaux", x: "Le garage répare. L'expert contrôle les pièces, la main-d'œuvre et la vétusté.", c: "prix" },
+          { t: "Le rapport", x: "Dix jours au plus après la remise des factures.", c: "cout" },
+        ] }, { source: "Convention expertise automobile, FTUSA, 1993, et son avenant n° 2, applicable depuis juin 1999." }),
+        h3("Et si les deux compagnies ne sont pas d'accord ?"),
+        p("L'assureur du responsable peut nommer un second expert. Les deux travaillent ensemble et signent un seul rapport. S'ils n'y arrivent pas, un troisième expert tranche. Chaque compagnie paie le sien, et elles partagent le troisième par moitié."),
+        h3("La note d'honoraires"),
+        p("L'expert n'est pas payé au hasard. La FTUSA publie un barème. Il compte trois morceaux : ouvrir le dossier, évaluer, se déplacer. Les montants sont hors TVA."),
+        tableau("Le barème de l'expert automobile", ["Élément", "Montant", "Ce que cela couvre"], [
+          ["Ouverture du dossier", "25 DT", "constat préliminaire, cinq photos au moins, 15 km aller et retour"],
+          ["Honoraires, jusqu'à 1 000 DT de dommage", "3 %", "l'évaluation et le rapport final"],
+          ["Honoraires, au-dessus de 1 000 DT", "1 %", "la suite du dommage"],
+          ["Plafond des honoraires", "600 DT", "par expertise"],
+          ["Route, de 16 à 100 km", "0,200 DT par km", "aller et retour, temps compris"],
+          ["Route, au-delà de 100 km", "0,250 DT par km", "les kilomètres en plus"],
+          ["Procès-verbal de carence", "30 DT", "la route s'ajoute"],
+        ], { largeurs: [38, 20, 42], note: "FTUSA, barème des honoraires des experts automobiles. Document signé, sans date visible ; fichier de 2012, toujours en ligne en décembre 2026." }),
+        formule("Honoraires", "+", "3 % des premiers 1 000 DT", "1 % du reste"),
+        calcul("La note de l'experte de Selma", "Dommage : 2 900 DT. L'experte a fait 120 km, aller et retour.", [
+          ["Ouverture du dossier", "forfait", dt(25)],
+          ["Première tranche", "1 000 × 3 %", dt(30)],
+          ["Seconde tranche", "1 900 × 1 %", dt(19)],
+          ["Route, de 16 à 100 km", "85 × 0,200", dt(17)],
+          ["Route, au-delà", "20 × 0,250", dt(5)],
+          ["Total hors TVA", "25 + 49 + 22", dt(SELMA.total), true],
+        ], "La compagnie qui a mandaté l'experte paie cette note. Selma ne la reçoit pas."),
+        colonnes("Un dommage dix fois plus lourd ne coûte pas dix fois plus à expertiser", { alt: "Honoraires de l'expert selon le dommage : 30 DT pour 1 000 DT, 50 pour 3 000, 120 pour 10 000, 320 pour 30 000, puis 600 DT au plus à partir de 58 000.", unite: "", dec: 0, axe: "Honoraires en dinars, selon le dommage", items: [1_000, 3_000, 10_000, 30_000, 58_000, 80_000].map((d) => ({ nom: nb(d), v: expertise(d, 0).honoraires, c: d >= 58_000 ? "cout" as const : "prix" as const })) }, { source: "Calcul d'après le barème de la FTUSA. Honoraires seuls, hors ouverture du dossier et déplacement." }),
+        p("Le plafond est atteint à 58 000 DT de dommage. Au-delà, l'expert ne gagne rien de plus à trouver davantage de dégâts."),
+        atelier("expertise", "La note de l'expert", "Changez le dommage et la distance. Voyez ce que la route pèse sur un petit dossier."),
+        h3("Quand les factures n'arrivent jamais"),
+        p("Le garage tarde, ou l'assuré garde l'argent et roule avec son pare-chocs plié. Au bout de 75 jours, l'expert dresse un **procès-verbal de carence** : il écrit que la réparation n'a pas été prouvée. Il touche alors 30 DT et sa route. Si les factures arrivent plus tard, la compagnie lui verse seulement la différence avec les honoraires complets."),
+        p(`Ne confondez pas avec l'autre procès-verbal de carence, celui de l'huissier qui ne trouve rien à saisir chez un client qui n'a pas payé sa prime (chapitre ${numero("comptabilite")}).`),
+        erreur("Payer l'expert au pourcentage du total", "Un gestionnaire calcule 1 % de 2 900 DT et trouve 29 DT.",
+          ["Un seul taux pour tout", "Avec cette lecture, un dommage de 1 100 DT rapporterait 11 DT, et un dommage de 1 000 DT en rapporterait 30."],
+          ["Une tranche après l'autre", "3 % sur les premiers 1 000 DT, puis 1 % sur les 1 900 suivants : 49 DT."]),
+        p("Cette lecture par tranches est la nôtre : le document ne donne pas d'exemple. Nous appliquons aussi le plafond aux seuls honoraires. Avant de contester une note, vérifiez l'accord signé entre votre compagnie et l'expert."),
+        h3("Payé quand ?"),
+        liste("À la fin de chaque mois, la compagnie règle les expertises remises le mois précédent.", "Une petite expertise se paie aussi, même pour 200 DT de dommage ou moins, si le rapport final existe.", "Après six mois sans paiement, l'expert peut demander à la FTUSA d'intervenir."),
+      ),
       section("blesses", "Quand il y a des blessés",
         p("Depuis la loi du 15 août 2005, les victimes de la route sont indemnisées selon un barème inscrit dans le code. Le juge applique le même barème et ne peut s'en écarter que de 15 % par préjudice. Deux dossiers semblables donnent donc des indemnités proches, à Tozeur comme à Tunis."),
         loi("La victime est presque toujours indemnisée", "Code des assurances, articles 119, 122 à 124", "code-assurances", undefined, ["On ne peut pas opposer sa faute à la victime, sauf si elle a recherché le dommage ou commis une faute grave injustifiable.", "Ni la force majeure, ni le fait d'un tiers ne peuvent lui être opposés.", "Le conducteur, lui, voit son droit réduit selon sa part de responsabilité.", "Une déchéance de l'assuré ne la concerne pas : l'assureur paie, puis se retourne contre son client."]),
@@ -112,6 +162,30 @@ export function auto(m: Marche) {
           ["Pas d'assureur, pas d'indemnité", "Vrai pour la carrosserie, faux pour les blessures."],
           ["J'écris au fonds de garantie dans les trois ans", "Avec le procès-verbal, les certificats médicaux et la preuve des revenus."]),
       ),
+      section("flotte", "Assurer trente véhicules à la fois",
+        def("flotte", "Un ensemble de véhicules appartenant à la même entreprise, assurés par un seul contrat, que l'on suit et que l'on tarifie comme un tout."),
+        p("Un distributeur d'eau minérale possède trente camionnettes. Les assurer une par une, c'est trente échéances, trente attestations, et la certitude d'en oublier une. Le contrat de flotte réunit tout : une seule date, un seul interlocuteur, une liste tenue à jour."),
+        p("Aucun texte tunisien publié sur ce site ne définit la flotte. Ce qui suit est donc une pratique de métier. Un point reste réglementé : la responsabilité civile obligatoire suit le tarif officiel, véhicule par véhicule. **La négociation porte sur les garanties libres** : dommages, vol, incendie, assistance."),
+        h3("Le parc raconte son histoire"),
+        p("Pour un seul véhicule, un accident ne prouve rien. Pour trente, trois années de sinistres commencent à parler. L'assureur demande donc un **relevé de sinistralité** : les primes, les sinistres, année par année."),
+        tableau("Trois années de garanties libres", ["Année", "Primes", "Sinistres", "S/P"], [["2023", "36 000", "30 600", "85 %"], ["2024", "39 000", "35 100", "90 %"], ["2025", "42 000", "39 600", "94,3 %"], ["Total", "117 000", "105 300", "90 %"]], { droite: [1, 2, 3], total: true, note: "Exemple fictif, en dinars." }),
+        calcul("Le prix de l'année prochaine", "L'assureur vise un S/P de 70 % : les 30 % restants paient ses frais, sa réassurance et sa marge.", [
+          ["S/P observé sur trois ans", "105 300 ÷ 117 000", "90 %"], ["Prime corrigée", "42 000 × 90 ÷ 70", dt(Math.round(PARC.sans.prime)), true], ["Hausse", "54 000 − 42 000", dt(12_000)],
+        ], "Avant d'appliquer ce calcul, regardez le détail. Si un seul gros accident explique la moitié du total, on le plafonne : il ne dit pas grand-chose de l'année suivante."),
+        h3("La prévention, moins chère que la hausse"),
+        barres("Quatorze accidents sur trente-six viennent d'une marche arrière", { alt: "Causes des accidents du parc.", unite: "", dec: 0, items: [{ nom: "Marche arrière", v: 14, c: "cout" }, { nom: "Refus de priorité", v: 8, c: "prix" }, { nom: "Distance trop courte", v: 7, c: "prix" }, { nom: "Stationnement", v: 5, c: "prix" }, { nom: "Autres", v: 2, c: "prix" }] }, { note: "Exemple fictif : 36 accidents en trois ans, pour 30 véhicules." }),
+        p("Trente-six accidents en trois ans pour trente véhicules : 0,4 accident par véhicule et par an. Une caméra de recul coûte 250 DT, soit 7 500 DT pour tout le parc. Si les sinistres baissent d'un cinquième, le S/P passe de 90 % à 72 %."),
+        calcul("Payer des caméras ou payer la hausse ?", "On refait le calcul avec un cinquième de sinistres en moins.", [
+          ["Nouveau S/P", "90 % × 0,8", "72 %"], ["Prime corrigée", "42 000 × 72 ÷ 70", dt(Math.round(PARC.avec.prime))], ["Économie par rapport à la hausse", "54 000 − 43 200", dt(10_800), true], ["Prix des caméras", "30 × 250", dt(7_500)],
+        ], "L'investissement est remboursé dès la première année, à condition que l'assureur l'écrive dans le contrat. Une promesse orale ne vaut rien."),
+        atelier("flotte", "Le prix d'un parc", "Changez les sinistres, l'objectif de l'assureur et l'effet de la prévention."),
+        h3("Entrées et sorties"),
+        p("Une camionnette arrive en juin, une autre est vendue en septembre. Chaque mouvement donne lieu à un avenant, calculé au jour près."),
+        calcul("Une entrée, une sortie", "La prime annuelle d'un véhicule est de 1 460 DT.", [
+          ["Entrée, 200 jours avant l'échéance", "1 460 × 200 ÷ 365", "+ 800 DT"], ["Sortie, 100 jours avant l'échéance", "1 460 × 100 ÷ 365", "− 400 DT"], ["À payer", "800 − 400", "400 DT", true],
+        ], "Un véhicule vendu et jamais retiré coûte 4 DT par jour, pour rien. Un véhicule acheté et jamais déclaré roule sans assurance : c'est bien plus grave."),
+        liste("**Un responsable** du parc, avec un suppléant.", "**Une liste** comparée chaque mois aux cartes grises.", "**Un constat** dans chaque boîte à gants, et un numéro à appeler.", "**Une réunion** par trimestre avec l'agent : les accidents, leurs causes, ce que l'on change."),
+      ),
       section("chiffres", "La branche en chiffres",
         p(`L'automobile a rapporté ${nb(der.v, 0)} millions de dinars de primes en ${der.annee}, soit ${pct(der.v / tot, 0)} du marché. En deux ans, sa rentabilité s'est nettement améliorée : le rapport des sinistres aux primes, le [[sp]], a perdu huit points.`),
         lignes("Sur 100 DT de primes acquises, les sinistres prennent 68 DT, contre 76 deux ans plus tôt", { alt: "S/P de la branche automobile.", unite: "%", dec: 1, min: 60, x: [2023, 2024, 2025], series: [{ nom: "Sinistres sur primes acquises", c: "cout", v: [...A.sp] }] }, { source: "Données réelles. FTUSA, rapport 2025. L'échelle commence à 60 %." }),
@@ -126,11 +200,13 @@ export function auto(m: Marche) {
       ),
     ],
     essentiel: [
+      "L'expert auto : 25 DT d'ouverture, 3 % jusqu'à 1 000 DT, 1 % ensuite, 600 DT d'honoraires au plus.",
       "La responsabilité civile répare les autres ; pour vous et votre voiture, il faut d'autres garanties.",
       "Un constat signé vaut mieux qu'une promesse, et le désaccord s'écrit dans les observations.",
       "Jusqu'à 7 000 DT, avec un constat signé, votre compagnie vous indemnise directement.",
       "Les blessés sont indemnisés selon un barème, avec un écart maximal de 15 % devant le juge.",
       "Après un décès, la famille se partage au plus 80 % du revenu perdu.",
+      "Une flotte se tarifie sur son histoire : S/P de trois ans, comparé à l'objectif de l'assureur.",
       "Sans responsable connu ou assuré, les blessés ont trois ans pour saisir le fonds de garantie.",
     ],
     exercices: [
@@ -139,12 +215,17 @@ export function auto(m: Marche) {
       exo("Une famille sans parents à charge", "Le défunt gagnait 24 000 DT par an. Il laisse un conjoint et deux enfants. Quelle est la rente annuelle du conjoint ? Celle de chaque enfant ?", [["Conjoint", 9_600, "DT"], ["Chaque enfant", 3_600, "DT"]], `40 % + 30 % = 70 % : pas de réduction. Conjoint : 24 000 × 40 % = **${dt(9_600)}**.`, `Enfants : 24 000 × 30 % ÷ 2 = **${dt(3_600)}** chacun.`),
       exo("Une orpheline et ses frères", "Quatre enfants perdent leur seul parent, qui gagnait 15 000 DT par an. Combien reçoit chaque enfant par an ?", [["Par enfant", 3_000, "DT"]], `Sans conjoint, quatre enfants : 80 %. 15 000 × 80 % ÷ 4 = **${dt(3_000)}**.`),
       exo("Le partage de responsabilité", "Un conducteur a droit, selon le barème, à 40 000 DT pour ses blessures. Il est responsable à 25 % de l'accident. Que reçoit-il ? Et un passager dont le préjudice est le même ?", [["Conducteur", 30_000, "DT"], ["Passager", 40_000, "DT"]], `Conducteur : 40 000 × 75 % = **${dt(30_000)}**.`, `Le passager n'est pas réduit : **${dt(40_000)}**.`),
+      exo("La note de l'expert", "Un dommage atteint 5 000 DT. L'expert a parcouru 65 km, aller et retour. Quels sont ses honoraires ? Quel est le total de sa note, hors TVA ?", [["Honoraires", 70, "DT"], ["Total", 105, "DT"]], `1 000 × 3 % + 4 000 × 1 % = 30 + 40 = **${dt(70)}**.`, `Route : 65 − 15 = 50 km, à 0,200 DT : 10 DT. 25 + 70 + 10 = **${dt(105)}**.`),
+      exo("Le parc du laboratoire", "Un laboratoire paie 28 000 DT par an pour les garanties libres de son parc. Sur trois ans : 80 000 DT de primes, 60 000 DT de sinistres. L'assureur vise un S/P de 60 %. Quel est le S/P observé ? Quelle est la prime corrigée ?", [["S/P", 75, "%"], ["Prime", 35_000, "DT"]], "60 000 ÷ 80 000 = **75 %**.", `28 000 × 75 ÷ 60 = **${dt(35_000)}**.`),
     ],
     sources: [
       CODE("articles 110 à 171 et 173"),
       source("Fonds de garantie des victimes", "loi n° 2024-48 du 9 décembre 2024, loi de finances pour 2025", "reglementation/loi-2024-48-art1"),
       source("Indemnisation directe des dommages matériels", "FTUSA, convention de 2023 (texte arabe)", "reglementation/2023-dae6dd"),
       source("Chiffres de la branche", "FTUSA, rapport 2025, chapitre automobile", "auto"),
+      source("Mission de l'expert", "FTUSA, convention expertise automobile du 17 décembre 1993 et avenant n° 2", "https://www.ftusanet.org/userfiles/file/conventions/CONVENTION_EXPERTISE_AUTOMOBILE.pdf"),
+      source("Honoraires de l'expert", "FTUSA, barème des honoraires des experts automobiles (texte arabe), pages 9 et 10", "https://www.ftusanet.org/wp-content/uploads/2015/12/bareme-expert-1.pdf"),
+      source("Flotte automobile", "pratique professionnelle générale ; parc et prix fictifs"),
       source("SMIG de l'exemple", "hypothèse de calcul ; le montant officiel est fixé par décret"),
     ],
   });

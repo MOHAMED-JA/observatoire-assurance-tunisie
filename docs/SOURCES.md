@@ -1543,9 +1543,18 @@ Aucune nouvelle source : ces pages relisent les données déjà documentées plu
 - `/llms.txt`, `/llms-full.txt`, `/ia/*.md` : mêmes chiffres en texte, avec exercice, document et page.
 - Mes chiffres : le fichier du visiteur n'est ni envoyé ni enregistré.
 
-## Usage dérivé — cours d'assurance (`/apprendre/cours/`) ✅ (27/12/2026)
-Aucune nouvelle source de données : les 25 chapitres relisent les sources déjà documentées plus haut et citent les leurs
-en fin de chapitre, avec la page.
+## Usage dérivé — « Le Grand Livre de l'Assurance » (`/apprendre/cours/`) ✅ (27/12/2026)
+Aucune nouvelle source de données : les 29 chapitres relisent les sources déjà documentées plus haut et citent les leurs
+en fin de chapitre, avec la page. Sources propres au livre, citées sans être reprises en données :
+- **Fraude** : estimation du directeur exécutif de la FTUSA (10 % des indemnités, plus de 80 MD en 2023), Managers, 8 juillet 2024.
+- **Climat** : rapport de synthèse CGA, ministère des Finances et Banque mondiale sur les expositions financières de la
+  Tunisie aux catastrophes naturelles ; décrets gouvernementaux nos 2018-821 et 2018-822 du 9 octobre 2018 (FAOLEX, texte
+  arabe) ; loi n° 2024-48, article 19.
+- **IFRS 17** : décision du CGA n° 2020-1 ; notes des états IFRS 2025 d'Assurances Maghrebia (CMF).
+- **Expert automobile** : convention expertise automobile de la FTUSA (17/12/1993, avenant n° 2 applicable depuis le
+  1er juin 1999) et barème des honoraires (texte arabe scanné, sans date visible, fichier de 2012, en ligne sur
+  ftusanet.org le 27/12/2026). Choix de lecture affichés : tranches successives, plafond sur les seuls honoraires.
+- **Examen** : questions composées pour le livre ; chaque réponse renvoie à une section existante (contrôlé par test).
 - **Textes** : code des assurances, arrêtés, circulaires et règlements du CGA de la rubrique Réglementation ; chaque
   encadré « Ce que dit la loi » mène au texte.
 - **Chiffres réels** : FTUSA et CGA (rapports 2025 et antérieurs), états financiers d'ASTREE au 31/12/2025 (CMF), ACAPS,

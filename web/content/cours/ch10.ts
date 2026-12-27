@@ -1,6 +1,6 @@
 /** Chapitre 10 : incendie et risques divers. */
 import type { Marche } from "@/lib/cours/marche";
-import { atelier, barres, calcul, chapitre, CODE, erreur, etapes, exo, FICTIF, h3, lignes, liste, loi, p, reel, section, source, tableau } from "@/lib/cours/rediger";
+import { atelier, barres, calcul, chapitre, CODE, def, erreur, etapes, exo, FICTIF, h3, lignes, liste, loi, p, reel, section, source, tableau } from "@/lib/cours/rediger";
 import { sousAssurance } from "@/lib/cours/biens";
 import { BRANCHE25, FTUSA25 } from "@/lib/cours/secteur2025";
 import { dt, nb, pct } from "@/lib/cours/typo";
@@ -100,10 +100,35 @@ export function incendie(m: Marche) {
           ["Individuelle accidents", "Écoles, clubs sportifs", "Un élève se casse le bras"],
           ["Cyber", "Toute entreprise connectée", "Un logiciel malveillant bloque les fichiers"],
         ], { largeurs: [32, 28, 40] }),
-        h3("La garantie décennale"),
-        p("Un immeuble neuf se fissure quatre ans après sa livraison. L'architecte accuse l'entrepreneur, qui accuse le sol. La loi du 31 janvier 1994 évite cette dispute aux propriétaires : tous les intervenants sont responsables pendant dix ans, à compter de la réception, si la solidité de l'ouvrage est atteinte."),
-        loi("La décennale", "Code des assurances, articles 95 à 100", "code-assurances", undefined, ["Le maître de l'ouvrage souscrit **un seul contrat par chantier**, avant son ouverture.", "Il retient à chaque intervenant sa part de prime.", "L'assureur paie d'abord ; il cherche ensuite le responsable.", "Montant accepté : paiement dans les 100 jours du constat de l'expert. Montant contesté : 75 % versés dans le même délai.", "Construire sans cette assurance expose à une amende de 5 000 à 50 000 DT."]),
-        p("Un particulier qui construit sa propre maison en est dispensé, tout comme certains ouvrages publics : routes, quais, réseaux d'eau. Dispensé ne veut pas dire à l'abri. Un promoteur, lui, ne peut pas y échapper."),
+        p("L'assurance de la construction mérite une page entière : la voici."),
+      ),
+      section("construction", "Du chantier aux dix ans qui suivent",
+        p("Un immeuble neuf se fissure quatre ans après sa livraison. L'architecte accuse l'entrepreneur, qui accuse le sol. Pendant ce temps, vingt familles vivent avec des étais dans le salon. Une loi de 1994 a été écrite pour elles."),
+        etapes("Deux assurances, une date charnière", { etapes: [
+          { t: "Avant", x: "Plans, contrôleur technique, contrat d'assurance signé avant l'ouverture du chantier.", c: "prix" },
+          { t: "Le chantier", x: "Un coffrage tombe, une grue recule : c'est l'affaire de la tous risques chantier.", c: "taxe" },
+          { t: "La réception", x: "Le maître de l'ouvrage accepte le bâtiment, par écrit, avec ou sans réserves.", c: "cie" },
+          { t: "Dix ans", x: "La garantie décennale couvre l'atteinte à la solidité.", c: "cout" },
+        ] }),
+        def("reception-travaux", "L'acte écrit par lequel le [[maitre-ouvrage]] accepte les travaux. Les dix ans se comptent à partir de ce jour. Sans accord, c'est un arbitre ou un juge qui la prononce."),
+        loi("Qui répond, et de quoi ?", "Loi n° 94-9 du 31 janvier 1994, articles 1er et 2", "loi-1994-9-art1", undefined, ["**Tous les intervenants** répondent pendant dix ans : architecte, ingénieur, entrepreneur, bureau d'études, bureau de contrôle. Le promoteur qui vend après achèvement aussi.", "Sont visés l'effondrement, total ou partiel, la menace évidente d'effondrement et l'atteinte évidente à la solidité.", "La victime n'a **pas de faute à prouver**. L'intervenant s'en libère par la force majeure, la faute d'un tiers, ou une mise en garde faite au propriétaire par huissier."]),
+        tableau("Décennale ou non ?", ["Ce que l'on constate", "Décennale", "Pourquoi"], [
+          ["Un pilier s'enfonce, la dalle penche", "oui", "la solidité est atteinte"],
+          ["La peinture s'écaille", "non", "rien ne menace la structure"],
+          ["Une fine fissure de l'enduit", "en général non", "un expert vérifie qu'elle ne vient pas de la structure"],
+          ["La toiture laisse passer l'eau", "cas à part", "l'étanchéité a ses propres règles de paiement"],
+          ["Une grue abîme le voisin pendant les travaux", "non", "c'est le chantier, pas les dix ans"],
+        ], { largeurs: [42, 18, 40] }),
+        loi("Un seul contrat par chantier", "Code des assurances, articles 95 à 98 et 100", "code-assurances", undefined, ["Le maître de l'ouvrage souscrit **un contrat unique**, avant l'ouverture du chantier, pour le compte de tous les intervenants.", "Il retient à chacun sa part de prime.", "La franchise ne peut pas être opposée aux victimes : l'assureur paie tout, puis la récupère.", "Paiement dans les **100 jours** du constat de l'expert ; si le montant est contesté, **75 %** dans le même délai.", "Construire sans cette assurance : amende de 5 000 à 50 000 DT."]),
+        calcul("Quatre ans après la réception", "Reprendre les fondations coûte 180 000 DT. Le contrat prévoit une franchise de 10 000 DT. L'assureur conteste une partie du montant.", [
+          ["Avance dans les 100 jours", "180 000 × 75 %", dt(135_000)], ["Solde, une fois le montant confirmé", "180 000 − 135 000", dt(45_000)], ["Reçu par les propriétaires", "135 000 + 45 000", dt(180_000), true], ["Franchise récupérée ensuite", "auprès des responsables", dt(10_000)],
+        ], "L'assureur paie d'abord et cherche le responsable après. Les vingt familles n'attendent pas la fin de la dispute."),
+        h3("Le contrôleur technique"),
+        p("Là où l'assurance est obligatoire, le contrôle technique l'est aussi. Le contrôleur est indépendant : il n'a ni conçu ni construit. Il remet un premier rapport avant la signature du marché de travaux, puis un rapport final avant la réception. Pour l'assureur, c'est un second regard sur le sol, les calculs et le béton."),
+        p("Une seule grande exception concerne les familles : la personne qui construit **sa propre maison**, pour elle et les siens, est dispensée. Certains ouvrages publics le sont aussi, comme les routes, les ports ou les réseaux d'eau. Être dispensé ne rend pas le sol plus solide."),
+        erreur("Attendre pour agir", "Une fissure apparaît la huitième année. Le propriétaire se dit qu'il lui reste deux ans.",
+          ["J'attends la fin des dix ans", "L'action se prescrit par un an à compter du constat. Il peut tout perdre."],
+          ["Je fais constater et j'écris tout de suite", "Expert, photos datées, lettre recommandée à l'assureur du chantier."]),
       ),
       section("chiffres", "Des branches de réassureurs",
         p(`En ${inc.annee}, l'incendie a rapporté ${nb(inc.v, 0)} millions de dinars de primes et les risques divers ${nb(div.v, 0)}. Ensemble, ces branches représentent ${pct((inc.v + div.v) / tot.v, 0)} du marché.`),
@@ -121,7 +146,7 @@ export function incendie(m: Marche) {
       "On assure le coût de reconstruction, sans le terrain, et les stocks à leur niveau le plus haut.",
       "La règle proportionnelle joue poste par poste : quelques dinars économisés peuvent en coûter des milliers.",
       "La perte d'exploitation remplace la marge, pas le chiffre d'affaires.",
-      "Décennale : un seul contrat par chantier, souscrit avant l'ouverture, pour dix ans.",
+      "Décennale : un seul contrat par chantier, souscrit avant l'ouverture, pour les dix ans qui suivent la réception.",
       "Peu de sinistres, mais très lourds : 81 % des primes d'incendie sont cédées en réassurance.",
     ],
     exercices: [
@@ -134,7 +159,7 @@ export function incendie(m: Marche) {
     sources: [
       CODE("articles 17, 27 à 30 et 95 à 100"),
       source("Obligation d'assurance incendie", "loi n° 80-88 du 31 décembre 1980 et décret n° 81-1595", "reglementation/loi-1980-88-art29"),
-      source("Responsabilité décennale", "loi n° 94-9 du 31 janvier 1994 ; décret n° 95-415", "reglementation/loi-1994-9-art1"),
+      source("Responsabilité décennale", "loi n° 94-9 du 31 janvier 1994, articles 1er à 10 ; décret n° 95-415", "reglementation/loi-1994-9-art1"),
       source("Chiffres des branches", "FTUSA, rapport 2025 ; CGA, rapports annuels"),
     ],
   });

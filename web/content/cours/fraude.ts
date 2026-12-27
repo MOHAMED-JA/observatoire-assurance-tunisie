@@ -1,0 +1,155 @@
+/** Chapitre sur la fraude à l'assurance. */
+import { atelier, barres, calcul, chapitre, CODE, def, empile, erreur, etapes, exo, FICTIF, h3, liste, loi, p, reel, section, source, tableau } from "@/lib/cours/rediger";
+import { detecter } from "@/lib/cours/suite";
+import { nb, pct } from "@/lib/cours/typo";
+import { numero } from "./plan";
+
+const D = detecter(1_000, 0.05, 0.8, 0.1);
+if (Math.round(D.vraies) !== 40 || Math.round(D.alertes) !== 95 || pct(D.fiabilite, 0) !== pct(0.3)) throw new Error("Fraude : le détecteur ne correspond plus au texte.");
+
+export function fraude() {
+  return chapitre("fraude", {
+    chapeau: "Un pare-chocs qui sert deux fois, un vol qui n'a jamais eu lieu, une facture un peu gonflée. La fraude coûte à tous. L'accusation injuste, elle, coûte à un innocent. Ce chapitre apprend à éviter les deux.",
+    objectifs: ["reconnaître les grandes familles de fraude ;", "distinguer une erreur, une exagération et un mensonge ;", "lire un signe d'alerte sans en faire une preuve ;", "conduire une vérification propre, du doute à la décision ;", "écrire un refus qui tient devant un juge."],
+    ouverture: {
+      titre: "Deux dossiers, un seul pare-chocs",
+      blocs: [
+        p("Yosr règle des sinistres automobiles depuis six ans. Ce mardi, une photo l'arrête : un pare-chocs gris, une longue rayure en forme de virgule. Elle a déjà vu cette virgule. Elle cherche une heure dans ses dossiers du printemps, et la retrouve. Autre voiture, autre assuré, même rayure."),
+        p("Son collègue Foued sourit : « On refuse les deux, et on porte plainte. » Yosr secoue la tête. Un garagiste a pu se tromper de photo. Un assuré a pu acheter la pièce d'occasion. Un seul a peut-être menti. Ou aucun."),
+        p("Elle ne refuse rien, ce jour-là. Elle ouvre une vérification, écrit les faits, sans adjectif, et demande les originaux. **Chercher la fraude, c'est d'abord chercher la vérité**, y compris celle qui disculpe."),
+      ],
+      note: FICTIF,
+    },
+    sections: [
+      section("cout", "Une addition que tout le monde paie",
+        def("fraude", "Tout mensonge volontaire destiné à obtenir une garantie, un prix ou une indemnité auxquels on n'a pas droit."),
+        p("Le mot important est **volontaire**. Se tromper de date n'est pas frauder. Oublier une ancienne maladie non plus, si l'oubli est sincère. Frauder, c'est savoir, et le faire quand même."),
+        reel("Ce que la profession estime", "En juillet 2024, le directeur exécutif de la FTUSA avançait un ordre de grandeur pour 2023.", [
+          ["Part des indemnités", "estimation de la profession", "10 %"], ["Montant", "estimation pour 2023", "plus de 80 MD", true],
+        ], "C'est une estimation, pas un comptage. Une fraude réussie ne figure, par définition, dans aucune statistique."),
+        calcul("La part cachée dans votre prime", "Une compagnie assure 120 000 véhicules et verse 60 millions de dinars d'indemnités. Supposons que 10 % soient frauduleux.", [
+          ["Indemnités frauduleuses", "60 000 000 × 10 %", "6 000 000 DT"], ["Par véhicule assuré", "6 000 000 ÷ 120 000", "50 DT", true],
+        ], "Cinquante dinars par an, payés par chaque conducteur honnête. Voilà pourquoi la fraude « contre la compagnie » est en réalité une fraude contre les autres assurés."),
+        empile("Sur 100 DT d'indemnités, 10 iraient à la fraude", { alt: "Répartition estimée des indemnités.", unite: "DT", dec: 0, parts: [{ nom: "Sinistres réels", c: "prix" }, { nom: "Fraude estimée", c: "cout" }], rows: [{ nom: "Indemnités", v: [90, 10] }] }, { source: "Estimation de la FTUSA pour 2023, reprise par Managers, 8 juillet 2024." }),
+      ),
+      section("visages", "Trois moments, trois mensonges",
+        p("La fraude n'a pas un visage, elle en a plusieurs. Le plus simple est de les ranger selon le moment où le mensonge apparaît."),
+        etapes("Où se glisse le mensonge", { etapes: [
+          { t: "À la signature", x: "Cacher un conducteur de 19 ans, une maladie connue, un usage professionnel. But : payer moins cher.", c: "prix" },
+          { t: "Pendant le contrat", x: "Assurer le même bien deux fois sans le dire, ou souscrire après l'accident.", c: "cie" },
+          { t: "Au sinistre", x: "Inventer, provoquer ou gonfler. But : recevoir plus.", c: "cout" },
+        ] }),
+        tableau("Les formes courantes, branche par branche", ["Branche", "Ce que l'on rencontre", "La pièce qui parle"], [
+          ["Automobile", "collision arrangée, dégâts anciens ajoutés, conducteur remplacé", "constat, photos datées, traces au sol"],
+          ["Santé", "soins au nom d'un proche, actes jamais faits", "bulletin, ordonnance, cachet"],
+          ["Incendie et vol", "stock surévalué, objets jamais possédés", "factures, inventaire, comptabilité"],
+          ["Transport", "marchandise déjà abîmée au départ", "réserves, procès-verbal du port"],
+          ["Vie", "maladie cachée à la souscription", "questionnaire médical"],
+        ], { largeurs: [20, 46, 34] }),
+        h3("Occasion, ou métier ?"),
+        p("La plupart des fraudeurs ne se voient pas comme tels. Ils ajoutent une rayure ancienne à un vrai accident, « puisque l'on répare déjà ». C'est la fraude d'occasion : fréquente, petite, évitable par une bonne explication. À l'autre bout, il y a des groupes organisés, avec de faux témoins et des garages complices. C'est rare, cher, et cela relève de la justice."),
+        p("Une troisième forme gêne davantage, car elle vient de l'intérieur : un salarié qui crée un faux dossier, un intermédiaire qui garde une prime. On la combat par l'organisation, plus que par la méfiance."),
+      ),
+      section("loi", "Ce que dit la loi",
+        p("Le code des assurances ne contient pas le mot « fraudeur ». Il traite séparément chaque situation, avec une règle constante : **celui qui accuse doit prouver**."),
+        tableau("Quatre situations, quatre conséquences", ["La situation", "La conséquence", "Article"], [
+          ["Le dommage est causé exprès", "l'assureur ne doit rien", "4"],
+          ["Mensonge volontaire à la souscription", "le contrat est nul, si l'assureur prouve la mauvaise foi", "8"],
+          ["Erreur sincère, découverte avant tout sinistre", "majoration de la prime, ou résiliation dix jours après notification", "8"],
+          ["Deux contrats pour le même risque", "chaque assureur doit être informé tout de suite", "18"],
+        ], { largeurs: [40, 46, 14] }),
+        loi("La mauvaise foi se prouve", "Code des assurances, article 8", "code-assurances", "Un mensonge volontaire annule le contrat, même s'il n'a eu aucune influence sur le sinistre. Mais la nullité n'est prononcée que **si l'assureur prouve la mauvaise foi** de l'assuré."),
+        p(`Le mot « même » surprend souvent. Un assuré cache que son fils conduit la voiture ; puis la voiture est volée, sans aucun rapport avec le fils. Si le mensonge est volontaire et change l'idée que l'assureur se faisait du risque, le contrat tombe. Si l'oubli est sincère, on retrouve les solutions douces du chapitre ${numero("contrat")}.`),
+        loi("Pas de punition cachée", "Code des assurances, article 12", "code-assurances", undefined, ["Une clause qui prive l'assuré de tout droit pour un simple retard est nulle.", "Une exclusion qui n'est pas écrite en caractères très apparents ne vaut rien."]),
+        p("L'escroquerie est aussi un délit prévu par le code pénal, à l'article 291. La compagnie peut porter plainte. Le juge pénal décide alors de la culpabilité ; le gestionnaire, jamais."),
+        loi("L'intermédiaire a son devoir", "Code de déontologie de l'agent d'assurance, point 17", "code-des-regles-deontologiques-de-lagent-dassuranc-d5a8ec", "L'agent doit prévenir la fraude et l'escroquerie à l'assurance. Il doit les combattre et les dénoncer. Le courtier a un devoir semblable."),
+      ),
+      section("signes", "Un signe n'est pas une preuve",
+        p("Un signe d'alerte est un détail inhabituel. Il invite à regarder de plus près, rien d'autre. Voici ceux que les gestionnaires citent le plus souvent."),
+        tableau("Des signes, et leur explication innocente", ["Le signe", "Il peut inquiéter", "Il peut s'expliquer"], [
+          ["Sinistre dix jours après la signature", "accident antérieur au contrat", "un nouveau conducteur, une nouvelle route"],
+          ["Constat trop parfait", "scénario écrit à l'avance", "un assuré soigneux, aidé par son agent"],
+          ["Aucune trace, aucun témoin", "accident inventé", "un parking vide, la nuit"],
+          ["Assuré pressé d'accepter peu", "il craint l'expertise", "il a besoin d'argent"],
+          ["Même garage dans plusieurs dossiers", "complicité", "le seul garage du quartier"],
+        ], { largeurs: [32, 30, 38] }),
+        h3("Le calcul qui rend prudent"),
+        p(`Imaginons un logiciel qui signale les dossiers suspects. Il est bon : il repère 80 % des fraudes et ne se trompe que sur 10 % des dossiers honnêtes. Il signale votre dossier. Quelle est la probabilité que vous soyez un fraudeur ? La plupart des gens répondent 80 %. La bonne réponse est **${pct(D.fiabilite, 0)}**.`),
+        calcul("Mille dossiers passent dans le logiciel", "Supposons que 5 % des dossiers soient frauduleux.", [
+          ["Dossiers frauduleux", "1 000 × 5 %", "50"], ["Fraudes repérées", "50 × 80 %", "40"], ["Dossiers honnêtes signalés", "950 × 10 %", "95"],
+          ["Dossiers signalés en tout", "40 + 95", "135"], ["Vraies fraudes parmi eux", "40 ÷ 135", "30 %", true],
+        ], "Les honnêtes sont tellement plus nombreux que même une petite erreur en attrape beaucoup."),
+        barres("Sur 135 dossiers signalés, 95 sont honnêtes", { alt: "Dossiers signalés par le logiciel : fraudes et fausses alertes.", unite: "", dec: 0, items: [{ nom: "Vraies fraudes", v: 40, c: "cout" }, { nom: "Fausses alertes", v: 95, c: "prix" }] }, { note: "Exemple fictif, calculé sur 1 000 dossiers." }),
+        p("Une [[fausse-alerte]] n'est pas une petite erreur de statistique. C'est un client honnête que l'on fait attendre, et parfois que l'on humilie. Un signalement déclenche donc une vérification, **jamais un refus**."),
+        atelier("detecteur", "Que vaut une alerte ?", "Changez la part de fraude et la qualité du détecteur. Regardez ce que devient la fiabilité d'une alerte."),
+      ),
+      section("enquete", "Vérifier, étape par étape",
+        etapes("Du doute à la décision", { etapes: [
+          { t: "Écrire les faits", x: "Qui, quand, quoi, où. Aucun adjectif, aucune hypothèse.", c: "prix" },
+          { t: "Relire le contrat", x: "La garantie jouerait-elle si tout était vrai ? Sinon, inutile d'enquêter.", c: "prix" },
+          { t: "Demander", x: "Originaux, factures, photos, explications. Par écrit, avec une date.", c: "cie" },
+          { t: "Confronter", x: "Expert, second avis, procès-verbal, dossier voisin.", c: "cie" },
+          { t: "Écouter", x: "L'assuré donne sa version avant la décision, pas après.", c: "cout" },
+          { t: "Décider à deux", x: "Celui qui enquête ne signe pas seul le refus.", c: "cout" },
+        ] }),
+        tableau("Solide ou fragile ?", ["Élément", "Force", "Pourquoi"], [
+          ["Rapport d'expert : dégâts plus vieux que l'accident", "forte", "constat technique, daté et signé"],
+          ["Facture démentie par le fournisseur", "forte", "réponse écrite d'un tiers"],
+          ["Photo déjà présente dans un autre dossier", "moyenne", "à expliquer : qui l'a envoyée ?"],
+          ["Contradiction entre deux déclarations", "moyenne", "la mémoire se trompe aussi"],
+          ["Rumeur du quartier", "nulle", "rien d'écrit, rien de vérifiable"],
+          ["« Il avait l'air nerveux »", "nulle", "une impression, pas un fait"],
+        ], { largeurs: [44, 14, 42] }),
+        h3("Ce que l'on ne fait jamais"),
+        liste("**Fouiller** une messagerie, un compte privé ou un dossier médical : ce sont des données protégées (chapitre " + numero("conformite") + ").", "**Se faire passer** pour quelqu'un d'autre au téléphone.", "**Menacer** : « retirez votre demande, sinon… ».", "**Parler** du soupçon au voisin, au garagiste ou à l'employeur.", "**Laisser traîner** : le doute ne suspend pas les délais du contrat."),
+        calcul("Faut-il enquêter ?", "Un dossier de 4 000 DT éveille un doute. La vérification coûte 600 DT. D'après l'expérience du service, elle aboutit trois fois sur dix.", [
+          ["Économie attendue", "4 000 × 30 %", "1 200 DT"], ["Coût", "expert et temps passé", "600 DT"], ["Gain moyen", "1 200 − 600", "600 DT", true],
+        ], "Pour un dossier de 1 000 DT, le même calcul donne une perte de 300 DT. On règle donc les petits dossiers, et l'on en vérifie quelques-uns au hasard, pour que personne ne se sente à l'abri."),
+      ),
+      section("decider", "Refuser sans accuser",
+        p("Trois issues sont possibles. La plus fréquente est la première."),
+        tableau("Trois issues", ["Ce que montre la vérification", "Ce que l'on fait"], [
+          ["Le doute disparaît", "On paie tout de suite, et l'on remercie l'assuré de sa patience"],
+          ["Une partie seulement est fausse", "On paie la partie réelle, on explique ce qui est écarté, on demande conseil au service juridique"],
+          ["La mauvaise foi est prouvée", "On refuse par écrit, preuves à l'appui ; la direction décide d'une plainte"],
+        ], { largeurs: [40, 60] }),
+        p("Et si le doute reste, sans preuve ? **On paie.** C'est désagréable, mais c'est la règle : la mauvaise foi ne se présume pas."),
+        h3("Un modèle de lettre"),
+        p("« Madame, Monsieur, vous avez déclaré le 4 mars un choc sur l'aile avant droite de votre véhicule. L'expert a constaté le 11 mars que la corrosion de cette aile est antérieure à cette date. Son rapport est joint. Nous ne pouvons donc pas prendre en charge cette réparation, en application de l'article … de votre contrat. Vous pouvez nous adresser vos observations, demander une contre-expertise ou saisir notre service des réclamations. »"),
+        p("Relisez-la : aucun mot sur l'honnêteté de la personne. Des dates, un rapport, un article, un recours. Un juge pourra la lire sans froncer les sourcils."),
+        erreur("Le mot de trop", "Le gestionnaire est sûr de lui. Il l'écrit.",
+          ["« Votre déclaration est frauduleuse »", "Une accusation sans jugement. Elle peut se retourner contre la compagnie."],
+          ["« Les dégâts sont antérieurs au 4 mars »", "Un fait, prouvé par une pièce jointe. Le refus tient tout seul."]),
+      ),
+      section("prevenir", "Prévenir vaut mieux qu'enquêter",
+        p("Le meilleur dossier de fraude est celui qui n'existe pas. Beaucoup de mensonges naissent d'une mauvaise explication : l'assuré croit que « tout le monde le fait », ou que la franchise est une injustice à rattraper."),
+        liste("**À la vente**, posez les questions à voix haute et notez les réponses. Expliquez la franchise avant le sinistre.", "**À la déclaration**, demandez les photos le jour même. Plus on attend, plus on arrange.", "**Dans le service**, séparez celui qui ouvre le dossier, celui qui évalue et celui qui paie.", "**Au contrôle**, tirez des dossiers au hasard, y compris les petits et ceux des collègues."),
+        h3("Comparer les dossiers entre compagnies"),
+        p("Un même accident peut être déclaré à deux compagnies. Chacune, seule, ne voit rien. La profession a donc préparé une **Agence de lutte contre la fraude**, l'ALFA, qui réunit la FTUSA et les compagnies d'assurance et de réassurance. En juillet 2024, son démarrage était prévu pour 2025. Sa mission : coordonner et échanger des informations pour appuyer le travail de la justice."),
+        p(`Échanger ne veut pas dire tout partager. La loi sur les données personnelles s'applique ici comme ailleurs. Quant aux outils automatiques, le chapitre ${numero("numerique")} explique ce qu'ils savent faire, et ce qu'il ne faut pas leur confier.`),
+      ),
+    ],
+    essentiel: [
+      "Frauder, c'est mentir volontairement ; se tromper n'est pas frauder.",
+      "Ce sont les autres assurés qui paient la fraude, dans leur prime.",
+      "L'assureur doit prouver la mauvaise foi. Sans preuve, il paie.",
+      "Un signe d'alerte ouvre une vérification, jamais un refus.",
+      "Même un bon détecteur signale surtout des dossiers honnêtes.",
+      "Une lettre de refus contient des faits, un article et un recours.",
+    ],
+    exercices: [
+      exo("La part de chacun", "Une compagnie verse 45 millions de dinars d'indemnités pour 90 000 contrats. On estime la fraude à 8 %. Combien coûte-t-elle à chaque contrat ?", [["Par contrat", 40, "DT"]], "45 000 000 × 8 % = 3 600 000. 3 600 000 ÷ 90 000 = **40 DT**."),
+      exo("Le nouveau logiciel", "Sur 2 000 dossiers, 4 % sont frauduleux. Le logiciel repère 75 % des fraudes et signale à tort 5 % des dossiers honnêtes. Combien de fraudes repère-t-il ? Combien de dossiers honnêtes signale-t-il ?", [["Fraudes repérées", 60, ""], ["Honnêtes signalés", 96, ""]], "Fraudes : 2 000 × 4 % = 80 ; 80 × 75 % = **60**.", "Honnêtes : 1 920 × 5 % = **96**. Une alerte est donc fausse plus d'une fois sur deux."),
+      exo("Enquêter ou régler ?", "Le dossier vaut 9 000 DT. La vérification coûte 700 DT et aboutit une fois sur cinq. Quel est le gain moyen ?", [["Gain moyen", 1_100, "DT"]], "9 000 × 20 % = 1 800. 1 800 − 700 = **1 100 DT** : la vérification se justifie."),
+      exo("La rayure ancienne", "Un vrai accident a causé 2 600 DT de dégâts. L'expert trouve en plus 900 DT de rayures anciennes, déclarées par erreur. Aucune mauvaise foi n'est prouvée. La franchise est de 300 DT. Que paie-t-on ?", [["Indemnité", 2_300, "DT"]], "On écarte les rayures et l'on indemnise le reste : 2 600 − 300 = **2 300 DT**."),
+      exo("Quel article ?", "Un commerçant met lui-même le feu à son dépôt. Quel article du code libère l'assureur ? Et lequel aurait joué s'il avait menti, volontairement, en signant le contrat ?", [["Incendie volontaire", 4, ""], ["Mensonge à la signature", 8, ""]], "Faute intentionnelle : article **4**. Fausse déclaration volontaire : article **8**, à condition de prouver la mauvaise foi."),
+    ],
+    sources: [
+      CODE("articles 4, 8, 12, 18 et 21"),
+      source("Code de déontologie de l'agent", "point 17", "reglementation/code-des-regles-deontologiques-de-lagent-dassuranc-d5a8ec"),
+      source("Code de déontologie du courtier", "point 19", "reglementation/code-des-regles-deontologiques-du-courtier-dassura-60fc61"),
+      source("Estimation de la fraude et projet d'agence", "déclarations du directeur exécutif de la FTUSA, Managers, 8 juillet 2024", "https://managers.tn/2024/07/08/ftusa-vers-une-assurance-auto-plus-juste-grace-a-la-technologie/"),
+      source("Signes d'alerte et méthode", "pratique professionnelle générale ; aucune liste officielle tunisienne n'a été trouvée"),
+    ],
+  });
+}

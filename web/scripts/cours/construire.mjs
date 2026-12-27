@@ -35,7 +35,7 @@ const { pages, SCENES } = await import(`${pathToFileURL(module).href}?${Date.now
 const seuls = process.argv.slice(3).filter((a) => !a.startsWith("--"));
 const { html: corps, css: courants, chapitres } = pages(seuls.length ? seuls : undefined);
 const nom = seuls.length ? seuls.join("-") : "cours-assurance-tunisie";
-const titre = chapitres.length === 1 ? `Cours d’assurance : ${chapitres[0].titre}` : "Cours d’assurance, Observatoire Assurance Tunisie";
+const titre = chapitres.length === 1 ? `Le Grand Livre de l’Assurance : ${chapitres[0].titre}` : "Le Grand Livre de l’Assurance, Observatoire Assurance Tunisie";
 writeFileSync(join(sortie, `${nom}.html`), `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${titre}</title><style>${polices}\n${css}\n${courants}</style></head><body>${corps}</body></html>`);
 
 const nav = await chromium.launch();
@@ -44,7 +44,7 @@ await page.goto(pathToFileURL(join(sortie, `${nom}.html`)).href);
 await page.evaluate(() => document.fonts.ready);
 const manquantes = await page.evaluate(() => [...document.fonts].filter((f) => f.status === "error").map((f) => f.family));
 if (manquantes.length) throw new Error(`Polices non chargées : ${manquantes}`);
-// A4 moins les marges de papier.css : 170 × 262 mm. Couverture et table des matières : trois pages.
+// A4 moins les marges de papier.css : 170 × 262 mm. Couverture et table des matières : trois pages, vérifiées après impression.
 let suivante = seuls.length ? 1 : 4;
 const debuts = {};
 for (const [i, ch] of chapitres.entries()) {
@@ -71,8 +71,17 @@ for (const [i, ch] of chapitres.entries()) {
 }
 // annexes : le formulaire tient sur une page, le lexique sur ce qu'il faut
 if (!seuls.length) Object.assign(debuts, { formulaire: suivante, lexique: suivante + 1 });
-await page.evaluate((d) => { for (const e of document.querySelectorAll("[data-page]")) e.textContent = d[e.dataset.page]; }, debuts);
-await page.pdf({ path: join(sortie, `${nom}.pdf`), printBackground: true, preferCSSPageSize: true, tagged: true, outline: true, timeout: 0 });
+const imprimer = async () => {
+  await page.evaluate((d) => { for (const e of document.querySelectorAll("[data-page]")) e.textContent = d[e.dataset.page]; }, debuts);
+  await page.pdf({ path: join(sortie, `${nom}.pdf`), printBackground: true, preferCSSPageSize: true, tagged: true, outline: true, timeout: 0 });
+};
+await imprimer();
+if (!seuls.length) {
+  // la table des matières peut gagner ou perdre une page : le premier chapitre donne le décalage de tous les autres
+  const lues = execFileSync("pdftotext", [join(sortie, `${nom}.pdf`), "-"], { maxBuffer: 1e8 }).toString().split("\f");
+  const ecart = lues.findIndex((x) => /^\s*Chapitre 1, partie/m.test(x)) + 1 - debuts[1];
+  if (ecart) { for (const k of Object.keys(debuts)) debuts[k] += ecart; await imprimer(); }
+}
 // dessins du site : une image par chapitre, rendue avec les mêmes polices que le PDF
 if (!seuls.length) {
   const dossier = join(racine, "public/cours");
@@ -90,6 +99,7 @@ if (!seuls.length) {
   const plat = (s) => s.normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
   const textes = execFileSync("pdftotext", [join(sortie, `${nom}.pdf`), "-"], { maxBuffer: 1e8 }).toString().split("\f");
   const index = {};
+  for (const ch of chapitres) if (!plat(textes[debuts[ch.n] - 1]).includes(plat(ch.titre))) throw new Error(`Le chapitre ${ch.n} ne commence pas page ${debuts[ch.n]}`);
   for (const ch of chapitres) {
     const fin = debuts[ch.n + 1] ?? debuts.formulaire;
     let depart = debuts[ch.n] + 1; // la première page est l'ouverture
