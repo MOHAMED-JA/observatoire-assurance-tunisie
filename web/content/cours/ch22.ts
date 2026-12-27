@@ -17,9 +17,9 @@ export function conformite() {
     ouverture: {
       titre: "Vendredi, 16 h 40",
       blocs: [
-        p("Un agent très heureux entre chez Sarra, responsable de la conformité. Son client le suit et pose un sac sur le bureau. Dedans, 90 000 DT en billets. L'homme veut un contrat de capitalisation. Il voudrait signer avant 17 heures."),
-        p("Sarra pose trois questions. Que faites-vous dans la vie ? L'homme hésite. D'où vient l'argent ? D'un cousin. Et qu'a-t-il demandé en premier à l'agent, le rendement ? Non : **combien coûte une sortie au bout d'un mois.**"),
-        p("« On ne signe pas ce soir », répond Sarra. L'agent pense à sa commission, puis à son objectif du mois. Lundi, le client ne revient pas. Pour l'agent, une vente est perdue. Pour Sarra, un dossier commence."),
+        p("Un agent très heureux entre chez Khalil, responsable de la conformité. Son client le suit et pose un sac sur le bureau. Dedans, 90 000 DT en billets. L'homme veut un contrat de capitalisation. Il voudrait signer avant 17 heures."),
+        p("Khalil pose trois questions. Que faites-vous dans la vie ? L'homme hésite. D'où vient l'argent ? D'un cousin. Et qu'a-t-il demandé en premier à l'agent, le rendement ? Non : **combien coûte une sortie au bout d'un mois.**"),
+        p("« On ne signe pas ce soir », répond Khalil. L'agent pense à sa commission, puis à son objectif du mois. Lundi, le client ne revient pas. Pour l'agent, une vente est perdue. Pour Khalil, un dossier commence."),
       ],
       note: FICTIF,
     },
@@ -39,14 +39,14 @@ export function conformite() {
           "Les personnes chargées de la conformité n'exercent **aucune autre fonction opérationnelle** dans la société.",
           "Le CGA est informé de chaque nomination à la tête de ces quatre fonctions.",
         ]),
-        p("Pourquoi cette séparation ? Parce que l'on contrôle mal ce que l'on a soi-même vendu. Un bon [[controle-interne]] sépare toujours celui qui décide et celui qui vérifie, jusqu'à l'[[audit-interne]]. Si Sarra touchait une prime sur les contrats signés, sa réponse de vendredi aurait été plus difficile à donner."),
+        p("Pourquoi cette séparation ? Parce que l'on contrôle mal ce que l'on a soi-même vendu. Un bon [[controle-interne]] sépare toujours celui qui décide et celui qui vérifie, jusqu'à l'[[audit-interne]]. Si Khalil touchait une prime sur les contrats signés, sa réponse de vendredi aurait été plus difficile à donner."),
         etapes("Trois lignes pour arrêter une erreur", { etapes: [
           { t: "Celui qui fait", x: "L'agent, le souscripteur, le gestionnaire : il vérifie son propre dossier. C'est le premier contrôle.", c: "prix" },
           { t: "Celui qui surveille", x: "La conformité et la gestion des risques : elles fixent la méthode, testent des dossiers et alertent.", c: "cie" },
           { t: "Celui qui vérifie tout", x: "L'audit interne : il contrôle les deux premières lignes et en parle au comité d'audit.", c: "cout" },
         ] }, { note: "Modèle d'organisation courant dans la finance. La décision de 2016 impose les fonctions, pas ce schéma." }),
         p("Au-dessus, le conseil s'appuie sur trois comités : gestion des risques, audit, nominations et rémunération. Chacun compte au moins trois membres. Personne ne siège à la fois à l'audit et aux risques, et la direction ne siège pas au comité d'audit."),
-        erreur("« La conformité, c'est le travail de Sarra »", "Un agent envoie un dossier incomplet : « Sarra regardera. »",
+        erreur("« La conformité, c'est le travail de Khalil »", "Un agent envoie un dossier incomplet : « Khalil regardera. »",
           ["Un service contrôle tout", "Il voit quelques dossiers par jour. L'agent, lui, a vu le client."],
           ["Chacun contrôle son geste", "La conformité donne la méthode, l'agent pose la question au bon moment."]),
       ),
@@ -150,7 +150,7 @@ export function conformite() {
         p("Une réforme est en cours. Un projet de loi, le n° 95 de 2025, doit remplacer le texte de 2004. En mai 2026, il était encore étudié en commission au Parlement. Nous n'avons trouvé aucune source annonçant son adoption : vérifiez la situation avant d'appliquer ce chapitre."),
       ),
       section("annee", "Une année de conformité",
-        etapes("Le calendrier de Sarra", { etapes: [
+        etapes("Le calendrier de Khalil", { etapes: [
           { t: "Rendre compte au CGA", x: "Procédures, rapport d'audit, nombre de déclarations, contrats gelés et rapport annuel de conformité.", c: "cout", quand: "Janvier" },
           { t: "Revoir la carte des risques", x: "Nouveaux produits, nouveaux clients, nouvelles listes. Le conseil approuve.", c: "cie", quand: "Printemps" },
           { t: "Former", x: "Une fois par an au moins, surtout ceux qui vendent et ceux qui paient.", c: "prix", quand: "Été" },

@@ -102,7 +102,7 @@ export const SCENES: Record<string, () => string> = {
   conformite: () => { const liasse = (x: number, y: number) => r(x, y, 46, 15, "#8fb277", 2) + r(x + 17, y, 12, 15, C.creme) + r(x, y + 12, 46, 3, C.feuille);
     return fond("#e4ecd9") + sol(288, "#c3d1b0") + horloge(400, 62, 36, 16, 40) + r(560, 26, 116, 118, C.boisF, 3) + [[570, C.bleu], [588, C.corail], [606, C.soleil], [624, C.olive], [642, C.bleuNuit]].map(([x, c]) => r(x as number, 36, 15, 44, c as string, 1)).join("") + r(560, 82, 116, 6, "#64482f") + [[572, C.olive], [590, C.bleu], [608, C.creme], [640, C.corail]].map(([x, c]) => r(x as number, 96, 15, 44, c as string, 1)).join("")
       + bulle(138, 26, 176, 66, [228, 108], t(226, 56, 20, "Et si je sors") + t(226, 80, 20, "dans un mois ?"))
-      + perso(226, 234, 1.12, { haut: C.grisF, tete: "court", lunettes: true, g: [-34, -30, -26, -6], d: [44, -34, 66, -20] }) + perso(556, 234, 1.12, { tete: "voile", cheveux: C.bleu, haut: C.bleuNuit, assis: true, g: [-46, -48, -62, -78], d: [38, -28, 20, -4] })
+      + perso(226, 234, 1.12, { haut: C.grisF, tete: "court", lunettes: true, g: [-34, -30, -26, -6], d: [44, -34, 66, -20] }) + perso(556, 234, 1.12, { tete: "court", barbe: true, haut: C.bleuNuit, assis: true, g: [-46, -48, -62, -78], d: [38, -28, 20, -4] }, p("M0 -62L-6 -52L0 -14L6 -52Z", C.corail))
       + bureau(136, 228, 528, 68) + p("M292 228L300 182H392L400 228Z", C.bois) + l("M326 182C326 164 366 164 366 182", C.boisF, 6) + r(296, 194, 100, 7, C.boisF) + liasse(304, 168) + liasse(346, 170) + liasse(324, 156)
       + feuille(438, 210, 74, 18, 2) + r(508, 206, 5, 20, C.encre, 2); },
   // plus sept pour cent, quand le marché en gagne onze
