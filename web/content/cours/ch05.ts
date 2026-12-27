@@ -86,8 +86,8 @@ export function chapitre5(auto: AutoAnnee[]): Chapitre {
   ouverture: {
     titre: "Même voiture, deux prix",
     blocs: [
-      { t: "p", x: `Amal et Karim habitent la même rue, à Sousse. Chacun a une voiture de 5 chevaux fiscaux et demande la même garantie, la responsabilité civile, obligatoire pour rouler. Pour une année, Amal paiera **${dt(AMAL.prime)}** et Karim **${dt(KARIM.prime)}**, hors taxes.` },
-      { t: "p", x: `Personne ne s'est trompé. Les deux prix partent du même tarif officiel, ${dt(TARIF_5CV)}. Amal s'assure pour la première fois : on ne sait encore rien de sa conduite, et son prix est doublé. Karim n'a causé aucun accident depuis des années, et le sien baisse de ${pct(1 - coefficient(1))}.` },
+      { t: "p", x: `Ismail et Chaker habitent la même rue, à Sousse. Chacun a une voiture de 5 chevaux fiscaux et demande la même garantie, la responsabilité civile, obligatoire pour rouler. Pour une année, Ismail paiera **${dt(AMAL.prime)}** et Chaker **${dt(KARIM.prime)}**, hors taxes.` },
+      { t: "p", x: `Personne ne s'est trompé. Les deux prix partent du même tarif officiel, ${dt(TARIF_5CV)}. Ismail s'assure pour la première fois : on ne sait encore rien de sa conduite, et son prix est doublé. Chaker n'a causé aucun accident depuis des années, et le sien baisse de ${pct(1 - coefficient(1))}.` },
       { t: "p", x: "D'où vient ce tarif de départ ? Que contient-il ? Pourquoi le corriger selon le conducteur ? Que faut-il encore ajouter avant d'arriver au montant de la quittance ? Ce chapitre prend ces questions dans l'ordre où l'assureur se les pose. À la fin, vous pourrez refaire les deux quittances vous-même, au millime près." },
     ],
     note: "Les personnes et les compagnies de ce chapitre sont imaginaires, et leurs chiffres sont signalés comme fictifs. Les tarifs officiels, les taux de taxe et les articles de loi sont réels et sourcés en fin de chapitre. Les montants non ronds s'écrivent avec trois décimales, car un dinar compte 1 000 millimes.",
@@ -99,7 +99,7 @@ export function chapitre5(auto: AutoAnnee[]): Chapitre {
         { t: "p", x: "La [[prime]] est le prix de l'assurance : la somme que l'assuré paie pour que l'assureur prenne le risque à sa charge. Dans une mutuelle ou un contrat de groupe, on l'appelle plutôt [[cotisation]]." },
         { t: "p", x: "Un boulanger achète sa farine, paie son four et ses employés, puis fixe le prix du pain. Il connaît son coût avant de vendre. L'assureur fait le chemin inverse : il encaisse la prime en janvier sans savoir si un accident aura lieu en mars, en novembre ou jamais. Les comptables parlent d'[[inversion-cycle]]." },
         { t: "figure", id: "cycle", n: "5.1", titre: "Le boulanger connaît son coût avant de vendre, l'assureur après" },
-        { t: "p", x: `L'assureur doit donc prévoir. Personne ne peut prédire l'année d'Amal. Mais quand on réunit dix mille conducteurs, la proportion d'accidents varie peu d'une année à l'autre : c'est la loi des grands nombres, vue au chapitre ${numero("risque")}. Une prime se calcule donc toujours pour un groupe, puis se partage entre ses membres.` },
+        { t: "p", x: `L'assureur doit donc prévoir. Personne ne peut prédire l'année d'Ismail. Mais quand on réunit dix mille conducteurs, la proportion d'accidents varie peu d'une année à l'autre : c'est la loi des grands nombres, vue au chapitre ${numero("risque")}. Une prime se calcule donc toujours pour un groupe, puis se partage entre ses membres.` },
       ],
     },
     {
@@ -234,8 +234,8 @@ export function chapitre5(auto: AutoAnnee[]): Chapitre {
           ],
         },
         { t: "p", x: "Seuls comptent les accidents dont le conducteur est responsable, en tout ou en partie. La période observée dure douze mois et se termine deux mois avant l'échéance du contrat. Pour un contrat qui se renouvelle le 1er janvier, un accident de décembre ne pèsera donc que sur le renouvellement suivant." },
-        { t: "p", x: `Suivons Amal pendant quatorze ans. Sans accident, son prix tombe de ${dt(AMAL.prime)} à ${dt(KARIM.prime)} dès la neuvième année. Si elle cause un seul accident matériel la quatrième année, elle paiera au total **${dt(SURCOUT)} de plus**, répartis sur ${enLettres(anneesSurcout)} ans, avant que les deux lignes se rejoignent.` },
-        { t: "figure", id: "parcours", n: "5.6", titre: `Un seul accrochage se paie pendant ${enLettres(anneesSurcout)} ans`, note: `Prime hors taxes d'Amal, tarif de ${dt(TARIF_5CV)}. Lecture retenue de l'article 7 : une classe de moins par période complète de deux ans sans accident.` },
+        { t: "p", x: `Suivons Ismail pendant quatorze ans. Sans accident, son prix tombe de ${dt(AMAL.prime)} à ${dt(KARIM.prime)} dès la neuvième année. Si il cause un seul accident matériel la quatrième année, il paiera au total **${dt(SURCOUT)} de plus**, répartis sur ${enLettres(anneesSurcout)} ans, avant que les deux lignes se rejoignent.` },
+        { t: "figure", id: "parcours", n: "5.6", titre: `Un seul accrochage se paie pendant ${enLettres(anneesSurcout)} ans`, note: `Prime hors taxes d'Ismail, tarif de ${dt(TARIF_5CV)}. Lecture retenue de l'article 7 : une classe de moins par période complète de deux ans sans accident.` },
         { t: "atelier", id: "bonus", titre: "Simulez votre bonus-malus", x: "Choisissez une voiture, puis touchez une année pour y placer un accident." },
         { t: "p", x: `Les contrats d'entreprise suivent la même idée, sans barème officiel. En santé de groupe, l'assureur compare chaque année les sinistres aux primes : c'est le [[sp]], détaillé au chapitre ${numero("ratios")}. S'il est trop élevé, la prime est renégociée.` },
         {
@@ -252,9 +252,9 @@ export function chapitre5(auto: AutoAnnee[]): Chapitre {
     {
       id: "quittance", n: "5.6", titre: "La quittance, ligne par ligne",
       blocs: [
-        { t: "p", x: "Revenons à Amal et Karim. Leur [[quittance]] commence par la prime corrigée du bonus-malus. L'assureur y ajoute des sommes qu'il ne garde pas : le tableau 5.4 les donne une par une." },
+        { t: "p", x: "Revenons à Ismail et Chaker. Leur [[quittance]] commence par la prime corrigée du bonus-malus. L'assureur y ajoute des sommes qu'il ne garde pas : le tableau 5.4 les donne une par une." },
         {
-          t: "tableau", n: "5.4", titre: "Deux quittances de responsabilité civile en 2026, voiture de 5 CV", cols: ["En dinars", "Amal, classe 8", "Karim, classe 1"], droite: [1, 2], total: true,
+          t: "tableau", n: "5.4", titre: "Deux quittances de responsabilité civile en 2026, voiture de 5 CV", cols: ["En dinars", "Ismail, classe 8", "Chaker, classe 1"], droite: [1, 2], total: true,
           rows: [
             ["Tarif officiel", nb(AMAL.base, 3), nb(KARIM.base, 3)],
             ["Bonus-malus", `× ${pct(AMAL.coef)}`, `× ${pct(KARIM.coef)}`],
@@ -274,7 +274,7 @@ export function chapitre5(auto: AutoAnnee[]): Chapitre {
             `Les **${nb(ATTESTATION * 1000)} millimes** par attestation financent la prévention des accidents (500) et la sécurité routière (300).`,
           ],
         },
-        { t: "p", x: `À partir du 1er janvier 2027, une ligne de plus apparaît : la contribution au [[fonds-assures]], qui paie les indemnités à la place d'une compagnie insolvable. Elle est de ${dt(AMAL27.assures)} par an pour le contrat d'un particulier et de ${dt(30)} pour celui d'une entreprise. Le total passe à ${dt(AMAL27.total)} pour Amal et à ${dt(KARIM27.total)} pour Karim.` },
+        { t: "p", x: `À partir du 1er janvier 2027, une ligne de plus apparaît : la contribution au [[fonds-assures]], qui paie les indemnités à la place d'une compagnie insolvable. Elle est de ${dt(AMAL27.assures)} par an pour le contrat d'un particulier et de ${dt(30)} pour celui d'une entreprise. Le total passe à ${dt(AMAL27.total)} pour Ismail et à ${dt(KARIM27.total)} pour Chaker.` },
         {
           t: "tableau", n: "5.5", titre: "La taxe unique sur les assurances", cols: ["Taux", "Contrats concernés"],
           rows: [
