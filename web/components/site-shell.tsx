@@ -20,6 +20,8 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const siteViewport = {
   viewportFit: "cover",
+  // le site a ses propres versions claire et sombre : le navigateur n'a pas à en fabriquer une
+  colorScheme: "light dark",
   themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f3f6fa" }, { media: "(prefers-color-scheme: dark)", color: "#070f22" }],
 } satisfies Viewport;
 

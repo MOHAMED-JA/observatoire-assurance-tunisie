@@ -522,7 +522,8 @@ for (const scheme of ["dark", "light"] as const) {
   test(`apparence : système ${scheme === "dark" ? "sombre" : "clair"} par défaut, choix contraire mémorisé (rechargement, langue)`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto("/fr/");
-    const cs = () => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+    // le thème clair s'écrit « light only » (voir globals.css)
+    const cs = () => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme.replace(" only", ""));
     expect(await cs()).toBe(scheme);
     await expect(page.getByTestId("theme-menu")).toHaveAccessibleName(/Apparence : Automatique/);
     const choix = scheme === "dark" ? "light" : "dark";
@@ -3414,4 +3415,23 @@ test("cours : aucun chapitre ne déborde sur un petit téléphone, clair et somb
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), url).toBeLessThanOrEqual(0);
     await axe(page);
   }
+});
+
+test("apparence : le thème clair résiste au mode sombre forcé du navigateur (Android)", async ({ page }) => {
+  const cdp = await page.context().newCDPSession(page);
+  // Chrome ne force l'assombrissement que si le téléphone est réglé sur sombre
+  await page.emulateMedia({ colorScheme: "dark" });
+  await cdp.send("Emulation.setAutoDarkModeOverride", { enabled: true });
+  await page.addInitScript(() => localStorage.setItem("theme", "light"));
+  await page.goto("fr/agents/");
+  await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute("content", "light dark");
+  // le navigateur ne modifie pas les styles calculés : on lit la couleur réellement peinte dans l'en-tête
+  const png = (await page.screenshot({ clip: { x: 2, y: 2, width: 4, height: 4 } })).toString("base64");
+  const clair = await page.evaluate(async (b64) => {
+    const i = new Image(); i.src = `data:image/png;base64,${b64}`; await i.decode();
+    const c = document.createElement("canvas"); c.width = c.height = 4;
+    const x = c.getContext("2d")!; x.drawImage(i, 0, 0);
+    return x.getImageData(1, 1, 1, 1).data[0]!;
+  }, png);
+  expect(clair).toBeGreaterThan(230);
 });

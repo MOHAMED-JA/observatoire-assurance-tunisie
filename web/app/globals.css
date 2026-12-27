@@ -7,7 +7,8 @@
 /* Refonte « salle de contrôle méditerranéenne » (PLAN.md § 14). Les couleurs des séries restent celles de la
    palette validée (daltonisme, contraste, PLAN.md § 11). */
 :root {
-  color-scheme: light;
+  /* « only » : refuse l'assombrissement forcé de certains navigateurs Android, qui repeignait le thème clair en noir et abîmait la carte */
+  color-scheme: only light;
   --page: #f3f6fa;
   --surface: #ffffff;
   --surface-2: #eaf0f8;
