@@ -2141,6 +2141,10 @@ test("Tunisie, Maroc et Algérie : chiffres de l'ACAPS repris tels quels, source
   for (const id of ["penetration", "vie", "primes", "takaful", "structure", "concentration"]) { await show(page.getByTestId(`maroc-${id}`)); await expect(page.getByTestId(`maroc-${id}`)).toBeVisible(); }
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tunisie, Maroc et Algérie");
   await expect(page.getByTestId("maroc-kpi-pen").locator("dt")).toHaveText(["Tunisie", "Maroc", "Algérie"]);
+  // PIB et primes affichés sous le taux, chacun dans sa monnaie, avec les trois sources officielles
+  for (const id of ["maroc-kpi-pib", "maroc-kpi-primes"]) await expect(page.getByTestId(id).locator("li")).toHaveCount(3);
+  await expect(page.getByTestId("maroc-kpi-pib")).toContainText("DT");
+  await expect(page.getByTestId("maroc-kpi-pib-notes").getByRole("link", { includeHidden: true })).toHaveCount(3);
   const [cy, conc] = Object.entries(maroc.concentration).at(-1)!;
   await expect(page.getByTestId("maroc-concentration")).toContainText(cy);
   await expect(page.getByTestId("maroc-hhi-ma")).toHaveText(new Intl.NumberFormat("fr-FR").format(conc.hhi));
@@ -2549,9 +2553,12 @@ test("marché : pénétration recalculée avec le PIB de l'INS, sources INS et F
   await expect(card).toContainText("Pénétration recalculée avec le PIB de l'INS");
   await show(card);
   await card.getByText("Voir le tableau").click();
-  // 2024 : 3 819,6 MDT de primes (FTUSA) / 159 760,6 MDT de PIB (INS, provisoire) = 2,39 %
+  // 2024 : 3 819,6 MDT de primes (FTUSA) / 159 852,7 MDT de PIB (INS, édition 2026, semi-définitif) = 2,39 %
   await expect(card.locator("tr", { hasText: "2024" })).toContainText("2,39");
-  await expect(card.locator("tr", { hasText: "2024" })).toContainText("provisoire");
+  await expect(card.locator("tr", { hasText: "2024" })).toContainText("semi-définitif");
+  // 2025 : 4 242,6 / 171 642,1 (provisoire) = 2,47 %
+  await expect(card.locator("tr", { hasText: "2025" })).toContainText("2,47");
+  await expect(card.locator("tr", { hasText: "2025" })).toContainText("provisoire");
   await expect(card.getByRole("link", { name: /INS, comptes de la Nation/ })).toHaveAttribute("href", /ins\.tn.*#page=24$/);
 });
 

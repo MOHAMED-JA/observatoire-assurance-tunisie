@@ -998,8 +998,8 @@ Calcul de l'observatoire, **non officiel**, affiché dans Tableaux de bord › S
 
 - **Source** : Institut National de la Statistique, « Les comptes de la Nation » (base 2015), tableau « Les emplois
   du PIB nominal (aux prix courants) », ligne « Produit Intérieur Brut (p.m) », en millions de dinars.
-  Éditions lues : comptes nationaux 2015-2020, 2017-2021 (édition 2023), 2019-2023 et 2020-2024 (édition 2025), sur
-  www.ins.tn. Pour un exercice, l'édition la plus récente l'emporte ; le statut de l'INS est gardé (une étoile :
+  Éditions lues : comptes nationaux 2015-2020, 2017-2021 (édition 2023), 2019-2023, 2020-2024 (édition 2025) et 2021-2025
+  (édition 2026), sur www.ins.tn. Pour un exercice, l'édition la plus récente l'emporte ; le statut de l'INS est gardé (une étoile :
   semi-définitif, deux étoiles : provisoire). Les éditions en base 1997 ne sont pas mélangées à la base 2015.
 - **Stockage** : fichier de référence vérifié `data/reference/pib_ins.json` (édition, adresse et page de chaque valeur),
   relu à chaque export et contrôlé (montant plausible, adresse officielle).
@@ -1007,7 +1007,7 @@ Calcul de l'observatoire, **non officiel**, affiché dans Tableaux de bord › S
   nouvelle édition à `EDITIONS` dans `collector/oat/pib_ins.py`.
 - **Usage** : `market.json` → `secteur.pib_ins` et `secteur.penetration_ins` (primes émises citées par la FTUSA / PIB de
   l'INS, calculé par l'observatoire). Le taux cité par la FTUSA reste affiché tel quel, à côté : les deux ne coïncident
-  pas (la FTUSA ne précise pas le PIB qu'elle utilise).
+  pas toujours (2,47 % des deux côtés en 2025 ; la FTUSA ne précise pas le PIB qu'elle utilise).
 
 ## Données telles que publiées à une date (dérivé)
 
@@ -1462,6 +1462,18 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   `python -m oat.cli algerie`.
 - **Usage** : `maroc.json` → `algerie_societes` ; carte « Algérie : parts de marché des sociétés » de la page Tunisie
   et Maroc.
+
+## PIB nominal du Maroc (HCP, comptes nationaux) ✅ (27/12/2026)
+
+- **Source** : Haut-Commissariat au Plan (www.hcp.ma), note d'information « Comptes nationaux des secteurs
+  institutionnels de l'année 2025 » (base 2014, décembre 2026), page 7, ligne « Produit intérieur brut », en millions de
+  dirhams aux prix courants : 1 485 635 (2023), 1 614 569 (2024, semi-définitif), 1 720 201 (2025, provisoire).
+- **Contrôle** : primes de l'ACAPS / PIB du HCP = 3,73 % en 2025, cohérent avec le taux de 3,7 % publié par l'ACAPS, qui
+  reste affiché tel quel.
+- **Stockage** : `data/reference/pib_hcp.json`, relu à chaque export. **Mise à jour** : `python -m oat.cli pib` (une note
+  par an, en décembre ; ajouter l'adresse à `EDITIONS` dans `collector/oat/pib_hcp.py`).
+- **Usage** : `maroc.json` → `pib`. La page Tunisie, Maroc et Algérie affiche le PIB et les primes sous le taux de
+  pénétration, chacun dans la monnaie de son pays, sans conversion.
 
 ## PIB nominal de l'Algérie (ONS, comptes économiques)
 

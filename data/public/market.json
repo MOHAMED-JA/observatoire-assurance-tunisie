@@ -2386,7 +2386,7 @@
    "source": "Institut National de la Statistique (INS), « Les comptes de la Nation », base 2015",
    "unite": "millions de dinars, prix courants",
    "methode": "Ligne « Produit Intérieur Brut (p.m) » du tableau « Les emplois du PIB nominal (aux prix courants) ». Pour un exercice, l'édition la plus récente l'emporte. Une étoile : chiffre semi-définitif ; deux étoiles : provisoire (notation de l'INS).",
-   "verifie_le": "2026-12-18",
+   "verifie_le": "2026-12-27",
    "valeurs": [
     {
      "annee": 2015,
@@ -2440,32 +2440,40 @@
      "annee": 2021,
      "valeur_md": "131544.6",
      "statut": "definitif",
-     "edition": "Comptes nationaux 2020-2024, édition 2025",
-     "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2020_2024.pdf",
+     "edition": "Comptes nationaux 2021-2025, édition 2026",
+     "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
      "page": 24
     },
     {
      "annee": 2022,
      "valeur_md": "139444.5",
      "statut": "definitif",
-     "edition": "Comptes nationaux 2020-2024, édition 2025",
-     "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2020_2024.pdf",
+     "edition": "Comptes nationaux 2021-2025, édition 2026",
+     "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
      "page": 24
     },
     {
      "annee": 2023,
-     "valeur_md": "149733.8",
-     "statut": "semi-definitif",
-     "edition": "Comptes nationaux 2020-2024, édition 2025",
-     "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2020_2024.pdf",
+     "valeur_md": "149793.6",
+     "statut": "definitif",
+     "edition": "Comptes nationaux 2021-2025, édition 2026",
+     "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
      "page": 24
     },
     {
      "annee": 2024,
-     "valeur_md": "159760.6",
+     "valeur_md": "159852.7",
+     "statut": "semi-definitif",
+     "edition": "Comptes nationaux 2021-2025, édition 2026",
+     "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
+     "page": 24
+    },
+    {
+     "annee": 2025,
+     "valeur_md": "171642.1",
      "statut": "provisoire",
-     "edition": "Comptes nationaux 2020-2024, édition 2025",
-     "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2020_2024.pdf",
+     "edition": "Comptes nationaux 2021-2025, édition 2026",
+     "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
      "page": 24
     }
    ]
@@ -2545,7 +2553,7 @@
     "primes_page": 33,
     "pib_md": "131544.6",
     "pib_statut": "definitif",
-    "pib_url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2020_2024.pdf",
+    "pib_url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
     "pib_page": 24
    },
    {
@@ -2556,7 +2564,7 @@
     "primes_page": 34,
     "pib_md": "139444.5",
     "pib_statut": "definitif",
-    "pib_url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2020_2024.pdf",
+    "pib_url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
     "pib_page": 24
    },
    {
@@ -2565,9 +2573,9 @@
     "primes_md": "3445.888",
     "primes_url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
     "primes_page": 34,
-    "pib_md": "149733.8",
-    "pib_statut": "semi-definitif",
-    "pib_url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2020_2024.pdf",
+    "pib_md": "149793.6",
+    "pib_statut": "definitif",
+    "pib_url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
     "pib_page": 24
    },
    {
@@ -2576,9 +2584,20 @@
     "primes_md": "3819.632",
     "primes_url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
     "primes_page": 34,
-    "pib_md": "159760.6",
+    "pib_md": "159852.7",
+    "pib_statut": "semi-definitif",
+    "pib_url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
+    "pib_page": 24
+   },
+   {
+    "annee": 2025,
+    "valeur": "2.47",
+    "primes_md": "4242.598",
+    "primes_url": "https://www.ftusanet.org/wp-content/uploads/2026/12/Rapport-FTUSA-2025.pdf",
+    "primes_page": 34,
+    "pib_md": "171642.1",
     "pib_statut": "provisoire",
-    "pib_url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2020_2024.pdf",
+    "pib_url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
     "pib_page": 24
    }
   ],

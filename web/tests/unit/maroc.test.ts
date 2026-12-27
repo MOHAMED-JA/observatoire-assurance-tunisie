@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cagr, compareAlgerie, compareFinance, compareMaroc, compareSinistres, dzKpi, dzMotif, dzSocietes, dzStructure, indexPair, maStructure, type Maroc } from "@/lib/maroc";
+import { cagr, compareAlgerie, compareFinance, compareMaroc, compareSinistres, dzKpi, dzMotif, dzSocietes, dzStructure, indexPair, maStructure, pibKpi, type Maroc } from "@/lib/maroc";
 import type { Market } from "@/lib/types";
 import { load } from "./load";
 
@@ -219,4 +219,27 @@ describe("comparaison Tunisie-Maroc", () => {
     expect(dzKpi({} as Maroc, 2022)).toBeNull();
   });
 
+});
+
+describe("PIB et primes derrière le taux de pénétration", () => {
+  const m = {
+    series: { primes_total: { unite: "MDH", valeurs: { "2025": 64_127 }, non_controles: [] } },
+    pib: { source: "", unite: "", methode: "", verifie_le: "", annees: [{ annee: 2025, valeur_mdh: 1_720_201, statut: "provisoire", url: "https://www.hcp.ma/a", page: 7 }] },
+    algerie: { annees: [
+      { annee: 2024, total: 184_272_159_871, pib_md: 36_103_525, pib_source: { edition: "", url: "https://www.ons.dz/a", page: 18 } },
+      { annee: 2025, total: 200_455_464_182 }] },
+  } as unknown as Maroc;
+  const sector = { penetration_ins: [{ annee: 2025, valeur: "2.47", primes_md: "4242.598", primes_url: "", primes_page: 34, pib_md: "171642.1", pib_statut: "provisoire", pib_url: "https://www.ins.tn/a", pib_page: 24 }] } as unknown as Parameters<typeof pibKpi>[0];
+  it("milliards en monnaie locale ; l'Algérie prend le dernier PIB publié, avec les primes de la même année", () => {
+    const k = pibKpi(sector, m, 2025);
+    expect(k.tn).toMatchObject({ annee: 2025, provisoire: true, page: 24 });
+    expect((k.tn!.primesMds! / k.tn!.pibMds) * 100).toBeCloseTo(2.47, 2);
+    expect((k.ma!.primesMds! / k.ma!.pibMds) * 100).toBeCloseTo(3.7, 1);
+    expect(k.dz!.annee).toBe(2024);
+    expect((k.dz!.primesMds! / k.dz!.pibMds) * 100).toBeCloseTo(0.51, 2);
+  });
+  it("rien d'inventé quand le PIB de l'exercice manque", () => {
+    expect(pibKpi(undefined, { series: {} } as unknown as Maroc, 2025)).toEqual({ tn: null, ma: null, dz: null });
+    expect(pibKpi(sector, m, 2026).tn).toBeNull();
+  });
 });

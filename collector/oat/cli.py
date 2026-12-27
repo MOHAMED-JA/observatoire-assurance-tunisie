@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     se.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (<slug>.pdf, ex. ftusa-2024.pdf)")
     ma = sub.add_parser("maroc", help="marché marocain d'après l'ACAPS (comparaison Tunisie-Maroc)")
     ma.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
-    pi = sub.add_parser("pib", help="PIB nominal de l'INS (comptes de la Nation, base 2015) : fichier de référence")
+    pi = sub.add_parser("pib", help="PIB nominal de la Tunisie (INS) et du Maroc (HCP) : fichiers de référence")
     pi.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
     al = sub.add_parser("algerie", help="marché algérien (CNA) et PIB (ONS) : fichiers de référence")
     al.add_argument("--cache-dir", help="dossier de PDF déjà téléchargés (nom de fichier = fin de l'adresse)")
@@ -56,14 +56,19 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.cmd == "pib":  # fichier de référence, n'utilise pas la base
+        from oat import pib_hcp
         from oat.pib_ins import refresh
         client = PoliteClient()
+        cache = Path(args.cache_dir) if args.cache_dir else None
         try:
-            ref = refresh(client, cache_dir=Path(args.cache_dir) if args.cache_dir else None)
+            ref = refresh(client, cache_dir=cache)
+            hcp = pib_hcp.refresh(client, cache_dir=cache)
         finally:
             client.close()
         for y, v in ref["valeurs"].items():
             print(f"{y} {v['valeur_md']} MD ({v['statut']}) — {v['edition']}, page {v['page']}")
+        for y, v in hcp["valeurs"].items():
+            print(f"{y} Maroc {v['valeur_md']} MDH ({v['statut']}) — {v['edition']}, page {v['page']}")
         return 0
     if args.cmd == "algerie":  # fichier de référence, n'utilise pas la base
         from oat import algerie_societes, pib_ons

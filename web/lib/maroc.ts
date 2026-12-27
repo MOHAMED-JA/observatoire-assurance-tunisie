@@ -16,6 +16,9 @@ export interface Maroc {
   takaful_kdh: Record<string, { total: number; vie: number; non_vie: number }>;
   concentration: Record<string, MarocConcentration>;
   sources: Record<string, { url: string; page: number | null; unite: string }>;
+  /** PIB nominal du HCP, en millions de dirhams */
+  pib?: { source: string; unite: string; methode: string; verifie_le: string;
+    annees: { annee: number; valeur_mdh: number; statut: string; url: string; page: number }[] } | null;
   algerie?: Algerie | null;
   algerie_societes?: AlgerieSocietes | null;
 }
@@ -300,6 +303,22 @@ export function dzKpi(m: Maroc, y: number, from?: number, to?: number) {
     personnes: pick((r) => round((r.personnes / r.marche_direct) * 100, 1)),
     takaful: pick((r) => (r.takaful === undefined ? null : round((r.takaful / r.total) * 100, 2))),
     growth: from !== undefined && to !== undefined ? cagr(total, from, to) : null,
+  };
+}
+
+/** PIB nominal et primes de l'exercice du taux de pénétration, en milliards de la monnaie de chaque pays (jamais
+ *  convertis). Tunisie : INS et FTUSA ; Maroc : HCP et ACAPS ; Algérie : ONS et CNA, dernier exercice dont le PIB est publié. */
+export interface PibCell { annee: number; pibMds: number; primesMds: number | null; provisoire: boolean; url: string; page: number | null }
+export function pibKpi(sector: Sector | undefined, m: Maroc, y: number): Record<"tn" | "ma" | "dz", PibCell | null> {
+  const tn = sector?.penetration_ins?.find((r) => r.annee === y);
+  const ma = m.pib?.annees.find((r) => r.annee === y);
+  const primesMa = maSerie(m, "primes_total").get(y);
+  const dz = (m.algerie?.annees ?? []).filter((r) => r.pib_md !== undefined && r.pib_source && r.annee <= y)
+    .sort((a, b) => a.annee - b.annee).at(-1);
+  return {
+    tn: tn ? { annee: y, pibMds: Number(tn.pib_md) / 1000, primesMds: Number(tn.primes_md) / 1000, provisoire: tn.pib_statut !== "definitif", url: tn.pib_url, page: tn.pib_page } : null,
+    ma: ma ? { annee: y, pibMds: ma.valeur_mdh / 1000, primesMds: primesMa === undefined ? null : primesMa / 1000, provisoire: ma.statut !== "definitif", url: ma.url, page: ma.page } : null,
+    dz: dz ? { annee: dz.annee, pibMds: dz.pib_md! / 1000, primesMds: dz.total / 1e9, provisoire: false, url: dz.pib_source!.url, page: dz.pib_source!.page } : null,
   };
 }
 

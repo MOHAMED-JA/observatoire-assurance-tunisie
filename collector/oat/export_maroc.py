@@ -9,7 +9,7 @@ from collections import defaultdict
 from decimal import Decimal
 from typing import Any
 
-from oat import acaps, algerie_cna, algerie_societes, pib_ons
+from oat import acaps, algerie_cna, algerie_societes, pib_hcp, pib_ons
 from oat.db import Store
 
 
@@ -73,6 +73,8 @@ def build_maroc(store: Store) -> dict[str, Any]:
         "takaful_kdh": takaful,
         "concentration": concentration,
         "sources": sources,
+        # PIB nominal (HCP), en millions de dirhams
+        "pib": pib_hcp.public(pib_hcp.load()),
         # Algérie (CNA) : montants en dinars algériens, comparés par indices et parts seulement
         "algerie": algerie_cna.public(algerie_cna.load(), pib_ons.load()),
         "algerie_societes": algerie_societes.public(algerie_societes.load()),

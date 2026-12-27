@@ -2,7 +2,7 @@
  "source": "Institut National de la Statistique (INS), « Les comptes de la Nation », base 2015",
  "unite": "millions de dinars, prix courants",
  "methode": "Ligne « Produit Intérieur Brut (p.m) » du tableau « Les emplois du PIB nominal (aux prix courants) ». Pour un exercice, l'édition la plus récente l'emporte. Une étoile : chiffre semi-définitif ; deux étoiles : provisoire (notation de l'INS).",
- "verifie_le": "2026-12-18",
+ "verifie_le": "2026-12-27",
  "valeurs": {
   "2015": {
    "valeur_md": "89802.2",
@@ -49,29 +49,36 @@
   "2021": {
    "valeur_md": "131544.6",
    "statut": "definitif",
-   "edition": "Comptes nationaux 2020-2024, édition 2025",
-   "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2020_2024.pdf",
+   "edition": "Comptes nationaux 2021-2025, édition 2026",
+   "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
    "page": 24
   },
   "2022": {
    "valeur_md": "139444.5",
    "statut": "definitif",
-   "edition": "Comptes nationaux 2020-2024, édition 2025",
-   "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2020_2024.pdf",
+   "edition": "Comptes nationaux 2021-2025, édition 2026",
+   "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
    "page": 24
   },
   "2023": {
-   "valeur_md": "149733.8",
-   "statut": "semi-definitif",
-   "edition": "Comptes nationaux 2020-2024, édition 2025",
-   "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2020_2024.pdf",
+   "valeur_md": "149793.6",
+   "statut": "definitif",
+   "edition": "Comptes nationaux 2021-2025, édition 2026",
+   "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
    "page": 24
   },
   "2024": {
-   "valeur_md": "159760.6",
+   "valeur_md": "159852.7",
+   "statut": "semi-definitif",
+   "edition": "Comptes nationaux 2021-2025, édition 2026",
+   "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
+   "page": 24
+  },
+  "2025": {
+   "valeur_md": "171642.1",
    "statut": "provisoire",
-   "edition": "Comptes nationaux 2020-2024, édition 2025",
-   "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2020_2024.pdf",
+   "edition": "Comptes nationaux 2021-2025, édition 2026",
+   "url": "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf",
    "page": 24
   }
  }

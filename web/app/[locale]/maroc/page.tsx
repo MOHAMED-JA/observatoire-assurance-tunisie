@@ -16,7 +16,7 @@ import { colon, fmtNumber, pctSign, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getMarocDict } from "@/lib/i18n-maroc";
 import { fill } from "@/lib/i18n-plus";
-import { compareAlgerie, compareFinance, compareMaroc, compareSinistres, DZ_BRANCHES, dzKpi, dzMotif, dzSocietes, GROUPS, STRUCT4, type Maroc, type Pair } from "@/lib/maroc";
+import { compareAlgerie, compareFinance, compareMaroc, compareSinistres, DZ_BRANCHES, dzKpi, dzMotif, dzSocietes, GROUPS, pibKpi, STRUCT4, type Maroc, type Pair, type PibCell } from "@/lib/maroc";
 import type { Sector } from "@/lib/types";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: SiteLocale }> }): Promise<Metadata> {
@@ -121,14 +121,33 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
       {annee !== undefined && annee !== y && <dd className="mt-1 text-[0.7rem] text-ink-2" title={fill(t.kpiDzYear, { y: annee })}>({annee})</dd>}
     </div>
   );
-  const three = (label: string, tn: number | null, ma: number | null, dzc: { valeur: number; annee: number } | null | undefined, testId: string, dg = 1, dzMark = "") => (
-    <div className="rounded-2xl border border-line bg-surface px-4 py-3 shadow-panel sm:p-5" data-testid={testId}>
-      <p className="text-sm text-ink-2">{label}</p>
+  const three = (label: string, tn: number | null, ma: number | null, dzc: { valeur: number; annee: number } | null | undefined, testId: string, dg = 1, dzMark = "", extra?: React.ReactNode) => (
+    <div className={`rounded-2xl border border-line bg-surface px-4 py-3 shadow-panel sm:p-5${extra ? " lg:col-span-3 lg:grid lg:grid-cols-3 lg:gap-6" : ""}`} data-testid={testId}>
+      <div><p className="text-sm text-ink-2">{label}</p>
       <dl className="mt-2 sm:mt-3 grid grid-cols-3 gap-2">
         {cell(t.tn, tn, dg)}
         {cell(t.ma, ma, dg)}
         {cell(t.kpiDz + dzMark, dzc?.valeur ?? null, dg, dzc?.annee)}
-      </dl>
+      </dl></div>
+      {extra}
+    </div>
+  );
+  // PIB et primes derrière le taux de pénétration, chacun dans la monnaie du pays
+  const pib = pibKpi(sector, maroc, y);
+  const pays = (["tn", "ma", "dz"] as const).map((k, i) => ({ k, nom: [t.tn, t.ma, t.kpiDz][i]!, monnaie: t.kpiMonnaies[i]!, v: pib[k] }));
+  const montants = (label: string, id: string, f: (v: PibCell) => number | null) => (
+    <div className="mt-3 border-t border-line pt-2 lg:mt-0 lg:border-s lg:border-t-0 lg:ps-6 lg:pt-0" data-testid={id}>
+      <p className="text-xs text-ink-2 lg:text-sm">{label}</p>
+      <ul className="mt-1 grid grid-cols-3 gap-2 lg:mt-3">
+        {pays.map(({ k, nom, monnaie, v }) => {
+          const n = v ? f(v) : null;
+          return (
+            <li key={k} className="min-w-0 whitespace-nowrap text-ink" data-value={n ?? "na"}>
+              <span className="sr-only lg:not-sr-only lg:block lg:text-xs lg:text-ink-2">{nom}<span className="lg:hidden">{locale === "fr" ? " : " : ": "}</span></span><span className="tabular text-base font-semibold">{pct(n, 1)}</span>{n !== null && <span className="ms-1 text-xs text-ink-2">{monnaie}</span>}
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
   const conc = c.concentration.at(-1);
@@ -140,8 +159,8 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
       <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, ...(c.primesIndex.base !== null || c.densiteIndex.base !== null ? [{ id: "evol", label: sp.evol! }] : []), { id: "structure", label: sp.structure! }, { id: "finances", label: sp.finances! }, ...(f.operateurs.years.length > 0 || f.distribution.agents ? [{ id: "reseau", label: sp.reseau! }] : []), { id: "maroc", label: sp.maroc! },
         ...(dz ? [{ id: "sinistres", label: sp.sinistres! }, { id: "algerie", label: sp.algerie! }, ...(dz.structure || dz.branches ? [{ id: "algbr", label: sp.algbr! }] : []), { id: "algtab", label: sp.algtab! }] : []), ...(dz && soc ? [{ id: "algsoc", label: sp.algsoc! }] : []), { id: "methode", label: sp.methode! }]}>
       <PageTab id="essentiel">
-      <div className="grid gap-2 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4" data-testid="maroc-kpis">
-        {three(fill(t.kpiPen, { y }), c.kpi.penTn, c.kpi.penMa, dk?.pen, "maroc-kpi-pen", 2)}
+      <div className="grid gap-2 sm:gap-4 lg:grid-cols-3" data-testid="maroc-kpis">
+        {three(fill(t.kpiPen, { y }), c.kpi.penTn, c.kpi.penMa, dk?.pen, "maroc-kpi-pen", 2, "", <>{montants(t.kpiPib, "maroc-kpi-pib", (v) => v.pibMds)}{montants(t.kpiPrimes, "maroc-kpi-primes", (v) => v.primesMds)}</>)}
         {three(fill(t.kpiVie, { y }), c.kpi.vieTn, c.kpi.vieMa, dk?.personnes, "maroc-kpi-vie", 1, "*")}
         {three(fill(t.kpiTak, { y }), c.kpi.takTn, c.kpi.takMa, dk?.takaful, "maroc-kpi-tak", 2)}
         {c.growth && <div title={t.kpiGrowthNote}>{three(fill(t.kpiGrowth, { from: c.growth.from, to: c.growth.to }), c.growth.tn, c.growth.ma,
@@ -149,6 +168,10 @@ export default async function MarocPage({ params }: { params: Promise<{ locale: 
       </div>
       <p className="mt-2 text-xs text-ink-2" data-testid="maroc-kpi-notes">{c.growth && <>{t.kpiGrowthNote} </>}{dk?.personnes && <>* {t.kpiDzPers}</>}
         {dk && [dk.pen, dk.personnes, dk.takaful].some((x) => x && x.annee !== y) && <> {t.kpiDzOld}</>}</p>
+      <p className="mt-1 text-xs text-ink-2" data-testid="maroc-kpi-pib-notes">{t.kpiPibNote}{pib.tn?.provisoire && pib.ma?.provisoire && <> {fill(t.kpiPibProv, { y })}</>} {t.kpiPibSources}{" "}
+        {pays.filter((p) => p.v).map(({ k, nom, v }, i) => (
+          <span key={k}>{i > 0 && ", "}<a className="underline" href={v!.url} target="_blank" rel="noopener noreferrer">{nom} ({{ tn: "INS", ma: "HCP", dz: "ONS" }[k]}, {v!.annee}{v!.page ? `, p. ${v!.page}` : ""})</a></span>
+        ))}.</p>
 
       <div className="mt-5 grid grid-cols-1 gap-6 sm:mt-8 lg:grid-cols-2">
         <PairChart locale={locale} level="same" why={t.cmp.pen} id="penetration" title={t.penTitle} sub={t.penSub} data={c.penetration} unit="%" digits={2} sector={sector} maroc={maroc} code="penetration" />

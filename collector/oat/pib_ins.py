@@ -33,6 +33,8 @@ EDITIONS: list[tuple[str, str]] = [
      "https://ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT%202019_2023.pdf"),
     ("Comptes nationaux 2020-2024, édition 2025",
      "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2020_2024.pdf"),
+    ("Comptes nationaux 2021-2025, édition 2026",
+     "https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Rapport_CNAT_2021_2025.pdf"),
 ]
 
 REFERENCE_PATH = config.DATA_DIR / "reference" / "pib_ins.json"

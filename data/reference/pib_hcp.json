@@ -1,0 +1,29 @@
+{
+ "source": "Haut-Commissariat au Plan (HCP, Maroc), comptes nationaux, base 2014",
+ "unite": "millions de dirhams, prix courants",
+ "methode": "Ligne « Produit intérieur brut » du tableau des comptes économiques intégrés. La note la plus récente l'emporte. Une étoile : semi-définitif ; deux étoiles : provisoire.",
+ "verifie_le": "2026-12-27",
+ "valeurs": {
+  "2023": {
+   "valeur_md": "1485635",
+   "statut": "definitif",
+   "edition": "Comptes nationaux des secteurs institutionnels 2025 (base 2014), note d'information",
+   "url": "https://www.hcp.ma/attachment/2936979/",
+   "page": 7
+  },
+  "2024": {
+   "valeur_md": "1614569",
+   "statut": "semi-definitif",
+   "edition": "Comptes nationaux des secteurs institutionnels 2025 (base 2014), note d'information",
+   "url": "https://www.hcp.ma/attachment/2936979/",
+   "page": 7
+  },
+  "2025": {
+   "valeur_md": "1720201",
+   "statut": "provisoire",
+   "edition": "Comptes nationaux des secteurs institutionnels 2025 (base 2014), note d'information",
+   "url": "https://www.hcp.ma/attachment/2936979/",
+   "page": 7
+  }
+ }
+}

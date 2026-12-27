@@ -49,7 +49,7 @@ export const en: PlusDict = {
     primesMd: "Written premiums (m TND)",
     pibStatut: "GDP status",
     statuts: { definitif: "final", "semi-definitif": "semi-final", provisoire: "provisional" },
-    penInsNote: "The two rates do not match: the FTUSA does not say which GDP it uses; the gap probably comes from an older GDP series (base 1997) or from an estimate made before the accounts were revised. The recalculated rate uses the latest GDP published by the INS for each year (the most recent edition prevails); a provisional GDP may still be revised.",
+    penInsNote: "The two rates do not always match: the FTUSA does not say which GDP it uses; the gap probably comes from an older GDP series (base 1997) or from an estimate made before the accounts were revised. The recalculated rate uses the latest GDP published by the INS for each year (the most recent edition prevails); a provisional GDP may still be revised.",
     density: "Average premium per inhabitant",
     densitySub: "In dinars per inhabitant, as quoted by the FTUSA",
     published: "Published",
