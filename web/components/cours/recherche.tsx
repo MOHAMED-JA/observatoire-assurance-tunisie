@@ -1,12 +1,14 @@
 "use client";
 
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { FileText, Search, X } from "lucide-react";
+import { ChevronDown, FileText, Search, X } from "lucide-react";
 import { Highlight } from "@/components/report-search";
 import { chercher, modelesDe, preparer, preparerReponses, repondre, reponsesDe, type Prepare, type ReponsePreparee, type SectionIndexee } from "@/lib/cours/recherche";
+import { chercherTermes, chercherTextes, demande, type Renvoi, type TermeVu, type TexteVu } from "@/lib/cours/lexique";
 import type { Locale } from "@/lib/format";
-import { getCoursDict } from "@/lib/i18n-cours";
+import { getCoursDict, type CoursDict } from "@/lib/i18n-cours";
 import { PATHS } from "@/lib/nav";
+import { Articles, Renvois, Terme } from "./lexique";
 import { ReponseCourte } from "./reponse";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -14,18 +16,20 @@ const PDF = "documents/cours-assurance-tunisie.pdf";
 const CLE = "oat-cours-recherche", PAS = 8;
 const SUGGESTIONS = ["prime TTC", "TUA", "arriérés", "franchise", "IBNR", "bonus-malus"];
 
-interface Index { sections: Prepare[]; questions: ReponsePreparee[]; modeles: ReponsePreparee[] }
+interface Lexique { termes: TermeVu[]; textes: TexteVu[]; parties: { titre: string; de: number; a: number }[] }
+interface Index extends Lexique { sections: Prepare[]; questions: ReponsePreparee[]; modeles: ReponsePreparee[] }
+type Genre = keyof CoursDict["genres"];
 let charge: Promise<Index> | null = null;
 /** L'index (texte de tout le cours) n'est téléchargé qu'à la première utilisation, une seule fois. */
-const lire = () => (charge ??= fetch(`${BASE}/cours-recherche.json`).then(async (r) => {
-  if (!r.ok) throw new Error(String(r.status));
-  const xs = (await r.json()) as SectionIndexee[];
-  return { sections: preparer(xs), questions: preparerReponses(reponsesDe(xs)), modeles: preparerReponses(modelesDe(xs)) };
+const telecharger = async <T,>(nom: string): Promise<T> => { const r = await fetch(`${BASE}/${nom}.json`); if (!r.ok) throw new Error(String(r.status)); return (await r.json()) as T; };
+const lire = () => (charge ??= Promise.all([telecharger<SectionIndexee[]>("cours-recherche"), telecharger<Lexique>("cours-lexique")]).then(([xs, lexique]) => {
+  return { ...lexique, sections: preparer(xs), questions: preparerReponses(reponsesDe(xs)), modeles: preparerReponses(modelesDe(xs)) };
 }).catch((e: unknown) => { charge = null; throw e; }));
 
 /** Recherche par mots-clés dans les chapitres. `memoire` : retrouve la dernière recherche au retour d'un chapitre. */
 export function RechercheCours({ locale, memoire = false }: { locale: Locale; memoire?: boolean }) {
   const t = getCoursDict(locale);
+  const [partie, setPartie] = useState(""), [genre, setGenre] = useState<Genre>("tout"), [exact, setExact] = useState(false);
   const [q, setQ] = useState(""), [index, setIndex] = useState<Index | null>(null), [echec, setEchec] = useState(false), [max, setMax] = useState(PAS);
   const champ = useRef<HTMLInputElement>(null);
   const tard = useDeferredValue(q.trim());
@@ -41,9 +45,24 @@ export function RechercheCours({ locale, memoire = false }: { locale: Locale; me
     // eslint-disable-next-line react-hooks/set-state-in-effect -- valeur du navigateur, inconnue au rendu statique
     if (x) { setQ(x); lire().then(setIndex, () => setEchec(true)); }
   }, [memoire]);
-  const r = useMemo(() => (index && tard.length >= 2 ? { ...chercher(index.sections, tard), directes: repondre(index.questions, tard).reponses.slice(0, 3), modeles: repondre(index.modeles, tard).reponses.slice(0, 3) } : null), [index, tard]);
+  const affine = !!partie || genre !== "tout" || exact;
+  const r = useMemo(() => {
+    if (!index || tard.length < 2) return null;
+    const p = index.parties[Number(partie) - 1], dedans = (n: number) => !partie || !p || (n >= p.de && n <= p.a), voulu = (g: Genre) => genre === "tout" || genre === g;
+    const garder = <T extends { ou: Renvoi[] }>(xs: T[]) => xs.map((x) => ({ ...x, ou: x.ou.filter((o) => dedans(parseInt(o.n, 10))) }));
+    const max = (g: Genre, n: number) => (genre === g ? 20 : n), article = demande(tard).article, vide = { mots: [], proches: false, trouvailles: [] };
+    const sections = voulu("sections") ? chercher(index.sections.filter((x) => dedans(x.e.n)), tard, exact || undefined) : vide;
+    // l'expression exacte ne cherche que dans le texte des chapitres
+    const questions = voulu("questions") && !exact ? repondre(index.questions, tard) : null, modeles = voulu("modeles") && !exact ? repondre(index.modeles, tard) : null;
+    return {
+      ...sections, mots: [...sections.mots, ...(sections.mots.length ? [] : (questions ?? modeles)?.mots ?? [])],
+      directes: (questions?.reponses ?? []).filter((x) => dedans(x.n)).slice(0, max("questions", 3)), modeles: (modeles?.reponses ?? []).filter((x) => dedans(x.n)).slice(0, max("modeles", 3)),
+      termes: voulu("mots") && !exact && !article ? garder(chercherTermes(index.termes, tard)).filter((x) => x.ou.length).slice(0, max("mots", 1)) : [],
+      textes: voulu("textes") && !exact && (article || genre === "textes") ? chercherTextes(index.textes, tard).map((x) => ({ ...x, articles: garder(x.articles).filter((a) => a.ou.length), ou: x.ou.filter((o) => dedans(parseInt(o.n, 10))) })).filter((x) => x.articles.length || x.ou.length) : [],
+    };
+  }, [index, tard, partie, genre, exact]);
   const formes = r?.mots.flatMap((m) => m.formes) ?? [];
-  const n = r?.trouvailles.length ?? 0;
+  const n = r?.trouvailles.length ?? 0, autres = r ? r.directes.length + r.modeles.length + r.termes.length + r.textes.length : 0;
 
   return (
     <section role="search" aria-label={t.chercher} data-testid="cours-recherche" className="rounded-xl border border-line bg-surface p-4">
@@ -62,10 +81,38 @@ export function RechercheCours({ locale, memoire = false }: { locale: Locale; me
           {SUGGESTIONS.map((s) => <button key={s} type="button" lang="fr" onClick={() => saisir(s)} className="min-h-11 cursor-pointer rounded-lg border border-line px-3 font-medium text-accent hover:bg-surface-2">{s}</button>)}
         </div>
       )}
+      <details className="group mt-2" onToggle={(e) => { if (e.currentTarget.open) preparerIndex(); }}>
+        <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-[15px] font-medium text-accent [&::-webkit-details-marker]:hidden">{t.avancee}<ChevronDown size={18} aria-hidden className="transition-transform group-open:rotate-180 motion-reduce:transition-none" /></summary>
+        <div className="grid gap-3 pb-2 sm:grid-cols-2">
+          <label className="text-[15px] font-medium">{t.partie}
+            <select value={partie} onChange={(e) => { setPartie(e.target.value); setMax(PAS); }} className="mt-1 h-12 w-full rounded-lg border border-line bg-surface px-3 text-base text-ink">
+              <option value="">{t.toutesParties}</option>{index?.parties.map((p, i) => <option key={p.titre} value={i + 1} lang="fr">{i + 1}. {p.titre}</option>)}
+            </select>
+          </label>
+          <label className="text-[15px] font-medium">{t.genre}
+            <select value={genre} onChange={(e) => { setGenre(e.target.value as Genre); setMax(PAS); }} className="mt-1 h-12 w-full rounded-lg border border-line bg-surface px-3 text-base text-ink">{(Object.keys(t.genres) as Genre[]).map((g) => <option key={g} value={g}>{t.genres[g]}</option>)}</select>
+          </label>
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base sm:col-span-2"><input type="checkbox" checked={exact} onChange={(e) => { setExact(e.target.checked); if (e.target.checked && genre !== "sections") setGenre("tout"); }} className="size-5 accent-(--accent)" />{t.exact}</label>
+        </div>
+      </details>
       <div aria-live="polite">
         {echec && q && <p className="mt-3 text-base">{t.echec}</p>}
-        {r && <p className="mt-3 text-[15px] text-ink-2" data-testid="cours-total">{!n ? t.aucun : r.proches ? t.proches : n === 1 ? t.unResultat : t.resultats.replace("{n}", String(n))}</p>}
+        {r && <p className="mt-3 text-[15px] text-ink-2" data-testid="cours-total">{!n ? (autres ? "" : affine ? t.aucunFiltre : t.aucun) : r.proches ? t.proches : n === 1 ? t.unResultat : t.resultats.replace("{n}", String(n))}</p>}
       </div>
+      {r && r.termes.length > 0 && (
+        <div className="mt-4 border-s-4 border-accent ps-4" data-testid="cours-termes-trouves">
+          <h3 className="text-base font-semibold">{t.definitions}</h3>
+          <ul className="divide-y divide-line">{r.termes.map((x) => <Terme key={x.id} x={x} locale={locale} />)}</ul>
+          <a href={`${BASE}/${locale}/${PATHS.learn}cours/lexique/`} className="inline-flex min-h-11 items-center text-[15px] font-medium text-accent underline underline-offset-4">{t.lexique}</a>
+        </div>
+      )}
+      {r && r.textes.length > 0 && (
+        <div className="mt-4 border-s-4 border-accent ps-4" data-testid="cours-textes-trouves">
+          <h3 className="text-base font-semibold">{t.articlesTrouves}</h3>
+          {r.textes.map((x) => <div key={x.id} className="mt-2"><h4 lang="fr" dir="ltr" className="font-semibold">{x.nom}</h4>{x.articles.length > 0 ? <Articles xs={x.articles} locale={locale} /> : <Renvois ou={x.ou} locale={locale} />}</div>)}
+          <a href={`${BASE}/${locale}/${PATHS.learn}cours/lexique/#textes`} className="inline-flex min-h-11 items-center text-[15px] font-medium text-accent underline underline-offset-4">{t.lexique}</a>
+        </div>
+      )}
       {r && r.directes.length > 0 && (
         <div className="mt-4 border-s-4 border-accent ps-4" data-testid="cours-directes">
           <h3 className="text-base font-semibold">{t.reponses}</h3>

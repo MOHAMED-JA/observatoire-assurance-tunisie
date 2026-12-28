@@ -71,9 +71,11 @@ function extraire(p: Prepare, ms: Mot[]): string {
   return `${a > 0 ? "… " : ""}${brut.slice(a, b)}${b < brut.length ? " …" : ""}`;
 }
 
-/** Sections qui contiennent tous les mots, les plus utiles d'abord ; à défaut, les plus proches (`proches`). */
-export function chercher(index: Prepare[], q: string): { mots: Mot[]; proches: boolean; trouvailles: Trouvaille[] } {
-  const ms = mots(q);
+/** Des guillemets autour de la demande : les mots exacts, dans cet ordre. */
+const GUILLEMETS = /["«»“”]/;
+/** Sections qui contiennent tous les mots, les plus utiles d'abord ; à défaut, les plus proches (`proches`). `exact` : la suite de mots telle quelle. */
+export function chercher(index: Prepare[], q: string, exact = GUILLEMETS.test(q)): { mots: Mot[]; proches: boolean; trouvailles: Trouvaille[] } {
+  const suite = exact ? plier(q.replace(/["«»“”]/g, " ")).trim() : "", ms = suite ? [{ mot: suite, formes: [suite] }] : mots(q);
   if (!ms.length) return { mots: ms, proches: false, trouvailles: [] };
   const notes = index.map((p) => {
     let score = 0, vus = 0;

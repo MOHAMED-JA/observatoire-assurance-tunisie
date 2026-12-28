@@ -1,0 +1,57 @@
+[
+ {
+  "titre": "Les bases",
+  "de": 7,
+  "a": 76
+ },
+ {
+  "titre": "Les branches",
+  "de": 77,
+  "a": 151
+ },
+ {
+  "titre": "La vie quotidienne",
+  "de": 152,
+  "a": 201
+ },
+ {
+  "titre": "L’entreprise",
+  "de": 202,
+  "a": 267
+ },
+ {
+  "titre": "Les sinistres",
+  "de": 268,
+  "a": 314
+ },
+ {
+  "titre": "Vendre et servir",
+  "de": 315,
+  "a": 366
+ },
+ {
+  "titre": "La compagnie",
+  "de": 367,
+  "a": 522
+ },
+ {
+  "titre": "Diriger",
+  "de": 523,
+  "a": 583
+ },
+ {
+  "titre": "Approfondir",
+  "de": 584,
+  "a": 615
+ },
+ {
+  "titre": "Le secteur",
+  "de": 616,
+  "a": 697
+ },
+ {
+  "titre": "Annexes",
+  "de": 698,
+  "a": 762
+ }
+]

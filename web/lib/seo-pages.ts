@@ -5,7 +5,7 @@ import { NAV, NAV_ABOUT, PATHS } from "./nav";
 export { languageUrls } from "./seo";
 
 /** Chapitres du cours : écrits en français, déclarés dans cette seule langue. */
-export const coursPaths = (): string[] => ["questions", "modeles", ...IDS].map((id) => `${PATHS.learn}cours/${id}/`);
+export const coursPaths = (): string[] => ["questions", "modeles", "lexique", "parcours", ...IDS].map((id) => `${PATHS.learn}cours/${id}/`);
 
 /** Adresses (relatives à la langue) de toutes les pages publiques indexables. */
 export function sitemapPaths(): string[] {
