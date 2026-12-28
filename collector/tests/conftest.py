@@ -42,6 +42,8 @@ def make_client() -> Callable[[Handler], PoliteClient]:
 
 def site_handler(blocked_hosts: tuple[str, ...] = ("www.bvmt.com.tn",)) -> Handler:
     """Simule les vrais sites à partir des fixtures enregistrées."""
+    from oat.sources.reglementation import RUBRIQUES
+    pages_reglementation = {str(httpx.URL(r.url)) for r in RUBRIQUES}
     routes = {
         "/bct/siteprod/indicateurs.jsp": ("bct/indicateurs_2026-12-06.html", "text/html; charset=iso-8859-1"),
         "/bct/siteprod/cours.jsp": ("bct/cours_2026-12-06.html", "text/html; charset=iso-8859-1"),
@@ -107,6 +109,8 @@ def site_handler(blocked_hosts: tuple[str, ...] = ("www.bvmt.com.tn",)) -> Handl
         if request.url.host == "www.ftusanet.org" and path == "/actualites/":
             return httpx.Response(200, content=read_bytes("actualites/ftusa_liste.html"),
                                   headers={"content-type": "text/html; charset=UTF-8"})
+        if request.url.host == "www.ftusanet.org" and str(request.url) in pages_reglementation:
+            return httpx.Response(404)  # pages de textes, lues le lundi seulement : pas de fixture dans ce scénario
         if request.url.host == "www.ftusanet.org" and "/wp-content/" not in path:
             return httpx.Response(200, content=read_bytes("actualites/ftusa_article.html"),
                                   headers={"content-type": "text/html; charset=UTF-8"})

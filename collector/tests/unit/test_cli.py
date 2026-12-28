@@ -1,3 +1,4 @@
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -17,7 +18,22 @@ def test_cli_export_and_status(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, 
     assert "bct_cours" in out and "rates.json" in out
 
 
-def test_cli_collect(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, make_client) -> None:  # type: ignore[no-untyped-def]
+class _Lundi(date):
+    @classmethod
+    def today(cls) -> date:
+        return date(2026, 12, 28)
+
+
+class _Mardi(date):
+    @classmethod
+    def today(cls) -> date:
+        return date(2026, 12, 29)
+
+
+# les textes réglementaires ne sont lus que le lundi : le résultat ne doit pas dépendre du jour où le test tourne
+@pytest.mark.parametrize("jour", [_Lundi, _Mardi], ids=["lundi", "mardi"])
+def test_cli_collect(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, make_client, jour) -> None:  # type: ignore[no-untyped-def]
+    monkeypatch.setattr("oat.collect_periodic.date", jour)
     from tests.conftest import site_handler
     monkeypatch.setattr(config, "PUBLIC_DIR", tmp_path / "public")
     monkeypatch.setattr(config, "ALERTS_PATH", tmp_path / "alerts.md")
