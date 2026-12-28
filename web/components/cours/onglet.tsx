@@ -27,9 +27,9 @@ function lirePdf() {
 export function LienPdf({ locale }: { locale: Locale }) {
   const t = getCoursDict(locale), { mo, pages } = lirePdf();
   return (
-    <a href={`${BASE}/${PDF_COURS}`} download data-testid="cours-pdf" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-[15px] font-semibold hover:bg-surface-2">
+    <a href={`${BASE}/${PDF_COURS}`} download data-testid="cours-pdf" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#c62828] px-4 py-2 text-[15px] font-semibold text-white hover:bg-[#a61f1f]">
       <Download size={18} aria-hidden className="shrink-0" />
-      <span>{t.pdf} <span className="block text-sm font-normal text-ink-2 sm:inline">{t.pdfDetail.replace("{p}", numberFormat(locale, {}).format(pages)).replace("{m}", numberFormat(locale, { maximumFractionDigits: 0 }).format(mo))}</span></span>
+      <span>{t.pdf} <span className="block text-sm font-normal text-white sm:inline">{t.pdfDetail.replace("{p}", numberFormat(locale, {}).format(pages)).replace("{m}", numberFormat(locale, { maximumFractionDigits: 0 }).format(mo))}</span></span>
     </a>
   );
 }
