@@ -1,5 +1,5 @@
 /** Chapitre 22 : la conformité et le contrôle interne. */
-import { atelier, calcul, chapitre, def, erreur, etapes, exo, FICTIF, formule, h3, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
+import { atelier, calcul, chapitre, citation, def, erreur, etapes, exo, FICTIF, formule, h3, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
 import { niveau, note, POIDS, SEUIL_ESPECES } from "@/lib/cours/vigilance";
 import { dt, nb, pct } from "@/lib/cours/typo";
 import { numero } from "./plan";
@@ -27,9 +27,11 @@ export function conformite() {
       note: FICTIF,
     },
     sections: [
-      section("fonction", "Un métier qui sait dire non",
+      section("fonction", "Dire non, ou trouver comment dire oui",
         def("conformite", "Fonction qui veille à ce que la compagnie respecte les lois, les règlements, les règles de bonne conduite de la profession et sa propre éthique."),
-        p("Elle ne remplace ni le juriste, ni l'auditeur, ni le chef. Elle repère les règles qui s'appliquent, cherche où la compagnie pourrait y manquer, propose des contrôles et rend compte au conseil d'administration."),
+        citation("La conformité n'est pas le service qui dit non. C'est l'équipe qui trouve comment dire oui sans mettre l'entreprise en danger.", "“Compliance is not the department that says no. It is the team that figures out how to say yes without putting the business at risk.”", "Angel Mercado, sur LinkedIn (notre traduction)"),
+        p("Relisez l'ouverture : Khalil n'a pas dit « jamais ». Il a dit « pas ce soir ». Avec un métier vérifié, une origine de l'argent prouvée et un paiement par banque, on pouvait reprendre la discussion."),
+        p("La conformité ne remplace ni le juriste, ni l'auditeur, ni le chef. Elle repère les règles qui s'appliquent, cherche où la compagnie pourrait y manquer, propose des contrôles et rend compte au conseil d'administration."),
         p("Depuis 2016, une décision du CGA oblige chaque compagnie à créer quatre fonctions, indépendantes des services qui vendent, gèrent et paient."),
         tableau("Quatre fonctions, quatre questions", ["Fonction", "Sa question", "Ce qu'elle regarde"], [
           ["**Conformité**", "Avons-nous le droit de le faire ainsi ?", "lois, règlements, déontologie, opérations suspectes"],
@@ -272,6 +274,7 @@ export function conformite() {
       source("Inspection et sanctions des agents", "traité de nomination type, articles 11, 19 et 20", "reglementation/traite-de-nomination-type-fdba74"),
       source("Retrait d'agrément des intermédiaires", "règlement du CGA n° 1 du 29 avril 2019, articles 2 et 3", "reglementation/reglement-2019-1"),
       source("Contrôle du CGA", "code des assurances, articles 75, 82 et 83", "reglementation/code-assurances"),
+      source("Citation", "Angel Mercado, publication LinkedIn, relevée en décembre 2026 ; traduite de l'anglais par l'Observatoire"),
       source("Mesures de vigilance", "règlement du CGA n° 2 du 28 août 2019, modifié le 27 juin 2025", "reglementation/reglement-2019-2"),
       source("Lutte contre le blanchiment", "loi organique n° 2015-26 du 7 août 2015, modifiée par la loi organique n° 2019-9, articles 107 à 140", "reglementation/loi-2015-26"),
       source("Bénéficiaire effectif", "décret gouvernemental n° 2019-54 du 21 janvier 2019", "reglementation/decret-2019-54"),

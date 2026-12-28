@@ -29,6 +29,8 @@ export type Bloc =
   | { t: "h3"; x: string }
   | { t: "liste"; items: string[] }
   | { t: "definition"; terme: string; x: string }
+  /** Phrase d'une personne réelle, traduite, avec le texte d'origine et son auteur. */
+  | { t: "citation"; x: string; origine: string; auteur: string }
   | { t: "formule"; membre: string; facteurs: string[]; signe: string }
   | { t: "calcul"; reel?: true; titre: string; intro?: string; lignes: Ligne[]; fin?: string }
   | { t: "loi"; titre: string; ref: string; texte: string; x?: string; items?: string[] }

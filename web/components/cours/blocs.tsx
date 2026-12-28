@@ -36,6 +36,9 @@ function Corps({ b, papier }: { b: Bloc; papier: boolean }) {
     case "h3": return <h3>{riche(b.x)}</h3>;
     case "liste": return <ul className="c-liste">{b.items.map((x, i) => <li key={i}>{riche(x)}</li>)}</ul>;
     case "definition": return <div className="c-definition"><p><b>{typo(terme(b.terme).fr)}</b> {riche(b.x)}</p></div>;
+    case "citation": return (
+      <div className="c-citation"><blockquote>{typo(b.x)}</blockquote><p><b>{typo(b.auteur)}</b> <i lang="en">{b.origine}</i></p></div>
+    );
     case "formule": return (
       <p className="c-formule"><b>{typo(b.membre)}</b> <i>=</i> {b.facteurs.map((f, i) => <span key={f}>{i > 0 && <i> {b.signe} </i>}<span>{typo(f)}</span></span>)}</p>
     );

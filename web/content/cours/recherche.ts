@@ -17,6 +17,7 @@ function morceaux(b: Bloc): string[] {
   switch (b.t) {
     case "p": case "h3": return [b.x];
     case "liste": return b.items;
+    case "citation": return [`${b.x} ${b.auteur}`];
     case "definition": return [`${terme(b.terme)?.fr ?? b.terme} : ${b.x}`];
     case "formule": return [`${b.membre} = ${b.facteurs.join(` ${b.signe} `)}`];
     case "calcul": return [b.titre, b.intro ?? "", b.lignes.map((l) => `${l.nom} : ${l.calcul ? `${l.calcul} = ` : ""}${l.resultat}`).join(" ; "), b.fin ?? ""];

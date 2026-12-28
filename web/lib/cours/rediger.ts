@@ -9,6 +9,7 @@ export const p = (x: string): Bloc => ({ t: "p", x });
 export const h3 = (x: string): Bloc => ({ t: "h3", x });
 export const liste = (...items: string[]): Bloc => ({ t: "liste", items });
 export const def = (terme: string, x: string): Bloc => ({ t: "definition", terme, x });
+export const citation = (x: string, origine: string, auteur: string): Bloc => ({ t: "citation", x, origine, auteur });
 export const formule = (membre: string, signe: string, ...facteurs: string[]): Bloc => ({ t: "formule", membre, signe, facteurs });
 /** Lignes : [nom, calcul, résultat, true si c'est le résultat cherché]. */
 export const calcul = (titre: string, intro: string, lignes: [string, string, string, true?][], fin?: string): Bloc =>

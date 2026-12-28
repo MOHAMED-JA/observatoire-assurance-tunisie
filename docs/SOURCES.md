@@ -1590,6 +1590,8 @@ en fin de chapitre, avec la page. Sources propres au livre, citées sans être r
   rapports annuels du CGA de 2015 à 2022 (le détail n'est plus publié ensuite). Marchés publics : décret n° 2014-1039 dans sa
   **version d'origine** en arabe (copie du JORT hébergée par lp.gov.lb), car le texte consolidé n'est pas accessible ici ;
   réforme annoncée par Business News le 15/12/2026. À revoir quand le nouveau décret paraîtra ;
+- **Citation du chapitre conformité** : phrase courte d'Angel Mercado publiée sur LinkedIn, relevée sur une capture d'écran
+  (décembre 2026), traduite, avec son texte anglais et le nom de son auteur ;
 - **Examen** : questions composées pour le livre ; chaque réponse renvoie à une section existante (contrôlé par test).
 - **Textes** : code des assurances, arrêtés, circulaires et règlements du CGA de la rubrique Réglementation ; chaque
   encadré « Ce que dit la loi » mène au texte.
