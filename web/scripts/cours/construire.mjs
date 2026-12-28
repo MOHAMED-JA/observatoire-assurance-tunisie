@@ -1,6 +1,6 @@
 // Cours en PDF : rendu React → HTML autonome (styles et polices compris) → Chromium.
 // Usage : node scripts/cours/construire.mjs <dossier de sortie> [chapitres…]
-// PDF et dessins du site (public/cours) : node scripts/cours/construire.mjs public/documents, puis effacer public/documents/cours-assurance-tunisie.html
+// PDF et dessins du site (public/cours) : node scripts/cours/construire.mjs <dossier temporaire>, puis copier seulement cours-assurance-tunisie.pdf dans public/documents
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";

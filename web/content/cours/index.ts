@@ -66,6 +66,9 @@ import { systemes } from "./systemes";
 import { fiscalite } from "./fiscalite";
 import { fusion } from "./fusion";
 import { reassurance2 } from "./reassurance2";
+import { probabilites } from "./probabilites";
+import { tableur } from "./tableur";
+import { takaful2 } from "./takaful2";
 import { produit } from "./produit";
 import { grandrisque } from "./grandrisque";
 import { actuariat } from "./actuariat";
@@ -138,6 +141,9 @@ export const CHAPITRES: Record<string, (m: Marche) => Chapitre> = {
   fiscalite,
   fusion,
   reassurance2,
+  probabilites,
+  tableur,
+  takaful2,
   histoire,
   marche,
   maghreb,

@@ -20,6 +20,7 @@ import { bornhuetter, credible, emprunteur, gordon, lancer, noter, placer, plafo
 import { capitaliser, tauxUtile } from "@/lib/cours/entreprise";
 import { corporelIpp, DEGRES, partagerRecours, partMetier, SMIG40, stockComptable, valeurAujourdhui, valeurPoint } from "@/lib/cours/sinistres";
 import { dt, nb, pct } from "@/lib/cours/typo";
+import { alerter, automatiser, poisson, poissonAuDela, rembourser, tauxWakala } from "@/lib/cours/outils";
 import { echanger, equiper, imposer, fonder, recompenser, reconstituer, tomber } from "@/lib/cours/diriger";
 import { attendre, demarrer, mesurerCampagne, noterOffre, remiser } from "@/lib/cours/vendre";
 import type { Barres } from "@/lib/cours/types";
@@ -1452,6 +1453,88 @@ export const CALCULS: Record<string, FicheCalcul> = {
       ],
       phrase: x.trou > 0 ? `Le sinistre **dépasse le toit** : ${md(x.trou)} reviennent à la compagnie.` : x.reassureur === 0 ? "L'étage n'a pas servi : le sinistre reste au **rez-de-chaussée**." : `L'étage est de nouveau plein pour **${argent(x.supplement)}**.`,
       barres: { alt: "Partage du sinistre.", unite: "MD", dec: 1, items: [{ nom: "Compagnie", v: bas + x.trou, c: "cout" }, { nom: "Réassureur", v: x.reassureur, c: "prix" }] },
+    };
+  }),
+  alerte: fiche({ rare: 0.001, detecte: 0.99, fausse: 0.02 }, [
+    { id: "rare", nom: "Cas vrais, sur l'ensemble", min: 0.001, max: 0.3, pas: 0.001, lire: (v) => pct(v, 1) },
+    { id: "detecte", nom: "Cas vrais que l'alarme voit", min: 0.5, max: 1, pas: 0.01, lire: (v) => pct(v, 0) },
+    { id: "fausse", nom: "Cas calmes où elle sonne quand même", min: 0, max: 0.2, pas: 0.005, lire: (v) => pct(v, 1) },
+  ], ({ rare, detecte, fausse }) => {
+    const x = alerter(100_000, rare, detecte, fausse);
+    return {
+      lignes: [
+        { nom: "Vrais cas sur 100 000", calcul: pct(rare, 1), montant: nb(x.vrais, 0) },
+        { nom: "Vraies alertes", calcul: `${nb(x.vrais, 0)} × ${pct(detecte, 0)}`, montant: nb(x.justes, 0) },
+        { nom: "Fausses alertes", calcul: `${nb(100_000 - x.vrais, 0)} × ${pct(fausse, 1)}`, montant: nb(x.fausses, 0) },
+        { nom: "Une alerte est vraie", calcul: "vraies ÷ toutes", montant: pct(x.fiable, 1), fort: true },
+      ],
+      phrase: x.fiable < 0.5 ? "Quand elle sonne, c'est **plus souvent faux que vrai**. On vérifie, on n'accuse pas." : x.fiable > 0.95 ? "L'alerte est presque toujours vraie. Combien de cas laisse-t-elle passer ?" : "L'alerte est vraie **plus d'une fois sur deux**, mais pas toujours.",
+      barres: { alt: "Vraies et fausses alertes.", unite: "", dec: 0, items: [{ nom: "Vraies", v: Math.round(x.justes), c: "cout" }, { nom: "Fausses", v: Math.round(x.fausses), c: "taxe" }] },
+    };
+  }),
+  rythme: fiche({ moyenne: 2, limite: 4 }, [
+    { id: "moyenne", nom: "Nombre moyen par mois", min: 0.5, max: 12, pas: 0.5, lire: (v) => nb(v) },
+    { id: "limite", nom: "Ce que l'équipe absorbe", min: 0, max: 20, pas: 1, lire: (v) => nb(v) },
+  ], (v) => {
+    const trop = poissonAuDela(v.moyenne, v.limite), zero = poisson(v.moyenne, 0);
+    return {
+      lignes: [
+        { nom: "Mois sans aucun événement", calcul: "loi de Poisson, 0", montant: pct(zero, 1) },
+        { nom: "Mois tenables", calcul: `de 0 à ${nb(v.limite)}`, montant: pct(1 - trop, 1) },
+        { nom: "Mois débordés", calcul: `${nb(v.limite + 1)} ou plus`, montant: pct(trop, 1), fort: true },
+      ],
+      phrase: trop < 1 / 120 ? "Un mois débordé arrive **moins d'une fois en dix ans**. L'équipe est peut-être trop grande." : trop > 0.5 ? "L'équipe est débordée **plus d'un mois sur deux**. Ce n'est plus du hasard." : `En moyenne, **${nb(trop * 12, 1)} mois** débordés par an.`,
+    };
+  }),
+  automatiser: fiche({ main: 90, outil: 10, fois: 4, fabrication: 12, entretien: 20 }, [
+    { id: "main", nom: "Minutes à la main", min: 5, max: 480, pas: 5, lire: (v) => nb(v) },
+    { id: "outil", nom: "Minutes avec l'outil", min: 0, max: 120, pas: 5, lire: (v) => nb(v) },
+    { id: "fois", nom: "Fois par mois", min: 1, max: 30, pas: 1, lire: (v) => nb(v) },
+    { id: "fabrication", nom: "Heures pour fabriquer l'outil", min: 1, max: 120, pas: 1, lire: (v) => nb(v) },
+    { id: "entretien", nom: "Minutes d'entretien par mois", min: 0, max: 300, pas: 10, lire: (v) => nb(v) },
+  ], (v) => {
+    const x = automatiser(v.main, v.outil, v.fois, v.fabrication, v.entretien / 60), h = (n: number) => `${nb(n, 1)} heures`;
+    return {
+      lignes: [
+        { nom: "Gagné par mois", calcul: `${nb(v.fois)} × ${nb(v.main - v.outil)} min − ${nb(v.entretien)} min`, montant: h(x.gain) },
+        { nom: "Remboursé en", calcul: "fabrication ÷ gain", montant: x.gain > 0 ? `${nb(x.mois, 1)} mois` : "jamais", fort: true },
+        { nom: "Bilan de la première année", calcul: "12 mois de gain − fabrication", montant: h(x.an) },
+      ],
+      phrase: x.gain <= 0 ? "L'outil **prend plus de temps** qu'il n'en rend. Restez à la main." : x.mois <= 6 ? "Remboursé en **moins de six mois** : fabriquez-le." : x.mois <= 12 ? "Remboursé dans l'année. Vérifiez que le rapport existera encore." : "Plus d'un an pour le rembourser. Peut-on **supprimer** le rapport, plutôt ?",
+    };
+  }),
+  wakala: fiche({ charges: 4.2, cotisations: 17.5, marge: 0.02, prevues: 20 }, [
+    { id: "charges", nom: "Dépenses couvertes, l'an dernier", min: 0.5, max: 20, pas: 0.1, lire: md },
+    { id: "cotisations", nom: "Cotisations, l'an dernier", min: 5, max: 100, pas: 0.5, lire: md },
+    { id: "marge", nom: "Marge de bénéfice", min: 0, max: 0.1, pas: 0.005, lire: (v) => pct(v, 1) },
+    { id: "prevues", nom: "Cotisations de cette année", min: 5, max: 120, pas: 0.5, lire: md },
+  ], (v) => {
+    const x = tauxWakala(v.charges, v.cotisations, v.marge, v.prevues);
+    return {
+      lignes: [
+        { nom: "Coût de la gestion", calcul: `${nb(v.charges)} ÷ ${nb(v.cotisations)}`, montant: pct(x.base, 1) },
+        { nom: "Avec la marge", calcul: `+ ${pct(v.marge, 1)}`, montant: pct(x.voulu, 1) },
+        { nom: "Taux permis", calcul: "30 % au plus", montant: pct(x.taux, 1), fort: true },
+        { nom: "Commission de l'année", calcul: `${nb(v.prevues)} × ${pct(x.taux, 1)}`, montant: md(x.commission) },
+      ],
+      phrase: x.base > 0.3 ? "La gestion coûte **plus que le plafond**. La compagnie travaille à perte : elle doit dépenser moins ou grandir." : x.plafonne ? "Le **plafond** mange une partie de la marge." : `Sur 100 DT de cotisations, **${nb(x.taux * 100, 1)} DT** paient la gestion.`,
+    };
+  }),
+  pret: fiche({ pret: 900_000, surplus: 350_000, hausse: 0.2, fonds: 2_000_000 }, [
+    { id: "pret", nom: "Prêt accordé à la caisse", min: 50_000, max: 5_000_000, pas: 50_000, lire: argent },
+    { id: "surplus", nom: "Surplus de la première année", min: 0, max: 2_000_000, pas: 50_000, lire: argent },
+    { id: "hausse", nom: "Hausse du surplus chaque année", min: -0.3, max: 0.5, pas: 0.05, lire: (v) => pct(v, 0) },
+    { id: "fonds", nom: "Capitaux propres de la compagnie", min: 500_000, max: 10_000_000, pas: 100_000, lire: argent },
+  ], (v) => {
+    const permis = Math.min(v.pret, v.fonds), x = rembourser(permis, Array.from({ length: 10 }, (_, k) => v.surplus * (1 + v.hausse) ** k)), k = x.findIndex((a) => a.du < 0.5);
+    return {
+      lignes: [
+        { nom: "Prêt possible", calcul: "limité aux capitaux propres", montant: argent(permis) },
+        { nom: "Encore dû après un an", calcul: "prêt − surplus", montant: argent(x[0]!.du) },
+        { nom: "Encore dû après trois ans", calcul: "", montant: argent(x[2]!.du) },
+        { nom: "Prêt remboursé", calcul: "sans aucun intérêt", montant: k < 0 ? "pas en dix ans" : `année ${k + 1}`, fort: true },
+      ],
+      phrase: v.pret > v.fonds ? "La loi **interdit** de prêter plus que les capitaux propres : il faut une autre solution." : k < 0 ? "La caisse ne s'en sort pas seule. Il faut **revoir le tarif**." : k === 0 ? "Remboursé dès la première année : les adhérents peuvent partager le reste." : `Les adhérents attendent l'année **${k + 1}** pour revoir un surplus.`,
     };
   }),
   //SUITE

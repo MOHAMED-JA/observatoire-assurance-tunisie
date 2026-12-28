@@ -110,6 +110,14 @@ export const PLAN: PartiePlan[] = [
     ],
   },
   {
+    titre: "Approfondir", x: "Apprivoiser le hasard, tenir un tableur, entrer dans les comptes du takaful.",
+    chapitres: [
+      { id: "probabilites", titre: "Probabilités et statistiques de zéro", x: "Huit tasses de café pour comprendre les chances, les moyennes et les fausses preuves.", calculs: "alarme, médiane, écart-type, Poisson, sondage" },
+      { id: "tableur", titre: "Le tableur de l'assureur", x: "Un classeur à télécharger, dix fonctions et six contrôles avant d'envoyer.", calculs: "quittance, échéancier, tableau de bord, triangle" },
+      { id: "takaful2", titre: "Takaful, deuxième niveau", x: "Le prix de la gestion, le partage du surplus, le prêt, et deux vrais comptes à lire.", calculs: "taux de wakala, partage, prêt sans intérêt" },
+    ],
+  },
+  {
     titre: "Le secteur", x: "La Tunisie en chiffres, ses voisins, son climat et vos débuts.",
     chapitres: [
       { id: "histoire", titre: "L'histoire de l'assurance", x: "De Babylone à Tunis Re : qui a inventé quoi, et pourquoi." },

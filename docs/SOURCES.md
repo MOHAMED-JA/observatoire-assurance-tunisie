@@ -1544,7 +1544,7 @@ Aucune nouvelle source : ces pages relisent les données déjà documentées plu
 - Mes chiffres : le fichier du visiteur n'est ni envoyé ni enregistré.
 
 ## Usage dérivé — « Le Grand Livre de l'Assurance » (`/apprendre/cours/`) ✅ (27/12/2026)
-Aucune nouvelle source de données : les 72 chapitres relisent les sources déjà documentées plus haut et citent les leurs
+Aucune nouvelle source de données : les 75 chapitres relisent les sources déjà documentées plus haut et citent les leurs
 en fin de chapitre, avec la page. Sources propres au livre, citées sans être reprises en données :
 - **Fraude** : estimation du directeur exécutif de la FTUSA (10 % des indemnités, plus de 80 MD en 2023), Managers, 8 juillet 2024.
 - **Climat** : rapport de synthèse CGA, ministère des Finances et Banque mondiale sur les expositions financières de la
@@ -1598,6 +1598,12 @@ en fin de chapitre, avec la page. Sources propres au livre, citées sans être r
   (2 452 personnes, 251,1 MD). Impôt ÷ bénéfice avant impôt : comptes publiés, 10 à 15 sociétés selon l'année. Loi n° 2025-9 (travail),
   décret n° 68 de 2026 et décret-loi n° 2023-17 (cybersécurité) : lus dans la **presse**, pas au JORT ; le livre le dit.
   Réassurance : exemple de reconstitution de Munich Re (2021) et articles d'Artemis sur les obligations catastrophe ;
+- **Partie « Approfondir »** (28/12/2026) : probabilités et tableur, exemples fictifs. Le classeur
+  `web/public/documents/classeur-grand-livre-assurance.xlsx` est produit par `web/scripts/cours/classeur.py` (données inventées,
+  292 formules, recalculées par LibreOffice). Takaful : code des assurances (articles 201 à 217), arrêté du 15 mars 2022, règlement CGA
+  n° 1/2022, et états financiers 2025 de **Zitouna Takaful** et d'**At-Takafulia** publiés par le CMF. Le lien entre le taux de wakala
+  annoncé par Zitouna Takaful (28 %) et la commission observée (18,5 % des cotisations) n'est pas expliqué dans ses notes : le livre le dit.
+  La comparaison des modèles de gestion est théorique ; purification et waqf sont des notions générales, sans texte tunisien ;
 - **Examen** : questions composées pour le livre ; chaque réponse renvoie à une section existante (contrôlé par test).
 - **Textes** : code des assurances, arrêtés, circulaires et règlements du CGA de la rubrique Réglementation ; chaque
   encadré « Ce que dit la loi » mène au texte.
@@ -1606,7 +1612,7 @@ en fin de chapitre, avec la page. Sources propres au livre, citées sans être r
   `astree2025.ts` et `pays2025.ts` : le cours commente ces valeurs et ne suit pas la collecte.
 - **Exemples fictifs** : personnes, compagnies et montants inventés pour l'explication, marqués « chiffres fictifs ». La
   table de mortalité du chapitre « Assurance vie » est une table d'école, construite pour le cours.
-- **Dessins** : la couverture et les 72 scènes sont dessinées par le code du projet (`web/components/cours/scenes/`),
+- **Dessins** : la couverture et les 75 scènes sont dessinées par le code du projet (`web/components/cours/scenes/`),
   sans image extérieure. Personnages et enseignes sont imaginaires. Polices : Bricolage Grotesque et Source Serif 4 (licence OFL).
 - **Termes arabes** : ceux des textes officiels ; à défaut, termes d'usage, signalés par un point dans le lexique du PDF.
 - **Tarif automobile** : dernier barème publié par le CGA que nous ayons trouvé.

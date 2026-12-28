@@ -25,7 +25,7 @@ const json = (f: string) => JSON.parse(readFileSync(`public/textes/${f}`, "utf8"
 
 describe("cours : structure", () => {
   it("chaque chapitre du plan est rédigé, dans l'ordre", () => {
-    expect(IDS).toHaveLength(72);
+    expect(IDS).toHaveLength(75);
     expect(Object.keys(CHAPITRES).sort()).toEqual([...IDS].sort());
     chapitres.forEach((c, i) => { expect(c.id).toBe(IDS[i]); expect(c.numero).toBe(i + 1); });
     expect(voisins("utilite").avant).toBeUndefined();
@@ -167,7 +167,7 @@ it("vigilance : espèces, personne exposée et note décident du niveau", () => 
 it("le PDF publié contient la couverture et les annexes", () => {
   const f = readFileSync(`public/${PDF_COURS}`).toString("latin1");
   expect((f.match(/\/Type\s*\/Page\b/g) ?? []).length).toBeGreaterThan(150);
-  expect(numero("examen")).toBe(72);
+  expect(numero("examen")).toBe(75);
 });
 
 describe("cours : examen", () => {
