@@ -182,6 +182,8 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Com
   anglais. Une page par chapitre (`/apprendre/cours/<id>/`) et un PDF complet (`web/public/documents/cours-assurance-tunisie.pdf`).
   **Questions-réponses** (`/apprendre/cours/questions/`, `web/content/cours/questions/`) : plus de 500 questions en 13 thèmes, chacune
   avec une réponse courte et la section qui l'explique ; elles répondent aussi dans la recherche du livre et forment une annexe du PDF.
+  **Lettres et fiches** (`/apprendre/cours/modeles/`, `web/content/cours/modeles/`) : 40 lettres à remplir (aperçu, copie, impression ; rien n'est
+  envoyé ni enregistré) et 26 fiches de contrôle à cocher (coches gardées sur l'appareil), trouvées aussi par la recherche du livre et reprises en annexe du PDF.
   Contenu : `web/content/cours/` ; calculs : `web/lib/cours/` ; affichage : `web/components/cours/`. Le cours est une
   **édition** : ses phrases commentent les chiffres figés de `content/cours/donnees.json` et ne suivent pas la collecte
   quotidienne. Après une modification, refaire le PDF depuis `web/` : `node scripts/cours/construire.mjs <dossier temporaire>`,

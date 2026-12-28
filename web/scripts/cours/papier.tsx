@@ -4,7 +4,9 @@ import { ChapitreCours } from "@/components/cours/chapitre";
 import { Scene } from "@/components/cours/scenes/scene";
 import { lireChapitre } from "@/content/cours/edition";
 import { NB_CHAPITRES, numero, PLAN } from "@/content/cours/plan";
+import { FICHES, LETTRES, THEMES_FICHES, THEMES_LETTRES, type Lieu } from "@/content/cours/modeles";
 import { NB_QUESTIONS, THEMES } from "@/content/cours/questions";
+import { morceler } from "@/lib/cours/modeles";
 import { TERMES } from "@/lib/cours/termes";
 import type { Chapitre } from "@/lib/cours/types";
 import { typo } from "@/lib/cours/typo";
@@ -27,7 +29,7 @@ const Table = ({ ids }: { ids: string[] }) => (
         <ol>{p.chapitres.filter((c) => ids.includes(c.id)).map((c) => <li key={c.id}><Scene id={c.id} /><a href={`#ch-${numero(c.id)}`}><span>{numero(c.id)}</span><b>{typo(c.titre)}</b><i data-page={numero(c.id)} /></a><p>{typo(c.x)}</p></li>)}</ol>
       </div>
     ))}
-    <div><h3>Annexes</h3><ol><li><a href="#questions"><span /><b>Questions-réponses</b><i data-page="questions" /></a><p>{typo(`${NB_QUESTIONS} questions, avec une réponse courte et la section qui l'explique.`)}</p></li><li><a href="#formulaire"><span /><b>Formulaire</b><i data-page="formulaire" /></a><p>{typo("Toutes les formules du livre.")}</p></li><li><a href="#lexique"><span /><b>Lexique</b><i data-page="lexique" /></a><p>{typo("Les termes techniques en français, en arabe et en anglais.")}</p></li></ol></div>
+    <div><h3>Annexes</h3><ol><li><a href="#questions"><span /><b>Questions-réponses</b><i data-page="questions" /></a><p>{typo(`${NB_QUESTIONS} questions, avec une réponse courte et la section qui l'explique.`)}</p></li><li><a href="#modeles"><span /><b>Lettres et fiches</b><i data-page="modeles" /></a><p>{typo(`${LETTRES.length} lettres à remplir et ${FICHES.length} fiches de contrôle à cocher.`)}</p></li><li><a href="#formulaire"><span /><b>Formulaire</b><i data-page="formulaire" /></a><p>{typo("Toutes les formules du livre.")}</p></li><li><a href="#lexique"><span /><b>Lexique</b><i data-page="lexique" /></a><p>{typo("Les termes techniques en français, en arabe et en anglais.")}</p></li></ol></div>
   </section>
 );
 
@@ -39,6 +41,9 @@ const AUTRES: [string, string, string][] = [
   ["marche", "Taux annuel moyen", "(valeur finale ÷ valeur initiale) puissance 1/années, moins 1"], ["marche", "Taux de pénétration", "primes ÷ PIB"],
   ["marche", "Contribution", "hausse de la branche ÷ hausse du total"], ["maghreb", "Croissance réelle", "(1 + hausse des primes) ÷ (1 + inflation) − 1"],
 ];
+/** Lettre sur papier : chaque champ est un blanc à remplir, avec son étiquette. */
+const Blancs = ({ x }: { x: string }) => <>{morceler(typo(x)).map((m, i) => (typeof m === "string" ? m : <span key={i} className="c-blanc">{m.nom}</span>))}</>;
+
 /** Annexes tirées des chapitres : toutes les formules, puis tous les termes traduits, avec le chapitre où chacun apparaît. */
 const Annexes = ({ chs }: { chs: Chapitre[] }) => {
   const ou = new Map<string, number>();
@@ -48,6 +53,7 @@ const Annexes = ({ chs }: { chs: Chapitre[] }) => {
     ...ch.sections.flatMap((s) => s.blocs).flatMap((b) => (b.t === "formule" ? [[ch.numero, ch.id === "solvabilite" ? `Marge, ${b.membre.toLowerCase()}` : b.membre, b.facteurs.join(` ${b.signe} `)] as const] : [])),
     ...AUTRES.filter(([id]) => id === ch.id).map(([, nom, x]) => [ch.numero, nom, x] as const),
   ]);
+  const renvois = (xs: Lieu[]) => xs.map(({ c, s }) => { const n = chs.find((ch) => ch.id === c)!.sections.find((y) => y.id === s)!.n; return <a key={n} href={`#s-${n.replace(".", "-")}`}>{n}</a>; });
   return (
     <>
       <section className="cours c-annexe" id="questions">
@@ -57,6 +63,29 @@ const Annexes = ({ chs }: { chs: Chapitre[] }) => {
           <div key={t.id} className="c-theme">
             <h3>{typo(t.titre)}</h3>
             <ul>{t.questions.map((x) => { const s = chs.find((ch) => ch.id === x.c)!.sections.find((y) => y.id === x.s)!; return <li key={x.q}><b>{typo(x.q)}</b> {typo(x.r)}{"\u00a0"}<a href={`#s-${s.n.replace(".", "-")}`}>{s.n}</a></li>; })}</ul>
+          </div>
+        ))}
+      </section>
+      <section className="cours c-annexe" id="modeles">
+        <h2>Lettres et fiches</h2>
+        <p>{typo("Remplacez chaque mot souligné. Commencez par votre nom, votre adresse, celle du destinataire, la ville et la date. Terminez par une formule de politesse et votre signature. Ces modèles sont généraux : votre contrat et la loi passent avant eux. Le site les remplit et les imprime pour vous, dans la page du livre.")}</p>
+        {THEMES_LETTRES.map((g) => (
+          <div key={g.id}>
+            <h3>{typo(g.titre)}</h3>
+            {g.modeles.map((l) => (
+              <div key={l.id} className="c-lettre">
+                <h4>{typo(l.titre)} {renvois(l.ou)}</h4>
+                <p>{typo(l.quand)}</p>
+                <p><b>{typo("Envoi :")}</b> {typo(l.envoi)} <b>{typo("À :")}</b> {typo(l.a)}.{l.loi && ` ${typo(l.loi)}.`}</p>
+                <div><p><b>{typo("Objet :")} <Blancs x={l.objet} /></b></p>{l.corps.map((x) => <p key={x}><Blancs x={x} /></p>)}{l.pieces.length > 0 && <p><b>{typo("Pièces jointes :")}</b> {typo(l.pieces.join(" ; "))}.</p>}</div>
+              </div>
+            ))}
+          </div>
+        ))}
+        {THEMES_FICHES.map((g) => (
+          <div key={g.id}>
+            <h3>{typo(`Fiches de contrôle : ${g.titre.toLowerCase()}`)}</h3>
+            <div className="c-fiches">{g.modeles.map((f) => <div key={f.id} className="c-fiche"><h4>{typo(f.titre)} {renvois(f.ou)}</h4><p>{typo(f.quand)}</p><ul>{f.points.map((x) => <li key={x}>{typo(x)}</li>)}</ul></div>)}</div>
           </div>
         ))}
       </section>

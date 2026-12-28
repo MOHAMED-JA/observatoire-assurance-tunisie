@@ -1,7 +1,7 @@
 import "@fontsource-variable/bricolage-grotesque/wght.css";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ArrowRight, Download, MessageCircleQuestion } from "lucide-react";
+import { ArrowRight, Download, ListChecks, MessageCircleQuestion } from "lucide-react";
 import Link from "next/link";
 import { EDITION, PDF_COURS } from "@/content/cours/edition";
 import { IDS } from "@/content/cours/plan";
@@ -46,6 +46,9 @@ export function OngletCours({ locale }: { locale: Locale }) {
         </Link>
         <Link href={adresseChapitre(locale, "questions")} data-testid="cours-questions-lien" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-[15px] font-semibold hover:bg-surface-2">
           <MessageCircleQuestion size={18} aria-hidden className="shrink-0" />{t.questionsLien.replace("{n}", numberFormat(locale, {}).format(NB_QUESTIONS))}
+        </Link>
+        <Link href={adresseChapitre(locale, "modeles")} data-testid="cours-modeles-lien" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-[15px] font-semibold hover:bg-surface-2">
+          <ListChecks size={18} aria-hidden className="shrink-0" />{t.modeles}
         </Link>
         <LienPdf locale={locale} />
       </div>

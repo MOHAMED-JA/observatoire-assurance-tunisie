@@ -7,6 +7,7 @@ export interface SectionIndexee {
   /** termes traduits « français · anglais · arabe » */ m: string[];
   /** page du PDF */ p?: number;
   /** questions-réponses qui renvoient à cette section */ q?: [string, string][];
+  /** lettres et fiches liées à cette section : identifiant, titre, quand s'en servir */ l?: [string, string, string][];
 }
 export interface Trouvaille { e: SectionIndexee; extrait: string; score: number }
 
@@ -100,6 +101,10 @@ export interface ReponsePreparee { e: Reponse; q: string; r: string }
 export const preparerReponses = (xs: Reponse[]): ReponsePreparee[] => xs.map((e) => ({ e, q: plier(e.q), r: plier(e.r) }));
 export const reponsesDe = (index: SectionIndexee[]): Reponse[] =>
   index.flatMap((e) => (e.q ?? []).map(([q, r]) => ({ q, r, n: e.n, ch: e.ch, sn: e.sn, t: e.t, lien: `${e.c}/#${e.s}` })));
+
+/** Lettres et fiches, chacune une seule fois. */
+export const modelesDe = (index: SectionIndexee[]): Reponse[] =>
+  index.flatMap((e) => (e.l ?? []).map(([id, q, r]) => ({ q, r, n: e.n, ch: e.ch, sn: e.sn, t: e.t, lien: `modeles/#${id}` })));
 
 /** Mots de liaison d'une question tapée en entier. */
 const LIAISONS = new Set("je tu il elle on nous vous ils elles me te mon ma mes ton ta tes votre vos notre nos leur leurs si suis es ont ai as sont etre avoir faire fait peut puis dois doit faut quand combien pourquoi ou apres avant sans avec etait".split(" "));

@@ -3438,6 +3438,62 @@ test("cours : questions-réponses, une question entière donne sa réponse et m�
   expect(errors).toEqual([]);
 });
 
+test("cours : lettres à remplir et fiches à cocher", async ({ page, context }) => {
+  const errors = collectErrors(page);
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("fr/apprendre/");
+  await page.getByTestId("cours-modeles-lien").click();
+  await expect(page).toHaveURL(/\/cours\/modeles\/$/);
+  await page.locator("#resilier summary").click();
+  const lettre = page.locator("#resilier"), apercu = page.getByTestId("apercu-resilier");
+  await expect(apercu).toContainText("[Numéro du contrat]");
+  await lettre.getByLabel("Numéro du contrat").fill("A-77");
+  await lettre.getByLabel("Destinataire : nom et adresse").fill("Compagnie A");
+  await expect(apercu).toContainText("contrat n° A-77");
+  await expect(apercu).not.toContainText("[Numéro du contrat]");
+  await lettre.getByRole("button", { name: "Copier la lettre" }).click();
+  await expect(lettre.getByRole("button", { name: "Lettre copiée" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("contrat n° A-77");
+  await axe(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  // l'impression ne montre que la lettre
+  await page.evaluate(() => { window.print = () => undefined; });
+  await lettre.getByRole("button", { name: "Imprimer" }).click();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".feuille-modele")).toContainText("A-77");
+  await expect(page.getByRole("heading", { level: 1 })).toBeHidden();
+  await page.emulateMedia({ media: "screen" });
+  await page.evaluate(() => { window.dispatchEvent(new Event("afterprint")); });
+  await expect(page.locator(".feuille-modele")).toHaveCount(0);
+  // un champ partagé suit d'une lettre à l'autre, sauf le destinataire
+  const champ = page.getByRole("textbox", { name: "Chercher un modèle" });
+  await champ.fill("voisin");
+  await page.locator("#prevenir-voisin summary").click();
+  await expect(page.locator("#prevenir-voisin").getByLabel("Numéro du contrat")).toHaveValue("A-77");
+  await expect(page.locator("#prevenir-voisin").getByLabel("Destinataire : nom et adresse")).toHaveValue("");
+  await champ.fill("zzzzqq");
+  await expect(page.getByTestId("modeles-total")).toContainText("Aucun modèle");
+  // les coches restent après un rechargement ; l'adresse ouvre la fiche
+  await page.goto("fr/apprendre/cours/modeles/#caisse");
+  await page.locator("#caisse").getByRole("checkbox").first().check();
+  await expect(page.locator("#caisse summary")).toContainText("1 sur 8");
+  await page.reload();
+  await expect(page.locator("#caisse").getByRole("checkbox").first()).toBeChecked();
+  await axe(page);
+  await page.locator("#caisse").getByRole("button", { name: "Tout décocher" }).click();
+  await expect(page.locator("#caisse summary")).toContainText("0 sur 8");
+  // la recherche du livre propose aussi les modèles
+  await page.goto("fr/apprendre/");
+  await page.getByTestId("cours-recherche").getByRole("textbox").fill("résilier mon contrat");
+  await page.getByTestId("cours-modeles-trouves").getByRole("link", { name: "Résilier mon contrat à l’échéance" }).click();
+  await expect(page.getByTestId("apercu-resilier")).toBeVisible();
+  await page.goto("ar/apprendre/cours/modeles/#caisse");
+  await expect(page.locator("#caisse").getByRole("checkbox")).toHaveCount(8);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/fr\/apprendre\/cours\/modeles\/$/);
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
 test("cours : examen corrigé question par question, score gardé, sections à relire", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("fr/apprendre/cours/examen/");

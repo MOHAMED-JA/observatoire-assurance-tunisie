@@ -1546,7 +1546,9 @@ Aucune nouvelle source : ces pages relisent les données déjà documentées plu
 ## Usage dérivé — « Le Grand Livre de l'Assurance » (`/apprendre/cours/`) ✅ (27/12/2026)
 Aucune nouvelle source de données : les 79 chapitres relisent les sources déjà documentées plus haut et citent les leurs
 en fin de chapitre, avec la page. Les questions-réponses résument ces chapitres, sans source nouvelle : un test vérifie que chaque
-nombre d'une réponse figure dans le chapitre cité. Sources propres au livre, citées sans être reprises en données :
+nombre d'une réponse figure dans le chapitre cité. Les 40 lettres et les 26 fiches de contrôle suivent la même règle ; ce sont des
+rédactions de l'Observatoire, pas des modèles officiels. Seul l'article 11 du code des assurances y est recopié en entier, depuis
+`web/public/textes/code-assurances.fr.json` (comparé par test). Sources propres au livre, citées sans être reprises en données :
 - **Fraude** : estimation du directeur exécutif de la FTUSA (10 % des indemnités, plus de 80 MD en 2023), Managers, 8 juillet 2024.
 - **Climat** : rapport de synthèse CGA, ministère des Finances et Banque mondiale sur les expositions financières de la
   Tunisie aux catastrophes naturelles ; décrets gouvernementaux nos 2018-821 et 2018-822 du 9 octobre 2018 (FAOLEX, texte

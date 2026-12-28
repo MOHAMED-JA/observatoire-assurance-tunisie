@@ -213,6 +213,15 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overf
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media print { header, .no-print { display: none !important; } }
+/* Lettre ou fiche du Grand Livre : imprimée seule, sur fond blanc. */
+.feuille-modele { display: none; }
+@media print {
+  body:has(> .feuille-modele) { padding: 0 !important; background: #ffffff !important; min-height: 0 !important; }
+  body:has(> .feuille-modele) > :not(.feuille-modele) { display: none !important; }
+  .feuille-modele { display: block; color-scheme: light; --ink: #0b1630; --ink-2: #4a5878; color: var(--ink); font-size: 11.5pt; line-height: 1.55; }
+  .feuille-modele h1 { font-size: 18pt; font-weight: 700; margin-bottom: 3mm; } .feuille-modele > ul { margin: 5mm 0 10mm; }
+  .feuille-modele > ul > li { display: flex; gap: 4mm; padding: 2mm 0; break-inside: avoid; } .feuille-modele .case { flex: none; width: 5mm; height: 5mm; border: 1pt solid currentColor; text-align: center; line-height: 4.6mm; }
+}
 
 /* Fiche d'une page par société : feuille A4 blanche (aussi en thème sombre), imprimée sur une seule page. */
 @page fiche { size: A4; margin: 10mm; }
