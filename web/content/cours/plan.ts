@@ -55,6 +55,17 @@ export const PLAN: PartiePlan[] = [
     ],
   },
   {
+    titre: "Les sinistres", x: "Voir, mesurer, réclamer, juger, et tenir bon le jour où tout arrive en même temps.",
+    chapitres: [
+      { id: "expert", titre: "Le métier d'expert", x: "La visite, la cause, le chiffrage et le rapport.", calculs: "stock disparu, remise en état" },
+      { id: "corporel", titre: "Le dommage corporel", x: "De l'hôpital à la signature, avec les deux barèmes officiels.", calculs: "valeur du point, dossier complet" },
+      { id: "recours", titre: "Le recours entre compagnies", x: "Récupérer ce que l'on a payé pour un autre.", calculs: "partage, recours croisés, retard" },
+      { id: "proces", titre: "Médiation, arbitrage, procès", x: "Quatre portes pour finir une dispute.", calculs: "signer ou plaider" },
+      { id: "jurisprudence", titre: "Décisions de justice expliquées", x: "Quinze décisions, quinze leçons pour lundi matin.", calculs: "revenu non déclaré" },
+      { id: "sinistregeant", titre: "Gérer un sinistre géant", x: "Soixante-douze heures, trois piles et une avance.", calculs: "équipe, avance, événement" },
+    ],
+  },
+  {
     titre: "La compagnie", x: "Ce qui se passe derrière le contrat.",
     chapitres: [
       { id: "distribution", titre: "La distribution", x: "Agents, courtiers, banques, vente en ligne.", calculs: "commissions" },

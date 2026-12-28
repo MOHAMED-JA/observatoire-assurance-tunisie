@@ -241,6 +241,17 @@ export const TERMES = {
   caution: { fr: "caution", ar: "الكفيل", en: "guarantor" },
   "premiere-demande": { fr: "garantie à première demande", ar: "ضمان عند أول طلب", en: "on-demand guarantee", usage: true },
   mainlevee: { fr: "mainlevée", ar: "رفع الضمان", en: "release of guarantee", usage: true },
+  itt: { fr: "arrêt total de travail", ar: "العجز المؤقت عن العمل", en: "temporary total disability", usage: true },
+  consolidation: { fr: "consolidation", ar: "استقرار الحالة الصحية", en: "medical stabilisation", usage: true },
+  "quittance-indemnite": { fr: "quittance d'indemnité", ar: "وصل قبض التعويض", en: "claim receipt and release", usage: true },
+  "hors-ida": { fr: "convention hors IDA", ar: "اتفاقية خارج التعويض المباشر", en: "non-direct-settlement agreement", usage: true },
+  transaction: { fr: "transaction", ar: "الصلح", en: "settlement" },
+  mediation: { fr: "médiation", ar: "الوساطة", en: "mediation", usage: true },
+  arbitrage: { fr: "arbitrage", ar: "التحكيم", en: "arbitration" },
+  refere: { fr: "référé", ar: "القضاء الاستعجالي", en: "urgent proceedings" },
+  jurisprudence: { fr: "jurisprudence", ar: "فقه القضاء", en: "case law", usage: true },
+  "cumul-evenement": { fr: "cumul de risques", ar: "تراكم الأخطار", en: "accumulation of risk", usage: true },
+  "sinistre-comptant": { fr: "sinistre au comptant", ar: "تسديد الحادث نقدا", en: "cash loss", usage: true },
 } as const satisfies Record<string, TermeCours>;
 
 export type IdTerme = keyof typeof TERMES;

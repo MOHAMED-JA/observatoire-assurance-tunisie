@@ -18,6 +18,7 @@ import { indemniser } from "@/lib/cours/sinistre";
 import { auMoinsUneFois, calamite, detecter, entonnoir, EXPERTISE, expertise, ifrs17, parametrique, parc } from "@/lib/cours/suite";
 import { bornhuetter, credible, emprunteur, gordon, lancer, noter, placer, plafonds, portefeuille, PRODUIT, resister } from "@/lib/cours/metier";
 import { capitaliser, tauxUtile } from "@/lib/cours/entreprise";
+import { corporelIpp, DEGRES, partagerRecours, partMetier, SMIG40, stockComptable, valeurAujourdhui, valeurPoint } from "@/lib/cours/sinistres";
 import { dt, nb, pct } from "@/lib/cours/typo";
 import type { Barres } from "@/lib/cours/types";
 import type { LigneCompte } from "./outils";
@@ -1108,6 +1109,112 @@ export const CALCULS: Record<string, FicheCalcul> = {
       ],
       phrase: trou > 0 ? "La réserve ne suffit pas : **assurez**, même si la prime dépasse le coût moyen." : prime > moyen ? "La réserve suffit et la prime dépasse le coût moyen : ce risque peut se **garder**." : "La réserve suffit, mais la prime est inférieure au coût moyen : l'offre mérite d'être étudiée.",
       barres: { alt: "Coût du pire jour, réserve et prime.", unite: "DT", items: [{ nom: "Pire jour", v: cout, c: "cout" }, { nom: "Réserve", v: reserve, c: "cie" }, { nom: "Prime", v: prime, c: "prix" }] },
+    };
+  }),
+  stock: fiche({ debut: 80_000, achats: 140_000, ventes: 210_000, marge: 0.3, sauve: 21_000 }, [
+    { id: "debut", nom: "Dernier inventaire", min: 0, max: 300_000, pas: 5_000, lire: argent },
+    { id: "achats", nom: "Achats depuis", min: 0, max: 400_000, pas: 5_000, lire: argent },
+    { id: "ventes", nom: "Ventes depuis", min: 0, max: 600_000, pas: 5_000, lire: argent },
+    { id: "marge", nom: "Marge sur le prix de vente", min: 0.05, max: 0.7, pas: 0.01, lire: (v) => pct(v, 0) },
+    { id: "sauve", nom: "Marchandise sauvée", min: 0, max: 200_000, pas: 1_000, lire: argent },
+  ], ({ debut, achats, ventes, marge, sauve }) => {
+    const x = stockComptable(debut, achats, ventes, marge), perte = Math.max(0, x - sauve);
+    return {
+      lignes: [
+        { nom: "Coût de ce qui a été vendu", calcul: `${nb(ventes)} × ${pct(1 - marge, 0)}`, montant: argent(ventes * (1 - marge)) },
+        { nom: "Stock avant le sinistre", calcul: "inventaire + achats − coût des ventes", montant: argent(x) },
+        { nom: "Perte", calcul: "stock − marchandise sauvée", montant: argent(perte), fort: true },
+      ],
+      phrase: x < 0 ? "Le stock calculé est **négatif** : les livres sont faux, ou la marge n'est pas la bonne. L'expert doit chercher." : x < sauve ? "On a retrouvé **plus** de marchandise que les livres n'en annoncent. Un achat n'a peut-être pas été noté." : `Un point de marge en moins change la perte de **${argent(ventes * 0.01)}**.`,
+    };
+  }),
+  corporel: fiche({ age: 34, taux: 18, revenu: 14_400, degre: 3 }, [
+    { id: "age", nom: "Âge de la victime", min: 18, max: 85, pas: 1, lire: (v) => `${nb(v)} ans` },
+    { id: "taux", nom: "Incapacité permanente", min: 1, max: 100, pas: 1, lire: (v) => `${nb(v)} %` },
+    { id: "revenu", nom: "Revenu annuel déclaré", min: SMIG40, max: 60_000, pas: 100, lire: argent },
+    { id: "degre", nom: "Effet sur le métier", min: 1, max: 6, pas: 1, lire: (v) => `${nb(v)} : ${DEGRES[v - 1] ?? ""}` },
+  ], ({ age, taux, revenu, degre }) => {
+    const v = valeurPoint(age, taux), corps = corporelIpp(age, taux), part = partMetier(age, degre - 1), metier = (revenu * part) / 100, suivant = taux < 100 ? corporelIpp(age, taux + 1) - corps : 0;
+    return {
+      lignes: [
+        { nom: "Un point", calcul: `${nb(v)} % de ${argent(SMIG40)}`, montant: dt((SMIG40 * v) / 100, 2) },
+        { nom: "Préjudice corporel", calcul: `${nb(taux)} × ${nb((SMIG40 * v) / 100, 2)}`, montant: argent(corps) },
+        { nom: "Préjudice professionnel", calcul: `${nb(revenu)} × ${nb(part)} %`, montant: argent(metier) },
+        { nom: "Total des deux", calcul: "corps + métier", montant: argent(corps + metier), fort: true },
+        ...(taux >= 80 ? [{ nom: "Aide d'une personne, si besoin", calcul: "20 % du préjudice corporel", montant: argent(corps * 0.2) }] : []),
+      ],
+      phrase: taux >= 100 ? "C'est le taux le plus élevé du barème." : `Un point d'incapacité de plus ajouterait **${argent(suivant)}**. Les autres postes (soins, arrêt, moral) s'ajoutent.`,
+      barres: { alt: "Préjudice corporel et préjudice professionnel.", unite: "DT", items: [{ nom: "Le corps", v: Math.round(corps), c: "prix" }, { nom: "Le métier", v: Math.round(metier), c: "cout" }] },
+    };
+  }),
+  recours: fiche({ dommage: 8_000, franchise: 500, part: 0.75, mois: 2 }, [
+    { id: "dommage", nom: "Dommage", min: 1_000, max: 100_000, pas: 500, lire: argent },
+    { id: "franchise", nom: "Franchise de l'assuré", min: 0, max: 1_000, pas: 50, lire: argent },
+    { id: "part", nom: "Responsabilité de l'autre", min: 0, max: 1, pas: 0.25, lire: (v) => pct(v, 0) },
+    { id: "mois", nom: "Mois de retard", min: 0, max: 24, pas: 1, lire: (v) => nb(v) },
+  ], ({ dommage, franchise, part, mois }) => {
+    const x = partagerRecours(dommage, franchise, part, mois);
+    return {
+      lignes: [
+        { nom: "Payé par la compagnie", calcul: `${nb(dommage)} − ${nb(franchise)}`, montant: argent(x.paye) },
+        { nom: "Récupéré chez l'autre", calcul: `${nb(dommage)} × ${pct(part, 0)}`, montant: argent(x.rendu) },
+        { nom: "Pour la compagnie", calcul: "au prorata de ce qu'elle a payé", montant: argent(x.compagnie), fort: true },
+        { nom: "Pour l'assuré", calcul: "au prorata de sa franchise", montant: argent(x.assure) },
+        { nom: "Intérêt de retard", calcul: `${nb(x.rendu)} × 1 % × ${nb(mois)}`, montant: argent(x.interet) },
+      ],
+      phrase: part === 0 ? "L'autre n'est pas responsable : il n'y a **aucun** recours." : `Le dossier coûte finalement **${argent(x.reste)}** à la compagnie, au lieu de ${argent(x.paye)}.`,
+    };
+  }),
+  porte: fiche({ demande: 90_000, offre: 60_000, chance: 0.8, ans: 4, frais: 9_000 }, [
+    { id: "demande", nom: "Somme demandée", min: 5_000, max: 300_000, pas: 5_000, lire: argent },
+    { id: "offre", nom: "Offre sur la table", min: 0, max: 300_000, pas: 1_000, lire: argent },
+    { id: "chance", nom: "Chance de gagner", min: 0.05, max: 1, pas: 0.05, lire: (v) => pct(v, 0) },
+    { id: "ans", nom: "Durée du procès", min: 0, max: 10, pas: 1, lire: (v) => `${nb(v)} ${v > 1 ? "ans" : "an"}` },
+    { id: "frais", nom: "Frais", min: 0, max: 40_000, pas: 500, lire: argent },
+  ], ({ demande, offre, chance, ans, frais }) => {
+    const gain = demande * chance, jour = valeurAujourdhui(gain, ans, 0.08), proces = jour - frais;
+    return {
+      lignes: [
+        { nom: "Gain espéré", calcul: `${nb(demande)} × ${pct(chance, 0)}`, montant: argent(gain) },
+        { nom: "Ramené à aujourd'hui", calcul: "à 8 % par an", montant: argent(jour) },
+        { nom: "Valeur du procès", calcul: `moins ${nb(frais)} de frais`, montant: argent(proces), fort: true },
+        { nom: "Offre", calcul: "payée tout de suite", montant: argent(offre) },
+      ],
+      phrase: Math.round(proces) > offre ? `Plaider vaut **${argent(proces - offre)}** de plus que l'offre. Mais on peut aussi tout perdre.` : `Signer vaut **${argent(offre - proces)}** de plus que plaider.`,
+      barres: { alt: "Offre comparée à la valeur du procès.", unite: "DT", items: [{ nom: "Offre", v: offre, c: "prix" }, { nom: "Procès", v: Math.round(proces), c: "cout" }] },
+    };
+  }),
+  preuve: fiche({ reel: 2_000, declare: 0, mois: 6 }, [
+    { id: "reel", nom: "Revenu réel par mois", min: 500, max: 6_000, pas: 50, lire: argent },
+    { id: "declare", nom: "Part déclarée", min: 0, max: 1, pas: 0.05, lire: (v) => pct(v, 0) },
+    { id: "mois", nom: "Mois d'arrêt", min: 1, max: 24, pas: 1, lire: (v) => nb(v) },
+  ], ({ reel, declare, mois }) => {
+    const an = declare > 0 ? reel * 12 * declare : SMIG40, recu = (an / 12) * mois * 0.75, plein = reel * mois * 0.75, ecart = Math.max(0, plein - recu);
+    return {
+      lignes: [
+        { nom: "Revenu retenu pour l'année", calcul: declare > 0 ? "la somme déclarée" : "rien de déclaré : le SMIG", montant: argent(an) },
+        { nom: "Indemnité d'arrêt", calcul: `${nb(mois)} mois × ¾`, montant: argent(recu), fort: true },
+        { nom: "Avec tout déclaré", calcul: `${nb(reel)} × ${nb(mois)} × ¾`, montant: argent(plein) },
+      ],
+      phrase: Math.round(ecart) > 0 ? `Le revenu caché coûte **${argent(ecart)}** à la victime, au pire moment de sa vie.` : "La victime est indemnisée sur son revenu réel, ou un peu mieux.",
+      barres: { alt: "Indemnité reçue et indemnité possible.", unite: "DT", items: [{ nom: "Reçue", v: Math.round(recu), c: "cout" }, { nom: "Avec tout déclaré", v: Math.round(plein), c: "prix" }] },
+    };
+  }),
+  crise: fiche({ dossiers: 336, heures: 5, equipe: 6, renfort: 6 }, [
+    { id: "dossiers", nom: "Dossiers reçus", min: 20, max: 3_000, pas: 10, lire: (v) => nb(v) },
+    { id: "heures", nom: "Heures par dossier", min: 1, max: 20, pas: 1, lire: (v) => nb(v) },
+    { id: "equipe", nom: "Équipe habituelle", min: 1, max: 40, pas: 1, lire: (v) => nb(v) },
+    { id: "renfort", nom: "Renfort", min: 0, max: 60, pas: 1, lire: (v) => nb(v) },
+  ], ({ dossiers, heures, equipe, renfort }) => {
+    const total = dossiers * heures, seul = total / (equipe * 7), aide = total / ((equipe + renfort) * 7);
+    return {
+      lignes: [
+        { nom: "Travail total", calcul: `${nb(dossiers)} × ${nb(heures)}`, montant: `${nb(total)} heures` },
+        { nom: "Sans renfort", calcul: `${nb(total)} ÷ (${nb(equipe)} × 7)`, montant: `${nb(Math.ceil(seul))} jours` },
+        { nom: "Avec le renfort", calcul: `${nb(total)} ÷ (${nb(equipe + renfort)} × 7)`, montant: `${nb(Math.ceil(aide))} jours`, fort: true },
+      ],
+      phrase: renfort ? `Le renfort fait gagner **${nb(Math.ceil(seul) - Math.ceil(aide))} jours ouvrés** au dernier client de la file.` : `Le dernier client attendra **${nb(Math.ceil(seul))} jours ouvrés**. Ajoutez un renfort.`,
+      barres: { alt: "Jours ouvrés nécessaires avec et sans renfort.", unite: "", items: [{ nom: "Sans renfort", v: Math.ceil(seul), c: "cout" }, { nom: "Avec renfort", v: Math.ceil(aide), c: "prix" }] },
     };
   }),
   //SUITE

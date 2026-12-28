@@ -47,6 +47,12 @@ import { avions } from "./avions";
 import { caution } from "./caution";
 import { pme } from "./pme";
 import { activites } from "./activites";
+import { expert } from "./expert";
+import { corporel } from "./corporel";
+import { recours } from "./recours";
+import { proces } from "./proces";
+import { jurisprudence } from "./jurisprudence";
+import { sinistregeant } from "./sinistregeant";
 import { produit } from "./produit";
 import { grandrisque } from "./grandrisque";
 import { actuariat } from "./actuariat";
@@ -84,6 +90,12 @@ export const CHAPITRES: Record<string, (m: Marche) => Chapitre> = {
   caution,
   pme,
   activites,
+  expert,
+  corporel,
+  recours,
+  proces,
+  jurisprudence,
+  sinistregeant,
   distribution,
   produit,
   reassurance,

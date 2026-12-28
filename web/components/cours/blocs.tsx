@@ -54,7 +54,7 @@ function Corps({ b, papier }: { b: Bloc; papier: boolean }) {
     );
     case "loi": return (
       <section className="c-loi">
-        <Etiquette>Ce que dit la loi</Etiquette>
+        <Etiquette>{b.ref.startsWith("Cour de cassation") ? "Ce que dit le juge" : "Ce que dit la loi"}</Etiquette>
         <h4>{riche(b.titre)}</h4>
         {b.x && <p>{riche(b.x)}</p>}
         {b.items && <ul className="c-liste">{b.items.map((x, i) => <li key={i}>{riche(x)}</li>)}</ul>}
