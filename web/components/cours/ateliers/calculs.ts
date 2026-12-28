@@ -20,6 +20,7 @@ import { bornhuetter, credible, emprunteur, gordon, lancer, noter, placer, plafo
 import { capitaliser, tauxUtile } from "@/lib/cours/entreprise";
 import { corporelIpp, DEGRES, partagerRecours, partMetier, SMIG40, stockComptable, valeurAujourdhui, valeurPoint } from "@/lib/cours/sinistres";
 import { dt, nb, pct } from "@/lib/cours/typo";
+import { attendre, demarrer, mesurerCampagne, noterOffre, remiser } from "@/lib/cours/vendre";
 import type { Barres } from "@/lib/cours/types";
 import type { LigneCompte } from "./outils";
 
@@ -1215,6 +1216,111 @@ export const CALCULS: Record<string, FicheCalcul> = {
       ],
       phrase: renfort ? `Le renfort fait gagner **${nb(Math.ceil(seul) - Math.ceil(aide))} jours ouvrés** au dernier client de la file.` : `Le dernier client attendra **${nb(Math.ceil(seul))} jours ouvrés**. Ajoutez un renfort.`,
       barres: { alt: "Jours ouvrés nécessaires avec et sans renfort.", unite: "", items: [{ nom: "Sans renfort", v: Math.ceil(seul), c: "cout" }, { nom: "Avec renfort", v: Math.ceil(aide), c: "prix" }] },
+    };
+  }),
+  remise: fiche({ prime: 10_000, sinistres: 6_000, frais: 1_800, commission: 0.15, remise: 0.1 }, [
+    { id: "prime", nom: "Prix demandé", min: 1_000, max: 50_000, pas: 500, lire: argent },
+    { id: "sinistres", nom: "Sinistres attendus", min: 0, max: 40_000, pas: 100, lire: argent },
+    { id: "frais", nom: "Frais de gestion", min: 0, max: 8_000, pas: 100, lire: argent },
+    { id: "commission", nom: "Commission", min: 0, max: 0.3, pas: 0.01, lire: (v) => pct(v, 0) },
+    { id: "remise", nom: "Remise accordée", min: 0, max: 0.4, pas: 0.01, lire: (v) => pct(v, 0) },
+  ], ({ prime, sinistres, frais, commission, remise }) => {
+    const x = remiser(prime, sinistres, frais, commission, remise), limite = 1 - (sinistres + frais) / (prime * (1 - commission));
+    return {
+      lignes: [
+        { nom: "Marge sans remise", calcul: "prix − commission − sinistres − frais", montant: argent(x.avant) },
+        { nom: "Prix après remise", calcul: `${nb(prime)} × ${pct(1 - remise, 0)}`, montant: argent(x.nouvelle) },
+        { nom: "Marge après remise", calcul: "même calcul", montant: argent(x.apres), fort: true },
+      ],
+      phrase: limite <= 0 ? "Même **sans remise**, ce contrat perd de l'argent. Le prix de départ est trop bas." : `La marge disparaît à partir de **${pct(limite, 1)}** de remise.`,
+    };
+  }),
+  demarrage: fiche({ apport: 60_000, installation: 25_000, charges: 4_000, net: 360 }, [
+    { id: "apport", nom: "Argent de départ", min: 0, max: 200_000, pas: 1_000, lire: argent },
+    { id: "installation", nom: "Installation", min: 0, max: 100_000, pas: 1_000, lire: argent },
+    { id: "charges", nom: "Charges par mois", min: 1_000, max: 15_000, pas: 100, lire: argent },
+    { id: "net", nom: "Commissions en plus chaque mois", min: 50, max: 2_000, pas: 10, lire: argent },
+  ], ({ apport, installation, charges, net }) => {
+    const x = demarrer(apport, installation, charges, net, 400), vide = x.caisse.findIndex((v) => v < 0);
+    return {
+      lignes: [
+        { nom: "Après l'installation", calcul: `${nb(apport)} − ${nb(installation)}`, montant: argent(apport - installation) },
+        { nom: "Premier mois sans perte", calcul: `${nb(charges)} ÷ ${nb(net)}`, montant: `mois ${nb(x.equilibre)}` },
+        { nom: "Point le plus bas de la caisse", calcul: `au mois ${nb(x.moisCreux)}`, montant: argent(x.creux) },
+        { nom: "Argent de départ nécessaire", calcul: "sans aucune marge de sécurité", montant: argent(x.besoin), fort: true },
+      ],
+      phrase: vide === 0 ? "L'argent de départ ne paie même pas **l'installation**." : vide > 0 ? `La caisse est vide au mois **${nb(vide)}**. Il manque ${argent(-x.creux)} pour passer le creux.` : `L'agence passe le creux. Il lui reste **${argent(x.creux)}** au pire moment.`,
+    };
+  }),
+  campagne: fiche({ budget: 6_000, contacts: 3_000, reponse: 0.08, signe: 0.25, marge: 40, fidelite: 0.8 }, [
+    { id: "budget", nom: "Budget", min: 500, max: 50_000, pas: 500, lire: argent },
+    { id: "contacts", nom: "Personnes contactées", min: 100, max: 20_000, pas: 100, lire: (v) => nb(v) },
+    { id: "reponse", nom: "Demandent un rappel", min: 0.01, max: 0.5, pas: 0.01, lire: (v) => pct(v, 0) },
+    { id: "signe", nom: "Signent ensuite", min: 0.01, max: 0.8, pas: 0.01, lire: (v) => pct(v, 0) },
+    { id: "marge", nom: "Marge par client et par an", min: 5, max: 300, pas: 5, lire: argent },
+    { id: "fidelite", nom: "Clients qui restent chaque année", min: 0.3, max: 0.95, pas: 0.01, lire: (v) => pct(v, 0) },
+  ], ({ budget, contacts, reponse, signe, marge, fidelite }) => {
+    const x = mesurerCampagne(budget, contacts, reponse, signe, marge, fidelite);
+    return {
+      lignes: [
+        { nom: "Clients gagnés", calcul: `${nb(contacts)} × ${pct(reponse, 0)} × ${pct(signe, 0)}`, montant: nb(x.clients) },
+        { nom: "Coût d'un client", calcul: "budget ÷ clients", montant: argent(x.cout) },
+        { nom: "Valeur d'un client", calcul: `${nb(marge)} ÷ ${pct(1 - fidelite, 0)}`, montant: argent(x.valeur) },
+        { nom: "Résultat au fil des ans", calcul: "clients × valeur − budget", montant: argent(x.gain), fort: true },
+      ],
+      phrase: x.cout <= marge ? "Le budget est remboursé **dès la première année**." : x.gain >= 0 ? `Chaque client rembourse son coût en **${nb(x.cout / marge, 1)} ans**. D'ici là, il faut le garder.` : "Un client coûte **plus** qu'il ne rapportera. Améliorez la fidélité avant d'augmenter le budget.",
+    };
+  }),
+  guichet: fiche({ clients: 4_000, taux: 0.12, prime: 180, commission: 0.25, minutes: 15, heure: 20 }, [
+    { id: "clients", nom: "Clients de l'agence", min: 500, max: 20_000, pas: 100, lire: (v) => nb(v) },
+    { id: "taux", nom: "Taux d'équipement", min: 0.01, max: 0.6, pas: 0.01, lire: (v) => pct(v, 0) },
+    { id: "prime", nom: "Prime moyenne", min: 20, max: 1_000, pas: 10, lire: argent },
+    { id: "commission", nom: "Commission", min: 0.05, max: 0.5, pas: 0.01, lire: (v) => pct(v, 0) },
+    { id: "minutes", nom: "Minutes d'explication par contrat", min: 0, max: 60, pas: 5, lire: (v) => nb(v) },
+    { id: "heure", nom: "Coût d'une heure de conseiller", min: 5, max: 60, pas: 1, lire: argent },
+  ], ({ clients, taux, prime, commission, minutes, heure }) => {
+    const contrats = clients * taux, gain = contrats * prime * commission, temps = (contrats * minutes * heure) / 60;
+    return {
+      lignes: [
+        { nom: "Contrats", calcul: `${nb(clients)} × ${pct(taux, 0)}`, montant: nb(contrats) },
+        { nom: "Commission", calcul: `${nb(contrats)} × ${nb(prime)} × ${pct(commission, 0)}`, montant: argent(gain) },
+        { nom: "Temps passé à expliquer", calcul: `${nb((contrats * minutes) / 60)} heures`, montant: argent(temps) },
+        { nom: "Reste", calcul: "commission − temps", montant: argent(gain - temps), fort: true },
+      ],
+      phrase: gain - temps < 0 ? "La commission ne paie pas le temps du conseiller. La prime est trop petite pour ce mode de vente." : `Expliquer prend **${pct(temps / gain, 0)}** de la commission. Un contrat bien compris se résilie moins.`,
+    };
+  }),
+  offre: fiche({ qualite: 0.6, technique: 75, prix: 50_000 }, [
+    { id: "qualite", nom: "Poids de la qualité", min: 0, max: 1, pas: 0.05, lire: (v) => pct(v, 0) },
+    { id: "technique", nom: "Votre note technique", min: 0, max: 100, pas: 1, lire: (v) => nb(v) },
+    { id: "prix", nom: "Votre prix", min: 30_000, max: 80_000, pas: 500, lire: argent },
+  ], ({ qualite, technique, prix }) => {
+    const bas = Math.min(prix, 45_000), moi = noterOffre(technique, prix, bas, qualite), bleue = noterOffre(90, 60_000, bas, qualite), grise = noterOffre(60, 45_000, bas, qualite), mieux = Math.max(bleue, grise);
+    return {
+      lignes: [
+        { nom: "Votre note de prix", calcul: `${nb(bas)} ÷ ${nb(prix)} × 100`, montant: nb((bas / prix) * 100, 1) },
+        { nom: "Votre note finale", calcul: `qualité ${pct(qualite, 0)}, prix ${pct(1 - qualite, 0)}`, montant: nb(moi, 1), fort: true },
+        { nom: "Offre bleue", calcul: "technique 90, 60 000 DT", montant: nb(bleue, 1) },
+        { nom: "Offre grise", calcul: "technique 60, 45 000 DT", montant: nb(grise, 1) },
+      ],
+      phrase: Math.abs(moi - mieux) < 0.05 ? "Vous êtes **à égalité** avec la meilleure offre adverse." : moi > mieux ? `Vous gagnez, avec **${nb(moi - mieux, 1)} points** d'avance.` : `Il vous manque **${nb(mieux - moi, 1)} points**. L'offre ${bleue > grise ? "bleue" : "grise"} gagne.`,
+      barres: { alt: "Notes finales des trois offres.", unite: "", items: [{ nom: "Vous", v: Math.round(moi * 10) / 10, c: "prix" }, { nom: "Offre bleue", v: Math.round(bleue * 10) / 10, c: "cie" }, { nom: "Offre grise", v: Math.round(grise * 10) / 10, c: "taxe" }] },
+    };
+  }),
+  attente: fiche({ arrivees: 10, minutes: 5, guichets: 1 }, [
+    { id: "arrivees", nom: "Clients par heure", min: 1, max: 60, pas: 1, lire: (v) => nb(v) },
+    { id: "minutes", nom: "Minutes par client", min: 1, max: 30, pas: 1, lire: (v) => nb(v) },
+    { id: "guichets", nom: "Guichets ouverts", min: 1, max: 8, pas: 1, lire: (v) => nb(v) },
+  ], ({ arrivees, minutes, guichets }) => {
+    const minute = (v: number) => `${nb(v, v < 10 ? 1 : 0)} min`, dire = (v: number | null) => (v === null ? "file sans fin" : minute(v));
+    const x = attendre(arrivees, minutes, guichets), y = attendre(arrivees, minutes, guichets + 1), taux = (arrivees * minutes) / 60 / guichets;
+    return {
+      lignes: [
+        { nom: "Taux d'occupation", calcul: `${nb(arrivees)} × ${nb(minutes)} ÷ 60 ÷ ${nb(guichets)}`, montant: pct(taux, 0) },
+        { nom: "Attente moyenne", calcul: "formule d'Erlang", montant: dire(x), fort: true },
+        { nom: "Avec un guichet de plus", calcul: "même formule", montant: dire(y) },
+      ],
+      phrase: x === null ? "Il arrive plus de monde que l'on ne peut en servir : la file s'allonge **sans fin**." : taux > 0.8 ? "Au-dessus de 80 %, un seul client de plus **change tout**." : "Il reste du temps libre pour absorber les moments de foule.",
     };
   }),
   //SUITE

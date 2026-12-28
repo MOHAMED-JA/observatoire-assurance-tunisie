@@ -1544,7 +1544,7 @@ Aucune nouvelle source : ces pages relisent les données déjà documentées plu
 - Mes chiffres : le fichier du visiteur n'est ni envoyé ni enregistré.
 
 ## Usage dérivé — « Le Grand Livre de l'Assurance » (`/apprendre/cours/`) ✅ (27/12/2026)
-Aucune nouvelle source de données : les 59 chapitres relisent les sources déjà documentées plus haut et citent les leurs
+Aucune nouvelle source de données : les 65 chapitres relisent les sources déjà documentées plus haut et citent les leurs
 en fin de chapitre, avec la page. Sources propres au livre, citées sans être reprises en données :
 - **Fraude** : estimation du directeur exécutif de la FTUSA (10 % des indemnités, plus de 80 MD en 2023), Managers, 8 juillet 2024.
 - **Climat** : rapport de synthèse CGA, ministère des Finances et Banque mondiale sur les expositions financières de la
@@ -1585,6 +1585,11 @@ en fin de chapitre, avec la page. Sources propres au livre, citées sans être r
   commerciale (version de 2010), code de l'arbitrage, COC, convention hors IDA de la FTUSA, SMIG 2026 d'après la presse,
   rapport annuel 2012 du CGA (incendie de 2010 à 2012). Quinze décisions de la Cour de cassation : numéro, date et principe
   affichés publiquement par Juridoc (`web/lib/cours/decisions.ts`) ; textes complets **non lus**, le chapitre le dit.
+- **Partie « Vendre et servir »** (28/12/2026) : code des assurances (intermédiaires), arrêtés du 2 janvier 1993 et du
+  8 août 2002, règlement CGA n° 03/2022, codes de déontologie des agents et des courtiers ; primes vie par réseau de vente,
+  rapports annuels du CGA de 2015 à 2022 (le détail n'est plus publié ensuite). Marchés publics : décret n° 2014-1039 dans sa
+  **version d'origine** en arabe (copie du JORT hébergée par lp.gov.lb), car le texte consolidé n'est pas accessible ici ;
+  réforme annoncée par Business News le 15/12/2026. À revoir quand le nouveau décret paraîtra ;
 - **Examen** : questions composées pour le livre ; chaque réponse renvoie à une section existante (contrôlé par test).
 - **Textes** : code des assurances, arrêtés, circulaires et règlements du CGA de la rubrique Réglementation ; chaque
   encadré « Ce que dit la loi » mène au texte.
@@ -1593,7 +1598,7 @@ en fin de chapitre, avec la page. Sources propres au livre, citées sans être r
   `astree2025.ts` et `pays2025.ts` : le cours commente ces valeurs et ne suit pas la collecte.
 - **Exemples fictifs** : personnes, compagnies et montants inventés pour l'explication, marqués « chiffres fictifs ». La
   table de mortalité du chapitre « Assurance vie » est une table d'école, construite pour le cours.
-- **Dessins** : la couverture et les 59 scènes sont dessinées par le code du projet (`web/components/cours/scenes/`),
+- **Dessins** : la couverture et les 65 scènes sont dessinées par le code du projet (`web/components/cours/scenes/`),
   sans image extérieure. Personnages et enseignes sont imaginaires. Polices : Bricolage Grotesque et Source Serif 4 (licence OFL).
 - **Termes arabes** : ceux des textes officiels ; à défaut, termes d'usage, signalés par un point dans le lexique du PDF.
 - **Tarif automobile** : dernier barème publié par le CGA que nous ayons trouvé.

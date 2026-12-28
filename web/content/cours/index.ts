@@ -53,6 +53,12 @@ import { recours } from "./recours";
 import { proces } from "./proces";
 import { jurisprudence } from "./jurisprudence";
 import { sinistregeant } from "./sinistregeant";
+import { negocier } from "./negocier";
+import { ouvriragence } from "./ouvriragence";
+import { marketing } from "./marketing";
+import { banqueassurance } from "./banqueassurance";
+import { appeloffres } from "./appeloffres";
+import { accueil } from "./accueil";
 import { produit } from "./produit";
 import { grandrisque } from "./grandrisque";
 import { actuariat } from "./actuariat";
@@ -96,6 +102,12 @@ export const CHAPITRES: Record<string, (m: Marche) => Chapitre> = {
   proces,
   jurisprudence,
   sinistregeant,
+  negocier,
+  ouvriragence,
+  marketing,
+  banqueassurance,
+  appeloffres,
+  accueil,
   distribution,
   produit,
   reassurance,

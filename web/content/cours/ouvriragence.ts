@@ -1,0 +1,152 @@
+/** Chapitre sur l'ouverture d'une agence ou d'un cabinet. Code des assurances, décret n° 92-2259. Budget entièrement fictif. */
+import { atelier, calcul, chapitre, CODE, def, erreur, etapes, exo, formule, h3, lignes, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
+import { demarrer } from "@/lib/cours/vendre";
+import { numero } from "./plan";
+
+const D = demarrer(50_000, 25_000, 4_000, 360, 24);
+if (D.equilibre !== 12 || Math.round(D.creux) !== 4_760 || D.moisCreux !== 11 || Math.round(D.besoin) !== 45_240) throw new Error("ouvriragence : l'exemple ne correspond plus au texte.");
+
+export function ouvriragence() {
+  return chapitre("ouvriragence", {
+    chapeau: "Ouvrir une porte est facile. Tenir jusqu'au jour où elle rapporte l'est moins. Voici le parcours complet : le statut, les papiers, l'adresse, l'argent des premiers mois et les cent premiers jours.",
+    objectifs: ["choisir entre agent et courtier ;", "monter le dossier de la carte professionnelle ;", "comparer deux adresses avec des chiffres ;", "calculer l'argent nécessaire avant d'ouvrir ;", "organiser les cent premiers jours ;", "repérer à temps une agence qui va mal."],
+    ouverture: {
+      titre: "La clé et la calculatrice",
+      blocs: [
+        p("Zied a trente-quatre ans. Il a travaillé six ans dans une compagnie. Ce matin, à Gabès, un propriétaire lui tend une clé. Un local propre, bien placé, 700 DT par mois. « Décidez-vous, j'ai un pharmacien intéressé. »"),
+        p("Zied a 30 000 DT d'économies. Il a déjà choisi la couleur de l'enseigne. Il appelle Nour, qui tient une agence depuis longtemps. Elle ne lui parle pas de couleur. « Combien de mois peux-tu vivre sans gagner un dinar ? »"),
+        p("Zied ne sait pas répondre. Il rend la clé pour une semaine. Cette semaine-là va lui éviter la faillite."),
+      ],
+      note: "Personnages, loyer et budget fictifs. Remplacez chaque chiffre par le vôtre.",
+    },
+    sections: [
+      section("statut", "Agent ou courtier : deux vies",
+        p(`Le chapitre ${numero("distribution")} explique les deux métiers. Ici, la question est plus personnelle : lequel vous ressemble ?`),
+        tableau("Le test en cinq questions", ["La question", "Plutôt agent", "Plutôt courtier"], [
+          ["Pour qui voulez-vous travailler ?", "pour une compagnie, qui vous donne un mandat", "pour le client, qui vous confie sa recherche"],
+          ["Qui sont vos premiers clients ?", "les familles et commerces du quartier", "des entreprises que vous connaissez déjà"],
+          ["Que savez-vous faire ?", "accueillir, suivre, rappeler", "comparer, négocier, rédiger"],
+          ["Quelle aide au départ ?", "la marque, les outils, la formation de la compagnie", "vos conventions avec plusieurs compagnies"],
+          ["Que craignez-vous le plus ?", "dépendre d'une seule maison", "répondre seul d'une erreur de conseil"],
+        ], { largeurs: [28, 36, 36] }),
+        loi("Le courtier répond de son conseil", "Code des assurances, article 69", "code-assurances", "Le courtier est le mandataire de l'assuré. Il est responsable envers lui."),
+        p("Aucun choix n'est meilleur. Mais on ne peut pas faire les deux : la loi n'autorise qu'**une seule carte** par personne (article 72). Et sauf pour les banques, la Poste et la microfinance, ce métier interdit toute autre activité commerciale (article 76). Zied ne pourra donc pas vendre aussi des téléphones."),
+        h3("Seul ou à plusieurs ?"),
+        p("Un agent peut exercer seul, ou dans une **société civile professionnelle**. À deux, on partage le loyer, les vacances et les mauvaises journées. On partage aussi les disputes. Écrivez avant d'ouvrir : qui décide, qui sort l'argent, et comment on se sépare."),
+      ),
+      section("dossier", "La carte, avant la clé",
+        p("La plus grosse erreur serait de signer le bail d'abord. Sans carte professionnelle, on paie un loyer pour rien : on n'a pas le droit de vendre."),
+        def("carte-professionnelle", "Autorisation personnelle, délivrée par le CGA après l'avis d'une commission. Sans elle, présenter un contrat d'assurance est interdit."),
+        loi("Ce que la commission vérifie", "Code des assurances, article 73", "code-assurances", undefined, ["Être de nationalité tunisienne.", "N'avoir ni condamnation pour crime ou délit intentionnel, ni faillite, ni interdiction de gérer son argent.", "Avoir un mandat ou un traité de nomination (agent), ou être inscrit au registre du commerce (courtier).", "Prouver sa capacité : un diplôme **et** une expérience en assurance."]),
+        tableau("Diplôme et expérience : quatre chemins", ["Votre diplôme", "Expérience exigée", "En plus"], [
+          ["Baccalauréat", "5 ans", "un cycle de formation en assurance"],
+          ["Premier cycle : droit, économie, commerce, sciences", "3 ans", "—"],
+          ["Licence ou maîtrise dans ces matières", "1 an", "—"],
+          ["Troisième cycle en assurance", "aucune", "—"],
+        ], { largeurs: [46, 22, 32], note: "Agents et courtiers. Article 73 du code, après la loi du 1er avril 2002. L'article cite les anciens diplômes : faites confirmer votre équivalence par le CGA." }),
+        p("Qui siège dans la commission ? Le décret de 1992 prévoit six personnes : un président, qui représente le ministère des Finances, deux représentants des entreprises d'assurance, deux des agents et des courtiers, et un des producteurs vie. Elle donne un **avis**. Le CGA délivre la carte."),
+        etapes("Dans quel ordre ?", { etapes: [
+          { t: "Vérifier sa capacité", x: "Diplôme, attestations de travail, casier judiciaire.", c: "prix" },
+          { t: "Trouver sa compagnie", x: "Ou, pour un courtier, s'inscrire au registre du commerce.", c: "cie" },
+          { t: "Lire avant de signer", x: "Commissions, objectifs, caution, fin du contrat. Faire lire par quelqu'un d'autre.", c: "cie" },
+          { t: "Déposer le dossier", x: "Demander au CGA la liste à jour des pièces.", c: "taxe" },
+          { t: "Signer le bail", x: "Seulement maintenant. Ou avec une clause : « si la carte est accordée ».", c: "cout" },
+        ] }, { source: "Code des assurances, articles 70 à 73. L'ordre est un conseil du livre." }),
+      ),
+      section("adresse", "Choisir une rue avec des chiffres",
+        p(`Les agents sont très nombreux dans certaines villes, rares dans d'autres : le chapitre ${numero("distribution")} donne les chiffres, et la page « Agents » de l'Observatoire les montre sur une carte. Mais une ville ne suffit pas. Il faut choisir une **rue**.`),
+        p("Zied compare deux locaux. Il passe deux mardis et deux samedis sur un banc, avec un carnet. Il compte les passants, les commerces, les places pour se garer."),
+        tableau("Deux adresses, une semaine de banc", ["Ce qu'il observe", "Avenue", "Près du marché"], [
+          ["Loyer mensuel", "1 100 DT", "700 DT"],
+          ["Passants par heure", "90", "140"],
+          ["Commerces à moins de cinq minutes", "35", "80"],
+          ["Autres agences dans la rue", "4", "1"],
+          ["Se garer", "facile", "difficile"],
+          ["Mètres de vitrine", "6", "3"],
+        ], { droite: [1, 2], total: false }),
+        calcul("Le prix d'un regard", "Un local ouvert 160 heures par mois. Combien coûte le loyer pour mille passants ?", [
+          ["Avenue", "1 100 ÷ (90 × 160) × 1 000", "76 DT"], ["Marché", "700 ÷ (140 × 160) × 1 000", "31 DT", true],
+        ], "Le marché est deux fois moins cher par passant. L'avenue garde un avantage : le parking, important pour les entreprises."),
+        p("Zied choisit le marché. Il fera ses rendez-vous d'entreprise **chez** ses clients. Un client qui se déplace voit une agence. Un agent qui se déplace voit le risque."),
+      ),
+      section("argent", "L'argent des mois vides",
+        p("Une agence qui débute dépense tout de suite et gagne petit à petit. Il y a donc une pente, puis un creux, puis une remontée. Beaucoup ferment dans le creux, avec des clients contents et une caisse vide."),
+        tableau("Ce que Zied paie avant d'ouvrir", ["Dépense", "Montant"], [
+          ["Travaux et meubles", "11 000 DT"], ["Ordinateurs, imprimante, téléphone", "5 000 DT"], ["Cautionnement demandé par la compagnie", "3 000 DT"], ["Trois mois de loyer d'avance", "2 100 DT"], ["Enseigne et vitrine", "2 400 DT"], ["Papiers et conseils", "1 500 DT"], ["Total", "25 000 DT"],
+        ], { droite: [1], total: true, note: "Budget fictif. Le cautionnement de 3 000 DT est le minimum du traité de nomination type pour un débutant." }),
+        p("Ensuite, chaque mois : loyer 700, salaire et cotisations d'une personne 1 700, électricité et internet 300, déplacements 300, et 1 000 DT pour que Zied puisse manger. Total : **4 000 DT**."),
+        def("fonds-demarrage", "Argent qu'il faut avoir avant d'ouvrir : l'installation, plus toutes les pertes des premiers mois. La deuxième partie est celle que l'on oublie."),
+        calcul("Le creux", "Chaque mois, Zied gagne 400 DT de commissions de plus que le mois d'avant. Après la retenue fiscale de 10 %, il reste 360 DT.", [
+          ["Premier mois sans perte", "4 000 ÷ 360 = 11,1", "le 12e mois"], ["Charges de onze mois", "11 × 4 000", "44 000 DT"], ["Commissions reçues en onze mois", "360 × (1 + 2 + … + 11)", "23 760 DT"], ["Pertes à couvrir", "44 000 − 23 760", "20 240 DT"], ["Argent nécessaire", "25 000 + 20 240", "45 240 DT", true],
+        ], "Zied a 30 000 DT. Après les travaux, il lui en resterait 5 000. Avec la clé dans la poche, sa caisse aurait été vide dès le deuxième mois."),
+        lignes("La caisse de Zied, s'il part avec 50 000 DT", { alt: "Trésorerie de l'agence pendant vingt-quatre mois.", unite: "DT", dec: 0, axe: "mois", min: 0, x: Array.from({ length: 25 }, (_, i) => i), series: [{ nom: "Argent en caisse", c: "prix", v: D.caisse.map((v) => Math.round(v)) }] }, { note: "Exemple fictif. Le point le plus bas arrive au onzième mois : 4 760 DT." }),
+        p("Regardez bien le creux. Au onzième mois, l'agence va **mieux** que jamais : elle a des clients, ses recettes montent. Et sa caisse est presque vide. Sans ce dessin, on prend peur au pire moment."),
+        atelier("demarrage", "Tenir jusqu'à la remontée", "Changez l'argent de départ, les charges et la vitesse des ventes. Trouvez de quoi passer le creux."),
+        h3("Quatre façons de rendre le creux moins profond"),
+        liste("Commencer petit : un local plus modeste, des meubles d'occasion.", "Embaucher au sixième mois plutôt qu'au premier.", "Demander à la compagnie une aide de lancement, **écrite** : montant, durée, ce qu'il faut rendre.", "Arriver avec des clients : vingt promesses signées valent mieux qu'une belle vitrine."),
+        erreur("L'argent de la compagnie", "La caisse est vide. Mais le compte de l'agence contient 9 000 DT de primes à reverser vendredi.",
+          ["« Je les remettrai le mois prochain »", "Cet argent n'est pas à lui. S'en servir pour soi peut coûter la carte (article 75), et peut mener au tribunal."],
+          ["Deux comptes en banque, dès le premier jour", "Un pour les primes, un pour l'agence. Le premier ne paie jamais un loyer."]),
+      ),
+      section("cent", "Les cent premiers jours",
+        p("Le jour de l'ouverture, personne ne vient. C'est normal. Une agence neuve doit aller chercher ses clients, un par un."),
+        etapes("Le plan de Zied", { etapes: [
+          { t: "Trente portes", x: "Se présenter à chaque commerçant de la rue. Ne rien vendre. Demander la date de fin de leurs contrats.", c: "prix", quand: "jours 1 à 15" },
+          { t: "Un carnet de dates", x: "Classer ces échéances par mois. C'est le vrai fonds de l'agence.", c: "cie", quand: "jour 16" },
+          { t: "Les proches, sans les gêner", x: "« Je me suis installé. Si tu connais quelqu'un qui cherche, voici ma carte. »", c: "prix", quand: "jours 15 à 30" },
+          { t: "Rappeler", x: "Deux mois et demi avant chaque échéance. Ni plus tôt, ni plus tard.", c: "cie", quand: "jours 30 à 100" },
+          { t: "Faire le point", x: "Combien de visites, de devis, de contrats ? Que disent ceux qui ont refusé ?", c: "taxe", quand: "jour 100" },
+        ] }, { note: "Méthode proposée par le livre." }),
+        h3("Les quatre cahiers"),
+        p("Zied travaille seul au début. Il écrit pourtant tout, comme s'il partait demain. Le jour où il embauche, la personne sait quoi faire dès la première semaine."),
+        tableau("Un cahier, une question", ["Le cahier", "La question à laquelle il répond", "Qui l'ouvre"], [
+          ["Les échéances", "Qui dois-je appeler cette semaine ?", "chaque lundi"],
+          ["La caisse", "Ce que j'ai reçu est-il égal à ce que j'ai écrit ?", "chaque soir"],
+          ["Les sinistres", "Quel client attend une réponse ?", "chaque matin"],
+          ["Les erreurs", "Qu'est-ce qui a raté, et comment l'éviter ?", "chaque fin de mois"],
+        ], { largeurs: [22, 54, 24] }),
+      ),
+      section("equipe", "La première personne que l'on embauche",
+        p("Un jour, le téléphone sonne trois fois pendant un rendez-vous. Il est temps d'embaucher. Mais pas trop tôt : un salaire se paie tous les mois, même les mauvais."),
+        formule("Contrats pour payer un salaire", "÷", "coût annuel du salarié", "commission moyenne d'un contrat"),
+        calcul("Quand embaucher ?", "Un salarié coûte 20 400 DT par an, cotisations comprises. Un contrat rapporte en moyenne 60 DT de commission.", [
+          ["Contrats nécessaires", "20 400 ÷ 60", "340", true], ["Par jour ouvré", "340 ÷ 250", "1,4"],
+        ], "La personne n'a pas besoin de tout vendre elle-même. Mais l'agence, avec elle, doit gérer 340 contrats de plus."),
+        p("Qui choisir ? Quelqu'un qui rappelle quand il a dit qu'il rappellerait. Le reste s'apprend. La déontologie demande d'ailleurs à l'agent de **former** son personnel. Et l'agent répond de ce que fait son équipe au guichet."),
+      ),
+      section("tableau", "Le tableau de bord d'une page",
+        p("Chaque premier lundi, Zied remplit une page. Six chiffres. Quand deux d'entre eux passent au rouge, il appelle Nour."),
+        tableau("Six chiffres, six alertes", ["Le chiffre", "Il va bien si…", "Alerte si…"], [
+          ["Contrats nouveaux", "il monte", "deux mois de baisse"],
+          ["Contrats renouvelés", "9 sur 10", "moins de 8 sur 10"],
+          ["Primes impayées de plus de 30 jours", "moins de 5 %", "plus de 10 %"],
+          ["Mois de caisse devant soi", "plus de 3", "moins de 2"],
+          ["Part du plus gros client", "moins de 15 %", "plus de 25 %"],
+          ["Sinistres sans nouvelle depuis 15 jours", "0", "3 et plus"],
+        ], { largeurs: [40, 28, 32], note: "Repères proposés par le livre, à adapter. Ce ne sont pas des seuils officiels." }),
+        p("Zied a ouvert six mois plus tard que prévu. Il a économisé, emprunté un peu à son frère, et trouvé un local près du marché. Le jour de l'ouverture, il avait 50 000 DT, vingt-deux échéances dans son carnet, et une réponse à la question de Nour."),
+      ),
+    ],
+    essentiel: [
+      "Une seule carte par personne : agent ou courtier, il faut choisir.",
+      "La carte d'abord, le bail ensuite.",
+      "On choisit une rue en comptant, pas en rêvant.",
+      "L'argent nécessaire : l'installation, plus les pertes des premiers mois.",
+      "Le creux de la caisse arrive juste avant l'équilibre.",
+      "L'argent des primes n'est jamais celui de l'agence.",
+    ],
+    exercices: [
+      exo("Le premier mois sans perte", "Une agence dépense 3 000 DT par mois. Ses commissions nettes augmentent de 300 DT chaque mois. À partir de quel mois couvrent-elles les charges ?", [["Mois", 10, ""]], "3 000 ÷ 300 = 10. Au **10e** mois, 10 × 300 = 3 000 DT : l'agence est à l'équilibre."),
+      exo("Les pertes à couvrir", "Reprenez cette agence. Combien perd-elle au total pendant les neuf premiers mois ?", [["Pertes", 13_500, "DT"]], "Charges : 9 × 3 000 = 27 000 DT.", "Commissions : 300 × (1 + 2 + … + 9) = 300 × 45 = 13 500 DT.", "27 000 − 13 500 = **13 500 DT**."),
+      exo("L'argent de départ", "L'installation coûte 18 000 DT. Ajoutez les pertes de l'exercice précédent et 5 000 DT de sécurité. Combien faut-il réunir ?", [["Total", 36_500, "DT"]], "18 000 + 13 500 + 5 000 = **36 500 DT**."),
+      exo("Embaucher", "Un salarié coûte 18 000 DT par an. Un contrat rapporte 45 DT de commission. Combien de contrats de plus faut-il gérer ?", [["Contrats", 400, ""]], "18 000 ÷ 45 = **400** contrats."),
+    ],
+    sources: [
+      CODE("articles 69 à 76"),
+      source("Commission des cartes professionnelles", "décret n° 92-2259 du 31 décembre 1992", "reglementation/decret-1992-2259"),
+      source("Cautionnement d'un débutant", "traité de nomination type des agents d'assurance", "reglementation/traite-de-nomination-type-fdba74"),
+      source("Formation du personnel", "code des règles déontologiques de l'agent d'assurance", "reglementation/code-des-regles-deontologiques-de-lagent-dassuranc-d5a8ec"),
+      source("Budget, loyers et repères", "exemples fictifs ; nous n'avons trouvé aucune étude publique sur le coût d'ouverture d'une agence en Tunisie"),
+    ],
+  });
+}

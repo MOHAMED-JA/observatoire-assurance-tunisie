@@ -66,6 +66,17 @@ export const PLAN: PartiePlan[] = [
     ],
   },
   {
+    titre: "Vendre et servir", x: "Négocier, ouvrir sa porte, se faire connaître, et bien recevoir ceux qui entrent.",
+    chapitres: [
+      { id: "negocier", titre: "Négocier et répondre aux objections", x: "Écouter, défendre son prix et finir proprement.", calculs: "remise, franchise échangée" },
+      { id: "ouvriragence", titre: "Ouvrir son agence ou son cabinet", x: "Le dossier, l'adresse, l'argent et les cent premiers jours.", calculs: "trésorerie, embauche" },
+      { id: "marketing", titre: "Le marketing de l'assurance", x: "À qui parler, quoi promettre, combien dépenser.", calculs: "coût et valeur d'un client" },
+      { id: "banqueassurance", titre: "La bancassurance", x: "L'assurance au guichet de la banque, en vrais chiffres.", calculs: "commission d'une agence" },
+      { id: "appeloffres", titre: "Répondre à un appel d'offres", x: "Lire, décider, chiffrer et déposer la veille.", calculs: "note d'une offre, vrai coût" },
+      { id: "accueil", titre: "L'accueil et la relation client", x: "La file, le téléphone, la colère et les mots simples.", calculs: "attente, note de recommandation" },
+    ],
+  },
+  {
     titre: "La compagnie", x: "Ce qui se passe derrière le contrat.",
     chapitres: [
       { id: "distribution", titre: "La distribution", x: "Agents, courtiers, banques, vente en ligne.", calculs: "commissions" },
