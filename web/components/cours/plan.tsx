@@ -8,7 +8,7 @@ export function PlanCours({ lien }: { lien: (id: string) => string }) {
   return (
     <section className="c-plan" lang="fr" dir="ltr" id="plan" aria-labelledby="plan-titre">
       <h2 id="plan-titre">Les {NB_CHAPITRES} chapitres du Grand Livre</h2>
-      <p>{typo("Huit parties, à lire dans l'ordre ou au besoin. Chaque chapitre a ses exemples, ses exercices corrigés et ses sources.")}</p>
+      <p>{typo("Neuf parties, à lire dans l'ordre ou au besoin. Chaque chapitre a ses exemples, ses exercices corrigés et ses sources.")}</p>
       {PLAN.map((p, i) => (
         <section key={p.titre} className="c-partie-plan">
           <h3>{typo(`Partie ${i + 1} : ${p.titre}`)}</h3>

@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { CALCULS } from "@/components/cours/ateliers/calculs";
+import { ATELIERS } from "@/components/cours/ateliers";
 import { ChapitreCours } from "@/components/cours/chapitre";
 import { estJuste } from "@/components/cours/exercices";
 import donnees from "@/content/cours/donnees.json";
@@ -24,7 +25,7 @@ const json = (f: string) => JSON.parse(readFileSync(`public/textes/${f}`, "utf8"
 
 describe("cours : structure", () => {
   it("chaque chapitre du plan est rédigé, dans l'ordre", () => {
-    expect(IDS).toHaveLength(65);
+    expect(IDS).toHaveLength(72);
     expect(Object.keys(CHAPITRES).sort()).toEqual([...IDS].sort());
     chapitres.forEach((c, i) => { expect(c.id).toBe(IDS[i]); expect(c.numero).toBe(i + 1); });
     expect(voisins("utilite").avant).toBeUndefined();
@@ -166,7 +167,7 @@ it("vigilance : espèces, personne exposée et note décident du niveau", () => 
 it("le PDF publié contient la couverture et les annexes", () => {
   const f = readFileSync(`public/${PDF_COURS}`).toString("latin1");
   expect((f.match(/\/Type\s*\/Page\b/g) ?? []).length).toBeGreaterThan(150);
-  expect(numero("examen")).toBe(65);
+  expect(numero("examen")).toBe(72);
 });
 
 describe("cours : examen", () => {
@@ -206,4 +207,10 @@ it("suite : fraude, crue, fonds agricole, contrat pluie et IFRS 17", () => {
   expect([210, 140, 60].map((x) => parametrique(x, 200, 100, 20_000))).toEqual([0, 12_000, 20_000]);
   expect(ifrs17(1_000, 800, 50, 3)).toEqual({ csm: 150, perte: 0, parAn: 50 });
   expect(ifrs17(1_000, 1_000, 50, 3)).toEqual({ csm: 0, perte: 50, parAn: 0 });
+});
+
+it("n'emploie jamais deux fois le même nom de simulateur", () => {
+  expect(Object.keys(CALCULS).filter((id) => id in ATELIERS)).toEqual([]);
+  const cites = chapitres.flatMap((c) => blocs(c).flatMap((b) => (b.t === "atelier" ? [b.id] : [])));
+  expect(cites.filter((id, i) => cites.indexOf(id) !== i)).toEqual([]);
 });

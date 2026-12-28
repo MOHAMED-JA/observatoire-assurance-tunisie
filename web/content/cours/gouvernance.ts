@@ -1,0 +1,140 @@
+/** Chapitre sur la gouvernance. Règles : décision CGA 1/2016, règlement CGA 2/2018, code des sociétés commerciales (articles 189 à 190 bis). Exemples fictifs. */
+import { atelier, barres, calcul, chapitre, CODE, def, erreur, etapes, exo, h3, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
+import { recompenser } from "@/lib/cours/diriger";
+import { numero } from "./plan";
+
+const CSC = "https://chaexpert.com/documents/Code%20des%20soci%C3%A9t%C3%A9s%20commerciales%202022.pdf";
+const B = recompenser(60, 0.75, 0.28, 0.001, 0.05), S = recompenser(50, 0.68, 0.27, 0.001, 0.05);
+if (Math.abs(B.resultat + 1.8) > 1e-9 || Math.abs(B.ventes - 0.06) > 1e-9 || Math.abs(S.resultat - 2.5) > 1e-9 || Math.abs(S.technique - 0.125) > 1e-9) throw new Error("gouvernance : les primes ne correspondent plus au texte.");
+
+export function gouvernance() {
+  return chapitre("gouvernance", {
+    chapeau: "Une compagnie peut avoir de bons contrats, de bons comptes et de bonnes équipes, et tomber quand même. Il suffit que personne n'ose poser une question à la bonne table. Ce chapitre parle de cette table.",
+    objectifs: ["distinguer ce que décident les actionnaires, le conseil et la direction ;", "composer un conseil utile ;", "organiser les trois comités ;", "reconnaître un conflit d'intérêts, et sortir à temps ;", "lire un dossier de conseil en vingt minutes ;", "récompenser sans fabriquer un risque."],
+    ouverture: {
+      titre: "La chaise vide",
+      blocs: [
+        p("Conseil d'administration de la compagnie Jasmin, un jeudi à seize heures. Point 5 : l'achat d'un immeuble pour le nouveau siège, à 6 MD. Tout le monde l'aime. Il a une terrasse."),
+        p("Rym, la présidente, va passer au vote. Alors Slim, un administrateur, ferme son dossier et se lève. « L'immeuble appartient à mon beau-frère. Je sors. Ne me demandez pas mon avis, même au café. »"),
+        p("Sa chaise reste vide vingt minutes. Sans lui, quelqu'un ose enfin demander un deuxième expert. L'immeuble en valait 5. Jasmin l'a acheté à 5. Rym raconte souvent cette histoire. Elle l'appelle « la chaise vide la plus rentable de ma vie »."),
+      ],
+      note: "Compagnie, personnes et montants fictifs. Les règles citées sont réelles.",
+    },
+    sections: [
+      section("troistables", "Trois tables, trois rôles",
+        p("Dans une petite boutique, la même personne possède, décide et vend. Dans une compagnie, on sépare ces rôles. Imaginez un bateau. Les propriétaires choisissent un armateur. L'armateur fixe la destination. Le capitaine conduit."),
+        tableau("Qui décide quoi ?", ["La table", "Qui s'y assoit", "Ce qu'elle décide"], [
+          ["**L'assemblée générale**", "les actionnaires", "nommer les administrateurs, approuver les comptes, partager le bénéfice"],
+          ["**Le conseil d'administration**", "3 à 12 administrateurs", "la stratégie, les grandes limites, le choix des dirigeants, le contrôle"],
+          ["**La direction**", "le directeur général et son équipe", "tout le reste, chaque jour"],
+        ], { largeurs: [28, 28, 44] }),
+        def("conseil-administration", "Groupe de personnes choisies par les actionnaires pour fixer le cap et surveiller la direction. Il ne gère pas le quotidien."),
+        p("Les ennuis commencent quand une table fait le travail d'une autre. Un conseil qui choisit la couleur des dépliants n'a plus le temps de lire les provisions. Une direction qui change seule la réassurance prend un risque que personne n'a accepté."),
+        loi("Séparer les pouvoirs", "Décision du CGA n° 1 du 13 juillet 2016, articles 2, 5 et 6", "decision-2016-1", undefined, ["Le pouvoir est réparti entre le conseil et la direction, pour qu'ils s'équilibrent.", "Le conseil fixe la stratégie et les politiques, puis **vérifie** qu'on les suit.", "La direction propose, organise, conduit et **rend compte**."]),
+        h3("Le test des trois verbes"),
+        p("Devant une décision, demandez : s'agit-il de **choisir le cap**, de **conduire** ou de **vérifier** ? Le conseil fait le premier et le dernier. La direction fait celui du milieu."),
+      ),
+      section("composer", "Qui faut-il autour de la table ?",
+        def("administrateur", "Membre du conseil d'administration. Il défend l'intérêt de toute la compagnie, et non celui de la personne qui l'a proposé."),
+        loi("Le nombre et la durée", "Code des sociétés commerciales, articles 189, 190 et 190 bis", CSC, undefined, ["De **3 à 12** membres.", "Trois ans au plus par mandat. Un mandat peut être renouvelé, ou retiré à tout moment.", "Au moins **deux membres indépendants**. Leur mandat n'est renouvelable qu'une fois."]),
+        p("Un conseil n'est pas une photo de famille. On y cherche des savoirs différents. Rym dresse un tableau : une ligne par savoir, une colonne par personne. Elle compte les cases vides."),
+        tableau("Les savoirs autour de la table de Jasmin", ["Le savoir", "Qui l'apporte ?"], [
+          ["Le droit et les règles de l'assurance", "Slim, ancien avocat"],
+          ["Les comptes et le calcul des provisions", "**personne**"],
+          ["Les risques, l'audit, la comptabilité", "Ines, ancienne auditrice"],
+          ["Les clients et la vente", "Hichem, chef d'entreprise"],
+          ["L'informatique", "**personne**"],
+        ], { largeurs: [52, 48], note: "Exemple fictif. Les trois premières lignes correspondent aux savoirs que le règlement du CGA n° 2 de 2018 veut trouver dans le conseil." }),
+        p("Deux cases vides : la prochaine place ira à un actuaire, et le conseil invitera un spécialiste de l'informatique deux fois par an."),
+        h3("Prévenir avant de nommer"),
+        p("On n'annonce pas un nouveau directeur général dans un journal pour l'apprendre ensuite au régulateur. C'est l'inverse."),
+        loi("L'accord silencieux", "Règlement du CGA n° 2 de 2018 ; décision n° 1 de 2016, article 3", "reglement-2018-2", undefined, ["Toute proposition est envoyée au CGA **avant** la nomination, avec un dossier.", "Cela vaut pour le conseil, ses comités, les dirigeants et les responsables de l'audit, des risques, de l'actuariat et de la conformité.", "Cela vaut aussi pour un **renouvellement**.", "Le ministre peut s'opposer dans le délai d'**un mois**."]),
+        p("Pour un directeur général, on regarde la formation et l'expérience en assurance, en finance ou en économie. On vérifie aussi l'absence de condamnation et de conflit d'intérêts."),
+      ),
+      section("comites", "Trois comités pour creuser",
+        p("Douze personnes ne lisent pas ensemble un modèle de provisions. Elles confient le travail à trois d'entre elles, qui reviennent avec une phrase claire. Voilà un **comité** : il creuse, il conseille, il ne décide pas à la place du conseil."),
+        tableau("Les trois comités", ["Le comité", "Sa question", "Il lit surtout"], [
+          ["**Audit**", "Peut-on croire nos chiffres ?", "les comptes, les rapports d'audit, le travail des commissaires"],
+          ["**Risques**", "Que peut-il nous arriver de grave ?", "les limites, les provisions, le capital, les grandes décisions"],
+          ["**Nominations et rémunération**", "Qui nommer, et combien payer ?", "les candidats, les salaires des chefs, les conflits d'intérêts"],
+        ], { largeurs: [28, 32, 40] }),
+        loi("Comment les composer", "Décision du CGA n° 1 de 2016, articles 9 à 12", "decision-2016-1", undefined, ["Au moins **trois** membres du conseil dans chacun.", "La même personne ne peut pas être à la fois à l'audit et aux risques.", "La direction ne siège **jamais** au comité d'audit.", "Celui qui préside connaît le sujet."]),
+        calcul("Combien d'administrateurs faut-il au minimum ?", "Audit et risques n'ont aucun membre en commun. Le troisième comité peut reprendre des membres des deux autres.", [["Audit et risques", "3 + 3", "6 personnes", true]], "La loi accepte un conseil de trois personnes. Mais une compagnie d'assurance a besoin de six, au moins."),
+        p(`Quatre équipes internes travaillent pour ces comités : audit interne, risques, actuariat, conformité. Le chapitre ${numero("conformite")} les présente. Elles ne dépendent pas de ceux qui vendent, et elles peuvent parler au conseil **sans demander la permission**.`),
+      ),
+      section("conflit", "Savoir sortir de la pièce",
+        def("conflit-interets", "Situation où une personne doit décider pour la compagnie alors qu'elle, ou un proche, a quelque chose à gagner ou à perdre."),
+        p("Un conflit d'intérêts n'est pas une faute. C'est une **situation**. La faute, c'est de se taire."),
+        loi("La règle", "Décision du CGA n° 1 de 2016, article 8", "decision-2016-1", "L'administrateur concerné le **dit**, puis s'abstient de participer à la réunion et de voter. La compagnie écrit une procédure pour ces cas."),
+        etapes("Les quatre gestes de Slim", { etapes: [
+          { t: "Dire", x: "« Le vendeur est mon beau-frère. »", c: "cout" },
+          { t: "Sortir", x: "Ni vote, ni débat, ni regard appuyé.", c: "prix" },
+          { t: "Écrire", x: "Le procès-verbal note l'heure de sortie et l'heure de retour.", c: "cie" },
+          { t: "Tenir à distance", x: "Il ne reçoit pas les documents de ce dossier.", c: "taxe" },
+        ] }),
+        tableau("Conflit, ou pas ?", ["La situation", "Notre lecture"], [
+          ["Un administrateur dirige un cabinet de courtage qui travaille avec la compagnie", "Oui, pour tout ce qui touche aux commissions"],
+          ["La directrice des sinistres traite le dossier de sa voisine", "Oui. Le dossier change de bureau"],
+          ["Un administrateur est lui-même assuré, au tarif de tous", "Non, mais il le déclare"],
+          ["Un membre du comité d'audit était directeur financier l'an dernier", "Oui : il jugerait son propre travail"],
+        ], { largeurs: [58, 42], note: "Cas inventés, avec l'avis du livre. En cas de doute, on le dit : la phrase coûte dix secondes." }),
+      ),
+      section("dossier", "Lire un dossier de conseil en vingt minutes",
+        p("Un dossier de conseil fait parfois deux cents pages. Personne ne les lit toutes. Ines, elle, commence par **une seule page**, et pose toujours les cinq mêmes questions."),
+        tableau("La page d'Ines", ["Sa question", "Ce trimestre", "Sa limite", "Que fait-elle ?"], [
+          ["Vendons-nous au bon prix ? (ratio combiné)", "101 %", "100 %", "demande la branche qui coûte"],
+          ["Sommes-nous payés ? (primes en retard)", "14 %", "12 %", "demande les dix plus gros retards"],
+          ["Sommes-nous solides ? (marge ÷ minimum)", "1,8 fois", "1,5 fois", "passe à la suite"],
+          ["Payons-nous vite ? (délai moyen)", "38 jours", "30 jours", "demande pourquoi"],
+          ["Qu'avons-nous raté ? (incidents)", "2", "0", "lit les deux récits en entier"],
+        ], { droite: [1, 2], largeurs: [40, 16, 14, 30], note: "Exemple fictif : chaque conseil choisit ses propres limites." }),
+        p("Remarquez qu'elle ne félicite pas pour la troisième ligne. Elle a vingt minutes. Elle les dépense là où la limite est dépassée."),
+        h3("Cinq questions que tout le monde peut poser"),
+        liste("« Qu'est-ce qui vous ferait changer d'avis ? »", "« Quelle est la mauvaise nouvelle de ce dossier ? »", "« Qui n'est pas d'accord, et pourquoi ? »", "« Que se passe-t-il si nous ne faisons rien ? »", "« Pouvez-vous me l'expliquer sans le mot technique ? »"),
+        p("La dernière est la plus utile. Si personne ne sait répondre simplement, c'est que personne n'a compris. Et l'on allait voter."),
+        erreur("Le conseil trop poli", "Tous les points sont votés en quarante minutes. Personne n'a parlé. On se félicite.",
+          ["Appeler cela de la confiance", "Six mois plus tard, chacun découvre qu'il avait un doute, et que son voisin avait le même."],
+          ["Donner un rôle au doute", "À chaque séance, une personne est chargée de défendre l'avis contraire. Le rôle tourne : personne ne se fâche."]),
+      ),
+      section("payer", "Payer les chefs sans fabriquer un risque",
+        p("Un être humain fait ce pour quoi on le récompense. Ce n'est pas un défaut : c'est une boussole. Il faut donc vérifier où pointe l'aiguille."),
+        calcul("Une prime sur les ventes", "Un directeur touche 0,1 % des primes vendues. Il vend 60 MD, à bas prix. Sinistres : 75 %. Frais : 28 %.", [
+          ["Sa prime", "60 000 000 × 0,1 %", "60 000 DT"], ["Résultat de la compagnie", "60 × (100 % − 75 % − 28 %)", "−1,8 MD", true],
+        ], "Il est récompensé pendant que la compagnie perd 1,8 MD. Il n'a pas triché : il a suivi l'aiguille."),
+        calcul("Une prime sur le résultat", "La règle change : 5 % du résultat technique, rien s'il est négatif. Il vend 50 MD, au bon prix. Sinistres : 68 %. Frais : 27 %.", [
+          ["Résultat de la compagnie", "50 × (100 % − 68 % − 27 %)", "2,5 MD"], ["Sa prime", "2 500 000 × 5 %", "125 000 DT", true],
+        ], "Il vend moins, il gagne plus, et la compagnie aussi."),
+        barres("Qui gagne quoi ?", { alt: "Résultat de la compagnie avec chaque règle de prime.", unite: "MD", dec: 1, items: [{ nom: "Prime sur les ventes", v: -1.8, c: "cout" }, { nom: "Prime sur le résultat", v: 2.5, c: "prix", fort: true }] }, { note: "Exemple fictif : résultat technique de la compagnie." }),
+        p("Reste un piège. Le résultat d'une année dépend des **provisions**, que l'on estime. On peut l'embellir. Beaucoup d'entreprises paient donc une partie de la prime plus tard, quand les sinistres ont parlé."),
+        atelier("recompense", "Où pointe l'aiguille ?", "Changez les ventes, les sinistres et les deux taux. Trouvez le cas où le chef gagne et où la compagnie perd."),
+      ),
+      section("montrer", "Montrer sa maison",
+        p("Un client confie son argent pour vingt ans. Il a le droit de savoir qui tient la barre."),
+        loi("Ce que la compagnie rend public", "Décision du CGA n° 1 de 2016, articles 15 et 16", "decision-2016-1", undefined, ["Son activité et ses chiffres financiers, à intervalles réguliers.", "Sa composition : conseil, direction, audit et risques, avec l'expérience de chacun.", "Sa politique de nomination et de rémunération.", "Des délais et une qualité de service écrits pour les assurés."]),
+        p("Une information utile est claire, juste, et comparable d'une année à l'autre. Changer la façon de compter sans le dire est la manière la plus polie de mentir."),
+        p("Slim siège toujours au conseil de Jasmin. Le jour de l'inauguration, il est monté sur la terrasse. Quelqu'un lui a demandé si son beau-frère lui en voulait. « Un peu. Mais il dort bien, et moi aussi. »"),
+      ),
+    ],
+    essentiel: [
+      "Les actionnaires choisissent, le conseil fixe le cap et vérifie, la direction conduit.",
+      "De 3 à 12 administrateurs, dont deux indépendants ; en pratique, six au moins.",
+      "Trois comités : audit, risques, nominations et rémunération.",
+      "Conflit d'intérêts : je le dis, je sors, on l'écrit.",
+      "On prévient le CGA avant de nommer, pas après.",
+      "Une prime sur les ventes peut récompenser une perte. Vérifiez où pointe l'aiguille.",
+    ],
+    exercices: [
+      exo("Le plus petit conseil", "Audit : 3 membres. Risques : 4 membres. Aucune personne en commun. Le troisième comité reprend des membres des deux premiers. Combien d'administrateurs au moins ?", [["Administrateurs", 7, ""]], "3 + 4 = **7**."),
+      exo("La prime sur les ventes", "Une directrice reçoit 0,2 % des primes. Elle vend 40 MD. Combien touche-t-elle ?", [["Prime", 80_000, "DT"]], "40 000 000 × 0,2 % = **80 000 DT**. On ne sait toujours pas si la compagnie a gagné de l'argent."),
+      exo("Et la compagnie ?", "Même année : sinistres 72 %, frais 30 %. Quelle est la perte technique sur 40 MD de primes ?", [["Perte", 0.8, "MD"]], "72 % + 30 % = 102 %. La compagnie perd 2 % de 40 MD, soit **0,8 MD**."),
+      exo("Le bon prix de l'immeuble", "On propose 6 MD. Le deuxième expert dit 5 MD. Son travail a coûté 15 000 DT. Combien la chaise vide a-t-elle fait économiser, une fois l'expert payé ?", [["Économie", 985_000, "DT"]], "6 000 000 − 5 000 000 − 15 000 = **985 000 DT**."),
+    ],
+    sources: [
+      source("Bonnes règles de gouvernance", "décision du CGA n° 1 du 13 juillet 2016, articles 2 à 17", "reglementation/decision-2016-1"),
+      source("Nominations", "règlement du CGA n° 2 de 2018, articles II à XI", "reglementation/reglement-2018-2"),
+      source("Code des sociétés commerciales", "articles 189, 190 et 190 bis, version 2022", CSC),
+      CODE("articles 50 ter et 85"),
+      source("Compagnie Jasmin", "conseil, chiffres et anecdotes fictifs"),
+    ],
+  });
+}

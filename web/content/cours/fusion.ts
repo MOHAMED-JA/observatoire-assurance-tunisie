@@ -1,0 +1,145 @@
+/** Chapitre sur la fusion, le redressement et la liquidation. Règles : code des assurances (articles 51, 52, 62 à 66, 86 et 87), code des sociétés commerciales (articles 388 et 411 à 420), loi n° 2000-98. Cas réels : rapports de la FTUSA et du CGA. */
+import { atelier, calcul, chapitre, CODE, def, empile, erreur, etapes, exo, formule, frise, h3, liste, loi, p, section, source, tableau } from "@/lib/cours/rediger";
+import { echanger } from "@/lib/cours/diriger";
+import { numero } from "./plan";
+
+const CSC = "https://chaexpert.com/documents/Code%20des%20soci%C3%A9t%C3%A9s%20commerciales%202022.pdf";
+const X = echanger(120, 6, 45, 3);
+if (X.a !== 20 || X.b !== 15 || X.parite !== 0.75 || X.nouvelles !== 2.25 || Math.round(X.part * 1000) !== 273) throw new Error("fusion : la parité ne correspond plus au texte.");
+
+export function fusion() {
+  return chapitre("fusion", {
+    chapeau: "Les compagnies naissent, se marient, tombent malades et, parfois, disparaissent. Pour le client, une seule question compte : « Et mon contrat ? » Ce chapitre y répond, de la plus belle histoire à la plus triste.",
+    objectifs: ["dire pourquoi deux compagnies se marient ;", "calculer un échange d'actions ;", "suivre les étapes d'une fusion ;", "reconnaître une compagnie qui va mal ;", "savoir qui peut intervenir, et comment ;", "expliquer à un client ce que devient son contrat."],
+    ouverture: {
+      titre: "Deux enseignes pour un store",
+      blocs: [
+        p("À Mahdia, deux agences se font face depuis vingt ans. D'un côté Jasmin, de l'autre Olivier. Les deux agents, Selma et Moncef, se saluent le matin et se volent des clients l'après-midi."),
+        p("Un lundi, la radio annonce : les deux compagnies vont n'en faire qu'une. Selma traverse la rue. Moncef est déjà sur le pas de sa porte. « On garde votre enseigne ou la mienne ? » demande-t-elle. Il réfléchit. « On garde les deux clients qui attendent. Le reste, on verra. »"),
+        p("C'était la phrase la plus sage de toute la fusion. Elle a coûté des millions en conseils, et personne d'autre ne l'a dite."),
+      ],
+      note: "Jasmin, Olivier et leurs chiffres sont fictifs. Les règles, et les deux histoires tunisiennes racontées plus loin, sont réelles.",
+    },
+    sections: [
+      section("pourquoi", "Pourquoi se marier ?",
+        def("fusion", "Opération où deux sociétés n'en font plus qu'une. L'une absorbe l'autre, ou les deux donnent naissance à une troisième."),
+        tableau("Bonnes et mauvaises raisons", ["Ce que l'on dit", "Ce qu'il faut vérifier"], [
+          ["« Nous partagerons les frais »", "Combien, quand, et en gardant qui ?"],
+          ["« Nous serons plus solides »", "Deux malades ne font pas un bien-portant"],
+          ["« L'un est fort au nord, l'autre au sud »", "Les clients veulent-ils la même chose ?"],
+          ["« Nous deviendrons les premiers »", "Les premiers en quoi ? En taille, ou en bénéfice ?"],
+        ], { largeurs: [44, 56] }),
+        calcul("Le mariage de Jasmin et d'Olivier", "Économies attendues : 3 MD par an, à partir de la troisième année. Coût du rapprochement : 7 MD.", [
+          ["Années 1 et 2", "0", "0 MD"], ["De la troisième à la sixième", "4 × 3", "12 MD"], ["Gain au bout de six ans", "12 − 7", "5 MD", true],
+        ], "Au bout de quatre ans, il manque encore 1 MD. Celui qui promet un gain dès la première année n'a jamais changé un logiciel."),
+        p("Le coût caché, lui, ne se voit pas dans ce tableau. Les meilleurs reçoivent des appels de la concurrence. Les clients hésitent. Et pendant un an, tout le monde regarde le couloir au lieu de regarder les dossiers."),
+        p("Le site de l'Observatoire propose un **simulateur de fusion** : il additionne les vrais comptes publiés de deux compagnies, sans juger si elles devraient se marier."),
+      ),
+      section("echange", "L'échange des alliances",
+        p(`Les associés d'Olivier vont recevoir des actions de Jasmin. Combien ? Il faut d'abord savoir ce que vaut chaque compagnie. Le chapitre ${numero("valorisation")} montre comment. Supposons que tout le monde soit d'accord.`),
+        def("parite", "Nombre d'actions de la compagnie qui absorbe, donné pour une action de la compagnie absorbée."),
+        formule("Parité", "÷", "valeur d'une action absorbée", "valeur d'une action de l'absorbante"),
+        calcul("Combien d'actions pour les associés d'Olivier ?", "Jasmin vaut 120 MD, en 6 millions d'actions. Olivier vaut 45 MD, en 3 millions d'actions.", [
+          ["Une action Jasmin", "120 ÷ 6", "20 DT"], ["Une action Olivier", "45 ÷ 3", "15 DT"], ["Parité", "15 ÷ 20", "0,75"], ["Actions nouvelles", "3 000 000 × 0,75", "2 250 000", true],
+        ], "Autrement dit : 3 actions Jasmin contre 4 actions Olivier."),
+        calcul("La part de chacun ensuite", "Le nouvel ensemble compte 6 000 000 + 2 250 000 = 8 250 000 actions.", [["Anciens associés d'Olivier", "2 250 000 ÷ 8 250 000", "27,3 %"], ["Vérification par la valeur", "45 ÷ 165", "27,3 %", true]], "Les deux chemins donnent le même chiffre : l'échange est juste."),
+        def("soulte", "Petite somme d'argent qui complète un échange d'actions quand le compte ne tombe pas rond."),
+        p("Et si Olivier vaut 60 MD, et non 45 ? La parité passe à 1, et la part à 33,3 %. Voilà pourquoi l'on se dispute sur la valeur bien plus que sur le nom."),
+        atelier("parite", "L'échange d'actions", "Changez la valeur des deux compagnies. Regardez la part qui revient aux associés absorbés."),
+      ),
+      section("etapes", "Le chemin légal",
+        etapes("De la poignée de main à l'enseigne", { etapes: [
+          { t: "Le projet de fusion", x: "Raisons, valeurs, parité, date, droits des salariés : tout est écrit.", c: "prix" },
+          { t: "L'expert", x: "Désigné par le président du tribunal, il vérifie la valeur et la parité.", c: "cie" },
+          { t: "L'accord de l'État", x: "Le ministre des Finances décide, après un rapport du CGA.", c: "cie" },
+          { t: "L'avis au public", x: "Journal officiel et deux quotidiens. Trois mois pour réagir.", c: "cout" },
+          { t: "Les deux assemblées", x: "Les documents ont été ouverts aux associés deux mois avant.", c: "taxe" },
+          { t: "Une seule compagnie", x: "Tout le patrimoine passe d'un coup : contrats, dettes, salariés.", c: "taxe" },
+        ] }, { note: "Ordre simplifié : certaines étapes se chevauchent." }),
+        loi("Pour toute société", "Code des sociétés commerciales, articles 411, 413, 417, 418 et 420", CSC, undefined, ["La société absorbée disparaît **sans** être liquidée. Tout ce qu'elle possède et tout ce qu'elle doit passe à l'autre.", "Le capital doit être entièrement versé.", "Les créanciers gardent leurs droits. Ils peuvent s'opposer, mais cela n'arrête pas la fusion."]),
+        loi("Pour une compagnie d'assurance", "Code des assurances, articles 62 et 64", "code-assurances", undefined, ["L'approbation du ministre des Finances est nécessaire.", "Un avis paraît au Journal officiel et dans deux quotidiens.", "Les clients et les créanciers ont **trois mois** pour présenter leurs observations.", "Ensuite, le transfert s'impose à tous."]),
+        h3("« Et mon contrat ? »"),
+        def("transfert-portefeuille", "Passage de contrats en cours d'un assureur à un autre, avec leurs droits et leurs obligations."),
+        p("Il continue. Mêmes garanties, même prix, même date de fin. Selma a préparé une lettre de cinq lignes, et Moncef l'a corrigée."),
+        liste("« Votre contrat ne change pas. Son numéro non plus. »", "« Votre agent reste le même : c'est toujours moi. »", "« Pour un sinistre, voici le numéro. Il répond déjà. »", "« Vous n'avez rien à signer. »", "« Une question ? Passez. Il y a du thé. »"),
+        erreur("Fusionner les logiciels d'abord", "On veut une seule base en six mois. On coupe l'ancienne un vendredi.",
+          ["Aller vite sur la machine", "Le lundi, 900 clients sont introuvables. Le standard répond : « Vous n'existez pas. »"],
+          ["Faire vivre les deux", "Pendant un an, les deux bases tournent et se comparent chaque nuit. On ferme l'ancienne quand elle n'apprend plus rien."]),
+      ),
+      section("malade", "Quand une compagnie tombe malade",
+        p("Une compagnie ne meurt jamais un matin. Elle prévient pendant trois ans. Encore faut-il lire le thermomètre."),
+        tableau("Les signes, dans l'ordre où ils arrivent", ["Le signe", "Ce qu'il cache"], [
+          ["Les prix baissent, les ventes explosent", "on achète des primes pour payer les sinistres d'hier"],
+          ["Les indemnités sont payées plus tard", "l'argent manque"],
+          ["Les provisions baissent alors que les dossiers montent", "on cache la perte"],
+          ["Les comptes sortent en retard", "personne ne veut les signer"],
+          ["Le réassureur ne renouvelle pas", "lui a déjà compris"],
+        ], { largeurs: [46, 54] }),
+        p("Le premier signe est le plus trompeur, car il ressemble à un succès."),
+        h3("La moitié du capital"),
+        loi("L'alerte des actionnaires", "Code des sociétés commerciales, article 388", CSC, "Quand les fonds propres tombent sous **la moitié du capital**, le conseil réunit les actionnaires dans les quatre mois qui suivent l'approbation des comptes. Ils décident : continuer, ou dissoudre."),
+        calcul("Faut-il réunir l'assemblée ?", "Une compagnie a un capital de 12 MD. Il lui reste 5 MD de fonds propres.", [["Limite", "12 ÷ 2", "6 MD"], ["Écart", "5 − 6", "−1 MD", true]], "Oui. Remettre 1 MD ne suffira pas : la prochaine mauvaise année reviendra au même point."),
+      ),
+      section("secours", "Qui vient au secours ?",
+        p("Le contrôleur a une boîte à outils. Il commence par le plus léger."),
+        tableau("Du conseil au retrait", ["L'outil", "Ce que cela change"], [
+          ["Avertissement, puis blâme", "un signal officiel, porté devant le conseil d'administration"],
+          ["Mise sous surveillance", "un plan de redressement, suivi de près"],
+          ["Administrateur provisoire", "une personne nommée par un juge dirige à la place des chefs"],
+          ["Transfert d'office", "les contrats passent à un assureur en bonne santé"],
+          ["Retrait de l'agrément", "la compagnie ne vend plus"],
+        ], { largeurs: [34, 66], note: "Code des assurances, articles 51, 63, 86 et 87." }),
+        p(`Le contrôle quotidien, et le calcul de la marge, sont au chapitre ${numero("solvabilite")}. Voyons plutôt à quoi ressemble un plan qui marche.`),
+        calcul("Le plan de redressement d'Olivier, un an avant la fusion", "Il manque 9 MD pour revenir à la marge exigée. Chaque ligne a un responsable et une date.", [
+          ["Les actionnaires versent", "", "4 MD"], ["Un immeuble est vendu avec un gain", "", "2 MD"], ["Les prix de l'automobile montent", "", "1,5 MD"], ["Un réassureur prend plus de risques", "", "1,5 MD"], ["Total trouvé", "4 + 2 + 1,5 + 1,5", "9 MD", true],
+        ], "Les deux premières lignes sont rapides. Les deux autres soignent la cause. Il faut les deux."),
+        h3("Deux histoires vraies, en Tunisie"),
+        frise("De mutuelle en mutuelle", { alt: "Dates clés du transfert d'El Ittihad et de l'absorption de la MGA par la CTAMA.", items: [
+          { an: "26 sept. 2003", t: "Un agrément est retiré", x: "Un arrêté retire l'agrément de la coopérative El Ittihad.", c: "cout" },
+          { an: "1er oct. 2003", t: "Les clients sont protégés", x: "Tous ses contrats passent d'office à Assurance Mutuelle El Ittihad.", c: "prix" },
+          { an: "2014", t: "Une mutuelle devient société", x: "Mutuelle El Ittihad devient la société anonyme Assurances Multirisques AMI, aujourd'hui BNA Assurances.", c: "cie" },
+          { an: "2014", t: "Une absorption", x: "La CTAMA absorbe la MGA et devient Groupe CTAMA.", c: "taxe" },
+        ] }, { source: "FTUSA, rapports 2005 et 2006 ; CGA, rapport 2014 ; noms actuels : données du site." }),
+        p("Remarquez les deux premières dates : cinq jours les séparent. Un client de 2003 a pu s'endormir chez un assureur et se réveiller chez un autre, sans perdre sa garantie."),
+      ),
+      section("fin", "La fin, et la file d'attente",
+        def("liquidation", "Fermeture d'une société : on vend ce qu'elle possède, on paie ce qu'elle doit dans un ordre fixé, puis elle disparaît."),
+        p("Parfois, aucun plan ne suffit. L'argent restant ne paiera pas tout le monde. Alors une question devient terrible : **qui passe d'abord ?**"),
+        def("privilege", "Droit d'être payé avant les autres créanciers."),
+        loi("Les assurés passent avant le Trésor", "Code des assurances, articles 65 et 66", "code-assurances", undefined, ["Le ministre des Finances donne son avis écrit avant toute dissolution, liquidation ou faillite.", "Les bénéficiaires de contrats **vie** sont payés les premiers.", "Viennent ensuite les bénéficiaires des **autres contrats**.", "Ce rang passe avant celui du Trésor public."]),
+        calcul("Trente millions pour quarante-neuf", "Il reste 30 MD. La compagnie doit 12 MD aux assurés vie, 24 MD aux autres assurés, 13 MD à l'État et aux fournisseurs.", [
+          ["Assurés vie", "12 sur 12", "100 %"], ["Reste pour les autres assurés", "30 − 12", "18 MD"], ["Ils reçoivent", "18 ÷ 24", "75 %", true], ["État et fournisseurs", "plus rien", "0 %"],
+        ], "Ordre simplifié : d'autres droits peuvent s'intercaler. Un juriste vérifie le rang de chacun."),
+        empile("Qui est payé ?", { alt: "Part payée et part perdue pour chaque groupe de créanciers.", unite: "MD", dec: 0, parts: [{ nom: "Payé", c: "prix" }, { nom: "Non payé", c: "cout" }], rows: [{ nom: "Assurés vie", v: [12, 0] }, { nom: "Autres assurés", v: [18, 6] }, { nom: "État et fournisseurs", v: [0, 13] }] }, { note: "Exemple fictif, avant l'aide du fonds." }),
+        h3("Le dernier filet"),
+        p("Il manque 6 MD aux autres assurés. En Tunisie, un fonds existe pour cela : le [[fonds-assures]]."),
+        loi("Le fonds de garantie des assurés", "Loi n° 2000-98, articles 35 à 39 ; décret n° 2002-418", "loi-2000-98-art35", undefined, ["Il règle les indemnités à la place d'une compagnie **insolvable**, à la demande du ministre des Finances.", "Il paie dans la limite de l'argent dont il dispose.", "Il prend ensuite la place des assurés pour réclamer aux responsables, et la place de la compagnie devant ses réassureurs."]),
+        p(`Les compagnies l'alimentent, et depuis la loi de finances pour 2027 les clients aussi : le chapitre ${numero("fiscalite")} donne les montants.`),
+        p("À Mahdia, la fusion est faite depuis deux ans. Selma et Moncef partagent la même agence, du côté du soleil. L'autre local est devenu un salon de coiffure. Au mur, ils ont accroché les deux vieilles enseignes, l'une au-dessus de l'autre. Les clients demandent laquelle est la bonne. « Les deux, répond Moncef. Vous avez bien gardé votre contrat ? »"),
+      ),
+    ],
+    essentiel: [
+      "Une fusion se juge sur six ans, avec ses coûts, pas sur un communiqué.",
+      "Parité = valeur d'une action absorbée ÷ valeur d'une action de l'absorbante.",
+      "Pour une compagnie : accord du ministre, avis public, trois mois d'observations.",
+      "Le contrat du client continue, avec les mêmes garanties.",
+      "Sous la moitié du capital, les actionnaires doivent se réunir et décider.",
+      "En liquidation : assurés vie, puis autres assurés, puis le Trésor.",
+    ],
+    exercices: [
+      exo("La parité", "L'action de l'absorbante vaut 40 DT, celle de l'absorbée 10 DT. Il y a 2 000 000 d'actions absorbées. Combien d'actions nouvelles faut-il créer ?", [["Actions", 500_000, ""]], "10 ÷ 40 = 0,25. 2 000 000 × 0,25 = **500 000**."),
+      exo("La part des nouveaux", "L'absorbante avait 1 500 000 actions. Quelle part détiennent ensuite les associés de l'absorbée ?", [["Part", 25, "%"]], "500 000 ÷ (1 500 000 + 500 000) = **25 %**."),
+      exo("La patience", "Une fusion coûte 10 MD et fait gagner 4 MD par an à partir de la deuxième année. Combien a-t-on gagné au bout de cinq ans, une fois le coût payé ?", [["Gain", 6, "MD"]], "Quatre années de gains : 4 × 4 = 16. 16 − 10 = **6 MD**."),
+      exo("La file d'attente", "Il reste 20 MD. La compagnie doit 8 MD aux assurés vie et 16 MD aux autres assurés. Quelle part ces derniers reçoivent-ils ?", [["Part payée", 75, "%"]], "20 − 8 = 12 MD. 12 ÷ 16 = **75 %**."),
+      exo("La moitié du capital", "Capital de 30 MD, fonds propres de 13 MD. Combien manque-t-il pour revenir à la moitié du capital ?", [["Manque", 2, "MD"]], "30 ÷ 2 = 15. 15 − 13 = **2 MD**."),
+    ],
+    sources: [
+      CODE("articles 51, 52, 62 à 66, 86 et 87"),
+      source("Code des sociétés commerciales", "articles 388, 411, 413, 417, 418 et 420, version 2022", CSC),
+      source("Fonds de garantie des assurés", "loi n° 2000-98, articles 35 à 39, et décret n° 2002-418", "reglementation/loi-2000-98-art35"),
+      source("El Ittihad", "FTUSA, rapports annuels 2005 et 2006, sur l'arrêté du 26 septembre 2003"),
+      source("AMI et CTAMA", "CGA, rapport annuel 2014"),
+      source("Jasmin et Olivier", "valeurs, plans et personnages fictifs"),
+    ],
+  });
+}

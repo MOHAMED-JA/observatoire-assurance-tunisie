@@ -20,6 +20,7 @@ import { bornhuetter, credible, emprunteur, gordon, lancer, noter, placer, plafo
 import { capitaliser, tauxUtile } from "@/lib/cours/entreprise";
 import { corporelIpp, DEGRES, partagerRecours, partMetier, SMIG40, stockComptable, valeurAujourdhui, valeurPoint } from "@/lib/cours/sinistres";
 import { dt, nb, pct } from "@/lib/cours/typo";
+import { echanger, equiper, imposer, fonder, recompenser, reconstituer, tomber } from "@/lib/cours/diriger";
 import { attendre, demarrer, mesurerCampagne, noterOffre, remiser } from "@/lib/cours/vendre";
 import type { Barres } from "@/lib/cours/types";
 import type { LigneCompte } from "./outils";
@@ -31,6 +32,7 @@ export interface FicheCalcul {
   calcul: (v: Record<string, number>) => { lignes: LigneCompte[]; phrase: string; barres?: Barres };
 }
 const argent = (x: number) => dt(Math.round(x));
+const md = (x: number) => `${nb(x, Number.isInteger(Math.round(x * 1000) / 1000) ? 0 : 2)}\u00a0MD`;
 const fiche = <K extends string>(depart: Record<K, number>, champs: (Omit<Champ, "id"> & { id: K })[], calcul: (v: Record<K, number>) => ReturnType<FicheCalcul["calcul"]>): FicheCalcul =>
   ({ depart, champs, calcul: calcul as FicheCalcul["calcul"] });
 
@@ -1321,6 +1323,135 @@ export const CALCULS: Record<string, FicheCalcul> = {
         { nom: "Avec un guichet de plus", calcul: "même formule", montant: dire(y) },
       ],
       phrase: x === null ? "Il arrive plus de monde que l'on ne peut en servir : la file s'allonge **sans fin**." : taux > 0.8 ? "Au-dessus de 80 %, un seul client de plus **change tout**." : "Il reste du temps libre pour absorber les moments de foule.",
+    };
+  }),
+  lancement: fiche({ capital: 12, depart: 6, pas: 3, sp: 0.65, variables: 0.2, fixes: 2 }, [
+    { id: "capital", nom: "Capital versé", min: 3, max: 40, pas: 1, lire: md },
+    { id: "depart", nom: "Primes de la première année", min: 1, max: 40, pas: 1, lire: md },
+    { id: "pas", nom: "Primes en plus chaque année", min: 0, max: 20, pas: 1, lire: md },
+    { id: "sp", nom: "Sinistres pour 100 DT de primes", min: 0.4, max: 1.1, pas: 0.01, lire: (v) => nb(v * 100, 0) },
+    { id: "variables", nom: "Commissions et frais qui suivent les ventes", min: 0.05, max: 0.4, pas: 0.01, lire: (v) => pct(v, 0) },
+    { id: "fixes", nom: "Frais fixes par an", min: 0.5, max: 10, pas: 0.5, lire: md },
+  ], ({ capital, depart, pas, sp, variables, fixes }) => {
+    const x = fonder(capital, depart, pas, sp, variables, fixes, 0.7), fin = x[4]!, garde = 1 - sp - variables, moitie = x.find((a) => a.fonds < capital / 2);
+    return {
+      lignes: [
+        { nom: "Résultat de la première année", calcul: `${nb(depart)} × ${pct(garde, 0)} − ${nb(fixes)}`, montant: md(x[0]!.resultat) },
+        { nom: "Résultat de la cinquième année", calcul: `${nb(fin.primes)} × ${pct(garde, 0)} − ${nb(fixes)}`, montant: md(fin.resultat) },
+        { nom: "Fonds propres après cinq ans", calcul: "capital + les cinq résultats", montant: md(fin.fonds), fort: true },
+        { nom: "Marge exigée, méthode des primes", calcul: `${nb(fin.primes)} × 20 % × 70 %`, montant: md(fin.marge) },
+      ],
+      phrase: moitie ? `Les fonds propres passent sous la moitié du capital dès l'année **${moitie.an}**. Les associés devront se réunir.` : fin.fonds < fin.marge ? "La compagnie vit encore, mais sa marge **ne suffit plus**." : garde > 0 && fin.resultat > 0 ? `La compagnie gagne de l'argent à partir de **${md(fixes / garde)}** de primes.` : "La compagnie tient cinq ans, mais elle **perd encore** de l'argent.",
+      barres: { alt: "Fonds propres au bout de cinq ans et marge exigée.", unite: "MD", dec: 2, items: [{ nom: "Capital de départ", v: capital, c: "cie" }, { nom: "Après cinq ans", v: Math.round(fin.fonds * 100) / 100, c: fin.fonds < fin.marge ? "cout" : "prix" }, { nom: "Marge exigée", v: Math.round(fin.marge * 100) / 100, c: "taxe" }] },
+    };
+  }),
+  recompense: fiche({ primes: 60, sp: 0.75, frais: 0.28, ventes: 0.001, resultat: 0.05 }, [
+    { id: "primes", nom: "Primes vendues", min: 5, max: 200, pas: 5, lire: md },
+    { id: "sp", nom: "Sinistres", min: 0.4, max: 1.1, pas: 0.01, lire: (v) => pct(v, 0) },
+    { id: "frais", nom: "Frais et commissions", min: 0.1, max: 0.5, pas: 0.01, lire: (v) => pct(v, 0) },
+    { id: "ventes", nom: "Prime sur les ventes", min: 0, max: 0.005, pas: 0.0005, lire: (v) => pct(v, 2) },
+    { id: "resultat", nom: "Prime sur le résultat", min: 0, max: 0.2, pas: 0.01, lire: (v) => pct(v, 0) },
+  ], ({ primes, sp, frais, ventes, resultat }) => {
+    const x = recompenser(primes, sp, frais, ventes, resultat);
+    return {
+      lignes: [
+        { nom: "Résultat technique de la compagnie", calcul: `${nb(primes)} × (100 % − ${pct(sp, 0)} − ${pct(frais, 0)})`, montant: md(x.resultat), fort: true },
+        { nom: "Prime sur les ventes", calcul: `${nb(primes)} MD × ${pct(ventes, 2)}`, montant: argent(x.ventes * 1e6) },
+        { nom: "Prime sur le résultat", calcul: "rien si le résultat est négatif", montant: argent(x.technique * 1e6) },
+      ],
+      phrase: x.resultat < -1e-9 && x.ventes > 0 ? `Avec une prime sur les ventes, le chef gagne **${argent(x.ventes * 1e6)}** pendant que la compagnie perd.` : x.resultat < -1e-9 ? "La compagnie perd, et personne n'est récompensé." : "Le chef et la compagnie gagnent **ensemble**. Reste à vérifier les provisions.",
+    };
+  }),
+  equipe: fiche({ dossiers: 12_000, minutes: 55, jours: 220, heures: 6, absence: 0 }, [
+    { id: "dossiers", nom: "Dossiers par an", min: 500, max: 60_000, pas: 500, lire: (v) => nb(v) },
+    { id: "minutes", nom: "Minutes par dossier", min: 5, max: 240, pas: 5, lire: (v) => nb(v) },
+    { id: "jours", nom: "Jours de travail par an", min: 180, max: 240, pas: 5, lire: (v) => nb(v) },
+    { id: "heures", nom: "Heures utiles par jour", min: 3, max: 8, pas: 0.5, lire: (v) => nb(v) },
+    { id: "absence", nom: "Absences", min: 0, max: 0.3, pas: 0.01, lire: (v) => pct(v, 0) },
+  ], ({ dossiers, minutes, jours, heures, absence }) => {
+    const x = equiper(dossiers, minutes, jours, heures, absence), y = equiper(dossiers, minutes - 1, jours, heures, absence);
+    return {
+      lignes: [
+        { nom: "Travail à faire", calcul: `${nb(dossiers)} × ${nb(minutes)} ÷ 60`, montant: `${nb(x.travail, 0)} heures` },
+        { nom: "Une personne", calcul: `${nb(jours)} × ${nb(heures)} × ${pct(1 - absence, 0)}`, montant: `${nb(x.personne, 0)} heures` },
+        { nom: "Équipe exacte", calcul: "travail ÷ personne", montant: nb(x.exact, 1) },
+        { nom: "Équipe réelle", calcul: "arrondi vers le haut", montant: nb(x.equipe), fort: true },
+      ],
+      phrase: `Une minute gagnée par dossier libère **${nb(x.travail - y.travail, 0)} heures** par an.`,
+    };
+  }),
+  panne: fiche({ rythme: 60, copie: 8, arret: 5, minutes: 6, personnes: 40, heure: 20 }, [
+    { id: "rythme", nom: "Opérations par heure", min: 5, max: 500, pas: 5, lire: (v) => nb(v) },
+    { id: "copie", nom: "Heures depuis la dernière copie", min: 0, max: 48, pas: 1, lire: (v) => nb(v) },
+    { id: "arret", nom: "Heures d'arrêt", min: 0, max: 72, pas: 1, lire: (v) => nb(v) },
+    { id: "minutes", nom: "Minutes pour retaper une opération", min: 1, max: 30, pas: 1, lire: (v) => nb(v) },
+    { id: "personnes", nom: "Personnes bloquées", min: 1, max: 400, pas: 1, lire: (v) => nb(v) },
+    { id: "heure", nom: "Coût d'une heure de travail", min: 5, max: 60, pas: 1, lire: argent },
+  ], ({ rythme, copie, arret, minutes, personnes, heure }) => {
+    const x = tomber(rythme, copie, arret, minutes, heure, personnes);
+    return {
+      lignes: [
+        { nom: "Opérations perdues", calcul: `${nb(rythme)} × ${nb(copie)}`, montant: nb(x.perdues) },
+        { nom: "Tout retaper", calcul: `${nb(x.ressaisie, 1)} heures × ${nb(heure)}`, montant: argent(x.reprise) },
+        { nom: "Personnes qui attendent", calcul: `${nb(arret)} × ${nb(personnes)} × ${nb(heure)}`, montant: argent(x.immobile) },
+        { nom: "Coût visible", calcul: "retaper + attendre", montant: argent(x.total), fort: true },
+      ],
+      phrase: x.total === 0 ? "Aucune perte : une copie à la minute et une machine de secours. C'est rare, et cher." : x.reprise > x.immobile ? "C'est la **vieille copie** qui coûte le plus. Copiez plus souvent." : "C'est **l'arrêt** qui coûte le plus. Préparez une machine de secours.",
+    };
+  }),
+  impot: fiche({ comptable: 4_800_000, ajoute: 600_000, retire: 400_000, ca: 40_000_000 }, [
+    { id: "comptable", nom: "Bénéfice avant impôt des comptes", min: -5_000_000, max: 30_000_000, pas: 100_000, lire: argent },
+    { id: "ajoute", nom: "Dépenses refusées par l'impôt", min: 0, max: 5_000_000, pas: 50_000, lire: argent },
+    { id: "retire", nom: "Pertes anciennes et autres déductions", min: 0, max: 10_000_000, pas: 50_000, lire: argent },
+    { id: "ca", nom: "Chiffre d'affaires brut", min: 1_000_000, max: 400_000_000, pas: 1_000_000, lire: argent },
+  ], ({ comptable, ajoute, retire, ca }) => {
+    const x = imposer(comptable, ajoute, retire, ca);
+    return {
+      lignes: [
+        { nom: "Résultat fiscal", calcul: "bénéfice + refusé − déduit", montant: argent(x.fiscal) },
+        { nom: "Impôt sur les sociétés", calcul: x.auMinimum ? `minimum : ${nb(ca)} × 0,2 %` : `${nb(x.fiscal)} × 40 %`, montant: argent(x.impot) },
+        { nom: "Contribution sociale solidaire", calcul: "4 %, au moins 500 DT", montant: argent(x.sociale) },
+        { nom: "Contribution de 4 %", calcul: "au moins 10 000 DT", montant: argent(x.secu) },
+        { nom: "Total", calcul: "les trois lignes", montant: argent(x.total), fort: true },
+      ],
+      phrase: x.auMinimum ? "Le **minimum d'impôt** prend la main : on paie, même avec peu ou pas de bénéfice." : comptable > 0 ? `L'État reçoit **${pct(x.total / comptable, 1)}** du bénéfice affiché dans les comptes.` : "Les comptes montrent une perte, mais le résultat fiscal est positif : on paie quand même.",
+    };
+  }),
+  parite: fiche({ va: 120, na: 6, vb: 45, nb: 3 }, [
+    { id: "va", nom: "Valeur de l'absorbante", min: 10, max: 500, pas: 5, lire: md },
+    { id: "na", nom: "Ses actions, en millions", min: 1, max: 50, pas: 0.5, lire: (v) => nb(v) },
+    { id: "vb", nom: "Valeur de l'absorbée", min: 5, max: 500, pas: 5, lire: md },
+    { id: "nb", nom: "Ses actions, en millions", min: 1, max: 50, pas: 0.5, lire: (v) => nb(v) },
+  ], (v) => {
+    const x = echanger(v.va, v.na, v.vb, v.nb);
+    return {
+      lignes: [
+        { nom: "Une action de l'absorbante", calcul: `${nb(v.va)} ÷ ${nb(v.na)}`, montant: dt(x.a, 2) },
+        { nom: "Une action de l'absorbée", calcul: `${nb(v.vb)} ÷ ${nb(v.nb)}`, montant: dt(x.b, 2) },
+        { nom: "Parité", calcul: `${nb(x.b, 2)} ÷ ${nb(x.a, 2)}`, montant: nb(x.parite, 3) },
+        { nom: "Actions nouvelles, en millions", calcul: `${nb(v.nb)} × ${nb(x.parite, 3)}`, montant: nb(x.nouvelles, 3) },
+        { nom: "Part des associés absorbés", calcul: "nouvelles ÷ total", montant: pct(x.part, 1), fort: true },
+      ],
+      phrase: x.part > 0.5 ? "Les associés de l'absorbée deviennent **majoritaires**. Qui absorbe qui, vraiment ?" : x.part >= 1 / 3 ? "Ils dépassent **un tiers** des voix : ils peuvent peser sur les grandes décisions." : `Ils détiennent **${pct(x.part, 1)}** du nouvel ensemble, soit exactement leur part de la valeur.`,
+    };
+  }),
+  reconstitution: fiche({ sinistre: 3, priorite: 1, hauteur: 4, prime: 400_000, taux: 1 }, [
+    { id: "sinistre", nom: "Montant du sinistre", min: 0, max: 60, pas: 0.5, lire: md },
+    { id: "priorite", nom: "L'étage commence à", min: 0.5, max: 20, pas: 0.5, lire: md },
+    { id: "hauteur", nom: "Hauteur de l'étage", min: 1, max: 40, pas: 0.5, lire: md },
+    { id: "prime", nom: "Prime de l'étage", min: 50_000, max: 5_000_000, pas: 50_000, lire: argent },
+    { id: "taux", nom: "Taux de reconstitution", min: 0, max: 1.5, pas: 0.25, lire: (v) => pct(v, 0) },
+  ], ({ sinistre, priorite, hauteur, prime, taux }) => {
+    const x = reconstituer(sinistre, priorite, hauteur, prime, taux), bas = Math.min(sinistre, priorite);
+    return {
+      lignes: [
+        { nom: "Payé par le réassureur", calcul: `au-dessus de ${nb(priorite)}, ${nb(hauteur)} au plus`, montant: md(x.reassureur), fort: true },
+        { nom: "Gardé par la compagnie", calcul: x.trou > 0 ? `${nb(bas)} en bas, ${nb(x.trou)} au-dessus du toit` : "sous l'étage", montant: md(bas + x.trou) },
+        { nom: "Part de l'étage utilisée", calcul: `${nb(x.reassureur)} ÷ ${nb(hauteur)}`, montant: pct(x.usage, 0) },
+        { nom: "Prime de reconstitution", calcul: `${nb(prime)} × ${pct(x.usage, 0)} × ${pct(taux, 0)}`, montant: argent(x.supplement) },
+      ],
+      phrase: x.trou > 0 ? `Le sinistre **dépasse le toit** : ${md(x.trou)} reviennent à la compagnie.` : x.reassureur === 0 ? "L'étage n'a pas servi : le sinistre reste au **rez-de-chaussée**." : `L'étage est de nouveau plein pour **${argent(x.supplement)}**.`,
+      barres: { alt: "Partage du sinistre.", unite: "MD", dec: 1, items: [{ nom: "Compagnie", v: bas + x.trou, c: "cout" }, { nom: "Réassureur", v: x.reassureur, c: "prix" }] },
     };
   }),
   //SUITE

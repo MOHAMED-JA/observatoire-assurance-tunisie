@@ -59,6 +59,13 @@ import { marketing } from "./marketing";
 import { banqueassurance } from "./banqueassurance";
 import { appeloffres } from "./appeloffres";
 import { accueil } from "./accueil";
+import { creercompagnie } from "./creercompagnie";
+import { gouvernance } from "./gouvernance";
+import { equipes } from "./equipes";
+import { systemes } from "./systemes";
+import { fiscalite } from "./fiscalite";
+import { fusion } from "./fusion";
+import { reassurance2 } from "./reassurance2";
 import { produit } from "./produit";
 import { grandrisque } from "./grandrisque";
 import { actuariat } from "./actuariat";
@@ -124,6 +131,13 @@ export const CHAPITRES: Record<string, (m: Marche) => Chapitre> = {
   conformite,
   fraude,
   numerique,
+  creercompagnie,
+  gouvernance,
+  equipes,
+  systemes,
+  fiscalite,
+  fusion,
+  reassurance2,
   histoire,
   marche,
   maghreb,

@@ -98,6 +98,18 @@ export const PLAN: PartiePlan[] = [
     ],
   },
   {
+    titre: "Diriger", x: "Fonder une compagnie, la conduire, payer ses impôts, la marier ou la sauver.",
+    chapitres: [
+      { id: "creercompagnie", titre: "Créer une compagnie", x: "Le capital, le dossier d'agrément et trois courbes, dont une laide.", calculs: "plan sur cinq ans, point d'équilibre" },
+      { id: "gouvernance", titre: "La gouvernance", x: "Conseil, comités, conflits d'intérêts : qui décide, qui vérifie, qui sort de la pièce.", calculs: "prime d'un dirigeant" },
+      { id: "equipes", titre: "Conduire des équipes", x: "Compter le travail, recruter, transmettre et mesurer sans abîmer.", calculs: "taille d'une équipe, coût d'un départ" },
+      { id: "systemes", titre: "L'informatique et les données", x: "Le voyage d'un contrat, les clés, les copies et l'escalier jusqu'à la facture.", calculs: "coût d'une panne, doublons" },
+      { id: "fiscalite", titre: "La fiscalité d'une compagnie", x: "L'impôt que l'on supporte et celui que l'on transporte, avec le calendrier.", calculs: "résultat fiscal, impôt, minimum, acomptes" },
+      { id: "fusion", titre: "Fusion, redressement, liquidation", x: "Se marier, se soigner ou fermer, et ce que devient le contrat du client.", calculs: "parité d'échange, file des créanciers" },
+      { id: "reassurance2", titre: "La réassurance, deuxième niveau", x: "Le prix d'un étage, la reconstitution, l'événement et la signature d'en face.", calculs: "taux d'un étage, reconstitution, commission à échelle" },
+    ],
+  },
+  {
     titre: "Le secteur", x: "La Tunisie en chiffres, ses voisins, son climat et vos débuts.",
     chapitres: [
       { id: "histoire", titre: "L'histoire de l'assurance", x: "De Babylone à Tunis Re : qui a inventé quoi, et pourquoi." },
