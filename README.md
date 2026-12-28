@@ -193,6 +193,7 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Com
   résoudre** (`/apprendre/cours/parcours/`, `web/content/cours/parcours.ts` et `dossiers.ts`), calculs refaits par `web/tests/unit/cours-pratique.test.ts` ;
   **une affiche par chapitre** (`web/scripts/cours/affiches.tsx`, essentiel, formule, termes et QR code), mise en page par `construire.mjs --affiches`
   dans `public/documents/affiches-grand-livre.pdf`, puis découpée par `npm run build`.
+  **Version pour les réseaux** (82 pages, un résumé par chapitre) : `node scripts/cours/linkedin.mjs <journal de construire.mjs> <fichier>`.
   Contenu : `web/content/cours/` ; calculs : `web/lib/cours/` ; affichage : `web/components/cours/`. Le cours est une
   **édition** : ses phrases commentent les chiffres figés de `content/cours/donnees.json` et ne suivent pas la collecte
   quotidienne. Après une modification, refaire le PDF depuis `web/` : `node scripts/cours/construire.mjs <dossier temporaire>`,
