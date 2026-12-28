@@ -3450,12 +3450,16 @@ test("cours : exercice corrigé et gardé, simulateur qui réagit", async ({ pag
   expect(await atelier.innerText()).not.toBe(avant);
 });
 
-test("cours : aucun chapitre ne déborde sur un petit téléphone, clair et sombre accessibles", async ({ page }) => {
+// le livre grandit : chaque partie contrôle un chapitre sur six, ensemble elles les contrôlent tous
+const PARTIES = 6;
+for (let partie = 0; partie < PARTIES; partie++) test(`cours : aucun chapitre ne déborde sur un petit téléphone, clair et sombre accessibles (${partie + 1}/${PARTIES})`, async ({ page }) => {
   test.setTimeout(150_000);
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("fr/apprendre/");
   const liens = await page.locator("#plan a").evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+  expect(liens.length).toBeGreaterThan(PARTIES);
   for (const [i, url] of liens.entries()) {
+    if (i % PARTIES !== partie) continue;
     await page.emulateMedia({ colorScheme: i % 2 ? "dark" : "light" });
     await page.goto(url);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), url).toBeLessThanOrEqual(0);
