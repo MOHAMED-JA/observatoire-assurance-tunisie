@@ -5,6 +5,7 @@ import type { Bloc } from "@/lib/cours/types";
 import { typo } from "@/lib/cours/typo";
 import { lireChapitre } from "./edition";
 import { IDS } from "./plan";
+import { THEMES } from "./questions";
 import pages from "./pages-pdf.json";
 
 const terme = (id: string) => (TERMES as Record<string, { fr: string; ar: string; en: string }>)[id];
@@ -33,6 +34,8 @@ function morceaux(b: Bloc): string[] {
 const FORTS = new Set<Bloc["t"]>(["h3", "definition", "formule"]);
 
 export function indexCours(): SectionIndexee[] {
+  const questions = new Map<string, [string, string][]>();
+  for (const x of THEMES.flatMap((t) => t.questions)) { const k = `${x.c}#${x.s}`; questions.set(k, [...(questions.get(k) ?? []), [typo(x.q), typo(x.r)]]); }
   return IDS.flatMap((id) => {
     const ch = lireChapitre(id), base = { c: id, n: ch.numero, ch: typo(ch.titre) };
     const entree = (s: string, sn: string, titre: string, blocs: Bloc[]): SectionIndexee => {
@@ -41,7 +44,7 @@ export function indexCours(): SectionIndexee[] {
       return {
         ...base, s, sn, t: brut(titre), x: blocs.flatMap(morceaux).filter(Boolean).map(brut),
         f: [...new Set(blocs.flatMap((b) => ("titre" in b ? [b.titre] : FORTS.has(b.t) ? morceaux(b) : [])))].map(brut),
-        m: ids.map(terme).filter((t) => !!t).map((t) => `${typo(t.fr)} · ${t.en} · ${t.ar}`), ...(page && { p: page }),
+        m: ids.map(terme).filter((t) => !!t).map((t) => `${typo(t.fr)} · ${t.en} · ${t.ar}`), ...(page && { p: page }), ...(questions.has(`${id}#${s}`) && { q: questions.get(`${id}#${s}`)! }),
       };
     };
     const p = (x: string): Bloc => ({ t: "p", x });

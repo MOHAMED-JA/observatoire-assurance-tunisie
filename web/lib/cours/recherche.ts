@@ -6,11 +6,12 @@ export interface SectionIndexee {
   /** titres, définitions et formules */ f: string[];
   /** termes traduits « français · anglais · arabe » */ m: string[];
   /** page du PDF */ p?: number;
+  /** questions-réponses qui renvoient à cette section */ q?: [string, string][];
 }
 export interface Trouvaille { e: SectionIndexee; extrait: string; score: number }
 
 export const plier = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\bs\/p\b/g, "sp").replace(/[\s\u2019'’-]+/g, " ");
-const VIDES = new Set("de la le les des du et en a au aux un une l d pour par sur dans est ce que qui quoi quel quelle quels quelles comment calculer calcul the of and what how is ou c se son sa ses avec il y".split(" "));
+const VIDES = new Set("de la le les des du et en a au aux un une l d pour par sur dans est ce que qui quoi quel quelle quels quelles comment calculer calcul the of and what how is ou c se son sa ses avec sans il y".split(" "));
 /** Autres façons de dire la même chose, déjà pliées. */
 const SENS: Record<string, string[]> = {
   tua: ["taxe unique"], ttc: ["prime totale", "toutes taxes comprises"], ht: ["hors taxe", "prime nette"], rc: ["responsabilite civile"], ppna: ["primes non acquises", "prime non acquise"], psap: ["sinistres a payer"], sap: ["sinistres a payer"],
@@ -90,5 +91,40 @@ export function chercher(index: Prepare[], q: string): { mots: Mot[]; proches: b
   return {
     mots: ms, proches: max < ms.length,
     trouvailles: notes.filter((n) => n.vus >= seuil).sort((a, b) => b.score - a.score || a.p.e.n - b.p.e.n).map(({ p, score }) => ({ e: p.e, score, extrait: extraire(p, ms) })),
+  };
+}
+
+/** Une question du livre, avec l'endroit qui l'explique. */
+export interface Reponse { q: string; r: string; n: number; ch: string; sn: string; t: string; lien: string }
+export interface ReponsePreparee { e: Reponse; q: string; r: string }
+export const preparerReponses = (xs: Reponse[]): ReponsePreparee[] => xs.map((e) => ({ e, q: plier(e.q), r: plier(e.r) }));
+export const reponsesDe = (index: SectionIndexee[]): Reponse[] =>
+  index.flatMap((e) => (e.q ?? []).map(([q, r]) => ({ q, r, n: e.n, ch: e.ch, sn: e.sn, t: e.t, lien: `${e.c}/#${e.s}` })));
+
+/** Mots de liaison d'une question tapée en entier. */
+const LIAISONS = new Set("je tu il elle on nous vous ils elles me te mon ma mes ton ta tes votre vos notre nos leur leurs si suis es ont ai as sont etre avoir faire fait peut puis dois doit faut quand combien pourquoi ou apres avant sans avec etait".split(" "));
+/** Formes d'un même mot que la simple coupe des finales ne réunit pas. */
+const PROCHES: Record<string, string[]> = {
+  vole: ["vol"], volee: ["vol"], voler: ["vol"], paie: ["payer", "paye", "impayee"], payer: ["paie", "paye", "impayee"], paye: ["payer", "paie"], vend: ["vendre", "vendu"], vendre: ["vends", "vendue"], blesse: ["accident", "blessure"], salarie: ["travail"], travail: ["salarie"],
+  constat: ["choc", "accident"], refuse: ["refus"], refus: ["refuse"], brule: ["incendie", "feu"], feu: ["incendie"], incendie: ["feu", "brule"], mort: ["deces"], meurt: ["deces"], deces: ["meurt"], choisir: ["choix"], quitter: ["resilier"], resilier: ["quitter", "resiliation"], annuler: ["resilier"], arreter: ["resilier"], cout: ["prix", "coute"], coute: ["prix"], tarif: ["prix"],
+};
+/** Coupe les finales courantes : « inondée » et « inondation » se rejoignent. */
+const racine = (m: string) => { const r = m.replace(/(ations?|ements?|ees?|er|es?|ant)$/, ""); return r !== m && r.length >= 4 ? [r] : []; };
+/** Les questions les plus proches. Un mot rare compte plus qu'un mot courant ; il faut réunir l'essentiel de la demande. */
+export function repondre(xs: ReponsePreparee[], q: string): { mots: Mot[]; reponses: Reponse[] } {
+  const tous = mots(q).map(({ mot, formes }) => ({ mot, formes: [...new Set([mot, ...(PROCHES[mot] ?? []), ...racine(mot), ...formes.slice(1)])], voisins: formes.slice(1) })), forts = tous.filter((m) => !LIAISONS.has(m.mot)), ms = forts.length ? forts : tous;
+  if (!ms.length) return { mots: ms, reponses: [] };
+  // présence d'un mot : entière dans la question, moindre dans la réponse ou par un synonyme
+  const presence = (p: ReponsePreparee, m: (typeof ms)[number]) => Math.max(...m.formes.map((f, i) => {
+    const re = cherche(f), force = !i ? 1 : m.voisins.includes(f) ? 0.7 : 0.95;
+    return p.q.search(re) >= 0 ? force : p.r.search(re) >= 0 ? force * 0.8 : 0;
+  }));
+  const grille = xs.map((p) => ms.map((m) => presence(p, m)));
+  const poids = ms.map((_, k) => Math.log(1 + xs.length / (1 + grille.filter((g) => g[k]! > 0).length)));
+  const total = poids.reduce((a, b) => a + b, 0);
+  return {
+    mots: ms,
+    reponses: grille.map((g, i) => ({ e: xs[i]!.e, score: g.reduce((n, x, k) => n + x * poids[k]!, 0) / total, long: xs[i]!.q.length }))
+      .filter((x) => x.score >= 0.5).sort((a, b) => b.score - a.score || a.long - b.long).map((x) => x.e),
   };
 }

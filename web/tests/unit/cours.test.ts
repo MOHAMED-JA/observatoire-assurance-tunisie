@@ -58,8 +58,8 @@ describe("cours : structure", () => {
     for (const [id, t] of Object.entries(TERMES)) expect(/[\u0600-\u06ff]/.test(t.ar) && Boolean(t.fr && t.en), id).toBe(true);
   });
 
-  it("aucune marque de mise en forme ni valeur manquante dans le texte affiché, à l'écran comme sur papier", () => {
-    for (const c of chapitres) for (const papier of [false, true]) {
+  it.each(chapitres.map((c) => [c.id, c] as const))("%s : aucune marque de mise en forme ni valeur manquante dans le texte affiché, à l'écran comme sur papier", (_, c) => {
+    for (const papier of [false, true]) {
       const t = texte(rendu(c, papier));
       expect(t.match(/.{0,40}(\*\*|\[\[|\]\]|undefined|NaN|Infinity|\[object).{0,20}/)?.[0], c.id).toBeUndefined();
       // 50,709 % : un pourcentage du texte n'a jamais trois décimales (tables de mortalité et taux de prime exceptés)

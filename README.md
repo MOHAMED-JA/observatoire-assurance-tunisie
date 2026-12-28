@@ -180,6 +180,8 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Com
 - **Le Grand Livre de l'Assurance** (onglet Cours, 28/12/2026) : 79 chapitres en français (et un classeur d'exercices Excel, `web/public/documents/classeur-grand-livre-assurance.xlsx`), du premier contrat aux comptes de la compagnie, avec exemples
   chiffrés, figures, simulateurs, exercices corrigés et textes tunisiens ; termes techniques traduits en arabe et en
   anglais. Une page par chapitre (`/apprendre/cours/<id>/`) et un PDF complet (`web/public/documents/cours-assurance-tunisie.pdf`).
+  **Questions-réponses** (`/apprendre/cours/questions/`, `web/content/cours/questions/`) : plus de 500 questions en 13 thèmes, chacune
+  avec une réponse courte et la section qui l'explique ; elles répondent aussi dans la recherche du livre et forment une annexe du PDF.
   Contenu : `web/content/cours/` ; calculs : `web/lib/cours/` ; affichage : `web/components/cours/`. Le cours est une
   **édition** : ses phrases commentent les chiffres figés de `content/cours/donnees.json` et ne suivent pas la collecte
   quotidienne. Après une modification, refaire le PDF depuis `web/` : `node scripts/cours/construire.mjs <dossier temporaire>`,

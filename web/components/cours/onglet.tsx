@@ -1,10 +1,11 @@
 import "@fontsource-variable/bricolage-grotesque/wght.css";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Download, MessageCircleQuestion } from "lucide-react";
 import Link from "next/link";
 import { EDITION, PDF_COURS } from "@/content/cours/edition";
 import { IDS } from "@/content/cours/plan";
+import { NB_QUESTIONS } from "@/content/cours/questions";
 import { fmtDate, numberFormat, type Locale } from "@/lib/format";
 import { getCoursDict } from "@/lib/i18n-cours";
 import { PATHS } from "@/lib/nav";
@@ -42,6 +43,9 @@ export function OngletCours({ locale }: { locale: Locale }) {
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href={adresseChapitre(locale, IDS[0]!)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4 py-2 text-[15px] font-semibold text-accent-ink">
           {t.plan} <ArrowRight size={18} aria-hidden className="rtl:rotate-180" />
+        </Link>
+        <Link href={adresseChapitre(locale, "questions")} data-testid="cours-questions-lien" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-[15px] font-semibold hover:bg-surface-2">
+          <MessageCircleQuestion size={18} aria-hidden className="shrink-0" />{t.questionsLien.replace("{n}", numberFormat(locale, {}).format(NB_QUESTIONS))}
         </Link>
         <LienPdf locale={locale} />
       </div>

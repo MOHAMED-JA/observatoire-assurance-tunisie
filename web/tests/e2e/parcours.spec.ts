@@ -3410,6 +3410,34 @@ test("cours : recherche par mots-clés, du champ à la bonne section", async ({ 
   await axe(page);
 });
 
+test("cours : questions-réponses, une question entière donne sa réponse et mène à la section", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("fr/apprendre/");
+  await page.getByTestId("cours-questions-lien").click();
+  await expect(page).toHaveURL(/\/cours\/questions\/$/);
+  await expect(page.locator("details")).toHaveCount(13);
+  await page.locator("#voiture summary").click();
+  await expect(page.locator("#voiture li").first()).toBeVisible();
+  await axe(page);
+  const champ = page.getByRole("textbox", { name: "Posez votre question" }), reponses = page.getByTestId("questions-resultats").getByRole("listitem");
+  await champ.fill("zzzzqq");
+  await expect(page.getByTestId("questions-total")).toContainText("Aucune question");
+  await champ.fill("ma voiture est volée");
+  await expect(reponses.first()).toContainText("incendie et vol");
+  await axe(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  await reponses.first().getByRole("link").click();
+  await expect(page).toHaveURL(/\/cours\/auto\/#garanties$/);
+  // la réponse directe apparaît aussi au-dessus des sections, dans la recherche du livre
+  await page.getByTestId("cours-recherche").getByRole("textbox").fill("accident sans constat");
+  await expect(page.getByTestId("cours-directes").getByRole("listitem").first()).toContainText("police");
+  await page.goto("ar/apprendre/cours/questions/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("أسئلة وأجوبة");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/fr\/apprendre\/cours\/questions\/$/);
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
 test("cours : examen corrigé question par question, score gardé, sections à relire", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("fr/apprendre/cours/examen/");

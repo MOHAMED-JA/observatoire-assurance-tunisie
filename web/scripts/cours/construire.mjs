@@ -69,8 +69,10 @@ for (const [i, ch] of chapitres.entries()) {
   debuts[ch.n] = suivante;
   suivante += composees.length + 1;
 }
-// annexes : le formulaire tient sur une page, le lexique sur ce qu'il faut
-if (!seuls.length) Object.assign(debuts, { formulaire: suivante, lexique: suivante + 1 });
+// annexes : leur première page est lue dans le PDF, après une première impression
+const ANNEXES = seuls.length ? [] : await page.evaluate(() => [...document.querySelectorAll(".c-annexe")].map((e) => [e.id, e.querySelector("h2").textContent + e.querySelector("p").textContent.slice(0, 30)]));
+const plat = (s) => s.normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
+const lire = () => execFileSync("pdftotext", [join(sortie, `${nom}.pdf`), "-"], { maxBuffer: 1e8 }).toString().split("\f");
 const imprimer = async () => {
   await page.evaluate((d) => { for (const e of document.querySelectorAll("[data-page]")) e.textContent = d[e.dataset.page]; }, debuts);
   await page.pdf({ path: join(sortie, `${nom}.pdf`), printBackground: true, preferCSSPageSize: true, tagged: true, outline: true, timeout: 0 });
@@ -78,9 +80,13 @@ const imprimer = async () => {
 await imprimer();
 if (!seuls.length) {
   // la table des matières peut gagner ou perdre une page : le premier chapitre donne le décalage de tous les autres
-  const lues = execFileSync("pdftotext", [join(sortie, `${nom}.pdf`), "-"], { maxBuffer: 1e8 }).toString().split("\f");
-  const ecart = lues.findIndex((x) => /^\s*Chapitre 1, partie/m.test(x)) + 1 - debuts[1];
-  if (ecart) { for (const k of Object.keys(debuts)) debuts[k] += ecart; await imprimer(); }
+  const lues = lire(), ecart = lues.findIndex((x) => /^\s*Chapitre 1, partie/m.test(x)) + 1 - debuts[1];
+  for (const k of Object.keys(debuts)) debuts[k] += ecart;
+  for (const [id, debut] of ANNEXES) {
+    debuts[id] = lues.findIndex((x, k) => k + 1 >= suivante + ecart && plat(x).includes(plat(debut))) + 1;
+    if (!debuts[id]) throw new Error(`Annexe introuvable dans le PDF : ${id}`);
+  }
+  await imprimer();
 }
 // dessins du site : une image par chapitre, rendue avec les mêmes polices que le PDF
 if (!seuls.length) {
@@ -96,12 +102,11 @@ if (!seuls.length) {
 await nav.close();
 // page de chaque section, pour la recherche du site
 if (!seuls.length) {
-  const plat = (s) => s.normalize("NFKC").replace(/[^\p{L}\p{N}]+/gu, "").toLowerCase();
-  const textes = execFileSync("pdftotext", [join(sortie, `${nom}.pdf`), "-"], { maxBuffer: 1e8 }).toString().split("\f");
+  const textes = lire();
   const index = {};
   for (const ch of chapitres) if (!plat(textes[debuts[ch.n] - 1]).includes(plat(ch.titre))) throw new Error(`Le chapitre ${ch.n} ne commence pas page ${debuts[ch.n]}`);
   for (const ch of chapitres) {
-    const fin = debuts[ch.n + 1] ?? debuts.formulaire;
+    const fin = debuts[ch.n + 1] ?? debuts[ANNEXES[0][0]];
     let depart = debuts[ch.n] + 1; // la première page est l'ouverture
     for (const s of ch.sections) {
       // le numéro, dans la marge, n'est pas toujours extrait juste avant le titre
@@ -114,5 +119,5 @@ if (!seuls.length) {
   writeFileSync(join(racine, "content/cours/pages-pdf.json"), `${JSON.stringify(index, null, 1)}\n`);
 }
 const total = (readFileSync(join(sortie, `${nom}.pdf`), "latin1").match(/\/Type\s*\/Page\b/g) ?? []).length;
-if (!seuls.length) console.log(`Formulaire : p. ${debuts.formulaire} ; lexique : p. ${debuts.lexique} ; ${total} pages en tout`);
+if (!seuls.length) console.log(`${ANNEXES.map(([id]) => `${id} : p. ${debuts[id]}`).join(" ; ")} ; ${total} pages en tout`);
 if (seuls.length && total !== suivante - 1) console.log(`ATTENTION : ${total} pages imprimées, ${suivante - 1} prévues`);

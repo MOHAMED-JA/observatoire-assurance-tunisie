@@ -4,6 +4,7 @@ import { ChapitreCours } from "@/components/cours/chapitre";
 import { Scene } from "@/components/cours/scenes/scene";
 import { lireChapitre } from "@/content/cours/edition";
 import { NB_CHAPITRES, numero, PLAN } from "@/content/cours/plan";
+import { NB_QUESTIONS, THEMES } from "@/content/cours/questions";
 import { TERMES } from "@/lib/cours/termes";
 import type { Chapitre } from "@/lib/cours/types";
 import { typo } from "@/lib/cours/typo";
@@ -26,7 +27,7 @@ const Table = ({ ids }: { ids: string[] }) => (
         <ol>{p.chapitres.filter((c) => ids.includes(c.id)).map((c) => <li key={c.id}><Scene id={c.id} /><a href={`#ch-${numero(c.id)}`}><span>{numero(c.id)}</span><b>{typo(c.titre)}</b><i data-page={numero(c.id)} /></a><p>{typo(c.x)}</p></li>)}</ol>
       </div>
     ))}
-    <div><h3>Annexes</h3><ol><li><a href="#formulaire"><span /><b>Formulaire</b><i data-page="formulaire" /></a><p>{typo("Toutes les formules du livre.")}</p></li><li><a href="#lexique"><span /><b>Lexique</b><i data-page="lexique" /></a><p>{typo("Les termes techniques en français, en arabe et en anglais.")}</p></li></ol></div>
+    <div><h3>Annexes</h3><ol><li><a href="#questions"><span /><b>Questions-réponses</b><i data-page="questions" /></a><p>{typo(`${NB_QUESTIONS} questions, avec une réponse courte et la section qui l'explique.`)}</p></li><li><a href="#formulaire"><span /><b>Formulaire</b><i data-page="formulaire" /></a><p>{typo("Toutes les formules du livre.")}</p></li><li><a href="#lexique"><span /><b>Lexique</b><i data-page="lexique" /></a><p>{typo("Les termes techniques en français, en arabe et en anglais.")}</p></li></ol></div>
   </section>
 );
 
@@ -49,6 +50,16 @@ const Annexes = ({ chs }: { chs: Chapitre[] }) => {
   ]);
   return (
     <>
+      <section className="cours c-annexe" id="questions">
+        <h2>Questions-réponses</h2>
+        <p>{typo(`${NB_QUESTIONS} questions que l'on se pose vraiment. Le numéro renvoie à la section qui explique la réponse.`)}</p>
+        {THEMES.map((t) => (
+          <div key={t.id} className="c-theme">
+            <h3>{typo(t.titre)}</h3>
+            <ul>{t.questions.map((x) => { const s = chs.find((ch) => ch.id === x.c)!.sections.find((y) => y.id === x.s)!; return <li key={x.q}><b>{typo(x.q)}</b> {typo(x.r)}{"\u00a0"}<a href={`#s-${s.n.replace(".", "-")}`}>{s.n}</a></li>; })}</ul>
+          </div>
+        ))}
+      </section>
       <section className="cours c-annexe" id="formulaire">
         <h2>Formulaire</h2>
         <p>{typo("Le numéro renvoie au chapitre qui explique la formule, avec un exemple.")}</p>
