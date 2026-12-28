@@ -69,6 +69,10 @@ import { reassurance2 } from "./reassurance2";
 import { probabilites } from "./probabilites";
 import { tableur } from "./tableur";
 import { takaful2 } from "./takaful2";
+import { monde } from "./monde";
+import { micro } from "./micro";
+import { ethique } from "./ethique";
+import { demain } from "./demain";
 import { produit } from "./produit";
 import { grandrisque } from "./grandrisque";
 import { actuariat } from "./actuariat";
@@ -144,6 +148,10 @@ export const CHAPITRES: Record<string, (m: Marche) => Chapitre> = {
   probabilites,
   tableur,
   takaful2,
+  monde,
+  micro,
+  ethique,
+  demain,
   histoire,
   marche,
   maghreb,

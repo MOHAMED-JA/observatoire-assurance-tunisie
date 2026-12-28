@@ -177,13 +177,13 @@ test vérifie qu'aucun indicateur publié n'est sans explication).
 ## Apprendre l'assurance (18/12/2026)
 
 Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Comprendre ») :
-- **Le Grand Livre de l'Assurance** (onglet Cours, 28/12/2026) : 75 chapitres en français (et un classeur d'exercices Excel, `web/public/documents/classeur-grand-livre-assurance.xlsx`), du premier contrat aux comptes de la compagnie, avec exemples
+- **Le Grand Livre de l'Assurance** (onglet Cours, 28/12/2026) : 79 chapitres en français (et un classeur d'exercices Excel, `web/public/documents/classeur-grand-livre-assurance.xlsx`), du premier contrat aux comptes de la compagnie, avec exemples
   chiffrés, figures, simulateurs, exercices corrigés et textes tunisiens ; termes techniques traduits en arabe et en
   anglais. Une page par chapitre (`/apprendre/cours/<id>/`) et un PDF complet (`web/public/documents/cours-assurance-tunisie.pdf`).
   Contenu : `web/content/cours/` ; calculs : `web/lib/cours/` ; affichage : `web/components/cours/`. Le cours est une
   **édition** : ses phrases commentent les chiffres figés de `content/cours/donnees.json` et ne suivent pas la collecte
-  quotidienne. Après une modification, refaire le PDF depuis `web/` : `node scripts/cours/construire.mjs public/documents`,
-  puis effacer le fichier `.html` créé à côté. Les dessins d'ouverture sont du code (`components/cours/scenes/`) : la même
+  quotidienne. Après une modification, refaire le PDF depuis `web/` : `node scripts/cours/construire.mjs <dossier temporaire>`,
+  puis copier le seul PDF dans `public/documents/`. Les dessins d'ouverture sont du code (`components/cours/scenes/`) : la même
   commande en tire les images du site (`web/public/cours/<id>.webp`). Les tests (`tests/unit/cours.test.ts`) contrôlent la numérotation, les
   renvois, les articles cités, les corrigés et les chiffres.
   **Recherche par mots-clés** dans l'onglet Cours et dans chaque chapitre (`web/lib/cours/recherche.ts`) : accents, pluriels,

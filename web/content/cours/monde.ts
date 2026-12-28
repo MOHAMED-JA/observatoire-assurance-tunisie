@@ -1,0 +1,153 @@
+/** L'assurance dans le monde et Solvabilité II : quatre réponses étrangères, puis le contrôle européen fondé sur les risques. */
+import { atelier, barres, calcul, chapitre, CODE, def, erreur, etapes, exo, formule, frise, h3, liste, p, section, source, tableau } from "@/lib/cours/rediger";
+import { agreger } from "@/lib/cours/demain";
+import { numero } from "./plan";
+
+const D = "https://www.legislation.gov.uk/eudr/2009/138/", ACC = "https://www.acc.co.nz/im-injured/injuries-we-cover/visiting-new-zealand", MOF = "https://www.mof.go.jp/english/policy/financial_system/earthquake_insurance/outline_of_earthquake_insurance.html";
+const J = [30, 5, 10, 6, 40] as const, B = agreger(J), F = agreger([12, 5, 10, 6, 40]);
+const proche = (a: number, b: number, e = 0.05) => Math.abs(a - b) < e;
+if (agreger([20, 0, 0, 0, 30]) !== 40 || agreger([0, 0, 30, 0, 40]) !== 50 || agreger([10, 0, 0, 0, 28]) !== 32 || !proche(B, 62) || !proche(F, 50.4) || !proche((80 / B) * 100, 129, 0.05) || !proche((80 / F) * 100, 158.7)) throw new Error("monde : les calculs ne correspondent plus au texte.");
+
+export function monde() {
+  return chapitre("monde", {
+    chapeau: `Une maison inondée est la même partout. La réponse, non. Ce chapitre fait le tour de quatre pays qui ont inventé leur propre solution. Puis il ouvre la règle la plus imitée au monde pour contrôler les compagnies : Solvabilité II. Le chapitre ${numero("solvabilite")} a montré la règle tunisienne ; celui-ci montre l'autre.`,
+    objectifs: ["comparer quatre solutions étrangères ;", "expliquer les trois piliers de Solvabilité II ;", "calculer un besoin de capital à deux risques ;", "lire un taux de couverture ;", "dire ce qui arrive quand le capital manque ;", "comparer la règle européenne et la règle tunisienne."],
+    ouverture: {
+      titre: "La table numéro neuf",
+      blocs: [
+        p("Une conférence internationale, à Tunis. À la table neuf, le hasard a réuni cinq assureurs. Une Néo-Zélandaise, un Japonais, une Française, un Américain. Et Wassim, jeune souscripteur tunisien, qui n'ose pas toucher au pain."),
+        p("Il lance, pour dire quelque chose : « Chez nous, après un accident, on se demande qui a tort. » La Néo-Zélandaise lève un sourcil. « Ah bon ? Chez nous, on ne se le demande **jamais**. »"),
+        p("Le Japonais pose sa fourchette. L'Américain rit. Wassim sort son carnet. Le dîner vient de devenir intéressant."),
+      ],
+      note: "Les convives et la compagnie Jasmin sont fictifs. Les règles étrangères sont réelles ; leurs sources sont en fin de chapitre. Elles décrivent la situation connue en décembre 2026.",
+    },
+    sections: [
+      section("quatre", "Quatre pays, quatre idées",
+        p("Un pays ne choisit pas seulement un prix. Il choisit **qui porte le risque** : la victime, le responsable, toutes les compagnies, ou l'État."),
+        h3("Nouvelle-Zélande : personne ne cherche le coupable"),
+        p("Un organisme public, l'ACC, indemnise toute personne blessée dans un accident, même un touriste. Peu importe la faute. En échange, la victime ne peut presque jamais demander des dommages-intérêts au responsable. Et attention : l'ACC couvre les **accidents**, pas les maladies."),
+        def("sans-faute", "Régime qui indemnise la victime sans chercher qui a commis l'erreur. On gagne du temps et des procès ; on renonce à une partie du recours."),
+        h3("Japon : l'État derrière les compagnies"),
+        p("La garantie séisme s'ajoute au contrat incendie de la maison. Elle est volontairement limitée : entre 30 et 50 % du capital incendie. Les compagnies partagent ensuite le risque avec l'État. Pour un seul séisme, le total payé ne dépasse pas 12 000 milliards de yens."),
+        calcul("La maison du voisin japonais", "Capital incendie : 30 millions de yens. Garantie séisme : 50 %. L'expert classe les dégâts « grande moitié » : le contrat paie 60 %.", [
+          ["Capital séisme", "30 × 50 %", "15 millions"], ["Versement", "15 × 60 %", "9 millions de yens", true],
+        ], "Il n'y a que quatre niveaux : 100, 60, 30 ou 5 %. L'expert ne discute pas du prix de chaque tuile. C'est moins précis, mais des milliers de familles sont payées vite."),
+        h3("France : tout le monde paie un peu"),
+        p("Chaque contrat habitation contient une surprime « catastrophe naturelle », au même taux partout. Depuis 2025, elle vaut 20 % de la prime de dommages, contre 12 % avant. Un réassureur public, la CCR, bénéficie de la garantie de l'État. La maison au bord de la rivière et celle sur la colline paient le même pourcentage. C'est un choix de solidarité."),
+        h3("États-Unis : cinquante surveillants"),
+        p("Il n'y a pas un contrôleur unique : chaque État contrôle les assureurs. Ils partagent une échelle commune, le **capital fondé sur le risque**. Plus la compagnie descend, plus le contrôleur monte."),
+        etapes("L'échelle américaine, quand le capital baisse", { etapes: [
+          { t: "Sous 200 % du seuil", x: "La compagnie doit présenter un plan.", c: "prix" },
+          { t: "Sous 150 %", x: "Le contrôleur examine la compagnie et peut imposer des mesures.", c: "cie" },
+          { t: "Sous 70 %", x: "Le contrôleur prend la direction de la compagnie.", c: "cout" },
+        ] }, { source: "Association nationale des contrôleurs américains, NAIC. L'échelle complète compte d'autres marches." }),
+        tableau("Wassim résume son dîner", ["", "La question", "La réponse", "Ce que l'on accepte de perdre"], [
+          ["**Nouvelle-Zélande**", "Qui paie le blessé ?", "Un organisme public, sans faute", "Le procès contre le responsable"],
+          ["**Japon**", "Qui paie le séisme ?", "Les compagnies et l'État", "Une couverture totale"],
+          ["**France**", "Qui paie la crue ?", "Tous les assurés, au même taux", "Un prix selon le risque"],
+          ["**États-Unis**", "Qui surveille ?", "Chaque État, avec une échelle commune", "Un contrôle unique"],
+        ], { largeurs: [18, 23, 31, 28] }),
+        p("La dernière colonne est la plus importante. **Aucune solution n'est gratuite.** Quand on vous vante un modèle étranger, demandez toujours ce que le pays a accepté de perdre."),
+      ),
+      section("piliers", "Solvabilité II : trois piliers",
+        p("Tous les convives connaissent un mot : [[solvabilite-2]]. C'est la règle de l'Union européenne depuis 2016. Beaucoup de pays la regardent, l'imitent ou s'en méfient. Son idée tient en une phrase : **plus vous prenez de risques, plus vous gardez de capital.**"),
+        tableau("Les trois piliers, sans jargon", ["Pilier", "La question", "Exemple"], [
+          ["**1. Les montants**", "Avez-vous assez d'argent ?", "un capital calculé risque par risque"],
+          ["**2. La maison**", "Êtes-vous bien gérés ?", "quatre fonctions clés, et un examen de ses propres risques"],
+          ["**3. La lumière**", "Le montrez-vous ?", "un rapport public, que chacun peut lire"],
+        ], { largeurs: [26, 32, 42] }),
+        p(`Le pilier 2 vous est familier : les fonctions clés ont leur place au chapitre ${numero("gouvernance")}, et l'examen de ses propres risques au chapitre ${numero("risques")}. Ce chapitre s'attarde donc sur le premier.`),
+      ),
+      section("deux-cents", "Une ruine tous les deux cents ans",
+        p("Combien de capital faut-il ? La directive répond : assez pour traverser l'année qui vient dans **99,5 % des cas**. Reste 0,5 %, soit une chance sur 200."),
+        def("scr", "Montant de capital qui permet à une compagnie de tenir un an dans 199 cas sur 200. En anglais : SCR."),
+        p("Une chance sur 200 ne veut pas dire « une ruine tous les 200 ans, donc pas avant longtemps ». Imaginez un marché de vingt compagnies, sans lien entre elles, chacune juste au minimum. Sur dix ans, cela fait 200 années de compagnie : en moyenne, **une** sera dépassée. Au-dessous de ce niveau, on le sera plus souvent."),
+        h3("Le principe : secouer la compagnie"),
+        p("On prend le bilan et on le secoue, risque par risque. Et si les actions chutaient ? Et si une tempête arrivait ? Et si un réassureur ne payait pas ? Chaque secousse coûte une somme. Ces sommes sont les briques du calcul."),
+        calcul("Deux compagnies, une même secousse", "Toutes deux ont 100 MD de placements. La première a 80 MD d'actions, la seconde 10. On imagine une chute de 40 %.", [
+          ["Perte de la première", "80 × 40 %", "32 MD"], ["Perte de la seconde", "10 × 40 %", "4 MD", true],
+        ], "Choc d'école, choisi pour le calcul. Avec des primes et des provisions égales, la règle tunisienne demanderait la même marge aux deux. La règle européenne, non."),
+      ),
+      section("ensemble", "Les malheurs n'arrivent pas tous le même jour",
+        p("Jasmin a calculé cinq secousses. Faut-il les additionner ? Ce serait dire que la bourse s'effondre, qu'une tempête éclate et qu'un réassureur fait faillite **la même année**. Possible, mais très rare. On tient donc compte du lien entre les risques."),
+        def("effet-diversification", "Capital économisé parce que plusieurs malheurs indépendants ont peu de chances de tomber ensemble."),
+        formule("Besoin²", "+", "risque 1²", "risque 2²", "2 × lien × risque 1 × risque 2"),
+        p("Le lien va de 0 (aucun rapport) à 1 (toujours ensemble). La directive fixe 0,25 entre les placements et les sinistres non-vie. Elle fixe **0** entre la vie et la non-vie : une tempête ne change pas l'âge des assurés."),
+        calcul("Deux risques à la main", "Placements : 20 MD. Sinistres non-vie : 30 MD. Lien : 0,25.", [
+          ["Premier carré", "20 × 20", "400"], ["Second carré", "30 × 30", "900"], ["Le lien", "2 × 0,25 × 20 × 30", "300"], ["Total", "400 + 900 + 300", "1 600"], ["Besoin", "racine de 1 600", "40 MD", true],
+        ], "La somme simple donnait 50 MD. La diversification en économise 10. Rappel : la racine de 1 600 est 40, car 40 × 40 = 1 600."),
+        barres("Jasmin : 91 MD de chocs, 62 MD de besoin", { alt: "Cinq risques, leur somme et le besoin après diversification.", unite: "MD", dec: 0, items: [{ nom: "Sinistres non-vie", v: 40, c: "cout" }, { nom: "Placements", v: 30, c: "cie" }, { nom: "Vie", v: 10, c: "prix" }, { nom: "Santé", v: 6, c: "prix" }, { nom: "Réassureur qui ne paie pas", v: 5, c: "taxe" }, { nom: "Somme simple", v: 91, c: "taxe" }, { nom: "Besoin réel", v: Math.round(B), c: "cout", fort: true }] }, { note: "Exemple fictif, avec les liens de l'annexe IV de la directive. Le vrai calcul ajoute le risque opérationnel et retire certains impôts." }),
+        atelier("chocs", "Secouez une compagnie", "Changez les cinq risques et le capital. Cherchez lequel fait le plus baisser le taux de couverture."),
+        erreur("Croire que le petit risque ne compte pas", "« Le risque santé vaut 6. On l'ignore. »",
+          ["On retire les petites lignes", "Le contrôleur demande **tous** les risques mesurables."],
+          ["On les garde, et on classe", "Un petit risque coûte peu, mais il peut grandir sans prévenir."]),
+      ),
+      section("couverture", "Lire le taux, monter la garde",
+        p("On compare ensuite le capital disponible au besoin. Jasmin possède 80 MD."),
+        formule("Taux de couverture", "÷", "capital disponible", "besoin de capital"),
+        calcul("Jasmin respire", "", [["Taux de couverture", "80 ÷ 62", "129 %", true]], "Au-dessus de 100 %, la règle est respectée. À 100 % juste, le premier coup de vent fait passer dessous."),
+        h3("Deux lignes sur le mur"),
+        def("mcr", "Niveau de capital sous lequel les assurés courent un danger inacceptable. Il se situe entre 25 et 45 % du besoin de capital. En anglais : MCR."),
+        etapes("Que se passe-t-il quand le capital descend ?", { etapes: [
+          { t: "Au-dessus du besoin de capital", x: "La compagnie travaille librement.", c: "prix" },
+          { t: "Sous le besoin de capital", x: "Elle prévient aussitôt. Un plan sous 2 mois, un retour au niveau sous 6 mois, que l'autorité peut prolonger de 3.", c: "cie" },
+          { t: "Sous le minimum", x: "Un plan sous 1 mois, un retour sous 3 mois.", c: "cout" },
+          { t: "Le minimum n'est pas rétabli", x: "La compagnie perd le droit d'exercer.", c: "cout" },
+        ] }, { source: "Directive 2009/138/CE, articles 129, 138, 139 et 144." }),
+        p("L'idée est belle : on n'attend pas la chute. Entre la première ligne et la seconde, il reste du temps pour réparer."),
+        h3("Comment remonter ?"),
+        p("Jasmin peut agir sur le haut ou sur le bas de la division. Apporter de l'argent coûte cher. Réduire le risque peut suffire."),
+        calcul("Vendre des actions", "Le risque de placement passe de 30 à 12 MD. Les autres ne bougent pas. Le besoin tombe à 50,4 MD.", [["Nouveau taux", "80 ÷ 50,4", "158,7 %", true]], "Presque 30 points gagnés, sans un dinar de plus. Mais des actions vendues, ce sont aussi des gains futurs abandonnés."),
+      ),
+      section("revue", "La règle change encore",
+        p("Une promesse d'assurance n'est jamais certaine. L'Europe demande donc d'ajouter une petite somme aux provisions : la [[marge-risque]]. Elle paie celui qui accepterait de reprendre les contrats."),
+        calcul("Un taux qui baisse", "Reprendre un portefeuille oblige à immobiliser 20 MD pendant un an. Calcul simplifié.", [["Avec 6 %, l'ancien taux", "20 × 6 %", "1,20 MD"], ["Avec 4,75 %, le nouveau", "20 × 4,75 %", "0,95 MD", true]]),
+        frise("Vingt ans pour une règle", { alt: "Dates de Solvabilité II.", items: [
+          { an: "2009", t: "La directive est votée", x: "Elle porte le numéro 2009/138.", c: "cie" },
+          { an: "2016", t: "Elle s'applique", x: "Sept ans de préparation.", c: "prix" },
+          { an: "2025", t: "Une révision est publiée", x: "Directive 2025/2 : taux de 4,75 %, et des règles allégées pour les petites compagnies simples.", c: "cie" },
+          { an: "2027", t: "La révision s'applique", x: "À partir du 30 janvier.", c: "cout" },
+        ] }, { source: "Autorité européenne des assurances (EIOPA) et Journal officiel de l'Union européenne." }),
+        p("Une catégorie nouvelle mérite votre attention : la compagnie **petite et non complexe**. Même l'Europe a compris qu'un calcul trop lourd peut écraser une petite maison."),
+      ),
+      section("tunisie", "Et la Tunisie ?",
+        tableau("Deux façons de mesurer la solidité", ["", "Règle tunisienne", "Solvabilité II"], [
+          ["**On part**", "du volume : primes, sinistres, provisions", "des risques, un par un"],
+          ["**Les placements**", "encadrés par des plafonds", "plus de risque, plus de capital"],
+          ["**Le calcul**", "une page", "des centaines de lignes"],
+          ["**Il voit bien**", "une compagnie qui grandit trop vite", "une compagnie qui spécule"],
+          ["**Il voit mal**", "la différence entre deux portefeuilles de même taille", "ce que les hypothèses ont oublié"],
+        ], { largeurs: [22, 39, 39], note: "Simplification. La règle tunisienne est à l'article 58 bis du code des assurances." }),
+        p("La Tunisie n'applique pas Solvabilité II. En mars 2026, un ancien président du CGA, Hafedh Gharbi, déclarait à la presse qu'une « convergence progressive » vers une solvabilité basée sur les risques « pourrait être envisagée ». C'est un avis, pas une loi."),
+        p("Wassim, lui, a trouvé quoi faire dès lundi. Sans attendre une nouvelle règle, une compagnie tunisienne peut déjà :"),
+        liste("dresser la liste de ses cinq plus gros risques ;", "estimer ce que coûterait une très mauvaise année pour chacun ;", "additionner **avec** et **sans** diversification ;", "comparer le résultat à son capital ;", "en parler au conseil d'administration, une fois par an."),
+        p("À la fin du dîner, la Néo-Zélandaise lui rend son stylo. « Alors, quel est le meilleur système ? » Wassim réfléchit. « Celui dont on connaît le prix. »"),
+      ),
+    ],
+    essentiel: [
+      "Chaque pays choisit qui porte le risque, et ce qu'il accepte de perdre.",
+      "Solvabilité II : plus de risques, plus de capital.",
+      "Le besoin de capital permet de tenir un an dans 99,5 % des cas.",
+      "Les risques ne s'additionnent pas : ils n'arrivent pas tous ensemble.",
+      "Sous le besoin, on répare en six mois. Sous le minimum, en trois.",
+      "La Tunisie part des volumes, l'Europe part des risques.",
+    ],
+    exercices: [
+      exo("Séisme au Japon", "Capital incendie : 24 millions de yens. Garantie séisme : 50 %. Dégâts classés à 30 %. Combien de millions de yens sont versés ?", [["Versement en millions", 3.6, ""]], "Capital séisme : 24 × 50 % = 12.", "12 × 30 % = **3,6** millions."),
+      exo("Deux risques liés", "Placements : 10 MD. Sinistres non-vie : 28 MD. Lien : 0,25. Quel est le besoin de capital ? Combien la diversification économise-t-elle ?", [["Besoin", 32, "MD"], ["Économie", 6, "MD"]], "10² + 28² + 2 × 0,25 × 10 × 28 = 100 + 784 + 140 = 1 024.", "La racine de 1 024 est **32**. Somme simple : 38. Économie : **6 MD**."),
+      exo("Deux risques sans lien", "Vie : 30 MD. Non-vie : 40 MD. Lien : 0. Quel est le besoin ?", [["Besoin", 50, "MD"]], "900 + 1 600 = 2 500. La racine est **50 MD**, et non 70."),
+      exo("Lire un taux", "Capital disponible : 54 MD. Besoin : 60 MD. Quel est le taux de couverture ? Combien manque-t-il ?", [["Taux", 90, "%"], ["Manque", 6, "MD"]], "54 ÷ 60 = **90 %**. La compagnie est sous la première ligne.", "60 − 54 = **6 MD** à trouver, ou un risque à réduire."),
+      exo("La fourchette du minimum", "Besoin de capital : 80 MD. Entre quels montants se place le minimum ?", [["Au moins", 20, "MD"], ["Au plus", 36, "MD"]], "80 × 25 % = **20 MD**.", "80 × 45 % = **36 MD**."),
+    ],
+    sources: [
+      source("Solvabilité II", "directive 2009/138/CE, articles 101, 104, 129, 138, 139 et annexe IV, texte conservé par les archives britanniques", `${D}article/101`),
+      source("Révision de Solvabilité II", "EIOPA, vue d'ensemble des changements : directive 2025/2, application au 30 janvier 2027", "https://www.eiopa.europa.eu/browse/regulation-and-policy/solvency-ii/solvency-ii-review-overview-main-changes_en"),
+      source("Nouvelle-Zélande", "Accident Compensation Corporation, garanties des visiteurs", ACC),
+      source("Japon", "ministère des Finances, présentation de l'assurance séisme", MOF),
+      source("France", "ministère de l'Économie, garantie des catastrophes naturelles", "https://www.economie.gouv.fr/node/34471"),
+      source("États-Unis", "NAIC, capital fondé sur le risque", "https://content.naic.org/insurance-topics/risk-based-capital"),
+      source("Avis d'un ancien président du CGA", "entretien à Webmanagercenter, 30 mars 2026", "https://www.webmanagercenter.com/2026/03/30/562797/secteur-des-assurances-en-tunisie-defis-reformes-et-perspectives-2030/"),
+      CODE("article 58 bis"),
+    ],
+  });
+}

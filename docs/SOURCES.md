@@ -1544,7 +1544,7 @@ Aucune nouvelle source : ces pages relisent les données déjà documentées plu
 - Mes chiffres : le fichier du visiteur n'est ni envoyé ni enregistré.
 
 ## Usage dérivé — « Le Grand Livre de l'Assurance » (`/apprendre/cours/`) ✅ (27/12/2026)
-Aucune nouvelle source de données : les 75 chapitres relisent les sources déjà documentées plus haut et citent les leurs
+Aucune nouvelle source de données : les 79 chapitres relisent les sources déjà documentées plus haut et citent les leurs
 en fin de chapitre, avec la page. Sources propres au livre, citées sans être reprises en données :
 - **Fraude** : estimation du directeur exécutif de la FTUSA (10 % des indemnités, plus de 80 MD en 2023), Managers, 8 juillet 2024.
 - **Climat** : rapport de synthèse CGA, ministère des Finances et Banque mondiale sur les expositions financières de la
@@ -1604,6 +1604,10 @@ en fin de chapitre, avec la page. Sources propres au livre, citées sans être r
   n° 1/2022, et états financiers 2025 de **Zitouna Takaful** et d'**At-Takafulia** publiés par le CMF. Le lien entre le taux de wakala
   annoncé par Zitouna Takaful (28 %) et la commission observée (18,5 % des cotisations) n'est pas expliqué dans ses notes : le livre le dit.
   La comparaison des modèles de gestion est théorique ; purification et waqf sont des notions générales, sans texte tunisien ;
+- **Monde et Solvabilité II** : directive 2009/138/CE lue article par article (100, 101, 104, 129, 138, 139, 144 et annexe IV) sur legislation.gov.uk, qui conserve les textes européens antérieurs à 2021 ; révision par EIOPA ; ACC (Nouvelle-Zélande), ministère des Finances (Japon), economie.gouv.fr (France), NAIC (États-Unis). Pages étrangères lues en partie par extraits de recherche. Le choc de 40 % sur les actions est un choix d'école ;
+- **Microassurance** : Microinsurance Network, rapport 2024 (données 2023 déclarées volontairement) ; CGA, rapport 2022 ; Enda Tamweel, états financiers 2023 (CMF) ; Managers. Total tunisien : non disponible ;
+- **Éthique** : Tversky et Kahneman 1992 (paramètre 0,69 repris de la littérature), Sydnor 2010, Gallagher, arrêt C-236/09, avis de retrait PNAS 2021. Aucun auteur n'est accusé ;
+- **Demain** : Automated and Electric Vehicles Act 2018 (texte lu) ; règlement européen sur l'IA, annexe III ; plan 2026-2030 du CGA d'après Atlas Magazine. Les scénarios sont fictifs et signalés ;
 - **Examen** : questions composées pour le livre ; chaque réponse renvoie à une section existante (contrôlé par test).
 - **Textes** : code des assurances, arrêtés, circulaires et règlements du CGA de la rubrique Réglementation ; chaque
   encadré « Ce que dit la loi » mène au texte.
@@ -1612,7 +1616,7 @@ en fin de chapitre, avec la page. Sources propres au livre, citées sans être r
   `astree2025.ts` et `pays2025.ts` : le cours commente ces valeurs et ne suit pas la collecte.
 - **Exemples fictifs** : personnes, compagnies et montants inventés pour l'explication, marqués « chiffres fictifs ». La
   table de mortalité du chapitre « Assurance vie » est une table d'école, construite pour le cours.
-- **Dessins** : la couverture et les 75 scènes sont dessinées par le code du projet (`web/components/cours/scenes/`),
+- **Dessins** : la couverture et les 79 scènes sont dessinées par le code du projet (`web/components/cours/scenes/`),
   sans image extérieure. Personnages et enseignes sont imaginaires. Polices : Bricolage Grotesque et Source Serif 4 (licence OFL).
 - **Termes arabes** : ceux des textes officiels ; à défaut, termes d'usage, signalés par un point dans le lexique du PDF.
 - **Tarif automobile** : dernier barème publié par le CGA que nous ayons trouvé.

@@ -20,6 +20,7 @@ import { bornhuetter, credible, emprunteur, gordon, lancer, noter, placer, plafo
 import { capitaliser, tauxUtile } from "@/lib/cours/entreprise";
 import { corporelIpp, DEGRES, partagerRecours, partMetier, SMIG40, stockComptable, valeurAujourdhui, valeurPoint } from "@/lib/cours/sinistres";
 import { dt, nb, pct } from "@/lib/cours/typo";
+import { agreger, choisirFranchise, petitContrat, scenario } from "@/lib/cours/demain";
 import { alerter, automatiser, poisson, poissonAuDela, rembourser, tauxWakala } from "@/lib/cours/outils";
 import { echanger, equiper, imposer, fonder, recompenser, reconstituer, tomber } from "@/lib/cours/diriger";
 import { attendre, demarrer, mesurerCampagne, noterOffre, remiser } from "@/lib/cours/vendre";
@@ -1535,6 +1536,75 @@ export const CALCULS: Record<string, FicheCalcul> = {
         { nom: "Prêt remboursé", calcul: "sans aucun intérêt", montant: k < 0 ? "pas en dix ans" : `année ${k + 1}`, fort: true },
       ],
       phrase: v.pret > v.fonds ? "La loi **interdit** de prêter plus que les capitaux propres : il faut une autre solution." : k < 0 ? "La caisse ne s'en sort pas seule. Il faut **revoir le tarif**." : k === 0 ? "Remboursé dès la première année : les adhérents peuvent partager le reste." : `Les adhérents attendent l'année **${k + 1}** pour revoir un surplus.`,
+    };
+  }),
+  chocs: fiche({ marche: 30, defaut: 5, vie: 10, sante: 6, nonVie: 40, fonds: 80 }, [
+    { id: "marche", nom: "Placements", min: 0, max: 100, pas: 1, lire: md },
+    { id: "nonVie", nom: "Sinistres non-vie", min: 0, max: 100, pas: 1, lire: md },
+    { id: "vie", nom: "Vie", min: 0, max: 60, pas: 1, lire: md },
+    { id: "sante", nom: "Santé", min: 0, max: 60, pas: 1, lire: md },
+    { id: "defaut", nom: "Réassureur qui ne paie pas", min: 0, max: 60, pas: 1, lire: md },
+    { id: "fonds", nom: "Capital disponible", min: 5, max: 200, pas: 1, lire: md },
+  ], (v) => {
+    const somme = v.marche + v.defaut + v.vie + v.sante + v.nonVie, besoin = agreger([v.marche, v.defaut, v.vie, v.sante, v.nonVie]), taux = besoin > 0 ? v.fonds / besoin : Infinity;
+    return {
+      lignes: [
+        { nom: "Somme simple des risques", calcul: "", montant: md(somme) },
+        { nom: "Besoin de capital", calcul: "avec les liens", montant: md(besoin) },
+        { nom: "Diversification", calcul: "somme − besoin", montant: md(somme - besoin) },
+        { nom: "Taux de couverture", calcul: "capital ÷ besoin", montant: besoin > 0 ? pct(taux, 0) : "aucun risque", fort: true },
+      ],
+      phrase: besoin === 0 ? "Une compagnie **sans aucun risque** ne vend rien." : taux < 0.25 ? "Sous le **minimum** : trois mois pour remonter, ou l'agrément est retiré." : taux < 1 ? `Il manque **${md(besoin - v.fonds)}**. Un plan est dû sous deux mois.` : taux < 1.2 ? "La règle est respectée, mais **de peu**." : "La compagnie est **à l'aise**. Et si deux risques doublaient ?",
+      barres: { alt: "Capital disponible face au besoin.", unite: "MD", dec: 0, items: [{ nom: "Capital", v: v.fonds, c: "prix" }, { nom: "Besoin", v: Math.round(besoin), c: "cout" }] },
+    };
+  }),
+  petiteprime: fiche({ prime: 40, fixe: 30, commission: 0.15, sinistres: 0.6 }, [
+    { id: "prime", nom: "Prime par an", min: 5, max: 300, pas: 5, lire: argent },
+    { id: "fixe", nom: "Frais fixes par contrat", min: 0, max: 60, pas: 1, lire: argent },
+    { id: "commission", nom: "Commission du vendeur", min: 0, max: 0.4, pas: 0.01, lire: (v) => pct(v, 0) },
+    { id: "sinistres", nom: "Part rendue aux assurés", min: 0.05, max: 0.9, pas: 0.05, lire: (v) => pct(v, 0) },
+  ], (v) => {
+    const x = petitContrat(v.prime, v.fixe, v.commission, v.sinistres), vide = x.seuil === Infinity || x.seuil > 1e6;
+    return {
+      lignes: [
+        { nom: "Rendu aux assurés", calcul: `${nb(v.prime)} × ${pct(v.sinistres, 0)}`, montant: argent(x.sinistres) },
+        { nom: "Vendeur", calcul: `${nb(v.prime)} × ${pct(v.commission, 0)}`, montant: argent(x.commission) },
+        { nom: "Reste à l'assureur", calcul: "après frais fixes", montant: argent(x.reste) },
+        { nom: "Prime minimale", calcul: "frais fixes ÷ part qui reste", montant: vide ? "impossible" : argent(x.seuil), fort: true },
+      ],
+      phrase: vide ? "Commission et sinistres mangent **toute** la prime." : v.sinistres < 0.3 ? "Le contrat rend **moins de 30 %** aux assurés. Est-il encore utile ?" : x.reste < 0 ? "Chaque contrat **perd de l'argent**. Baissez d'abord les frais fixes." : "Le contrat **tient debout**. Pouvez-vous rendre davantage aux assurés ?",
+    };
+  }),
+  choix: fiche({ supplement: 90, petite: 200, grande: 1000, chance: 0.05 }, [
+    { id: "supplement", nom: "Supplément pour la petite franchise", min: 0, max: 400, pas: 5, lire: argent },
+    { id: "petite", nom: "Petite franchise", min: 0, max: 1000, pas: 50, lire: argent },
+    { id: "grande", nom: "Grande franchise", min: 100, max: 5000, pas: 100, lire: argent },
+    { id: "chance", nom: "Chance de sinistre par an", min: 0.01, max: 0.5, pas: 0.01, lire: (v) => pct(v, 0) },
+  ], (v) => {
+    const x = choisirFranchise(v.supplement, v.petite, v.grande, v.chance), dix = v.supplement * 10;
+    return {
+      lignes: [
+        { nom: "Ce que vaut la petite franchise", calcul: `${nb(Math.max(0, v.grande - v.petite))} × ${pct(v.chance, 0)}`, montant: argent(x.valeur) },
+        { nom: "Prix de la tranquillité", calcul: "supplément − valeur", montant: argent(x.tranquillite), fort: true },
+        { nom: "Suppléments sur dix ans", calcul: `${nb(v.supplement)} × 10`, montant: argent(dix) },
+      ],
+      phrase: v.grande <= v.petite ? "Les deux franchises sont **identiques ou inversées** : il n'y a pas de choix." : x.tranquillite <= 0 ? "En moyenne, la petite franchise est **une bonne affaire**." : x.equilibre > 1 ? "Même avec un sinistre **chaque année**, ce supplément serait trop cher." : `Équilibre : un sinistre **${pct(x.equilibre, 1)}** des années. Avez-vous ${argent(v.grande)} de côté ?`,
+    };
+  }),
+  scenario: fiche({ prime: 900, moins: 0.6, plus: 0.5 }, [
+    { id: "prime", nom: "Prime d'aujourd'hui", min: 200, max: 3000, pas: 50, lire: argent },
+    { id: "moins", nom: "Accidents en moins", min: 0, max: 0.9, pas: 0.05, lire: (v) => pct(v, 0) },
+    { id: "plus", nom: "Hausse du coût d'un accident", min: 0, max: 3, pas: 0.05, lire: (v) => pct(v, 0) },
+  ], (v) => {
+    const x = scenario(v.prime, v.moins, v.plus), e = x.prime / v.prime - 1;
+    return {
+      lignes: [
+        { nom: "Accidents qui restent", calcul: `100 % − ${pct(v.moins, 0)}`, montant: pct(1 - v.moins, 0) },
+        { nom: "Nouvelle prime", calcul: `× ${pct(1 - v.moins, 0)} × ${pct(1 + v.plus, 0)}`, montant: argent(x.prime), fort: true },
+        { nom: "La prime ne bouge plus à", calcul: "hausse du coût", montant: `+ ${pct(x.equilibre, 0)}` },
+      ],
+      phrase: Math.abs(e) < 0.005 ? "La prime **ne bouge pas**, malgré la technologie." : e > 0 ? `La prime **monte** de ${pct(e, 0)} : les pièces coûtent plus que ce que la sécurité rapporte.` : `La prime **baisse** de ${pct(-e, 0)}.`,
+      barres: { alt: "Prime avant et après.", unite: "DT", dec: 0, items: [{ nom: "Aujourd'hui", v: v.prime, c: "cie" }, { nom: "Demain", v: Math.round(x.prime), c: "prix" }] },
     };
   }),
   //SUITE

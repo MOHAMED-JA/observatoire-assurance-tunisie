@@ -118,12 +118,16 @@ export const PLAN: PartiePlan[] = [
     ],
   },
   {
-    titre: "Le secteur", x: "La Tunisie en chiffres, ses voisins, son climat et vos débuts.",
+    titre: "Le secteur", x: "La Tunisie, ses voisins, le monde, demain, et vos débuts.",
     chapitres: [
       { id: "histoire", titre: "L'histoire de l'assurance", x: "De Babylone à Tunis Re : qui a inventé quoi, et pourquoi." },
       { id: "marche", titre: "Le marché tunisien", x: "Primes, branches et parts de marché, avec les données de l'Observatoire." },
       { id: "maghreb", titre: "Comparaison au Maghreb", x: "Tunisie, Algérie et Maroc, à définitions égales." },
+      { id: "monde", titre: "L'assurance dans le monde et Solvabilité II", x: "Quatre pays, quatre idées, puis la règle européenne calculée à la main.", calculs: "besoin de capital, diversification, taux de couverture" },
       { id: "climat", titre: "Climat et catastrophes naturelles", x: "Crues, séismes, sécheresse : pourquoi c'est difficile à assurer, et qui paie.", calculs: "période de retour, fonds des calamités, contrat paramétrique" },
+      { id: "micro", titre: "La microassurance", x: "Un contrat à deux dinars par mois : pourquoi c'est difficile, et comment y arriver.", calculs: "prime minimale, part rendue aux assurés" },
+      { id: "ethique", titre: "Éthique et psychologie du risque", x: "Nos cinq erreurs face au danger, le prix juste, et six questions pour trancher.", calculs: "prix de la tranquillité, prix unique" },
+      { id: "demain", titre: "L'assurance de demain", x: "Voiture sans conducteur, machine qui décide, vies plus longues : trier le certain du rêve.", calculs: "scénario automobile, prévention, trou de protection" },
       { id: "metiers", titre: "Les métiers et l'avenir", x: "Souscripteur, gestionnaire de sinistres, actuaire, inspecteur : le quotidien et les débouchés." },
       { id: "examen", titre: "L'examen final", x: "Cinquante questions, cinq problèmes, et la liste de ce qu'il faut relire." },
     ],

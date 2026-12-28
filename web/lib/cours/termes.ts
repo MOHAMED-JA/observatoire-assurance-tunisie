@@ -324,6 +324,23 @@ export const TERMES = {
   "don-solidarite": { fr: "don de solidarité", ar: "تبرع", en: "donation (tabarru)" },
   retakaful: { fr: "retakaful", ar: "إعادة التأمين التكافلي", en: "retakaful" },
   purification: { fr: "purification d'un revenu", ar: "تطهير الأرباح", en: "income purification", usage: true },
+  "sans-faute": { fr: "régime sans faute", ar: "نظام التعويض دون خطأ", en: "no-fault scheme" },
+  "solvabilite-2": { fr: "Solvabilité II", ar: "الملاءة 2", en: "Solvency II" },
+  scr: { fr: "besoin de capital", ar: "متطلب رأس مال الملاءة", en: "solvency capital requirement" },
+  mcr: { fr: "minimum de capital", ar: "الحد الأدنى لرأس المال", en: "minimum capital requirement" },
+  "effet-diversification": { fr: "effet de diversification", ar: "أثر التنويع", en: "diversification effect", usage: true },
+  "marge-risque": { fr: "marge pour risque", ar: "هامش المخاطر", en: "risk margin" },
+  microassurance: { fr: "microassurance", ar: "التأمين متناهي الصغر", en: "microinsurance" },
+  cadrage: { fr: "cadrage", ar: "التأطير", en: "framing" },
+  "aversion-perte": { fr: "aversion à la perte", ar: "النفور من الخسارة", en: "loss aversion" },
+  "biais-disponibilite": { fr: "biais de disponibilité", ar: "انحياز التوافر", en: "availability bias" },
+  "interface-trompeuse": { fr: "interface trompeuse", ar: "واجهة مضلّلة", en: "dark pattern", usage: true },
+  "tarif-unisexe": { fr: "tarif unisexe", ar: "تعريفة موحّدة للجنسين", en: "unisex pricing" },
+  "signal-faible": { fr: "signal faible", ar: "إشارة ضعيفة", en: "weak signal", usage: true },
+  ia: { fr: "intelligence artificielle", ar: "الذكاء الاصطناعي", en: "artificial intelligence" },
+  "risque-longevite": { fr: "risque de longévité", ar: "خطر طول العمر", en: "longevity risk" },
+  "assurance-integree": { fr: "assurance intégrée", ar: "التأمين المدمج", en: "embedded insurance", usage: true },
+  "trou-protection": { fr: "trou de protection", ar: "فجوة الحماية", en: "protection gap", usage: true },
 } as const satisfies Record<string, TermeCours>;
 
 export type IdTerme = keyof typeof TERMES;
