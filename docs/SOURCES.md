@@ -1647,6 +1647,8 @@ rédactions de l'Observatoire, pas des modèles officiels. Seul l'article 11 du 
 - **Répartition par gouvernorat** : l'annexe 2 des rapports du CGA ne la donne que pour les agents. Pour les courtiers,
   seul un effectif national est publié.
 
+L'index des textes de loi, les affiches et les parcours n'ajoutent aucune source : ils sont tirés des chapitres. Les épisodes « Un an chez Jasmin » et les dossiers à résoudre sont fictifs (personnes, compagnie, montants), et présentés comme tels ; chaque règle appliquée renvoie à la section du livre qui cite sa source.
+
 ## Usage dérivé — cours : prime TTC, TUA et provisions sur créances ✅ (27/12/2026)
 
 - **Taxe unique sur les assurances** (chapitre 5, section 5.7) : code des droits d'enregistrement et de timbre, édition 2026,

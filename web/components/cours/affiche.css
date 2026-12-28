@@ -1,0 +1,12 @@
+/* Affiche d'un chapitre : A4, lisible à deux mètres. --t : taille du texte, choisie page par page par construire.mjs. */
+@page { size: A4; margin: 0; }
+.c-affiche { width: 210mm; height: 297mm; overflow: hidden; break-after: page; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; font: 400 var(--t, 13pt)/1.38 var(--c-sans); }
+.c-affiche :is(h1, p, ul, dl, dd) { margin: 0; padding: 0; } .c-affiche .c-scene { width: 210mm; height: auto; }
+.c-affiche-corps { padding: 9mm 16mm 0; min-height: 0; }
+.c-affiche h1 { font: 800 34pt/1.06 var(--c-titre); letter-spacing: -0.03em; text-wrap: balance; margin-bottom: 6mm; }
+.c-affiche ul { columns: 2; column-gap: 10mm; list-style: none; } .c-affiche li { break-inside: avoid; padding: 0.5em 0 0.55em; border-top: 0.8pt solid var(--corail); }
+.c-serre :is(.c-affiche-formule, dl > div:nth-child(n + 5)) { display: none; } .c-affiche dl:empty { display: none; } .c-affiche dl:empty + .c-affiche-code { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 6mm; align-items: center; } .c-affiche dfn { font-weight: 600; }
+.c-affiche-formule { margin-top: 5mm; padding: 4mm 6mm; border-radius: 3mm; background: #fdeab3; font: 700 14pt/1.35 var(--c-titre); text-align: center; text-wrap: balance; } .c-affiche p.c-affiche-formule { margin-top: 5mm; padding: 4mm 6mm; } .c-affiche-formule i { font-style: normal; color: var(--corail); }
+.c-affiche footer { display: grid; grid-template-columns: 1fr 50mm; gap: 10mm; align-items: end; margin-top: 6mm; padding: 6mm 16mm 9mm; background: var(--brume); }
+.c-affiche dl { font-size: 10pt; line-height: 1.4; align-self: center; } .c-affiche dl > div { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; padding: 1.1mm 0; } .c-affiche dl > div + div { border-top: 0.5pt solid #c3d8e3; } .c-affiche dt { font-weight: 600; } .c-affiche dd { color: var(--ink-2); } .c-affiche dd[lang="ar"] { color: var(--ink); }
+.c-affiche-code svg { display: block; width: 30mm; height: 30mm; background: #fff; border-radius: 1.5mm; margin-bottom: 2.5mm; } .c-affiche-code p { font-size: 8.6pt; line-height: 1.4; color: var(--ink-2); } .c-affiche-code b { display: block; color: var(--ink); }

@@ -122,7 +122,7 @@ function Fiche({ f, coches, t, locale, imprimer }: { f: FicheVue; coches: readon
 }
 
 /** Un modèle à déplier. Son contenu n'est construit qu'à l'ouverture. */
-function Depliant({ id, titre, compte, ouvert, basculer, children }: { id: string; titre: string; compte?: string; ouvert: boolean; basculer: (x: boolean) => void; children: () => ReactNode }) {
+export function Depliant({ id, titre, compte, ouvert, basculer, children }: { id: string; titre: string; compte?: string; ouvert: boolean; basculer: (x: boolean) => void; children: () => ReactNode }) {
   return (
     <details id={id} open={ouvert} onToggle={(e) => basculer(e.currentTarget.open)} className="group scroll-mt-24">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 py-2 [&::-webkit-details-marker]:hidden" dir="ltr">

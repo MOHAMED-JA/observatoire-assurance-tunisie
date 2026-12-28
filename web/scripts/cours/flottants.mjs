@@ -64,7 +64,7 @@ export function flotter({ largeur, hauteur, seuil, i = 0 }) {
   // notes de marge encore coupées, ou séparées de leur paragraphe
   const mal = marges.filter((m) => { const q = place(m), hote = m.parentElement.matches(".c-bloc") ? m.parentElement : voisin(m, "previousElementSibling") ?? m.parentElement, h = place(hote); return q.p0 !== q.p1 || q.p0 < h.p0 || q.p0 > h.p1 || q.bas > H + 1; }).map((m) => m.textContent.slice(0, 40));
   const pages = [];
-  for (const e of cadre.querySelectorAll(".c-section > h2, .c-bloc, .c-essentiel, .c-exercices > h2, .c-exercice, .c-corriges > h2, .c-corriges li, .c-sources li, .c-sources p")) {
+  for (const e of cadre.querySelectorAll(".c-section > h2, .c-bloc, .c-essentiel, .c-episode, .c-exercices > h2, .c-exercice, .c-corriges > h2, .c-corriges li, .c-sources li, .c-sources p")) {
     if (!e.getClientRects().length) continue;
     const q = place(e), nom = e.matches(".c-bloc") ? e.className.replace(/.*c-b-/, "") : e.tagName.toLowerCase();
     for (let i = q.p0; i <= q.p1; i++) {

@@ -3,13 +3,17 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { ChapitreCours } from "@/components/cours/chapitre";
 import { Scene } from "@/components/cours/scenes/scene";
 import { lireChapitre } from "@/content/cours/edition";
-import { NB_CHAPITRES, numero, PLAN } from "@/content/cours/plan";
+import { DOSSIERS, lieu } from "@/content/cours/dossiers";
+import { PARCOURS } from "@/content/cours/parcours";
+import { NB_CHAPITRES, numero, PLAN, planDe } from "@/content/cours/plan";
 import { FICHES, LETTRES, THEMES_FICHES, THEMES_LETTRES, type Lieu } from "@/content/cours/modeles";
+import { textesDuLivre } from "@/content/cours/lexique";
 import { NB_QUESTIONS, THEMES } from "@/content/cours/questions";
 import { morceler } from "@/lib/cours/modeles";
 import { TERMES } from "@/lib/cours/termes";
 import type { Chapitre } from "@/lib/cours/types";
 import { typo } from "@/lib/cours/typo";
+import { riche } from "@/components/cours/inline";
 
 const Couverture = () => (
   <section className="cours c-couverture">
@@ -29,10 +33,12 @@ const Table = ({ ids }: { ids: string[] }) => (
         <ol>{p.chapitres.filter((c) => ids.includes(c.id)).map((c) => <li key={c.id}><Scene id={c.id} /><a href={`#ch-${numero(c.id)}`}><span>{numero(c.id)}</span><b>{typo(c.titre)}</b><i data-page={numero(c.id)} /></a><p>{typo(c.x)}</p></li>)}</ol>
       </div>
     ))}
-    <div><h3>Annexes</h3><ol><li><a href="#questions"><span /><b>Questions-réponses</b><i data-page="questions" /></a><p>{typo(`${NB_QUESTIONS} questions, avec une réponse courte et la section qui l'explique.`)}</p></li><li><a href="#modeles"><span /><b>Lettres et fiches</b><i data-page="modeles" /></a><p>{typo(`${LETTRES.length} lettres à remplir et ${FICHES.length} fiches de contrôle à cocher.`)}</p></li><li><a href="#formulaire"><span /><b>Formulaire</b><i data-page="formulaire" /></a><p>{typo("Toutes les formules du livre.")}</p></li><li><a href="#lexique"><span /><b>Lexique</b><i data-page="lexique" /></a><p>{typo("Les termes techniques en français, en arabe et en anglais.")}</p></li></ol></div>
+    <div><h3>Annexes</h3><ol><li><a href="#parcours"><span /><b>Parcours par métier</b><i data-page="parcours" /></a><p>{typo("Par où commencer, selon votre métier.")}</p></li><li><a href="#dossiers"><span /><b>Dossiers à résoudre</b><i data-page="dossiers" /></a><p>{typo(`${DOSSIERS.length} dossiers, avec leurs corrigés.`)}</p></li><li><a href="#questions"><span /><b>Questions-réponses</b><i data-page="questions" /></a><p>{typo(`${NB_QUESTIONS} questions, chacune avec sa section.`)}</p></li><li><a href="#modeles"><span /><b>Lettres et fiches</b><i data-page="modeles" /></a><p>{typo(`${LETTRES.length} lettres et ${FICHES.length} fiches à cocher.`)}</p></li><li><a href="#textes"><span /><b>Textes de loi</b><i data-page="textes" /></a><p>{typo("Chaque article cité, et les sections qui en parlent.")}</p></li><li><a href="#formulaire"><span /><b>Formulaire</b><i data-page="formulaire" /></a><p>{typo("Toutes les formules du livre.")}</p></li><li><a href="#lexique"><span /><b>Lexique</b><i data-page="lexique" /></a><p>{typo("Les termes techniques en français, en arabe et en anglais.")}</p></li></ol></div>
   </section>
 );
 
+import { Affiches } from "./affiches";
+export const affiches = () => renderToStaticMarkup(<Affiches />);
 export { SCENES } from "@/components/cours/scenes/scenes";
 
 /** Formules expliquées dans le texte ou dans un exemple, sans encadré à elles. */
@@ -56,6 +62,37 @@ const Annexes = ({ chs }: { chs: Chapitre[] }) => {
   const renvois = (xs: Lieu[]) => xs.map(({ c, s }) => { const n = chs.find((ch) => ch.id === c)!.sections.find((y) => y.id === s)!.n; return <a key={n} href={`#s-${n.replace(".", "-")}`}>{n}</a>; });
   return (
     <>
+      <section className="cours c-annexe" id="parcours">
+        <h2>Parcours par métier</h2>
+        <p>{typo("Personne ne lit un gros livre du début à la fin. Trouvez votre métier, puis suivez l'ordre proposé. Le dernier nombre est la page.")}</p>
+        <div className="c-parcours">{PARCOURS.map((p) => (
+          <div key={p.id}>
+            <h3>{typo(p.titre)}</h3>
+            <ol>{p.etapes.map(([c, x]) => <li key={c}><a href={`#ch-${numero(c)}`}><b>{numero(c)}</b><span>{typo(planDe(c).titre)}<small>{typo(`${x[0]!.toUpperCase()}${x.slice(1)}.`)}</small></span><i data-page={numero(c)} /></a></li>)}</ol>
+            <p>{typo(`Pour vous exercer : ${p.dossiers.map((d) => `« ${DOSSIERS.find((y) => y.id === d)!.titre} »`).join(", ")}, dans les dossiers à résoudre.`)}</p>
+          </div>
+        ))}</div>
+      </section>
+      <section className="cours c-annexe" id="dossiers">
+        <h2>Dossiers à résoudre</h2>
+        <p>{typo("Chaque dossier mélange plusieurs chapitres, comme au bureau. Lisez les pièces, répondez dans l'ordre, puis allez voir les corrigés, à la fin. Les personnes et les montants sont inventés.")}</p>
+        {DOSSIERS.map((d, i) => (
+          <div key={d.id} className="c-dossier">
+            <h3>{typo(`${i + 1}. ${d.titre}`)}</h3>
+            <p><b>{typo(`Votre rôle : ${d.role.toLowerCase()}.`)}</b> {riche(d.x)}</p>
+            <div className="c-pieces">{d.pieces.map((p) => <div key={p.titre}><h4>{typo(p.titre)}</h4><dl>{p.lignes.map(([a, b]) => <div key={a}><dt>{typo(a)}</dt><dd>{typo(b)}</dd></div>)}</dl></div>)}</div>
+            <ol>{d.etapes.map((e) => <li key={e.q}>{riche(e.q)}{e.choix ? <ul>{e.choix.map((c, k) => <li key={c}><b>{"abc"[k]}</b><span>{riche(c)}</span></li>)}</ul> : <> <i /> {e.reponse!.unite}</>}</li>)}</ol>
+          </div>
+        ))}
+        <h3 className="c-corriges-dossiers">Corrigés des dossiers</h3>
+        <div className="c-solutions">{DOSSIERS.map((d, i) => (
+          <div key={d.id}>
+            <h4>{typo(`${i + 1}. ${d.titre}`)}</h4>
+            <ol>{d.etapes.map((e) => <li key={e.q}>{e.choix && <b>{`Réponse ${"abc"[e.bonne!]}. `}</b>}{riche(e.pourquoi)} {renvois([lieu(e.ou)])}</li>)}</ol>
+            <p>{riche(d.fin)}</p>
+          </div>
+        ))}</div>
+      </section>
       <section className="cours c-annexe" id="questions">
         <h2>Questions-réponses</h2>
         <p>{typo(`${NB_QUESTIONS} questions que l'on se pose vraiment. Le numéro renvoie à la section qui explique la réponse.`)}</p>
@@ -89,6 +126,16 @@ const Annexes = ({ chs }: { chs: Chapitre[] }) => {
           </div>
         ))}
       </section>
+      <section className="cours c-annexe" id="textes">
+        <h2>Textes de loi</h2>
+        <p>{typo("Cherchez le numéro d'un article, puis allez à la section indiquée. Un texte cité seulement en entier est suivi de ses sections.")}</p>
+        <div className="c-index">{textesDuLivre().map((t) => (
+          <div key={t.id} className={t.articles.length > 12 ? "c-long" : undefined}>
+            <h3>{t.nom}{t.ou.length > 0 && <small>{t.ou.map((o) => <a key={o.n} href={`#s-${o.n.replace(".", "-")}`}>{o.n}</a>)}</small>}</h3>
+            {t.articles.length > 0 && <ul>{t.articles.map((a) => <li key={a.n}><b>{a.n}</b><span>{a.ou.map((o) => <a key={o.n} href={`#s-${o.n.replace(".", "-")}`}>{o.n}</a>)}</span></li>)}</ul>}
+          </div>
+        ))}</div>
+      </section>
       <section className="cours c-annexe" id="formulaire">
         <h2>Formulaire</h2>
         <p>{typo("Le numéro renvoie au chapitre qui explique la formule, avec un exemple.")}</p>
@@ -105,13 +152,14 @@ const Annexes = ({ chs }: { chs: Chapitre[] }) => {
 };
 
 /** `seuls` : identifiants des chapitres à imprimer ; sans lui, tout le cours, avec couverture et table des matières. */
-export function pages(seuls?: string[]): { html: string; css: string; chapitres: { id: string; n: number; titre: string; sections: { id: string; n: string; titre: string }[] }[] } {
+export function pages(seuls?: string[]): { html: string; css: string; parties: { titre: string; n: number }[]; chapitres: { id: string; n: number; titre: string; sections: { id: string; n: string; titre: string }[] }[] } {
   const ids = PLAN.flatMap((p) => p.chapitres.map((c) => c.id)).filter((id) => !seuls || seuls.includes(id));
   const chs = ids.map(lireChapitre);
   return {
     html: renderToStaticMarkup(<>{!seuls && <><Couverture /><Table ids={ids} /></>}{chs.map((ch) => <ChapitreCours key={ch.id} ch={ch} papier />)}{!seuls && <Annexes chs={chs} />}</>),
     // chaque chapitre a son en-tête courant : une page nommée par chapitre
-    css: chs.map((ch) => `#ch-${ch.numero}{--p:chap${ch.numero}}#ch-${ch.numero} :is(.c-corps,.c-essentiel,.c-exercices,.c-corriges,.c-sources){page:chap${ch.numero}}@page chap${ch.numero}{@top-left{content:"Chapitre ${ch.numero}\\2003 ${typo(ch.titre)}";font:500 7.6pt/1 "IBM Plex Sans";color:#4a5b6b;vertical-align:middle}@top-right{content:counter(page);font:600 8.5pt/1 "IBM Plex Sans";color:#22313f;vertical-align:middle}}`).join("\n"),
+    css: chs.map((ch) => `#ch-${ch.numero}{--p:chap${ch.numero}}#ch-${ch.numero} :is(.c-corps,.c-essentiel,.c-episode,.c-exercices,.c-corriges,.c-sources){page:chap${ch.numero}}@page chap${ch.numero}{@top-left{content:"Chapitre ${ch.numero}\\2003 ${typo(ch.titre)}";font:500 7.6pt/1 "IBM Plex Sans";color:#4a5b6b;vertical-align:middle}@top-right{content:counter(page);font:600 8.5pt/1 "IBM Plex Sans";color:#22313f;vertical-align:middle}}`).join("\n"),
+    parties: PLAN.map((p) => ({ titre: typo(p.titre), n: numero(p.chapitres[0]!.id) })),
     chapitres: chs.map((ch) => ({ id: ch.id, n: ch.numero, titre: ch.titre, sections: ch.sections.map(({ id, n, titre }) => ({ id, n, titre: typo(titre) })) })),
   };
 }

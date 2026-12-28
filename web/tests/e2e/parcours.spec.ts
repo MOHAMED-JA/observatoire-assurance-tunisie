@@ -3569,3 +3569,119 @@ test("apparence : le thème clair résiste au mode sombre forcé du navigateur (
   }, png);
   expect(clair).toBeGreaterThan(230);
 });
+
+test("cours : lexique, index des textes de loi et recherche affinée", async ({ page, request }) => {
+  const errors = collectErrors(page);
+  await page.goto("fr/apprendre/");
+  // une partie du livre en PDF
+  await page.getByTestId("cours-tomes").locator("summary").click();
+  const tomes = page.getByTestId("cours-tomes").getByRole("listitem").getByRole("link");
+  await expect(tomes).toHaveCount(11);
+  const pdf = await request.get((await tomes.first().getAttribute("href"))!);
+  expect(pdf.ok()).toBe(true);
+  expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  await expect(tomes.first()).toContainText(/Pages 7 à \d+, [1-9]/);
+  // « article 11 » dans la recherche du livre
+  const boite = page.getByTestId("cours-recherche"), champ = boite.getByRole("textbox");
+  await champ.fill("article 11");
+  const textes = page.getByTestId("cours-textes-trouves");
+  await expect(textes.getByRole("heading", { name: "Code des assurances" })).toBeVisible();
+  await expect(textes.getByRole("link", { name: /^5\.9 / })).toBeVisible();
+  await expect(textes.getByRole("link", { name: "Article 11" }).first()).toHaveAttribute("href", /reglementation\/code-assurances\/#art-11$/);
+  await axe(page);
+  await champ.fill("franchise");
+  await expect(page.getByTestId("cours-termes-trouves")).toContainText("deductible");
+  // affiner : une partie, un type de contenu, les mots exacts
+  await boite.getByText("Affiner la recherche").click();
+  await boite.getByLabel("Partie du livre").selectOption({ label: "2. Les branches" });
+  await expect(page.getByTestId("cours-resultats").locator("li").first()).toContainText(/Chapitre (8|9|1[0-5]),/);
+  await boite.getByLabel("Que cherchez-vous ?").selectOption("questions");
+  await expect(page.getByTestId("cours-resultats")).toHaveCount(0);
+  await expect(page.getByTestId("cours-termes-trouves")).toHaveCount(0);
+  await boite.getByLabel("Partie du livre").selectOption("");
+  await expect(page.getByTestId("cours-directes").locator("li").first()).toBeVisible();
+  await boite.getByLabel("Les mots exacts, dans cet ordre").check();
+  await champ.fill("prime pure");
+  await expect(page.getByTestId("cours-resultats").locator("li").first()).toContainText(/prime pure/i);
+  await champ.fill("pure prime");
+  await expect(page.getByTestId("cours-total")).toContainText("Élargissez");
+  await axe(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  // la page du lexique
+  await page.getByTestId("cours-lexique-lien").click();
+  await expect(page).toHaveURL(/\/cours\/lexique\/$/);
+  const lex = page.getByTestId("cours-lexique").getByRole("textbox");
+  await lex.fill("القسط الصافي");
+  await expect(page.locator("#prime-pure")).toContainText("pure premium");
+  await lex.fill("zzzzqq");
+  await expect(page.getByTestId("lexique-total")).toContainText("Aucun mot");
+  await lex.fill("art. 11 code des assurances");
+  await page.getByRole("link", { name: /^44\.6 / }).click();
+  await expect(page).toHaveURL(/\/cours\/distribution\/#recouvrement$/);
+  await page.goto("fr/apprendre/cours/lexique/#texte-ccm");
+  await expect(page.locator("#texte-ccm").getByRole("link", { name: "Article 330" })).toBeVisible();
+  await axe(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  await page.goto("ar/apprendre/cours/lexique/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("المصطلحات والنصوص القانونية");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/fr\/apprendre\/cours\/lexique\/$/);
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("cours : un an chez Jasmin, affiche, parcours par métier et dossiers à résoudre", async ({ page, request }) => {
+  const errors = collectErrors(page), large = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  await page.goto("fr/apprendre/cours/prime/");
+  const episode = page.getByTestId("episode");
+  await expect(episode).toContainText("épisode 5 sur 79");
+  await expect(episode.getByText("142,40")).toBeHidden();
+  await episode.getByText("Voir ce que Jasmin a fait").click();
+  await expect(episode.getByText("142,40")).toBeVisible();
+  await expect(episode.getByRole("link", { name: /^section 5\./ })).toHaveAttribute("href", "#ttc");
+  const affiche = await request.get((await page.getByTestId("affiche").getAttribute("href"))!);
+  expect(affiche.ok()).toBe(true);
+  expect((await affiche.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  await page.goto("fr/apprendre/");
+  await page.getByTestId("cours-parcours-lien").click();
+  await expect(page).toHaveURL(/\/cours\/parcours\/$/);
+  // un parcours : on coche un chapitre, l'avancée reste
+  const agent = page.locator("#parcours-agent");
+  await agent.locator("summary").click();
+  await agent.getByRole("checkbox", { name: "Chapitre 5 lu" }).check();
+  await expect(agent.locator("summary")).toContainText("1 / 9");
+  await axe(page);
+  await page.reload();
+  await expect(agent.locator("summary")).toContainText("1 / 9");
+  // un dossier, du début à la fin
+  await agent.locator("summary").click();
+  await agent.getByRole("link", { name: /La boutique qui ferme/ }).click();
+  const d = page.locator("#dossier-boutique");
+  await expect(d.getByTestId("etape-1")).toBeVisible();
+  await expect(d.getByTestId("etape-2")).toHaveCount(0);
+  const repondre = async (n: number, x: string) => { const e = d.getByTestId(`etape-${n}`); await e.getByRole("textbox").fill(x); await e.getByRole("button", { name: "Vérifier" }).click(); };
+  await repondre(1, "400");
+  await expect(d.getByTestId("etape-1")).toContainText("Pas encore");
+  await repondre(1, "480");
+  await expect(d.getByTestId("etape-1")).toContainText("Juste.");
+  await repondre(2, "537,60");
+  await repondre(3, "1");
+  await d.getByTestId("etape-3").getByRole("button", { name: "Voir la réponse" }).click();
+  await expect(d.getByTestId("etape-3")).toContainText("Voici la réponse.");
+  await repondre(4, "1 880 DT");
+  await d.getByRole("button", { name: /Je n.y touche pas/ }).click();
+  await expect(d.getByTestId("dossier-fin")).toContainText("3 sur 5");
+  await expect(d.locator("summary")).toContainText("Résolu");
+  await axe(page);
+  expect(await large()).toBeLessThanOrEqual(0);
+  // adresse directe d'un dossier, puis renvoi vers la section du livre
+  await page.goto("fr/apprendre/cours/parcours/#dossier-atelier");
+  await page.locator("#dossier-atelier").getByRole("button", { name: "Non, six jours ont passé" }).click();
+  await page.locator("#dossier-atelier").getByRole("link", { name: /^4\.\d / }).click();
+  await expect(page).toHaveURL(/\/cours\/contrat\/#delais$/);
+  await page.goto("ar/apprendre/cours/parcours/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("مسارات وملفات");
+  await page.locator("#dossier-atelier summary").click();
+  await axe(page);
+  expect(await large()).toBeLessThanOrEqual(0);
+  expect(errors).toEqual([]);
+});

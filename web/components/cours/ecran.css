@@ -9,7 +9,7 @@
   display: grid; grid-template-columns: var(--c-cols);
   background: var(--surface); font-size: 1.0625rem; line-height: 1.68; text-wrap: pretty; overflow-wrap: break-word;
 }
-.c-ecran > * { grid-column: texte; min-width: 0; } .c-ecran > .c-ouverture { grid-column: plein; } .c-ecran > :is(.c-essentiel, .c-exercices, .c-sources) { grid-column: texte-start / marge-end; }
+.c-ecran > * { grid-column: texte; min-width: 0; } .c-ecran > .c-ouverture { grid-column: plein; } .c-ecran > :is(.c-essentiel, .c-episode, .c-exercices, .c-sources) { grid-column: texte-start / marge-end; }
 .c-ecran :is(p, ul, ol, dl, dd, figure, fieldset, h1, h2, h3, h4) { margin: 0; padding: 0; } .c-ecran fieldset { border: 0; min-width: 0; } .c-ecran :is(ol, ul) { list-style: none; }
 .c-ecran :is(h1, h2, h3, h4) { font-family: var(--c-titre); font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
 .c-ecran a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: from-font; }
@@ -38,7 +38,7 @@
 .c-ecran .c-sommaire a span { white-space: nowrap; color: var(--accent); font-variant-numeric: tabular-nums; }
 
 /* Texte et vocabulaire */
-.c-ecran .c-section { padding-top: 3.5rem; scroll-margin-top: 1rem; } .c-ecran :is(.c-essentiel, .c-exercices, .c-sources) { scroll-margin-top: 5rem; }
+.c-ecran .c-section { padding-top: 3.5rem; scroll-margin-top: 1rem; } .c-ecran :is(.c-essentiel, .c-episode, .c-exercices, .c-sources) { scroll-margin-top: 5rem; }
 .c-ecran .c-section > h2 { font-size: clamp(1.375rem, 3.4cqi, 1.75rem); line-height: 1.3; margin-bottom: 1rem; } .c-ecran .c-n-section { display: block; font-size: 1rem; color: var(--c-rouge); margin-bottom: 0.25rem; }
 .c-ecran h3 { font-size: 1.1875rem; line-height: 1.4; margin-top: 0.75rem; } .c-ecran h4 { font-size: 1.125rem; line-height: 1.4; }
 .c-ecran .c-bloc { display: flex; flex-direction: column; margin-bottom: 1.125rem; } .c-ecran .c-b-h3 { margin-bottom: 0.375rem; }
@@ -108,6 +108,11 @@
 /* Fin de chapitre */
 .c-ecran .c-essentiel { margin-top: 4rem; background: var(--c-jaune); border-radius: 1.125rem; padding: 1.5rem 1.25rem 1.25rem; } .c-ecran .c-essentiel h2 { font-size: 1.375rem; margin-bottom: 0.875rem; }
 .c-ecran .c-essentiel ul { font-size: 1rem; line-height: 1.55; } .c-ecran .c-essentiel li { break-inside: avoid; padding: 0.75rem 0; border-top: 1px solid color-mix(in srgb, #c99a1c 60%, var(--surface)); }
+.c-ecran .c-affiche-lien { margin-top: 0.75rem; } .c-ecran .c-affiche-lien a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; font-size: 1rem; }
+.c-ecran .c-episode { margin-top: 3rem; background: var(--c-teinte); border-radius: 1.125rem; padding: 1.5rem 1.25rem 1rem; } .c-ecran .c-episode > p, .c-ecran .c-episode details > p { max-width: 41.5rem; margin-top: 0.75rem; }
+.c-ecran .c-episode h2 { font-size: clamp(1.375rem, 3.4cqi, 1.75rem); line-height: 1.3; } .c-ecran .c-episode .c-episode-n { margin: 0 0 0.25rem; font-size: 1rem; font-weight: 600; color: var(--c-rouge); }
+.c-ecran .c-episode summary { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 0.75rem; padding: 0 1.25rem; border-radius: 0.5rem; list-style: none; font-weight: 600; font-size: 1rem; color: var(--accent-ink); background: var(--accent); cursor: pointer; } .c-ecran .c-episode summary::-webkit-details-marker { display: none; }
+.c-ecran .c-episode details[open] summary { color: var(--ink); background: none; padding: 0; cursor: default; } .c-ecran .c-episode .c-regle a { display: inline-flex; align-items: center; min-height: 2.75rem; } .c-ecran .c-episode .c-fictif { font-size: 0.9375rem; color: var(--ink-2); }
 .c-ecran .c-exercices { margin-top: 4rem; } .c-ecran .c-exercices > h2, .c-ecran .c-sources > h2 { font-size: clamp(1.375rem, 3.4cqi, 1.75rem); line-height: 1.3; } .c-ecran .c-score { margin: 0.375rem 0 1.5rem; }
 .c-ecran .c-exercices ol { display: grid; gap: 1.25rem; align-items: start; } .c-ecran .c-exercice { border: 1px solid var(--axis); border-radius: 0.875rem; padding: 1.125rem 1.125rem 0.625rem; font-size: 1rem; line-height: 1.55; } .c-ecran .c-exercice[data-reussi] { border-color: var(--c-vert); box-shadow: inset 0 0 0 1px var(--c-vert); }
 .c-ecran .c-exercice h3 { margin: 0 0 0.375rem; font-size: 1.125rem; } .c-ecran .c-exercice h3 span { color: var(--c-rouge); margin-right: 0.5rem; }
@@ -146,7 +151,7 @@
   .c-ecran :is(#atelier-prix, #atelier-quittance) { display: grid; grid-template-columns: 19rem minmax(0, 1fr); column-gap: 3rem; align-items: start; } .c-ecran :is(#atelier-prix, #atelier-quittance) > :is(.c-atelier-tete, .c-lecture, .c-lien) { grid-column: 1 / -1; }
   .c-ecran #atelier-prix > .c-commandes { grid-row: 2 / span 2; } .c-ecran #atelier-quittance > .c-commandes { grid-template-columns: 1fr; }
   .c-ecran .c-exercices ol { grid-template-columns: 1fr 1fr; } .c-ecran .c-exercice:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .c-ecran .c-essentiel { padding: 2rem 2.25rem 1.75rem; } .c-ecran .c-essentiel ul { columns: 2; column-gap: 2.5rem; }
+  .c-ecran :is(.c-essentiel, .c-episode) { padding: 2rem 2.25rem 1.75rem; } .c-ecran .c-essentiel ul { columns: 2; column-gap: 2.5rem; }
   .c-ecran .c-sources ul { columns: 3; }
 }
 /* Grand écran : sommaire fixe à gauche */

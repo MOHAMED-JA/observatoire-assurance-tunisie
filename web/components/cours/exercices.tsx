@@ -7,7 +7,7 @@ import { riche } from "./inline";
 
 /** « 1 234,5 DT » → 1234.5 */
 export const lireNombre = (s: string): number => {
-  const x = s.replace(/[\s\u00a0\u202f]|DT|%/gi, "").replace(",", ".");
+  const x = s.replace(/[\s\u00a0\u202f]|DT|MD|%/gi, "").replace(",", ".");
   return /^[+-]?\d+(\.\d+)?$/.test(x) ? Number(x) : Number.NaN;
 };
 /** Juste à un centime de dinar (ou un centième de point) près. */

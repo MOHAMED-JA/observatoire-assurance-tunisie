@@ -184,6 +184,15 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Com
   avec une réponse courte et la section qui l'explique ; elles répondent aussi dans la recherche du livre et forment une annexe du PDF.
   **Lettres et fiches** (`/apprendre/cours/modeles/`, `web/content/cours/modeles/`) : 40 lettres à remplir (aperçu, copie, impression ; rien n'est
   envoyé ni enregistré) et 26 fiches de contrôle à cocher (coches gardées sur l'appareil), trouvées aussi par la recherche du livre et reprises en annexe du PDF.
+  **Lexique et textes de loi** (`/apprendre/cours/lexique/`, `web/content/cours/lexique.ts` et `textes.ts`) : les termes en trois langues avec leur
+  définition, et l'index de chaque article de loi cité, lu automatiquement dans les chapitres. « article 11 » tapé dans la recherche du livre donne
+  toutes les sections qui en parlent. L'index est aussi une annexe du PDF.
+  **Une partie par fichier** : `npm run build` découpe le PDF complet (`web/scripts/cours/tomes.mjs`, pages dans `web/content/cours/tomes.json`) ;
+  ces fichiers ne sont pas versionnés.
+  **Un an chez Jasmin** (`web/content/cours/jasmin.ts`) : un épisode par chapitre, dans une compagnie inventée ; **parcours par métier et dossiers à
+  résoudre** (`/apprendre/cours/parcours/`, `web/content/cours/parcours.ts` et `dossiers.ts`), calculs refaits par `web/tests/unit/cours-pratique.test.ts` ;
+  **une affiche par chapitre** (`web/scripts/cours/affiches.tsx`, essentiel, formule, termes et QR code), mise en page par `construire.mjs --affiches`
+  dans `public/documents/affiches-grand-livre.pdf`, puis découpée par `npm run build`.
   Contenu : `web/content/cours/` ; calculs : `web/lib/cours/` ; affichage : `web/components/cours/`. Le cours est une
   **édition** : ses phrases commentent les chiffres figés de `content/cours/donnees.json` et ne suivent pas la collecte
   quotidienne. Après une modification, refaire le PDF depuis `web/` : `node scripts/cours/construire.mjs <dossier temporaire>`,
@@ -191,7 +200,7 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Com
   commande en tire les images du site (`web/public/cours/<id>.webp`). Les tests (`tests/unit/cours.test.ts`) contrôlent la numérotation, les
   renvois, les articles cités, les corrigés et les chiffres.
   **Recherche par mots-clés** dans l'onglet Cours et dans chaque chapitre (`web/lib/cours/recherche.ts`) : accents, pluriels,
-  sigles, arabe et anglais. Après toute modification du cours, refaire le PDF : `scripts/cours/construire.mjs` met aussi à jour
+  sigles, arabe et anglais ; « Affiner la recherche » choisit une partie, un type de contenu ou les mots exacts. Après toute modification du cours, refaire le PDF : `scripts/cours/construire.mjs` met aussi à jour
   les pages du PDF citées par la recherche (`web/content/cours/pages-pdf.json`).
 - **Glossaire** de 29 termes (prime émise et acquise, S/P, ratio combiné, provisions techniques, ROE, réassurance,
   marge de solvabilité, takaful, HHI, pénétration…), avec recherche sans accents ni casse ou par sigle. Chaque terme

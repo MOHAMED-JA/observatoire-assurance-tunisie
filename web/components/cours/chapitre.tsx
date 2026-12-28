@@ -1,5 +1,7 @@
 import type { Bloc, Chapitre } from "@/lib/cours/types";
 import { typo } from "@/lib/cours/typo";
+import { EPISODES } from "@/content/cours/jasmin";
+import { NB_CHAPITRES } from "@/content/cours/plan";
 import { BlocCours, ExercicePapier, termesDuBloc } from "./blocs";
 import { Exercices } from "./exercices";
 import { SITE, riche, titre } from "./inline";
@@ -7,7 +9,25 @@ import { ImageScene } from "./scenes/image";
 import { Scene } from "./scenes/scene";
 import { Sommaire } from "./sommaire";
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const Liste = ({ xs }: { xs: string[] }) => <ul>{xs.map((x, i) => <li key={i}>{riche(x)}</li>)}</ul>;
+
+/** Le fil rouge : un épisode de l'année chez Jasmin, compagnie fictive. Sur le site, on choisit avant de lire la suite. */
+function EpisodeJasmin({ ch, papier }: { ch: Chapitre; papier: boolean }) {
+  const e = EPISODES[ch.id], s = ch.sections.find((x) => x.id === e?.s);
+  if (!e || !s) throw new Error(`Épisode absent ou section inconnue : ${ch.id}`);
+  const suite = <><p>{riche(e.r)}</p><p className="c-regle">{typo("La règle :")} <a href={papier ? `#s-${s.n.replace(".", "-")}` : `#${s.id}`}>{typo(`section ${s.n}`)}</a>.</p></>;
+  return (
+    <section className="c-episode" id="jasmin" data-testid="episode">
+      <p className="c-episode-n">{typo(`Un an chez Jasmin, épisode ${ch.numero} sur ${NB_CHAPITRES}`)}</p>
+      <h2>{typo(e.t)}</h2>
+      <p>{riche(e.x)}</p>
+      <p className="c-a-vous"><strong>{riche(e.q)}</strong></p>
+      {papier ? <div className="c-suite"><h3>Ce que Jasmin a fait</h3>{suite}</div> : <details><summary>Voir ce que Jasmin a fait</summary>{suite}</details>}
+      <p className="c-fictif">{typo("Jasmin est une compagnie inventée. Ses clients et ses montants aussi.")}</p>
+    </section>
+  );
+}
 
 /** Un chapitre complet. `papier` : version imprimée, sans commandes ; sinon version du site, avec simulateurs et exercices interactifs. */
 export function ChapitreCours({ ch, papier = false }: { ch: Chapitre; papier?: boolean }) {
@@ -38,7 +58,7 @@ export function ChapitreCours({ ch, papier = false }: { ch: Chapitre; papier?: b
           {papier && <p className="c-origine"><b>Observatoire Assurance Tunisie</b>Simulateurs et exercices en ligne : <a href={`${SITE}/`}>{SITE.split("/")[2]}/<wbr />{SITE.split("/")[3]}</a></p>}
         </div>
       </header>
-      {!papier && <Sommaire entrees={[...ch.sections.map(({ id, n, titre: t }) => ({ id, n, titre: t })), { id: "essentiel", titre: "L'essentiel" }, { id: "exercices", titre: "Exercices" }, { id: "sources", titre: "Sources" }]} />}
+      {!papier && <Sommaire entrees={[...ch.sections.map(({ id, n, titre: t }) => ({ id, n, titre: t })), { id: "essentiel", titre: "L'essentiel" }, { id: "jasmin", titre: "Un an chez Jasmin" }, { id: "exercices", titre: "Exercices" }, { id: "sources", titre: "Sources" }]} />}
       <div className="c-corps">
         {ch.sections.map((s) => (
           <section key={s.id} id={papier ? `s-${s.n.replace(".", "-")}` : s.id} className="c-section">
@@ -47,7 +67,8 @@ export function ChapitreCours({ ch, papier = false }: { ch: Chapitre; papier?: b
           </section>
         ))}
       </div>
-      <section className="c-essentiel" id="essentiel"><h2>L’essentiel</h2><Liste xs={ch.essentiel} /></section>
+      <section className="c-essentiel" id="essentiel"><h2>L’essentiel</h2><Liste xs={ch.essentiel} />{!papier && <p className="c-affiche-lien"><a href={`${BASE}/documents/affiches/${ch.id}.pdf`} download data-testid="affiche">{typo("Télécharger cette page en affiche (PDF, une page)")}</a></p>}</section>
+      <EpisodeJasmin ch={ch} papier={papier} />
       <section className="c-exercices" id="exercices">
         <h2>Exercices</h2>
         {papier ? <ol>{ch.exercices.map((e, i) => <ExercicePapier key={e.titre} e={e} n={i + 1} />)}</ol> : <Exercices exercices={ch.exercices} cle={`oat-cours-${ch.id}`} />}
