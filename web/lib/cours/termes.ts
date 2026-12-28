@@ -227,6 +227,20 @@ export const TERMES = {
   dependance: { fr: "dépendance", ar: "فقدان الاستقلالية", en: "long-term care needs", usage: true },
   "tierce-personne": { fr: "assistance d'une tierce personne", ar: "الاستعانة بشخص آخر", en: "third-party care" },
   "rente-education": { fr: "rente d'éducation", ar: "إيراد التعليم", en: "education annuity", usage: true },
+  "accident-travail": { fr: "accident du travail", ar: "حادث شغل", en: "work accident" },
+  prevoyance: { fr: "prévoyance", ar: "الاحتياط الاجتماعي", en: "protection benefits", usage: true },
+  "homme-cle": { fr: "personne-clé", ar: "الشخص المحوري", en: "key person", usage: true },
+  "rc-dirigeants": { fr: "responsabilité des dirigeants", ar: "تأمين مسؤولية المسيرين", en: "directors' and officers' liability", usage: true },
+  "bris-machine": { fr: "bris de machine", ar: "تأمين أعطاب الآلات", en: "machinery breakdown", usage: true },
+  "corps-navire": { fr: "assurance sur corps", ar: "التأمين على جسم السفينة", en: "hull insurance", usage: true },
+  "valeur-agreee": { fr: "valeur agréée", ar: "القيمة المتفق عليها", en: "agreed value", usage: true },
+  abordage: { fr: "abordage", ar: "تصادم السفن", en: "ship collision", usage: true },
+  delaissement: { fr: "délaissement", ar: "التخلي عن السفينة", en: "abandonment", usage: true },
+  "responsabilite-plein-droit": { fr: "responsabilité de plein droit", ar: "المسؤولية بحكم القانون", en: "strict liability", usage: true },
+  drone: { fr: "drone", ar: "طائرة بدون طيار", en: "drone", usage: true },
+  caution: { fr: "caution", ar: "الكفيل", en: "guarantor" },
+  "premiere-demande": { fr: "garantie à première demande", ar: "ضمان عند أول طلب", en: "on-demand guarantee", usage: true },
+  mainlevee: { fr: "mainlevée", ar: "رفع الضمان", en: "release of guarantee", usage: true },
 } as const satisfies Record<string, TermeCours>;
 
 export type IdTerme = keyof typeof TERMES;

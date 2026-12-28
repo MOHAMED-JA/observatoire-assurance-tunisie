@@ -1544,7 +1544,7 @@ Aucune nouvelle source : ces pages relisent les données déjà documentées plu
 - Mes chiffres : le fichier du visiteur n'est ni envoyé ni enregistré.
 
 ## Usage dérivé — « Le Grand Livre de l'Assurance » (`/apprendre/cours/`) ✅ (27/12/2026)
-Aucune nouvelle source de données : les 44 chapitres relisent les sources déjà documentées plus haut et citent les leurs
+Aucune nouvelle source de données : les 53 chapitres relisent les sources déjà documentées plus haut et citent les leurs
 en fin de chapitre, avec la page. Sources propres au livre, citées sans être reprises en données :
 - **Fraude** : estimation du directeur exécutif de la FTUSA (10 % des indemnités, plus de 80 MD en 2023), Managers, 8 juillet 2024.
 - **Climat** : rapport de synthèse CGA, ministère des Finances et Banque mondiale sur les expositions financières de la
@@ -1573,6 +1573,13 @@ en fin de chapitre, avec la page. Sources propres au livre, citées sans être r
   Tunisiens à l'étranger ; arrêté du 2 janvier 1993 (catégories d'assurance). Pages d'offres de GAT, MAE et BH Assurance citées pour la seule liste des garanties. Dit au
   lecteur : aucune offre tunisienne d'assurance dépendance trouvée ; taux du régime CNSS à l'étranger divergents ; règle
   actuelle du rapatriement des dépouilles à demander au consulat.
+- **Entreprise (neuf chapitres)** : loi n° 94-28 du 21 février 1994 (accidents du travail) ; fiches du CLEISS sur la
+  Tunisie ; code des sociétés commerciales ; code de commerce maritime ; code de l'aéronautique civile (loi n° 99-58) et
+  cahier des charges des exploitants (transport.tn) ; code des obligations et des contrats (cautionnement) ; décret
+  n° 2014-1039 (marchés publics), lu à travers un cahier des charges de la SNIT de 2025 (marchespublics.gov.tn) et un guide
+  de chambre de commerce ; code de l'IRPP et de l'IS ; SMIG 2026 et offres du marché d'après la presse citée. Liens en
+  fin de chapitre. Dit au lecteur : aucun décret propre aux drones trouvé ; aucune offre publique d'assurance de
+  responsabilité des dirigeants trouvée ; les fiches par métier sont une synthèse d'usages, sans valeur officielle.
 - **Examen** : questions composées pour le livre ; chaque réponse renvoie à une section existante (contrôlé par test).
 - **Textes** : code des assurances, arrêtés, circulaires et règlements du CGA de la rubrique Réglementation ; chaque
   encadré « Ce que dit la loi » mène au texte.
@@ -1581,7 +1588,7 @@ en fin de chapitre, avec la page. Sources propres au livre, citées sans être r
   `astree2025.ts` et `pays2025.ts` : le cours commente ces valeurs et ne suit pas la collecte.
 - **Exemples fictifs** : personnes, compagnies et montants inventés pour l'explication, marqués « chiffres fictifs ». La
   table de mortalité du chapitre « Assurance vie » est une table d'école, construite pour le cours.
-- **Dessins** : la couverture et les 44 scènes sont dessinées par le code du projet (`web/components/cours/scenes/`),
+- **Dessins** : la couverture et les 53 scènes sont dessinées par le code du projet (`web/components/cours/scenes/`),
   sans image extérieure. Personnages et enseignes sont imaginaires. Polices : Bricolage Grotesque et Source Serif 4 (licence OFL).
 - **Termes arabes** : ceux des textes officiels ; à défaut, termes d'usage, signalés par un point dans le lexique du PDF.
 - **Tarif automobile** : dernier barème publié par le CGA que nous ayons trouvé.

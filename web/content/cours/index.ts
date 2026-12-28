@@ -38,6 +38,15 @@ import { protectionjuridique } from "./protectionjuridique";
 import { handicap } from "./handicap";
 import { etapesvie } from "./etapesvie";
 import { frontieres } from "./frontieres";
+import { accidentstravail } from "./accidentstravail";
+import { prevoyance } from "./prevoyance";
+import { dirigeants } from "./dirigeants";
+import { machines } from "./machines";
+import { navires } from "./navires";
+import { avions } from "./avions";
+import { caution } from "./caution";
+import { pme } from "./pme";
+import { activites } from "./activites";
 import { produit } from "./produit";
 import { grandrisque } from "./grandrisque";
 import { actuariat } from "./actuariat";
@@ -66,6 +75,15 @@ export const CHAPITRES: Record<string, (m: Marche) => Chapitre> = {
   handicap,
   etapesvie,
   frontieres,
+  accidentstravail,
+  prevoyance,
+  dirigeants,
+  machines,
+  navires,
+  avions,
+  caution,
+  pme,
+  activites,
   distribution,
   produit,
   reassurance,

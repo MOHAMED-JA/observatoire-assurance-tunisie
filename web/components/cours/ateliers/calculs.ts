@@ -17,6 +17,7 @@ import { renouveler } from "@/lib/cours/sante";
 import { indemniser } from "@/lib/cours/sinistre";
 import { auMoinsUneFois, calamite, detecter, entonnoir, EXPERTISE, expertise, ifrs17, parametrique, parc } from "@/lib/cours/suite";
 import { bornhuetter, credible, emprunteur, gordon, lancer, noter, placer, plafonds, portefeuille, PRODUIT, resister } from "@/lib/cours/metier";
+import { capitaliser, tauxUtile } from "@/lib/cours/entreprise";
 import { dt, nb, pct } from "@/lib/cours/typo";
 import type { Barres } from "@/lib/cours/types";
 import type { LigneCompte } from "./outils";
@@ -944,6 +945,169 @@ export const CALCULS: Record<string, FicheCalcul> = {
         { nom: "Part tunisienne", calcul: `× ${nb(ici)} ÷ ${nb(ici + ailleurs)}`, montant: argent((theorique * ici) / (ici + ailleurs)), fort: true },
       ],
       phrase: ouvert ? `La carrière totale ouvre le droit${ici < 10 ? ", alors que les années tunisiennes seules ne donneraient pas une pension complète" : ""}. L'autre pays calcule sa propre part. Modèle simplifié.` : "Même additionnées, les périodes ne donnent pas une pension complète. D'autres règles existent sous 120 mois : demandez à la CNSS.",
+    };
+  }),
+  incapacite: fiche({ salaire: 14_400, jours: 60, taux: 30 }, [
+    { id: "salaire", nom: "Salaire annuel", min: 6_500, max: 38_000, pas: 100, lire: argent },
+    { id: "jours", nom: "Jours d'arrêt payés", min: 0, max: 365, pas: 5, lire: (v) => nb(v) },
+    { id: "taux", nom: "Incapacité permanente", min: 0, max: 100, pas: 1, lire: (v) => `${nb(v)} %` },
+  ], ({ salaire, jours, taux }) => {
+    const ij = ((salaire / 360) * 2 * jours) / 3, utile = tauxUtile(taux), rente = (salaire * utile) / 100;
+    return {
+      lignes: [
+        { nom: "Pendant l'arrêt", calcul: `${nb(jours)} jours à deux tiers du salaire`, montant: argent(ij) },
+        { nom: "Taux corrigé", calcul: taux <= 50 ? `${nb(taux)} ÷ 2` : `25 + ${nb(taux - 50)} × 1,5`, montant: `${nb(utile, 1)} %` },
+        taux <= 5 ? { nom: "Ensuite", calcul: "5 % ou moins", montant: "rien", fort: true }
+          : taux < 15 ? { nom: "Capital versé une fois", calcul: `3 × ${nb(Math.round(rente))}`, montant: argent(3 * rente), fort: true }
+            : { nom: "Rente chaque année", calcul: `${nb(salaire)} × ${nb(utile, 1)} %`, montant: argent(rente), fort: true },
+      ],
+      phrase: taux <= 5 ? "À 5 % ou moins, la loi ne prévoit aucune somme pour la gêne qui reste." : taux < 15 ? "Entre 5 et 15 %, la caisse verse un capital, une seule fois." : `La rente fait **${argent(rente / 12)}** par mois, soit ${nb(utile, 1)} % du salaire.`,
+      barres: { alt: "Salaire et rente annuels.", unite: "DT", items: [{ nom: "Salaire", v: salaire, c: "cie" }, { nom: "Rente", v: taux >= 15 ? Math.round(rente) : 0, c: "prix" }] },
+    };
+  }),
+  retraitecollective: fiche({ entreprise: 60, salarie: 40, ans: 20, taux: 0.05 }, [
+    { id: "entreprise", nom: "Part de l'entreprise par mois", min: 0, max: 500, pas: 10, lire: argent },
+    { id: "salarie", nom: "Part du salarié par mois", min: 10, max: 500, pas: 10, lire: argent },
+    { id: "ans", nom: "Années de versement", min: 5, max: 40, pas: 1, lire: (v) => nb(v) },
+    { id: "taux", nom: "Rendement supposé", min: 0, max: 0.1, pas: 0.005, lire: (v) => pct(v, 1) },
+  ], ({ entreprise, salarie, ans, taux }) => {
+    const an = 12 * (entreprise + salarie), net = an * 0.97, capital = capitaliser(net, taux, ans), moi = 12 * salarie * ans;
+    return {
+      lignes: [
+        { nom: "Versé en un an", calcul: `12 × ${nb(entreprise + salarie)}`, montant: argent(an) },
+        { nom: "Après 3 % de frais", calcul: `${nb(an)} × 97 %`, montant: argent(net) },
+        { nom: "Payé par le salarié en tout", calcul: `12 × ${nb(salarie)} × ${nb(ans)}`, montant: argent(moi) },
+        { nom: "Capital à la retraite", calcul: `${nb(ans)} ans à ${pct(taux, 1)}`, montant: argent(capital), fort: true },
+      ],
+      phrase: `Pour 1 DT sorti de sa poche, le salarié en retrouve **${nb(capital / moi, 1)}**. C'est une hypothèse, pas une promesse.`,
+      barres: { alt: "Somme payée par le salarié et capital final.", unite: "DT", items: [{ nom: "Payé par le salarié", v: moi, c: "cout" }, { nom: "Capital", v: Math.round(capital), c: "prix" }] },
+    };
+  }),
+  "homme-cle": fiche({ marge: 40_000, part: 0.5, mois: 18, recrutement: 30_000 }, [
+    { id: "marge", nom: "Marge de l'entreprise par mois", min: 2_000, max: 200_000, pas: 1_000, lire: argent },
+    { id: "part", nom: "Part qui dépend de la personne", min: 0.05, max: 1, pas: 0.05, lire: (v) => pct(v, 0) },
+    { id: "mois", nom: "Mois pour s'en remettre", min: 2, max: 36, pas: 1, lire: (v) => nb(v) },
+    { id: "recrutement", nom: "Recruter et former", min: 0, max: 200_000, pas: 5_000, lire: argent },
+  ], ({ marge, part, mois, recrutement }) => {
+    const perdue = marge * part, tiers = mois / 3, forte = perdue * tiers, faible = perdue * 2 * tiers * 0.5, capital = forte + faible + recrutement;
+    return {
+      lignes: [
+        { nom: "Marge perdue par mois", calcul: `${nb(marge)} × ${pct(part, 0)}`, montant: argent(perdue) },
+        { nom: "Premier tiers : perte totale", calcul: `${nb(tiers, 1)} mois`, montant: argent(forte) },
+        { nom: "Deux autres tiers : perte de moitié", calcul: `${nb(2 * tiers, 1)} mois × 50 %`, montant: argent(faible) },
+        { nom: "Capital à assurer", calcul: `les deux, plus ${nb(recrutement)}`, montant: argent(capital), fort: true },
+      ],
+      phrase: "Divisez la durée par deux : c'est ce que permet un second déjà formé. Le capital, et donc la prime, suivent.",
+      barres: { alt: "Composition du capital à assurer.", unite: "DT", items: [{ nom: "Perte totale", v: Math.round(forte), c: "cout" }, { nom: "Perte de moitié", v: Math.round(faible), c: "cout" }, { nom: "Remplacement", v: recrutement, c: "taxe" }] },
+    };
+  }),
+  machine: fiche({ neuf: 400_000, declare: 300_000, reparation: 40_000, franchise: 3_000, jours: 30, marge: 1_500 }, [
+    { id: "neuf", nom: "Prix du neuf aujourd'hui", min: 10_000, max: 1_000_000, pas: 10_000, lire: argent },
+    { id: "declare", nom: "Valeur déclarée", min: 10_000, max: 1_000_000, pas: 10_000, lire: argent },
+    { id: "reparation", nom: "Réparation", min: 1_000, max: 200_000, pas: 1_000, lire: argent },
+    { id: "franchise", nom: "Franchise", min: 0, max: 20_000, pas: 500, lire: argent },
+    { id: "jours", nom: "Jours d'arrêt", min: 0, max: 120, pas: 1, lire: (v) => nb(v) },
+    { id: "marge", nom: "Marge par jour", min: 0, max: 10_000, pas: 100, lire: argent },
+  ], ({ neuf, declare, reparation, franchise, jours, marge }) => {
+    const dommage = Math.min(reparation, neuf), part = Math.min(1, declare / neuf), recu = Math.max(0, dommage * part - franchise), arret = jours * marge;
+    return {
+      lignes: [
+        { nom: "Part assurée", calcul: declare >= neuf ? "valeur suffisante" : `${nb(declare)} ÷ ${nb(neuf)}`, montant: pct(part, 0) },
+        { nom: "Indemnité de réparation", calcul: `${nb(dommage)} × ${pct(part, 0)} − ${nb(franchise)}`, montant: argent(recu), fort: true },
+        { nom: "Réparation à votre charge", calcul: `${nb(dommage)} − ${nb(Math.round(recu))}`, montant: argent(dommage - recu) },
+        { nom: "Marge perdue pendant l'arrêt", calcul: `${nb(jours)} × ${nb(marge)}`, montant: argent(arret) },
+      ],
+      phrase: reparation > neuf ? "Réparer coûterait plus que le neuf : on remplace, et l'âge de la machine compte alors dans l'indemnité." : arret > dommage ? "L'attente coûte plus que la réparation. Demandez une garantie de perte d'exploitation, et une pièce de rechange." : "Ici, la réparation pèse plus que l'attente. Vérifiez d'abord la valeur déclarée.",
+    };
+  }),
+  abordage: fiche({ moi: 20_000, autre: 60_000, faute: 0.25 }, [
+    { id: "moi", nom: "Dommages de mon bateau", min: 0, max: 300_000, pas: 1_000, lire: argent },
+    { id: "autre", nom: "Dommages de l'autre", min: 0, max: 300_000, pas: 1_000, lire: argent },
+    { id: "faute", nom: "Ma part de faute", min: 0, max: 1, pas: 0.05, lire: (v) => pct(v, 0) },
+  ], ({ moi, autre, faute }) => {
+    const dois = autre * faute, recois = moi * (1 - faute), solde = recois - dois;
+    return {
+      lignes: [
+        { nom: "Je dois à l'autre", calcul: `${nb(autre)} × ${pct(faute, 0)}`, montant: argent(dois) },
+        { nom: "L'autre me doit", calcul: `${nb(moi)} × ${pct(1 - faute, 0)}`, montant: argent(recois) },
+        { nom: solde >= 0 ? "Solde en ma faveur" : "Solde à payer", calcul: "la différence", montant: argent(Math.abs(solde)), fort: true },
+      ],
+      phrase: Math.abs(solde) < 0.5 ? "Équilibre parfait : chacun a déjà supporté sa part." : solde > 0 ? "L'autre bateau me doit de l'argent." : "Je dois de l'argent, même si mon bateau est abîmé. Le contrat corps ou de responsabilité peut le payer.",
+      barres: { alt: "Ce que chacun doit à l'autre.", unite: "DT", items: [{ nom: "Je dois", v: dois, c: "cout" }, { nom: "On me doit", v: recois, c: "prix" }] },
+    };
+  }),
+  drone: fiche({ drones: 40, vols: 250, chutes: 4, casse: 600, blesse: 5_000 }, [
+    { id: "drones", nom: "Nombre de drones", min: 1, max: 200, pas: 1, lire: (v) => nb(v) },
+    { id: "vols", nom: "Vols par drone et par an", min: 10, max: 1_000, pas: 10, lire: (v) => nb(v) },
+    { id: "chutes", nom: "Chutes pour 1 000 vols", min: 1, max: 30, pas: 1, lire: (v) => nb(v) },
+    { id: "casse", nom: "Casse du drone par chute", min: 100, max: 10_000, pas: 100, lire: argent },
+    { id: "blesse", nom: "Dommage causé à quelqu'un", min: 1_000, max: 100_000, pas: 1_000, lire: argent },
+  ], ({ drones, vols, chutes, casse, blesse }) => {
+    const n = (drones * vols * chutes) / 1_000, a = n * casse, b = (n / 10) * blesse;
+    return {
+      lignes: [
+        { nom: "Chutes attendues par an", calcul: `${nb(drones * vols)} vols × ${nb(chutes)} ÷ 1 000`, montant: nb(n, 1) },
+        { nom: "Drones abîmés", calcul: `${nb(n, 1)} × ${nb(casse)}`, montant: argent(a) },
+        { nom: "Dommages aux autres", calcul: `une chute sur dix × ${nb(blesse)}`, montant: argent(b) },
+        { nom: "Coût pur par drone", calcul: `${nb(Math.round(a + b))} ÷ ${nb(drones)}`, montant: argent((a + b) / drones), fort: true },
+      ],
+      phrase: b > a ? "Les dommages aux autres pèsent le plus : la responsabilité passe avant tout." : "La casse pèse plus en moyenne, mais elle est prévisible. Un seul blessé grave change tout : c'est lui qu'on assure d'abord.",
+      barres: { alt: "Casse des drones et dommages aux autres.", unite: "DT", items: [{ nom: "Drones", v: a, c: "prix" }, { nom: "Les autres", v: b, c: "cout" }] },
+    };
+  }),
+  caution: fiche({ marche: 600_000, definitif: 0.03, avance: 0.1, retenue: 0.05, mois: 18, taux: 0.02, rendement: 0.12 }, [
+    { id: "marche", nom: "Montant du marché", min: 20_000, max: 5_000_000, pas: 10_000, lire: argent },
+    { id: "definitif", nom: "Cautionnement définitif", min: 0, max: 0.05, pas: 0.005, lire: (v) => pct(v, 1) },
+    { id: "avance", nom: "Avance garantie", min: 0, max: 0.2, pas: 0.05, lire: (v) => pct(v, 0) },
+    { id: "retenue", nom: "Retenue de garantie", min: 0, max: 0.1, pas: 0.01, lire: (v) => pct(v, 0) },
+    { id: "mois", nom: "Durée en mois", min: 1, max: 60, pas: 1, lire: (v) => nb(v) },
+    { id: "taux", nom: "Prix de la caution par an", min: 0.005, max: 0.05, pas: 0.005, lire: (v) => pct(v, 1) },
+    { id: "rendement", nom: "Ce que rapporte votre argent", min: 0, max: 0.3, pas: 0.01, lire: (v) => pct(v, 0) },
+  ], ({ marche, definitif, avance, retenue, mois, taux, rendement }) => {
+    const total = marche * (definitif + avance + retenue), prix = (total * taux * mois) / 12, dort = (marche * (definitif + retenue) * rendement * mois) / 12;
+    return {
+      lignes: [
+        { nom: "Garanties, au maximum", calcul: `${nb(marche)} × ${pct(definitif + avance + retenue, 1)}`, montant: argent(total) },
+        { nom: "Commission, au maximum", calcul: `× ${pct(taux, 1)} × ${nb(mois)} ÷ 12`, montant: argent(prix), fort: true },
+        { nom: "Gain perdu sans caution", calcul: "définitif et retenue bloqués", montant: argent(dort) },
+      ],
+      phrase: "Calcul prudent : il suppose toutes les garanties ouvertes du premier au dernier jour. En réalité, celle de l'avance diminue et la retenue se forme peu à peu.",
+      barres: { alt: "Commission et gain perdu.", unite: "DT", items: [{ nom: "Commission", v: prix, c: "prix" }, { nom: "Gain perdu", v: dort, c: "cout" }] },
+    };
+  }),
+  "deux-offres": fiche({ pa: 6_000, fa: 200, pb: 4_200, fb: 1_100, n: 1.5 }, [
+    { id: "pa", nom: "Prime de l'offre A", min: 200, max: 20_000, pas: 100, lire: argent },
+    { id: "fa", nom: "Franchise de l'offre A", min: 0, max: 5_000, pas: 50, lire: argent },
+    { id: "pb", nom: "Prime de l'offre B", min: 200, max: 20_000, pas: 100, lire: argent },
+    { id: "fb", nom: "Franchise de l'offre B", min: 0, max: 5_000, pas: 50, lire: argent },
+    { id: "n", nom: "Sinistres par an, en moyenne", min: 0, max: 10, pas: 0.5, lire: (v) => nb(v, 1) },
+  ], ({ pa, fa, pb, fb, n }) => {
+    const a = pa + n * fa, b = pb + n * fb, seuil = fb !== fa ? (pa - pb) / (fb - fa) : -1;
+    return {
+      lignes: [
+        { nom: "Coût d'un an, offre A", calcul: `${nb(pa)} + ${nb(n, 1)} × ${nb(fa)}`, montant: argent(a), fort: a <= b },
+        { nom: "Coût d'un an, offre B", calcul: `${nb(pb)} + ${nb(n, 1)} × ${nb(fb)}`, montant: argent(b), fort: b < a },
+        { nom: "Point d'égalité", calcul: seuil > 0 ? "écart de prime ÷ écart de franchise" : "aucun", montant: seuil > 0 ? `${nb(seuil, 1)} sinistres` : "la même offre gagne toujours" },
+      ],
+      phrase: a === b ? "Les deux offres coûtent la même chose. Prenez la petite franchise : elle surprend moins." : `L'offre **${a < b ? "A" : "B"}** coûte ${argent(Math.abs(a - b))} de moins. Vérifiez que vous pouvez payer la franchise demain matin.`,
+      barres: { alt: "Coût annuel des deux offres.", unite: "DT", items: [{ nom: "Offre A", v: a, c: "prix" }, { nom: "Offre B", v: b, c: "cie" }] },
+    };
+  }),
+  "trier-risque": fiche({ proba: 0.1, cout: 8_000, prime: 1_100, reserve: 3_000 }, [
+    { id: "proba", nom: "Probabilité dans l'année", min: 0.01, max: 1, pas: 0.01, lire: (v) => pct(v, 0) },
+    { id: "cout", nom: "Coût le jour où cela arrive", min: 100, max: 500_000, pas: 100, lire: argent },
+    { id: "prime", nom: "Prime demandée", min: 50, max: 20_000, pas: 50, lire: argent },
+    { id: "reserve", nom: "Réserve disponible", min: 0, max: 200_000, pas: 500, lire: argent },
+  ], ({ proba, cout, prime, reserve }) => {
+    const moyen = proba * cout, trou = Math.max(0, cout - reserve);
+    return {
+      lignes: [
+        { nom: "Coût moyen par an", calcul: `${pct(proba, 0)} × ${nb(cout)}`, montant: argent(moyen) },
+        { nom: prime >= moyen ? "La prime coûte en plus" : "La prime coûte en moins", calcul: `${nb(prime)} contre ${nb(Math.round(moyen))}`, montant: argent(Math.abs(prime - moyen)) },
+        { nom: "Manque le pire jour", calcul: `${nb(cout)} − ${nb(reserve)}`, montant: argent(trou), fort: true },
+      ],
+      phrase: trou > 0 ? "La réserve ne suffit pas : **assurez**, même si la prime dépasse le coût moyen." : prime > moyen ? "La réserve suffit et la prime dépasse le coût moyen : ce risque peut se **garder**." : "La réserve suffit, mais la prime est inférieure au coût moyen : l'offre mérite d'être étudiée.",
+      barres: { alt: "Coût du pire jour, réserve et prime.", unite: "DT", items: [{ nom: "Pire jour", v: cout, c: "cout" }, { nom: "Réserve", v: reserve, c: "cie" }, { nom: "Prime", v: prime, c: "prix" }] },
     };
   }),
   //SUITE

@@ -41,6 +41,20 @@ export const PLAN: PartiePlan[] = [
     ],
   },
   {
+    titre: "L'entreprise", x: "Protéger ceux qui travaillent, ceux qui dirigent, et tout ce qui tourne, flotte ou vole.",
+    chapitres: [
+      { id: "accidentstravail", titre: "Les accidents du travail", x: "La caisse, les délais, la rente et la place du contrat privé.", calculs: "indemnité journalière, rente" },
+      { id: "prevoyance", titre: "Prévoyance et retraite complémentaire", x: "Ce qu'une entreprise peut offrir à son équipe.", calculs: "complément de salaire, capital retraite" },
+      { id: "dirigeants", titre: "Personne-clé et dirigeants", x: "Assurer les têtes : le savoir, les associés, le gérant.", calculs: "marge perdue, rachat de parts" },
+      { id: "machines", titre: "Machines, informatique et soleil", x: "Le boulon dans les rouleaux, le café sur le serveur, les panneaux du toit.", calculs: "bris de machine, arrêt" },
+      { id: "navires", titre: "Navires, pêche et plaisance", x: "La mer, ses mots et ses propres lois.", calculs: "abordage, délaissement, limite" },
+      { id: "avions", titre: "Avions et drones", x: "Qui paie ce qui tombe du ciel.", calculs: "coût d'une flotte" },
+      { id: "caution", titre: "Caution et garanties", x: "« S'il ne paie pas, je paierai. »", calculs: "garanties d'un marché, commission" },
+      { id: "pme", titre: "Assurer une PME de A à Z", x: "Sept visites pour ranger une boîte à chaussures.", calculs: "capitaux, franchise, budget" },
+      { id: "activites", titre: "Le guide par activité", x: "Douze métiers, douze fiches, une question oubliée à chaque ligne.", calculs: "garder ou assurer" },
+    ],
+  },
+  {
     titre: "La compagnie", x: "Ce qui se passe derrière le contrat.",
     chapitres: [
       { id: "distribution", titre: "La distribution", x: "Agents, courtiers, banques, vente en ligne.", calculs: "commissions" },
