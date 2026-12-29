@@ -2622,9 +2622,9 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/elamana_takaful_efd311221.pdf",
    "sha256": "aadddbdd3b207893dd6e22f3c8d3585a466e6bca3bc18cce5806fe09584785fc",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261229225538/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/elamana_takaful_efd311221.pdf",
+   "archive_le": "2026-12-29T22:55:38Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cartevie_efd311221.pdf",
@@ -2692,9 +2692,9 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_mag_efi30062026.pdf",
    "sha256": "a33598bcc59046972b8e66c8050281fcdc7355929cb3c44c08022451eb558600",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261229225624/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_mag_efi30062026.pdf",
+   "archive_le": "2026-12-29T22:56:24Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_mag_efi300625.pdf",
@@ -2748,16 +2748,16 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300624.pdf",
    "sha256": "cf9827de56657693a14466e8e0f4992e0c58582c01e98b71970f3442fe57629f",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20250806113039/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300624.pdf",
+   "archive_le": "2025-08-06T11:30:39Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300623.pdf",
    "sha256": "744c6b0f57c90d07b99413c85bb26aac4d553d767466606e2fdf1d839b42f3ad",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20240808014310/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi300623.pdf",
+   "archive_le": "2024-08-08T01:43:10Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/bh_assurance_efi_30-06-2022.pdf",
@@ -3546,58 +3546,58 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim22_ami_assurances.pdf",
    "sha256": "42a4bbeee139033121b01fa1b48edb7a3f9918a4f02c4092da2f8fa032b55c47",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229225757/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim22_ami_assurances.pdf",
+   "archive_le": "2026-12-29T22:57:57Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim22_astree.pdf",
    "sha256": "122bc98440236c8cbff8c34b4a0c39a8abc119ca30fdd2dfb317ab5832827a0c",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim22_tunis_re_0.pdf",
    "sha256": "93c1ed907801f935745dd8254427dc765947d9795741021e08f906c829e3eb10",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim22_bh_assurance.pdf",
    "sha256": "e2f94db6ab47bdbb89e57555b24bc2b6eed092e2439865c4b24942667a902a3b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229230343/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim22_bh_assurance.pdf",
+   "archive_le": "2026-12-29T23:03:43Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim22_assurances_maghrebia.pdf",
    "sha256": "ac4cd4caa0f1a51dd58c8ebfc49a1925cf15f0575a915fa71d14576f4916ce80",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20220625232126/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim22_assurances_maghrebia.pdf",
+   "archive_le": "2022-06-25T23:21:26Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim22_star.pdf",
    "sha256": "274185c67f7ee701024759bde9ad60621c616e932066bcd38b9968fbbef774c2",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20220625230452/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim22_star.pdf",
+   "archive_le": "2022-06-25T23:04:52Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim22_astree.pdf",
    "sha256": "cfc4410107503a1308b4ceb5f3146f0cbbdd0be112633fca6267552985ed5043",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229230532/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim22_astree.pdf",
+   "archive_le": "2026-12-29T23:05:32Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim22_tunis_re.pdf",
    "sha256": "acfc311ff7b0c1237b30f8fb49ac61ef8a9f64f80e6d522fe715dc7003e972e2",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim22_bh_assurance.pdf",
@@ -7927,9 +7927,9 @@
   }
  ],
  "resume": {
-  "archive": 248,
-  "existant": 226,
-  "echec": 32,
-  "en_attente": 626
+  "archive": 253,
+  "existant": 230,
+  "echec": 31,
+  "en_attente": 618
  }
 }
