@@ -2531,16 +2531,16 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/al_baraka_assurances_efd311225.pdf",
    "sha256": "eea605a63c94d0984258c5f420ab181f2b8528c0ff8bf525de063956c56109ec",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261229133337/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/al_baraka_assurances_efd311225.pdf",
+   "archive_le": "2026-12-29T13:33:37Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_cartes_vie_efd311224.pdf",
    "sha256": "e066b225758277acc80c6899be048f46919d644b18853390c5cfb2ec930d07cd",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261229133447/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_cartes_vie_efd311224.pdf",
+   "archive_le": "2026-12-29T13:34:47Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311224.pdf",
@@ -3476,72 +3476,72 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim21_bh_assurance.pdf",
    "sha256": "ed3f866425c0cf95df0f9694aa8f2a4a50bd70b64fde1529dc6433d028002c48",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229133525/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim21_bh_assurance.pdf",
+   "archive_le": "2026-12-29T13:35:25Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim21_tunis_re.pdf",
    "sha256": "117751ccc46c93b8c22035170d8098412dd3b9e128a8f90d676bb91f1bf7d236",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229133603/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim21_tunis_re.pdf",
+   "archive_le": "2026-12-29T13:36:03Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim21_assurances_maghrebia.pdf",
    "sha256": "8da13dbf0179f7a2f9ac8be9b626bdb23d9ef8ecb9ddf4e309e39fdff754d10e",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim21_star.pdf",
    "sha256": "65ad0ad52bc53de34cda59662b9d359fa87ae3a515707fc72d8bea45f9f544b3",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim21_astree.pdf",
    "sha256": "e864bc233bee4ce22f0a600c3b5d36763e809910006f6e9adb5dded7975cf39d",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim21_assurances_mag.pdf",
    "sha256": "84964ba6c0a16b68d14ba272507b58f4423473fdc5b3285a81cbcf4182901188",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229134204/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim21_assurances_mag.pdf",
+   "archive_le": "2026-12-29T13:42:04Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim21_bh_assurance.pdf",
    "sha256": "1668f2de2c359d08b5b8dd7011e890182273dae5045ef2f9d7afa2ff46282039",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229134240/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim21_bh_assurance.pdf",
+   "archive_le": "2026-12-29T13:42:40Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim21_tunis_re.pdf",
    "sha256": "f8e9fc66c41392ce71053d9b126884b94d509fb49ada0d074c2dde6a24e673f0",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229134322/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim21_tunis_re.pdf",
+   "archive_le": "2026-12-29T13:43:22Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim21_star.pdf",
    "sha256": "0600971328c08fdaba25d99412168dde7b2c6218ae9d24d1fcc9b9bb657296f1",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229134403/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim21_star.pdf",
+   "archive_le": "2026-12-29T13:44:03Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim21_ami_assurances.pdf",
    "sha256": "31a219ea331dc4026750b7c1727fcfca35f44f87752b8a9baec8262c81888a6d",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20220309173003/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim21_ami_assurances.pdf",
+   "archive_le": "2022-03-09T17:30:03Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim22_ami_assurances.pdf",
@@ -7927,9 +7927,9 @@
   }
  ],
  "resume": {
-  "archive": 240,
-  "existant": 225,
-  "echec": 31,
-  "en_attente": 636
+  "archive": 248,
+  "existant": 226,
+  "echec": 32,
+  "en_attente": 626
  }
 }
