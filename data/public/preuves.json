@@ -3392,86 +3392,86 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/CARTE_EFI3006_2003.pdf",
    "sha256": null,
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260216015426/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/CARTE_EFI3006_2003.pdf",
+   "archive_le": "2026-02-16T01:54:26Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim21_astree.pdf",
    "sha256": "023419845110197a34395abb4e9a956319c505c1f68817dfed0fa6d89331cc9d",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229012116/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim21_astree.pdf",
+   "archive_le": "2026-12-29T01:21:16Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/assurances_mag_indic1er_trim_2021.pdf",
    "sha256": "7e235f96309cd818f82b5f97db34d1ce0389bf3e8181159848bdd887ff3c6025",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229012158/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/assurances_mag_indic1er_trim_2021.pdf",
+   "archive_le": "2026-12-29T01:21:58Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/tunis_re_ind1er_trim_2021.pdf",
    "sha256": "146612fab27b78f5e52a98bfc13c153faf83ac577ee43d1fafdfb74003b5b36b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229012327/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/tunis_re_ind1er_trim_2021.pdf",
+   "archive_le": "2026-12-29T01:23:27Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim21_bh_assurance.pdf",
    "sha256": "1e6740a61374d929f4527768dde9ec25269bd7da8c99cceb0462dd1106b4153a",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_1trim21_star.pdf",
    "sha256": "6ff0079ebe44237d04ebf46d9cba19ac6c404121f75babb2f71f120cf93a9196",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim21_astree.pdf",
    "sha256": "8610cdab62125945dacba4aa03a8c693b4367db9c8ce9ebf0d44337bf93b5681",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20210921041742/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim21_astree.pdf",
+   "archive_le": "2021-09-21T04:17:42Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/bh_assurance_ind_2eme_trim_2021.pdf",
    "sha256": "cadf723f4fe47c84fafded091b9f816c12e34a2c0241797ae7ff8919f13ca7c7",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229012631/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/bh_assurance_ind_2eme_trim_2021.pdf",
+   "archive_le": "2026-12-29T01:26:31Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim21_assurances_maghrebia.pdf",
    "sha256": "17edd49f009d69be291de3bc16ef1a428fa4c02b7079db38f61f6e27d7c53bdb",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20210922150748/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim21_assurances_maghrebia.pdf",
+   "archive_le": "2021-09-22T15:07:48Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim21_tunis_re.pdf",
    "sha256": "99c334e767dd1f5ba2a6e6e6aeb6bf1eee746e4aeb1297e2185968d0646876d6",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261229012820/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim21_tunis_re.pdf",
+   "archive_le": "2026-12-29T01:28:20Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim20_star_0.pdf",
    "sha256": "e091445a99fbbd5b785e317209738d930c895769e6db94ba90c2fc0bb5508d15",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20210921050434/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim20_star_0.pdf",
+   "archive_le": "2021-09-21T05:04:34Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim21_astree.pdf",
    "sha256": "043ae2ae2cf9a95f03c82b3b84f2df6898a5b908e58fd4647fa5e633d35fb502",
    "archive": null,
    "archive_le": null,
-   "statut": "en_attente"
+   "statut": "echec"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim21_bh_assurance.pdf",
@@ -7927,9 +7927,9 @@
   }
  ],
  "resume": {
-  "archive": 235,
-  "existant": 221,
-  "echec": 28,
-  "en_attente": 648
+  "archive": 240,
+  "existant": 225,
+  "echec": 31,
+  "en_attente": 636
  }
 }
