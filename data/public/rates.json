@@ -7,12 +7,12 @@
   "frequence": "evenementielle",
   "definition": "Taux auquel la BCT refinance les banques (appels d'offres).",
   "derniere": {
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "valeur": "7.00000",
    "source_id": "bct_indicateurs",
    "url_document": "https://www.bct.gov.tn/bct/siteprod/indicateurs.jsp",
-   "date_publication": "2026-12-29",
-   "date_collecte": "2026-12-29T22:49:37Z"
+   "date_publication": "2026-12-30",
+   "date_collecte": "2026-12-30T22:55:34Z"
   },
   "serie": [
    {
@@ -454,6 +454,11 @@
     "date": "2026-12-29",
     "valeur": "7.00000",
     "source_id": "bct_indicateurs"
+   },
+   {
+    "date": "2026-12-30",
+    "valeur": "7.00000",
+    "source_id": "bct_indicateurs"
    }
   ]
  },
@@ -465,12 +470,12 @@
   "frequence": "quotidienne",
   "definition": "Taux moyen pondéré des transactions interbancaires du jour, publié par la BCT.",
   "derniere": {
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "valeur": "6.99000",
    "source_id": "bct_indicateurs",
    "url_document": "https://www.bct.gov.tn/bct/siteprod/indicateurs.jsp",
-   "date_publication": "2026-12-29",
-   "date_collecte": "2026-12-29T22:49:37Z"
+   "date_publication": "2026-12-30",
+   "date_collecte": "2026-12-30T22:55:34Z"
   },
   "serie": [
    {
@@ -555,6 +560,11 @@
    },
    {
     "date": "2026-12-29",
+    "valeur": "6.99000",
+    "source_id": "bct_indicateurs"
+   },
+   {
+    "date": "2026-12-30",
     "valeur": "6.99000",
     "source_id": "bct_indicateurs"
    }
@@ -941,12 +951,12 @@
   "frequence": "quotidienne",
   "definition": "Nombre de dinars pour 1 euro, cours moyen du marché interbancaire (BCT).",
   "derniere": {
-   "date": "2026-12-28",
-   "valeur": "3.3126",
+   "date": "2026-12-29",
+   "valeur": "3.3159",
    "source_id": "bct_cours",
    "url_document": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
-   "date_publication": "2026-12-28",
-   "date_collecte": "2026-12-29T22:49:47Z"
+   "date_publication": "2026-12-29",
+   "date_collecte": "2026-12-30T22:55:45Z"
   },
   "serie": [
    {
@@ -1033,6 +1043,11 @@
     "date": "2026-12-28",
     "valeur": "3.3126",
     "source_id": "bct_cours"
+   },
+   {
+    "date": "2026-12-29",
+    "valeur": "3.3159",
+    "source_id": "bct_cours"
    }
   ]
  },
@@ -1044,12 +1059,12 @@
   "frequence": "quotidienne",
   "definition": "Nombre de dinars pour 1 dollar US, cours moyen du marché interbancaire (BCT).",
   "derniere": {
-   "date": "2026-12-28",
-   "valeur": "3.1432",
+   "date": "2026-12-29",
+   "valeur": "3.1491",
    "source_id": "bct_cours",
    "url_document": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
-   "date_publication": "2026-12-28",
-   "date_collecte": "2026-12-29T22:49:47Z"
+   "date_publication": "2026-12-29",
+   "date_collecte": "2026-12-30T22:55:45Z"
   },
   "serie": [
    {
@@ -1136,6 +1151,11 @@
     "date": "2026-12-28",
     "valeur": "3.1432",
     "source_id": "bct_cours"
+   },
+   {
+    "date": "2026-12-29",
+    "valeur": "3.1491",
+    "source_id": "bct_cours"
    }
   ]
  },
@@ -1147,12 +1167,12 @@
   "frequence": "quotidienne",
   "definition": "Nombre de dinars pour 1 dirham marocain, cours moyen du marché interbancaire (BCT).",
   "derniere": {
-   "date": "2026-12-28",
-   "valeur": "0.3009",
+   "date": "2026-12-29",
+   "valeur": "0.30133",
    "source_id": "bct_cours",
    "url_document": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
-   "date_publication": "2026-12-28",
-   "date_collecte": "2026-12-29T22:49:47Z"
+   "date_publication": "2026-12-29",
+   "date_collecte": "2026-12-30T22:55:45Z"
   },
   "serie": [
    {
@@ -1169,6 +1189,11 @@
     "date": "2026-12-28",
     "valeur": "0.3009",
     "source_id": "bct_cours"
+   },
+   {
+    "date": "2026-12-29",
+    "valeur": "0.30133",
+    "source_id": "bct_cours"
    }
   ]
  },
@@ -1180,12 +1205,12 @@
   "frequence": "quotidienne",
   "definition": "Nombre de dinars tunisiens pour 1 dinar algérien, cours moyen du marché interbancaire (BCT).",
   "derniere": {
-   "date": "2026-12-28",
-   "valeur": "0.0221",
+   "date": "2026-12-29",
+   "valeur": "0.02207",
    "source_id": "bct_cours",
    "url_document": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
-   "date_publication": "2026-12-28",
-   "date_collecte": "2026-12-29T22:49:47Z"
+   "date_publication": "2026-12-29",
+   "date_collecte": "2026-12-30T22:55:45Z"
   },
   "serie": [
    {
@@ -1201,6 +1226,11 @@
    {
     "date": "2026-12-28",
     "valeur": "0.0221",
+    "source_id": "bct_cours"
+   },
+   {
+    "date": "2026-12-29",
+    "valeur": "0.02207",
     "source_id": "bct_cours"
    }
   ]

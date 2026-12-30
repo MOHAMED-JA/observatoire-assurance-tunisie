@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-30T12:56:56Z",
+ "genere_le": "2026-12-30T23:08:04Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -10,8 +10,8 @@
   },
   {
    "nom": "actualites.json",
-   "octets": 31605,
-   "sha256": "990ea401556f6ddd7755dae46de86bdc5f07eee136390f891ec97555acc70950"
+   "octets": 32969,
+   "sha256": "fc5157a4d800f94978dbd6cfe9804350e8b0bc7d499da7d724c9823c7358dec3"
   },
   {
    "nom": "agents.json",
@@ -41,7 +41,7 @@
   {
    "nom": "lois_finances.json",
    "octets": 395039,
-   "sha256": "43e049c0a7c769ab1375c260f48f3d2e7051e9f9d2c9e4e8d6bf4ac38a6b57bd"
+   "sha256": "6ba81e8eb048510b9ca34ba5e2f26bcc7bf6e1f8d5090b76865e7e99a10b2320"
   },
   {
    "nom": "market.json",
@@ -56,7 +56,7 @@
   {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "832b5d63e55801e355bbfd3bb607d11881f5c3f4c09a8cbb63f2c455324719a8"
+   "sha256": "2475eccfc028aedecf51719602b3bb433a436d32aad04601077f9ed0479fabdd"
   },
   {
    "nom": "millesimes.json",
@@ -70,8 +70,8 @@
   },
   {
    "nom": "preuves.json",
-   "octets": 391111,
-   "sha256": "ec6ef4f9430123417d6efda7f752618aa467b3d42358f7cc62dc3f6da05c0c95"
+   "octets": 392771,
+   "sha256": "623b5b187edbae2fe7826e8f393d65aac359219ac3d9a3058d5aa06686d2b4a8"
   },
   {
    "nom": "publications.json",
@@ -85,18 +85,18 @@
   },
   {
    "nom": "rates.json",
-   "octets": 25937,
-   "sha256": "693b5e979391e2f02112e4d287ffbf889eb3d5df8263bf90540e23f3756d42f0"
+   "octets": 26495,
+   "sha256": "60aa0d363321ba47ab0be71e5b23c2715dcd547ed1f625f00ffa74a6876c8a00"
   },
   {
    "nom": "reglementation.json",
    "octets": 314354,
-   "sha256": "56f8a24448ada767ad431d0102cfd59eb136971ef9bc79dcbfc15cd98a14082f"
+   "sha256": "252638beae8973a5438322f67b860e6472ac57f812f63a297d1020683f033f2b"
   },
   {
    "nom": "sources.json",
-   "octets": 40232,
-   "sha256": "8f451b7c68d50066e26366f076d1b3ec2b56728acf5912596eb459f55680b814"
+   "octets": 40377,
+   "sha256": "5f60e714c820fdac8da771032c7a37d722949ca3af1e8d57650d91c3366e53ab"
   }
  ]
 }
