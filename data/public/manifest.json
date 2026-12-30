@@ -1,5 +1,5 @@
 {
- "genere_le": "2026-12-28T14:57:56Z",
+ "genere_le": "2026-12-30T12:56:56Z",
  "algorithme": "SHA-256",
  "verification": "sha256sum <fichier> doit afficher la même empreinte que ci-dessous.",
  "fichiers": [
@@ -21,7 +21,7 @@
   {
    "nom": "analyse.json",
    "octets": 965300,
-   "sha256": "8d38b7ad0581214a64ee11d642a58d769a09e81d5c20752d199acd6c72c3b995"
+   "sha256": "264e4843f9c40ea339a8e7d3e09d5a232d1f72010fea408a3e2cce3f7bce2633"
   },
   {
    "nom": "benchmark.json",
@@ -41,7 +41,7 @@
   {
    "nom": "lois_finances.json",
    "octets": 395039,
-   "sha256": "2117ba14b38e9123572aa3b4aaf04b1f54be5f826b85c2a10a34b74fc8fa316f"
+   "sha256": "43e049c0a7c769ab1375c260f48f3d2e7051e9f9d2c9e4e8d6bf4ac38a6b57bd"
   },
   {
    "nom": "market.json",
@@ -56,7 +56,7 @@
   {
    "nom": "meta.json",
    "octets": 230,
-   "sha256": "ba910450953c702b6646560b46f90befe85c9b1af582c5aa52b7d6a9ab7a8a16"
+   "sha256": "832b5d63e55801e355bbfd3bb607d11881f5c3f4c09a8cbb63f2c455324719a8"
   },
   {
    "nom": "millesimes.json",
@@ -70,8 +70,8 @@
   },
   {
    "nom": "preuves.json",
-   "octets": 384994,
-   "sha256": "efe46a5b78e3ff820a5e41d100f53f325bec6637b28e46b11d7dbf7c900c80e1"
+   "octets": 391111,
+   "sha256": "ec6ef4f9430123417d6efda7f752618aa467b3d42358f7cc62dc3f6da05c0c95"
   },
   {
    "nom": "publications.json",
@@ -85,18 +85,18 @@
   },
   {
    "nom": "rates.json",
-   "octets": 24830,
-   "sha256": "9e733a47a851610b7b4c996c8248e078616b80bd11db03952136aaa9738ee72a"
+   "octets": 25937,
+   "sha256": "693b5e979391e2f02112e4d287ffbf889eb3d5df8263bf90540e23f3756d42f0"
   },
   {
    "nom": "reglementation.json",
    "octets": 314354,
-   "sha256": "b6a9213c58d6d482008f72d0e1a1f3c8791b59d822881018a62ea4e7d3cd609a"
+   "sha256": "56f8a24448ada767ad431d0102cfd59eb136971ef9bc79dcbfc15cd98a14082f"
   },
   {
    "nom": "sources.json",
-   "octets": 39664,
-   "sha256": "4c5e60102a4102d40e396623dd8fa012bd9c272e3e8c53d96890e068c2365bcf"
+   "octets": 40232,
+   "sha256": "8f451b7c68d50066e26366f076d1b3ec2b56728acf5912596eb459f55680b814"
   }
  ]
 }
