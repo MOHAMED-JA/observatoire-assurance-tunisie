@@ -203,6 +203,8 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Com
   **Recherche par mots-clés** dans l'onglet Cours et dans chaque chapitre (`web/lib/cours/recherche.ts`) : accents, pluriels,
   sigles, arabe et anglais ; « Affiner la recherche » choisit une partie, un type de contenu ou les mots exacts. Après toute modification du cours, refaire le PDF : `scripts/cours/construire.mjs` met aussi à jour
   les pages du PDF citées par la recherche (`web/content/cours/pages-pdf.json`).
+  Suivi personnel (31/12/2026) : cartes de révision tirées des questions-réponses (une carte sue revient après 1, 3, 7, 16 puis
+  35 jours), reprise de lecture et chapitres lus. Tout reste sur l'appareil (`web/lib/cours/memoire.ts`).
 - **Glossaire** de 29 termes (prime émise et acquise, S/P, ratio combiné, provisions techniques, ROE, réassurance,
   marge de solvabilité, takaful, HHI, pénétration…), avec recherche sans accents ni casse ou par sigle. Chaque terme
   donne sa formule, renvoie à la rubrique du site où il est utilisé et aux termes liés. Certains termes ont un

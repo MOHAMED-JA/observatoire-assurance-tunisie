@@ -4,11 +4,13 @@ import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { ArrowRight, Check, RotateCcw, X } from "lucide-react";
 import type { Reponse } from "@/lib/cours/types";
 import { cocher, cochesVides, lireCoches, suivreCoches } from "@/lib/cours/coches";
+import { marquerLu } from "@/lib/cours/lecture";
 import type { Locale } from "@/lib/format";
 import { getCoursDict } from "@/lib/i18n-cours";
 import { PATHS } from "@/lib/nav";
 import { estJuste } from "./exercices";
 import { riche } from "./inline";
+import { useLecture } from "./lecture";
 import { Depliant } from "./modeles";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -17,22 +19,23 @@ export interface ParcoursVu { id: string; titre: string; x: string; etapes: (Lie
 interface EtapeVue { q: string; choix?: string[]; bonne?: number; reponse?: Reponse; pourquoi: string; ou: LienVu }
 export interface DossierVu { id: string; titre: string; role: string; x: string; pieces: { titre: string; lignes: [string, string][] }[]; etapes: EtapeVue[]; fin: string }
 
+const chapitreDe = (e: LienVu) => e.lien.split("/")[0]!;
 const LIEN = "text-accent underline underline-offset-4";
 const PLEIN = "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-accent px-4 text-[15px] font-semibold text-accent-ink disabled:cursor-default disabled:bg-surface-2 disabled:text-ink-2";
 const VIDE = "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-line bg-surface px-4 text-[15px] font-semibold hover:bg-surface-2";
 
 /** Chapitres dans l'ordre conseillé, à cocher une fois lus. */
-function UnParcours({ p, coches, locale }: { p: ParcoursVu; coches: readonly string[]; locale: Locale }) {
+function UnParcours({ p, coches, lus, locale }: { p: ParcoursVu; coches: readonly string[]; lus: readonly string[]; locale: Locale }) {
   const cours = `${BASE}/${locale}/${PATHS.learn}cours/`;
   return (
     <div lang="fr" dir="ltr" className="pb-6">
       <p className="max-w-[70ch] text-base leading-relaxed">{p.x}</p>
       <ol className="mt-3 max-w-[75ch]">
         {p.etapes.map((e, i) => {
-          const cle = `parcours-${p.id}:${i}`, lu = coches.includes(cle);
+          const cle = `parcours-${p.id}:${i}`, coche = coches.includes(cle), lu = coche || lus.includes(chapitreDe(e));
           return (
             <li key={e.lien} className="flex items-start gap-1 border-b border-line py-1">
-              <label className="flex size-11 shrink-0 cursor-pointer items-center justify-center"><input type="checkbox" checked={lu} onChange={() => cocher(cle)} aria-label={`Chapitre ${e.n} lu`} className="size-5 accent-[var(--accent)]" /></label>
+              <label className="flex size-11 shrink-0 cursor-pointer items-center justify-center"><input type="checkbox" checked={lu} onChange={() => { if (coche === lu) cocher(cle); marquerLu(chapitreDe(e), !lu); }} aria-label={`Chapitre ${e.n} lu`} className="size-5 accent-[var(--accent)]" /></label>
               <a href={`${cours}${e.lien}`} className="flex min-h-11 flex-1 flex-col justify-center py-1 text-base leading-snug hover:text-accent"><b className="font-semibold">{e.n}. {e.titre}</b><span className="text-[15px] text-ink-2">{e.pourquoi}</span></a>
             </li>
           );
@@ -124,7 +127,7 @@ function UnDossier({ d, resolu, locale }: { d: DossierVu; resolu: boolean; local
 export function PratiqueCours({ parcours, dossiers, locale }: { parcours: ParcoursVu[]; dossiers: DossierVu[]; locale: Locale }) {
   const t = getCoursDict(locale);
   const [ouverts, setOuverts] = useState<readonly string[]>([]);
-  const coches = useSyncExternalStore(suivreCoches, lireCoches, cochesVides);
+  const coches = useSyncExternalStore(suivreCoches, lireCoches, cochesVides), { lus: chapitresLus } = useLecture();
   // une adresse qui finit par « #dossier-atelier » ouvre ce dossier
   useEffect(() => {
     const aller = () => { const id = location.hash.slice(1); if (!/^(parcours|dossier)-/.test(id)) return; setOuverts((o) => (o.includes(id) ? o : [...o, id])); requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView()); };
@@ -140,7 +143,7 @@ export function PratiqueCours({ parcours, dossiers, locale }: { parcours: Parcou
         <h2 id="par-metier" className="scroll-mt-24 font-display text-2xl font-bold leading-snug tracking-tight">{t.parMetier}</h2>
         <p className="mt-2 max-w-[70ch] text-base leading-relaxed">{t.parMetierNote}</p>
         <div className="mt-4 divide-y divide-line border-y border-line">
-          {parcours.map((p) => { const id = `parcours-${p.id}`, lus = coches.filter((c) => c.startsWith(`${id}:`)).length; return <Depliant key={id} id={id} titre={p.titre} compte={lus ? `${lus} / ${p.etapes.length}` : undefined} ouvert={ouverts.includes(id)} basculer={basculer(id)}>{() => <UnParcours p={p} coches={coches} locale={locale} />}</Depliant>; })}
+          {parcours.map((p) => { const id = `parcours-${p.id}`, lus = p.etapes.filter((e, i) => coches.includes(`${id}:${i}`) || chapitresLus.includes(chapitreDe(e))).length; return <Depliant key={id} id={id} titre={p.titre} compte={lus ? `${lus} / ${p.etapes.length}` : undefined} ouvert={ouverts.includes(id)} basculer={basculer(id)}>{() => <UnParcours p={p} coches={coches} lus={chapitresLus} locale={locale} />}</Depliant>; })}
         </div>
       </section>
       <section aria-labelledby="dossiers" className="mt-12">

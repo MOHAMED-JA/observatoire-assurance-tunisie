@@ -1,15 +1,18 @@
 import "@fontsource-variable/bricolage-grotesque/wght.css";
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { ArrowRight, BookA, ChevronDown, Compass, Download, ListChecks, MessageCircleQuestion } from "lucide-react";
+import { ArrowRight, BookA, ChevronDown, Compass, Download, Layers, ListChecks, MessageCircleQuestion } from "lucide-react";
 import Link from "next/link";
 import { EDITION, PDF_COURS } from "@/content/cours/edition";
-import { IDS } from "@/content/cours/plan";
+import { IDS, numero, planDe } from "@/content/cours/plan";
 import tomes from "@/content/cours/tomes.json";
 import { NB_QUESTIONS } from "@/content/cours/questions";
 import { fmtDate, numberFormat, type Locale } from "@/lib/format";
+import { typo } from "@/lib/cours/typo";
 import { getCoursDict } from "@/lib/i18n-cours";
+import { getSuiviDict } from "@/lib/i18n-suivi";
 import { PATHS } from "@/lib/nav";
+import { ReprendreLecture } from "./lecture";
 import { PlanCours } from "./plan";
 import { RechercheCours } from "./recherche";
 import "./cours.css";
@@ -67,6 +70,7 @@ export function OngletCours({ locale }: { locale: Locale }) {
     <section aria-labelledby="cours-titre" data-testid="cours">
       <h2 id="cours-titre" className="font-display text-xl font-semibold leading-snug tracking-tight">{t.titre}</h2>
       <p className="mt-2 max-w-[70ch] text-base leading-relaxed">{t.intro}{t.francais && <> <strong className="font-semibold">{t.francais}</strong></>}</p>
+      <ReprendreLecture locale={locale} chapitres={IDS.map((id) => ({ id, n: numero(id), titre: typo(planDe(id).titre) }))} />
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href={adresseChapitre(locale, IDS[0]!)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4 py-2 text-[15px] font-semibold text-accent-ink">
           {t.plan} <ArrowRight size={18} aria-hidden className="rtl:rotate-180" />
@@ -76,6 +80,9 @@ export function OngletCours({ locale }: { locale: Locale }) {
         </Link>
         <Link href={adresseChapitre(locale, "questions")} data-testid="cours-questions-lien" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-[15px] font-semibold hover:bg-surface-2">
           <MessageCircleQuestion size={18} aria-hidden className="shrink-0" />{t.questionsLien.replace("{n}", numberFormat(locale, {}).format(NB_QUESTIONS))}
+        </Link>
+        <Link href={`${adresseChapitre(locale, "questions")}#cartes`} data-testid="cours-cartes-lien" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-[15px] font-semibold hover:bg-surface-2">
+          <Layers size={18} aria-hidden className="shrink-0" />{getSuiviDict(locale).cartes}
         </Link>
         <Link href={adresseChapitre(locale, "modeles")} data-testid="cours-modeles-lien" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-[15px] font-semibold hover:bg-surface-2">
           <ListChecks size={18} aria-hidden className="shrink-0" />{t.modeles}

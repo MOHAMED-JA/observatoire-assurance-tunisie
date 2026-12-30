@@ -3438,6 +3438,57 @@ test("cours : questions-réponses, une question entière donne sa réponse et m�
   expect(errors).toEqual([]);
 });
 
+test("cours : cartes de révision, reprise de lecture et chapitres lus", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("fr/apprendre/");
+  await expect(page.getByTestId("reprendre")).toHaveCount(0);
+  await page.getByTestId("cours-cartes-lien").click();
+  const cartes = page.getByTestId("cartes");
+  await expect(cartes.getByTestId("cartes-compte")).toContainText("Aucune carte à revoir");
+  await axe(page);
+  await cartes.getByLabel("Thème").selectOption("takaful");
+  await cartes.getByRole("button", { name: "Commencer une séance" }).click();
+  await expect(cartes).toContainText("Cartes restantes : 10");
+  await expect(cartes.getByTestId("carte-reponse")).toHaveCount(0);
+  const question = await cartes.getByTestId("carte").locator("p.font-display").textContent();
+  await page.keyboard.press("Enter");
+  await expect(cartes.getByTestId("carte-reponse")).toBeVisible();
+  await axe(page);
+  // une carte ratée reste dans la séance et revient ; elle n'est pas comptée comme sue du premier coup
+  await cartes.getByRole("button", { name: "À revoir" }).click();
+  await expect(cartes).toContainText("Cartes restantes : 10");
+  let revenue = false;
+  for (let i = 0; i < 10; i++) {
+    revenue ||= (await cartes.getByTestId("carte").locator("p.font-display").textContent()) === question;
+    await cartes.getByRole("button", { name: "Voir la réponse" }).click();
+    await cartes.getByRole("button", { name: "Je savais" }).click();
+  }
+  expect(revenue).toBe(true);
+  await expect(cartes.getByTestId("cartes-fin")).toContainText("Sues du premier coup : 9 sur 10.");
+  // la carte ratée est attendue aujourd'hui si l'on recharge ; les autres reviennent demain
+  await page.clock.setFixedTime(new Date(Date.now() + 86_400_000));
+  await page.reload();
+  await expect(cartes.getByTestId("cartes-compte")).toContainText("À revoir aujourd'hui : 10");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  // lecture : la section vue et le chapitre coché se retrouvent dans l'onglet
+  await page.goto("fr/apprendre/cours/prime/#ttc");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("oat-cours-lecture") ?? "")).toContain('"s":"ttc"');
+  await page.getByTestId("chapitre-lu").getByRole("checkbox").check();
+  await expect(page.getByTestId("chapitre-lu")).toContainText("Chapitres lus : 1 sur 79");
+  await page.evaluate(() => document.getElementById("ttc")!.scrollIntoView());
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("oat-cours-lecture") ?? "")).toContain('"s":"ttc"');
+  await page.goto("fr/apprendre/#cours");
+  await expect(page.getByTestId("reprendre")).toContainText("Le calcul de la prime");
+  await expect(page.getByTestId("lu-prime")).toBeVisible();
+  await axe(page);
+  await page.getByTestId("reprendre").getByRole("link", { name: /Reprendre/ }).click();
+  await expect(page).toHaveURL(/\/cours\/prime\/#ttc$/);
+  await page.goto("ar/apprendre/cours/questions/");
+  await expect(page.getByTestId("cartes")).toContainText("للمراجعة اليوم: 10");
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
 test("cours : lettres à remplir et fiches à cocher", async ({ page, context }) => {
   const errors = collectErrors(page);
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);

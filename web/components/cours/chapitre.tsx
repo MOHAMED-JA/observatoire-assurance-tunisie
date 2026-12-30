@@ -58,7 +58,7 @@ export function ChapitreCours({ ch, papier = false }: { ch: Chapitre; papier?: b
           {papier && <p className="c-origine"><b>Observatoire Assurance Tunisie</b>Simulateurs et exercices en ligne : <a href={`${SITE}/`}>{SITE.split("/")[2]}/<wbr />{SITE.split("/")[3]}</a></p>}
         </div>
       </header>
-      {!papier && <Sommaire entrees={[...ch.sections.map(({ id, n, titre: t }) => ({ id, n, titre: t })), { id: "essentiel", titre: "L'essentiel" }, { id: "jasmin", titre: "Un an chez Jasmin" }, { id: "exercices", titre: "Exercices" }, { id: "sources", titre: "Sources" }]} />}
+      {!papier && <Sommaire chapitre={ch.id} entrees={[...ch.sections.map(({ id, n, titre: t }) => ({ id, n, titre: t })), { id: "essentiel", titre: "L'essentiel" }, { id: "jasmin", titre: "Un an chez Jasmin" }, { id: "exercices", titre: "Exercices" }, { id: "sources", titre: "Sources" }]} />}
       <div className="c-corps">
         {ch.sections.map((s) => (
           <section key={s.id} id={papier ? `s-${s.n.replace(".", "-")}` : s.id} className="c-section">

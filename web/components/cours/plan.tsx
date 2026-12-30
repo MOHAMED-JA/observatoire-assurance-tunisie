@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { NB_CHAPITRES, numero, PLAN } from "@/content/cours/plan";
 import { typo } from "@/lib/cours/typo";
+import { MarqueLu } from "./lecture";
 import { ImageScene } from "./scenes/image";
 
 /** Tous les chapitres. `lien` donne l'adresse d'un chapitre. */
@@ -18,7 +19,7 @@ export function PlanCours({ lien }: { lien: (id: string) => string }) {
               <li key={c.id}>
                 <ImageScene id={c.id} />
                 <div>
-                  <h4><span>{numero(c.id)}</span> <Link href={lien(c.id)}>{typo(c.titre)}</Link></h4>
+                  <h4><span>{numero(c.id)}</span> <Link href={lien(c.id)}>{typo(c.titre)}</Link> <MarqueLu id={c.id} /></h4>
                   <p>{typo(c.x)}</p>
                   {c.calculs && <p>{typo(`Calculs : ${c.calculs}.`)}</p>}
                 </div>

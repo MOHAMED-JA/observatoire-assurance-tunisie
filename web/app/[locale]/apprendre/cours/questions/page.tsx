@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { CartesRevision } from "@/components/cours/cartes";
 import { QuestionsCours } from "@/components/cours/questions";
 import { lireChapitre } from "@/content/cours/edition";
 import { NB_QUESTIONS, THEMES } from "@/content/cours/questions";
@@ -37,6 +38,7 @@ export default async function QuestionsPage({ params }: Props) {
       <Link href={`/${locale}/${PATHS.learn}`} className="mb-4 inline-flex min-h-11 items-center gap-2 font-medium text-accent no-print"><ArrowLeft size={18} aria-hidden className="rtl:rotate-180" />{t.titre}</Link>
       <h1 className="font-display text-3xl font-bold leading-tight tracking-tight">{t.questions}</h1>
       <p className="mb-6 mt-2 max-w-[70ch] text-base leading-relaxed">{intro(locale)}{t.francais && <> {t.francais}</>}</p>
+      <CartesRevision themes={themes} locale={locale} />
       <QuestionsCours themes={themes} locale={locale} />
     </>
   );
