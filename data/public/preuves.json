@@ -977,9 +977,9 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_efd311220.pdf",
    "sha256": "4e45769efd5d546688905ee0db67af9c155ed9d0af95b381812c9abc04d01bf2",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261230230235/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/lloyd_efd311220.pdf",
+   "archive_le": "2026-12-30T23:02:35Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cotunace_ef31-12-2020.pdf",
@@ -1005,16 +1005,16 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/uib_assurances_ef31-12_-2020.pdf",
    "sha256": "66d4e314c504f21613b75b34c75d8e4c9e98f19ec32a7c8690405e43f8ea10e2",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261230230317/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/uib_assurances_ef31-12_-2020.pdf",
+   "archive_le": "2026-12-30T23:03:17Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_maghrebia_efd311220.pdf",
    "sha256": "ce4061ca9b62184c2ccf4da73fa7c8cac63272dd29896797df406a646040712b",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261230230352/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/assurances_maghrebia_efd311220.pdf",
+   "archive_le": "2026-12-30T23:03:52Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/tunis_re_efd311220.pdf",
@@ -2902,9 +2902,9 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300612.pdf",
    "sha256": "7d976f6dbba66ba5a76789315de7a778427777057e166ba15eded72f5f055b4c",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261230230435/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300612.pdf",
+   "archive_le": "2026-12-30T23:04:35Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFI300611.pdf",
@@ -3672,44 +3672,44 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim22_astree.pdf",
    "sha256": "64af225c1ac4c924849fb4424afcfd54eaf8f9bfb1fae70f7681b46b3f280123",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240711215523/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim22_astree.pdf",
+   "archive_le": "2024-07-11T21:55:23Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim22_tunis_re.pdf",
    "sha256": "7bcd7f594522410e1763ee5d76bc67241a0fc8462046e1047dab94f429896ff0",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240711215543/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim22_tunis_re.pdf",
+   "archive_le": "2024-07-11T21:55:43Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim22_bh_assurance.pdf",
    "sha256": "1d4b866e31e90290f9175457f7ddde6908bb3f1e0be476146412fb8376ffe2c6",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240630221451/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim22_bh_assurance.pdf",
+   "archive_le": "2024-06-30T22:14:51Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim22_assurances_mag.pdf",
    "sha256": "5ae6adaa15d747711c42e3af926f145c3b1b10a31b769d4c111708960bbcdc92",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240630022440/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim22_assurances_mag.pdf",
+   "archive_le": "2024-06-30T02:24:40Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim22_mag_vie.pdf",
    "sha256": "b0056992d8766e2f8279604a2bcbaf817d4cfd64d3dd7c3654911a8b0ac59bf6",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240630124040/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim22_mag_vie.pdf",
+   "archive_le": "2024-06-30T12:40:40Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim22_star.pdf",
    "sha256": "c00bca9c894049910e3b38feb288f0a812b6ae3dd46b57e73abe516aaaf96a3d",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240630011011/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim22_star.pdf",
+   "archive_le": "2024-06-30T01:10:11Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_4trim22_ami_assurances.pdf",
@@ -7927,9 +7927,9 @@
   }
  ],
  "resume": {
-  "archive": 253,
-  "existant": 240,
-  "echec": 31,
-  "en_attente": 608
+  "archive": 257,
+  "existant": 246,
+  "echec": 27,
+  "en_attente": 602
  }
 }

@@ -1,5 +1,35 @@
 [
  {
+  "source_id": "cga_actualites",
+  "cle": "495",
+  "titre": "Résultats consultation N° 11/2026 (désignation d’un commissaire aux comptes pour la période : 2026-2027-2028)",
+  "titre_ar": "نتائج الإستشارة عدد 2026/11 (تعيين مراقب حسابات للفترة : 2026-2027-2028)",
+  "langue": "fr",
+  "date": "2026-12-30",
+  "extrait": null,
+  "url": "https://www.cga.gov.tn/index.php?id=144&L=0&tx_ttnews%5Btt_news%5D=495&cHash=ac11671337d8a0d0b26d73400c985d88",
+  "image": "actualites/cga-ac1270c5058a.webp",
+  "largeur": 544,
+  "hauteur": 371,
+  "avis": true,
+  "vu_le": "2026-12-30T23:01:24Z"
+ },
+ {
+  "source_id": "cga_actualites",
+  "cle": "493",
+  "titre": "Résultats appel d'offres N° 03/2026 (souscription d'un contrat d’assurance groupe pour la période : 2027-2028-2029)",
+  "titre_ar": "نتائج طلب العروض عدد 2026/03 (اكتتاب عقد التأمين الجماعي على المرض والعجز البدني لفائدة أعوان الهيئة العامة للتأمين...",
+  "langue": "fr",
+  "date": "2026-12-30",
+  "extrait": null,
+  "url": "https://www.cga.gov.tn/index.php?id=144&L=0&tx_ttnews%5Btt_news%5D=493&cHash=feb396eb7dd2d3c30911330dc818517b",
+  "image": "actualites/cga-560aa3e6e943.webp",
+  "largeur": 544,
+  "hauteur": 371,
+  "avis": true,
+  "vu_le": "2026-12-30T23:01:44Z"
+ },
+ {
   "source_id": "societes_actualites",
   "titre_ar": null,
   "langue": "fr",
