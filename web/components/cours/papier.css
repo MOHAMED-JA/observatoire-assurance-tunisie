@@ -1,6 +1,8 @@
 /* Cours sur papier : A4, colonne de texte de 122 mm, colonne de marge de 41 mm. */
-@page { size: A4; margin: 20mm 20mm 15mm; }
-@page ouverture { margin: 0; }
+/* Nom de l'auteur en bas de chaque page : dans la marge, ou posé sur la page quand elle n'en a pas (couverture, ouvertures). */
+@page { size: A4; margin: 20mm 20mm 15mm; @bottom-center { content: "Mohamed Aziz Jaouadi"; font: 500 7.6pt/1 "IBM Plex Sans"; color: #4a5b6b; vertical-align: middle; } }
+@page ouverture { margin: 0; @bottom-center { content: none; } }
+.c-papier .c-ouverture::after, .c-couverture::after { content: "Mohamed Aziz Jaouadi"; position: absolute; left: 0; right: 0; bottom: 6.2mm; text-align: center; font: 500 7.6pt/1 "IBM Plex Sans"; color: #4a5b6b; }
 :root {
   --page: #fff; --surface: #fff; --surface-2: #e9f4f9; --ink: #22313f; --ink-2: #4a5b6b; --line: #d3dfe7; --grid: #dde7ed; --axis: #8797a5;
   --accent: #2a66ac; --corail: #c73f2b; --brume: #e9f4f9; --soleil: #f7c548;
