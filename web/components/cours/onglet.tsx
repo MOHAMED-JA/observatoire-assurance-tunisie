@@ -1,7 +1,7 @@
 import "@fontsource-variable/bricolage-grotesque/wght.css";
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { ArrowRight, BookA, CalendarClock, Car, ChevronDown, Compass, Download, Layers, ListChecks, MessageCircleQuestion } from "lucide-react";
+import { ArrowRight, BookA, Calculator, CalendarClock, Car, ChevronDown, Compass, Download, Layers, ListChecks, MessageCircleQuestion } from "lucide-react";
 import Link from "next/link";
 import { EDITION, PDF_COURS } from "@/content/cours/edition";
 import { IDS, numero, planDe } from "@/content/cours/plan";
@@ -99,7 +99,7 @@ export function OngletCours({ locale }: { locale: Locale }) {
       <div className="mt-4" data-testid="cours-calculs">
         <h3 className="text-base font-semibold">{getSuiviDict(locale).calculs}</h3>
         <ul className="flex flex-wrap gap-x-6">
-          {[{ to: `${PATHS.regulation}code-essentiel/#calcul`, nom: getDelaisDict(locale).titre, Icone: CalendarClock }, { to: `${PATHS.motor}#prime-rc`, nom: getPrimeRcDict(locale).titre, Icone: Car }].map(({ to, nom, Icone }) => (
+          {[{ to: `${PATHS.regulation}code-essentiel/#calcul`, nom: getDelaisDict(locale).titre, Icone: CalendarClock }, { to: `${PATHS.motor}#prime-rc`, nom: getPrimeRcDict(locale).titre, Icone: Car }, { to: `${PATHS.learn}cours/sinistre/#atelier-indemnite`, nom: getSuiviDict(locale).indemnite, Icone: Calculator }].map(({ to, nom, Icone }) => (
             <li key={to}><Link href={`/${locale}/${to}`} className="inline-flex min-h-11 items-center gap-2 text-base font-medium text-accent underline underline-offset-4"><Icone size={18} aria-hidden className="shrink-0" />{nom}</Link></li>
           ))}
         </ul>

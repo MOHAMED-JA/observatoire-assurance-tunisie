@@ -98,7 +98,7 @@ export function sinistre(m: Marche) {
         barres(`Sur ${nb(PRESSE.neuf)} DT, où est passé le reste ?`, { alt: "Répartition du prix de la presse.", unite: "DT", items: [
           { nom: "Vétusté", v: PRESSE.neuf - usage, c: "taxe" }, { nom: "Sous-assurance", v: usage - dossier.reduite, c: "cout" }, { nom: "Franchise", v: dossier.franchise, c: "cout" }, { nom: "Indemnité versée", v: dossier.indemnite, c: "cie", fort: true },
         ] }, { note: "Exemple fictif. Les quatre barres additionnées donnent le prix d'une presse neuve." }),
-        atelier("indemnite", "Calculez un chèque d'indemnité", "Refaites le dossier de Mounir, puis corrigez son capital assuré à 60 000 DT."),
+        atelier("indemnite", "Calculez un chèque d'indemnité", "Refaites le dossier de Mounir, puis corrigez son capital assuré à 60 000 DT et ajoutez la garantie « valeur à neuf ». Ensuite, écrivez les chiffres de votre propre dossier : chaque ligne vous dit pourquoi le montant baisse."),
         p("Avec un capital bien déclaré et une garantie valeur à neuf, Mounir aurait touché 10 800 DT au lieu de 4 860. Les deux options lui auraient coûté quelques dizaines de dinars par an."),
       ),
       section("litige", "Refus, désaccord et recours",

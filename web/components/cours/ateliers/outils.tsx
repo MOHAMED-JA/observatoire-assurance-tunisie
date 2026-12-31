@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState, type CSSProperties, type ReactNode } from "react";
-import { typo } from "@/lib/cours/typo";
+import { nb, typo } from "@/lib/cours/typo";
 import { riche } from "../inline";
 
 export interface AtelierProps { titre: string; x: string }
@@ -56,6 +56,23 @@ export function Curseur({ label, valeur, min, max, pas, lire, onChange }: {
   );
 }
 
+/** Curseur dont la valeur s'écrit aussi au clavier, pour refaire un vrai dossier au dinar près. */
+export function CurseurSaisi({ label, valeur, min, max, pas, unite, onChange }: { label: string; valeur: number; min: number; max: number; pas: number; unite: string; onChange: (v: number) => void }) {
+  const id = useId(), [texte, setTexte] = useState<string | null>(null), part = Math.min(100, ((valeur - min) / (max - min)) * 100);
+  const ecrire = (x: string) => {
+    const s = x.replace(/[^\d]/g, "").slice(0, 9);
+    setTexte(s);
+    if (Number(s) >= min) onChange(Number(s));
+  };
+  return (
+    <div className="c-curseur">
+      <label htmlFor={id}>{typo(label)}</label>
+      <span className="c-montant"><input id={id} type="text" inputMode="numeric" autoComplete="off" value={texte ?? nb(valeur)} onFocus={() => setTexte(String(valeur))} onBlur={() => setTexte(null)} onChange={(e) => ecrire(e.target.value)} /> {unite}</span>
+      <input type="range" aria-label={typo(label)} min={min} max={max} step={pas} value={valeur} aria-valuetext={`${nb(valeur)} ${unite}`} style={{ "--p": `${part}%` } as CSSProperties} onChange={(e) => { setTexte(null); onChange(Number(e.target.value)); }} />
+    </div>
+  );
+}
+
 export function Choix<T extends string>({ label, valeur, options, onChange }: { label: string; valeur: T; options: readonly { v: T; t: string }[]; onChange: (v: T) => void }) {
   const id = useId();
   return (
@@ -77,14 +94,14 @@ export function Bascule<T extends string>({ label, valeur, options, onChange }: 
   );
 }
 
-export interface LigneCompte { cle?: string; nom: string; calcul?: string; montant: string; fort?: boolean }
+export interface LigneCompte { cle?: string; nom: string; calcul?: string; montant: string; fort?: boolean; dit?: string }
 /** Compte détaillé, dans l'ordre du calcul. */
 export function Compte({ lignes, titre }: { lignes: LigneCompte[]; titre: string }) {
   return (
     <dl className="c-compte" aria-label={titre}>
       {lignes.map((l) => (
         <div key={l.nom} className={l.fort ? "c-res" : undefined}>
-          <dt>{l.cle && <i className={l.cle} aria-hidden="true" />}{typo(l.nom)}</dt>
+          <dt>{l.cle && <i className={l.cle} aria-hidden="true" />}{typo(l.nom)}{l.dit && <span className="c-dit">{riche(l.dit)}</span>}</dt>
           <dd className="c-op">{l.calcul && typo(l.calcul)}</dd>
           <dd>{l.montant}</dd>
         </div>

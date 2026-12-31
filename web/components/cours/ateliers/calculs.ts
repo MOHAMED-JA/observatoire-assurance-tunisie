@@ -27,13 +27,17 @@ import { attendre, demarrer, mesurerCampagne, noterOffre, remiser } from "@/lib/
 import type { Barres } from "@/lib/cours/types";
 import type { LigneCompte } from "./outils";
 
-export interface Champ { id: string; nom: string; min: number; max: number; pas: number; lire: (v: number) => string }
+export interface Champ { id: string; nom: string; min: number; max: number; pas: number; lire: (v: number) => string;
+  /** la valeur s'écrit aussi au clavier, dans cette unité ; elle peut alors dépasser la glissière */ unite?: string }
 export interface FicheCalcul {
   champs: Champ[];
   depart: Record<string, number>;
   calcul: (v: Record<string, number>) => { lignes: LigneCompte[]; phrase: string; barres?: Barres };
 }
+const ans = (v: number) => `${nb(v)}\u00a0${v > 1 ? "ans" : "an"}`;
 const argent = (x: number) => dt(Math.round(x));
+/** Somme retirée : pas de signe moins devant zéro. */
+const retrait = (x: number) => `${Math.round(x) ? "− " : ""}${argent(x)}`;
 const md = (x: number) => `${nb(x, Number.isInteger(Math.round(x * 1000) / 1000) ? 0 : 2)}\u00a0MD`;
 const fiche = <K extends string>(depart: Record<K, number>, champs: (Omit<Champ, "id"> & { id: K })[], calcul: (v: Record<K, number>) => ReturnType<FicheCalcul["calcul"]>): FicheCalcul =>
   ({ depart, champs, calcul: calcul as FicheCalcul["calcul"] });
@@ -89,23 +93,31 @@ export const CALCULS: Record<string, FicheCalcul> = {
       phrase: r === 1 ? "La prime payée couvre la prime due : aucune réduction." : `Une économie de ${argent(du - paye)} sur la prime coûte **${argent(dommage - ind)}** au moment du sinistre.`,
     };
   }),
-  indemnite: fiche({ neuf: 12_000, vetuste: 0.4, assure: 45_000, valeur: 60_000, franchise: 0.1 }, [
-    { id: "neuf", nom: "Valeur à neuf du bien détruit", min: 1_000, max: 60_000, pas: 1_000, lire: argent },
-    { id: "vetuste", nom: "Vétusté", min: 0, max: 0.8, pas: 0.05, lire: (v) => pct(v, 0) },
-    { id: "assure", nom: "Capital assuré", min: 10_000, max: 200_000, pas: 5_000, lire: argent },
-    { id: "valeur", nom: "Valeur réelle de tous les biens", min: 10_000, max: 200_000, pas: 5_000, lire: argent },
-    { id: "franchise", nom: "Franchise (minimum 300 DT)", min: 0, max: 0.3, pas: 0.05, lire: (v) => pct(v, 0) },
-  ], ({ neuf, vetuste, assure, valeur, franchise }) => {
-    const usage = neuf * (1 - vetuste), d = indemniser({ dommage: usage, assure, valeur, franchise, minimum: 300, plafond: Infinity });
+  indemnite: fiche({ neuf: 12_000, age: 4, duree: 10, vneuf: 0, assure: 45_000, valeur: 60_000, franchise: 0.1, minimum: 300, plafond: 20_000 }, [
+    { id: "neuf", nom: "Prix du même bien, neuf", min: 500, max: 100_000, pas: 500, lire: argent, unite: "DT" },
+    { id: "age", nom: "Âge du bien", min: 0, max: 30, pas: 1, lire: ans },
+    { id: "duree", nom: "Durée de vie habituelle", min: 1, max: 30, pas: 1, lire: ans },
+    { id: "vneuf", nom: "Garantie « valeur à neuf »", min: 0, max: 1, pas: 1, lire: (v) => (v ? "oui" : "non") },
+    { id: "assure", nom: "Capital assuré", min: 1_000, max: 300_000, pas: 1_000, lire: argent, unite: "DT" },
+    { id: "valeur", nom: "Valeur réelle de tous les biens", min: 1_000, max: 300_000, pas: 1_000, lire: argent, unite: "DT" },
+    { id: "franchise", nom: "Franchise, en part du dommage", min: 0, max: 0.3, pas: 0.05, lire: (v) => pct(v, 0) },
+    { id: "minimum", nom: "Franchise, au moins", min: 0, max: 5_000, pas: 50, lire: argent, unite: "DT" },
+    { id: "plafond", nom: "Plafond par sinistre", min: 1_000, max: 300_000, pas: 1_000, lire: argent, unite: "DT" },
+  ], ({ neuf, age, duree, vneuf, assure, valeur, franchise, minimum, plafond }) => {
+    const usure = vneuf ? 0 : Math.min(1, age / duree), usage = neuf * (1 - usure);
+    const d = indemniser({ dommage: usage, assure, valeur, franchise, minimum, plafond }), net = d.reduite - d.franchise, trop = net - d.indemnite;
+    const pertes = [{ nom: "la vétusté", v: neuf - usage }, { nom: "la sous-assurance", v: usage - d.reduite }, { nom: "la franchise", v: d.franchise }, { nom: "le plafond", v: trop }].sort((a, b) => b.v - a.v);
     return {
       lignes: [
-        { nom: "Valeur d'usage", calcul: `${nb(neuf)} × ${pct(1 - vetuste, 0)}`, montant: argent(usage) },
-        { nom: "Règle proportionnelle", calcul: `× ${pct(d.rapport, 1)}`, montant: argent(d.reduite) },
-        { nom: "Franchise", calcul: `${pct(franchise, 0)}, minimum 300`, montant: `− ${argent(d.franchise)}` },
-        { nom: "Indemnité versée", calcul: `${nb(Math.round(d.reduite))} − ${nb(Math.round(d.franchise))}`, montant: argent(d.indemnite), fort: true },
+        { nom: "Prix du neuf", montant: argent(neuf), dit: "Le point de départ : ce que coûte aujourd'hui le même bien." },
+        { nom: "Vétusté", calcul: vneuf ? "garantie valeur à neuf" : `${nb(age)} ÷ ${nb(duree)} = ${pct(usure, 0)}`, montant: retrait(neuf - usage), dit: vneuf ? "Le contrat rembourse l'usure, en général si le bien est vraiment remplacé." : usure === 1 ? "Le bien a dépassé sa durée de vie : sur le papier, il ne vaut plus rien. Un expert lui laisse souvent une petite valeur." : "Le bien a déjà servi. L'assureur paie sa valeur le jour du sinistre, pas celle du neuf." },
+        { nom: "Règle proportionnelle", calcul: d.rapport < 1 ? `${nb(assure)} ÷ ${nb(valeur)} = ${pct(d.rapport, 1)}` : "sans effet", montant: retrait(usage - d.reduite), dit: d.rapport < 1 ? "Les biens sont assurés pour moins que leur valeur : l'assureur paie dans la même proportion, si le contrat le prévoit." : "Le capital assuré couvre toute la valeur des biens : rien n'est retiré." },
+        { nom: "Franchise", calcul: `${pct(franchise, 0)}, au moins ${nb(minimum)}`, montant: retrait(d.franchise), dit: "La part que l'assuré garde toujours pour lui." },
+        { nom: "Plafond", calcul: trop > 0 ? `au plus ${nb(plafond)}` : "sans effet", montant: retrait(trop), dit: trop > 0 ? "Le contrat s'arrête à ce montant. Le reste est à la charge de l'assuré." : "Le montant dû reste sous la limite du contrat." },
+        { nom: "Indemnité versée", montant: argent(d.indemnite), fort: true },
       ],
-      phrase: d.rapport < 1 ? `La sous-assurance coûte **${argent(usage - d.reduite)}** à l'assuré.` : "Les biens sont assurés à leur valeur réelle : aucune réduction.",
-      barres: { alt: "Où va le prix du neuf.", unite: "DT", items: [{ nom: "Vétusté", v: Math.round(neuf - usage), c: "taxe" }, { nom: "Sous-assurance", v: Math.round(usage - d.reduite), c: "cout" }, { nom: "Franchise", v: Math.round(d.franchise), c: "cout" }, { nom: "Indemnité", v: Math.round(d.indemnite), c: "cie" }] },
+      phrase: d.indemnite >= neuf ? "L'assuré touche le prix du neuf en entier." : `L'assuré touche **${pct(d.indemnite / neuf, 0)}** du prix du neuf. Ce qui lui coûte le plus : **${pertes[0]!.nom}**, ${argent(pertes[0]!.v)}.`,
+      barres: { alt: "Où va le prix du neuf.", unite: "DT", items: [{ nom: "Vétusté", v: Math.round(neuf - usage), c: "taxe" }, { nom: "Sous-assurance", v: Math.round(usage - d.reduite), c: "cout" }, { nom: "Franchise", v: Math.round(d.franchise), c: "cout" }, ...(trop > 0 ? [{ nom: "Plafond", v: Math.round(trop), c: "cout" as const }] : []), { nom: "Indemnité", v: Math.round(d.indemnite), c: "cie" }] },
     };
   }),
   famille: fiche({ revenu: 18_000, conjoint: 1, enfants: 3, parents: 1 }, [

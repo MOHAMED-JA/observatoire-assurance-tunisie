@@ -1040,6 +1040,24 @@ test("calcul : prime RC automobile, tous les usages de la circulaire", async ({ 
   expect(errors).toEqual([]);
 });
 
+test("calcul : indemnité étape par étape, chiffres écrits au clavier", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/apprendre/?onglet=cours");
+  await page.getByTestId("cours-calculs").getByRole("link", { name: /Calculez une indemnité/ }).click();
+  const outil = page.getByTestId("atelier-indemnite"), res = outil.locator(".c-res");
+  await expect(outil).toBeInViewport();
+  await expect(res).toContainText(/4\s860\s*DT/);
+  await outil.getByRole("textbox", { name: "Capital assuré" }).fill("60000");
+  await expect(res).toContainText(/6\s480\s*DT/);
+  await outil.getByRole("slider", { name: "Âge du bien" }).fill("0");
+  await expect(res).toContainText(/10\s800\s*DT/);
+  await outil.getByRole("textbox", { name: "Prix du même bien, neuf" }).fill("250000");
+  await expect(res).toContainText(/20\s000\s*DT/);
+  await expect(outil).toContainText("Le contrat s’arrête à ce montant");
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
 test("réglementation : comparer deux versions d'un texte", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/reglementation/");
