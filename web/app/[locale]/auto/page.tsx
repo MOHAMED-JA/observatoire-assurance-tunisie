@@ -6,6 +6,10 @@ import { BranchSections } from "@/components/branch-sections";
 import { Chart } from "@/components/chart";
 import { ChartTable } from "@/components/data-table";
 import { KpiTile } from "@/components/kpi-tile";
+import { PrimeRc } from "@/components/prime-rc";
+import { planDe } from "@/content/cours/plan";
+import { getPrimeRcDict } from "@/lib/i18n-prime-rc";
+import { PATHS } from "@/lib/nav";
 import { PageTitle } from "@/components/page-title";
 import { RevisionsCard } from "@/components/revisions-card";
 import { SourceNote } from "@/components/source-note";
@@ -63,7 +67,7 @@ export default async function AutoPage({ params }: { params: Promise<{ locale: S
     <div className="space-y-6" data-testid="auto-page">
       <PageTitle locale={locale} title={t.title} intro={fill(t.intro, { from })} />
 
-      <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "resultats", label: sp.resultats! }, { id: "parc", label: sp.parc! }, { id: "compagnies", label: sp.compagnies! }, { id: "detail", label: sp.detail! }]}>
+      <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "prime", label: getPrimeRcDict(locale).onglet }, { id: "resultats", label: sp.resultats! }, { id: "parc", label: sp.parc! }, { id: "compagnies", label: sp.compagnies! }, { id: "detail", label: sp.detail! }]}>
         <PageTab id="essentiel" className="space-y-6">
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <KpiTile locale={locale} testId="auto-kpi-primes" label={fill(t.kpi.primes, { y })} value={last.v.primes_emises} digits={1} unit={unitM(locale)}
@@ -95,6 +99,9 @@ export default async function AutoPage({ params }: { params: Promise<{ locale: S
               </Card>
             )}
           </div>
+        </PageTab>
+        <PageTab id="prime" className="space-y-6">
+          <PrimeRc locale={locale} liens={{ tarif: `/${locale}/${PATHS.regulation}circulaire-2017-1/`, bonus: `/${locale}/${PATHS.regulation}decision-2019-05-08/`, cours: `/${locale}/${PATHS.learn}cours/${planDe("prime").id}/` }} />
         </PageTab>
         <PageTab id="resultats" className="space-y-6">
           <div className="grid gap-6 lg:grid-cols-2">

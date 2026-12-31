@@ -1009,6 +1009,37 @@ test("calcul : délais du code, du sinistre à l'agenda", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test("calcul : prime RC automobile, tous les usages de la circulaire", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/fr/apprendre/?onglet=cours");
+  await page.getByTestId("cours-calculs").getByRole("link", { name: /Calculez la prime/ }).click();
+  const outil = page.getByTestId("prime-rc"), total = page.getByTestId("prime-rc-total");
+  await expect(outil).toBeInViewport();
+  await expect(total).toHaveText("323,000 DT"); // 140 × 200 % × 1,14 + 3,800
+  await outil.getByLabel("Usage du véhicule").selectOption("propre");
+  await expect(outil.getByLabel("Classe de bonus-malus")).toHaveValue("5");
+  await outil.getByLabel("Puissance fiscale").selectOption("3");
+  await expect(total).toHaveText("451,820 DT");
+  await outil.getByLabel("Usage du véhicule").selectOption("tiers");
+  await outil.getByLabel("Poids total, en tonnes").fill("19");
+  await outil.getByLabel("Charge utile, en tonnes").fill("10");
+  await outil.getByLabel("Classe de bonus-malus").selectOption("3");
+  await expect(total).toHaveText("585,200 DT");
+  await expect(outil.getByLabel("Puissance fiscale")).toHaveCount(0);
+  await expect(outil.getByTestId("prime-rc-ecart")).toContainText("276,000 DT");
+  await axe(page);
+  await outil.getByLabel("Charge utile, en tonnes").fill("25");
+  await expect(outil).toContainText("plus petite que le poids total");
+  await expect(total).toHaveCount(0);
+  await outil.getByLabel("Usage du véhicule").selectOption("deuxroues");
+  await expect(outil.getByLabel("Classe de bonus-malus")).toHaveCount(0);
+  await expect(total).toHaveText("74,480 DT");
+  await page.goto("/ar/auto/#prime-rc");
+  await expect(total).toBeVisible();
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
 test("réglementation : comparer deux versions d'un texte", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/reglementation/");
