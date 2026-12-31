@@ -3489,6 +3489,90 @@ test("cours : cartes de révision, reprise de lecture et chapitres lus", async (
   expect(errors).toEqual([]);
 });
 
+test("cours : surligner un passage, noter, retrouver et télécharger en Word", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("fr/apprendre/cours/prime/");
+  const bloc = page.getByTestId("notes-chapitre"), barre = page.getByTestId("barre-notes");
+  // sélection d'un passage qui traverse plusieurs éléments d'un même paragraphe
+  const choisir = (n: number) => page.evaluate((k) => {
+    const p = document.querySelectorAll("#franchise .c-bloc p")[k]!, r = document.createRange();
+    r.selectNodeContents(p); const x = getSelection()!; x.removeAllRanges(); x.addRange(r); p.scrollIntoView({ block: "center" });
+    return p.textContent!;
+  }, n);
+  const surligne = () => page.evaluate(() => [...(CSS.highlights.get("oat-notes") ?? [])].map((r) => String(r)));
+  const un = await choisir(0);
+  await barre.getByRole("button", { name: "Surligner" }).click();
+  await expect(barre).toHaveCount(0);
+  await expect.poll(surligne).toEqual([un]);
+  const deux = await choisir(1);
+  await barre.getByRole("button", { name: "Noter" }).click();
+  await axe(page);
+  await barre.getByLabel("Votre note").fill("À revoir avec <Khalil> & l'équipe");
+  await barre.getByRole("button", { name: "Enregistrer" }).click();
+  await expect(bloc.getByTestId("note")).toHaveCount(2);
+  await expect(bloc).toContainText("À revoir avec <Khalil> & l'équipe");
+  await bloc.getByRole("button", { name: "Écrire une note sur ce chapitre" }).click();
+  await bloc.getByLabel("Votre note").fill("Chapitre à relire.");
+  await bloc.getByRole("button", { name: "Enregistrer" }).click();
+  await expect(bloc.getByTestId("note")).toHaveCount(3);
+  await axe(page);
+  // après rechargement, les passages sont toujours surlignés au même endroit
+  await page.reload();
+  await expect.poll(async () => (await surligne()).sort()).toEqual([un, deux].sort());
+  await bloc.getByTestId("note").filter({ hasText: "relire" }).getByRole("button", { name: "Supprimer" }).click();
+  await expect(bloc.getByTestId("note")).toHaveCount(2);
+  await bloc.getByRole("button", { name: "Annuler" }).click();
+  await expect(bloc.getByTestId("note")).toHaveCount(3);
+  await page.goto("fr/apprendre/#cours");
+  const mes = page.getByTestId("mes-notes");
+  await mes.locator("summary").click();
+  await expect(mes.getByTestId("note")).toHaveCount(3);
+  await axe(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  const [fichier] = await Promise.all([page.waitForEvent("download"), mes.getByRole("button", { name: /Word/ }).click()]);
+  expect(fichier.suggestedFilename()).toBe("notes-grand-livre.docx");
+  const word = readFileSync((await fichier.path())!).toString("utf8");
+  expect(word.startsWith("PK")).toBe(true);
+  expect(word).toContain("À revoir avec &lt;Khalil&gt; &amp; l'équipe");
+  await page.goto("ar/apprendre/cours/prime/");
+  await expect(page.getByTestId("notes-chapitre")).toContainText("ملاحظاتي (3)");
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
+test("cours : attestation à la fin de l'examen, à partir de 35 bonnes réponses", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("fr/apprendre/cours/examen/");
+  const bilan = page.getByTestId("examen-bilan");
+  await expect(bilan).toContainText(/À partir de 35 bonnes réponses sur/);
+  // une première réponse à tout révèle les bonnes ; on rejoue ensuite avec un nombre choisi de réponses justes
+  const bonnes = await page.evaluate(async () => {
+    const qs = [...document.querySelectorAll<HTMLElement>("[data-testid^='quiz-'] fieldset")];
+    for (const q of qs) q.querySelector<HTMLInputElement>("input")!.click();
+    await new Promise((f) => setTimeout(f, 300));
+    return Object.fromEntries(qs.map((q) => [q.querySelector<HTMLInputElement>("input")!.name.replace("question-", ""), [...q.querySelectorAll("label")].findIndex((l) => l.dataset.etat === "bonne")]));
+  });
+  expect(Object.keys(bonnes)).toHaveLength(50);
+  const rejouer = async (justes: number) => {
+    await page.evaluate(([b, n]) => localStorage.setItem("oat-cours-examen", JSON.stringify(Object.fromEntries(Object.entries(b).map(([q, k], i) => [q, i < n ? k : (k + 1) % 3])))), [bonnes, justes] as const);
+    await page.reload();
+    await expect(bilan).toContainText(new RegExp(`${justes} sur 50`));
+  };
+  await rejouer(34);
+  await expect(page.getByTestId("attestation")).toHaveCount(0);
+  await rejouer(41);
+  const form = page.getByTestId("attestation");
+  await expect(form.getByRole("button")).toBeDisabled();
+  await form.getByLabel(/Votre nom/).fill("محمد عزيز Ben Salah");
+  await axe(page);
+  const [fichier] = await Promise.all([page.waitForEvent("download"), form.getByRole("button", { name: "Télécharger en PDF" }).click()]);
+  expect(fichier.suggestedFilename()).toBe("attestation-grand-livre-assurance.pdf");
+  const pdf = readFileSync((await fichier.path())!);
+  expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+  expect(pdf.length).toBeGreaterThan(100_000);
+  expect(errors).toEqual([]);
+});
+
 test("cours : lettres à remplir et fiches à cocher", async ({ page, context }) => {
   const errors = collectErrors(page);
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);

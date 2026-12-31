@@ -13,6 +13,7 @@ import { getCoursDict } from "@/lib/i18n-cours";
 import { getSuiviDict } from "@/lib/i18n-suivi";
 import { PATHS } from "@/lib/nav";
 import { ReprendreLecture } from "./lecture";
+import { MesNotes } from "./notes";
 import { PlanCours } from "./plan";
 import { RechercheCours } from "./recherche";
 import "./cours.css";
@@ -65,12 +66,13 @@ function Tomes({ locale }: { locale: Locale }) {
 
 /** Onglet « Cours » de la rubrique Apprendre : présentation, PDF et plan des chapitres. */
 export function OngletCours({ locale }: { locale: Locale }) {
-  const t = getCoursDict(locale);
+  const t = getCoursDict(locale), chapitres = IDS.map((id) => ({ id, n: numero(id), titre: typo(planDe(id).titre) }));
   return (
     <section aria-labelledby="cours-titre" data-testid="cours">
       <h2 id="cours-titre" className="font-display text-xl font-semibold leading-snug tracking-tight">{t.titre}</h2>
       <p className="mt-2 max-w-[70ch] text-base leading-relaxed">{t.intro}{t.francais && <> <strong className="font-semibold">{t.francais}</strong></>}</p>
-      <ReprendreLecture locale={locale} chapitres={IDS.map((id) => ({ id, n: numero(id), titre: typo(planDe(id).titre) }))} />
+      <ReprendreLecture locale={locale} chapitres={chapitres} />
+      <MesNotes locale={locale} chapitres={chapitres} />
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href={adresseChapitre(locale, IDS[0]!)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4 py-2 text-[15px] font-semibold text-accent-ink">
           {t.plan} <ArrowRight size={18} aria-hidden className="rtl:rotate-180" />

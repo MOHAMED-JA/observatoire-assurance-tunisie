@@ -21,3 +21,5 @@ export const reponsesVides = (): Reponses => VIDE;
 export const suivre = (f: () => void) => { suivent.add(f); return () => { suivent.delete(f); }; };
 export const repondre = (n: number, choix: number) => poser({ ...lireReponses(), [n]: choix });
 export const recommencer = () => poser(VIDE);
+/** Bonnes réponses demandées pour l'attestation : sept sur dix. */
+export const SEUIL_EXAMEN = 35;

@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { lireReponses, recommencer, repondre, reponsesVides, suivre } from "@/lib/cours/examen";
 import type { Question, Serie } from "@/lib/cours/types";
 import { typo } from "@/lib/cours/typo";
+import { Attestation } from "./attestation";
 import { riche } from "./inline";
 
 const LETTRES = ["A", "B", "C"];
@@ -54,6 +55,7 @@ export function Bilan({ series }: { series: Serie[] }) {
       </dl>
       {revoir.length > 0 && <><h4>{revoir.length > 1 ? `${revoir.length} sections à relire` : "Une section à relire"}</h4><ul className="c-liste">{revoir.map((q) => <li key={q.n}><Renvoi q={q} /></li>)}</ul></>}
       {faites === toutes.length && !revoir.length && <p>Tout est juste. Expliquez maintenant une réponse à quelqu’un qui n’est pas du métier.</p>}
+      <Attestation series={series} reponses={r} />
       {faites > 0 && <button type="button" className="c-lien" onClick={recommencer}>Effacer mes réponses</button>}
       <p className="c-note">Vos réponses restent sur cet appareil.</p>
     </div>
