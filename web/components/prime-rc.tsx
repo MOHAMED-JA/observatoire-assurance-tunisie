@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 import { quittance, TAUX_TAXE, TAUX_VICTIMES } from "@/lib/cours/prime";
-import { fmtNumber, unitD, type Locale } from "@/lib/format";
+import { colon, pctSign, fmtNumber, unitD, type Locale } from "@/lib/format";
 import { getPrimeRcDict } from "@/lib/i18n-prime-rc";
 import { avecCharge, avecPoids, avecPuissance, classeNouveau, classePleine, echelle, PUISSANCES, TRACTEURS, tarifRc, USAGES, type Tracteur, type Usage } from "@/lib/prime-rc";
 import { Card, CardTitle } from "./ui/card";
@@ -45,7 +45,7 @@ export function PrimeRc({ locale, liens }: { locale: Locale; liens: { tarif: str
   const p = nombre(poids), c = nombre(charge), v = { usage, puissance: Number(puissance), poids: avecPoids(usage) ? p : 0, charge: c, tracteur, gros: gros === "oui" };
   const erreurPoids = avecPoids(usage) && !(p >= 0.1 && p <= 60) ? t.erreurPoids : null;
   const demandeCharge = !erreurPoids && avecCharge(v), erreurCharge = demandeCharge && !(c > 0 && c < p) ? t.erreurCharge : null;
-  const bm = echelle(usage), n = (x: number, d = 3) => fmtNumber(x, locale, d) ?? "", pct = (x: number) => `${n(x * 100, 0)} %`;
+  const bm = echelle(usage), n = (x: number, d = 3) => fmtNumber(x, locale, d) ?? "", pct = (x: number) => `${n(x * 100, 0)}${pctSign(locale)}`;
   const r = erreurPoids || erreurCharge ? null : tarifRc(v), q = r && quittance(r.base, bm ? bm[Number(classe) - 1]! : 1, 2027);
   const lignes: { nom: string; detail: string; montant: string; fort?: boolean }[] = r && q ? [
     { nom: t.tarif, detail: t.tarifDetail, montant: n(r.depart) },
@@ -68,7 +68,7 @@ export function PrimeRc({ locale, liens }: { locale: Locale; liens: { tarif: str
           {avecPuissance(v) && <Liste label={t.puissance} valeur={puissance} options={PUISSANCES.map((x, i) => [String(i), t.cv(x)])} onChange={setPuissance} />}
           {usage === "tracteur" && <Liste label={t.type} valeur={tracteur} options={(Object.keys(TRACTEURS) as Tracteur[]).map((x) => [x, t.types[x]])} onChange={(x) => setTracteur(x as Tracteur)} aide={t.typeAide} />}
           {usage === "deuxroues" && <Liste label={t.cylindree} valeur={gros} options={[["non", t.petit], ["oui", t.gros]]} onChange={setGros} />}
-          {bm && <Liste label={t.classe} valeur={classe} options={bm.map((x, i) => { const k = i + 1, s = k === classeNouveau(usage) ? t.nouveau : k === classePleine(usage) ? t.pleine : null; return [String(k), `${k} : ${pct(x)}${s ? ` (${s})` : ""}`]; })} onChange={setClasse} />}
+          {bm && <Liste label={t.classe} valeur={classe} options={bm.map((x, i) => { const k = i + 1, s = k === classeNouveau(usage) ? t.nouveau : k === classePleine(usage) ? t.pleine : null; return [String(k), `${k}${colon(locale)} ${pct(x)}${s ? ` (${s})` : ""}`]; })} onChange={setClasse} />}
         </div>
         {q && r && (
           <div aria-live="polite">
