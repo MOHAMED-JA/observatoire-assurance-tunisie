@@ -8,6 +8,7 @@ import { useMemo, useState, type CSSProperties } from "react";
 import { Chart } from "./chart";
 import { CompanyLogo } from "./company-logo";
 import { ChartTable } from "./data-table";
+import { BenchmarkCession } from "./benchmark-cession";
 import { BenchmarkExport } from "./benchmark-export";
 import { Badge } from "./ui/badge";
 import { Select, Segmented } from "./ui/select";
@@ -348,6 +349,7 @@ export function BenchmarkExplorer({ locale, data: b }: { locale: SiteLocale; dat
       {/* Une partie par rubrique du classeur de référence, dans le même ordre */}
       {SECTIONS.map((s) => (
         <PageTab key={s} id={s}>
+          {s === "cession" && <BenchmarkCession key={e.id} b={b} e={e} year={year} locale={locale} />}
           <p className="mb-3 text-xs text-ink-2">{t.positioningHelp}</p>
           <SectionCard key={`${s}-${e.id}`} b={b} e={e} s={s} members={members} year={year} locale={locale} t={t} mode={mode} />
         </PageTab>

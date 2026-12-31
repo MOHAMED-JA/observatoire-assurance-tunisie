@@ -8,8 +8,10 @@
 import {
   aggregate, attentionPoints, gap, inkOn, label, unitFormat, valueOf, type Benchmark, type Entite, type Indicateur,
 } from "./benchmark";
+import { cessionsOf } from "./benchmark-cession";
 import { exportEn } from "./benchmark-export-en";
 import { fmtNumber, pctSign, type SiteLocale } from "./format";
+import { getBenchDict } from "./i18n-benchmark";
 import { benchBranchEn, SOLV_EN } from "./i18n-benchmark-en";
 import { conformXlsx, MIME } from "./selection-export";
 
@@ -263,6 +265,23 @@ export function rankingTable(b: Benchmark, cols: Entite[], focus: Entite, year: 
   };
 }
 
+/** Compagnie choisie, avant et après cession : une ligne par branche. */
+export function cessionTable(b: Benchmark, focus: Entite, year: number, locale: SiteLocale): Table {
+  const c = getBenchDict(locale).cessionCard;
+  const rows = cessionsOf(focus, year);
+  const cellFmt: Fmt[] = ["mdt", "mdt", "mdt", "mdt", "pct", "pct", "mdt", "mdt"];
+  return {
+    id: "cession", title: c.title, subtitle: `${focus.nom} · ${year} · ${T[locale].amounts}`,
+    groups: (["primes", "charges", "sp", "resultat"] as const).map((k) => ({ label: c.rows[k], span: 2 })),
+    head: [c.branch, ...[1, 2, 3, 4].flatMap(() => [c.before, c.after])],
+    rows: rows.map((x) => ({
+      label: x.branch === "vie" ? c.life : branchName(b, x.branch, locale), fmt: "mdt" as const, cellFmt, sens: null,
+      cells: [mdt(x.primes.avant), mdt(x.primes.apres), mdt(x.charges.avant), mdt(x.charges.apres), x.sp.avant, x.sp.apres, mdt(x.resultat.avant), mdt(x.resultat.apres)],
+    })),
+    ...(rows.length ? {} : { na: true, note: c.none }),
+  };
+}
+
 export interface Plan {
   tables: Table[];
   /** Index de la feuille Excel de chaque tableau (plan du classeur de référence). */
@@ -291,9 +310,10 @@ export function buildPlan(b: Benchmark, focus: Entite, year: number, mode: strin
     ev("cre", t.cre, ["creances_pe"]),
     ev("immo", t.immo, ["immo_fp", "immo_brut_fp"]),
     ev("adv", t.adv, ["combine.nv", "cession.nv", "solvabilite"], t.advSub),
+    cessionTable(b, focus, year, locale),
   ];
   const sheetOf: Record<string, number> = {
-    sp_brut: 1, sp_net: 2, plac: 3, renta: 4, is: 5, rt: 6, sal: 7, cre: 8, immo: 9, ranking: 11, adv: 12,
+    sp_brut: 1, sp_net: 2, plac: 3, renta: 4, is: 5, rt: 6, sal: 7, cre: 8, immo: 9, ranking: 11, adv: 12, cession: 12,
   };
   for (const tb of tables) if (tb.id.startsWith("tech-")) sheetOf[tb.id] = 10;
   return { tables, sheetOf };

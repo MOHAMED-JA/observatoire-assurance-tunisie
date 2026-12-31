@@ -166,10 +166,10 @@ l'exercice (depuis 2022), assureurs directs seulement (le réassureur Tunis Re e
 concurrents choisis : valeur, référence pondérée, écart, rang, bande de positionnement et lien vers la page du
 document source. Rubriques au plan du benchmark de référence : S/P brut et net par branche (et net vie et global), rendement des
 placements, rentabilité comparée (ROE, marge nette ou ROR, croissance), taux d'IS, résultat technique par branche, créances / PE,
-actifs corporels et incorporels / fonds propres, effectifs, croissance des effectifs, masse salariale, coût moyen par salarié, part du personnel dans les charges et primes par salarié (notes des états financiers, effectif du CGA en repli), actifs immobilisés bruts / fonds propres avant affectation, puis ratio combiné, taux de cession,
+actifs corporels et incorporels / fonds propres, effectifs, croissance des effectifs, masse salariale, coût moyen par salarié, part du personnel dans les charges et primes par salarié (notes des états financiers, effectif du CGA en repli), actifs immobilisés bruts / fonds propres avant affectation, puis ratio combiné, taux de cession, comptes avant et après cession par branche,
 parts de marché par branche et marge de solvabilité (estimation, formule réglementaire affichée). Points
 d'attention générés automatiquement. Couleurs tirées du logo de la compagnie (principale et, s'il y en a une, secondaire : bleu et rouge pour BH
-Assurance). Exports PowerPoint (22 diapositives)
+Assurance). Exports PowerPoint (23 diapositives)
 et Excel (15 feuilles), thème sombre ou clair, français ou arabe. Mise à jour automatique avec la collecte.
 Un bouton ⓘ explique chaque indicateur en mots simples dans le benchmark et le duel (textes : `web/lib/ind-hints.ts` ; un
 test vérifie qu'aucun indicateur publié n'est sans explication).

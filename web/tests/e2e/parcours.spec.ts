@@ -2143,6 +2143,25 @@ test("accessibilité : contraste élevé et texte simplifié, mémorisés", asyn
   expect(errors).toEqual([]);
 });
 
+test("benchmark : avant et après cession, par branche, en trois langues", async ({ page }) => {
+  for (const loc of ["fr", "ar", "en"]) {
+    await page.goto(`/${loc}/benchmark/?e=c4&y=2025&onglet=cession`);
+    const card = page.getByTestId("bm-cession");
+    await expect(card).toBeVisible();
+    await page.getByTestId("bm-cession-branch").selectOption("incendie");
+    await expect(page.getByTestId("bm-cession-primes")).toHaveAttribute("data-avant", "14244382");
+    await expect(page.getByTestId("bm-cession-resultat")).toHaveAttribute("data-avant", "5779374");
+    await expect(page.getByTestId("bm-cession-resultat")).toHaveAttribute("data-apres", "847699");
+    await expect(page.getByTestId("bm-cession-text")).toContainText("2025");
+    await expect(page.getByTestId("bm-cession-thin")).toBeVisible();
+    // la colonne « après cession » reste visible sans défilement, téléphone compris
+    expect(await card.getByRole("region").evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+    await page.getByTestId("bm-cession-branch").selectOption("vie");
+    await expect(page.getByTestId("bm-cession-resultat")).toHaveAttribute("data-avant", "na");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  }
+});
+
 test("Benchmark en contraste élevé : la société garde sa couleur, la référence est hachurée", async ({ page }) => {
   for (const scheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: scheme });

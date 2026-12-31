@@ -41,7 +41,7 @@ describe("plan des exports", () => {
 
   it("tableaux d'évolution : une ligne par société et la référence ; valeurs du collecteur", () => {
     const plan = buildPlan(b, bh, year, "marche", (y) => peerSet(b, bh, "marche", y), "fr");
-    expect(plan.tables).toHaveLength(18);
+    expect(plan.tables).toHaveLength(19);
     const sp = plan.tables.find((t) => t.id === "sp_brut")!;
     expect(sp.groups).toHaveLength(8);
     expect(sp.head).toHaveLength(1 + 8 * b.annees.length);
@@ -121,19 +121,19 @@ describe("fichiers", () => {
     }
   }, 30000);
 
-  it("présentation : 22 diapositives, couleur de la compagnie, points d'attention", async () => {
+  it("présentation : 23 diapositives, couleur de la compagnie, points d'attention", async () => {
     for (const [locale, theme] of [["fr", "sombre"], ["ar", "clair"], ["en", "clair"]] as const) {
       const deck = await buildBenchPptx({ ...input(locale, theme), logoUrl: null });
       expect(deck.type).toBe(MIME.pptx);
       const z = await unzip(deck);
       const slides = Object.keys(z.files).filter((f) => /^ppt\/slides\/slide\d+\.xml$/.test(f));
-      expect(slides).toHaveLength(22);
+      expect(slides).toHaveLength(23);
       const s3 = await z.file("ppt/slides/slide3.xml")!.async("string");
       expect(s3).toContain(palette(bh, theme).brand);
       expect(s3).toContain(palette(bh, theme).brand2);
       expect(await z.file("ppt/slides/slide1.xml")!.async("string")).toContain(palette(bh, theme).brand2);
-      const s21 = await z.file("ppt/slides/slide21.xml")!.async("string");
-      expect(s21).toContain(exportDict(locale).strengths);
+      const s22 = await z.file("ppt/slides/slide22.xml")!.async("string");
+      expect(s22).toContain(exportDict(locale).strengths);
       const charts = Object.keys(z.files).filter((f) => /^ppt\/charts\/chart\d+\.xml$/.test(f));
       expect(charts.length).toBeGreaterThan(3);
     }
