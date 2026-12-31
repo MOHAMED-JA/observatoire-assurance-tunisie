@@ -6,7 +6,7 @@ export type SiteLocale = Locale;
 export type TextLang = "fr" | "ar";
 export const LOCALES: Locale[] = ["fr", "ar", "en"];
 
-const intlLocale = (l: SiteLocale) => (l === "ar" ? "ar-TN-u-nu-latn" : l === "en" ? "en-GB" : "fr-FR");
+export const intlLocale = (l: SiteLocale) => (l === "ar" ? "ar-TN-u-nu-latn" : l === "en" ? "en-GB" : "fr-FR");
 
 /** Signes placés selon l'usage de la langue : « 12,3 % » et « Source : » en français, « 12.3% » et « Source: » en anglais. */
 export const pctSign = (l: SiteLocale) => (l === "en" ? "%" : " %");

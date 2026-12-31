@@ -15,6 +15,8 @@ import { getDict, t } from "@/lib/i18n";
 import { getCodeDict } from "@/lib/i18n-code";
 import { getLfDict } from "@/lib/i18n-lf";
 import { PATHS } from "@/lib/nav";
+import { CalculDelais } from "@/components/delais";
+import { SITUATIONS } from "@/lib/delais";
 import { PROVISIONS_EN } from "@/lib/code-provisions-en";
 import { disposition, quoted } from "@/lib/data-labels";
 import { blockAnchors, docTitle, docTitleLang, textLangFor } from "@/lib/reglementation";
@@ -98,6 +100,8 @@ export default async function CodeEssentielPage({ params }: { params: Promise<{ 
           ))}
         </ul>
       </nav>
+
+      <CalculDelais locale={locale} articles={Object.fromEntries([...new Set(SITUATIONS.flatMap((s) => s.echeances.map((e) => e.num)))].map((n) => { const to = href(n); return [n, to && `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${to}`]; }))} />
 
       <Card data-testid="code-delays">
         <CardHeader><div><CardTitle>{c.delays}</CardTitle><CardDescription>{c.delaysSub}</CardDescription></div></CardHeader>

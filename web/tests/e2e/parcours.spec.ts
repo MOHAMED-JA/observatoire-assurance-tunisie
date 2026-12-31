@@ -980,6 +980,35 @@ test("réglementation : l'essentiel du code des assurances", async ({ page }) =>
   expect(errors).toEqual([]);
 });
 
+test("calcul : délais du code, du sinistre à l'agenda", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.clock.setFixedTime(new Date("2027-01-04T10:00:00Z"));
+  await page.goto("/fr/apprendre/?onglet=cours");
+  await page.getByTestId("cours-calculs").getByRole("link", { name: "Calculez votre délai" }).click();
+  await expect(page).toHaveURL(/code-essentiel\/#calcul$/);
+  const outil = page.getByTestId("calcul-delais");
+  await expect(outil).toBeInViewport();
+  await outil.locator("input[type=date]").fill("2026-12-31");
+  await expect(outil.getByTestId("delai-declarer")).toContainText("jeudi 7 janvier 2027");
+  await expect(outil.getByTestId("delai-declarer")).toContainText("Il reste 3 jours");
+  await expect(outil.getByTestId("delai-agir")).toContainText("dimanche 31 décembre 2028");
+  await outil.getByLabel("Votre situation").selectOption("vol");
+  await expect(outil.getByTestId("delai-declarerVol")).toContainText("C'est aujourd'hui");
+  const [d] = await Promise.all([page.waitForEvent("download"), outil.getByRole("button", { name: "Ajouter à mon agenda" }).click()]);
+  expect(readFileSync(await d.path(), "utf-8")).toContain("DTSTART;VALUE=DATE:20270104");
+  await outil.getByLabel("Votre situation").selectOption("impaye");
+  await outil.locator("input[type=date]").fill("2026-12-01");
+  await expect(outil.getByTestId("delai-suspension")).toContainText("Passé depuis 14 jours");
+  await expect(outil.getByRole("button")).toHaveCount(0);
+  await axe(page);
+  await outil.getByTestId("delai-suspension").getByRole("link", { name: "Article 11" }).click();
+  await expect(page.locator("#art-11")).toContainText("vingt jours après l'envoi");
+  await page.goto("/ar/reglementation/code-essentiel/#calcul");
+  await expect(page.getByTestId("delai-declarer")).toBeVisible();
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
 test("réglementation : comparer deux versions d'un texte", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/fr/reglementation/");
