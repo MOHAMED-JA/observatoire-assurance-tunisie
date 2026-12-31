@@ -19,6 +19,7 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { getActivity, getAnalysis, getBenchmark, getChanges, getCompanies, getCompany, getMarket, getNews } from "@/lib/data";
 import { fmtDate, fmtNumber, fmtPeriod, newsYear, toNumber, type SiteLocale, colon } from "@/lib/format";
 import { getDict, t } from "@/lib/i18n";
+import { NoteBouton } from "@/components/note-reunion";
 import { getDossierDict } from "@/lib/i18n-dossier";
 import { getFicheDict } from "@/lib/i18n-fiche";
 import { getPlusDict } from "@/lib/i18n-plus";
@@ -101,6 +102,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ locale
           className="inline-flex items-center gap-1.5 rounded-full border border-accent px-3 py-1.5 text-sm font-medium text-accent hover:bg-accent/8">
           <BriefcaseBusiness size={14} aria-hidden />{getDossierDict(locale).open}
         </Link>
+        <NoteBouton locale={locale} cible={String(company.id)} />
         <PinCompanyButton locale={locale} id={company.id} />
         <Link href={localeHref(locale, `${PATHS.updates}?vue=suivi&seuil=${company.id}#seuils`)} data-testid="company-threshold-link"
           className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm hover:border-accent">

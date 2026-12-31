@@ -6,6 +6,7 @@ import { BranchSections, pct } from "@/components/branch-sections";
 import { Chart } from "@/components/chart";
 import { ChartTable } from "@/components/data-table";
 import { KpiTile } from "@/components/kpi-tile";
+import { NoteBouton } from "@/components/note-reunion";
 import { PageTitle } from "@/components/page-title";
 import { SourceNote } from "@/components/source-note";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -47,6 +48,7 @@ export default async function SantePage({ params }: { params: Promise<{ locale: 
   return (
     <div className="space-y-6" data-testid="sante-page">
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
+      <div className="flex flex-wrap items-center gap-3"><NoteBouton locale={locale} cible="sante" /></div>
 
       <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "compagnies", label: sp.compagnies! }, { id: "detail", label: sp.methode! }]}>
         <PageTab id="essentiel" className="space-y-6">

@@ -3924,3 +3924,31 @@ test("mots expliqués : souligner, ouvrir, lire le chapitre, éteindre", async (
   await liste.getByRole("checkbox").uncheck();
   expect(await page.evaluate(() => CSS.highlights.has("oat-mots"))).toBe(false);
 });
+
+test("records du secteur : onglet de la page Marché, trois groupes, sources, arabe", async ({ page }) => {
+  await page.goto("/fr/marche/?onglet=records");
+  const r = page.getByTestId("records");
+  await expect(r.getByRole("heading", { level: 3 })).toHaveText(["Le marché", "Les compagnies", "Les branches"]);
+  await expect(page.getByTestId("record-primes")).toContainText("MDT");
+  await expect(page.getByTestId("record-primes").getByRole("link")).toHaveAttribute("href", /^https:.*#page=\d+$/);
+  await axe(page);
+  await page.goto("/ar/marche/?onglet=records");
+  await expect(page.getByTestId("records").getByRole("heading", { level: 3 }).first()).toHaveText("السوق");
+  await axe(page);
+});
+
+test("note de réunion : fichier Word d'une compagnie, d'une branche et choix libre", async ({ page }) => {
+  const lire = async (clic: () => Promise<void>) => {
+    const [d] = await Promise.all([page.waitForEvent("download"), clic()]);
+    return { nom: d.suggestedFilename(), xml: readFileSync((await d.path())!).toString("utf-8") };
+  };
+  await page.goto("/fr/compagnies/5/");
+  const a = await lire(() => page.getByTestId("note-reunion").click());
+  expect(a.nom).toMatch(/^note-reunion-.+\.docx$/);
+  await page.goto("/ar/auto/");
+  expect((await lire(() => page.getByTestId("note-reunion").click())).nom).toBe("note-reunion-auto.docx");
+  await page.goto("/fr/rapport-mensuel/");
+  await page.getByTestId("note-choix").getByRole("combobox").selectOption("sante");
+  expect((await lire(() => page.getByTestId("note-reunion").click())).nom).toBe("note-reunion-sante.docx");
+  await axe(page);
+});

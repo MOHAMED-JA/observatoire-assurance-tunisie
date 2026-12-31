@@ -3,6 +3,8 @@ import { sectionMeta } from "@/lib/seo";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { FileText } from "lucide-react";
+import { NoteChoix } from "@/components/note-reunion";
+import { BRANCHES } from "@/lib/branches";
 import { PageTitle } from "@/components/page-title";
 import { PrintButton } from "@/components/print-button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
@@ -69,6 +71,10 @@ export default async function MonthlyReportPage({ params }: { params: Promise<{ 
           </ul>
         )}
       </Card>
+      <div className="no-print mb-6">
+        <NoteChoix locale={locale} compagnies={getCompanies().map((c): [string, string] => [String(c.id), c.nom]).sort((a, b) => a[1].localeCompare(b[1], "fr"))}
+          branches={BRANCHES.map((b) => [b, (getPlusDict(locale).branches.labels as Record<string, string>)[b] ?? b])} />
+      </div>
       <article className="space-y-6" data-testid="report">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-xl font-semibold">{fill(t.heading, { d: fmtDate(meta.genere_le, locale) ?? "" })}</h2>

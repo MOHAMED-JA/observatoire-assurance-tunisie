@@ -10,6 +10,7 @@ import { PrimeRc } from "@/components/prime-rc";
 import { planDe } from "@/content/cours/plan";
 import { getPrimeRcDict } from "@/lib/i18n-prime-rc";
 import { PATHS } from "@/lib/nav";
+import { NoteBouton } from "@/components/note-reunion";
 import { PageTitle } from "@/components/page-title";
 import { RevisionsCard } from "@/components/revisions-card";
 import { SourceNote } from "@/components/source-note";
@@ -66,6 +67,7 @@ export default async function AutoPage({ params }: { params: Promise<{ locale: S
   return (
     <div className="space-y-6" data-testid="auto-page">
       <PageTitle locale={locale} title={t.title} intro={fill(t.intro, { from })} />
+      <div className="flex flex-wrap items-center gap-3"><NoteBouton locale={locale} cible="auto" /></div>
 
       <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "prime", label: getPrimeRcDict(locale).onglet }, { id: "resultats", label: sp.resultats! }, { id: "parc", label: sp.parc! }, { id: "compagnies", label: sp.compagnies! }, { id: "detail", label: sp.detail! }]}>
         <PageTab id="essentiel" className="space-y-6">

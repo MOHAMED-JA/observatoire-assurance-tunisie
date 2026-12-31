@@ -7,6 +7,7 @@ import { BranchSections } from "@/components/branch-sections";
 import { Chart, type ChartProps } from "@/components/chart";
 import { ChartTable } from "@/components/data-table";
 import { KpiTile } from "@/components/kpi-tile";
+import { NoteBouton } from "@/components/note-reunion";
 import { PageTitle } from "@/components/page-title";
 import { RevisionsCard } from "@/components/revisions-card";
 import { SourceNote } from "@/components/source-note";
@@ -71,6 +72,7 @@ export default async function ViePage({ params }: { params: Promise<{ locale: Si
   return (
     <div className="space-y-6" data-testid="vie-page">
       <PageTitle locale={locale} title={t.title} intro={fill(t.intro, { from })} />
+      <div className="flex flex-wrap items-center gap-3"><NoteBouton locale={locale} cible="vie" /></div>
 
       <PageTabs locale={locale} tabs={[{ id: "essentiel", label: sp.essentiel! }, { id: "epargne", label: sp.epargne! }, { id: "compagnies", label: sp.compagnies! }, { id: "detail", label: sp.detail! }]}>
         <PageTab id="essentiel" className="space-y-6">

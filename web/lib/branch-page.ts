@@ -4,7 +4,7 @@
  *  - CMF (comptes techniques par branche des états financiers, via le benchmark) : S/P, ratio combiné par société.
  *  Aucune valeur n'est estimée : une donnée absente reste null (« non disponible »). */
 import { aggregate, marketMembers, valueOf, type Benchmark, type Entite } from "./benchmark";
-import { growthPct, sharePct } from "./branches";
+import { growthPct, sharePct, type Branch } from "./branches";
 import { toNumber } from "./format";
 import type { Market, SectorBranches } from "./types";
 
@@ -23,7 +23,7 @@ export interface BranchLong {
 }
 
 /** Série longue continue (une année sans annexe lisible reste vide, jamais interpolée). */
-export function branchLong(br: SectorBranches, branch: BranchKey): BranchLong {
+export function branchLong(br: SectorBranches, branch: Branch): BranchLong {
   const by = new Map(br.annees.map((a) => [a.annee, a]));
   const ys = br.annees.map((a) => a.annee);
   if (!ys.length) return { years: [], primes: [], part: [], missing: [] };
@@ -51,7 +51,7 @@ export interface BranchCga {
 }
 
 /** Séries CGA de la branche (millions de dinars), alignées sur les exercices communs disponibles. */
-export function branchCga(market: Market, branch: BranchKey): BranchCga {
+export function branchCga(market: Market, branch: Branch): BranchCga {
   const get = (code: string) => market.series[code]?.serie ?? [];
   const p = get(`primes_nettes_marche.${branch}`);
   const i = get(`indemnisations_marche.${branch}`);
@@ -81,7 +81,7 @@ export interface ShareRow {
 
 /** Parts de marché de la branche pour un exercice, de la plus grande à la plus petite (sociétés sans primes
  *  dans la branche exclues), avec l'évolution depuis l'exercice publié précédent. */
-export function branchShares(br: SectorBranches, branch: BranchKey, annee: number): { rows: ShareRow[]; total: number | null; prevYear: number | null; url: string | null; page: number | null } {
+export function branchShares(br: SectorBranches, branch: Branch, annee: number): { rows: ShareRow[]; total: number | null; prevYear: number | null; url: string | null; page: number | null } {
   const i = br.annees.findIndex((a) => a.annee === annee);
   const cur = br.annees[i];
   if (!cur) return { rows: [], total: null, prevYear: null, url: null, page: null };
@@ -115,7 +115,7 @@ export interface RatioRow { entite: Entite; values: Ratios }
 
 /** Ratios techniques de la branche (comptes CMF) pour l'exercice le plus récent où au moins `min` sociétés les
  *  publient ; agrégat du marché pondéré (sociétés publiant tous les postes). */
-export function branchRatios(b: Benchmark, branch: BranchKey, min = 3): { year: number | null; rows: RatioRow[]; market: Ratios; n: number } {
+export function branchRatios(b: Benchmark, branch: Branch, min = 3): { year: number | null; rows: RatioRow[]; market: Ratios; n: number } {
   const members = marketMembers(b);
   const each = (f: (code: string) => number | null) =>
     Object.fromEntries(BRANCH_RATIOS.map((k) => [k, f(`${k}.${branch}`)])) as Ratios;

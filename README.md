@@ -210,6 +210,8 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Com
   Prime de responsabilité civile (`web/lib/prime-rc.ts`, page Branche automobile) : les six usages de la circulaire n° 1/2017, bonus-malus, taxes et fonds.
   Calcul d'indemnité (chapitre 6 du Grand Livre) : vétusté, règle proportionnelle, franchise et plafond, chaque ligne expliquée.
   Mots expliqués sur toutes les pages : terme souligné en pointillé, définition au survol ou au toucher, lien vers la section du Grand Livre, liste en bas de page (`web/content/cours/mots.ts`, `web/components/mots.tsx`).
+  Note de réunion en Word (`web/lib/note-reunion.ts`) : une compagnie ou une branche, deux pages au plus, phrases, chiffres, questions neutres et sources ; boutons sur les fiches et les pages de branche, choix libre dans Rapport mensuel.
+  Records du secteur (`web/lib/records.ts`), onglet de la page Marché : recherchés dans tout l'historique publié à chaque construction du site.
 - **Glossaire** de 52 termes (prime émise et acquise, S/P, ratio combiné, provisions techniques, ROE, réassurance,
   marge de solvabilité, takaful, HHI, pénétration…), avec recherche sans accents ni casse ou par sigle. Chaque terme
   donne sa formule, renvoie à la rubrique du site où il est utilisé et aux termes liés. Certains termes ont un
