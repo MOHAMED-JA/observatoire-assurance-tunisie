@@ -97,8 +97,8 @@ export const NOTES_AR: Record<string, string> = {
   "Non-vie et vie, colonnes « opérations nettes » des états techniques.": "غير الحياة والحياة، أعمدة « العمليات الصافية » من القوائم الفنية.",
   "État technique vie, colonne « opérations nettes » : (CHV1 + CHV2) / PRV1, chaque montant contrôlé par brut ± cessions = net.": "القائمة الفنية للحياة، عمود « العمليات الصافية »: (CHV1 + CHV2) / PRV1، ويُراقب كل مبلغ بالقاعدة: الخام ± الإسناد = الصافي.",
   "Charges cédées = part des réassureurs dans les prestations payées et dans les charges de provisions ; à défaut, solde de réassurance + primes cédées − commissions reçues.": "الأعباء المسندة = حصة معيدي التأمين في الخدمات المدفوعة وفي أعباء المدخرات؛ وإن تعذّر ذلك، رصيد إعادة التأمين + الأقساط المسندة − العمولات المقبوضة.",
-  "Primes cédées / primes émises (annexe 13).":
-    "الأقساط المسندة / الأقساط المصدرة (الملحق 13).",
+  "Primes cédées / primes acquises, avant réassurance (annexe 13).":
+    "الأقساط المسندة / الأقساط المكتسبة، قبل إعادة التأمين (الملحق 13).",
   "Solde financier du compte de résultat (après charges des placements et part revenant aux assurés) / placements nets moyens. Un calcul sur les seuls produits bruts des placements donne un taux plus élevé.":
     "الرصيد المالي لقائمة النتائج (بعد أعباء التوظيفات والحصة الراجعة للمؤمَّن لهم) / متوسط التوظيفات الصافية. الاحتساب على مداخيل التوظيفات الخام وحدها يعطي نسبة أعلى.",
   "Placements nets d'amortissements et de provisions (bilan).":

@@ -39,10 +39,10 @@ export function stressBase(b: Benchmark, e: Entite, year: number): StressBase | 
   // en vie, les prestations sont surtout de l'épargne rendue, déjà provisionnée : la hausse ne frappe que la non-vie
   const claims = e.categorie === "vie" ? 0 : v("CSNN");
   if (cp === null || rn === null || claims === null) return null;
-  const pe = v("incendie.pe"), ced = v("incendie.ced");
-  const fire = e.categorie === "vie" ? 0 : pe === null || ced === null ? null : Math.max(0, pe - ced);
+  const pa = v("incendie.pa"), ced = v("incendie.ced");
+  const fire = e.categorie === "vie" ? 0 : pa === null || ced === null ? null : Math.max(0, pa - ced);
   const seen = new Map<string, SourceRef>();
-  for (const k of ["CP", "RN", "CSNN", "PLAC", "PT", "incendie.pe"]) for (const [d, page] of a.src[k] ?? []) {
+  for (const k of ["CP", "RN", "CSNN", "PLAC", "PT", "incendie.pa"]) for (const [d, page] of a.src[k] ?? []) {
     const url = b.documents[d];
     if (url) seen.set(`${d}:${page}`, { url, page });
   }
