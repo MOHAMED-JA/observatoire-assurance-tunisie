@@ -1302,6 +1302,11 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   d'administration, solde financier, primes cédées, commissions reçues, solde de réassurance, résultat technique.
   Chaque ligne est contrôlée par ses identités comptables (primes acquises = émises + variation, total = somme des
   branches) ; une case vide est placée seulement si une seule position vérifie toutes les identités.
+  **Sinistres cédés** (S/P net, lecteur v7) : part des réassureurs dans les prestations payées et dans les charges de
+  provisions, lue dans ses propres lignes et retenue seulement si toutes les lignes imprimées redonnent le solde de
+  réassurance ; à défaut, obtenue par différence (solde + primes cédées − commissions − intérêts servis). La
+  participation aux bénéfices et les intérêts servis aux réassureurs n'y sont donc plus mêlés. Primes cédées :
+  acquises, la variation imprimée à part (ASTREE, COMAR, Lloyd Tunisien) étant ajoutée.
   Mises en page reconnues (décembre 2026) : montant coupé sur deux lignes dans une case trop étroite (BH 2024),
   libellé imprimé de part et d'autre des montants (« Charges d'acquisition et de » / montants / « gestion nettes »,
   BH 2022), en-têtes numérotés sur plusieurs lignes en quinconce (« 1-AUTO », « 2-TRANSPORT »… CARTE), intitulé
@@ -1317,13 +1322,24 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   cédées et commissions jamais publiées par OCR ; toutes les égalités du compte doivent tomber juste. Lu ainsi :
   STAR 2023 (les primes émises transport, mal reconnues, restent non disponibles). Une annexe peut être lue même
   quand les états principaux sont illisibles (son total n'est alors pas recoupé avec l'état de résultat). Restent
-  illisibles, même par OCR (scans trop pâles ou trop serrés, contrôles en échec) : ASTREE 2022 et 2023,
-  BNA 2022 à 2024, Lloyd 2022, CARTE 2023 ; couche texte illisible : Maghrebia 2022.
+  illisibles, même par OCR (scans trop pâles ou trop serrés, contrôles en échec) : ASTREE 2022, BNA 2022 à 2024,
+  Lloyd 2022 ; couche texte illisible : Maghrebia 2022.
   STAR 2025 (page 45, image de 1 077 × 625 points) : tableau relevé à l'œil sur le document du CMF
   (`oat/annexes_relevees.py`), rattaché à l'empreinte du PDF et publié seulement parce que toutes ses égalités sont
   respectées (sommes par ligne, soldes et résultat par colonne, total égal à l'état de résultat).
-- **Actif du bilan en image** (lecteur v15) : BH 2023, page 2, relevé de la même façon ; utilisé seulement si chaque
-  ligne et chaque total se recoupent et si le total de l'actif est aussi imprimé au passif du même PDF.
+  Relevés de la même façon : STAR 2023 (page 36), ASTREE 2023 (page 37) et CARTE 2023 (page 38).
+- **Actif du bilan en image** (lecteur v15) : BH 2023 et STAR 2025, page 2, relevés de la même façon ; utilisés
+  seulement si chaque ligne et chaque total se recoupent et si le total de l'actif est aussi imprimé au passif du PDF.
+- **États entièrement en image** (lecteur v16) : STAR 2023 (pages 2 à 6) et Lloyd Vie 2023 (pages 2 à 5), relevés sur
+  le document et acceptés seulement en mode strict (tous les contrôles comptables possibles et réussis).
+- **Lecture souple recoupée** (lecteur v16, 31/12/2026) : certaines sociétés impriment les états sans les codes du
+  plan comptable (GAT, GAT Vie, ASTREE, Lloyd), collent le code au libellé (Lloyd) ou placent les montants au-dessus
+  du libellé (GAT Vie, Lloyd Vie). Une seconde lecture reconnaît alors les rubriques à leur libellé. Elle ne complète
+  ou ne corrige un poste que si la somme des rubriques de son état redonne exactement le total imprimé (actif, passif,
+  résultat technique, résultat avant impôt) ; sinon la lecture ordinaire est gardée. Elle vaut pour tous les dépôts
+  futurs, sans intervention.
+- **Documents non archivés** : les PDF de plus de 1 Mo ne sont pas conservés. Quand le lecteur progresse, ils sont
+  retéléchargés au CMF, 15 au plus par passage, les plus récents d'abord, à 10 secondes d'intervalle.
 - **Signes moins détachés** (lecteur v14, 31/12/2026) : COMAR 2025 imprime le signe au bord gauche de la case
   (« -     150 304 859 »), si bien qu'une reprise de provisions de 10 134 930 DT était comptée comme une charge. La
   charge de sinistres publiée passe de 165 845 860 à 144 170 306 DT. La relecture avec signes n'est retenue que si

@@ -101,7 +101,7 @@ const TEXTES = {
     srcCga: "rapport annuel du CGA (effectifs)",
     methodItems: [
       "Ratios calculés à partir des postes publiés. La référence est un ratio agrégé (sommes des postes des sociétés qui publient tous les postes) : une moyenne pondérée.",
-      "S/P net : (charges de sinistres − charges cédées) / (primes acquises − primes cédées) ; charges cédées = solde de réassurance + primes cédées − commissions reçues.",
+      "S/P net : (charges de sinistres − charges cédées) / (primes acquises − primes cédées) ; charges cédées = part des réassureurs dans les prestations payées et dans les charges de provisions.",
       "Groupes : vision consolidée sans élimination (somme des comptes publiés des sociétés). Un poste manquant chez une société rend le poste du groupe non disponible.",
       "ND : non disponible (poste non publié). Aucune valeur n'est estimée, sauf la marge de solvabilité, calculée selon les articles 58 et 58 bis du Code des assurances.",
       "Couleurs : dominante du logo officiel de la compagnie, ajustée pour un contraste d'au moins 4,5:1.",
@@ -160,7 +160,7 @@ const TEXTES = {
     srcCga: "التقرير السنوي للهيئة العامة للتأمين (عدد الأعوان)",
     methodItems: [
       "تُحتسب النسب من البنود المنشورة. المرجع نسبة مجمّعة (مجموع بنود الشركات التي تنشر كل البنود): متوسط مرجّح.",
-      "نسبة الحوادث الصافية: (عبء الحوادث − الأعباء المسندة) / (الأقساط المكتسبة − الأقساط المسندة)؛ الأعباء المسندة = رصيد إعادة التأمين + الأقساط المسندة − العمولات المقبوضة.",
+      "نسبة الحوادث الصافية: (عبء الحوادث − الأعباء المسندة) / (الأقساط المكتسبة − الأقساط المسندة)؛ الأعباء المسندة = حصة معيدي التأمين في الخدمات المدفوعة وفي أعباء المدخرات.",
       "المجمعات: رؤية مجمّعة دون حذف (مجموع الحسابات المنشورة للشركات). بند غير متوفر لدى إحدى الشركات يجعل بند المجمع غير متوفر.",
       "غ.م: غير متوفر (بند غير منشور). لا تُقدَّر أي قيمة باستثناء هامش الملاءة المحتسب حسب الفصلين 58 و58 مكرر من مجلة التأمين.",
       "الألوان: اللون الغالب في الشعار الرسمي للشركة، معدّل لتباين لا يقل عن 4,5:1.",

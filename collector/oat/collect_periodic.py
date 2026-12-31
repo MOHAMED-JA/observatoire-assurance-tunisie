@@ -60,7 +60,7 @@ log = logging.getLogger("oat")
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
-EF_PARSER_VERSION = 15  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
+EF_PARSER_VERSION = 16  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
 #                        6 : disponibilités (AC71) et autres dettes (PA6), ratio de liquidité ; documents relus
 #                            depuis la copie archivée, sans nouveau téléchargement
 #                        7 : résultats techniques non-vie (RTNV) et vie (RTV) publiés séparément
@@ -79,11 +79,19 @@ EF_PARSER_VERSION = 15  # 5 : capitaux propres hors modèle, codes coupés, colo
 #                        14 : signes moins imprimés au bord gauche de la case (COMAR 2025), sous contrôle du
 #                             résultat technique imprimé
 #                        15 : actif du bilan inséré en image, relevé et contrôlé (BH 2023, `oat.annexes_relevees`)
-EF_COMPLEMENT_VERSION = 15  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
-ANNEXE_VERSION = 5  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation ;
+#                        16 : lignes sans code du modèle reconnues par leur libellé dans l'état dont la page porte le
+#                             titre (GAT, ASTREE, Lloyd), code collé au libellé, montants imprimés au-dessus de leur
+#                             libellé, renvois de note en fin de libellé ; états entièrement scannés relevés et
+#                             contrôlés (STAR 2023, Lloyd Vie 2023) ; les PDF trop lourds pour être archivés sont
+#                             retéléchargés pour être relus
+EF_COMPLEMENT_VERSION = 16  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
+ANNEXE_VERSION = 7  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation ;
 # 3 : montants coupés sur deux lignes, libellés autour des montants, en-têtes numérotés (CARTE), tirets-zéros
 # 4 : titre « Non‐Vie » au trait d'union typographique (STAR 2022) ; annexe en image lue par OCR (STAR 2023)
 # 5 : annexe en image trop peu nette pour l'OCR (STAR 2025) : relevé contrôlé (`oat.annexes_relevees`)
+# 6 : part des réassureurs dans les primes acquises (libellés STAR, GAT, Maghrebia), émises et non acquises ;
+#     relevés STAR 2023, ASTREE 2023, CARTE 2023
+RELECTURE_TELECHARGEMENTS = 15  # états financiers sans copie archivée (PDF trop lourds) retéléchargés par passage
 ANNEXE_OCR_PAR_PASSAGE = 10  # annexes en image lues par OCR par passage (quelques secondes par page, 8 pages au plus)
 ANNEXE_DEPUIS = 2021  # exercices dont l'annexe 13 est lue (benchmark dès 2023 : N-1 et charge moyenne sur 3 ans)
 
@@ -91,9 +99,23 @@ ANNEXE_DEPUIS = 2021  # exercices dont l'annexe 13 est lue (benchmark dès 2023 
 def _with_respaced(text: str, ext: etats_financiers.Extraction, fin: str = "31/12") -> etats_financiers.Extraction:
     """Lecture de secours d'une couche texte aux espaces mal placés dans les nombres : retenue seulement si elle
     passe tous les contrôles, donne le total du bilan et apporte plus de postes que la lecture normale."""
-    if ext.values and not ext.problems and etats_financiers.complete(ext.values):
+    entier = bool(ext.values) and not ext.problems and etats_financiers.complete(ext.values)
+    if entier and "IS" in ext.values:
         return ext
-    alt = etats_financiers.extract(etats_financiers.respaced(text), fin=fin)
+    alt = etats_financiers.lire(etats_financiers.respaced(text), fin=fin)
+    if entier:
+        # seul l'impôt manque : repris de l'autre lecture si elle est sans anomalie et donne les mêmes montants
+        communs = set(ext.values) & set(alt.values)
+        if "IS" in alt.values and not alt.problems and len(communs) >= len(ext.values) - 1 \
+                and all(ext.values[k] == alt.values[k] for k in communs):
+            for k in ("IS", "RAI"):
+                ext.values[k] = alt.values[k]
+                if k in alt.pages:
+                    ext.pages[k] = alt.pages[k]
+            ext.notes = [n for n in ext.notes if not n.startswith("impôt sur le résultat")]
+            ext.notes.append("impôt sur le résultat : espace mal placé dans la couche texte du PDF, chiffres recollés, "
+                             "égalité résultat avant impôt, impôt, résultat après impôt vérifiée")
+        return ext
     if alt.values and not alt.problems and "TA" in alt.values and _nb_base(alt) > _nb_base(ext):
         alt.notes.append("nombres aux espaces mal placés dans la couche texte du PDF : chiffres recollés, "
                          "contrôles comptables réussis")
@@ -1273,8 +1295,9 @@ class PeriodicCollector(Collector):
         return self._run(sid, job)
 
     def cmf_etats_relecture(self) -> SourceOutcome:
-        """Relit, depuis leur copie archivée et sans téléchargement, les états financiers annuels lus par une version
-        du lecteur antérieure aux postes complémentaires (valeurs brutes de l'actif, notes sur le personnel).
+        """Relit les états financiers annuels lus par une version antérieure du lecteur, depuis leur copie archivée.
+        Les PDF trop lourds pour être archivés sont retéléchargés, quelques-uns par passage, les plus récents d'abord :
+        sans cela, un progrès du lecteur ne profiterait jamais à ces documents.
         Une relecture moins complète ne remplace rien (voir `_ef_document`)."""
         sid = "cmf_etats"
         store = self.store
@@ -1290,11 +1313,13 @@ class PeriodicCollector(Collector):
             # définitifs sont relus en dernier, leurs chiffres font foi
             rows = sorted(rows, key=lambda r: (-(r["annee"] or 0), r["company_id"], "efd" in r["url"].lower(),
                                                r["url"]))
-            added = quarantined = relus = 0
+            added = quarantined = relus = telecharges = 0
             ocr_enabled = self.ocr_enabled
             for r in rows:
                 if store.raw_content(r["sha256"]) is None:
-                    continue           # pas de copie archivée : relu au prochain balayage de la liste du CMF
+                    if telecharges >= RELECTURE_TELECHARGEMENTS:
+                        continue       # quota du passage atteint : relu au prochain passage
+                    telecharges += 1
                 doc = StatementDoc(societe=r["societe"], annee=r["annee"], periode="31/12", url=r["url"],
                                    date_depot=date.fromisoformat(r["date_publication"][:10])
                                    if r["date_publication"] else None)
@@ -1308,7 +1333,7 @@ class PeriodicCollector(Collector):
                 quarantined += q
                 relus += 1
             if relus:
-                self.alerts.add("info", sid, f"{relus} état(s) financier(s) relu(s) depuis leur copie archivée : "
+                self.alerts.add("info", sid, f"{relus} état(s) financier(s) relu(s) avec le lecteur à jour : "
                                 f"{added} valeur(s) ajoutée(s) (postes complémentaires, notes sur le personnel)")
             return added, quarantined, None
 
@@ -1343,7 +1368,7 @@ class PeriodicCollector(Collector):
 
         try:
             text = cmf.pdf_to_text(res.content)
-            ext = etats_financiers.extract(text)
+            ext = etats_financiers.lire(text)
         except StructureChanged as exc:
             record("echec", doc.annee, exc.detail, 0)
             return 0, 0
@@ -1361,6 +1386,13 @@ class PeriodicCollector(Collector):
             if alt.values and not alt.problems and _nb_base(alt) > _nb_base(ext):
                 ext = alt
                 ext.notes.append(f"actif du bilan inséré en image (page {', '.join(map(str, releve))}) : relevé sur le "
+                                 "document, contrôles comptables réussis")
+        if (ext.problems or not etats_financiers.complete(ext.values)) \
+                and (releve := annexes_relevees.pages_etats(res.sha256)):
+            alt = etats_financiers.extract(ocr.merge_pages(text, releve), strict=True)
+            if alt.values and not alt.problems:
+                ext = alt
+                ext.notes.append(f"états insérés en image (pages {', '.join(map(str, releve))}) : relevés sur le "
                                  "document, contrôles comptables réussis")
         if (ext.problems or not etats_financiers.complete(ext.values)) and self.ocr_enabled:
             # pages presque vides (tableaux insérés en image) : lecture par OCR, retenue seulement si tous les
@@ -1550,7 +1582,7 @@ class PeriodicCollector(Collector):
 
         try:
             text = cmf.pdf_to_text(res.content)
-            ext = _with_respaced(text, etats_financiers.extract(text, fin="30/06"), fin="30/06")
+            ext = _with_respaced(text, etats_financiers.lire(text, fin="30/06"), fin="30/06")
         except StructureChanged as exc:
             record("echec", exc.detail, {})
             return 0, 0

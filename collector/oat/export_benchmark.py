@@ -89,7 +89,8 @@ def _indicateurs() -> list[Indicateur]:
                        (f"{b}.charges",), (f"{b}.pa",), sens="down"),
             Indicateur(f"sp_net.{b}", f"S/P net de réassurance — {fr}", f"نسبة الحوادث الصافية — {ar}", "sp_net",
                        (f"{b}.charges",), (f"{b}.pa",), moins=(f"{b}.chc",), den_moins=(f"{b}.ced",), sens="down",
-                       note="Charges cédées = solde de réassurance + primes cédées − commissions reçues."),
+                       note="Charges cédées = part des réassureurs dans les prestations payées et dans les charges "
+                            "de provisions ; à défaut, solde de réassurance + primes cédées − commissions reçues."),
             Indicateur(f"rt_pa.{b}", f"Résultat technique / primes acquises — {fr}",
                        f"النتيجة الفنية / الأقساط المكتسبة — {ar}", "rt_pa", (f"{b}.rt",), (f"{b}.pa",), sens="up"),
             Indicateur(f"combine.{b}", f"Ratio combiné brut — {fr}", f"النسبة المجمعة الخام — {ar}", "combine",
@@ -293,12 +294,14 @@ def _annexes(store: Store) -> tuple[dict[int, dict[int, dict[str, Decimal]]], di
         br = "nv" if r["branche"] == "total" else r["branche"]
         vals[cid][y][f"{br}.{r['element']}"] = Decimal(r["valeur"])
         src[(cid, y)] = (r["url"], r["page"])
-    # charges cédées aux réassureurs : solde de réassurance + primes cédées − commissions reçues
+    # sinistres cédés : lus directement (part des réassureurs dans les prestations payées et les charges de
+    # provisions) ; à défaut, solde de réassurance + primes cédées − commissions reçues − intérêts servis
     for by_year in vals.values():
         for v in by_year.values():
             for b, *_ in BRANCHES:
-                if all(f"{b}.{k}" in v for k in ("sr", "ced", "com")):
-                    v[f"{b}.chc"] = v[f"{b}.sr"] + v[f"{b}.ced"] - v[f"{b}.com"]
+                if f"{b}.chc" not in v and all(f"{b}.{k}" in v for k in ("sr", "ced", "com")):
+                    v[f"{b}.chc"] = (v[f"{b}.sr"] + v[f"{b}.ced"] - v[f"{b}.com"]
+                                     - v.get(f"{b}.cint", Decimal(0)))
     return vals, src
 
 

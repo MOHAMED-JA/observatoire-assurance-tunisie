@@ -332,7 +332,8 @@ def test_etats_financiers_and_bourse_to_analysis(store: Store, make_client, tmp_
     ex = next(e for e in star["exercices"] if e["annee"] == 2025)
     assert ex["url_document"].endswith("star_efd311225.pdf") and ex["date_publication"]
     assert ex["postes"]["RN"]["valeur"] and ex["ratios"]["roe"]
-    assert ex["ratios"]["rendement_plac"] is None           # page de l'actif scannée : placements non disponibles
+    # page de l'actif scannée : placements repris du relevé vérifié (voir annexes_relevees._ACTIFS)
+    assert ex["ratios"]["rendement_plac"] == "0.0622"
     m2025 = next(m for m in analyse["marche"] if m["annee"] == 2025)
     assert m2025["secteur"]["roe"]["societes"] == [ids["STAR"]]
     astree = next(b for b in analyse["bourse"] if b["isin"] == "TN0003000452")

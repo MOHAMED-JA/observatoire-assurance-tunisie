@@ -59,7 +59,7 @@ export const benchEn: BenchDict = {
   method: "Method",
   methodItems: [
     "Ratios are calculated from published items; the reference is an aggregate ratio (sums of the items of the companies that publish all of them), that is, a weighted average and not a simple average.",
-    "Ceded expenses (net loss ratio) = reinsurance balance + ceded premiums − commissions received, from appendix 13.",
+    "Ceded expenses (net loss ratio) = reinsurers' share of benefits paid and of provision charges, from appendix 13; failing that, reinsurance balance + ceded premiums − commissions received.",
     "A missing item gives “not available”: no value is estimated, except the solvency margin, always labelled as an estimate.",
   ],
   solvTitle: "Solvency margin: regulatory formula applied",
@@ -122,7 +122,7 @@ export function benchLabelEn(ind: Pick<Indicateur, "code">): string | undefined 
 /** Notes des indicateurs, rédigées en français par le collecteur. */
 export const NOTES_EN: Record<string, string> = {
   "Capitaux propres avant affectation (y compris le résultat de l'exercice).": "Equity before appropriation (including the result of the year).",
-  "Charges cédées = solde de réassurance + primes cédées − commissions reçues.": "Ceded expenses = reinsurance balance + ceded premiums − commissions received.",
+  "Charges cédées = part des réassureurs dans les prestations payées et dans les charges de provisions ; à défaut, solde de réassurance + primes cédées − commissions reçues.": "Ceded expenses = reinsurers' share of benefits paid and of provision charges; failing that, reinsurance balance + ceded premiums − commissions received.",
   "Charges de personnel / effectif de l'exercice.": "Personnel expenses / staff of the year.",
   "Charges de personnel de l'exercice, notes des états financiers (note « Ventilation des charges de personnel » ou charges par nature).": "Personnel expenses of the year, notes to the financial statements (note on the breakdown of personnel expenses, or expenses by nature).",
   "Effectif publié par la société dans les notes de ses états financiers ; à défaut, rapport annuel du Comité général des assurances (annexe « Principaux indicateurs du secteur d'assurance par compagnie »).": "Headcount published by the company in the notes to its financial statements; failing that, annual report of the General Insurance Committee (appendix of the main insurance indicators by company).",

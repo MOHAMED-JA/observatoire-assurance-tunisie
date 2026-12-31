@@ -61,9 +61,29 @@ def branche(label: str) -> str | None:
 _REASS = r"reassur|retrocess|cession|cede"
 ELEMENTS: list[tuple[str, str, str]] = [
     ("sr", "Solde de réassurance", r"solde.{0,6}(de )?reassurance|solde.{0,4}de retrocession"),
-    ("ced", "Primes cédées", r"primes? cedee|part des reassureurs.{0,60}primes acquises"),
+    ("ced", "Primes cédées", r"primes? cedee|part (des )?reassureurs.{0,60}primes acquises"),
+    ("cedpe", "Part des réassureurs dans les primes émises", r"part (des )?reass?u+reurs.{0,60}primes emises"),
+    # « Part des réass et/ou des rétroc dans les primes acquise » (Lloyd Tunisien, sous « Primes cédées ») : la
+    # variation des primes cédées non acquises, que l'égalité du solde de réassurance confirme
+    ("cedpna", "Part des réassureurs dans la variation des primes non acquises",
+     r"part (des )?reass?u+reurs.{0,60}primes non acquises|part (des )?reass? et.{0,40}primes acquises?"),
     ("com", "Commissions reçues des réassureurs", r"commissions? recu"),
-    ("pe", "Primes émises", r"^\W*primes? emises"),
+    ("cint", "Intérêts servis aux réassureurs", r"^\W*interets? servi"),
+    # second motif : lignes imprimées sous un intitulé commun « Part réassureurs dans : » (STAR)
+    ("rpay", "Part des réassureurs dans les prestations payées",
+     r"part (des )?reass?(u+reurs| et).{0,60}(prestations?|sinistres?) (et frais )?paye|^les prestations paye"),
+    ("rprov", "Part des réassureurs dans les charges de provisions",
+     r"part (des )?reass?(u+reurs| et).{0,60}charges? (de |des |pour )?prov|^les charges de provi"),
+    ("rpb", "Part des réassureurs dans la participation aux bénéfices",
+     r"part (des )?reass?(u+reurs| et).{0,60}(participation|dans les pb)|^la participation aux"),
+    ("regal", "Part des réassureurs dans la provision pour égalisation",
+     r"part (des )?reass?u+reurs.{0,60}egalisation"),
+    ("rfrep", "Part des réassureurs dans les frais reportés", r"part (des )?reass?u+reurs.{0,60}frais reportes"),
+    ("rfacq", "Part des réassureurs dans les frais d'acquisition",
+     r"part (des )?reass?u+reurs.{0,60}frais d.?acquisition"),
+    ("ract", "Part des réassureurs dans les autres charges techniques",
+     r"part (des )?reass?u+reurs.{0,60}autres charges"),
+    ("pe", "Primes émises", r"^\W*primes? e ?m ?i ?s ?e ?s"),
     ("vpna", "Variation des primes non acquises", r"variation des primes non acquises"),
     ("pa", "Primes acquises", r"^\W*primes? acquises?\W*$|^\W*primes? acquises?\s"),
     ("ppay", "Prestations et frais payés", r"prestations et frais payes|sinistres payes"),
@@ -84,7 +104,7 @@ _ELEMENTS_RX = [(k, re.compile(rx)) for k, _, rx in ELEMENTS]
 LIBELLES = {k: lib for k, lib, _ in ELEMENTS}
 
 # Éléments publiés (après contrôle) : charges en montant positif
-PUBLIES = ("pe", "pa", "charges", "ss", "facq", "fadm", "cag", "sf", "ced", "com", "sr", "rt")
+PUBLIES = ("pe", "pa", "charges", "ss", "facq", "fadm", "cag", "sf", "ced", "com", "cint", "chc", "sr", "rt")
 LIBELLES_PUBLIES: dict[str, tuple[str, str]] = {
     "pe": ("Primes émises (chiffre d'affaires)", "الأقساط المصدرة (رقم المعاملات)"),
     "pa": ("Primes acquises", "الأقساط المكتسبة"),
@@ -96,6 +116,8 @@ LIBELLES_PUBLIES: dict[str, tuple[str, str]] = {
     "sf": ("Solde financier", "الرصيد المالي"),
     "ced": ("Primes cédées aux réassureurs", "الأقساط المسندة لمعيدي التأمين"),
     "com": ("Commissions reçues des réassureurs", "العمولات المقبوضة من معيدي التأمين"),
+    "chc": ("Charges de sinistres cédées", "عبء الحوادث المسند"),
+    "cint": ("Intérêts servis aux réassureurs", "الفوائد المدفوعة لمعيدي التأمين"),
     "sr": ("Solde de réassurance", "رصيد إعادة التأمين"),
     "rt": ("Résultat technique", "النتيجة الفنية"),
 }
@@ -569,11 +591,38 @@ def _check(col: dict[str, Decimal], ocr: bool = False) -> dict[str, Decimal] | N
         v = g(k)
         if v is not None and abs(v) <= abs(cag_pos) + 3:
             out[k] = abs(v)
+    if "ced" not in col and "cedpe" in col and "cedpna" in col:
+        out["ced"] = abs(col["cedpe"] + col["cedpna"])           # primes cédées acquises = émises + variation
     for k in ("ced", "com"):
         v = g(k)
         if v is not None:
             out[k] = abs(v)
+    # intérêts servis sur les dépôts des réassureurs (BIAT) : compris dans le solde de réassurance, signe conservé
+    if (v := g("cint")) is not None:
+        out["cint"] = v
+    _reassurance(col, out)
     return out
+
+
+# lignes du solde de réassurance qui ne sont ni des primes ni des sinistres
+_AUTRES_REASS = ("com", "cint", "rpb", "regal", "rfrep", "rfacq", "ract")
+
+
+def _reassurance(col: dict[str, Decimal], out: dict[str, Decimal]) -> None:
+    """Sinistres cédés lus directement (part des réassureurs dans les prestations payées et dans les charges de
+    provisions) et primes cédées acquises, si les lignes imprimées redonnent le solde de réassurance. ASTREE et COMAR
+    impriment à part la variation des primes cédées non acquises : elle s'ajoute alors aux primes cédées."""
+    if not {"sr", "rpay", "rprov"} <= col.keys():
+        return
+    zero = Decimal(0)
+    sinistres = col["rpay"] + col["rprov"]
+    reste = sinistres + sum((col.get(k, zero) for k in _AUTRES_REASS), zero)
+    var = col.get("cedpna", zero)
+    bases = [col["ced"] + var, col["ced"]] if "ced" in col else [col["cedpe"] + var] if "cedpe" in col else []
+    for ced in bases:
+        if _ok(col["sr"], ced + reste):
+            out["ced"], out["chc"] = abs(ced), sinistres
+            return
 
 
 def _check_col(col: dict[str, Decimal], ocr: bool = False) -> dict[str, Decimal] | None:
@@ -693,6 +742,11 @@ def _read_section(lines: list[str], page: int, exercice: int | None, ocr: bool =
     return ex
 
 
+def _richesse(ex: BranchExtraction) -> tuple[int, int]:
+    """Colonnes contrôlées, puis nombre d'éléments lus : départage deux lectures d'une même annexe."""
+    return len(ex.values), sum(len(v) for v in ex.values.values())
+
+
 def extract(text: str, exercice: int | None, rtnv: Decimal | None = None, ocr: bool = False) -> BranchExtraction:
     """Lit l'annexe 13. `rtnv` : résultat technique non-vie de l'état de résultat (en dinars), pour contrôle.
     `ocr` : texte reconnu par OCR (`ocr.table_pages`), lu avec les règles prudentes de `_check`."""
@@ -703,10 +757,11 @@ def extract(text: str, exercice: int | None, rtnv: Decimal | None = None, ocr: b
             ex = _read_section(lines, page, exercice, ocr)
             if ex is None:
                 continue
-            if best is None or len(ex.values) > len(best.values):
+            if best is None or _richesse(ex) > _richesse(best):
                 best = ex
-        # lecture complète : chaque colonne contrôlée
-        if best is not None and best.values and len(best.values) == len([c for c in best.columns if c]):
+        # lecture complète : chaque colonne contrôlée, primes cédées comprises
+        if best is not None and best.values and len(best.values) == len([c for c in best.columns if c]) \
+                and all("ced" in v for v in best.values.values()):
             break
     if best is None:
         return BranchExtraction(notes=["annexe 13 non trouvée ou non lisible"])

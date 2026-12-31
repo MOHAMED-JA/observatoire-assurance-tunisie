@@ -60,7 +60,7 @@ const fr = {
   method: "Méthode",
   methodItems: [
     "Ratios calculés à partir des postes publiés ; la référence est un ratio agrégé (sommes des postes des sociétés qui publient tous les postes), c'est-à-dire une moyenne pondérée, et non une moyenne simple.",
-    "Charges cédées (S/P net) = solde de réassurance + primes cédées − commissions reçues, d'après l'annexe 13.",
+    "Charges cédées (S/P net) = part des réassureurs dans les prestations payées et dans les charges de provisions, d'après l'annexe 13 ; à défaut, solde de réassurance + primes cédées − commissions reçues.",
     "Un poste manquant donne « non disponible » : aucune valeur n'est estimée, sauf la marge de solvabilité, toujours signalée comme estimation.",
   ],
   solvTitle: "Marge de solvabilité : formule réglementaire appliquée",
@@ -96,7 +96,7 @@ export const NOTES_AR: Record<string, string> = {
   "Valeurs nettes (après amortissements et provisions).": "القيم الصافية (بعد الاستهلاكات والمدخرات).",
   "Non-vie et vie, colonnes « opérations nettes » des états techniques.": "غير الحياة والحياة، أعمدة « العمليات الصافية » من القوائم الفنية.",
   "État technique vie, colonne « opérations nettes » : (CHV1 + CHV2) / PRV1, chaque montant contrôlé par brut ± cessions = net.": "القائمة الفنية للحياة، عمود « العمليات الصافية »: (CHV1 + CHV2) / PRV1، ويُراقب كل مبلغ بالقاعدة: الخام ± الإسناد = الصافي.",
-  "Charges cédées = solde de réassurance + primes cédées − commissions reçues.": "الأعباء المسندة = رصيد إعادة التأمين + الأقساط المسندة − العمولات المقبوضة.",
+  "Charges cédées = part des réassureurs dans les prestations payées et dans les charges de provisions ; à défaut, solde de réassurance + primes cédées − commissions reçues.": "الأعباء المسندة = حصة معيدي التأمين في الخدمات المدفوعة وفي أعباء المدخرات؛ وإن تعذّر ذلك، رصيد إعادة التأمين + الأقساط المسندة − العمولات المقبوضة.",
   "Primes cédées / primes émises (annexe 13).":
     "الأقساط المسندة / الأقساط المصدرة (الملحق 13).",
   "Solde financier du compte de résultat (après charges des placements et part revenant aux assurés) / placements nets moyens. Un calcul sur les seuls produits bruts des placements donne un taux plus élevé.":
@@ -170,7 +170,7 @@ const ar: BenchDict = {
   method: "المنهجية",
   methodItems: [
     "تُحتسب النسب من البنود المنشورة؛ المرجع نسبة مجمّعة (مجموع بنود الشركات التي تنشر كل البنود) أي متوسط مرجّح.",
-    "الأعباء المسندة (النسبة الصافية) = رصيد إعادة التأمين + الأقساط المسندة − العمولات المقبوضة، حسب الملحق 13.",
+    "الأعباء المسندة (النسبة الصافية) = حصة معيدي التأمين في الخدمات المدفوعة وفي أعباء المدخرات، حسب الملحق 13؛ وإن تعذّر ذلك، رصيد إعادة التأمين + الأقساط المسندة − العمولات المقبوضة.",
     "بند غير متوفر يعطي « غير متوفر »: لا تُقدَّر أي قيمة، باستثناء هامش الملاءة المذكور دائما كتقدير.",
   ],
   solvTitle: "هامش الملاءة: الصيغة الترتيبية المطبقة",

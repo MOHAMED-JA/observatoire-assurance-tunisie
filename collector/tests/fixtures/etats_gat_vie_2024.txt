@@ -1,0 +1,196 @@
+                                        Bilan de GAT VIE au 31 Décembre 2024 (Exprimé en dinars tunisiens)
+
+                                                                                                      31/12/2024
+
+                                                Actifs                     Notes      Brut         Amortissements    Net             NET AU 31/12/2023
+
+                                                                                                   et provisions
+
+Actifs incorporels                                                         Note 4     1 670 782         1 438 653          232 129                193 549
+
+Investissements de recherche et développement                                          1 670 782         1 438 653         232 129                 193 549
+
+Actifs corporels d'exploitation                                                        894 059           492 469           401 590                322 286
+
+                                                                                        862 634           461 585          401 049                 321 648
+Installations techniques et machines
+                                                                                         31 425            30 884              541                       638
+Autres installations, outillages et mobiliers
+Placements                                                                 Note 5   311 450 021          560 006     310 890 015               255 447 026
+
+                                                                                      6 714 665               ‐        6 714 665                 6 714 665
+Terrains, constructions et actions de sociétés immobilières non cotées
+                                                                                       6 714 665              ‐         6 714 665                 6 714 665
+AC313      Parts et actions de sociétés immobilères non cotées
+                                                                                    304 735 356          560 006     304 175 350               248 732 361
+Autres placements financiers
+
+                                                                                      37 526 642          525 321      37 001 321                27 824 161
+AC331      Actions,autres titres à revenu variable et parts dans les FCP
+                                                                                     119 730 685           29 685     119 701 000               115 527 000
+AC332      Obligations et autres titres à revenu fixe
+                                                                                       2 976 661            5 000       2 971 661                 2 031 892
+AC334      Autres Prêts
+                                                                                     144 501 368              ‐       144 501 368               103 349 308
+AC335      Dépôts auprès des établissements bancaires et financiers
+                                                                                      7 859 669               ‐        7 859 669                 6 732 236
+Actifs représentant les contrats en Unité de Compte                        Note 6
+Part des réassureurs dans les provisions techniques                        Note 7     2 302 944               ‐        2 302 944                 1 740 881
+
+                                                                                       1 378 886              ‐         1 378 886                 1 444 131
+AC520      Provisions d'assurances vie
+                                                                                        924 058               ‐            924 058                 296 750
+AC530      Provisions pour sinistres Vie
+Créances                                                                   Note 8    18 712 677          661 457      18 051 220                15 250 805
+                                                                                      2 586 998          273 652       2 313 346                 2 746 280
+Créances nées d'opérations d'Assurance directe
+                                                                                        509 475               ‐            509 475                2 014 291
+AC611      Primes acquises et non émises
+
+                                                                                       2 077 523          273 652       1 803 871                  731 989
+AC612      Autres créances nées d'opération d'assurance directe
+
+                                                                                      2 586 246          387 805       2 198 441                 1 228 681
+Créances nées d'opérations de réassurance
+                                                                                     13 539 433               ‐       13 539 433                11 275 843
+Autres Créances
+                                                                                      13 506 116              ‐        13 506 116                10 677 330
+  AC632 Etat, organismes de sécurité sociale, collectivités publiques
+                                                                                         33 317               ‐             33 317                 598 513
+  AC633 Débiteurs divers
+Autres éléments d'Actif                                                    Note 9    16 380 939          114 719      16 266 220                13 475 676
+
+                                                                                       8 782 332          114 719       8 667 613                7 190 700
+Avoirs en banques, CCP, chèques et caisse
+                                                                                      7 598 607               ‐        7 598 607                 6 284 976
+Comptes de régularisation Actif
+                                                                                       6 378 085              ‐         6 378 085                 5 019 584
+  AC731 Intérêts et loyers acquis non échus
+
+                                                                                       1 220 522              ‐         1 220 522                 1 265 391
+  AC733 Autres comptes de régularisation Actifs
+
+Total de l'Actif :                                                                  359 271 091         3 267 304    356 003 787               293 162 458
+                     Bilan de GAT VIE au 31 Décembre 2024 (Exprimé en dinars tunisiens)
+
+
+                         Capitaux propres et passif du Bilan                                  Notes   31/12/2024     31/12/2023
+
+
+
+        CP1 Capital social ou fonds équivalent                                                           7 000 000       7 000 000
+
+        CP2 Réserves et primes liées au capital                                                          5 333 200       3 794 520
+
+        CP4 Autres capitaux propres                                                                       443 314         443 314
+
+        CP5 Résultat reporté                                                                             7 834 109       6 750 559
+                                                  Total capitaux propres avant résultat :              20 610 623      17 988 393
+
+        CP6 Résultat de l'exercice                                                                       5 125 580       4 383 549
+
+                                         Total capitaux propres avant affectation : Note 10            25 736 203      22 371 942
+PA2 Provisions pour autres risques et charges                                                           1 467 079       1 243 913
+
+      PA23 Autres provisions                                                                             1 467 079       1 243 913
+PA3 Provisions techniques brutes                                                            Note 11   310 933 412     251 696 562
+
+     PA320 Provisions d'assurances Vie                                                                 293 987 633     240 225 968
+
+     PA330 Provisions pour sinistres Vie                                                                 7 925 667       4 559 958
+
+     PA340 Provisions pour participation aux bénéfices Vie                                               4 237 842       1 925 277
+
+    PA360 Autres provisions techniques Vie                                                               4 782 270       4 985 359
+PA4 Provisions des Contrats en Unité de Compte                                              Note 12     7 858 748       6 732 183
+PA5 Dettes pour dépôts reçus des réassureurs                                                Note 13     2 302 944       1 740 881
+PA6 Autres dettes                                                                           Note 14     2 836 979       4 059 223
+       PA61 Dettes nées d'opérations d'assurance directe                                                   63 277             ‐
+              PA611 Autres dettes nées d'opérations d'assurance directe                                    63 277              ‐
+              PA612 Dettes indemnisées subrogées à l'Entreprise d'assurance                                    ‐               ‐
+       PA62 Dettes nées d'opérations de réassurance                                                           ‐               ‐
+       PA63 Autres dettes                                                                               2 773 702       4 059 223
+             PA633    Etat, organismes de sécurité sociale, collectivités publiques                       806 144         775 229
+
+             PA634    Créditeurs divers                                                                  1 966 150       3 282 121
+
+            PA635     Concours bancaires                                                                    1 408           1 873
+PA7 Autres passifs                                                                          Note 15     4 868 422       5 317 754
+
+       PA71 Comptes de régularisation passif                                                             4 868 422       5 317 754
+                                               Total des capitaux propres et du Passif :
+                                                                                                      356 003 787     293 162 458
+                                                            Etat de résultat technique vie de GAT VIE
+                                       Exercice clos le 31 décembre 2024 (Exprimé en dinars tunisiens)
+
+
+
+                                                                                             Opérations Brutes      Cessions au       Opérations Nettes       Opérations Nettes
+                               Etat de résultat technique de l'Assurance VIE        Notes
+                                                                                               31/12/2024           31/12/2024          31/12/2024              31/12/2023
+
+Primes                                                                             Note 16            72 354 649         ‐690 585              71 664 064        57 984 324
+         Primes émises et acceptées                                                                    72 354 649         ‐690 585               71 664 064      57 984 324
+Produits de placements                                                             Note 17            27 478 073                  0            27 478 073        21 172 047
+
+PRV21 Revenus des placements                                                                                                                                     21 128 611
+                                                                                                       26 671 909                 0              26 671 909
+
+PRV23 Reprise de correction de valeurs sur placements                                                                                                              36 708
+                                                                                                         386 708                  0                386 708
+
+PRV24 Profits provenant de la réalisation des placements                                                                                                            6 728
+                                                                                                         419 456                  0                419 456
+Plus values non réalisées sur placements                                           Note 18              133 000                   0               133 000             0
+
+Charge de sinistres                                                                Note 19           ‐29 988 258        1 182 513              ‐28 805 745       ‐17 670 508
+
+         Montants payés                                                                               ‐26 622 549          555 205              ‐26 067 344      ‐19 074 952
+         Variation de la provision pour sinistres                                                      ‐3 365 709          627 308               ‐2 738 401       1 404 444
+Variation des autres provisions techniques                                         Note 20           ‐56 997 707          ‐12 851              ‐57 010 558       ‐49 503 077
+         Provisions d'assurance vie                                                                   ‐53 761 665          ‐39 048              ‐53 800 713      ‐47 296 132
+         Autres provisions techniques                                                                  ‐2 109 477           26 197               ‐2 083 280       ‐175 839
+         Provisions sur Contrats en Unité de compte                                                    ‐1 126 565                 0              ‐1 126 565       ‐2 031 106
+
+Participation aux bénéfices et ristournes                                          Note 21               ‐64 803                  0                ‐64 803        231 715
+
+Frais d'exploitation                                                               Note 22            ‐3 463 364           52 687               ‐3 410 677       ‐3 562 241
+
+         Frais d'acquisition                                                                           ‐2 424 355           31 612               ‐2 392 743       ‐2 408 779
+
+         Frais d'Administration                                                                        ‐1 039 009           21 075               ‐1 017 934       ‐1 153 461
+Autres charges techniques                                                          Note 23            ‐2 493 622                  0             ‐2 493 622       ‐2 338 092
+Charges des placements                                                             Note 24              ‐780 650          ‐23 815                 ‐804 465        ‐518 808
+CHV91 Charges de gestion des placements, y compris les charges d'intérêts                                ‐415 604          ‐23 815                 ‐439 419       ‐427 393
+CHV92 Correction de valeur sur placements                                                                ‐363 764                 0                ‐363 764        ‐43 323
+CHV93 Pertes provenant de la réalisation des placements                                                    ‐1 282                 0                  ‐1 282        ‐48 092
+         Produits de Placements alloués, transférés à l'état de résultat           Note 25               ‐735 532                 0                ‐735 532       ‐582 817
+
+
+                                  Résultat technique de l'assurance Vie                                5 441 786          507 949                5 949 735        5 212 543
+                                            Etat de résultat de GAT VIE
+                    Exercice clos le 31 décembre 2024 (Exprimé en dinars tunisiens)
+
+
+
+                                                                                     Au                 Au
+                              Etat de Résultat
+                                                                                  31/12/2024         31/12/2023
+Résultat Technique de l'Assurance Vie                                               5 949 735          5 212 543
+
+Produits des placements alloués, transférés de l'état de résultat             ‐      735 532            582 817
+technique de l'Assurance Vie
+
+
+           Autres produits non techniques                                             229 286                ‐
+
+           Autres charges non techniques                                                  ‐      ‐        11 071
+Résultats provenant des activités ordinaires :                      Note 26         6 914 553          5 784 289
+
+           Impôts sur le Résultat                                             ‐      1 490 811   ‐      1 133 546
+
+Résultats provenant des activités ordinaires après impôts :                         5 423 742          4 650 743
+
+           Pertes Extraordinaires                                             ‐       298 162    ‐       267 193
+
+Résultat net après modifications comptables :                                       5 125 580          4 383 549

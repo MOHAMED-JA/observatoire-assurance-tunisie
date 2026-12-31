@@ -30,6 +30,8 @@ from decimal import Decimal
 # Le code peut être imprimé avec des espaces (« AC 1 », « PRV 2 1 ») : on les retire.
 _CODE = re.compile(r"^\s{0,24}(AC|CP|PA|PRNV|CHNV|RTNV|PRNT|CHNT|RTNT|PRV|CHV|RTV|PRG|CHG|RTG|PRF|CHF|RTF)"
                    r"((?: ?\d){0,4})(?=[\s\-–.:]|$)")
+# lecture souple : code collé à son libellé (« AC2Actifs corporels », « PA32Provisions »)
+_CODE_COLLE = re.compile(_CODE.pattern.replace("|$)", "|$|(?<=\\d)[A-Za-z][a-z])"))
 _NUM = re.compile(r"(?<![\w.,/])(\(?-?\d{1,3}(?:([ .\u00a0\u202f])\d{3}(?:\2\d{3})*)?(?:,\d{1,3})?\)?)(?![\w,/]|\.\d)")
 _TOL = Decimal("0.005")       # écart relatif admis entre deux totaux qui doivent être égaux (arrondis)
 
@@ -83,17 +85,56 @@ def _tokens(text: str, start: int) -> list[Token]:
     return out
 
 
-def split_lines(text: str) -> list[Line]:
+_CHIFFRES_SEULS = re.compile(r"\s*[-(<\u2010-\u2013]?\d{1,3}[ \u00a0]\d{3}[\d\s()<>.,\u2010-\u2013-]*")
+
+
+def _montants_au_dessus(rows: list[str]) -> list[str]:
+    """Montants imprimés sur la ligne au-dessus de leur libellé, réunis sur la ligne du libellé : paire isolée par des
+    lignes blanches (Lloyd Vie 2025 : « 35 006   3 » puis « PRNT2 Autres produits non techniques »), ou suite d'au
+    moins deux paires montants puis libellé (GAT Vie 2024). Une ligne de chiffres seule est sinon un sous-total."""
+    out = list(rows)
+
+    def chiffres(i: int) -> bool:
+        return bool(_CHIFFRES_SEULS.fullmatch(rows[i])) or (
+            isolee(i) and bool(re.fullmatch(r"\s*[-()]?\d[\d\s()-]*", rows[i])))
+
+    def isolee(i: int) -> bool:
+        return 0 < i < len(rows) - 2 and not rows[i - 1].strip() and not rows[i + 2].strip()
+
+    def libelle(i: int) -> bool:
+        sans_note = re.sub(r"\bnotes?\s*[\d.]+|\s\d+\s*$", "", rows[i], flags=re.I)
+        return bool(re.search(r"[A-Za-z]{3}", rows[i])) and not _tokens(sans_note, 12)
+
+    pleines = [i for i, x in enumerate(rows) if x.strip()]
+    k = 0
+    while k < len(pleines) - 1:
+        n = k
+        while n + 1 < len(pleines) and chiffres(pleines[n]) and libelle(pleines[n + 1]):
+            n += 2
+        paires = [(pleines[m], pleines[m + 1]) for m in range(k, n, 2)]
+        if len(paires) >= 2 or (len(paires) == 1 and paires[0][1] == paires[0][0] + 1 and isolee(paires[0][0])):
+            for haut, bas in paires:
+                debut = len(rows[haut]) - len(rows[haut].lstrip())
+                if debut >= 12:
+                    out[haut], out[bas] = "", rows[bas].rstrip()[:debut - 2].ljust(debut) + rows[haut].strip()
+        k = max(n, k + 1)
+    return out
+
+
+def split_lines(text: str, souple: bool = False) -> list[Line]:
+    """`souple` : lignes sans code, codes collés au libellé et montants imprimés au-dessus du libellé reconnus aussi
+    (voir `lire`, qui ne retient une lecture souple que si les comptes se recoupent)."""
+    rx_code = _CODE_COLLE if souple else _CODE
     lines: list[Line] = []
     for pno, page in enumerate(text.split("\f"), start=1):
-        for raw in page.splitlines():
+        for raw in _montants_au_dessus(page.splitlines()) if souple else page.splitlines():
             # signe moins typographique (trait d'union conditionnel U+00AD ou U+2010, tirets, moins U+2212)
             raw = re.sub(r"[\u00ad\u2010\u2011\u2012\u2013\u2212](?=\d)", "-", raw)
             # négatif entre chevrons « <164 990 319> » (ASTREE, UIB, GAT Vie) : lu comme « (164 990 319) »
             raw = re.sub(r"<\s?(\d[\d .\u00a0\u202f]*(?:,\d+)?)\s?>", lambda m: f"({m.group(1).strip()})", raw)
             if re.fullmatch(r"\s*[.]?[+/][-+/. ]*", raw):
                 continue                    # marque de signe seule (« .+ », « /- ») d'un libellé sur trois lignes
-            m = _CODE.match(raw)
+            m = rx_code.match(raw)
             if m is None:
                 # espacement de police : « C HV11 », « P RV1 » → CHV11, PRV1
                 joined = re.sub(r"^(\s*)([A-Z]) ([A-Z]{1,3})(?=\s?\d|\s)", r"\1\2\3", raw, count=1)
@@ -110,7 +151,89 @@ def split_lines(text: str) -> list[Line]:
             # les montants suivent le libellé : on ne lit qu'après le code (évite « PA3 », numéros de note…)
             start = m.end() if m else 0
             lines.append(Line(pno, code, raw, _tokens(raw, start)))
+    if souple:
+        _codes_implicites(lines)
     return lines
+
+
+# Postes imprimés sans leur code NCT 26 (« Placements » pour AC3, « Résultat Technique Vie » pour RTV) : reconnus à
+# leur intitulé, dans les seules pages qui portent le titre de l'état, et si le code n'est pas déjà sur la page.
+_INTITULES: dict[str, list[tuple[str, str]]] = {
+    "actif": [
+        (r"actifs? incorporels?", "AC1"), (r"actifs? corporels? d.?exploitation", "AC2"), (r"placements?", "AC3"),
+        (r"part des reassureurs dans les provisions techniques", "AC5"), (r"creances", "AC6"),
+        (r"actifs representant les contrats en unites? de compte", "AC4"),
+        (r"creances nees d.?operations d.?assurance directe", "AC61"),
+        (r"creances nees d.?operations de reassurance", "AC62"), (r"autres creances", "AC63"),
+        (r"autres elements? d.?actifs?", "AC7"), (r"avoirs? en banques?, ccp, cheques et caisse", "AC71"),
+    ],
+    "vie": [
+        (r"primes", "PRV1"), (r"primes emises et acceptees", "PRV11"), (r"produits? de placements?", "PRV2"),
+        (r"plus values non realisees sur placements?", "PRV3"), (r"autres produits techniques", "PRV4"),
+        (r"charges? de sinistres?", "CHV1"), (r"montants payes", "CHV11"),
+        (r"variation des autres provisions techniques", "CHV2"),
+        (r"participations? aux benefices et ristournes", "CHV3"), (r"frais d.?exploitation", "CHV4"),
+        (r"autres charges techniques", "CHV5"), (r"charges? des? placements?", "CHV9"),
+        (r"moins values non realisees sur placements?", "CHV10"),
+        (r"produits de placements? alloues, transferes a l.?etat de resultat", "CHNT2"),
+        (r"resultat technique( de l.?assurance)?( de la)? vie", "RTV"),
+    ],
+    "non_vie": [
+        (r"primes acquises", "PRNV1"), (r"primes emises et acceptees", "PRNV11"),
+        (r"produits? de placements? alloues, transferes de l.?etat de resultat", "PRNT3"),
+        (r"autres produits techniques", "PRNV2"), (r"charges? de sinistres?", "CHNV1"),
+        (r"montants payes", "CHNV11"), (r"variation des autres provisions techniques", "CHNV2"),
+        (r"participations? aux benefices et ristournes", "CHNV3"), (r"frais d.?exploitation", "CHNV4"),
+        (r"autres charges techniques", "CHNV5"),
+        (r"variation de la provision pour egalisation( (et|&) equilibrage)?", "CHNV6"),
+        (r"resultat technique( de l.?assurance)? non.?vie", "RTNV"),
+    ],
+    "resultat": [
+        (r"resultat technique( de l.?assurance)? non.?vie", "RTNV"),
+        (r"resultat technique( de l.?assurance)?( de la)? vie", "RTV"),
+        (r"produits? des placements assurance non vie", "PRNT1"),
+        (r"charges? des placements de l.?assurance non vie", "CHNT1"),
+        (r"autres produits non techniques", "PRNT2"), (r"autres charges non techniques", "CHNT3"),
+        (r"impots? sur les? (resultats?|benefices?|societes?)", "CHNT4"),
+        (r"gains extraordinaires", "PRNT4"), (r"pertes extraordinaires", "CHNT5"),
+    ],
+}
+
+
+def _etat_de_la_page(lignes: list[Line]) -> str | None:
+    """État que la page annonce dans son titre (dix premières lignes) ; None pour une page de notes."""
+    for ln in lignes[:10]:
+        t = re.sub(r"\s+", " ", _plain(ln.text)).strip()
+        colle = t.replace(" ", "")
+        if "etatderesultattechnique" in colle:
+            return "non_vie" if re.search(r"non.?vie", colle) else ("vie" if "vie" in colle else None)
+        if re.search(r"etatderesultat(?!s)", colle):
+            return "resultat"
+        if re.fullmatch(r"(annexe\W*n?\W*\d+\s*:?\s*)?actifs?( du bilan)?(\s.*)?", t) or re.search(r"^bilan\b", t):
+            return "actif"
+    return None
+
+
+def _codes_implicites(lines: list[Line]) -> None:
+    par_page: dict[int, list[Line]] = {}
+    for ln in lines:
+        par_page.setdefault(ln.page, []).append(ln)
+    for page, lignes in par_page.items():
+        etat = _etat_de_la_page(lignes) if page <= 16 else None
+        if etat is None:
+            continue
+        presents = {ln.code for ln in lignes if ln.code}
+        for ln in lignes:
+            if (ln.code and not ln.code.isalpha()) or not ln.tokens:
+                continue
+            brut = re.sub(r"^\s*(AC|PA|CP)\s+(?=[A-Z])", "", ln.text)
+            label = re.split(r"\s{2,}|\s\(?-?\d", re.sub(r"\s+note\b.*", "", brut.strip(), flags=re.I), maxsplit=1)[0]
+            # comparés sans leurs espaces : certaines polices espacent les lettres (« te chnique »)
+            t = re.sub(r"^soustotal:", "", re.sub(r"\s+", "", _plain(label))).strip(":.")
+            code = next((c for rx, c in _INTITULES[etat] if re.fullmatch(rx.replace(" ", ""), t)), None)
+            if code and code not in presents:
+                ln.code = code
+                presents.add(code)
 
 
 def _split_code_owner(lines: list[Line], pno: int) -> Line | None:
@@ -141,6 +264,8 @@ def respaced(text: str) -> str:
     out = []
     for ln in text.split("\n"):
         ln = re.sub(r"(?<![\w.,])\d+(?: \d+)+(?![\w,])", lambda m: _group3(m.group(0).replace(" ", "")), ln)
+        # montant sans aucun espace (« -261281 », « 1994380 ») : au moins cinq chiffres, ou quatre après un signe
+        ln = re.sub(r"(?<![\w.,/])\d{5,}(?![\w,/])|(?<=\s-)\d{4}(?!\d|[,/])", lambda m: _group3(m.group(0)), ln)
         out.append(re.sub(r"(?<=\s)- (?=\d)", " -", ln))
     return "\n".join(out)
 
@@ -184,6 +309,7 @@ class Block:
     columns: list[int]
     first: dict[str, int] = field(default_factory=dict)   # code → index de sa première ligne
     signes_relus: bool = False                            # signes moins détachés rattachés (voir signes_detaches)
+    souple: bool = False                                  # lecture souple (voir `lire`)
 
     def __post_init__(self) -> None:
         for i, ln in enumerate(self.lines):
@@ -192,6 +318,11 @@ class Block:
             ln.tokens = [part for t in ln.tokens for part in self._split(t)]
             for t in ln.tokens:
                 t.col = self._col(t.end)
+            if self.souple and len(self.columns) >= 4 and len(ln.tokens) == len(self.columns) \
+                    and any(t.col is None for t in ln.tokens):
+                # une ligne complète un peu décalée (total en gras) : un montant par colonne, dans l'ordre
+                for k, t in enumerate(ln.tokens):
+                    t.col = k
 
     def signes_detaches(self) -> Block:
         """Présentation comptable d'Excel : le signe moins est collé au bord gauche de la case, loin du montant
@@ -214,7 +345,7 @@ class Block:
                                   start=t.start))
                 prev_col, prev_end = (t.col if t.col is not None else 99), t.end
             lines.append(Line(ln.page, ln.code, ln.text, toks))
-        out = Block(self.name, lines, self.columns, signes_relus=True)
+        out = Block(self.name, lines, self.columns, signes_relus=True, souple=self.souple)
         return out if out._raccorde(signee=True) else self
 
     def _raccorde(self, signee: bool) -> bool:
@@ -228,9 +359,30 @@ class Block:
         sommes = [produits + charges] if signee else [produits + charges, produits - charges]
         return any(abs(x - rt) <= max(Decimal(5), abs(rt) * Decimal("0.0005")) for x in sommes)
 
+    def raccorde(self) -> bool:
+        """Compte technique entièrement recoupé en colonne brute : produits moins charges = résultat imprimé."""
+        if len(self.columns) < 4:
+            return False
+        rt = self.value("RTNV" if self.name == "non_vie" else "RTV", 0)
+        produits = _total([self.value(c, 0) for c in self._premier_rang("PR")])
+        charges = _total([self.value(c, 0) for c in self._premier_rang("CH")])
+        if rt is None or not produits or not charges:
+            return False
+        return any(_exact(x, rt) for x in ((produits + charges,) if self.charges_negatives else (produits - charges,)))
+
+    def raccorde_resultat(self, col: int, avant: Decimal) -> bool:
+        """État de résultat recoupé : résultats techniques, produits moins charges = résultat avant impôt imprimé."""
+        rt = _total([self.value(c, col) for c in ("RTNV", "RTV") if c in self.first])
+        produits = _total([self.value(c, col) for c in self._premier_rang("PRNT") if c not in ("PRNT4", "PRNT5")])
+        charges = _total([self.value(c, col) for c in self._premier_rang("CHNT")
+                          if c not in ("CHNT4", "CHNT5", "CHNT6")])
+        if rt is None or produits is None or charges is None:
+            return False
+        return _exact(rt + produits + (charges if self.charges_negatives else -charges), avant)
+
     def _premier_rang(self, prefixe: str) -> list[str]:
         """Postes de premier rang de l'état (PRNV1, CHNV4, CHV10…), même si seul un sous-poste est imprimé."""
-        codes = (c for c in self.first if c.startswith(prefixe))
+        codes = (c for c in self.first if c.startswith(prefixe) and c != "PRNT")
         return sorted({c if c == "CHV10" else re.sub(r"(\d)\d*$", r"\1", c) for c in codes if c[-1].isdigit()})
 
     def _split(self, t: Token) -> list[Token]:
@@ -349,6 +501,9 @@ class Block:
         rx = re.compile(pattern)
         for i, ln in enumerate(self.lines):
             label = _plain(re.split(r"\s\(?-?\d", ln.text, maxsplit=1)[0]).strip(" :")
+            # renvoi à une note entre le libellé et les montants (« Note 26 », « III.3.5 »), tiret d'une case
+            if self.souple:
+                label = re.sub(r"[\s:]+(notes?|[ivx]+(\.\d+)+|-)$", "", label.rstrip(" -"))
             if ln.code or not rx.search(label):
                 continue
             for j in (i, i - 1, i + 1):
@@ -440,7 +595,7 @@ class Block:
         return self.lines[i].page if i is not None else None
 
 
-def blocks(lines: list[Line]) -> dict[str, Block]:
+def blocks(lines: list[Line], souple: bool = False) -> dict[str, Block]:
     """Regroupe les pages des états : chaque page est rangée dans la famille de codes majoritaire ; seul le
     premier groupe de pages consécutives d'une famille est retenu (les notes, plus loin, répètent des codes)."""
     by_page: dict[int, list[Line]] = {}
@@ -466,7 +621,8 @@ def blocks(lines: list[Line]) -> dict[str, Block]:
         if pages[0] > anchor + 6:
             continue
         lns = [ln for p in pages for ln in by_page[p]]
-        bloc = Block(fam, lns, _cluster([t.end for ln in lns for t in ln.tokens if abs(t.value) >= 1000]))
+        bloc = Block(fam, lns, _cluster([t.end for ln in lns for t in ln.tokens if abs(t.value) >= 1000]),
+                     souple=souple)
         out[fam] = bloc.signes_detaches() if fam in ("non_vie", "vie") else bloc
     return out
 
@@ -496,10 +652,17 @@ def _brut(b: Block, code: str, c: int) -> Decimal | None:
     if c < 2 or code not in b.first:
         return None
     net, brut, amort = b.value(code, c), b.value(code, c - 2), b.value(code, c - 1)
-    if net is None or brut is None or brut <= 0 or brut < net:
-        return None
     # amortissements imprimés en négatif « (8 384 533) » chez certaines sociétés
-    return brut if _ok(brut - abs(amort or Decimal(0)), net) else None
+    if net is not None and brut is not None and brut > 0 and brut >= net and _ok(brut - abs(amort or Decimal(0)), net):
+        return brut
+    if net is None or net <= 0:
+        return None
+    # une colonne parasite (montants mal alignés, BIAT 2023) sépare le brut du net : les deux colonnes qui redonnent
+    # exactement le net, si elles sont les seules
+    trouves = {x for i in range(c) for j in range(i + 1, c)
+               if (x := b.value(code, i)) is not None and (y := b.value(code, j)) and x > net
+               and abs(x - abs(y) - net) <= 2}
+    return trouves.pop() if len(trouves) == 1 else None
 
 
 def _col_first(b: Block) -> int | None:
@@ -634,6 +797,7 @@ class Extraction:
     pages: dict[str, int]                 # poste → page du document
     problems: list[str]                   # écarts de contrôle : document en quarantaine s'il y en a
     notes: list[str]                      # informations (état absent, page image…)
+    recoupes: frozenset[str] = frozenset()   # états dont les postes redonnent le total imprimé (voir `lire`)
 
 
 # RTNV ou RTV manque si la catégorie (non-vie ou vie) n'est pas exercée
@@ -693,6 +857,11 @@ def _sum_codes(b: Block, col: int, codes: list[str]) -> Decimal | None:
     return _total([b.value(k, col) for k in present])
 
 
+def _exact(a: Decimal, b: Decimal) -> bool:
+    """Égalité à l'arrondi près (dix unités imprimées, ou 0,002 %) : preuve qu'aucun poste ne manque."""
+    return abs(a - b) <= max(Decimal(10), abs(b) * Decimal("0.00002"))
+
+
 def _ok(a: Decimal, b: Decimal) -> bool:
     return abs(a - b) <= max(Decimal(2), abs(b) * _TOL)
 
@@ -748,7 +917,7 @@ def _takaful(tg: Block | None, tf: Block | None, put: Callable[[str, Decimal | N
                  "surplus ou déficit des fonds non repris comme résultat technique")
 
 
-def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
+def extract(text: str, fin: str = "31/12", strict: bool = False, souple: bool = False) -> Extraction:
     """Lit les états financiers arrêtés au `fin` (31/12 : exercice ; 30/06 : premier semestre). Les états
     semestriels suivent le même modèle, la première colonne de chiffres étant celle du semestre.
 
@@ -756,8 +925,9 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
     et du passif doivent être imprimés, égaux entre eux et à la somme de leurs rubriques ; le résultat net du
     bilan doit égaler celui de l'état de résultat ; le résultat technique celui des états techniques. Sinon le
     document est mis en quarantaine plutôt que publié avec un chiffre peut-être mal reconnu."""
-    lines = split_lines(text)
-    bl = blocks(lines)
+    lines = split_lines(text, souple)
+    bl = blocks(lines, souple)
+    recoupes: set[str] = set()                # états dont la somme des postes redonne le total imprimé
     unit = detect_unit(text)
     year = detect_year(text, fin)
     vals: dict[str, Decimal] = {}
@@ -842,6 +1012,11 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
                 problems.append(f"OCR : somme des rubriques de l'actif {sum_actif} ≠ total {ta_actif}")
             if sum_passif is None or not _ok(sum_passif, ta_passif):
                 problems.append(f"OCR : somme des rubriques du passif {sum_passif} ≠ total {ta_passif}")
+    if ta_passif is not None and sum_passif is not None and _exact(sum_passif, ta_passif):
+        recoupes.add("passif")
+    if ta_actif is not None and sum_actif is not None and _exact(sum_actif, ta_actif) \
+            and ta_passif is not None and _exact(ta_passif, ta_actif):
+        recoupes.add("actif")
     if ta_actif is not None and ta_passif is not None and not _ok(ta_actif, ta_passif):
         problems.append(f"total de l'actif {ta_actif} ≠ total des capitaux propres et du passif {ta_passif}")
     ta = ta_actif if ta_actif is not None else ta_passif
@@ -925,6 +1100,8 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
                     put(k_cs, -cs_n if blk.charges_negatives else cs_n, blk.pages[0])
         else:
             notes.append("colonnes des états techniques non identifiées")
+        if all(b is None or b.raccorde() for b in (nv, vie)):
+            recoupes.add("technique")
         rt = None
         need = [k for k, b in (("RTNV", nv), ("RTV", vie)) if b is not None]
         if res is not None and (c := _col_first(res)) is not None and need and all(res.has(k) for k in need):
@@ -939,6 +1116,8 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
                     put("RTNV", rt_nv, nv.pages[0])
                 if vie is not None:
                     put("RTV", rt_v, vie.pages[0])
+                if rt is not None:
+                    recoupes.add("rt")         # égal au résultat technique repris dans l'état de résultat
             rt = rt if rt is not None else rt_nv + rt_v
         elif strict:
             problems.append("OCR : résultat technique non contrôlable")
@@ -959,16 +1138,22 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
     if res is not None and res.has("CHNT4") and (c := _col_first(res)) is not None:
         imp = res.value("CHNT4", c)
         avant = res.labelled(r"activites ordinaires( avant imp\w*)?$", c)
-        apres = res.labelled(r"activites ordinaires apres imp", c)
+        apres = res.labelled(r"(activites ordinaires|activites ord\.?) apres imp", c)
         if imp is not None and avant is not None and apres is not None:
             for cand in (abs(imp), -abs(imp)):
                 if _ok(avant - cand, apres):
                     put("IS", cand, res.page_of("CHNT4"))
                     put("RAI", avant, res.page_of("CHNT4"))
+                    recoupes.add("impot")
                     break
             else:
                 notes.append(f"impôt sur le résultat ({imp}) : ne raccorde pas les résultats avant et après impôt, "
                              "non retenu")
+
+    if res is not None and (c := _col_first(res)) is not None:
+        avant = res.labelled(r"activites ordinaires( avant imp\w*)?$", c)
+        if avant is not None and res.raccorde_resultat(c, avant):
+            recoupes.add("resultat")
 
     # une couche texte aux montants tronqués (« 453,798) » pour « (77 617 453,798) ») donne une charge de
     # sinistres sans rapport avec les primes
@@ -1010,7 +1195,40 @@ def extract(text: str, fin: str = "31/12", strict: bool = False) -> Extraction:
         # du PDF a forcément fusionné deux montants.
         if abs(v) > MAX_PLAUSIBLE:
             problems.append(f"{POSTES[k][0]} ({v}) invraisemblable : lecture du PDF à vérifier")
-    return Extraction(year, unit, vals, pages, problems, notes)
+    return Extraction(year, unit, vals, pages, problems, notes, frozenset(recoupes))
+
+
+# état d'où vient chaque poste ; un poste de la lecture souple n'est retenu que si tous ses états se recoupent
+_ETATS_DU_POSTE: dict[str, tuple[str, ...]] = {
+    **dict.fromkeys(("TA", "AI", "PLAC", "DISP", "CRE", "PMC", "ACE", "AIB", "ACEB"), ("actif",)),
+    **dict.fromkeys(("CP", "RN", "PT", "PM", "DCT"), ("passif",)),
+    **dict.fromkeys(("PA", "CA", "CS", "FG", "RPLAC", "RT", "PAV", "CAV", "CSV", "PAVN", "CSVN", "PANN", "CSNN"),
+                    ("technique",)),
+    **dict.fromkeys(("RNT", "TREV"), ("technique", "resultat")),
+    **dict.fromkeys(("RTNV", "RTV"), ("rt",)),
+    **dict.fromkeys(("IS", "RAI"), ("impot",)),
+}
+
+
+def lire(text: str, fin: str = "31/12") -> Extraction:
+    """Lecture ordinaire, complétée ou corrigée par la lecture souple (`split_lines(..., souple=True)`) poste par
+    poste : seulement ceux des états dont la somme des postes redonne le total imprimé. Un libellé mal reconnu
+    fausse cette somme : la lecture souple est alors ignorée."""
+    base = extract(text, fin)
+    alt = extract(text, fin, souple=True)
+    if alt.problems or alt.exercice != base.exercice or (alt.unite != base.unite and base.unite is not None):
+        return base
+    ajouts = {k: v for k, v in alt.values.items()
+              if base.values.get(k) != v and all(e in alt.recoupes for e in _ETATS_DU_POSTE[k])}
+    if base.problems:
+        # la lecture ordinaire est en anomalie : remplacée seulement par une lecture souple entièrement recoupée
+        return alt if {"actif", "passif", "technique"} <= alt.recoupes else base
+    if not ajouts:
+        return base
+    pages = {**base.pages, **{k: alt.pages[k] for k in ajouts if k in alt.pages}}
+    notes = [n for n in alt.notes if n in base.notes or not n.startswith("impôt")]
+    notes.append(f"{len(ajouts)} poste(s) reconnu(s) à leur libellé, les totaux imprimés de l'état étant retrouvés")
+    return Extraction(base.exercice, base.unite or alt.unite, {**base.values, **ajouts}, pages, [], notes, alt.recoupes)
 
 
 # --------------------------------------------------------------------------- ratios

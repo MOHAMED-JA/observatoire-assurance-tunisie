@@ -50,7 +50,7 @@ export const exportEn: ExportDict = {
   srcCga: "CGA annual report (headcount)",
   methodItems: [
     "Ratios calculated from published items. The reference is an aggregate ratio (sums of the items of the companies that publish all of them): a weighted average.",
-    "Net loss ratio: (claims incurred − ceded expenses) / (earned premiums − ceded premiums); ceded expenses = reinsurance balance + ceded premiums − commissions received.",
+    "Net loss ratio: (claims incurred − ceded expenses) / (earned premiums − ceded premiums); ceded expenses = reinsurers’ share of benefits paid and of provision charges.",
     "Groups: consolidated view without elimination (sum of the published accounts of the companies). An item missing for one company makes the group's item not available.",
     "n/a: not available (item not published). No value is estimated, except the solvency margin, calculated according to articles 58 and 58 bis of the Insurance Code.",
     "Colours: dominant colour of the company's official logo, adjusted for a contrast of at least 4.5:1.",

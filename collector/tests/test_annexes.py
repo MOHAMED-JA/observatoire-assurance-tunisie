@@ -201,7 +201,8 @@ def test_annexe_relevee_star_2025() -> None:
 
     from oat import annexes_relevees as ar
 
-    (sha, r), = ar.RELEVES.items()
+    sha = "8a28435e3b5b8a8c7ff0840c888dca2d69bacec5c2abe18e68326ebc768ea549"
+    r = ar.RELEVES[sha]
     assert ar.ecarts(r) == []                                  # chaque ligne et chaque colonne du tableau se recoupent
     lu = ar.lire(sha, D(13092890))
     assert lu is not None
@@ -218,10 +219,139 @@ def test_actif_releve_bh_2023() -> None:
     from oat import annexes_relevees as ar
     from oat import etats_financiers
 
-    sha, = ar._ACTIFS
+    sha = "8ed718eabe5f5040d662008461d4df4de28d04cf643d1f8cb9569ce2b169cfc2"
     pages = ar.pages_actif(sha, "total du passif 502 483 569")
     v = etats_financiers.extract(pages[2]).values
     assert v["PLAC"] == D(309501874) and v["CRE"] == D(75947528) and v["TA"] == D(502483569)
     assert v["AIB"] == D(8184850) and v["ACEB"] == D(6412966)
     # total du passif absent ou différent dans le PDF : la page relevée n'est pas utilisée
     assert ar.pages_actif(sha, "502 483 570") == {} and ar.pages_actif("0" * 64, "502 483 569") == {}
+
+
+def test_annexes_relevees_coherentes() -> None:
+    from dataclasses import replace
+    from decimal import Decimal as D
+
+    from oat import annexes_relevees as ar
+
+    for sha, r in ar.RELEVES.items():
+        assert ar.ecarts(r) == [], r.page                      # lignes, colonnes, soldes et résultats se recoupent
+        lu = ar.lire(sha, D(r.lignes["rt"][-1]))
+        assert lu is not None
+        comptes = lu[1]
+        assert set(comptes) == {"auto", "incendie", "transport", "sante", "rds", "total"}
+        # toutes les catégories sont rangées dans une branche : les cinq branches redonnent le total
+        for poste in ("pa", "charges", "ced", "rt"):
+            somme = sum(comptes[b][poste] for b in comptes if b != "total")
+            # le signe d'une charge négative (reprise) est perdu en montant positif : toléré à 2 %
+            assert abs(somme - comptes["total"][poste]) <= abs(comptes["total"][poste]) * D("0.02") + 10
+    # un chiffre mal recopié est toujours vu
+    star = ar.RELEVES["9401b0cc9ca2989cb39af95deae01fb6525852d0e3b9dd7a6fe6177c4db915da"]
+    faux = replace(star, lignes={**star.lignes, "ced": (0, 0, -7906431, *star.lignes["ced"][3:])})
+    assert ar.ecarts(faux) != []
+
+
+def test_etats_scannes_releves_en_mode_strict() -> None:
+    from decimal import Decimal as D
+
+    from oat import annexes_relevees as ar
+    from oat import etats_financiers as ef
+    from oat import ocr
+
+    attendus = {
+        "9401b0cc9ca2989cb39af95deae01fb6525852d0e3b9dd7a6fe6177c4db915da":   # STAR 2023
+            {"TA": 1512488187, "RN": 26967666, "CA": 388870732, "RTNV": -12722996, "RTV": 20152822, "IS": 10811500},
+        "8c05b2741dabb160525eb4a6a55b635b61d3007161604824f0dcce838899e1e7":   # Lloyd Vie 2023
+            {"TA": 123332836, "RN": 823025, "CA": 10368381, "RTV": 810269, "IS": 231397, "PLAC": 83298083},
+    }
+    for sha, valeurs in attendus.items():
+        ext = ef.extract(ocr.merge_pages("\f" * 30, ar.pages_etats(sha)), strict=True)
+        assert ext.problems == [] and ext.exercice == 2023
+        assert {k: ext.values[k] for k in valeurs} == {k: D(v) for k, v in valeurs.items()}
+    assert ar.pages_etats("0" * 64) == {}
+
+
+def test_actif_releve_star_2025() -> None:
+    from decimal import Decimal as D
+
+    from oat import annexes_relevees as ar
+    from oat import etats_financiers
+
+    sha = "8a28435e3b5b8a8c7ff0840c888dca2d69bacec5c2abe18e68326ebc768ea549"
+    v = etats_financiers.extract(ar.pages_actif(sha, "1 661 612 773")[2]).values
+    assert v["PLAC"] == D(1169611863) and v["CRE"] == D(259015458) and v["AIB"] == D(29708051)
+
+
+def test_lecture_souple_gat_vie_2024() -> None:
+    """Rubriques imprimées sans code et montants au-dessus de leur libellé : lus, les totaux étant retrouvés."""
+    from decimal import Decimal as D
+    from pathlib import Path
+
+    from oat import etats_financiers as ef
+
+    texte = (Path(__file__).parent / "fixtures" / "etats_gat_vie_2024.txt").read_text(encoding="utf-8")
+    assert "PLAC" not in ef.extract(texte).values              # la lecture ordinaire ne connaît que les codes
+    e = ef.lire(texte)
+    assert e.problems == [] and e.exercice == 2024
+    attendus = {"TA": 356003787, "PLAC": 310890015, "AI": 232129, "CRE": 18051220, "CA": 72354649, "FG": 5956986,
+                "RTV": 5949735, "IS": 1490811, "RAI": 6914553, "ACEB": 894059}
+    assert {k: e.values[k] for k in attendus} == {k: D(v) for k, v in attendus.items()}
+    # un montant faux dans un état : les totaux ne se retrouvent plus, rien n'est ajouté pour cet état
+    ligne = "16 380 939          114 719      16 266 220"
+    assert ligne in texte
+    faux = ef.lire(texte.replace(ligne, ligne.replace("16 266 220", "16 566 220")))
+    assert "PLAC" not in faux.values
+
+
+def test_colonne_brute_separee_par_une_colonne_parasite() -> None:
+    from decimal import Decimal as D
+
+    from oat import etats_financiers as ef
+
+    def bloc(net: str) -> ef.Block:
+        # BIAT 2023 : un montant mal aligné crée une colonne de plus entre le brut et les amortissements
+        texte = (f"AC1 Actifs incorporels      3 338 363                  2 717 080      {net}\n"
+                 "AC2 Actifs corporels        5 748 936                  4 748 707    1 000 229\n"
+                 "AC31 Terrains                            1 634 016\n"
+                 "AC33 Autres placements                   2 634 016\n"
+                 "AC5 Part des reassureurs      900 000                    100 000      800 000\n")
+        return ef.blocks(ef.split_lines(texte))["actif"]
+
+    b = bloc("  621 283")
+    assert len(b.columns) == 4
+    assert ef._brut(b, "AC1", 3) == D(3338363) and ef._brut(b, "AC2", 3) == D(5748936)
+    assert ef._brut(bloc("  621 999"), "AC1", 3) is None         # brut − amortissements ≠ net : rien n'est retenu
+
+
+def test_libelle_primes_emises_coupe() -> None:
+    from oat import annexes as an
+
+    rx = dict(an._ELEMENTS_RX)["pe"]
+    assert rx.search("primes em ises") and rx.search("primes emises")        # Maghrebia 2023
+    assert not rx.search("primes acquises")
+
+
+def _colonne(**kw: int) -> dict[str, Decimal]:
+    return {k: Decimal(v) for k, v in kw.items()}
+
+
+def test_sinistres_cedes_lus_directement() -> None:
+    """Sinistres cédés lus dans leurs lignes ; la variation des primes cédées s'ajoute quand elle est imprimée à part,
+    et rien n'est retenu si les lignes ne redonnent pas le solde de réassurance."""
+    # ASTREE 2025, incendie : primes cédées et variation imprimées sur deux lignes
+    col = _colonne(ced=-24050200, cedpna=-418597, rpay=9821640, rprov=-2210260, com=5088750, sr=-11768667)
+    out: dict[str, Decimal] = {}
+    annexes._reassurance(col, out)
+    assert out == {"ced": Decimal(24468797), "chc": Decimal(7611380)}
+    # BIAT 2023, total : intérêts servis et participation aux bénéfices hors des sinistres cédés
+    col = _colonne(ced=-27765042, rpay=12313920, rprov=-506173, rpb=207411, com=5132234, cint=-364347, sr=-10981997)
+    out = {}
+    annexes._reassurance(col, out)
+    assert out == {"ced": Decimal(27765042), "chc": Decimal(11807747)}
+    out = {}
+    annexes._reassurance({**col, "sr": Decimal(-9000000)}, out)
+    assert out == {}
+    # Lloyd Tunisien et STAR : libellés propres à ces deux sociétés
+    assert annexes._classify("Part des réass et/ou des rétroc dans les primes acquise", 2024) == "cedpna"
+    assert annexes._classify("les charges de provi. pour prestations", 2024) == "rprov"
+    assert annexes._classify("Prestations et frais payés", 2024) == "ppay"
