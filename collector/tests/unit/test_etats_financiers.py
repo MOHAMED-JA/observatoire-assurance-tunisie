@@ -43,6 +43,16 @@ def test_unit_inferred_when_not_printed() -> None:
     assert e.values["RN"] == Decimal("82150543")
 
 
+def test_signes_moins_detaches_comar_2025() -> None:
+    # « -    150 304 859 » mais « 10 134 930 » : la reprise de provisions diminue la charge de sinistres
+    v = extract(read("comar_efd311225")).values
+    assert v["CS"] - v["CSV"] == Decimal("139734078")          # 140 169 929 - 435 851, état technique non-vie
+    assert v["CSV"] == Decimal("4436228")                      # 3 163 019 + 1 273 210 (à l'arrondi)
+    assert v["PA"] == Decimal("280674521")                     # 271 762 810 + 8 911 710 (à l'arrondi)
+    assert v["CSNN"] == Decimal("140518366") and v["CSVN"] == Decimal("4436228")
+    assert v["RTNV"] == Decimal("72204915") and v["RTV"] == Decimal("5587039")
+
+
 def test_merged_columns_are_split() -> None:
     # « 500 000 148 258 747 » : amortissement et net collés par un seul espace
     e = extract(read("bh_assurance_efd311224"))

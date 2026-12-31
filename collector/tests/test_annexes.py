@@ -194,3 +194,34 @@ def test_branche_unique_imprimee_deux_fois() -> None:
     ex = annexes.extract(texte, 2025)
     assert ex.columns == ["Caution", "Total"]
     assert ex.branches["rds"]["pe"] == ex.branches["total"]["pe"] == Decimal(50_000_000)
+
+
+def test_annexe_relevee_star_2025() -> None:
+    from decimal import Decimal as D
+
+    from oat import annexes_relevees as ar
+
+    (sha, r), = ar.RELEVES.items()
+    assert ar.ecarts(r) == []                                  # chaque ligne et chaque colonne du tableau se recoupent
+    lu = ar.lire(sha, D(13092890))
+    assert lu is not None
+    assert lu[1]["total"]["pa"] == D(398706394) and lu[1]["total"]["charges"] == D(295230335)
+    assert lu[1]["transport"]["pa"] == D(10204652 + 5139377)   # transport et aviation
+    # autre document, ou résultat technique différent de l'état de résultat : rien n'est rendu
+    assert ar.lire("0" * 64, D(13092890)) is None and ar.lire(sha, D(13092990)) is None
+    assert ar.lire(sha, None) is None
+
+
+def test_actif_releve_bh_2023() -> None:
+    from decimal import Decimal as D
+
+    from oat import annexes_relevees as ar
+    from oat import etats_financiers
+
+    sha, = ar._ACTIFS
+    pages = ar.pages_actif(sha, "total du passif 502 483 569")
+    v = etats_financiers.extract(pages[2]).values
+    assert v["PLAC"] == D(309501874) and v["CRE"] == D(75947528) and v["TA"] == D(502483569)
+    assert v["AIB"] == D(8184850) and v["ACEB"] == D(6412966)
+    # total du passif absent ou différent dans le PDF : la page relevée n'est pas utilisée
+    assert ar.pages_actif(sha, "502 483 570") == {} and ar.pages_actif("0" * 64, "502 483 569") == {}

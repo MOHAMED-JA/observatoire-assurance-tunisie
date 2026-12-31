@@ -129,6 +129,14 @@ export const NOTES_EN: Record<string, string> = {
   "Estimation à partir des seuls comptes publiés : voir la méthode.": "Estimate based on published accounts only: see the method.",
   "Non-vie et vie, colonnes « opérations nettes » des états techniques.": "Non-life and life, “net operations” columns of the technical statements.",
   "Prestations et variation des provisions d'assurance vie (CHV1 + CHV2) / primes acquises vie.": "Benefits and change in life insurance provisions (CHV1 + CHV2) / life earned premiums.",
+  "Primes cédées / primes émises (annexe 13).":
+    "Ceded premiums / written premiums (annex 13).",
+  "Solde financier du compte de résultat (après charges des placements et part revenant aux assurés) / placements nets moyens. Un calcul sur les seuls produits bruts des placements donne un taux plus élevé.":
+    "Financial balance of the income statement (after investment expenses and the share owed to policyholders) / average net investments. A calculation on gross investment income alone gives a higher rate.",
+  "Placements nets d'amortissements et de provisions (bilan).":
+    "Investments net of depreciation and provisions (balance sheet).",
+  "Rubrique « risques divers » du rapport annuel de la FTUSA ; l'assurance agricole et le crédit sont des rubriques à part.":
+    "“Miscellaneous risks” line of the FTUSA annual report; agricultural and credit insurance are separate lines.",
   "Primes du rapport annuel de la FTUSA.": "Premiums from the FTUSA annual report.",
   "Primes émises (états financiers) / effectif du même exercice.": "Written premiums (financial statements) / staff of the same year.",
   "Total des charges par nature imprimé dans les notes (tableau de passage aux charges par destination) ; non disponible quand la société ne l'imprime pas.": "Total expenses by nature printed in the notes (reconciliation table with expenses by function); not available when the company does not print it.",

@@ -183,6 +183,7 @@ class Block:
     lines: list[Line]
     columns: list[int]
     first: dict[str, int] = field(default_factory=dict)   # code → index de sa première ligne
+    signes_relus: bool = False                            # signes moins détachés rattachés (voir signes_detaches)
 
     def __post_init__(self) -> None:
         for i, ln in enumerate(self.lines):
@@ -191,6 +192,46 @@ class Block:
             ln.tokens = [part for t in ln.tokens for part in self._split(t)]
             for t in ln.tokens:
                 t.col = self._col(t.end)
+
+    def signes_detaches(self) -> Block:
+        """Présentation comptable d'Excel : le signe moins est collé au bord gauche de la case, loin du montant
+        (« -     150 304 859      10 758 127 - 139 546 733 », COMAR 2025), et le lecteur ne le voit pas. Un tiret
+        seul vaut aussi « zéro », ou sépare un code de son libellé : la relecture avec ces signes n'est donc
+        retenue que si la somme des postes redonne le résultat technique imprimé, et si la lecture ordinaire ne le
+        redonne pas. Sinon, l'état est rendu tel quel."""
+        if len(self.columns) < 4 or self._raccorde(signee=False):
+            return self
+        lines = []
+        for ln in self.lines:
+            toks: list[Token] = []
+            prev_col, prev_end = -1, 0
+            for t in ln.tokens:
+                # après une case vide, le tiret est ambigu (zéro ou signe) : même montant que le premier, même signe
+                suite = t.col == prev_col + 1 or (toks and toks[0].value == -t.value)
+                neg = t.value > 0 and t.col is not None and suite \
+                    and re.search(r"(?:^|\s)-\s+$", ln.text[prev_end:t.start])
+                toks.append(Token(-t.value if neg else t.value, t.end, raw=f"-{t.raw}" if neg else t.raw,
+                                  start=t.start))
+                prev_col, prev_end = (t.col if t.col is not None else 99), t.end
+            lines.append(Line(ln.page, ln.code, ln.text, toks))
+        out = Block(self.name, lines, self.columns, signes_relus=True)
+        return out if out._raccorde(signee=True) else self
+
+    def _raccorde(self, signee: bool) -> bool:
+        """Colonne brute : la somme des postes de premier rang redonne-t-elle le résultat technique imprimé ?
+        `signee` : charges portées en négatif ; sinon produits moins charges, ou charges déjà négatives."""
+        rt = self.value("RTNV" if self.name == "non_vie" else "RTV", 0)
+        produits = _total([self.value(c, 0) or Decimal(0) for c in self._premier_rang("PR")])
+        charges = _total([self.value(c, 0) or Decimal(0) for c in self._premier_rang("CH")])
+        if not rt or produits is None or charges is None:
+            return False
+        sommes = [produits + charges] if signee else [produits + charges, produits - charges]
+        return any(abs(x - rt) <= max(Decimal(5), abs(rt) * Decimal("0.0005")) for x in sommes)
+
+    def _premier_rang(self, prefixe: str) -> list[str]:
+        """Postes de premier rang de l'état (PRNV1, CHNV4, CHV10…), même si seul un sous-poste est imprimé."""
+        codes = (c for c in self.first if c.startswith(prefixe))
+        return sorted({c if c == "CHV10" else re.sub(r"(\d)\d*$", r"\1", c) for c in codes if c[-1].isdigit()})
 
     def _split(self, t: Token) -> list[Token]:
         """Deux montants séparés d'un seul espace (« 500 000 148 258 747 ») : on coupe là où la première partie
@@ -425,7 +466,8 @@ def blocks(lines: list[Line]) -> dict[str, Block]:
         if pages[0] > anchor + 6:
             continue
         lns = [ln for p in pages for ln in by_page[p]]
-        out[fam] = Block(fam, lns, _cluster([t.end for ln in lns for t in ln.tokens if abs(t.value) >= 1000]))
+        bloc = Block(fam, lns, _cluster([t.end for ln in lns for t in ln.tokens if abs(t.value) >= 1000]))
+        out[fam] = bloc.signes_detaches() if fam in ("non_vie", "vie") else bloc
     return out
 
 
@@ -476,6 +518,9 @@ def _net(b: Block, code: str) -> Decimal | None:
     if brut is None or net is None:
         return None
     ces = ces or Decimal(0)
+    if b.signes_relus:
+        # signe de la colonne nette parfois ambigu (case « cessions » vide) : donné par l'égalité elle-même
+        return next((v for x in (ces, -ces) for v in (net, -net) if _ok(brut + x, v)), None)
     return net if any(_ok(brut + x, net) for x in (ces, -ces)) else None
 
 

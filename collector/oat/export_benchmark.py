@@ -38,13 +38,14 @@ GROUPES: list[tuple[str, str, str, list[int]]] = [
     ("g-lloyd", "Groupe Lloyd (Lloyd Tunisien + Lloyd Vie)", "مجمع لويد (لويد التونسية + لويد حياة)", [12, 20]),
 ]
 
-# branches du benchmark (annexe 13) et rubriques du rapport FTUSA qui leur correspondent
+# branches du benchmark (annexe 13) et rubriques du rapport FTUSA qui leur correspondent. Risques divers : la rubrique
+# de ce nom seulement ; l'assurance agricole et le crédit sont des rubriques à part du rapport.
 BRANCHES: list[tuple[str, str, str, tuple[str, ...]]] = [
     ("auto", "Automobile", "السيارات", ("auto",)),
     ("incendie", "Incendie", "الحريق", ("incendie",)),
     ("transport", "Transport", "النقل", ("transport",)),
     ("sante", "Santé (groupe maladie)", "الصحة (المرض الجماعي)", ("sante",)),
-    ("rds", "Risques divers", "مخاطر مختلفة", ("risques_divers", "agricole", "credit")),
+    ("rds", "Risques divers", "مخاطر مختلفة", ("risques_divers",)),
     ("nv", "Total non-vie", "مجموع غير الحياة", ()),
 ]
 FTUSA_VIE = "vie"
@@ -76,6 +77,10 @@ class Indicateur:
     note: str | None = None
 
 
+NOTE_RDS = ("Rubrique « risques divers » du rapport annuel de la FTUSA ; l'assurance "
+            "agricole et le crédit sont des rubriques à part.")
+
+
 def _indicateurs() -> list[Indicateur]:
     out: list[Indicateur] = []
     for b, fr, ar, _ in BRANCHES:
@@ -92,9 +97,10 @@ def _indicateurs() -> list[Indicateur]:
             Indicateur(f"frais.{b}", f"Taux de frais — {fr}", f"نسبة المصاريف — {ar}", "combine",
                        (f"{b}.cag",), (f"{b}.pa",), sens="down"),
             Indicateur(f"cession.{b}", f"Taux de cession — {fr}", f"نسبة الإسناد — {ar}", "cession",
-                       (f"{b}.ced",), (f"{b}.pe",)),
+                       (f"{b}.ced",), (f"{b}.pe",), note="Primes cédées / primes émises (annexe 13)."),
             Indicateur(f"part.{b}", f"Part de marché — {fr}", f"الحصة السوقية — {ar}", "parts",
-                       (f"F.{b}",), (f"M.F.{b}",), sens="up", note="Primes du rapport annuel de la FTUSA."),
+                       (f"F.{b}",), (f"M.F.{b}",), sens="up",
+                       note=NOTE_RDS if b == "rds" else "Primes du rapport annuel de la FTUSA."),
         ]
     out += [
         Indicateur("part.vie", "Part de marché — Vie", "الحصة السوقية — الحياة", "parts", ("F.vie",), ("M.F.vie",),
@@ -121,9 +127,13 @@ def _indicateurs() -> list[Indicateur]:
                    "الهامش الصافي (ROR: النتيجة الصافية / الأقساط المكتسبة)", "rentabilite", ("RN",), ("PA",),
                    sens="up"),
         Indicateur("rendement_plac", "Rendement des placements (résultat / encours moyen N, N-1)", "مردود التوظيفات",
-                   "placements", ("RPLAC",), ("PLAC", "PLAC_1"), coef=Decimal("0.5"), sens="up"),
+                   "placements", ("RPLAC",), ("PLAC", "PLAC_1"), coef=Decimal("0.5"), sens="up",
+                   note="Solde financier du compte de résultat (après charges des placements et part "
+                   "revenant aux assurés) / placements nets moyens. Un calcul sur les seuls "
+                   "produits bruts des placements donne un taux plus élevé."),
         Indicateur("plac_pt", "Placements / provisions techniques brutes", "التوظيفات / المدخرات الفنية الخام",
-                   "placements", ("PLAC",), ("PT",), sens="up", unite="x"),
+                   "placements", ("PLAC",), ("PT",), sens="up", unite="x",
+                   note="Placements nets d'amortissements et de provisions (bilan)."),
         Indicateur("taux_is", "Taux effectif d'impôt", "النسبة الفعلية للضريبة", "impot", ("IS",), ("RAI",)),
         Indicateur("rentabilite_brute", "Résultat avant impôt / capitaux propres moyens", "النتيجة قبل الضريبة / "
                    "الأموال الذاتية", "impot", ("RAI",), ("CP", "RN", "CP_1", "RN_1"), coef=Decimal("0.5"), sens="up"),
@@ -306,6 +316,10 @@ def _ftusa(store: Store) -> tuple[dict[int, dict[int, dict[str, Decimal]]], dict
         raw[(cid, int(r["annee"]))][r["branche"]] = Decimal(r["valeur"])
         src[int(r["annee"])] = (r["url"], r["page"])
     for (cid, y), v in raw.items():
+        # sans prime vie au tableau de la FTUSA : zéro seulement si les autres rubriques redonnent exactement le
+        # total de la société ; sinon le montant reste non disponible
+        detail = sum((x for k, x in v.items() if not k.startswith("total")), Decimal(0))
+        sans_vie = FTUSA_VIE not in v and FTUSA_TOTAL in v and abs(detail - v[FTUSA_TOTAL]) <= 2
         out: dict[str, Decimal] = {}
         for b, _, _, keys in BRANCHES:
             if keys and all(k in v for k in keys):
@@ -316,6 +330,8 @@ def _ftusa(store: Store) -> tuple[dict[int, dict[int, dict[str, Decimal]]], dict
             out["F.total"] = v[FTUSA_TOTAL]
             if FTUSA_VIE in v:
                 out["F.nv"] = v[FTUSA_TOTAL] - v[FTUSA_VIE]
+            elif sans_vie:
+                out["F.nv"] = v[FTUSA_TOTAL]
         if cid is None:
             tot[y] = {f"M.{k}": x for k, x in out.items()}
         else:
@@ -352,7 +368,7 @@ def _cp_avant_affectation(v: dict[str, Decimal]) -> None:
 
 def _exerce(kind: str, key: str) -> bool:
     """La société exerce-t-elle l'activité dont relève ce poste ? (sinon il vaut zéro dans un groupe)"""
-    if key.split(".")[0] in {b for b, *_ in BRANCHES} or key == "F.nv":
+    if key.removeprefix("F.").split(".")[0] in {b for b, *_ in BRANCHES}:
         return kind != "vie"
     if key in _POSTES_VIE or key == "F.vie":
         return kind not in ("non_vie", "reassurance")

@@ -97,6 +97,14 @@ export const NOTES_AR: Record<string, string> = {
   "Non-vie et vie, colonnes « opérations nettes » des états techniques.": "غير الحياة والحياة، أعمدة « العمليات الصافية » من القوائم الفنية.",
   "État technique vie, colonne « opérations nettes » : (CHV1 + CHV2) / PRV1, chaque montant contrôlé par brut ± cessions = net.": "القائمة الفنية للحياة، عمود « العمليات الصافية »: (CHV1 + CHV2) / PRV1، ويُراقب كل مبلغ بالقاعدة: الخام ± الإسناد = الصافي.",
   "Charges cédées = solde de réassurance + primes cédées − commissions reçues.": "الأعباء المسندة = رصيد إعادة التأمين + الأقساط المسندة − العمولات المقبوضة.",
+  "Primes cédées / primes émises (annexe 13).":
+    "الأقساط المسندة / الأقساط المصدرة (الملحق 13).",
+  "Solde financier du compte de résultat (après charges des placements et part revenant aux assurés) / placements nets moyens. Un calcul sur les seuls produits bruts des placements donne un taux plus élevé.":
+    "الرصيد المالي لقائمة النتائج (بعد أعباء التوظيفات والحصة الراجعة للمؤمَّن لهم) / متوسط التوظيفات الصافية. الاحتساب على مداخيل التوظيفات الخام وحدها يعطي نسبة أعلى.",
+  "Placements nets d'amortissements et de provisions (bilan).":
+    "التوظيفات الصافية من الاستهلاكات والمدخرات (الموازنة).",
+  "Rubrique « risques divers » du rapport annuel de la FTUSA ; l'assurance agricole et le crédit sont des rubriques à part.":
+    "بند «مخاطر مختلفة» في التقرير السنوي للجامعة التونسية لشركات التأمين؛ التأمين الفلاحي وتأمين القرض بندان مستقلان.",
   "Primes du rapport annuel de la FTUSA.": "أقساط التقرير السنوي للجامعة التونسية لشركات التأمين.",
   "Capitaux propres avant affectation (y compris le résultat de l'exercice).": "الأموال الذاتية قبل التخصيص (بما فيها نتيجة السنة).",
   "Estimation à partir des seuls comptes publiés : voir la méthode.": "تقدير انطلاقا من الحسابات المنشورة فقط: انظر المنهجية.",

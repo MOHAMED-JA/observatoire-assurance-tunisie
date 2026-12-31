@@ -1317,8 +1317,19 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   cédées et commissions jamais publiées par OCR ; toutes les égalités du compte doivent tomber juste. Lu ainsi :
   STAR 2023 (les primes émises transport, mal reconnues, restent non disponibles). Une annexe peut être lue même
   quand les états principaux sont illisibles (son total n'est alors pas recoupé avec l'état de résultat). Restent
-  illisibles, même par OCR (scans trop pâles ou trop serrés, contrôles en échec) : STAR 2025, ASTREE 2022 et 2023,
+  illisibles, même par OCR (scans trop pâles ou trop serrés, contrôles en échec) : ASTREE 2022 et 2023,
   BNA 2022 à 2024, Lloyd 2022, CARTE 2023 ; couche texte illisible : Maghrebia 2022.
+  STAR 2025 (page 45, image de 1 077 × 625 points) : tableau relevé à l'œil sur le document du CMF
+  (`oat/annexes_relevees.py`), rattaché à l'empreinte du PDF et publié seulement parce que toutes ses égalités sont
+  respectées (sommes par ligne, soldes et résultat par colonne, total égal à l'état de résultat).
+- **Actif du bilan en image** (lecteur v15) : BH 2023, page 2, relevé de la même façon ; utilisé seulement si chaque
+  ligne et chaque total se recoupent et si le total de l'actif est aussi imprimé au passif du même PDF.
+- **Signes moins détachés** (lecteur v14, 31/12/2026) : COMAR 2025 imprime le signe au bord gauche de la case
+  (« -     150 304 859 »), si bien qu'une reprise de provisions de 10 134 930 DT était comptée comme une charge. La
+  charge de sinistres publiée passe de 165 845 860 à 144 170 306 DT. La relecture avec signes n'est retenue que si
+  elle redonne le résultat technique imprimé ; elle corrige aussi BH 2013, BIAT 2008 et 2009, Hayett 2002 et 2020.
+- **Part de marché « Risques divers »** : rubrique de ce nom du rapport de la FTUSA, sans l'assurance agricole ni le
+  crédit (rubriques à part). La part non-vie d'une société sans prime vie est son total, si ses rubriques le redonnent.
 - **Postes complémentaires du bilan et du résultat** (S18) : créances (AC6), actifs corporels d'exploitation (AC2),
   provisions d'assurance vie (PA32) et part des réassureurs (AC52), impôt sur le résultat (CHNT4, contrôlé par le
   sous-total « après impôt »), primes, charges et résultat technique vie.

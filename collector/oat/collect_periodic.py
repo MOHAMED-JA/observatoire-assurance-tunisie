@@ -18,6 +18,7 @@ from oat import (
     algerie_cna,
     algerie_societes,
     annexes,
+    annexes_relevees,
     config,
     etats_financiers,
     lois_finances,
@@ -59,7 +60,7 @@ log = logging.getLogger("oat")
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
-EF_PARSER_VERSION = 13  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
+EF_PARSER_VERSION = 15  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
 #                        6 : disponibilités (AC71) et autres dettes (PA6), ratio de liquidité ; documents relus
 #                            depuis la copie archivée, sans nouveau téléchargement
 #                        7 : résultats techniques non-vie (RTNV) et vie (RTV) publiés séparément
@@ -75,10 +76,14 @@ EF_PARSER_VERSION = 13  # 5 : capitaux propres hors modèle, codes coupés, colo
 #                        13 : états de surplus ou déficit takaful (PRG/CHG général, PRF/CHF familial :
 #                             contributions et sinistres, bruts et nets) ; montants imprimés entre les deux moitiés
 #                             d'un libellé coupé (« PRG12 … primes », chiffres, « non acquises »)
-EF_COMPLEMENT_VERSION = 13  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
-ANNEXE_VERSION = 4  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation ;
+#                        14 : signes moins imprimés au bord gauche de la case (COMAR 2025), sous contrôle du
+#                             résultat technique imprimé
+#                        15 : actif du bilan inséré en image, relevé et contrôlé (BH 2023, `oat.annexes_relevees`)
+EF_COMPLEMENT_VERSION = 15  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
+ANNEXE_VERSION = 5  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation ;
 # 3 : montants coupés sur deux lignes, libellés autour des montants, en-têtes numérotés (CARTE), tirets-zéros
 # 4 : titre « Non‐Vie » au trait d'union typographique (STAR 2022) ; annexe en image lue par OCR (STAR 2023)
+# 5 : annexe en image trop peu nette pour l'OCR (STAR 2025) : relevé contrôlé (`oat.annexes_relevees`)
 ANNEXE_OCR_PAR_PASSAGE = 10  # annexes en image lues par OCR par passage (quelques secondes par page, 8 pages au plus)
 ANNEXE_DEPUIS = 2021  # exercices dont l'annexe 13 est lue (benchmark dès 2023 : N-1 et charge moyenne sur 3 ans)
 
@@ -1351,6 +1356,12 @@ class PeriodicCollector(Collector):
                 alt.notes.append("états publiés en arabe : postes lus d'après leurs codes (أصل, خصوم, أرعو…), "
                                  "contrôles comptables réussis")
                 ext = alt
+        if not etats_financiers.complete(ext.values) and (releve := annexes_relevees.pages_actif(res.sha256, text)):
+            alt = etats_financiers.extract(ocr.merge_pages(text, releve))
+            if alt.values and not alt.problems and _nb_base(alt) > _nb_base(ext):
+                ext = alt
+                ext.notes.append(f"actif du bilan inséré en image (page {', '.join(map(str, releve))}) : relevé sur le "
+                                 "document, contrôles comptables réussis")
         if (ext.problems or not etats_financiers.complete(ext.values)) and self.ocr_enabled:
             # pages presque vides (tableaux insérés en image) : lecture par OCR, retenue seulement si tous les
             # contrôles comptables renforcés réussissent et si elle apporte plus de postes
@@ -1453,6 +1464,16 @@ class PeriodicCollector(Collector):
                      AND i.code='ef.RTNV'""", (cid, str(annee))).fetchone()
             rtnv = Decimal(str(row["valeur"])) if row else None
         ex = annexes.extract(text, annee, rtnv)
+        # annexe en image trop peu nette pour l'OCR : relevé contrôlé, rattaché à l'empreinte du document
+        if not any(ex.branches.values()) and (releve := annexes_relevees.lire(sha256, rtnv)) is not None:
+            r, comptes = releve
+            store.record_ef_branches(
+                url=url, company_id=cid, annee=annee, sha256=sha256, statut="ok", page=r.page, values=comptes,
+                message="annexe insérée en image, relevée sur le document et contrôlée par les égalités du tableau",
+                colonnes=json.dumps({"lues": r.colonnes, "retenues": r.colonnes}, ensure_ascii=False),
+                version=ANNEXE_VERSION)
+            log.info("Annexe 13 %s %s : relevé contrôlé (%d branches)", cid, annee, len(comptes))
+            return True
         kind = store.conn.execute("SELECT type FROM companies WHERE id=?", (cid,)).fetchone()
         if not any(ex.branches.values()) and content is not None and self.ocr_enabled \
                 and kind is not None and kind["type"] in ("mixte", "non_vie") \
