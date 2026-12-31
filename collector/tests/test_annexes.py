@@ -241,10 +241,9 @@ def test_annexes_relevees_coherentes() -> None:
         comptes = lu[1]
         assert set(comptes) == {"auto", "incendie", "transport", "sante", "rds", "total"}
         # toutes les catégories sont rangées dans une branche : les cinq branches redonnent le total
-        for poste in ("pa", "charges", "ced", "rt"):
+        for poste in ("pa", "charges", "cag", "ced", "rt"):
             somme = sum(comptes[b][poste] for b in comptes if b != "total")
-            # le signe d'une charge négative (reprise) est perdu en montant positif : toléré à 2 %
-            assert abs(somme - comptes["total"][poste]) <= abs(comptes["total"][poste]) * D("0.02") + 10
+            assert abs(somme - comptes["total"][poste]) <= 20
     # un chiffre mal recopié est toujours vu
     star = ar.RELEVES["9401b0cc9ca2989cb39af95deae01fb6525852d0e3b9dd7a6fe6177c4db915da"]
     faux = replace(star, lignes={**star.lignes, "ced": (0, 0, -7906431, *star.lignes["ced"][3:])})
@@ -355,3 +354,17 @@ def test_sinistres_cedes_lus_directement() -> None:
     assert annexes._classify("Part des réass et/ou des rétroc dans les primes acquise", 2024) == "cedpna"
     assert annexes._classify("les charges de provi. pour prestations", 2024) == "rprov"
     assert annexes._classify("Prestations et frais payés", 2024) == "ppay"
+
+
+def test_annexes_relevees_raccordees_par_branche() -> None:
+    """Résultat technique = solde de souscription − frais + solde financier + solde de réassurance dans chaque branche.
+    ASTREE 2023 : les frais nets de l'aviation sont un produit (+ 256 128), déduit de ceux du transport."""
+    from oat import annexes_relevees as ar
+
+    for sha, r in ar.RELEVES.items():
+        lu = ar.lire(sha, Decimal(r.lignes["rt"][-1]))
+        assert lu is not None
+        for b, v in lu[1].items():
+            assert abs(v["ss"] - v["cag"] + v["sf"] + v["sr"] - v["rt"]) <= 20, (sha[:8], b)
+        if r.lignes["cag"][0] == -13952197:
+            assert lu[1]["transport"]["cag"] == 2117326 - 256128

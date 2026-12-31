@@ -25,7 +25,8 @@ from decimal import Decimal
 from oat.annexes import branche
 
 _POSTES = ("pa", "pe", "charges", "ss", "facq", "fadm", "cag", "sf", "ced", "com", "sr", "rt")
-_CHARGES = {"charges", "facq", "fadm", "cag", "ced"}          # imprimées en négatif, rendues en positif
+# imprimées en négatif, rendues en positif (un produit, imprimé en positif, vient en déduction)
+_CHARGES = {"charges", "facq", "fadm", "cag", "ced"}
 # sous-total non imprimé : primes acquises = émises + variation ; charges = prestations payées + provisions
 _COMPOSANTES = {"pa": ("pe", "vpna"), "charges": ("ppay", "cprov")}
 _TOLERANCE = 5                                                 # dinars : arrondis imprimés par la société
@@ -212,7 +213,7 @@ def lire(sha256: str | None, rtnv: Decimal | None) -> tuple[Releve, dict[str, di
         for poste in _POSTES:
             v = Decimal(r.poste(poste)[i])
             d = out.setdefault(b, {})
-            d[poste] = d.get(poste, Decimal(0)) + (abs(v) if poste in _CHARGES else v)
+            d[poste] = d.get(poste, Decimal(0)) + (-v if poste in _CHARGES else v)
         if {"rpay", "rprov"} <= r.lignes.keys():               # sinistres cédés, lus directement
             d["chc"] = d.get("chc", Decimal(0)) + r.lignes["rpay"][i] + r.lignes["rprov"][i]
     return r, out

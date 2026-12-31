@@ -1309,6 +1309,11 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   acquises, la variation imprimée à part (ASTREE, COMAR, Lloyd Tunisien) étant ajoutée.
   **Taux de cession** du Benchmark : primes cédées / primes acquises (décision du 31/12/2026). La page « Analyse
   financière » garde les primes émises, seule base publiée dans les indicateurs d'activité trimestriels.
+  **Avant et après cession** (Benchmark, onglet Réassurance) : avant = colonne brute de l'annexe 13 ; après = brut
+  moins la part des réassureurs. Le résultat technique publié est après cession ; avant cession = résultat technique
+  − solde de réassurance. En vie, primes et charges nettes viennent de l'état technique ; le solde de réassurance n'y
+  est pas imprimé à part, donc le résultat avant cession reste « non disponible ». Le contrôle branche par branche a
+  corrigé ASTREE 2023 transport (31/12/2026) : les frais nets de l'aviation sont un produit (+256 128), déduit.
   Mises en page reconnues (décembre 2026) : montant coupé sur deux lignes dans une case trop étroite (BH 2024),
   libellé imprimé de part et d'autre des montants (« Charges d'acquisition et de » / montants / « gestion nettes »,
   BH 2022), en-têtes numérotés sur plusieurs lignes en quinconce (« 1-AUTO », « 2-TRANSPORT »… CARTE), intitulé
