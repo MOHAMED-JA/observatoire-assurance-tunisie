@@ -3898,3 +3898,29 @@ test("cours : un an chez Jasmin, affiche, parcours par métier et dossiers à r�
   expect(await large()).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });
+
+test("mots expliqués : souligner, ouvrir, lire le chapitre, éteindre", async ({ page }) => {
+  await page.goto("/fr/marche/");
+  const liste = page.getByTestId("mots-page");
+  await expect(liste).toBeVisible();
+  // la position d'un mot souligné, prise dans le navigateur
+  const ouvrir = async () => {
+    const p = await page.evaluate(() => {
+      const r = [...(CSS.highlights.get("oat-mots") as unknown as Set<Range>)].find((x) => x.getClientRects().length)!;
+      r.startContainer.parentElement!.scrollIntoView({ block: "center", behavior: "instant" });
+      const b = r.getClientRects()[0]!;
+      return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
+    });
+    await page.mouse.click(p.x, p.y);
+  };
+  await ouvrir();
+  const carte = page.getByTestId("mot-carte");
+  await expect(carte).toBeVisible();
+  await expect(carte.getByRole("link")).toHaveAttribute("href", /\/fr\/apprendre\/cours\/\w+\/#/);
+  await page.keyboard.press("Escape");
+  await expect(carte).toBeHidden();
+  await liste.locator("summary").click();
+  await expect(liste.locator("dt").first()).toBeVisible();
+  await liste.getByRole("checkbox").uncheck();
+  expect(await page.evaluate(() => CSS.highlights.has("oat-mots"))).toBe(false);
+});

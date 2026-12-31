@@ -71,7 +71,7 @@ export function Glossaire({ termes, exemples, nav, locale }:
           className="h-11 w-full rounded-xl border border-line bg-surface ps-9 pe-3 text-sm shadow-xs outline-none transition-colors placeholder:text-ink-2 hover:border-accent focus-visible:border-accent" />
       </label>
       {liste.length === 0 ? <p className="text-sm text-ink-2">{t.aucun}</p> : (
-        <dl className="grid gap-3 md:grid-cols-2" data-testid="ap-terms">
+        <dl className="grid gap-3 md:grid-cols-2" data-testid="ap-terms" data-sans-mots>
           {liste.map((x, i) => {
             const ex = exemples[x.id];
             return (

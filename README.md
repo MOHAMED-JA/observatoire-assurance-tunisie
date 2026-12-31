@@ -209,7 +209,8 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Com
   Calcul de délais (`web/lib/delais.ts`, page « Code des assurances : l'essentiel ») : douze situations, la date limite, l'article et un fichier d'agenda.
   Prime de responsabilité civile (`web/lib/prime-rc.ts`, page Branche automobile) : les six usages de la circulaire n° 1/2017, bonus-malus, taxes et fonds.
   Calcul d'indemnité (chapitre 6 du Grand Livre) : vétusté, règle proportionnelle, franchise et plafond, chaque ligne expliquée.
-- **Glossaire** de 29 termes (prime émise et acquise, S/P, ratio combiné, provisions techniques, ROE, réassurance,
+  Mots expliqués sur toutes les pages : terme souligné en pointillé, définition au survol ou au toucher, lien vers la section du Grand Livre, liste en bas de page (`web/content/cours/mots.ts`, `web/components/mots.tsx`).
+- **Glossaire** de 52 termes (prime émise et acquise, S/P, ratio combiné, provisions techniques, ROE, réassurance,
   marge de solvabilité, takaful, HHI, pénétration…), avec recherche sans accents ni casse ou par sigle. Chaque terme
   donne sa formule, renvoie à la rubrique du site où il est utilisé et aux termes liés. Certains termes ont un
   **exemple réel** tiré des chiffres publiés (FTUSA, agrégat des états financiers), avec sa source ; un exemple dont

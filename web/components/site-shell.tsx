@@ -5,6 +5,7 @@ import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 import "@fontsource-variable/unbounded/wght.css";
 import "@/app/globals.css";
 import { Analytics } from "@/components/analytics";
+import { Mots } from "@/components/mots";
 import { SiteFooter } from "@/components/site-footer";
 import { SpaceTabs } from "@/components/space-tabs";
 import { SiteHeader } from "@/components/site-header";
@@ -67,6 +68,7 @@ export function SiteShell({ children, locale }: { children: ReactNode; locale: S
         <SiteHeader locale={locale} companies={companies}
           d={{ nav: d.nav, site: d.site, siteShort: d.siteShort, siteCountry: d.siteCountry, menu: d.menu, ui: d.ui, tabBar: d.tabBar, theme: d.theme, navGroups: d.navGroups, navDesc: d.navDesc }} />
         <main id="contenu" className="mx-auto max-w-7xl px-4 pb-10 pt-6"><SpaceTabs locale={locale} nav={d.nav} />{children}</main>
+        <Mots locale={locale} />
         <SiteFooter locale={locale} meta={meta} />
         <Copilot locale={locale} bench={bench} benchYears={bm.annees} branchIds={branchIds} />
         <UpdatePrompt locale={locale} d={d.ui.update} />

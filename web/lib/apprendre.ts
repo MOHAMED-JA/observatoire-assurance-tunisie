@@ -175,6 +175,121 @@ export const GLOSSAIRE: Terme[] = [
     def: { fr: "Autorité de la Bourse ; elle publie les états financiers et les indicateurs trimestriels des sociétés cotées ou faisant appel public à l'épargne.",
       ar: "سلطة البورصة؛ تنشر القوائم المالية والمؤشرات الثلاثية للشركات المدرجة أو التي تلجأ إلى المساهمة العامة.", en: "Authority of the stock exchange; it publishes the financial statements and quarterly indicators of companies that are listed or make public offerings." },
   },
+  {
+    id: "franchise", terme: { fr: "Franchise", ar: "الحصة المتبقية بذمة المؤمن له", en: "Deductible" },
+    def: { fr: "Part du dommage que l'assuré garde toujours à sa charge.",
+      ar: "جزء من الضرر يبقى دائما على حساب المؤمَّن له.", en: "Part of the damage that the policyholder always bears." },
+  },
+  {
+    id: "plafond", terme: { fr: "Plafond de garantie", ar: "سقف الضمان", en: "Limit of cover" },
+    def: { fr: "Somme la plus élevée que l'assureur paie pour un sinistre ou pour une année.",
+      ar: "أقصى مبلغ يدفعه المؤمِّن عن حادث أو عن سنة.", en: "Highest amount the insurer pays for one claim or one year." },
+  },
+  {
+    id: "vetuste", terme: { fr: "Vétusté", ar: "الاستهلاك", en: "Wear and tear" },
+    def: { fr: "Perte de valeur d'un bien due à son âge et à son usage. Elle est déduite de l'indemnité, sauf garantie contraire.",
+      ar: "فقدان الشيء جزءا من قيمته بسبب العمر والاستعمال. يُطرح من التعويض ما لم ينص الضمان على خلاف ذلك.", en: "Loss of value of an item due to age and use. It is deducted from the payment unless the cover says otherwise." },
+  },
+  {
+    id: "bonus-malus", terme: { fr: "Bonus-malus", ar: "نظام التخفيض والترفيع", en: "Bonus-malus" },
+    def: { fr: "Système qui baisse la prime automobile des conducteurs sans accident et augmente celle des autres.",
+      ar: "نظام يخفّض قسط السائق الذي لا يرتكب حوادث ويرفّع في قسط غيره.", en: "System that lowers the motor premium of claim-free drivers and raises that of others." },
+  },
+  {
+    id: "courtier", terme: { fr: "Courtier", ar: "سمسار التأمين", en: "Insurance broker" },
+    def: { fr: "Intermédiaire qui représente l'assuré et peut placer son contrat dans plusieurs compagnies.",
+      ar: "وسيط يمثّل المؤمَّن له ويمكنه إبرام عقده لدى عدة شركات.", en: "Intermediary who represents the policyholder and can place the policy with several companies." },
+  },
+  {
+    id: "agent", terme: { fr: "Agent d'assurance", ar: "نائب التأمين", en: "Insurance agent" },
+    def: { fr: "Intermédiaire nommé par une compagnie. Il vend ses contrats et la représente auprès des clients.",
+      ar: "وسيط تعيّنه شركة تأمين. يبيع عقودها ويمثّلها لدى الحرفاء.", en: "Intermediary appointed by a company. The agent sells its policies and represents it to customers." },
+  },
+  {
+    id: "actuaire", terme: { fr: "Actuaire", ar: "خبير اكتواري", en: "Actuary" },
+    def: { fr: "Spécialiste des calculs de l'assurance : tarifs, provisions, risques.",
+      ar: "مختص في حسابات التأمين: التعريفات والمدخرات والمخاطر.", en: "Specialist in insurance calculations: rates, reserves and risks." },
+  },
+  {
+    id: "reassureur", terme: { fr: "Réassureur", ar: "معيد التأمين", en: "Reinsurer" },
+    def: { fr: "Société qui assure les compagnies d'assurance. Elle prend une part de leurs risques contre une part des primes.",
+      ar: "شركة تؤمّن شركات التأمين. تتحمّل جزءا من مخاطرها مقابل جزء من الأقساط.", en: "Company that insures insurers. It takes a share of their risks in return for a share of the premiums." },
+  },
+  {
+    id: "cedante", terme: { fr: "Cédante", ar: "المؤسسة المحيلة", en: "Ceding company" },
+    def: { fr: "Compagnie d'assurance qui confie une part de ses risques à un réassureur.",
+      ar: "شركة التأمين التي تحيل جزءا من مخاطرها إلى معيد التأمين.", en: "Insurance company that passes part of its risks to a reinsurer." },
+  },
+  {
+    id: "ibnr", terme: { fr: "Sinistres survenus mais non déclarés", ar: "حوادث وقعت ولم يصرح بها", en: "Incurred but not reported" }, sigle: "IBNR",
+    def: { fr: "Sinistres déjà arrivés, mais que la compagnie ne connaît pas encore. Elle met de l'argent de côté pour eux.",
+      ar: "حوادث وقعت فعلا لكن الشركة لا تعلم بها بعد. ترصد لها مبلغا.", en: "Losses that have already happened but that the company does not know about yet. It sets money aside for them." },
+  },
+  {
+    id: "sap", terme: { fr: "Provision pour sinistres à payer", ar: "مدخرات التعويضات تحت التسوية", en: "Outstanding claims reserve" },
+    def: { fr: "Argent mis de côté pour les sinistres déjà arrivés et pas encore payés en entier.",
+      ar: "مبلغ مرصود للحوادث التي وقعت ولم تُدفع كاملة بعد.", en: "Money set aside for losses that have happened but are not yet fully paid." },
+  },
+  {
+    id: "prime-non-acquise", terme: { fr: "Primes non acquises", ar: "الأقساط غير المكتسبة", en: "Unearned premiums" },
+    def: { fr: "Part des primes déjà facturées qui couvre l'année suivante. Elle est mise de côté à la clôture.",
+      ar: "جزء من الأقساط المفوترة يغطي السنة الموالية. يُرصد عند ختم الحسابات.", en: "Share of the premiums already billed that covers the following year. It is set aside at year-end." },
+  },
+  {
+    id: "resiliation", terme: { fr: "Résiliation", ar: "فسخ العقد", en: "Cancellation" },
+    def: { fr: "Fin du contrat avant ou à son échéance, décidée par l'assuré ou par l'assureur dans les cas prévus par la loi.",
+      ar: "إنهاء العقد قبل أجله أو عند حلوله، بقرار من المؤمَّن له أو المؤمِّن في الحالات التي يحددها القانون.", en: "End of the policy before or at its expiry, decided by the policyholder or the insurer in the cases set by law." },
+  },
+  {
+    id: "prescription", terme: { fr: "Prescription", ar: "التقادم", en: "Limitation period" },
+    def: { fr: "Délai après lequel on ne peut plus agir en justice. En assurance, il est en général de deux ans.",
+      ar: "أجل لا يمكن بعده القيام بدعوى. وهو في التأمين سنتان عموما.", en: "Period after which legal action is no longer possible. In insurance it is generally two years." },
+  },
+  {
+    id: "avenant", terme: { fr: "Avenant", ar: "ملحق العقد", en: "Endorsement" },
+    def: { fr: "Document qui modifie un contrat en cours : nouvelle voiture, nouvelle adresse, nouvelle garantie.",
+      ar: "وثيقة تغيّر عقدا جاريا: سيارة جديدة أو عنوان جديد أو ضمان جديد.", en: "Document that changes a policy in force: new car, new address, new cover." },
+  },
+  {
+    id: "subrogation", terme: { fr: "Subrogation", ar: "الحلول محل المؤمَّن له", en: "Subrogation" },
+    def: { fr: "Droit de l'assureur qui a payé de réclamer la somme au responsable, à la place de l'assuré.",
+      ar: "حق المؤمِّن الذي دفع التعويض في مطالبة المسؤول بالمبلغ محل المؤمَّن له.", en: "Right of an insurer that has paid to claim the amount from the person at fault, in place of the policyholder." },
+  },
+  {
+    id: "regle-capitaux", terme: { fr: "Règle proportionnelle", ar: "القاعدة النسبية", en: "Average clause" },
+    def: { fr: "Si les biens sont assurés pour moins que leur valeur, l'indemnité baisse dans la même proportion.",
+      ar: "إذا كانت الأشياء مؤمَّنة بأقل من قيمتها، ينخفض التعويض بالنسبة نفسها.", en: "If property is insured for less than its value, the payment falls in the same proportion." },
+  },
+  {
+    id: "rachat", terme: { fr: "Rachat", ar: "استرداد عقد التأمين على الحياة", en: "Surrender" },
+    def: { fr: "Retrait anticipé de l'épargne d'un contrat d'assurance vie, en totalité ou en partie.",
+      ar: "سحب مبكر لكل ادخار عقد التأمين على الحياة أو لجزء منه.", en: "Early withdrawal of all or part of the savings in a life policy." },
+  },
+  {
+    id: "quittance", terme: { fr: "Quittance", ar: "وصل خلاص القسط", en: "Premium receipt" },
+    def: { fr: "Document qui détaille la prime, les taxes et le total payé par l'assuré.",
+      ar: "وثيقة تفصّل القسط والأداءات والمبلغ الذي دفعه المؤمَّن له.", en: "Document setting out the premium, the taxes and the total paid by the policyholder." },
+  },
+  {
+    id: "taxe-unique", terme: { fr: "Taxe unique sur les assurances", ar: "المعلوم الوحيد على التأمين", en: "Insurance tax" },
+    def: { fr: "Taxe ajoutée à la prime. La compagnie l'encaisse, puis la reverse à l'État.",
+      ar: "أداء يُضاف إلى القسط. تستخلصه الشركة ثم تدفعه إلى الدولة.", en: "Tax added to the premium. The company collects it, then pays it to the State." },
+  },
+  {
+    id: "groupe-maladie", terme: { fr: "Assurance groupe maladie", ar: "التأمين الجماعي على المرض", en: "Group health insurance" },
+    def: { fr: "Contrat signé par un employeur pour rembourser une partie des soins de ses salariés, en plus du régime public.",
+      ar: "عقد يبرمه المشغّل لاسترجاع جزء من مصاريف علاج أعوانه، إضافة إلى النظام العمومي.", en: "Policy taken out by an employer to reimburse part of its employees' medical costs, on top of the public scheme." },
+  },
+  {
+    id: "opcvm", terme: { fr: "Organisme de placement collectif en valeurs mobilières", ar: "مؤسسات التوظيف الجماعي", en: "Collective investment fund" }, sigle: "OPCVM",
+    def: { fr: "Fonds qui réunit l'argent de nombreux épargnants pour acheter des actions et des obligations.",
+      ar: "صندوق يجمع أموال عدد كبير من المدخرين لشراء أسهم وسندات.", en: "Fund that pools the money of many savers to buy shares and bonds." },
+  },
+  {
+    id: "flux-tresorerie", terme: { fr: "Flux de trésorerie", ar: "التدفقات النقدية", en: "Cash flows" },
+    def: { fr: "Argent réellement entré et sorti pendant l'année, différent du bénéfice comptable.",
+      ar: "الأموال التي دخلت وخرجت فعلا خلال السنة، وهي غير الربح المحاسبي.", en: "Money that actually came in and went out during the year, as opposed to accounting profit." },
+  },
 ];
 
 /** Texte sans accents ni casse, sans signes diacritiques arabes : la recherche tolère « sinistre » ou « Sinistré ». */

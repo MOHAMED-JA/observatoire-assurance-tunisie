@@ -392,7 +392,8 @@ export async function think(text: string, o: BrainOptions): Promise<Thought | nu
   const bare = p.tokens.filter((t) => !STOPWORDS.has(t)).length <= 3 && !cs.length && !p.years.length && !p.w.evolution && !ASK_WHO.test(q);
   if (!cs.length && !p.years.length && !p.w.rankHigh && !p.w.rankLow && !p.gouv && (define || bare)) {
     const t = findTerm(q, locale);
-    const g = t ? undefined : findGeneral(q);
+    // pour un mot du contrat, la définition générale et sa réserve passent avant le glossaire
+    const g = !t || ["franchise", "avenant", "bonus-malus"].includes(t.id) ? findGeneral(q) : undefined;
     if (g) return ok(`${L(...g.d)} ${L("C'est une définition générale : votre contrat précise la vôtre.", "هذا تعريف عام: عقدك يحدد التفاصيل.", "This is a general definition: your contract sets the details.")}`, { page: PATHS.learn });
     if (t && (define || !["ef", "share", "hhi", "ratio", "agents", "market"].includes(p.metric?.kind ?? ""))) {
       const a = p.metric?.kind === "ratio" ? answer(text, kb, locale, undefined, now.getFullYear()) : null;

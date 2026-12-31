@@ -64,7 +64,7 @@ export function LexiqueCours({ termes, textes, locale }: { termes: TermeVu[]; te
   const basculer = (id: string, x: boolean) => setOuverts((o) => (x === o.includes(id) ? o : x ? [...o, id] : o.filter((y) => y !== id)));
 
   return (
-    <div data-testid="cours-lexique">
+    <div data-sans-mots data-testid="cours-lexique">
       <form role="search" onSubmit={(e) => { e.preventDefault(); champ.current?.blur(); }} className="rounded-xl border border-line bg-surface p-4">
         <label htmlFor="cours-lexique-q" className="block text-base font-semibold">{t.lexiqueChercher}</label>
         <div className="relative mt-2">
