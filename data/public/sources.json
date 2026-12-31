@@ -6,11 +6,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:04:25Z",
-  "dernier_succes": "2026-12-31T13:04:25Z",
+  "derniere_verification": "2026-12-31T23:07:19Z",
+  "dernier_succes": "2026-12-31T23:07:19Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-31T23:07:09Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-31T13:04:14Z",
     "rien_de_neuf",
@@ -105,11 +110,6 @@
     "2026-12-22T14:43:48Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-22T13:25:19Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -118,13 +118,18 @@
   "nom": "BCT : cours moyens du marché interbancaire",
   "url": "https://www.bct.gov.tn/bct/siteprod/cours.jsp",
   "frequence": "quotidienne",
-  "statut": "ok",
-  "couleur": "vert",
-  "derniere_verification": "2026-12-31T12:58:55Z",
+  "statut": "degrade",
+  "couleur": "orange",
+  "derniere_verification": "2026-12-31T22:51:26Z",
   "dernier_succes": "2026-12-31T12:58:55Z",
   "derniere_publication": "2026-12-29",
-  "message": null,
+  "message": "HTTP 500",
   "historique": [
+   [
+    "2026-12-31T22:50:44Z",
+    "echec",
+    0
+   ],
    [
     "2026-12-31T12:58:46Z",
     "rien_de_neuf",
@@ -219,11 +224,6 @@
     "2026-12-22T22:25:00Z",
     "succes",
     2
-   ],
-   [
-    "2026-12-22T14:39:05Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -232,13 +232,18 @@
   "nom": "BCT : indicateurs monétaires et financiers quotidiens",
   "url": "https://www.bct.gov.tn/bct/siteprod/indicateurs.jsp",
   "frequence": "quotidienne",
-  "statut": "ok",
-  "couleur": "vert",
-  "derniere_verification": "2026-12-31T12:58:46Z",
+  "statut": "degrade",
+  "couleur": "orange",
+  "derniere_verification": "2026-12-31T22:50:44Z",
   "dernier_succes": "2026-12-31T12:58:46Z",
   "derniere_publication": "2026-12-31",
-  "message": null,
+  "message": "HTTP 500",
   "historique": [
+   [
+    "2026-12-31T22:50:12Z",
+    "echec",
+    0
+   ],
    [
     "2026-12-31T12:58:44Z",
     "rien_de_neuf",
@@ -333,11 +338,6 @@
     "2026-12-22T14:39:01Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-22T13:18:55Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -346,13 +346,18 @@
   "nom": "BCT : taux d'intérêt directeur (série mensuelle)",
   "url": "https://www.bct.gov.tn/bct/siteprod/tableau_statistique_a.jsp?params=PL203260",
   "frequence": "evenementielle",
-  "statut": "ok",
-  "couleur": "vert",
-  "derniere_verification": "2026-12-31T12:59:15Z",
+  "statut": "degrade",
+  "couleur": "orange",
+  "derniere_verification": "2026-12-31T22:52:48Z",
   "dernier_succes": "2026-12-31T12:59:15Z",
   "derniere_publication": "2026-11-30",
-  "message": null,
+  "message": "HTTP 500",
   "historique": [
+   [
+    "2026-12-31T22:52:07Z",
+    "echec",
+    0
+   ],
    [
     "2026-12-31T12:59:06Z",
     "rien_de_neuf",
@@ -447,11 +452,6 @@
     "2026-12-22T14:39:30Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-22T13:19:17Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -460,13 +460,18 @@
   "nom": "BCT : taux moyen mensuel du marché monétaire (TMM)",
   "url": "https://www.bct.gov.tn/bct/siteprod/tableau_statistique_a.jsp?params=PL203105",
   "frequence": "mensuelle",
-  "statut": "ok",
-  "couleur": "vert",
-  "derniere_verification": "2026-12-31T12:59:06Z",
+  "statut": "degrade",
+  "couleur": "orange",
+  "derniere_verification": "2026-12-31T22:52:07Z",
   "dernier_succes": "2026-12-31T12:59:06Z",
   "derniere_publication": "2026-11-30",
-  "message": null,
+  "message": "HTTP 500",
   "historique": [
+   [
+    "2026-12-31T22:51:26Z",
+    "echec",
+    0
+   ],
    [
     "2026-12-31T12:58:55Z",
     "rien_de_neuf",
@@ -561,11 +566,6 @@
     "2026-12-22T14:39:15Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-22T13:19:07Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -635,11 +635,16 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:02:28Z",
-  "dernier_succes": "2026-12-31T13:02:28Z",
+  "derniere_verification": "2026-12-31T22:58:06Z",
+  "dernier_succes": "2026-12-31T22:58:06Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-31T22:55:33Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-31T12:59:36Z",
     "rien_de_neuf",
@@ -734,11 +739,6 @@
     "2026-12-22T14:39:58Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-22T13:19:47Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -747,13 +747,18 @@
   "nom": "CGA : actualités",
   "url": "https://www.cga.gov.tn/index.php?id=143&L=0",
   "frequence": "quotidienne",
-  "statut": "ok",
-  "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:04:14Z",
+  "statut": "bloquee",
+  "couleur": "rouge",
+  "derniere_verification": "2026-12-31T23:07:09Z",
   "dernier_succes": "2026-12-31T13:04:14Z",
   "derniere_publication": "2026-12-30",
-  "message": null,
+  "message": "ConnectTimeout: timed out",
   "historique": [
+   [
+    "2026-12-31T23:04:23Z",
+    "echec",
+    0
+   ],
    [
     "2026-12-31T13:03:56Z",
     "rien_de_neuf",
@@ -848,11 +853,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:04:14Z",
-  "dernier_succes": "2026-12-31T13:04:14Z",
+  "derniere_verification": "2026-12-31T23:07:09Z",
+  "dernier_succes": "2026-12-31T23:07:09Z",
   "derniere_publication": "2025-12-31",
   "message": null,
   "historique": [
+   [
+    "2026-12-31T23:07:09Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-31T13:04:14Z",
     "rien_de_neuf",
@@ -947,11 +957,6 @@
     "2026-12-22T14:43:48Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-22T13:25:19Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -960,13 +965,18 @@
   "nom": "CGA : rapports annuels du secteur des assurances",
   "url": "https://www.cga.gov.tn/index.php?id=96&L=0",
   "frequence": "annuelle",
-  "statut": "ok",
-  "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:03:55Z",
+  "statut": "bloquee",
+  "couleur": "rouge",
+  "derniere_verification": "2026-12-31T23:04:21Z",
   "dernier_succes": "2026-12-31T13:03:55Z",
   "derniere_publication": "2026-12-25",
-  "message": null,
+  "message": "ConnectTimeout: timed out",
   "historique": [
+   [
+    "2026-12-31T23:01:36Z",
+    "echec",
+    0
+   ],
    [
     "2026-12-31T13:03:44Z",
     "rien_de_neuf",
@@ -1059,11 +1069,6 @@
    ],
    [
     "2026-12-22T14:43:36Z",
-    "rien_de_neuf",
-    0
-   ],
-   [
-    "2026-12-22T13:24:19Z",
     "rien_de_neuf",
     0
    ]
@@ -1172,13 +1177,18 @@
   "nom": "CGA : statistiques du marché de l'assurance",
   "url": "https://www.cga.gov.tn/index.php?id=53&L=0",
   "frequence": "annuelle",
-  "statut": "ok",
-  "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:03:10Z",
+  "statut": "bloquee",
+  "couleur": "rouge",
+  "derniere_verification": "2026-12-31T23:01:04Z",
   "dernier_succes": "2026-12-31T13:03:10Z",
   "derniere_publication": "2025-12-31",
-  "message": null,
+  "message": "ConnectTimeout: timed out",
   "historique": [
+   [
+    "2026-12-31T22:58:18Z",
+    "echec",
+    0
+   ],
    [
     "2026-12-31T13:02:39Z",
     "rien_de_neuf",
@@ -1273,11 +1283,6 @@
     "2026-12-22T14:42:32Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-22T13:22:19Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -1288,11 +1293,16 @@
   "frequence": "evenementielle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:03:42Z",
-  "dernier_succes": "2026-12-31T13:03:42Z",
-  "derniere_publication": "2026-12-11",
+  "derniere_verification": "2026-12-31T23:01:35Z",
+  "dernier_succes": "2026-12-31T23:01:35Z",
+  "derniere_publication": "2026-12-31",
   "message": null,
   "historique": [
+   [
+    "2026-12-31T23:01:24Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-31T13:03:30Z",
     "rien_de_neuf",
@@ -1387,11 +1397,6 @@
     "2026-12-22T14:43:25Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-22T13:24:07Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -1402,11 +1407,26 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:02:39Z",
-  "dernier_succes": "2026-12-31T13:02:39Z",
+  "derniere_verification": "2026-12-31T22:58:18Z",
+  "dernier_succes": "2026-12-31T22:58:18Z",
   "derniere_publication": "2026-09-09",
   "message": null,
   "historique": [
+   [
+    "2026-12-31T22:58:06Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-31T22:58:06Z",
+    "rien_de_neuf",
+    0
+   ],
+   [
+    "2026-12-31T22:58:06Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-31T13:02:28Z",
     "rien_de_neuf",
@@ -1491,21 +1511,6 @@
     "2026-12-30T22:58:54Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-30T12:47:17Z",
-    "rien_de_neuf",
-    0
-   ],
-   [
-    "2026-12-30T12:47:17Z",
-    "rien_de_neuf",
-    0
-   ],
-   [
-    "2026-12-30T12:47:17Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -1516,11 +1521,16 @@
   "frequence": "trimestrielle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:03:11Z",
-  "dernier_succes": "2026-12-31T13:03:11Z",
+  "derniere_verification": "2026-12-31T23:01:05Z",
+  "dernier_succes": "2026-12-31T23:01:05Z",
   "derniere_publication": "2026-10-21",
   "message": null,
   "historique": [
+   [
+    "2026-12-31T23:01:04Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-31T13:03:10Z",
     "rien_de_neuf",
@@ -1615,11 +1625,6 @@
     "2026-12-22T14:43:04Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-22T13:23:46Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -1630,11 +1635,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:03:30Z",
-  "dernier_succes": "2026-12-31T13:03:30Z",
+  "derniere_verification": "2026-12-31T23:01:24Z",
+  "dernier_succes": "2026-12-31T23:01:24Z",
   "derniere_publication": "2025-12-31",
   "message": null,
   "historique": [
+   [
+    "2026-12-31T23:01:05Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-31T13:03:11Z",
     "rien_de_neuf",
@@ -1729,11 +1739,6 @@
     "2026-12-22T14:43:05Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-22T13:23:47Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -1771,13 +1776,18 @@
   "nom": "Ministère des Finances : lois de finances",
   "url": "https://www.finances.gov.tn/fr/loi_finance",
   "frequence": "quotidienne",
-  "statut": "ok",
-  "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:04:29Z",
+  "statut": "degrade",
+  "couleur": "orange",
+  "derniere_verification": "2026-12-31T23:10:05Z",
   "dernier_succes": "2026-12-31T13:04:29Z",
   "derniere_publication": null,
-  "message": null,
+  "message": "aucune page de rubrique n'a pu être lue",
   "historique": [
+   [
+    "2026-12-31T23:07:19Z",
+    "echec",
+    0
+   ],
    [
     "2026-12-31T13:04:25Z",
     "rien_de_neuf",
@@ -1872,11 +1882,6 @@
     "2026-12-22T14:44:11Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-22T13:25:32Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -1887,11 +1892,16 @@
   "frequence": "quotidienne",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:03:56Z",
-  "dernier_succes": "2026-12-31T13:03:56Z",
+  "derniere_verification": "2026-12-31T23:04:23Z",
+  "dernier_succes": "2026-12-31T23:04:23Z",
   "derniere_publication": "2026-12-23",
   "message": null,
   "historique": [
+   [
+    "2026-12-31T23:04:21Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-31T13:03:55Z",
     "rien_de_neuf",
@@ -1986,11 +1996,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:03:44Z",
-  "dernier_succes": "2026-12-31T13:03:44Z",
+  "derniere_verification": "2026-12-31T23:01:36Z",
+  "dernier_succes": "2026-12-31T23:01:36Z",
   "derniere_publication": "2025-12-31",
   "message": null,
   "historique": [
+   [
+    "2026-12-31T23:01:35Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-31T13:03:42Z",
     "rien_de_neuf",
@@ -2085,11 +2100,6 @@
     "2026-12-22T14:43:35Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-22T13:24:17Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -2154,11 +2164,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:04:14Z",
-  "dernier_succes": "2026-12-31T13:04:14Z",
+  "derniere_verification": "2026-12-31T23:07:09Z",
+  "dernier_succes": "2026-12-31T23:07:09Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-31T23:07:09Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-31T13:04:14Z",
     "rien_de_neuf",
@@ -2253,11 +2268,6 @@
     "2026-12-22T14:43:48Z",
     "rien_de_neuf",
     0
-   ],
-   [
-    "2026-12-22T13:25:19Z",
-    "rien_de_neuf",
-    0
    ]
   ]
  },
@@ -2266,13 +2276,18 @@
   "nom": "INS : indice des prix à la consommation",
   "url": "https://www.ins.tn/",
   "frequence": "mensuelle",
-  "statut": "ok",
-  "couleur": "vert",
-  "derniere_verification": "2026-12-31T12:59:36Z",
+  "statut": "bloquee",
+  "couleur": "rouge",
+  "derniere_verification": "2026-12-31T22:55:33Z",
   "dernier_succes": "2026-12-31T12:59:36Z",
   "derniere_publication": "2026-12-05",
-  "message": null,
+  "message": "ConnectTimeout: timed out",
   "historique": [
+   [
+    "2026-12-31T22:52:48Z",
+    "echec",
+    0
+   ],
    [
     "2026-12-31T12:59:15Z",
     "rien_de_neuf",
@@ -2365,11 +2380,6 @@
    ],
    [
     "2026-12-22T14:39:37Z",
-    "rien_de_neuf",
-    0
-   ],
-   [
-    "2026-12-22T13:19:26Z",
     "rien_de_neuf",
     0
    ]
@@ -2480,11 +2490,16 @@
   "frequence": "annuelle",
   "statut": "ok",
   "couleur": "vert",
-  "derniere_verification": "2026-12-31T13:04:14Z",
-  "dernier_succes": "2026-12-31T13:04:14Z",
+  "derniere_verification": "2026-12-31T23:07:09Z",
+  "dernier_succes": "2026-12-31T23:07:09Z",
   "derniere_publication": null,
   "message": null,
   "historique": [
+   [
+    "2026-12-31T23:07:09Z",
+    "rien_de_neuf",
+    0
+   ],
    [
     "2026-12-31T13:04:14Z",
     "rien_de_neuf",
@@ -2577,11 +2592,6 @@
    ],
    [
     "2026-12-22T14:43:48Z",
-    "rien_de_neuf",
-    0
-   ],
-   [
-    "2026-12-22T13:25:19Z",
     "rien_de_neuf",
     0
    ]

@@ -1383,9 +1383,9 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/cotunace_efd311217.pdf",
    "sha256": "4e046763a56e725b36b075b8f308025da3f1d4d282aba530c4356557addde27d",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261231231040/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/cotunace_efd311217.pdf",
+   "archive_le": "2026-12-31T23:10:40Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/gat_vie_efd311217.pdf",
@@ -1600,9 +1600,9 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD311215.pdf",
    "sha256": "9fd549fbbbb083f78b6064472f536c68c054765654904c0f57670795d719a7ef",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20261231231121/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/STAR_EFD311215.pdf",
+   "archive_le": "2026-12-31T23:11:21Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COTINACE_EFD311215.pdf",
@@ -3784,72 +3784,72 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim23_astree.pdf",
    "sha256": "bf85dc2d36a4a7daefb93d891953a0055245c8eee6fb3bfc398e2e533ddff507",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20261231231157/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim23_astree.pdf",
+   "archive_le": "2026-12-31T23:11:57Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim23_star.pdf",
    "sha256": "347561fccc97f9f5c3f094099f44467800a8f42ba3df1b0bcfa857d5b70f28f6",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240217021638/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim23_star.pdf",
+   "archive_le": "2024-02-17T02:16:38Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim23_assurances_mag_vie.pdf",
    "sha256": "969e52234098654f190c0e3b459cf9fb3a950571437235f97c0caaa8fae20dc2",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250504044000/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim23_assurances_mag_vie.pdf",
+   "archive_le": "2025-05-04T04:40:00Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim23_assurances_mag.pdf",
    "sha256": "8af16b245edc9367d17719b25c1fdd5db15292f1f64202c9578d80c4f692107d",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20250504122252/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim23_assurances_mag.pdf",
+   "archive_le": "2025-05-04T12:22:52Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim23_ami_assurances.pdf",
    "sha256": "5f57b73f71fac13736695bddead321997464b520ecad6288c7e4e51c21c1e6d0",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20240811175655/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_2trim23_ami_assurances.pdf",
+   "archive_le": "2024-08-11T17:56:55Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim23_astree.pdf",
    "sha256": "4b1698eb4c7e9962d7dbac25fb45ec6151fb83d0fef5f51b8f8856cde7a99875",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260209174136/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim23_astree.pdf",
+   "archive_le": "2026-02-09T17:41:36Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/mag_vie.pdf",
    "sha256": "375d51291aee3b2bae4fe6641e34f126ec8a254cfbae20d97f71350cf0c056bb",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260209180755/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/mag_vie.pdf",
+   "archive_le": "2026-02-09T18:07:55Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim23_star.pdf",
    "sha256": "d24523adff590ca5ef0d6cf846b50c52598f0b2affc29057bc0357b67b6b8f6a",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260209184409/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim23_star.pdf",
+   "archive_le": "2026-02-09T18:44:09Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim23_bh_assurance.pdf",
    "sha256": "d8ae6014ebf39cbe9b3a21a4dcd48e5e0d18340ee147cceb3724abb1c2abe7c3",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260209185026/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim23_bh_assurance.pdf",
+   "archive_le": "2026-02-09T18:50:26Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim23_tunis_re.pdf",
    "sha256": "de7c9393ca40ef97aba5baa5937ae3397647a71a059c17adca8890b4b53cf07c",
-   "archive": null,
-   "archive_le": null,
-   "statut": "en_attente"
+   "archive": "https://web.archive.org/web/20260209182144/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/indic_3trim23_tunis_re.pdf",
+   "archive_le": "2026-02-09T18:21:44Z",
+   "statut": "existant"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/indicateurs/assurances_mag.pdf",
@@ -7924,12 +7924,19 @@
    "archive": null,
    "archive_le": null,
    "statut": "en_attente"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/cmf/acteurs/Liste%20APE%2031-12-2026.pdf",
+   "sha256": "16e1689236fd2b0c33aa2d59647c3be3bf56eb91979575ab5138095a263d7db9",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
   }
  ],
  "resume": {
-  "archive": 261,
-  "existant": 254,
-  "echec": 25,
-  "en_attente": 592
+  "archive": 264,
+  "existant": 263,
+  "echec": 23,
+  "en_attente": 583
  }
 }
