@@ -1,5 +1,23 @@
 [
  {
+  "source_id": "societes_actualites",
+  "titre_ar": null,
+  "langue": "fr",
+  "avis": false,
+  "cle": "star-alyssa-vie-2026",
+  "editeur": "STAR",
+  "site": "cmf.tn",
+  "titre": "Projet de transfert du portefeuille d’assurances Vie et Capitalisation de la STAR à la société « Alyssa Vie »",
+  "date": "2026-12-30",
+  "extrait": "La société Alyssa Vie a été créée par la STAR, dans le cadre de la réorganisation de ses activités […]. La réalisation de l’opération interviendra après obtention de l’autorisation du ministère des Finances […]. Approbation ministérielle et réalisation opérationnelle (Avril-Mai 2027).",
+  "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/communiques/star_communique_de_presse_30.12.2026.pdf",
+  "image_url": null,
+  "image": "actualites/societes-a3fd191c88fc.webp",
+  "largeur": 1200,
+  "hauteur": 750,
+  "vu_le": "2027-01-01T17:16:52Z"
+ },
+ {
   "source_id": "cga_actualites",
   "cle": "495",
   "titre": "Résultats consultation N° 11/2026 (désignation d’un commissaire aux comptes pour la période : 2026-2027-2028)",

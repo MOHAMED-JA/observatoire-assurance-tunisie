@@ -1,5 +1,5 @@
 {
- "note": "Nouvelles de compagnies, de courtiers et de cabinets relevées à la main sur leur site ou leur page officielle ; titre et extrait tels que publiés, photo réduite. « document » : copie intégrale publiée avec l'autorisation écrite de l'auteur, mention des droits dans « droits ».",
+ "note": "Nouvelles de compagnies, de courtiers et de cabinets relevées à la main sur leur site ou leur page officielle, ou dans leurs communiqués publiés par le CMF ; titre et extrait tels que publiés, photo réduite. « document » : copie intégrale publiée avec l'autorisation écrite de l'auteur, mention des droits dans « droits ».",
  "actualites": [
   {
    "cle": "lloyd-escda-2027",
@@ -61,6 +61,20 @@
    "document": "documents/sl-advisory-newsletter-01-2026-12.pdf",
    "pages": 7,
    "droits": "© SL ADVISORY – Tous droits réservés. Reproduit avec l'aimable autorisation de l'auteur."
+  },
+  {
+   "cle": "star-alyssa-vie-2026",
+   "editeur": "STAR",
+   "site": "cmf.tn",
+   "titre": "Projet de transfert du portefeuille d’assurances Vie et Capitalisation de la STAR à la société « Alyssa Vie »",
+   "date": "2026-12-30",
+   "extrait": "La société Alyssa Vie a été créée par la STAR, dans le cadre de la réorganisation de ses activités […]. La réalisation de l’opération interviendra après obtention de l’autorisation du ministère des Finances […]. Approbation ministérielle et réalisation opérationnelle (Avril-Mai 2027).",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/communiques/star_communique_de_presse_30.12.2026.pdf",
+   "image_url": null,
+   "image": "actualites/societes-a3fd191c88fc.webp",
+   "largeur": 1200,
+   "hauteur": 750,
+   "vu_le": "2027-01-01T17:16:52Z"
   }
  ]
 }

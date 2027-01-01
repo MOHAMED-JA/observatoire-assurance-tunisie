@@ -53,7 +53,7 @@ function Article({ item, locale, now, lead }: { item: PressItem; locale: SiteLoc
       <div className={cn("flex min-w-0 flex-1 flex-col", lead ? "justify-center gap-3 p-5 md:p-7" : "gap-2 p-3.5 sm:p-4")}>
         {lead && <p className="text-xs font-semibold text-accent">{t.headline}</p>}
         <Meta item={item} locale={locale} now={now} />
-        <H className={cn("text-balance font-semibold leading-snug", lead ? "font-display text-lg md:text-2xl md:leading-tight" : "line-clamp-4 text-[0.95rem] sm:text-base")}>
+        <H className={cn("text-balance font-semibold leading-snug", lead ? "font-display text-lg md:text-2xl md:leading-tight" : "line-clamp-5 text-[0.95rem] sm:line-clamp-4 sm:text-base")}>
           {/* toute la carte ouvre l'article chez son éditeur */}
           <a href={item.document ? `${BASE}/${item.document}` : item.url} target="_blank" rel="noopener" lang={title.lang} dir={title.lang === "ar" ? "rtl" : "ltr"} className="block after:absolute after:inset-0 focus-visible:outline-none">
             {title.text}<span className="sr-only" lang={locale}> {t.newTab}</span>
