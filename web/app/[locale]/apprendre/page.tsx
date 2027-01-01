@@ -11,6 +11,8 @@ import { getAnalysis, getBenchmark, getCompanies, getMarket } from "@/lib/data";
 import { pctSign, numberFormat, toNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getApprendreDict, remplir } from "@/lib/i18n-apprendre";
+import { EtudeGuidee } from "@/components/etude";
+import { etudes } from "@/lib/etude";
 import { PATHS } from "@/lib/nav";
 import type { SectorValue } from "@/lib/types";
 import { unitLabel } from "@/lib/data-labels";
@@ -68,7 +70,8 @@ export default async function ApprendrePage({ params }: { params: Promise<{ loca
   const { locale } = await params;
   const t = getApprendreDict(locale);
   const noms = new Map(getCompanies().map((c) => [c.id, companyName(c.nom)]));
-  const pool = poolExercices(getBenchmark(), getMarket().secteur?.parts ?? [], (id, libelle) => (id && noms.get(id)) || libelle);
+  const b = getBenchmark();
+  const pool = poolExercices(b, getMarket().secteur?.parts ?? [], (id, libelle) => (id && noms.get(id)) || libelle);
   const sp = getSpacesDict(locale).tabs;
   return (
     <>
@@ -76,7 +79,7 @@ export default async function ApprendrePage({ params }: { params: Promise<{ loca
       <PageTabs locale={locale} tabs={[{ id: "cours", label: sp.cours! }, { id: "glossaire", label: sp.glossaire! }, { id: "exercices", label: sp.exercices! }]}>
         <PageTab id="cours"><OngletCours locale={locale} /></PageTab>
         <PageTab id="glossaire"><Glossaire termes={GLOSSAIRE} exemples={exemples(locale)} nav={getDict(locale).nav as Record<string, string>} locale={locale} /></PageTab>
-        <PageTab id="exercices"><Exercices pool={pool} locale={locale} /></PageTab>
+        <PageTab id="exercices"><EtudeGuidee {...etudes(b, locale)} locale={locale} /><Exercices pool={pool} locale={locale} /></PageTab>
       </PageTabs>
     </>
   );
