@@ -1,8 +1,11 @@
-"""Actualités publiées par la FTUSA et par le CGA (vérifié le 23/12/2026).
+"""Actualités de la FTUSA et du CGA (vérifié le 23/12/2026), communiqués des assureurs au CMF (01/01/2027).
 
 FTUSA : la page « Actualités » donne titre, date, vignette et lien ; la page de l'article donne l'extrait et la photo
 que la FTUSA destine au partage (`og:description`, `og:image`). CGA : le carrousel (`id=144`) et la liste
 (`id=143`), en français (`L=0`) et en arabe (sans `L`), reliés par le même numéro d'actualité.
+
+CMF : « Communiqués des sociétés », toutes activités confondues. Le nom de la société termine le titre (« Communiqué de
+presse : STAR ») : seuls les assureurs reconnus sans ambiguïté sont gardés, et l'extrait est lu dans le PDF.
 
 On ne reprend que le titre, un court extrait et une photo réduite, avec la source et le lien : l'article complet se
 lit sur le site qui l'a publié.
@@ -25,6 +28,11 @@ from oat.sources import StructureChanged
 
 SID_FTUSA = "ftusa_actualites"
 SID_CGA = "cga_actualites"
+SID_CMF = "cmf_communiques"
+CMF_ROOT = "https://www.cmf.tn/"
+CMF_LIST_URL = CMF_ROOT + "?q=informations-des-soci-t-s"
+CMF_DEPUIS = date(2026, 1, 1)
+CMF_PAGES_MAX = 12  # première lecture seulement ; ensuite, la première page couvre plusieurs semaines
 FTUSA_LIST_URL = "https://www.ftusanet.org/actualites/"
 CGA_ROOT = "https://www.cga.gov.tn/"
 CGA_LISTS_FR = (CGA_ROOT + "index.php?id=144&L=0", CGA_ROOT + "index.php?id=143&L=0")
@@ -37,7 +45,7 @@ _MOIS = {"jan": 1, "fev": 2, "mar": 3, "avr": 4, "mai": 5, "juin": 6, "juil": 7,
          "nov": 11, "dec": 12}
 _DATE_FR = re.compile(r"\b(\d{1,2})(?:er)?\s+([a-z]{3,9})\.?\s+(20\d{2})\b")
 _DMY = re.compile(r"\b(\d{2})\.(\d{2})\.(\d{4})\b")
-_AVIS = re.compile(r"\bavis\b|\bAO\s*\d|appel\s+d.offres|consultation|concours|cahier\s+des\s+charges|"
+_AVIS = re.compile(r"\bavis\b|\bAO\s*\d|appel\s+d.offres|candidature|consultation|concours|cahier\s+des\s+charges|"
                    r"استشار|طلب\s*عروض|مناظر", re.I)
 _ARABE = re.compile(r"[\u0600-\u06ff]")
 
@@ -206,6 +214,60 @@ def parse_cga_article(page: str) -> tuple[str | None, str | None]:
         a.extract()
     paras = [nettoyer(p.get_text(" ")) for p in item.find_all("p")]
     return abreger(next((p for p in paras if len(p) >= 80), "")), image
+
+
+@dataclass(frozen=True)
+class CommuniqueCmf:
+    societe: str      # nom écrit après les deux-points, à la fin du titre
+    actu: Actualite
+
+
+def cmf_list_url(page: int) -> str:
+    return CMF_LIST_URL if page == 0 else f"{CMF_LIST_URL}&page={page}"
+
+
+def parse_cmf_list(page: str) -> list[CommuniqueCmf]:
+    """Une page de la liste, toutes sociétés confondues ; l'adresse est celle de la fiche, pas encore du PDF."""
+    out: list[CommuniqueCmf] = []
+    for row in BeautifulSoup(page, "html.parser").select(".view-content .views-row"):
+        a, jour = row.select_one("h2 a[href]"), row.select_one("[content][property='dc:date']")
+        if a is None or jour is None:
+            continue
+        titre, url = nettoyer(a.get_text(" ")), urljoin(CMF_ROOT, str(a["href"]))
+        cle = parse_qs(urlparse(url).query).get("q", [""])[0]
+        if cle and ":" in titre:
+            out.append(CommuniqueCmf(titre.rsplit(":", 1)[1].strip(" «»\"."),
+                                     Actualite(cle, titre, url, date.fromisoformat(str(jour["content"])[:10]), None)))
+    if not out:
+        raise StructureChanged(SID_CMF, "communiqués des sociétés (CMF) : aucune ligne reconnue")
+    return out
+
+
+def parse_cmf_fiche(page: str) -> str | None:
+    """Adresse du PDF du communiqué."""
+    lien = BeautifulSoup(page, "html.parser").select_one("a[href*='/emetteurs/'][href$='.pdf']")
+    return urljoin(CMF_ROOT, str(lien["href"]).replace(" ", "%20")) if lien else None
+
+
+_INTITULE = re.compile(r"Intitulé de l.opération\s*:\s*(.+?\S)\s*\.\s", re.S)
+_ANNONCE = re.compile(r"^.{0,300}?ce qui suit\s*:\s*", re.S)
+
+
+def lire_communique(texte: str) -> tuple[str | None, str | None]:
+    """(intitulé de l'opération quand la société en donne un, extrait) d'un communiqué. L'en-tête (société, siège
+    social) est laissé de côté : le texte commence à la première longue ligne qui suit le siège social."""
+    lignes = [nettoyer(x) for x in texte.replace("\f", "\n").splitlines()]
+    siege = next((i for i, x in enumerate(lignes) if _fold(x).startswith("siege social")), None)
+    if siege is None:
+        return None, None
+    debut = next((i for i in range(siege + 1, len(lignes)) if len(lignes[i]) >= 55), None)
+    if debut is None:
+        return None, None
+    corps = _ANNONCE.sub("", " ".join(x.lstrip("•\uf0b7\uf0d8- ") for x in lignes[debut:] if x), count=1)
+    intitule = _INTITULE.search(corps)
+    if intitule:  # devient le titre : inutile de le répéter dans l'extrait
+        return intitule[1], abreger(corps.replace(intitule[0], "", 1))
+    return None, abreger(corps)
 
 
 def reduire_photo(contenu: bytes) -> bytes | None:

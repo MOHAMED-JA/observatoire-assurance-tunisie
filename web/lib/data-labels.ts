@@ -186,6 +186,7 @@ export const SOURCES_EN: Record<string, string> = {
   cmf_ape: "CMF: list of companies that raise funds from the public (listing status)",
   cmf_etats: "CMF: annual financial statements of the companies",
   cmf_indic_trim: "CMF: quarterly activity indicators",
+  cmf_communiques: "CMF: announcements of the insurers",
   cmf_rapports: "CMF: annual reports of the companies",
   cna_algerie: "CNA (Algeria): Algerian insurance market, for the three-country comparison",
   finances_lois: "Ministry of Finance: finance laws",

@@ -13,7 +13,8 @@
    "image": "actualites/societes-06590dc6b982.webp",
    "largeur": 640,
    "hauteur": 800,
-   "vu_le": "2026-12-24T20:58:25Z"
+   "vu_le": "2026-12-24T20:58:25Z",
+   "societe_id": 12
   },
   {
    "cle": "al-baraka-escda-2027",
@@ -27,7 +28,8 @@
    "image": "actualites/societes-65b9b02e5545.webp",
    "largeur": 1200,
    "hauteur": 675,
-   "vu_le": "2026-12-24T20:58:25Z"
+   "vu_le": "2026-12-24T20:58:25Z",
+   "societe_id": 23
   },
   {
    "cle": "olea-escda-2027",
@@ -71,10 +73,11 @@
    "extrait": "La société Alyssa Vie a été créée par la STAR, dans le cadre de la réorganisation de ses activités […]. La réalisation de l’opération interviendra après obtention de l’autorisation du ministère des Finances […]. Approbation ministérielle et réalisation opérationnelle (Avril-Mai 2027).",
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/communiques/star_communique_de_presse_30.12.2026.pdf",
    "image_url": null,
-   "image": "actualites/societes-a3fd191c88fc.webp",
-   "largeur": 1200,
-   "hauteur": 750,
-   "vu_le": "2027-01-01T17:16:52Z"
+   "image": null,
+   "largeur": null,
+   "hauteur": null,
+   "vu_le": "2027-01-01T17:16:52Z",
+   "societe_id": 5
   }
  ]
 }

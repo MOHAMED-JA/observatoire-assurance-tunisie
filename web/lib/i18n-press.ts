@@ -8,7 +8,7 @@ export interface PressDict {
 const DICT: Record<SiteLocale, PressDict> = {
   fr: {
     title: "Actualités du secteur",
-    intro: "Les nouvelles publiées par la Fédération tunisienne des sociétés d'assurances (FTUSA) et le Comité général des assurances (CGA), relevées deux fois par jour sur leurs sites, et les distinctions et publications des compagnies, courtiers et cabinets.",
+    intro: "Les nouvelles publiées par la Fédération tunisienne des sociétés d'assurances (FTUSA) et le Comité général des assurances (CGA), relevées deux fois par jour sur leurs sites, les communiqués des compagnies publiés par le Conseil du marché financier (CMF), et les distinctions et publications des compagnies, courtiers et cabinets.",
     filter: "Afficher", filters: { tout: "Tout", ftusa: "FTUSA", cga: "CGA", societes: "Compagnies, courtiers et cabinets", avis: "Avis et consultations" },
     headline: "À la une", isNew: "Nouveau", notice: "Avis", read: "Lire l'article sur {s}", newTab: "(nouvel onglet)", empty: "Aucune actualité pour ce choix.",
     all: "Toutes les actualités",
@@ -19,7 +19,7 @@ const DICT: Record<SiteLocale, PressDict> = {
   },
   ar: {
     title: "أخبار القطاع",
-    intro: "الأخبار التي تنشرها الجامعة التونسية لشركات التأمين والهيئة العامة للتأمين، تُجمع من موقعيهما مرتين في اليوم، مع جوائز الشركات والوسطاء ومكاتب الاستشارة ومنشوراتهم.",
+    intro: "الأخبار التي تنشرها الجامعة التونسية لشركات التأمين والهيئة العامة للتأمين، تُجمع من موقعيهما مرتين في اليوم، وبلاغات الشركات المنشورة لدى هيئة السوق المالية، مع جوائز الشركات والوسطاء ومكاتب الاستشارة ومنشوراتهم.",
     filter: "عرض", filters: { tout: "الكل", ftusa: "الجامعة", cga: "الهيئة العامة للتأمين", societes: "الشركات والوسطاء والمكاتب", avis: "إعلانات واستشارات" },
     headline: "الخبر الأبرز", isNew: "جديد", notice: "إعلان", read: "اقرأ المقال على {s}", newTab: "(علامة تبويب جديدة)", empty: "لا توجد أخبار لهذا الاختيار.",
     all: "كل الأخبار",
@@ -30,7 +30,7 @@ const DICT: Record<SiteLocale, PressDict> = {
   },
   en: {
     title: "Sector news",
-    intro: "News published by the Tunisian Federation of Insurance Companies (FTUSA) and the General Insurance Committee (CGA), collected twice a day from their websites, plus awards and publications from insurers, brokers and consultancies. Titles stay in the language they were published in.",
+    intro: "News published by the Tunisian Federation of Insurance Companies (FTUSA) and the General Insurance Committee (CGA), collected twice a day from their websites, announcements by insurers published by the Financial Market Council (CMF), plus awards and publications from insurers, brokers and consultancies. Titles stay in the language they were published in.",
     filter: "Show", filters: { tout: "All", ftusa: "FTUSA", cga: "CGA", societes: "Insurers, brokers and consultancies", avis: "Notices and tenders" },
     headline: "Top story", isNew: "New", notice: "Notice", read: "Read the article on {s}", newTab: "(new tab)", empty: "No news for this choice.",
     all: "All news",

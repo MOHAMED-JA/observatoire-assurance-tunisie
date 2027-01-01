@@ -2,12 +2,14 @@ import type { SiteLocale } from "./format";
 
 /** Actualité publiée par la FTUSA, le CGA, une compagnie, un courtier ou un cabinet (data/public/actualites.json) : l'article complet reste chez l'éditeur. */
 export interface PressItem {
-  source_id: "ftusa_actualites" | "cga_actualites" | "societes_actualites"; cle: string; titre: string; titre_ar: string | null; langue: string;
+  source_id: "ftusa_actualites" | "cga_actualites" | "cmf_communiques" | "societes_actualites"; cle: string; titre: string; titre_ar: string | null; langue: string;
   date: string | null; extrait: string | null; url: string; image: string | null; largeur: number | null; hauteur: number | null; avis: boolean;
   /** instant de la première lecture par le collecteur */
   vu_le?: string;
   /** compagnie, courtier ou cabinet qui publie la nouvelle, et son site */
   editeur?: string; site?: string;
+  /** compagnie du référentiel concernée, et son logo, montré à la place d'une photo */
+  societe_id?: number; logo?: string | null;
   /** la photo de la cérémonie vient d'un autre site que l'annonce */
   credit_photo?: string;
   /** document publié en entier sur le site avec l'autorisation de son auteur : PDF, nombre de pages, auteur et mention des droits */

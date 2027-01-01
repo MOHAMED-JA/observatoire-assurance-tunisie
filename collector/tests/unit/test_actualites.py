@@ -1,4 +1,4 @@
-"""Actualités de la FTUSA et du CGA, sur des extraits réels des deux sites (23/12/2026)."""
+"""Actualités de la FTUSA et du CGA (23/12/2026), communiqués du CMF (01/01/2027) : extraits réels des sites."""
 
 import io
 from datetime import date
@@ -99,7 +99,7 @@ def test_photo_reduite():
     assert ac.reduire_photo(b"<html>erreur</html>") is None
 
 
-def test_collecte_photo_et_non_relecture(store, make_client, tmp_path):
+def test_collecte_photo_et_non_relecture(store, make_client, tmp_path, monkeypatch):
     """Un passage garde titre, extrait et photo ; le suivant ne relit aucun article ; la photo absente n'arrête rien."""
     photo = io.BytesIO()
     Image.new("RGB", (1600, 1000), "navy").save(photo, "JPEG")
@@ -110,6 +110,8 @@ def test_collecte_photo_et_non_relecture(store, make_client, tmp_path):
         vues.append(u)
         if u == ac.FTUSA_LIST_URL:
             return httpx.Response(200, text=page("ftusa_liste.html"))
+        if "cmf.tn" in u:
+            return httpx.Response(200, text=page("cmf_liste.html" if "informations" in u else "cmf_fiche.html"))
         if "wp-content" in u:
             return httpx.Response(200, content=photo.getvalue()) if "convention1" in u else httpx.Response(404)
         if "ftusanet" in u:
@@ -121,8 +123,9 @@ def test_collecte_photo_et_non_relecture(store, make_client, tmp_path):
         listes = {"id=144&L=0": "cga_carrousel.html", "id=144": "cga_carrousel_ar.html"}
         return httpx.Response(200, text=page(listes.get(u.split("?")[1], "cga_liste.html")))
 
+    monkeypatch.setattr(ac, "CMF_PAGES_MAX", 1)  # aucune société dans cette base : rien à garder au CMF
     pc = PeriodicCollector(store, make_client(site), Alerts())
-    assert [o.statut for o in pc.actualites(tmp_path)] == ["succes", "succes"]
+    assert [o.statut for o in pc.actualites(tmp_path)] == ["succes", "succes", "rien_de_neuf"]
     items = [i for i in build_actualites(store) if i["source_id"] != "societes_actualites"]
     une = items[0]
     assert une["date"] == "2026-12-23" and une["largeur"] == 1200 and (tmp_path / une["image"].split("/")[1]).exists()
@@ -131,7 +134,7 @@ def test_collecte_photo_et_non_relecture(store, make_client, tmp_path):
     assert all(i["date"] >= "2023-01-01" for i in items)
     vues.clear()
     pc.actualites(tmp_path)
-    assert len(vues) == 3 and store.conn.execute("SELECT COUNT(*) FROM actualites").fetchone()[0] == len(items)
+    assert len(vues) == 4 and store.conn.execute("SELECT COUNT(*) FROM actualites").fetchone()[0] == len(items)
 
 
 def test_nouvelles_de_societes(store):
@@ -144,3 +147,58 @@ def test_nouvelles_de_societes(store):
         if i["image"]:
             photo = config.ACTUALITES_DIR.parent / i["image"]
             assert ac.taille(photo.read_bytes()) == (i["largeur"], i["hauteur"])
+
+
+STAR_CMF = """                     Avis des sociétés
+COMMUNIQUE DE PRESSE
+         SOCIETE TUNISIENNE D’ASSURANCES ET DE REASSURANCES
+                                « STAR »
+    Siège Social : 9 rue de la Palestine Espace des affaires Kheireddine 2060 La Goulette.
+
+La Société Tunisienne d’Assurances et de Réassurances « STAR » porte à la connaissance de
+ses actionnaires et du public ce qui suit :
+Intitulé de l'opération : Projet de transfert du portefeuille d’assurances Vie et Capitalisation
+de la STAR à la société « Alyssa Vie ».
+Présentation d'Alyssa Vie : La société Alyssa Vie a été créée par la STAR, dans le cadre de la
+réorganisation de ses activités, en tant que filiale.
+"""
+
+
+def test_cmf_liste_et_communique():
+    lus = ac.parse_cmf_list(page("cmf_liste.html"))
+    assert {"STAR", "TAWASOL GROUP HOLDING", "STB BANK", "Tunis Ré"} <= {c.societe for c in lus}
+    star = next(c.actu for c in lus if c.societe == "STAR")
+    assert star.date == date(2026, 12, 30) and star.cle == "communiqué-de-presse-star-32"
+    assert (ac.parse_cmf_fiche(page("cmf_fiche.html")) or "").endswith("star_communique_de_presse_30.12.2026.pdf")
+    titre, extrait = ac.lire_communique(STAR_CMF)
+    assert titre == ("Projet de transfert du portefeuille d’assurances Vie et Capitalisation de la STAR à la société "
+                     "« Alyssa Vie »")
+    assert extrait and extrait.startswith("Présentation d'Alyssa Vie : La société") and extrait.endswith("filiale.")
+    assert ac.lire_communique("PDF sans siège social") == (None, None)
+    with pytest.raises(StructureChanged):
+        ac.parse_cmf_list("<html></html>")
+
+
+def test_cmf_assureurs_seulement(store, make_client, tmp_path, monkeypatch):
+    """Banques et sociétés industrielles écartées ; le communiqué porte le nom et le logo de la compagnie."""
+    store.ensure_company("STAR")
+    store.ensure_company("TUNIS RE")
+    store.ensure_company("MAGHREBIA")
+    store.ensure_company("MAGHREBIA VIE")
+    monkeypatch.setattr("oat.sources.cmf.pdf_to_text", lambda _: STAR_CMF)
+
+    def site(req: httpx.Request) -> httpx.Response:
+        u = str(req.url)
+        if u.endswith(".pdf"):
+            return httpx.Response(200, content=b"%PDF")
+        # une adresse par fiche : la même servirait deux communiqués
+        nom = "tunisre" if "tunis-r" in u else "demo"
+        fiche = page("cmf_fiche.html").replace("star_communique", nom)
+        return httpx.Response(200, text=page("cmf_liste.html") if "informations" in u else fiche)
+
+    pc = PeriodicCollector(store, make_client(site), Alerts())
+    assert pc._communiques_cmf(tmp_path)[0] == 4  # Maghrebia et Maghrebia Vie : même jour, deux textes
+    items = [i for i in build_actualites(store) if i["source_id"] == ac.SID_CMF]
+    assert {i["editeur"] for i in items} == {"STAR", "TUNIS RE", "MAGHREBIA", "MAGHREBIA VIE"}
+    assert all(i["site"] == "cmf.tn" and i["image"] is None and "logo" in i for i in items)
+    assert pc._communiques_cmf(tmp_path)[0] == 0

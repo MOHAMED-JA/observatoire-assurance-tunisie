@@ -22,7 +22,7 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 | S12 | INS — data portal (API) | ❌ (hôte non autorisé dans l'environnement de test) | API | variable | à revoir |
 | S13 | JORT (iort.gov.tn) | ❌ (DNS non résolu) | — | Continue | à revoir |
 | S14 | CGA / FTUSA / BCT — actualités | ✅ | HTML / RSS (BCT) | Continue | 3 |
-| S14b | FTUSA et CGA — rubrique « Actualités du secteur » (titre, extrait, photo réduite) | ✅ | HTML | Deux fois par jour | 3 |
+| S14b | FTUSA, CGA et communiqués du CMF — rubrique « Actualités du secteur » (titre, extrait, photo réduite) | ✅ | HTML | Deux fois par jour | 3 |
 | S15 | CGA — rapports annuels du secteur (17 exercices, 2006–2024) | ✅ | HTML (`id=96` + actualités) + PDF / Google Drive | Annuelle | 4 |
 | S16 | CGA — liste des sociétés (sites web) et logos (sites officiels, à défaut FTUSA) | ✅ (24 logos sur 24) | HTML + images | Mensuelle | refonte |
 | S17 | Sites officiels des sociétés — rapports annuels et états financiers | ✅ (4 sites publient ; 22 sociétés sur 24 couvertes avec le CMF) | HTML + PDF | Mensuelle | 4 |
@@ -186,7 +186,11 @@ Vérifié le 23/12/2026. Collecte : `oat actualites` (et chaque collecte quotidi
   [palmarès publié par Managers](https://managers.tn/2026/12/24/elu-service-client-de-lannee-2027-24-entreprises-tunisiennesdistinguees-et-un-ecart-qui-se-creuse/).
   Le post d'OLEA ne contient qu'une vidéo : la photo du trophée vient de la page Facebook officielle « Élu Service
   Client de l'Année Tunisie » (transmise par le responsable du projet le 24/12/2026), créditée sur la carte.
-- **Communiqué d'une société publié par le CMF** : même fichier, lien vers le PDF du CMF, logo de la société à la place d'une
+- **Communiqués des sociétés (CMF)**, collecte automatique `cmf_communiques` depuis le 01/01/2027 :
+  <https://www.cmf.tn/?q=informations-des-soci-t-s>, toutes activités confondues. Le nom qui termine le titre est rapproché du
+  référentiel (`match_company`) : seuls les assureurs sont gardés, jamais les banques de même nom (BNA, UIB, BH BANK). La fiche
+  donne le PDF ; l'extrait commence après le siège social. Première lecture : depuis le 01/01/2026, puis une page par passage.
+- **Communiqué repris à la main** (il remplace celui de la collecte, même adresse) : même fichier, lien vers le PDF du CMF, logo de la société à la place d'une
   photo. Vérifié le 01/01/2027 : [STAR, 30/12/2026](https://www.cmf.tn/sites/default/files/pdfs/emetteurs/communiques/star_communique_de_presse_30.12.2026.pdf),
   projet de transfert du portefeuille Vie et Capitalisation à sa filiale « Alyssa Vie » (articles 62 et 64 du code des
   assurances, JORT n° 153 du 15/12/2026). Transfert effectif prévu en avril-mai 2027, sous réserve de l'autorisation du

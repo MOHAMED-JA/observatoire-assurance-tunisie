@@ -235,6 +235,9 @@ def _migrate(conn: sqlite3.Connection) -> None:
     news_cols = {r[1] for r in conn.execute("PRAGMA table_info(news)")}
     if news_cols and "company_id" not in news_cols:
         conn.execute("ALTER TABLE news ADD COLUMN company_id INTEGER REFERENCES companies(id)")
+    actu_cols = {r[1] for r in conn.execute("PRAGMA table_info(actualites)")}
+    if actu_cols and "company_id" not in actu_cols:
+        conn.execute("ALTER TABLE actualites ADD COLUMN company_id INTEGER REFERENCES companies(id)")
 
 
 class Store(_BaseStore):

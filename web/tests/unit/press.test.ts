@@ -18,6 +18,9 @@ describe("actualités du secteur", () => {
     const co = item({ cle: "4", source_id: "societes_actualites", editeur: "DEMO-TEST SA", site: "exemple.test" });
     expect(filterPress([...all, co], "societes")).toEqual([co]);
     expect(filterPress([...all, co], "cga")).toEqual([cga]);
+    const cmf = item({ cle: "7", source_id: "cmf_communiques", image: null, logo: "logos/5.png", editeur: "DEMO-TEST SA", site: "cmf.tn" });
+    expect(filterPress([...all, cmf], "societes")).toEqual([cmf]);
+    expect(pressSite(cmf)).toBe("cmf.tn");
     expect([pressName(co, {}), pressSite(co)]).toEqual(["DEMO-TEST SA", "exemple.test"]);
     expect([pressName(cga, { CGA: "CGA" }), pressSite(cga)]).toEqual(["CGA", "cga.gov.tn"]);
   });

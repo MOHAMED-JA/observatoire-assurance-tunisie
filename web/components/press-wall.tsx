@@ -13,10 +13,10 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /** Cartes par page, sous l'article à la une. */
 const PAGE = 6;
 
-/** Photo de l'éditeur, décorative (le titre la décrit) ; sans photo, le logo de l'organisme. */
+/** Photo de l'éditeur, décorative (le titre la décrit) ; sans photo, le logo de la compagnie ou de l'organisme. */
 export function PressPhoto({ item, eager, className }: { item: PressItem; eager?: boolean; className?: string }) {
   const fill = fillsFrame(item);
-  const src = `${BASE}/${item.image ?? ORG_LOGOS[pressOrg(item)]?.logo ?? "favicon.svg"}`;
+  const src = `${BASE}/${item.image ?? item.logo ?? ORG_LOGOS[pressOrg(item)]?.logo ?? "favicon.svg"}`;
   return (
     <div className={cn("relative overflow-hidden bg-surface-2", className)}>
       {/* photo verticale ou affiche : entière, sur un fond flou tiré d'elle-même */}
@@ -25,7 +25,7 @@ export function PressPhoto({ item, eager, className }: { item: PressItem; eager?
       <img src={src} alt="" width={item.largeur ?? 400} height={item.hauteur ?? 250}
         loading={eager ? "eager" : "lazy"} decoding="async"
         className={cn("absolute inset-0 size-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transform-none",
-          item.image ? fill ? "object-cover" : "object-contain" : "bg-white object-contain p-6 sm:px-10 sm:py-16")} />
+          item.image ? fill ? "object-cover" : "object-contain" : "bg-white object-contain p-4 sm:px-[22%] sm:py-10")} />
     </div>
   );
 }
@@ -59,7 +59,7 @@ function Article({ item, locale, now, lead }: { item: PressItem; locale: SiteLoc
             {title.text}<span className="sr-only" lang={locale}> {t.newTab}</span>
           </a>
         </H>
-        {item.extrait && <p lang={item.langue} dir={item.langue === "ar" ? "rtl" : "ltr"} className={cn("text-sm leading-relaxed text-ink-2", lead ? "line-clamp-4 md:line-clamp-6" : cn("line-clamp-3", !item.document && "max-sm:hidden"))}>{item.extrait}</p>}
+        {item.extrait && <p lang={item.langue} dir={item.langue === "ar" ? "rtl" : "ltr"} className={cn("text-sm leading-relaxed text-ink-2", lead ? "line-clamp-4 md:line-clamp-6" : cn("line-clamp-3", !item.document && item.source_id !== "cmf_communiques" && "max-sm:hidden"))}>{item.extrait}</p>}
         {item.credit_photo && <p className="text-xs text-ink-2">{t.photo.replace("{s}", "")}<bdi lang="fr">{item.credit_photo}</bdi></p>}
         {item.droits && (
           <div data-testid="press-rights" className="flex flex-col gap-1 text-xs leading-relaxed text-ink">

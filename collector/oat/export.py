@@ -101,15 +101,25 @@ def build_rates(store: Store) -> dict[str, Any]:
 
 
 def build_actualites(store: Store) -> list[dict[str, Any]]:
-    """Actualités de la FTUSA et du CGA, et nouvelles de compagnies ou de courtiers relevées à la main sur leur site
-    officiel (data/reference/actualites_societes.json), la plus récente d'abord."""
+    """Actualités de la FTUSA et du CGA, communiqués des assureurs publiés par le CMF, et nouvelles de compagnies ou de
+    courtiers relevées à la main (data/reference/actualites_societes.json), la plus récente d'abord. Une nouvelle
+    relevée à la main remplace celle que la collecte a lue à la même adresse."""
+    societes = json.loads((config.DATA_DIR / "reference" / "actualites_societes.json").read_text("utf-8"))["actualites"]
+    a_la_main = {a["url"] for a in societes}
     lues = [{**dict(r), "avis": bool(r["avis"])} for r in store.conn.execute(
         """SELECT source_id, cle, titre, titre_ar, langue, date, extrait, url, image, largeur, hauteur, avis,
-                  date_collecte AS vu_le
-           FROM actualites""")]
-    societes = json.loads((config.DATA_DIR / "reference" / "actualites_societes.json").read_text("utf-8"))
+                  date_collecte AS vu_le, company_id AS societe_id
+           FROM actualites""") if r["url"] not in a_la_main]
     lues += [{"source_id": "societes_actualites", "titre_ar": None, "langue": "fr", "avis": False, **a}
-             for a in societes["actualites"]]
+             for a in societes]
+    compagnies = {int(r["id"]): r for r in store.conn.execute("SELECT id, nom, logo FROM companies")}
+    for a in lues:
+        if a.get("societe_id") is None:
+            a.pop("societe_id", None)
+        elif c := compagnies.get(a["societe_id"]):
+            a["logo"] = c["logo"]  # montré à la place d'une photo
+            a.setdefault("editeur", c["nom"])
+            a.setdefault("site", "cmf.tn")
     return sorted(lues, key=lambda a: (a["date"], a["source_id"], a["cle"]), reverse=True)
 
 

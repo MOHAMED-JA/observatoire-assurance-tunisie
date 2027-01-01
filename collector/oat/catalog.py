@@ -116,6 +116,10 @@ SOURCES: list[SourceDef] = [
     SourceDef("cga_actualites", "CGA : actualités",
               "https://www.cga.gov.tn/index.php?id=143&L=0", "html", "quotidienne",
               "Titre (français et arabe publiés par le CGA), court extrait et photo réduite, avec le lien."),
+    SourceDef("cmf_communiques", "CMF : communiqués des compagnies d'assurance",
+              "https://www.cmf.tn/?q=informations-des-soci-t-s", "pdf", "quotidienne",
+              "Communiqués des sociétés publiés par le CMF : seuls ceux des assureurs et réassureurs sont repris, avec "
+              "un court extrait et le lien vers le document."),
 ]
 
 # Sources qui ne sont pas lues à chaque passage : jours entre deux lectures réussies. La lecture a lieu au premier

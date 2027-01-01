@@ -1406,6 +1406,25 @@
   ]
  },
  {
+  "id": "cmf_communiques",
+  "nom": "CMF : communiqués des compagnies d'assurance",
+  "url": "https://www.cmf.tn/?q=informations-des-soci-t-s",
+  "frequence": "quotidienne",
+  "statut": "ok",
+  "couleur": "vert",
+  "derniere_verification": "2027-01-01T18:20:06Z",
+  "dernier_succes": "2027-01-01T18:20:06Z",
+  "derniere_publication": "2026-12-30",
+  "message": null,
+  "historique": [
+   [
+    "2027-01-01T18:12:55Z",
+    "succes",
+    16
+   ]
+  ]
+ },
+ {
   "id": "cmf_etats",
   "nom": "CMF : états financiers annuels des sociétés",
   "url": "https://www.cmf.tn/?q=consultation-des-tats-financier-des-soci-t-s-faisant-ape",

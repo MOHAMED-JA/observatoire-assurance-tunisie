@@ -79,6 +79,10 @@ def site_handler(blocked_hosts: tuple[str, ...] = ("www.bvmt.com.tn",)) -> Handl
                 return httpx.Response(200, content=read_bytes("bourse/informations-astree_2026-12-07.html"),
                                       headers={"content-type": html})
             return httpx.Response(404)
+        if request.url.host == "www.cmf.tn" and request.url.params.get("q") == "informations-des-soci-t-s":
+            return httpx.Response(200, text=(FIX / "actualites" / "cmf_liste.html").read_text("utf-8"))
+        if request.url.host == "www.cmf.tn" and "communiqué-de-presse" in request.url.params.get("q", ""):
+            return httpx.Response(200, text=(FIX / "actualites" / "cmf_fiche.html").read_text("utf-8"))
         if request.url.host == "www.cmf.tn":
             if path == "/" and "consultation-des-tats-financier" in q:
                 f = "cmf/etats_financiers_star_2026-12-07.html" if "field_societesape_value=" in q \

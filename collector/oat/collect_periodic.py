@@ -491,7 +491,8 @@ class PeriodicCollector(Collector):
     def actualites(self, out_dir: Path | None = None) -> list[SourceOutcome]:
         """Nouveaux articles seulement : titre, court extrait, photo réduite. Un article déjà lu n'est pas relu."""
         return [self._run(actus.SID_FTUSA, lambda _: self._actualites_ftusa(out_dir or config.ACTUALITES_DIR)),
-                self._run(actus.SID_CGA, lambda _: self._actualites_cga(out_dir or config.ACTUALITES_DIR))]
+                self._run(actus.SID_CGA, lambda _: self._actualites_cga(out_dir or config.ACTUALITES_DIR)),
+                self._run(actus.SID_CMF, lambda _: self._communiques_cmf(out_dir or config.ACTUALITES_DIR))]
 
     def _actualites_nouvelles(self, sid: str, lues: list[actus.Actualite]) -> list[actus.Actualite]:
         connues = [(str(r["cle"]), str(r["titre"]), r["date"]) for r in self.store.conn.execute(
@@ -502,7 +503,8 @@ class PeriodicCollector(Collector):
             if a.cle in cles or a.date is None or a.date < actus.DEPUIS:
                 continue
             jour = a.date.isoformat()
-            if any(actus.meme_nouvelle(a.titre, jour, t, d) for _, t, d in connues):
+            # au CMF, deux sociétés peuvent publier le même jour sous des titres presque identiques
+            if sid != actus.SID_CMF and any(actus.meme_nouvelle(a.titre, jour, t, d) for _, t, d in connues):
                 continue
             connues.append((a.cle, a.titre, jour))
             cles.add(a.cle)
@@ -549,6 +551,36 @@ class PeriodicCollector(Collector):
                                    [photo, a.image], target)
         return gardees, 0, max((a.date.isoformat() for a in lues if a.date), default=None)
 
+    def _communiques_cmf(self, target: Path) -> tuple[int, int, str | None]:
+        """Communiqués des assureurs, depuis le 1er janvier 2026 à la première lecture, puis la première page."""
+        sid = actus.SID_CMF
+        lus: list[actus.CommuniqueCmf] = []
+        premiere = self.store.conn.execute("SELECT 1 FROM actualites WHERE source_id=?", (sid,)).fetchone() is None
+        for n in range(actus.CMF_PAGES_MAX if premiere else 1):
+            lus += actus.parse_cmf_list(self._fetch(sid, actus.cmf_list_url(n), conditional=False).text())
+            if lus[-1].actu.date and lus[-1].actu.date < actus.CMF_DEPUIS:
+                break
+        index, noms = self.store.company_index()
+        societes = {c.actu.cle: cid for c in lus
+                    if (cid := cmf_emetteurs.match_company(c.societe, index, noms)) is not None}
+        gardes = [c.actu for c in lus if c.actu.cle in societes and c.actu.date and c.actu.date >= actus.CMF_DEPUIS]
+        ajoutes = 0
+        for a in self._actualites_nouvelles(sid, gardes):
+            fiche = self._fiche_actualite(sid, a.url)
+            pdf = actus.parse_cmf_fiche(fiche) if fiche else None
+            if pdf is None:
+                continue
+            try:
+                texte = cmf.pdf_to_text(self._fetch(sid, pdf, conditional=False).content)
+            except FetchError as exc:
+                log.info("Communiqué %s non lu (%s), nouvel essai au prochain passage", pdf, exc.reason)
+                continue
+            intitule, extrait = actus.lire_communique(texte)
+            self._garder_actualite(sid, replace(a, titre=intitule or a.titre, url=pdf), extrait, None, [], target,
+                                   societes[a.cle])
+            ajoutes += 1
+        return ajoutes, 0, max((a.date.isoformat() for a in gardes if a.date), default=None)
+
     def _fiche_actualite(self, sid: str, url: str) -> str | None:
         """Page d'un article ; illisible aujourd'hui, elle est laissée au passage suivant sans bloquer les autres."""
         try:
@@ -558,7 +590,7 @@ class PeriodicCollector(Collector):
             return None
 
     def _garder_actualite(self, sid: str, a: actus.Actualite, extrait: str | None, titre_ar: str | None,
-                          photos: list[str | None], target: Path) -> None:
+                          photos: list[str | None], target: Path, company_id: int | None = None) -> None:
         nom = adresse = None
         dims: tuple[int | None, int | None] = (None, None)
         for url in dict.fromkeys(p for p in photos if p):
@@ -575,10 +607,10 @@ class PeriodicCollector(Collector):
                 break
         self.store.conn.execute(
             """INSERT INTO actualites(source_id, cle, titre, titre_ar, langue, date, extrait, url, image, image_url,
-                                      largeur, hauteur, avis, date_collecte)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(source_id, cle) DO NOTHING""",
+                                      largeur, hauteur, avis, company_id, date_collecte)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(source_id, cle) DO NOTHING""",
             (sid, a.cle, a.titre, titre_ar, actus.langue(a.titre), a.date.isoformat() if a.date else None, extrait,
-             a.url, nom, adresse, *dims, int(actus.est_avis(a.titre)), now_iso()))
+             a.url, nom, adresse, *dims, int(actus.est_avis(a.titre)), company_id, now_iso()))
         self.store.conn.commit()
 
     # ------------------------------------------------------------------ CGA : agents par gouvernorat

@@ -47,7 +47,7 @@ export const OPEN_FILES: OpenFile[] = [
     cles: ["titre", "source_id", "url", "date", "categorie"], sources: ["cga_rapports", "ftusa_rapport", "cmf_rapports"] },
   { fichier: "actualites.json", fr: "Actualités de la FTUSA, du CGA, de compagnies et de courtiers : titre, court extrait, date et lien. Ces textes et photos restent la propriété de leurs éditeurs (hors licence CC BY).",
     ar: "أخبار الجامعة التونسية لشركات التأمين والهيئة العامة للتأمين وشركات ووسطاء: العنوان ومقتطف قصير والتاريخ والرابط. تبقى النصوص والصور ملكًا لناشريها (خارج رخصة CC BY).", en: "News from the FTUSA, the CGA, insurers and brokers: title, short excerpt, date and link. These texts and photos remain the property of their publishers (outside the CC BY licence).",
-    cles: ["titre", "titre_ar", "source_id", "date", "extrait", "url"], sources: ["ftusa_actualites", "cga_actualites", "societes_actualites"] },
+    cles: ["titre", "titre_ar", "source_id", "date", "extrait", "url"], sources: ["ftusa_actualites", "cga_actualites", "cmf_communiques", "societes_actualites"] },
   { fichier: "publications.json", fr: "Documents publiés au CMF (états financiers, indicateurs) avec leur statut de lecture.",
     ar: "الوثائق المنشورة لدى هيئة السوق المالية مع حالة قراءتها.", en: "Documents published by the CMF (financial statements, indicators) with their reading status.",
     cles: ["etats_financiers", "indicateurs_trimestriels"], sources: ["cmf_etats", "cmf_indic_trim"] },

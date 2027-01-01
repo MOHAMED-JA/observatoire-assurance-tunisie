@@ -14,6 +14,7 @@ export const SOURCE_LABELS: Record<string, Record<SiteLocale, string>> = {
   bvmt: { fr: "Bourse de Tunis", ar: "بورصة تونس", en: "Tunis Stock Exchange" },
   cmf_indic_trim: { fr: "CMF", ar: "هيئة السوق المالية", en: "CMF" },
   cmf_rapports: { fr: "CMF", ar: "هيئة السوق المالية", en: "CMF" },
+  cmf_communiques: { fr: "CMF, communiqués des sociétés", ar: "هيئة السوق المالية، بلاغات الشركات", en: "CMF, company announcements" },
   cmf_ape: { fr: "CMF", ar: "هيئة السوق المالية", en: "CMF" },
   cmf_etats: { fr: "CMF, états financiers", ar: "هيئة السوق المالية، القوائم المالية", en: "CMF, financial statements" },
   cga_stats: { fr: "CGA", ar: "الهيئة العامة للتأمين", en: "CGA" },

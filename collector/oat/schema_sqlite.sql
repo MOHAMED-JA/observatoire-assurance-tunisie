@@ -274,6 +274,7 @@ CREATE TABLE IF NOT EXISTS actualites (
   url TEXT NOT NULL,
   image TEXT, image_url TEXT, largeur INTEGER, hauteur INTEGER,
   avis INTEGER NOT NULL DEFAULT 0,   -- avis, consultation, appel d'offres, concours
+  company_id INTEGER REFERENCES companies(id),  -- société qui publie (communiqués du CMF)
   date_collecte TEXT NOT NULL,
   PRIMARY KEY (source_id, cle)
 );
