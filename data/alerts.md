@@ -5,6 +5,15 @@
 - 🔴 **erreur** · `bct_tmm` · lecture impossible : HTTP 500
 - 🔴 **erreur** · `bct_taux_directeur` · lecture impossible : HTTP 500
 - 🔴 **erreur** · `ins_ipc` · lecture impossible : ConnectTimeout: timed out
+- 🔵 **info** · `cmf_etats` · COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE - CARTE - 2020 : 32 postes des états financiers lus
+- 🔵 **info** · `cmf_etats` · COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE VIE - CARTE VIE - 2020 : 29 postes des états financiers lus
+- 🔵 **info** · `cmf_etats` · GROUPE DES ASSURANCES DE TUNISIE - GAT - 2020 : 31 postes des états financiers lus
+- 🔵 **info** · `cmf_etats` · GROUPE DES ASSURANCES DE TUNISIE - GAT - 2019 : 31 postes des états financiers lus
+- 🔵 **info** · `cmf_etats` · COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE VIE - CARTE VIE - 2019 : 27 postes des états financiers lus
+- 🔵 **info** · `cmf_etats` · COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE - CARTE - 2019 : 23 postes des états financiers lus
+- 🔵 **info** · `cmf_etats` · GROUPE DES ASSURANCES DE TUNISIE - GAT - 2018 : 31 postes des états financiers lus
+- 🔵 **info** · `cmf_etats` · COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE - CARTE - 2018 : 23 postes des états financiers lus
+- 🟡 **anomalie** · `cmf_etats` · COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE VIE - CARTE VIE - 2018 : états financiers en quarantaine (total de l'actif -1651 ≠ total des capitaux propres et du passif 1287)
 - 🔴 **erreur** · `cga_stats` · lecture impossible : ConnectTimeout: timed out
 - 🔴 **erreur** · `cga_rapports` · lecture impossible : ConnectTimeout: timed out
 - 🔴 **erreur** · `cga_actualites` · lecture impossible : ConnectTimeout: timed out

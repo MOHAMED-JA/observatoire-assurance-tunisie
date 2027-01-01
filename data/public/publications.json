@@ -407,7 +407,7 @@
     "total_bilan": "487208108",
     "primes_emises": "157187631"
    },
-   "date_collecte": "2026-12-31T09:08:01Z"
+   "date_collecte": "2027-01-01T13:45:33Z"
   },
   {
    "company_id": 11,
@@ -443,7 +443,7 @@
     "resultat_technique": "30081931",
     "primes_emises": "243176372"
    },
-   "date_collecte": "2026-12-31T09:07:12Z"
+   "date_collecte": "2027-01-01T13:45:21Z"
   },
   {
    "company_id": 4,
@@ -491,7 +491,7 @@
     "primes_emises": "134206304",
     "resultat_technique": "15041401"
    },
-   "date_collecte": "2026-12-31T09:07:51Z"
+   "date_collecte": "2027-01-01T13:45:39Z"
   },
   {
    "company_id": 24,
@@ -941,7 +941,7 @@
     "resultat_technique": "14023745",
     "primes_emises": "241268892"
    },
-   "date_collecte": "2026-12-31T09:08:32Z"
+   "date_collecte": "2027-01-01T13:45:51Z"
   },
   {
    "company_id": 17,
@@ -959,7 +959,7 @@
     "primes_emises": "112349958",
     "resultat_technique": "13642315"
    },
-   "date_collecte": "2026-12-31T09:09:12Z"
+   "date_collecte": "2027-01-01T13:46:00Z"
   },
   {
    "company_id": 21,
@@ -1161,7 +1161,7 @@
     "primes_emises": "10368381",
     "resultat_technique": "810269"
    },
-   "date_collecte": "2026-12-31T09:11:28Z"
+   "date_collecte": "2027-01-01T13:46:11Z"
   },
   {
    "company_id": 25,
@@ -1364,7 +1364,7 @@
     "primes_emises": "222533272",
     "resultat_technique": "11272082"
    },
-   "date_collecte": "2026-12-31T09:10:47Z"
+   "date_collecte": "2027-01-01T13:46:20Z"
   },
   {
    "company_id": 23,
@@ -1708,7 +1708,7 @@
     "total_bilan": "138788175",
     "primes_emises": "47158841"
    },
-   "date_collecte": "2026-12-31T09:12:27Z"
+   "date_collecte": "2027-01-01T13:46:57Z"
   },
   {
    "company_id": 16,
@@ -1880,7 +1880,7 @@
     "total_bilan": "943617999",
     "resultat_technique": "13656155"
    },
-   "date_collecte": "2026-12-31T09:11:58Z"
+   "date_collecte": "2027-01-01T13:47:00Z"
   },
   {
    "company_id": 24,
@@ -2175,7 +2175,7 @@
     "total_bilan": "912364073",
     "resultat_technique": "7142041"
    },
-   "date_collecte": "2026-12-31T09:12:47Z"
+   "date_collecte": "2027-01-01T13:47:10Z"
   },
   {
    "company_id": 22,
@@ -2639,6 +2639,24 @@
    "date_collecte": "2026-12-31T09:09:48Z"
   },
   {
+   "company_id": 15,
+   "societe": "COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE - CARTE -",
+   "annee": 2020,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2021-05-25",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_efc31-12-2020.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "145590340",
+    "resultat_net": "19069746",
+    "total_bilan": "718957108",
+    "primes_emises": "201215688",
+    "resultat_technique": "25103080"
+   },
+   "date_collecte": "2027-01-01T13:47:18Z"
+  },
+  {
    "company_id": 25,
    "societe": "COMPAGNIE TUNISIENNE POUR L'ASSURANCE DU COMMERCE EXTERIEUR - COTUNACE -",
    "annee": 2020,
@@ -2747,6 +2765,24 @@
    "date_collecte": "2026-12-31T09:09:46Z"
   },
   {
+   "company_id": 18,
+   "societe": "COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE VIE - CARTE VIE -",
+   "annee": 2020,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2021-04-30",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cartevie_efd311220.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "46683198.988",
+    "resultat_net": "8710564.696",
+    "total_bilan": "270056285.470",
+    "primes_emises": "75798104.052",
+    "resultat_technique": "8820684.467"
+   },
+   "date_collecte": "2027-01-01T13:47:28Z"
+  },
+  {
    "company_id": 9,
    "societe": "ASSURANCES BIAT",
    "annee": 2020,
@@ -2763,6 +2799,18 @@
     "resultat_technique": "19447736"
    },
    "date_collecte": "2026-12-31T09:09:47Z"
+  },
+  {
+   "company_id": 15,
+   "societe": "COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE - CARTE -",
+   "annee": 2020,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2021-04-29",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_ef31-12-2020.pdf",
+   "statut": "lu",
+   "chiffres": {},
+   "date_collecte": "2027-01-01T13:47:39Z"
   },
   {
    "company_id": 16,
@@ -2845,6 +2893,24 @@
     "resultat_technique": "8791264"
    },
    "date_collecte": "2026-12-31T09:09:48Z"
+  },
+  {
+   "company_id": 10,
+   "societe": "GROUPE DES ASSURANCES DE TUNISIE - GAT -",
+   "annee": 2020,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2021-04-08",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311220.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "86274668.568",
+    "resultat_net": "15578793.649",
+    "total_bilan": "465122617.777",
+    "primes_emises": "188602921.755",
+    "resultat_technique": "16929610.823"
+   },
+   "date_collecte": "2027-01-01T13:47:49Z"
   },
   {
    "company_id": 11,
@@ -3017,6 +3083,24 @@
    "date_collecte": "2026-12-31T09:09:50Z"
   },
   {
+   "company_id": 10,
+   "societe": "GROUPE DES ASSURANCES DE TUNISIE - GAT -",
+   "annee": 2019,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2020-06-30",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311219.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "80637246.837",
+    "resultat_net": "12849522.327",
+    "total_bilan": "443858603.168",
+    "primes_emises": "170999149.301",
+    "resultat_technique": "11184654.725"
+   },
+   "date_collecte": "2027-01-01T13:47:58Z"
+  },
+  {
    "company_id": 7,
    "societe": "Sté. D'ASSURANCE MAGHREBIA VIE",
    "annee": 2019,
@@ -3097,6 +3181,42 @@
     "primes_emises": "149315115"
    },
    "date_collecte": "2026-12-31T09:15:05Z"
+  },
+  {
+   "company_id": 18,
+   "societe": "COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE VIE - CARTE VIE -",
+   "annee": 2019,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2020-05-04",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_vie_ef2019.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "42107082.204",
+    "resultat_net": "8561669.901",
+    "total_bilan": "219734455.548",
+    "primes_emises": "58599977.837",
+    "resultat_technique": "9442584.120"
+   },
+   "date_collecte": "2027-01-01T13:48:09Z"
+  },
+  {
+   "company_id": 15,
+   "societe": "COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE - CARTE -",
+   "annee": 2019,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2020-04-30",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_assurances_ef2019.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "113108872.089",
+    "resultat_net": "11100650.484",
+    "total_bilan": "320486243.507",
+    "primes_emises": "127273231.994",
+    "resultat_technique": "7371703.833"
+   },
+   "date_collecte": "2027-01-01T13:48:19Z"
   },
   {
    "company_id": 9,
@@ -3472,6 +3592,54 @@
     "primes_emises": "41757969"
    },
    "date_collecte": "2026-12-31T09:09:52Z"
+  },
+  {
+   "company_id": 10,
+   "societe": "GROUPE DES ASSURANCES DE TUNISIE - GAT -",
+   "annee": 2018,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2019-04-23",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/gat_assurances_efd311218.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "79476355.496",
+    "resultat_net": "8128707.216",
+    "total_bilan": "426512304.411",
+    "primes_emises": "174569596.787",
+    "resultat_technique": "9119012.767"
+   },
+   "date_collecte": "2027-01-01T13:48:29Z"
+  },
+  {
+   "company_id": 15,
+   "societe": "COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE - CARTE -",
+   "annee": 2018,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2019-04-17",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_assurances_efd311218.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "107830525.483",
+    "resultat_net": "8547900.373",
+    "total_bilan": "302672118.970",
+    "primes_emises": "104984940.612",
+    "resultat_technique": "8886595.184"
+   },
+   "date_collecte": "2027-01-01T13:48:39Z"
+  },
+  {
+   "company_id": 18,
+   "societe": "COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE VIE - CARTE VIE -",
+   "annee": 2018,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2019-04-16",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_vie_efd311218.pdf",
+   "statut": "non_lu",
+   "chiffres": {},
+   "date_collecte": "2027-01-01T13:49:10Z"
   },
   {
    "company_id": 5,

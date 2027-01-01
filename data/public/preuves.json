@@ -1656,9 +1656,9 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311214.pdf",
    "sha256": "e1bcda5c334c4bf4e196fb1312858793bf5b190579f567c4bfca9c03c26b5210",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20270101140147/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311214.pdf",
+   "archive_le": "2027-01-01T14:01:47Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/HAYETT_EFD311214.pdf",
@@ -1761,16 +1761,16 @@
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ATTIJARI_ASSURANCE_EFD311213.pdf",
    "sha256": "ec12ab40c034bf6248ec4dadf96c8e39e5d376945a0759432319d33c37666ada",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20270101140231/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ATTIJARI_ASSURANCE_EFD311213.pdf",
+   "archive_le": "2027-01-01T14:02:31Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311213.pdf",
    "sha256": "3e4bf3380257ce471de38cf55c1b2aefb5b5cd5a8d2e0123edcdb6267f08dd2e",
-   "archive": null,
-   "archive_le": null,
-   "statut": "echec"
+   "archive": "https://web.archive.org/web/20270101140307/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD311213.pdf",
+   "archive_le": "2027-01-01T14:03:07Z",
+   "statut": "archive"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/COMAR_EFD311213.pdf",
@@ -2660,6 +2660,76 @@
    "archive": "https://web.archive.org/web/20261222151530/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/el_amena_takaful_ef2019.pdf",
    "archive_le": "2026-12-22T15:15:30Z",
    "statut": "archive"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_efc31-12-2020.pdf",
+   "sha256": "c25ee2a0a5e7a19d663c2e6a917896ea3986a841234837c9d1df4a9695d90cba",
+   "archive": "https://web.archive.org/web/20270101140344/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_efc31-12-2020.pdf",
+   "archive_le": "2027-01-01T14:03:44Z",
+   "statut": "archive"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/cartevie_efd311220.pdf",
+   "sha256": "dec3918bdf2d44d6822ac6cf0514a2c3db001aef487d08d20c6ba910708b06ff",
+   "archive": null,
+   "archive_le": null,
+   "statut": "echec"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/carte_assurances_ef31-12-2020.pdf",
+   "sha256": "e970e19ecd6df5cef8ea5473618f5260762bd742bbf0e222c0bc01347c1c4d43",
+   "archive": null,
+   "archive_le": null,
+   "statut": "echec"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311220.pdf",
+   "sha256": "a5b217f74c9cd16c38e06fc523ee9623bd21b5cb2c3c21550114d3eb5d510a46",
+   "archive": null,
+   "archive_le": null,
+   "statut": "echec"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311219.pdf",
+   "sha256": "7c2ad2b91e4fe845e8bc5b5b6faa7f74ee0392597f6957e88064002d04d058cd",
+   "archive": "https://web.archive.org/web/20270101140938/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/gat_assurances_efd311219.pdf",
+   "archive_le": "2027-01-01T14:09:38Z",
+   "statut": "archive"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_vie_ef2019.pdf",
+   "sha256": "6a267b788e6f491468f2ce282ff79504b215b7ab186e4184c6d23d588e6cc97f",
+   "archive": "https://web.archive.org/web/20270101141014/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_vie_ef2019.pdf",
+   "archive_le": "2027-01-01T14:10:14Z",
+   "statut": "archive"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_assurances_ef2019.pdf",
+   "sha256": "aad67a186841604acfc3fe27f2fcb95016b12241aa5bd301f552a3d0e071de78",
+   "archive": "https://web.archive.org/web/20270101141101/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_assurances_ef2019.pdf",
+   "archive_le": "2027-01-01T14:11:01Z",
+   "statut": "archive"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/gat_assurances_efd311218.pdf",
+   "sha256": "dd5f515e3365a028bf72c82b00b6656fd22975acc73aa8aba03d53687da0c0f0",
+   "archive": "https://web.archive.org/web/20270101141143/https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/gat_assurances_efd311218.pdf",
+   "archive_le": "2027-01-01T14:11:43Z",
+   "statut": "archive"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_assurances_efd311218.pdf",
+   "sha256": "ffe0d32ca596acdbe31435b7a0a59646a106f3fe503a62e3b57e3c1c520e537c",
+   "archive": null,
+   "archive_le": null,
+   "statut": "echec"
+  },
+  {
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_vie_efd311218.pdf",
+   "sha256": "6b534e824d7bf3e16894734ce6c7261ffd8ebdac2db4f3a3ba86b088e4e05afe",
+   "archive": null,
+   "archive_le": null,
+   "statut": "en_attente"
   },
   {
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/rapports-societes/ami_assurances_efi300624.pdf",
@@ -7934,9 +8004,9 @@
   }
  ],
  "resume": {
-  "archive": 264,
+  "archive": 272,
   "existant": 263,
-  "echec": 23,
-  "en_attente": 583
+  "echec": 24,
+  "en_attente": 584
  }
 }
