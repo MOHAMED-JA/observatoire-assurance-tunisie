@@ -263,14 +263,14 @@ def test_complementary_items_are_dropped_not_quarantined() -> None:
 
 def assert_formules(v: dict[str, Decimal]) -> None:
     """Postes du choix de la formule : placements bruts au moins égaux aux nets, produits avant charges."""
-    assert v["PLACB"] >= v["PLAC"] and v["PPLAC"] >= v["RPLAC"] and "PBV" in v and "PBVN" in v
+    assert v["PLACB"] >= v["PLAC"] and v["PPLAC"] - v["CPLAC"] >= v["RPLAC"] and "PBV" in v and "PBVN" in v
 
 
 def test_complete_ignores_complementary_items() -> None:
     base = {k: Decimal(1) for k in POSTES_BASE}
     assert complete(base) and not complete({k: v for k, v in base.items() if k != "TA"})
     assert {"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "AIB", "ACEB", "IS", "RAI", "PM", "PMC", "PAV", "CAV", "CSV",
-            "PAVN", "CSVN", "PANN", "CSNN", "PLACB", "PPLAC", "PBV",
+            "PAVN", "CSVN", "PANN", "CSNN", "PLACB", "PPLAC", "CPLAC", "PBV",
             "PBVN"} == POSTES_COMPLEMENTAIRES and not POSTES_COMPLEMENTAIRES & POSTES_BASE
 
 

@@ -2166,6 +2166,30 @@ test("benchmark : choix de la formule et preuve du calcul", async ({ page }) => 
   await expect(page.getByTestId("bm-formules-etat")).toHaveText("1 définition(s) modifiée(s)");
 });
 
+test("benchmark : comparer mon fichier, sans rien envoyer", async ({ page }) => {
+  const sent: string[] = [];
+  page.on("request", (r) => { if (r.postData() || !["GET", "HEAD"].includes(r.method())) sent.push(r.url()); });
+  for (const loc of ["fr", "ar", "en"]) {
+    await page.goto(`/${loc}/benchmark/?e=c5&y=2025`);
+    const box = page.getByTestId("bm-fichier");
+    await box.locator("summary").first().click();
+    // DEMO-TEST : placements rapportés en valeur brute, S/P faux exprès
+    await page.getByTestId("bm-fichier-input").setInputFiles({ name: "demo-test.csv", mimeType: "text/csv", buffer: Buffer.from("Compagnie;Exercice;Placements / provisions techniques;S/P brut automobile\nSTAR;2025;1,1748;0,5\n") });
+    await expect(page.getByTestId("bm-fichier-explained")).toHaveText("1");
+    await expect(page.getByTestId("bm-fichier-check")).toHaveText("1");
+    await axe(page);
+    await page.getByTestId("bm-fichier-appliquer").click();
+    await expect(page.getByTestId("bm-fichier-equal")).toHaveText("1");
+    await expect(page).toHaveURL(/f=placements\.bruts/);
+    await box.locator("tbody button").first().click();
+    await expect(page.getByTestId("bm-preuve").getByTestId("preuve-ligne")).toHaveCount(2);
+    await page.keyboard.press("Escape");
+  }
+  await page.getByTestId("bm-fichier-input").setInputFiles({ name: "x.xlsx", mimeType: "application/octet-stream", buffer: Buffer.from("pas un classeur") });
+  await expect(page.getByTestId("bm-fichier-note")).toContainText("could not be read");
+  expect(sent.filter((u) => !/goatcounter|zgo/.test(u))).toEqual([]);
+});
+
 test("benchmark : avant et après cession, par branche, en trois langues", async ({ page }) => {
   for (const loc of ["fr", "ar", "en"]) {
     await page.goto(`/${loc}/benchmark/?e=c4&y=2025&onglet=cession`);

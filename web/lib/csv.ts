@@ -8,6 +8,9 @@ export interface Cell {
   href?: string;
   /** Lien interne au site (pas de nouvel onglet). */
   internal?: boolean;
+  /** Valeur cliquable (ex. preuve du calcul) et ce que fait le clic. */
+  onClick?: () => void;
+  hint?: string;
 }
 
 export interface Column {

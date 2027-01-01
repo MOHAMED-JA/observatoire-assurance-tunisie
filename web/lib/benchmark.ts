@@ -92,7 +92,7 @@ const toNum = (o: Record<string, string | number>): Record<string, number> => {
 };
 
 /** Postes des comptes techniques « Toutes branches » et « Vie » (états financiers), utilisés par les exports. */
-export const EXTRA_KEYS = ["CA", "PA", "CS", "RT", "CAV", "PAV", "CSV", "RTV", "PBV", "PBVN", "PLACB", "PLACB_1", "PPLAC"];
+export const EXTRA_KEYS = ["CA", "PA", "CS", "RT", "CAV", "PAV", "CSV", "RTV", "PBV", "PBVN", "PLACB", "PLACB_1", "PPLAC", "CPLAC"];
 
 /** Version allégée pour la page : nombres au lieu de chaînes, seuls les postes utilisés. Un groupe prend le logo
  *  (et, dans le collecteur, la couleur) de sa première société. */

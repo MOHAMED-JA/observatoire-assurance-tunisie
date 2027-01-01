@@ -12,41 +12,50 @@ export const SHOWN = ["sp", "frais", "combine", "croissance", "trt", "taux_profi
 export const DOWN = new Set(["sp", "frais", "combine"]);
 export type Cell = string | number | null;
 export const MAX_BYTES = 5 * 1024 * 1024;
-const MAX_ROWS = 2000;
+const MAX_ROWS = 2000, MAX_SHEETS = 40;
 
 const xml = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, "&");
 const texts = (s: string) => [...s.replace(/<rPh[\s\S]*?<\/rPh>/g, "").matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map((m) => xml(m[1]!)).join("");
 const colOf = (ref: string) => [...ref.replace(/\d+/g, "")].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0) - 1;
 
-/** Première feuille d'un classeur .xlsx. */
-export async function readXlsx(data: ArrayBuffer | Uint8Array): Promise<Cell[][]> {
+export interface Sheet { nom: string; lignes: Cell[][] }
+/** Toutes les feuilles d'un classeur .xlsx, chaque valeur à sa place (ligne et colonne du classeur). */
+export async function readBook(data: ArrayBuffer | Uint8Array): Promise<Sheet[]> {
   const { default: JSZip } = await import("jszip");
   const zip = await JSZip.loadAsync(data);
   const read = async (p: string) => (await zip.file(p)?.async("string")) ?? "";
-  const book = await read("xl/workbook.xml"), rels = await read("xl/_rels/workbook.xml.rels");
-  const rid = book.match(/<sheet\s[^>]*r:id="([^"]+)"/)?.[1];
-  const rel = [...rels.matchAll(/<Relationship\s[^>]*>/g)].map((m) => m[0]).find((r) => r.includes(`Id="${rid}"`))?.match(/Target="([^"]+)"/)?.[1];
-  const path = rel ? (rel.startsWith("/") ? rel.slice(1) : `xl/${rel}`) : "xl/worksheets/sheet1.xml";
-  const sheet = await read(path);
-  if (!sheet) throw new Error("xlsx");
+  const book = await read("xl/workbook.xml"), rels = [...(await read("xl/_rels/workbook.xml.rels")).matchAll(/<Relationship\s[^>]*>/g)].map((m) => m[0]);
   const shared = [...(await read("xl/sharedStrings.xml")).matchAll(/<si(?:\s[^>]*)?>([\s\S]*?)<\/si>/g)].map((m) => texts(m[1]!));
-  const rows: Cell[][] = [];
-  for (const r of sheet.matchAll(/<row(?:\s[^>]*)?>([\s\S]*?)<\/row>/g)) {
-    if (rows.length >= MAX_ROWS) break;
-    const row: Cell[] = [];
-    for (const c of r[1]!.matchAll(/<c(\s[^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
-      const ref = c[1]!.match(/\sr="([A-Z]+\d+)"/)?.[1], type = c[1]!.match(/\st="([^"]+)"/)?.[1], body = c[2] ?? "";
-      const i = ref ? colOf(ref) : row.length;
-      if (i > 200) continue;
-      const raw = body.match(/<v(?:\s[^>]*)?>([\s\S]*?)<\/v>/)?.[1];
-      const v: Cell = type === "s" ? shared[Number(raw)] ?? null : type === "inlineStr" ? texts(body) : type === "str" ? xml(raw ?? "") : type === "e" || raw === undefined ? null : Number(raw);
-      while (row.length < i) row.push(null);
-      row[i] = v;
+  const out: Sheet[] = [];
+  for (const [k, sh] of [...book.matchAll(/<sheet\s[^>]*>/g)].map((m) => m[0]).slice(0, MAX_SHEETS).entries()) {
+    const rid = sh.match(/r:id="([^"]+)"/)?.[1], target = rels.find((r) => r.includes(`Id="${rid}"`))?.match(/Target="([^"]+)"/)?.[1];
+    const sheet = await read(target ? (target.startsWith("/") ? target.slice(1) : `xl/${target}`) : `xl/worksheets/sheet${k + 1}.xml`);
+    if (!sheet) continue;
+    const lignes: Cell[][] = [];
+    for (const r of sheet.matchAll(/<row(\s[^>]*?)?(?:\/>|>([\s\S]*?)<\/row>)/g)) {
+      const at = Number(r[1]?.match(/\sr="(\d+)"/)?.[1] ?? lignes.length + 1) - 1;
+      if (at >= MAX_ROWS) break;
+      const row: Cell[] = [];
+      for (const c of (r[2] ?? "").matchAll(/<c(\s[^>]*?)?(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+        const ref = c[1]?.match(/\sr="([A-Z]+\d+)"/)?.[1], type = c[1]?.match(/\st="([^"]+)"/)?.[1], body = c[2] ?? "";
+        const i = ref ? colOf(ref) : row.length;
+        if (i > 200) continue;
+        const raw = body.match(/<v(?:\s[^>]*)?>([\s\S]*?)<\/v>/)?.[1];
+        const v: Cell = type === "s" ? shared[Number(raw)] ?? null : type === "inlineStr" ? texts(body) : type === "str" ? xml(raw ?? "") : type === "e" || raw === undefined ? null : Number(raw);
+        while (row.length < i) row.push(null);
+        row[i] = v;
+      }
+      while (lignes.length < at) lignes.push([]);
+      lignes[at] = row;
     }
-    rows.push(row);
+    out.push({ nom: xml(sh.match(/\sname="([^"]*)"/)?.[1] ?? String(k + 1)), lignes });
   }
-  return rows;
+  if (!out.length) throw new Error("xlsx");
+  return out;
 }
+
+/** Première feuille d'un classeur .xlsx, sans ses lignes vides. */
+export const readXlsx = async (data: ArrayBuffer | Uint8Array): Promise<Cell[][]> => (await readBook(data))[0]!.lignes.filter((r) => r.length > 0);
 
 export function readCsv(text: string): Cell[][] {
   const t = text.replace(/^\ufeff/, ""), head = t.split(/\r?\n/).slice(0, 5).join("\n");

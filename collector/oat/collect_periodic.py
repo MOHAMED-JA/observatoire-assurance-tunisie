@@ -60,7 +60,7 @@ log = logging.getLogger("oat")
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
-EF_PARSER_VERSION = 17  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
+EF_PARSER_VERSION = 18  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
 #                        6 : disponibilités (AC71) et autres dettes (PA6), ratio de liquidité ; documents relus
 #                            depuis la copie archivée, sans nouveau téléchargement
 #                        7 : résultats techniques non-vie (RTNV) et vie (RTV) publiés séparément
@@ -86,7 +86,8 @@ EF_PARSER_VERSION = 17  # 5 : capitaux propres hors modèle, codes coupés, colo
 #                             retéléchargés pour être relus
 #                        17 : placements bruts (AC3), produits bruts des placements (PRNT1 + PRV2), participation
 #                             aux bénéfices vie (CHV3), pour le choix de la formule du benchmark
-EF_COMPLEMENT_VERSION = 17  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
+#                        18 : charges des placements (CHNT1 + CHV9)
+EF_COMPLEMENT_VERSION = 18  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
 ANNEXE_VERSION = 7  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation ;
 # 3 : montants coupés sur deux lignes, libellés autour des montants, en-têtes numérotés (CARTE), tirets-zéros
 # 4 : titre « Non‐Vie » au trait d'union typographique (STAR 2022) ; annexe en image lue par OCR (STAR 2023)

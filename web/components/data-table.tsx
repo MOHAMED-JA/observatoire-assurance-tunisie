@@ -20,10 +20,12 @@ function download(blob: Blob, name: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-export function DataTable({ columns, rows, filename, caption, exportLabel, maxHeight, totalLast }: {
+export function DataTable({ columns, rows, filename, caption, exportLabel, maxHeight, totalLast, shown }: {
   columns: Column[]; rows: Cell[][]; filename: string; caption: string; exportLabel: string; maxHeight?: number;
   /** la dernière ligne est un total : mise en relief */
   totalLast?: boolean;
+  /** nombre de lignes affichées ; l'export garde tout */
+  shown?: number;
 }) {
   const csv = () => download(new Blob([toCsv(columns, rows)], { type: "text/csv;charset=utf-8" }), `${filename}.csv`);
   const xlsx = async () => {
@@ -48,11 +50,11 @@ export function DataTable({ columns, rows, filename, caption, exportLabel, maxHe
             <TR>{columns.map((c) => <TH key={c.label} scope="col" className={cn(c.numeric && "text-end")}>{c.label}</TH>)}</TR>
           </THead>
           <TBody>
-            {rows.map((r, i) => (
+            {(shown ? rows.slice(0, shown) : rows).map((r, i) => (
               <TR key={i} data-total={totalLast && i === rows.length - 1 ? "" : undefined}>
                 {r.map((c, j) => (
                   <TD key={j} className={cn(columns[j]?.numeric && "text-end tabular whitespace-nowrap")}>
-                    {c.href && c.internal ? <Link href={c.href} className="font-medium text-accent hover:underline">{c.text}</Link> : c.href ? <a href={c.href} className="text-accent underline-offset-2 hover:underline" rel="noopener" target="_blank">{c.text}</a> : c.text}
+                    {c.href && c.internal ? <Link href={c.href} className="font-medium text-accent hover:underline">{c.text}</Link> : c.href ? <a href={c.href} className="text-accent underline-offset-2 hover:underline" rel="noopener" target="_blank">{c.text}</a> : c.onClick ? <button type="button" onClick={c.onClick} title={c.hint} className="cursor-pointer rounded-md py-1 underline decoration-accent decoration-dotted decoration-2 underline-offset-4 hover:text-accent">{c.text}<span className="sr-only"> ({c.hint})</span></button> : c.text}
                   </TD>
                 ))}
               </TR>

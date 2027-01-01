@@ -9,7 +9,7 @@ import type { SiteLocale } from "./format";
 export const AXES = {
   vie: ["sans", "avec"],
   placements: ["nets", "bruts"],
-  produits: ["solde", "bruts"],
+  produits: ["solde", "nets", "bruts"],
   roe: ["moyen", "fin"],
   cession: ["acquises", "emises"],
 } as const;
@@ -38,11 +38,11 @@ export function lireChoix(raw: string): Choix {
   return out as Choix;
 }
 
-type Noms = Record<"avec" | "emises" | "roeFin" | "raiFin" | "plac" | "rendement" | "solde" | "produits" | "nets" | "bruts", string>;
+type Noms = Record<"avec" | "emises" | "roeFin" | "raiFin" | "plac" | "rendement" | "solde" | "produits" | "produitsNets" | "nets" | "bruts", string>;
 const NOMS: Record<SiteLocale, Noms> = {
-  fr: { avec: "participation comprise", emises: "sur primes émises", roeFin: "ROE (résultat net / capitaux propres de fin d'exercice)", raiFin: "Résultat avant impôt / capitaux propres de fin d'exercice", plac: "Placements bruts / provisions techniques brutes", rendement: "Rendement des placements", solde: "solde financier", produits: "produits bruts", nets: "placements nets moyens", bruts: "placements bruts moyens" },
-  ar: { avec: "مع المشاركة في الأرباح", emises: "من الأقساط المصدرة", roeFin: "مردودية الأموال الذاتية (النتيجة الصافية / الأموال الذاتية في نهاية السنة)", raiFin: "النتيجة قبل الضريبة / الأموال الذاتية في نهاية السنة", plac: "التوظيفات الخام / المدخرات الفنية الخام", rendement: "مردود التوظيفات", solde: "الرصيد المالي", produits: "الإيرادات الخام", nets: "متوسط التوظيفات الصافية", bruts: "متوسط التوظيفات الخام" },
-  en: { avec: "profit sharing included", emises: "on written premiums", roeFin: "ROE (net result / year-end equity)", raiFin: "Result before tax / year-end equity", plac: "Gross investments / gross technical provisions", rendement: "Investment yield", solde: "financial balance", produits: "gross income", nets: "average net investments", bruts: "average gross investments" },
+  fr: { avec: "participation comprise", emises: "sur primes émises", roeFin: "ROE (résultat net / capitaux propres de fin d'exercice)", raiFin: "Résultat avant impôt / capitaux propres de fin d'exercice", plac: "Placements bruts / provisions techniques brutes", rendement: "Rendement des placements", solde: "solde financier", produits: "produits bruts", produitsNets: "produits nets de charges", nets: "placements nets moyens", bruts: "placements bruts moyens" },
+  ar: { avec: "مع المشاركة في الأرباح", emises: "من الأقساط المصدرة", roeFin: "مردودية الأموال الذاتية (النتيجة الصافية / الأموال الذاتية في نهاية السنة)", raiFin: "النتيجة قبل الضريبة / الأموال الذاتية في نهاية السنة", plac: "التوظيفات الخام / المدخرات الفنية الخام", rendement: "مردود التوظيفات", solde: "الرصيد المالي", produits: "الإيرادات الخام", produitsNets: "الإيرادات بعد طرح الأعباء", nets: "متوسط التوظيفات الصافية", bruts: "متوسط التوظيفات الخام" },
+  en: { avec: "profit sharing included", emises: "on written premiums", roeFin: "ROE (net result / year-end equity)", raiFin: "Result before tax / year-end equity", plac: "Gross investments / gross technical provisions", rendement: "Investment yield", solde: "financial balance", produits: "gross income", produitsNets: "income net of expenses", nets: "average net investments", bruts: "average gross investments" },
 };
 const LANGUES: SiteLocale[] = ["fr", "ar", "en"];
 
@@ -59,10 +59,10 @@ export function definir(ind: Indicateur, c: Choix): Indicateur {
   if (c.cession === "emises" && code.startsWith("cession.")) return { ...ind, ...precise("emises"), den: [code.replace("cession.", "") + ".pe"] };
   if (c.roe === "fin" && TOUCHES.roe.includes(code)) return { ...ind, ...nom((n) => (code === "roe" ? n.roeFin : n.raiFin)), den: ["CP", "RN"], coef: 1 };
   if (code === "plac_pt" && c.placements === "bruts") return { ...ind, ...nom((n) => n.plac), num: ["PLACB"] };
-  if (code === "rendement_plac" && (c.placements === "bruts" || c.produits === "bruts")) {
+  if (code === "rendement_plac" && (c.placements === "bruts" || c.produits !== "solde")) {
     const brut = c.placements === "bruts";
-    return { ...ind, ...nom((n) => `${n.rendement} (${c.produits === "bruts" ? n.produits : n.solde} / ${brut ? n.bruts : n.nets})`),
-      num: [c.produits === "bruts" ? "PPLAC" : "RPLAC"], den: brut ? ["PLACB", "PLACB_1"] : ["PLAC", "PLAC_1"] };
+    return { ...ind, ...nom((n) => `${n.rendement} (${c.produits === "bruts" ? n.produits : c.produits === "nets" ? n.produitsNets : n.solde} / ${brut ? n.bruts : n.nets})`),
+      num: [c.produits === "solde" ? "RPLAC" : "PPLAC"], moins: c.produits === "nets" ? ["CPLAC"] : [], den: brut ? ["PLACB", "PLACB_1"] : ["PLAC", "PLAC_1"] };
   }
   return ind;
 }
@@ -98,7 +98,7 @@ export const FORMULES_TXT: Record<SiteLocale, FormulesDict> = {
     axes: {
       vie: { label: "S/P vie", options: { sans: "Sans participation", avec: "Avec participation" }, help: "La participation aux bénéfices versée aux assurés vie est-elle comptée comme un sinistre ?" },
       placements: { label: "Montant des placements", options: { nets: "Nets", bruts: "Bruts" }, help: "Après ou avant les amortissements et provisions sur les placements." },
-      produits: { label: "Revenu des placements", options: { solde: "Solde financier", bruts: "Produits bruts" }, help: "Après ou avant les charges des placements et la part des assurés." },
+      produits: { label: "Revenu des placements", options: { solde: "Solde financier", nets: "Produits nets", bruts: "Produits bruts" }, help: "Produits nets : après les charges des placements. Solde financier : après les charges et la part des assurés." },
       roe: { label: "Capitaux propres du ROE", options: { moyen: "Moyenne de deux ans", fin: "Fin d'exercice" }, help: "La moyenne évite qu'une augmentation de capital en fin d'année fausse le taux." },
       cession: { label: "Base du taux de cession", options: { acquises: "Primes acquises", emises: "Primes émises" }, help: "Les primes émises comprennent la part qui couvre l'année suivante." },
     },
@@ -109,7 +109,7 @@ export const FORMULES_TXT: Record<SiteLocale, FormulesDict> = {
     axes: {
       vie: { label: "نسبة الحوادث للحياة", options: { sans: "دون المشاركة في الأرباح", avec: "مع المشاركة في الأرباح" }, help: "هل تُحتسب الأرباح الموزعة على المؤمن لهم ضمن الحوادث؟" },
       placements: { label: "مبلغ التوظيفات", options: { nets: "صاف", bruts: "خام" }, help: "بعد أو قبل استهلاكات التوظيفات ومدخراتها." },
-      produits: { label: "مداخيل التوظيفات", options: { solde: "الرصيد المالي", bruts: "الإيرادات الخام" }, help: "بعد أو قبل أعباء التوظيفات وحصة المؤمن لهم." },
+      produits: { label: "مداخيل التوظيفات", options: { solde: "الرصيد المالي", nets: "الإيرادات الصافية", bruts: "الإيرادات الخام" }, help: "الإيرادات الصافية: بعد أعباء التوظيفات. الرصيد المالي: بعد الأعباء وحصة المؤمن لهم." },
       roe: { label: "الأموال الذاتية للمردودية", options: { moyen: "معدل سنتين", fin: "نهاية السنة" }, help: "المعدل يتجنب أن يشوّه الترفيع في رأس المال آخر السنة النسبة." },
       cession: { label: "قاعدة نسبة الإسناد", options: { acquises: "الأقساط المكتسبة", emises: "الأقساط المصدرة" }, help: "الأقساط المصدرة تشمل الجزء الذي يغطي السنة الموالية." },
     },
@@ -120,7 +120,7 @@ export const FORMULES_TXT: Record<SiteLocale, FormulesDict> = {
     axes: {
       vie: { label: "Life loss ratio", options: { sans: "Without profit sharing", avec: "With profit sharing" }, help: "Is the profit sharing credited to life policyholders counted as a claim?" },
       placements: { label: "Amount of investments", options: { nets: "Net", bruts: "Gross" }, help: "After or before depreciation and provisions on investments." },
-      produits: { label: "Investment income", options: { solde: "Financial balance", bruts: "Gross income" }, help: "After or before investment expenses and the policyholders' share." },
+      produits: { label: "Investment income", options: { solde: "Financial balance", nets: "Net income", bruts: "Gross income" }, help: "Net income: after investment expenses. Financial balance: after expenses and the policyholders' share." },
       roe: { label: "Equity used in the ROE", options: { moyen: "Two-year average", fin: "Year end" }, help: "The average prevents a capital increase late in the year from distorting the rate." },
       cession: { label: "Basis of the cession rate", options: { acquises: "Earned premiums", emises: "Written premiums" }, help: "Written premiums include the part that covers the following year." },
     },

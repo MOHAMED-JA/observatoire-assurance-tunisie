@@ -766,6 +766,8 @@ POSTES: dict[str, tuple[str, str, str]] = {
     "PPLAC": ("Produits bruts des placements", "الإيرادات الخام للتوظيفات",
               "PRNT1 (état de résultat) + PRV2 (état technique vie), avant les charges des placements et la part "
               "revenant aux assurés."),
+    "CPLAC": ("Charges des placements", "أعباء التوظيفات",
+              "CHNT1 (état de résultat) + CHV9 (état technique vie) : gestion, pertes de valeur et moins-values."),
     "IS": ("Impôt sur le résultat", "الضريبة على النتيجة",
            "Poste CHNT4 de l'état de résultat. Retenu seulement si le résultat des activités ordinaires avant impôt, "
            "moins cet impôt, égale le résultat des activités ordinaires après impôt (sous-totaux imprimés)."),
@@ -811,8 +813,8 @@ class Extraction:
 
 # RTNV ou RTV manque si la catégorie (non-vie ou vie) n'est pas exercée
 POSTES_COMPLEMENTAIRES = frozenset({"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "AIB", "ACEB", "IS", "RAI", "PM",
-                                    "PMC", "PAV", "CAV", "CSV", "PAVN", "CSVN", "PANN", "CSNN", "PLACB", "PPLAC", "PBV",
-                                    "PBVN"})
+                                    "PMC", "PAV", "CAV", "CSV", "PAVN", "CSVN", "PANN", "CSNN", "PLACB", "PPLAC",
+                                    "CPLAC", "PBV", "PBVN"})
 POSTES_BASE = frozenset(POSTES) - POSTES_COMPLEMENTAIRES
 
 
@@ -1106,6 +1108,9 @@ def extract(text: str, fin: str = "31/12", strict: bool = False, souple: bool = 
                         + g_v["PRV4"] + r["PRNT2"] + r["PRNT4"], page)
                     if r["PRNT1"] or g_v["PRV2"]:
                         put("PPLAC", r["PRNT1"] + g_v["PRV2"], res.pages[0])  # type: ignore[operator]
+                        ch = res.value("CHNT1", c) if res.has("CHNT1") else Decimal(0)
+                        if ch is not None:
+                            put("CPLAC", (-ch if flip else ch) + g_v["CHV9"], res.pages[0])
             # primes et sinistres nets de réassurance (colonne « opérations nettes »), retenus seulement si
             # brut ± cessions = net pour chaque poste
             for blk, (pa_c, cs_c), (k_pa, k_cs) in ((nv, ("PRNV1", ("CHNV1", "CHNV2")), ("PANN", "CSNN")),
@@ -1224,7 +1229,7 @@ _ETATS_DU_POSTE: dict[str, tuple[str, ...]] = {
     **dict.fromkeys(("CP", "RN", "PT", "PM", "DCT"), ("passif",)),
     **dict.fromkeys(("PA", "CA", "CS", "FG", "RPLAC", "RT", "PAV", "CAV", "CSV", "PAVN", "CSVN", "PANN", "CSNN",
                      "PBV", "PBVN"), ("technique",)),
-    **dict.fromkeys(("RNT", "TREV", "PPLAC"), ("technique", "resultat")),
+    **dict.fromkeys(("RNT", "TREV", "PPLAC", "CPLAC"), ("technique", "resultat")),
     **dict.fromkeys(("RTNV", "RTV"), ("rt",)),
     **dict.fromkeys(("IS", "RAI"), ("impot",)),
 }

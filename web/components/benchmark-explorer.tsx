@@ -10,6 +10,7 @@ import { CompanyLogo } from "./company-logo";
 import { ChartTable } from "./data-table";
 import { BenchmarkCession } from "./benchmark-cession";
 import { BenchmarkExport } from "./benchmark-export";
+import { BenchmarkFichier } from "./benchmark-fichier";
 import { BenchmarkFormules } from "./benchmark-formules";
 import { BenchmarkPreuve } from "./benchmark-preuve";
 import { Badge } from "./ui/badge";
@@ -288,6 +289,7 @@ export function BenchmarkExplorer({ locale, data }: { locale: SiteLocale; data: 
       </div>
 
       <BenchmarkFormules b={data} e={data.entites.find((x) => x.id === e.id)!} year={year} locale={locale} choix={choix} onChange={setChoix} />
+      <BenchmarkFichier b={data} e={data.entites.find((x) => x.id === e.id)!} year={year} locale={locale} choix={choix} onChoix={setChoix} />
 
       <PageTabs locale={locale} className="mt-4 scroll-mt-16" tabs={[{ id: "essentiel", label: sp.essentiel! }, ...SECTIONS.map((s) => ({ id: s, label: t.sections[s] })), { id: "methode", label: sp.methode! }]}>
       <PageTab id="essentiel">

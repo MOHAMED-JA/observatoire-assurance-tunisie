@@ -70,6 +70,7 @@ export const POSTE_EN: Record<string, [name: string, definition: string]> = {
   PBV: ["Life profit sharing", "CHV3, life technical statement, gross (profit sharing and rebates)."],
   PBVN: ["Life profit sharing net of reinsurance", "CHV3, life technical statement, “net operations” column."],
   PLACB: ["Investments (gross value)", "Item AC3, gross column of the assets. Kept if gross − depreciation and provisions = net."],
+  CPLAC: ["Investment expenses", "CHNT1 (income statement) + CHV9 (life technical statement): management, impairment and realised losses."],
   PPLAC: ["Gross investment income", "PRNT1 (income statement) + PRV2 (life technical statement), before investment expenses and the policyholders' share."],
   PANN: ["Non-life earned premiums net of reinsurance", "PRNV1, non-life technical statement, “net operations” column."],
   CSNN: ["Non-life claims incurred net of reinsurance", "CHNV1 + CHNV2, non-life technical statement, “net operations” column."],
