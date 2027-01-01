@@ -2553,13 +2553,14 @@ test("export PowerPoint / Excel de la sélection : sociétés cochées seulement
   expect(xml).toContain(star.nom);
   expect(xml).not.toContain(other.nom);
   expect(xml).toContain("FTUSA");
+  expect(Object.keys(deck.files).some((f) => /^ppt\/media\/.*png$/.test(f))).toBe(true); // couverture et logo
   expect(Object.keys(deck.files).some((f) => f.startsWith("ppt/charts/"))).toBe(true); // graphiques natifs, modifiables
   await expect(panel.getByTestId("sel-status")).toContainText("téléchargé");
 
   const [xlsx] = await Promise.all([page.waitForEvent("download"), panel.getByTestId("sel-xlsx").click()]);
   const book = await JSZip.loadAsync(readFileSync((await xlsx.path())!));
   const wb = await book.file("xl/workbook.xml")!.async("string");
-  for (const name of ["Synthèse", "Primes par année", "Parts par année", "Ratios", "Sources"]) expect(wb).toContain(name);
+  for (const name of ["Couverture", "Synthèse", "Primes par année", "Parts par année", "Ratios", "Sources"]) expect(wb).toContain(name);
   const strings = await book.file("xl/sharedStrings.xml")!.async("string");
   expect(strings).toContain(star.nom);
   expect(strings).not.toContain(other.nom);

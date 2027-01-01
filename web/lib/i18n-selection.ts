@@ -2,6 +2,16 @@
 import type { SiteLocale } from "./format";
 
 const fr = {
+  contents: "Sommaire",
+  exported: "Exporté le {d}",
+  coverSub: "Primes, parts de marché et ratios publiés",
+  totalPrimes: "Primes cumulées {y}",
+  totalShare: "Part cumulée {y}",
+  coverDrawing: "Le dessin de la couverture représente les primes émises en {y} par société, en millions de dinars (six plus élevées au plus).",
+  coverMissing: "{n} société(s) sans primes publiées pour {y} : non comprises dans les cumuls.",
+  coverStatus: "Document indépendant, établi par l'Observatoire Assurance Tunisie à partir de chiffres publiés. Il n'est ni émis ni validé par les compagnies citées, dont les logos servent seulement à les identifier.",
+  kpiOf: "Chiffres publiés pour {y}",
+  noPrimes: "Historique des primes non disponible pour cette société.",
   title: "Exporter la sélection",
   intro: "Choisissez les sociétés épinglées et le contenu : vous obtenez une présentation PowerPoint (graphiques modifiables) ou un classeur Excel, avec les sources de chaque chiffre.",
   companies: "Sociétés",
@@ -20,7 +30,6 @@ const fr = {
   pickOne: "Cochez au moins une société.",
   // contenu des fichiers
   deckTitle: "Sélection de sociétés d'assurance",
-  deckSub: "{n} société(s) · exporté le {d}",
   site: "Observatoire Assurance Tunisie",
   footer: "Observatoire Assurance Tunisie · {src}",
   srcFtusa: "Source : FTUSA, rapports annuels « L'assurance tunisienne »",
@@ -71,6 +80,16 @@ const fr = {
 export type SelectionDict = typeof fr;
 
 const ar: SelectionDict = {
+  contents: "الفهرس",
+  exported: "صُدّر في {d}",
+  coverSub: "الأقساط والحصص السوقية والنسب المنشورة",
+  totalPrimes: "مجموع الأقساط {y}",
+  totalShare: "مجموع الحصص {y}",
+  coverDrawing: "يمثل رسم الغلاف الأقساط المصدرة سنة {y} لكل شركة، بملايين الدنانير (أعلى ست شركات على الأكثر).",
+  coverMissing: "عدد الشركات التي لم تُنشر أقساطها لسنة {y}: {n}، وهي غير محتسبة في المجموع.",
+  coverStatus: "وثيقة مستقلة أعدّها مرصد التأمين في تونس انطلاقًا من أرقام منشورة. لم تصدرها الشركات المذكورة ولم تصادق عليها، وتُستعمل شعاراتها للتعريف بها فقط.",
+  kpiOf: "الأرقام المنشورة لسنة {y}",
+  noPrimes: "سلسلة الأقساط غير متوفرة لهذه الشركة.",
   title: "تصدير الاختيار",
   intro: "اختر الشركات المثبّتة والمحتوى: تحصل على عرض PowerPoint (رسوم قابلة للتعديل) أو مصنّف Excel، مع مصدر كل رقم.",
   companies: "الشركات",
@@ -88,7 +107,6 @@ const ar: SelectionDict = {
   failed: "تعذّر إنشاء الملف.",
   pickOne: "اختر شركة واحدة على الأقل.",
   deckTitle: "اختيار من شركات التأمين",
-  deckSub: "{n} شركة · صُدّر في {d}",
   site: "مرصد التأمين في تونس",
   footer: "مرصد التأمين في تونس · {src}",
   srcFtusa: "المصدر: الجامعة التونسية لشركات التأمين، التقارير السنوية",
@@ -137,6 +155,16 @@ const ar: SelectionDict = {
 };
 
 const en: SelectionDict = {
+  contents: "Contents",
+  exported: "Exported on {d}",
+  coverSub: "Published premiums, market shares and ratios",
+  totalPrimes: "Combined premiums {y}",
+  totalShare: "Combined share {y}",
+  coverDrawing: "The cover drawing shows the {y} written premiums of each company, in millions of dinars (six largest at most).",
+  coverMissing: "{n} company(ies) without published premiums for {y}: not included in the totals.",
+  coverStatus: "Independent document prepared by the Tunisia Insurance Observatory from published figures. It is neither issued nor approved by the companies named, whose logos are used only to identify them.",
+  kpiOf: "Figures published for {y}",
+  noPrimes: "Premium history not available for this company.",
   title: "Export the selection",
   intro: "Choose the pinned companies and the content: you get a PowerPoint presentation (editable charts) or an Excel workbook, with the sources of every figure.",
   companies: "Companies",
@@ -154,7 +182,6 @@ const en: SelectionDict = {
   failed: "The file could not be created.",
   pickOne: "Tick at least one company.",
   deckTitle: "Selection of insurance companies",
-  deckSub: "{n} company(ies) · exported on {d}",
   site: "Tunisia Insurance Observatory",
   footer: "Tunisia Insurance Observatory · {src}",
   srcFtusa: "Source: FTUSA, annual reports “L'assurance tunisienne”",

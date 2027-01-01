@@ -24,7 +24,7 @@ const lum = (h: string) => { const [r, v, b] = rvb(h).map((c) => { const s = c /
 export const contraste = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x! + 0.05) / (y! + 0.05); };
 
 /** La couleur principale du logo sert de fond si le blanc y est lisible ; sinon la seconde ; sinon la principale assombrie. */
-export function charteDe(e: Entite): Charte {
+export function charteDe(e: Pick<Entite, "couleur">): Charte {
   const c = e.couleur, s = c.secondaire;
   const de = (fond: string, accent: string | null): Charte => ({
     fond, accent: accent && contraste(accent, fond) >= 1.25 ? accent : melange(fond, "#ffffff", 0.55),

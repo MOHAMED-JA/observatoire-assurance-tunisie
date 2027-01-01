@@ -35,7 +35,7 @@ describe("export d'une sélection (DEMO-TEST)", () => {
     expect(book.type).toBe(MIME.xlsx);
     const z = await unzip(book);
     const wb = await z.file("xl/workbook.xml")!.async("string");
-    for (const s of ["Synthèse", "Primes par année", "Parts par année", "Ratios", "Sources"]) expect(wb).toContain(s);
+    for (const s of ["Couverture", "Synthèse", "Primes par année", "Parts par année", "Ratios", "Sources"]) expect(wb).toContain(s);
     const strings = await z.file("xl/sharedStrings.xml")!.async("string");
     expect(strings).toContain("ALPHA");
     const ar = await unzip(await buildXlsx(sel, ctx, "ar", { ...all, ratios: false }));
@@ -44,11 +44,11 @@ describe("export d'une sélection (DEMO-TEST)", () => {
 
   it("classeur conforme au schéma qu'Excel vérifie : ordre des éléments des feuilles, volet figé", async () => {
     // ordre imposé par CT_Worksheet (Office Open XML) pour les éléments utilisés ici
-    const ORDER = ["sheetPr", "dimension", "sheetViews", "sheetFormatPr", "cols", "sheetData", "hyperlinks", "pageMargins"];
+    const ORDER = ["sheetPr", "dimension", "sheetViews", "sheetFormatPr", "cols", "sheetData", "mergeCells", "hyperlinks", "printOptions", "pageMargins", "pageSetup", "drawing"];
     for (const locale of ["fr", "ar"] as const) {
       const z = await unzip(await buildXlsx(sel, ctx, locale, all));
       const names = Object.keys(z.files).filter((f) => /^xl\/worksheets\/sheet\d+\.xml$/.test(f));
-      expect(names).toHaveLength(5);
+      expect(names).toHaveLength(6); // couverture + cinq feuilles
       for (const n of names) {
         const xml = await z.file(n)!.async("string");
         const body = xml.replace(/^[\s\S]*?<worksheet[^>]*>/, "");
@@ -66,6 +66,28 @@ describe("export d'une sélection (DEMO-TEST)", () => {
         if (locale === "ar") expect(xml).toContain('rightToLeft="1"');
       }
     }
+  });
+
+  it("charte : celle de la société seule, sinon celle de l'observatoire avec chaque société à ses couleurs", async () => {
+    const couleur = { logo: "#7a1020", sombre: "#e05060", clair: "#7a1020", methode: "logo" as const };
+    const a = { ...sel[0]!, couleur }, textes = async (b: Blob) => { const z = await unzip(b); return Promise.all(Object.keys(z.files).filter((f) => /slides\/slide\d+\.xml$/.test(f)).sort((x, y) => parseInt(x.slice(16)) - parseInt(y.slice(16))).map((f) => z.file(f)!.async("string"))); };
+    const un = await textes(await buildPptx([a], ctx, "fr", all));
+    expect(un[0]).toContain("7A1020"); // couverture
+    expect(un[0]).toContain("ni émis ni validé par DEMO-TEST ALPHA");
+    expect(un[1]).toContain("Sommaire");
+    const deux = await textes(await buildPptx([a, sel[1]!], ctx, "fr", all));
+    expect(deux[0]).not.toContain("7A1020");
+    expect(deux[0]).toContain("0A1A3F");
+    expect(deux[0]).toContain("181,0 MDT"); // 121 + 60
+    expect(deux.filter((s) => s.includes("7A1020")).length).toBeGreaterThanOrEqual(2); // ratios et diapositive d'ALPHA
+    const z = await unzip(await buildXlsx([a], ctx, "fr", all));
+    expect(await z.file("xl/worksheets/sheet1.xml")!.async("string")).toContain('tabColor rgb="FF7A1020"');
+  });
+
+  it("couverture : une société sans primes la dernière année n'entre pas dans le cumul, et c'est dit", async () => {
+    const z = await unzip(await buildPptx([sel[0]!, { ...sel[1]!, primes: null, part: null, annee: null }], ctx, "fr", all));
+    expect(await z.file("ppt/slides/slide1.xml")!.async("string")).toContain("121,0 MDT");
+    expect(await z.file("ppt/slides/slide2.xml")!.async("string")).toContain("1 société(s) sans primes publiées pour 2025");
   });
 
   it("correction d'une feuille : sans dimension, volet bas-gauche pour des lignes figées", () => {
