@@ -10,6 +10,8 @@ import { CompanyLogo } from "./company-logo";
 import { ChartTable } from "./data-table";
 import { BenchmarkCession } from "./benchmark-cession";
 import { BenchmarkExport } from "./benchmark-export";
+import { BenchmarkFormules } from "./benchmark-formules";
+import { BenchmarkPreuve } from "./benchmark-preuve";
 import { Badge } from "./ui/badge";
 import { Select, Segmented } from "./ui/select";
 import {
@@ -17,6 +19,9 @@ import {
   type Attention, type Benchmark, type Entite, type Indicateur, type Mode, type Section,
 } from "@/lib/benchmark";
 import { pageUrl } from "@/lib/analysis";
+import { fmtInd, suffixed } from "@/lib/benchmark-format";
+import { appliquer, DEFAUT, ecrireChoix, FORMULES_TXT, lireChoix, type Choix } from "@/lib/benchmark-formules";
+import { PREUVE_TXT } from "@/lib/benchmark-preuve";
 import { colon, fmtNumber, type SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { getBenchDict, NOTES_AR, type BenchDict } from "@/lib/i18n-benchmark";
@@ -26,17 +31,6 @@ import { oneOf, useUrlState } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
 
 const MODES: Mode[] = ["marche", "categorie", "top5", "pairs"];
-
-/** Unité après le nombre : « 12,3 % », « 12.3% » en anglais. */
-const suffixed = (suffix: string, locale: SiteLocale) => (!suffix ? "" : locale === "en" && suffix === "%" ? suffix : ` ${suffix}`);
-
-/** Valeur d'un indicateur à l'écran : pourcentage à une décimale, multiple à deux, effectif entier, montant en
- *  milliers de dinars. */
-export function fmtInd(ind: Indicateur, v: number | null, locale: SiteLocale): string | null {
-  if (v === null) return null;
-  const f = unitFormat(ind.unite, locale);
-  return `${fmtNumber(v * f.scale, locale, f.digits)}${suffixed(f.suffix, locale)}`;
-}
 
 /** Écart signé : en points pour un pourcentage, dans l'unité de l'indicateur sinon. */
 export function fmtGap(ind: Indicateur, g: number | null, locale: SiteLocale, pt: string): string | null {
@@ -106,8 +100,20 @@ function Strip({ b, e, ind, members, year, refv: ref }: { b: Benchmark; e: Entit
   );
 }
 
-function SectionCard({ b, e, s, members, year, locale, t, mode }: {
-  b: Benchmark; e: Entite; s: Section; members: Entite[]; year: number; locale: SiteLocale; t: BenchDict; mode: Mode;
+/** Valeur d'un ratio, qui ouvre la preuve de son calcul. */
+function Valeur({ ind, v, locale, na, onProof }: { ind: Indicateur; v: number | null; locale: SiteLocale; na: string; onProof: (code: string) => void }) {
+  const text = fmtInd(ind, v, locale);
+  if (text === null) return <span className="font-normal text-ink-2">{na}</span>;
+  return (
+    <button type="button" data-testid={`proof-${ind.code}`} title={PREUVE_TXT[locale].open} onClick={(ev) => { ev.stopPropagation(); onProof(ind.code); }}
+      className="-my-1 cursor-pointer rounded-md py-1 underline decoration-accent decoration-dotted decoration-2 underline-offset-4 hover:text-accent">
+      {text}<span className="sr-only"> ({PREUVE_TXT[locale].open}{colon(locale)} {label(ind, locale)})</span>
+    </button>
+  );
+}
+
+function SectionCard({ b, e, s, members, year, locale, t, mode, onProof }: {
+  onProof: (code: string) => void; b: Benchmark; e: Entite; s: Section; members: Entite[]; year: number; locale: SiteLocale; t: BenchDict; mode: Mode;
 }) {
   const d = getDict(locale);
   const inds = indicatorsOf(b, s);
@@ -158,9 +164,10 @@ function SectionCard({ b, e, s, members, year, locale, t, mode }: {
                     {label(ind, locale)}
                   </button>
                   {ind.estimation && <span className="ms-1 text-xs text-ink-2">({t.estimate})</span>}
+                  {ind.variante && <span className="ms-1 text-xs font-medium text-accent">({FORMULES_TXT[locale].why})</span>}
                   <IndHint code={ind.code} name={label(ind, locale)} locale={locale} />
                 </th>
-                <td className="tabular whitespace-nowrap px-2 py-2 text-end font-semibold">{fmtInd(ind, own, locale) ?? <span className="font-normal text-ink-2">{t.na}</span>}</td>
+                <td className="tabular whitespace-nowrap px-2 py-2 text-end font-semibold"><Valeur ind={ind} v={own} locale={locale} na={t.na} onProof={onProof} /></td>
                 <td className="tabular whitespace-nowrap px-2 py-2 text-end text-ink-2" title={fill(t.counted, { n: agg.n, t: agg.total })}>{fmtInd(ind, agg.value, locale) ?? t.na}</td>
                 <td className="whitespace-nowrap px-2 py-2 text-end">{ind.section === "parts" ? <span className="text-ink-2">—</span> : <GapBadge ind={ind} g={g} locale={locale} t={t} />}</td>
                 <td className="tabular whitespace-nowrap px-2 py-2 text-end text-ink-2">{rank ? fill(t.rankOf, { r: rank.rank, n: rank.of }) : "—"}</td>
@@ -209,10 +216,13 @@ function AttentionList({ items, b, locale, t, good }: { items: Attention[]; b: B
   );
 }
 
-export function BenchmarkExplorer({ locale, data: b }: { locale: SiteLocale; data: Benchmark }) {
+export function BenchmarkExplorer({ locale, data }: { locale: SiteLocale; data: Benchmark }) {
   const d = getDict(locale);
   const sp = getSpacesDict(locale).tabs;
   const t = getBenchDict(locale);
+  const [choix, setChoix] = useUrlState<Choix>("f", DEFAUT, lireChoix, ecrireChoix);
+  const b = useMemo(() => appliquer(data, choix), [data, choix]);
+  const [proof, setProof] = useState<string | null>(null);
   const last = Math.max(...b.annees);
   const ids = b.entites.map((x) => x.id);
   const defaultId = top5(b, last)[0]?.id ?? b.entites[0]!.id;
@@ -277,6 +287,8 @@ export function BenchmarkExplorer({ locale, data: b }: { locale: SiteLocale; dat
         </div>
       </div>
 
+      <BenchmarkFormules b={data} e={data.entites.find((x) => x.id === e.id)!} year={year} locale={locale} choix={choix} onChange={setChoix} />
+
       <PageTabs locale={locale} className="mt-4 scroll-mt-16" tabs={[{ id: "essentiel", label: sp.essentiel! }, ...SECTIONS.map((s) => ({ id: s, label: t.sections[s] })), { id: "methode", label: sp.methode! }]}>
       <PageTab id="essentiel">
       {/* En-tête de la compagnie */}
@@ -313,7 +325,7 @@ export function BenchmarkExplorer({ locale, data: b }: { locale: SiteLocale; dat
               <li key={ind.code} className="bm-rise rounded-2xl border border-line bg-surface/80 p-4 backdrop-blur-sm" style={{ animationDelay: `${i * 50}ms` }} data-testid={`bm-kpi-${ind.code}`}>
                 <p className="line-clamp-2 min-h-[2.5em] text-xs text-ink-2">{label(ind, locale)}</p>
                 <p className="tabular mt-1 font-display text-2xl font-semibold" data-value={own ?? "na"}>
-                  {fmtInd(ind, own, locale) ?? <span className="text-base font-normal text-ink-2">{t.na}</span>}
+                  {own === null ? <span className="text-base font-normal text-ink-2">{t.na}</span> : <Valeur ind={ind} v={own} locale={locale} na={t.na} onProof={setProof} />}
                 </p>
                 <div className="mt-2 space-y-1" aria-hidden>
                   <div className="h-1.5 rounded-full bg-surface-2"><div className="bm-grow h-1.5 rounded-full bg-[var(--brand)]" style={{ width: `${(Math.abs(own ?? 0) / max) * 100}%` }} /></div>
@@ -351,7 +363,7 @@ export function BenchmarkExplorer({ locale, data: b }: { locale: SiteLocale; dat
         <PageTab key={s} id={s}>
           {s === "cession" && <BenchmarkCession key={e.id} b={b} e={e} year={year} locale={locale} />}
           <p className="mb-3 text-xs text-ink-2">{t.positioningHelp}</p>
-          <SectionCard key={`${s}-${e.id}`} b={b} e={e} s={s} members={members} year={year} locale={locale} t={t} mode={mode} />
+          <SectionCard key={`${s}-${e.id}`} b={b} e={e} s={s} members={members} year={year} locale={locale} t={t} mode={mode} onProof={setProof} />
         </PageTab>
       ))}
 
@@ -380,6 +392,7 @@ export function BenchmarkExplorer({ locale, data: b }: { locale: SiteLocale; dat
       </section>
       </PageTab>
       </PageTabs>
+      {proof && <BenchmarkPreuve b={b} e={e} ind={b.indicateurs.find((i) => i.code === proof)!} year={year} locale={locale} onClose={() => setProof(null)} />}
       {years.length === 0 && <p className="mt-4 text-sm text-ink-2">{t.emptyYear}</p>}
     </div>
   );

@@ -2144,6 +2144,28 @@ test("accessibilité : contraste élevé et texte simplifié, mémorisés", asyn
   expect(errors).toEqual([]);
 });
 
+test("benchmark : choix de la formule et preuve du calcul", async ({ page }) => {
+  for (const loc of ["fr", "ar", "en"]) {
+    await page.goto(`/${loc}/benchmark/?e=c5&y=2025&onglet=sp_net`);
+    const row = page.getByTestId("bm-row-sp_net.vie"), avant = await row.getAttribute("data-value");
+    await page.getByTestId("bm-formules").locator("summary").click();
+    await page.getByTestId("bm-axe-vie").getByRole("radio").nth(1).click();
+    await expect(row).not.toHaveAttribute("data-value", avant!);
+    await expect(page).toHaveURL(/f=vie\.avec/);
+    await axe(page);
+    await page.getByTestId("proof-sp_net.vie").click();
+    const box = page.getByTestId("bm-preuve");
+    await expect(box.getByTestId("preuve-ligne")).toHaveCount(3);
+    await expect(box.getByRole("link").first()).toHaveAttribute("href", /cmf\.tn.*#page=\d+/);
+    await axe(page);
+    await page.keyboard.press("Escape");
+    await expect(box).toHaveCount(0);
+  }
+  // le lien partagé rouvre la même définition
+  await page.goto("/fr/benchmark/?e=c5&y=2025&f=vie.avec");
+  await expect(page.getByTestId("bm-formules-etat")).toHaveText("1 définition(s) modifiée(s)");
+});
+
 test("benchmark : avant et après cession, par branche, en trois langues", async ({ page }) => {
   for (const loc of ["fr", "ar", "en"]) {
     await page.goto(`/${loc}/benchmark/?e=c4&y=2025&onglet=cession`);

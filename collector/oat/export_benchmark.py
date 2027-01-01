@@ -52,7 +52,7 @@ FTUSA_VIE = "vie"
 FTUSA_TOTAL = "total_directes"
 
 # postes des états financiers exercés seulement en vie (nuls pour une société non-vie) ou en non-vie
-_POSTES_VIE = {"PAV", "CAV", "CSV", "PM", "PMC", "RTV", "PAVN", "CSVN"}
+_POSTES_VIE = {"PAV", "CAV", "CSV", "PM", "PMC", "RTV", "PAVN", "CSVN", "PBV", "PBVN"}
 _POSTES_NON_VIE = {"PANN", "CSNN"}
 
 
@@ -452,12 +452,12 @@ def build_benchmark(store: Store) -> dict[str, Any]:
     def complete(eid: str, kind: str, s: dict[int, dict[str, Decimal]], credit: bool) -> None:
         for y, v in s.items():
             prev = s.get(y - 1, {})
-            for k in ("CA", "CP", "RN", "PLAC", "EFF"):
+            for k in ("CA", "CP", "RN", "PLAC", "PLACB", "EFF"):
                 if k in prev:
                     v[f"{k}_1"] = prev[k]
             _cp_avant_affectation(v)
             # activité non exercée : ses primes et sinistres nets valent zéro (S/P net global)
-            for k in ("PAVN", "CSVN", "PANN", "CSNN"):
+            for k in ("PAVN", "CSVN", "PBV", "PBVN", "PANN", "CSNN"):
                 if not _exerce(kind, k) and k not in v:
                     v[k] = Decimal(0)
             if ft_tot.get(y):
@@ -514,7 +514,7 @@ def build_benchmark(store: Store) -> dict[str, Any]:
                 solva_info[(gid, y)] = {"societes": [f"c{m}" for m in members]}
         for y, v in gs.items():
             prev = gs.get(y - 1, {})
-            for k in ("CA", "CP", "RN", "PLAC", "EFF"):
+            for k in ("CA", "CP", "RN", "PLAC", "PLACB", "EFF"):
                 if k in prev:
                     v[f"{k}_1"] = prev[k]
             _cp_avant_affectation(v)

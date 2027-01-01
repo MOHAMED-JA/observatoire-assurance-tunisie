@@ -31,6 +31,9 @@ export interface Indicateur {
   unite: Unite;
   estimation: boolean;
   note: string | null;
+  /** Libellé anglais propre et marque d'une définition choisie par le lecteur (benchmark-formules.ts). */
+  en?: string;
+  variante?: boolean;
 }
 
 /** Source d'un poste : [indice du document, page] (page inconnue : null). */
@@ -89,7 +92,7 @@ const toNum = (o: Record<string, string | number>): Record<string, number> => {
 };
 
 /** Postes des comptes techniques « Toutes branches » et « Vie » (états financiers), utilisés par les exports. */
-export const EXTRA_KEYS = ["CA", "PA", "CS", "RT", "CAV", "PAV", "CSV", "RTV"];
+export const EXTRA_KEYS = ["CA", "PA", "CS", "RT", "CAV", "PAV", "CSV", "RTV", "PBV", "PBVN", "PLACB", "PLACB_1", "PPLAC"];
 
 /** Version allégée pour la page : nombres au lieu de chaînes, seuls les postes utilisés. Un groupe prend le logo
  *  (et, dans le collecteur, la couleur) de sa première société. */
@@ -312,7 +315,7 @@ export function yearsOf(b: Benchmark, e: Entite): number[] {
 
 /** Libellé d'un indicateur dans la langue de la page. */
 export function label(ind: Indicateur, locale: SiteLocale): string {
-  return locale === "ar" ? ind.ar : (locale === "en" ? benchLabelEn(ind) : undefined) ?? ind.fr;
+  return locale === "ar" ? ind.ar : (locale === "en" ? ind.en ?? benchLabelEn(ind) : undefined) ?? ind.fr;
 }
 
 /** Ordre des rubriques : celui du classeur de référence, puis les ratios avancés. */

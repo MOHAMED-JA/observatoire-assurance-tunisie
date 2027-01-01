@@ -172,6 +172,10 @@ parts de marché par branche et marge de solvabilité (estimation, formule régl
 d'attention générés automatiquement. Couleurs tirées du logo de la compagnie (principale et, s'il y en a une, secondaire : bleu et rouge pour BH
 Assurance). Exports PowerPoint (23 diapositives)
 et Excel (15 feuilles), thème sombre ou clair, français ou arabe. Mise à jour automatique avec la collecte.
+**Choix de la formule** : cinq définitions au choix (participation aux bénéfices en vie, placements nets ou bruts, solde financier
+ou produits bruts, capitaux propres moyens ou de fin d'exercice, cession sur primes acquises ou émises) ; tout le benchmark est
+recalculé avec les mêmes montants publiés (`web/lib/benchmark-formules.ts`), et l'adresse garde le choix (`?f=vie.avec`).
+**Preuve du calcul** : un clic sur une valeur montre chaque montant, sa page dans le document officiel et le calcul écrit en entier.
 Un bouton ⓘ explique chaque indicateur en mots simples dans le benchmark et le duel (textes : `web/lib/ind-hints.ts` ; un
 test vérifie qu'aucun indicateur publié n'est sans explication).
 

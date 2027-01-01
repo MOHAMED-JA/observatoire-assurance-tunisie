@@ -2,7 +2,7 @@
 
 import { Info } from "lucide-react";
 import { useMemo } from "react";
-import { fmtInd } from "./benchmark-explorer";
+import { fmtInd } from "@/lib/benchmark-format";
 import { Chart } from "./chart";
 import { ChartTable, DataTable } from "./data-table";
 import { SourceLink } from "./source-link";

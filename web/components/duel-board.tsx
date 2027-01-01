@@ -4,7 +4,7 @@ import { IndHint } from "./ind-hint";
 import { ArrowLeftRight, Combine, FileDown, Minus, Trophy } from "lucide-react";
 import Link from "next/link";
 import { useMemo, type CSSProperties } from "react";
-import { fmtInd } from "./benchmark-explorer";
+import { fmtInd } from "@/lib/benchmark-format";
 import { Chart } from "./chart";
 import { CompanyLogo } from "./company-logo";
 import { ChartTable } from "./data-table";

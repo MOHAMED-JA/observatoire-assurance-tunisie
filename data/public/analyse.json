@@ -105,6 +105,16 @@
    "ar": "الأصول المادية للاستغلال (القيمة الخام)",
    "definition": "Poste AC2, colonne brute de l'actif. Retenu si brut − amortissements et provisions = net."
   },
+  "PLACB": {
+   "fr": "Placements (valeur brute)",
+   "ar": "التوظيفات (القيمة الخام)",
+   "definition": "Poste AC3, colonne brute de l'actif. Retenu si brut − amortissements et provisions = net."
+  },
+  "PPLAC": {
+   "fr": "Produits bruts des placements",
+   "ar": "الإيرادات الخام للتوظيفات",
+   "definition": "PRNT1 (état de résultat) + PRV2 (état technique vie), avant les charges des placements et la part revenant aux assurés."
+  },
   "IS": {
    "fr": "Impôt sur le résultat",
    "ar": "الضريبة على النتيجة",
@@ -144,6 +154,16 @@
    "fr": "Charge de sinistres vie nette de réassurance",
    "ar": "عبء الحوادث للتأمين على الحياة الصافي",
    "definition": "CHV1 + CHV2, état technique vie, colonne « opérations nettes »."
+  },
+  "PBV": {
+   "fr": "Participation aux bénéfices vie",
+   "ar": "مشاركة المؤمن لهم في أرباح الحياة",
+   "definition": "CHV3, état technique vie, brut (participation aux bénéfices et ristournes)."
+  },
+  "PBVN": {
+   "fr": "Participation aux bénéfices vie nette de réassurance",
+   "ar": "مشاركة المؤمن لهم في أرباح الحياة الصافية",
+   "definition": "CHV3, état technique vie, colonne « opérations nettes »."
   },
   "PANN": {
    "fr": "Primes acquises non vie nettes de réassurance",
@@ -696,7 +716,7 @@
      "annee": 2003,
      "url_document": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ASTREE_EFD3112_2003.pdf",
      "date_publication": "2003-12-31",
-     "date_collecte": "2026-12-31T09:10:32Z",
+     "date_collecte": "2027-01-01T18:39:03Z",
      "postes": {
       "TA": {
        "valeur": "129980659",
@@ -756,6 +776,10 @@
       },
       "ACEB": {
        "valeur": "5307397",
+       "page": 1
+      },
+      "PLACB": {
+       "valeur": "83868130",
        "page": 1
       },
       "IS": {
@@ -896,6 +920,10 @@
        "valeur": "5345537",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "93495298",
+       "page": 1
+      },
       "PM": {
        "valeur": "9753586",
        "page": null
@@ -1034,6 +1062,10 @@
        "valeur": "5359320",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "108013419",
+       "page": 1
+      },
       "PAV": {
        "valeur": "6227450",
        "page": 3
@@ -1052,6 +1084,14 @@
       },
       "CSVN": {
        "valeur": "4401743",
+       "page": 3
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 3
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 3
       },
       "CA_1": {
@@ -1156,6 +1196,10 @@
       },
       "ACEB": {
        "valeur": "5666652",
+       "page": 1
+      },
+      "PLACB": {
+       "valeur": "161693423",
        "page": 1
       },
       "PM": {
@@ -1288,6 +1332,10 @@
        "valeur": "5648356",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "181746939",
+       "page": 1
+      },
       "PM": {
        "valeur": "39282750",
        "page": null
@@ -1310,6 +1358,14 @@
       },
       "CSVN": {
        "valeur": "12512899",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "474237",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "474237",
        "page": 5
       },
       "PANN": {
@@ -1465,6 +1521,14 @@
        "valeur": "5703733",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "203054456",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "11385750",
+       "page": 5
+      },
       "IS": {
        "valeur": "3594175",
        "page": 5
@@ -1491,6 +1555,14 @@
       },
       "CSVN": {
        "valeur": "16035206",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "398756",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "398756",
        "page": 4
       },
       "PANN": {
@@ -1659,6 +1731,14 @@
        "valeur": "6293773",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "253474163",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "15766865",
+       "page": 5
+      },
       "IS": {
        "valeur": "2389057",
        "page": 5
@@ -1685,6 +1765,14 @@
       },
       "CSVN": {
        "valeur": "18301498",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "710525",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "710525",
        "page": 4
       },
       "PANN": {
@@ -1841,6 +1929,14 @@
        "valeur": "6944516",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "281693854",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "16219660",
+       "page": 5
+      },
       "IS": {
        "valeur": "2887658",
        "page": 5
@@ -1867,6 +1963,14 @@
       },
       "CSVN": {
        "valeur": "16219954",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "195970",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "195970",
        "page": 4
       },
       "PANN": {
@@ -2039,6 +2143,14 @@
        "valeur": "5525111",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "302018154",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "16462599",
+       "page": 6
+      },
       "IS": {
        "valeur": "2844961",
        "page": 6
@@ -2065,6 +2177,14 @@
       },
       "CSVN": {
        "valeur": "20925977",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "389596",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "389596",
        "page": 5
       },
       "PANN": {
@@ -2233,6 +2353,14 @@
        "valeur": "5870578",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "324418454",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "17851581",
+       "page": 4
+      },
       "IS": {
        "valeur": "4698119",
        "page": 4
@@ -2259,6 +2387,14 @@
       },
       "CSVN": {
        "valeur": "21353967",
+       "page": 3
+      },
+      "PBV": {
+       "valeur": "595608",
+       "page": 3
+      },
+      "PBVN": {
+       "valeur": "595608",
        "page": 3
       },
       "RAI": {
@@ -2423,6 +2559,14 @@
        "valeur": "6048723",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "299982375",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "18405548",
+       "page": 5
+      },
       "IS": {
        "valeur": "3858602",
        "page": 5
@@ -2449,6 +2593,14 @@
       },
       "CSVN": {
        "valeur": "18198201",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "1295383",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "1295383",
        "page": 4
       },
       "PANN": {
@@ -2621,6 +2773,14 @@
        "valeur": "6124326",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "336887839",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "18601827",
+       "page": 6
+      },
       "IS": {
        "valeur": "4620542",
        "page": 6
@@ -2643,6 +2803,14 @@
       },
       "CSVN": {
        "valeur": "23240442",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "270097",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "270097",
        "page": 5
       },
       "PANN": {
@@ -2815,6 +2983,14 @@
        "valeur": "6318604",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "366802454",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "23401823",
+       "page": 6
+      },
       "IS": {
        "valeur": "6641212",
        "page": 6
@@ -2841,6 +3017,14 @@
       },
       "CSVN": {
        "valeur": "26128348",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "653773",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "635325",
        "page": 5
       },
       "PANN": {
@@ -3013,6 +3197,14 @@
        "valeur": "6675471",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "404987290",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "26015665",
+       "page": 6
+      },
       "IS": {
        "valeur": "4854593",
        "page": 6
@@ -3039,6 +3231,14 @@
       },
       "CSVN": {
        "valeur": "30285600",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "1531530",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "1531530",
        "page": 5
       },
       "PANN": {
@@ -3607,6 +3807,14 @@
        "valeur": "8417323",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "553180278",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "42062305",
+       "page": 6
+      },
       "IS": {
        "valeur": "4842058",
        "page": 6
@@ -3633,6 +3841,14 @@
       },
       "CSVN": {
        "valeur": "43584768",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "1945113",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "1943268",
        "page": 5
       },
       "PANN": {
@@ -3805,6 +4021,14 @@
        "valeur": "9119949",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "634127201",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "42425374",
+       "page": 6
+      },
       "IS": {
        "valeur": "6236243",
        "page": 6
@@ -3831,6 +4055,14 @@
       },
       "CSVN": {
        "valeur": "84712263",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "1867753",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "1861051.834",
        "page": 5
       },
       "PANN": {
@@ -4003,6 +4235,14 @@
        "valeur": "9676320",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "719419516",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "57153243",
+       "page": 6
+      },
       "IS": {
        "valeur": "10886737",
        "page": 6
@@ -4033,6 +4273,14 @@
       },
       "CSVN": {
        "valeur": "67797711",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "2653494",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "2651389",
        "page": 5
       },
       "PANN": {
@@ -4205,6 +4453,14 @@
        "valeur": "10473669",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "655380539",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "60619060",
+       "page": 6
+      },
       "IS": {
        "valeur": "10966751",
        "page": 6
@@ -4235,6 +4491,14 @@
       },
       "CSVN": {
        "valeur": "75094069",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "-1267291",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "-1268889",
        "page": 5
       },
       "PANN": {
@@ -4407,6 +4671,14 @@
        "valeur": "10794634",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "715302109",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "63823982",
+       "page": 6
+      },
       "IS": {
        "valeur": "10703626",
        "page": 6
@@ -4437,6 +4709,14 @@
       },
       "CSVN": {
        "valeur": "80672771",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "1023888",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "1022667",
        "page": 5
       },
       "PANN": {
@@ -4610,6 +4890,14 @@
       "ACEB": {
        "valeur": "6163399.264",
        "page": 2
+      },
+      "PLACB": {
+       "valeur": "194246691.112",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "11162348.695",
+       "page": 5
       },
       "IS": {
        "valeur": "2772572.250",
@@ -4911,6 +5199,14 @@
        "valeur": "8005361",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "293182894",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "24791087",
+       "page": 5
+      },
       "IS": {
        "valeur": "5554834",
        "page": 5
@@ -5064,6 +5360,14 @@
       "ACEB": {
        "valeur": "8280138",
        "page": 2
+      },
+      "PLACB": {
+       "valeur": "313847295",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "24022382",
+       "page": 5
       },
       "IS": {
        "valeur": "6118143",
@@ -5235,6 +5539,14 @@
        "valeur": "8801291",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "330241367",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "29801340",
+       "page": 5
+      },
       "IS": {
        "valeur": "6834343",
        "page": 5
@@ -5404,6 +5716,14 @@
       "ACEB": {
        "valeur": "10132481",
        "page": 2
+      },
+      "PLACB": {
+       "valeur": "359114414",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "31822039",
+       "page": 5
       },
       "IS": {
        "valeur": "5704695",
@@ -5575,6 +5895,14 @@
        "valeur": "11439770",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "382975028",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "35213829",
+       "page": 5
+      },
       "IS": {
        "valeur": "5359401",
        "page": 5
@@ -5745,6 +6073,14 @@
        "valeur": "12944339",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "414356555",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "37303855",
+       "page": 5
+      },
       "IS": {
        "valeur": "10167021",
        "page": 5
@@ -5873,6 +6209,10 @@
        "valeur": "1187528",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "81783339",
+       "page": 1
+      },
       "IS": {
        "valeur": "815241",
        "page": 4
@@ -5959,6 +6299,10 @@
       },
       "ACEB": {
        "valeur": "1312784",
+       "page": 1
+      },
+      "PLACB": {
+       "valeur": "92475738",
        "page": 1
       },
       "IS": {
@@ -6060,6 +6404,10 @@
       "ACEB": {
        "valeur": "1385335",
        "page": 1
+      },
+      "PLACB": {
+       "valeur": "103791418",
+       "page": 1
       }
      },
      "ratios": {
@@ -6145,6 +6493,10 @@
       },
       "ACEB": {
        "valeur": "1528041",
+       "page": 1
+      },
+      "PLACB": {
+       "valeur": "114834775",
        "page": 1
       },
       "IS": {
@@ -6282,6 +6634,14 @@
       "ACEB": {
        "valeur": "1410234",
        "page": 1
+      },
+      "PLACB": {
+       "valeur": "113364131",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "6118125",
+       "page": 4
       },
       "IS": {
        "valeur": "1048138",
@@ -6436,6 +6796,14 @@
       "ACEB": {
        "valeur": "1591763",
        "page": 1
+      },
+      "PLACB": {
+       "valeur": "117285435",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "5227237",
+       "page": 4
       },
       "IS": {
        "valeur": "349669",
@@ -6599,6 +6967,14 @@
        "valeur": "1562442",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "170678857",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "5678895",
+       "page": 5
+      },
       "IS": {
        "valeur": "3355",
        "page": 5
@@ -6721,6 +7097,10 @@
        "valeur": "1964181",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "235898380",
+       "page": 2
+      },
       "IS": {
        "valeur": "829668",
        "page": 6
@@ -6839,6 +7219,10 @@
        "valeur": "2275007",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "312488902",
+       "page": 1
+      },
       "IS": {
        "valeur": "3125178",
        "page": 5
@@ -6943,6 +7327,10 @@
       },
       "ACEB": {
        "valeur": "1984875",
+       "page": 2
+      },
+      "PLACB": {
+       "valeur": "327595399",
        "page": 2
       },
       "IS": {
@@ -7090,6 +7478,14 @@
       "ACEB": {
        "valeur": "2439236",
        "page": 2
+      },
+      "PLACB": {
+       "valeur": "348308335",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "19014861",
+       "page": 6
       },
       "IS": {
        "valeur": "2809454",
@@ -7243,6 +7639,10 @@
       },
       "ACEB": {
        "valeur": "1780208",
+       "page": 2
+      },
+      "PLACB": {
+       "valeur": "383267250",
        "page": 2
       },
       "CA_1": {
@@ -7489,6 +7889,10 @@
       },
       "ACEB": {
        "valeur": "2459136",
+       "page": 2
+      },
+      "PLACB": {
+       "valeur": "419269538",
        "page": 2
       },
       "CA_1": {
@@ -8063,6 +8467,10 @@
        "valeur": "4483717",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "560193126",
+       "page": 2
+      },
       "IS": {
        "valeur": "11653382",
        "page": 6
@@ -8085,6 +8493,14 @@
       },
       "CSVN": {
        "valeur": "3575848",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "PANN": {
@@ -8249,6 +8665,10 @@
        "valeur": "5183434",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "610770403",
+       "page": 2
+      },
       "IS": {
        "valeur": "18219401",
        "page": 6
@@ -8271,6 +8691,14 @@
       },
       "CSVN": {
        "valeur": "3496937",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "PANN": {
@@ -8441,6 +8869,10 @@
        "valeur": "784206",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "29497502",
+       "page": 1
+      },
       "PM": {
        "valeur": "5127145",
        "page": null
@@ -8551,6 +8983,10 @@
        "valeur": "3999429.857",
        "page": 2
       },
+      "PPLAC": {
+       "valeur": "755336.304",
+       "page": 4
+      },
       "PM": {
        "valeur": "9425740.000",
        "page": null
@@ -8573,6 +9009,14 @@
       },
       "CSVN": {
        "valeur": "4315168.966",
+       "page": 3
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 3
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 3
       },
       "TREV": {
@@ -8775,6 +9219,14 @@
        "valeur": "1108951.123",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "29394970.790",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "3745657.743",
+       "page": 5
+      },
       "PM": {
        "valeur": "15815756.000",
        "page": null
@@ -8801,6 +9253,14 @@
       },
       "CSVN": {
        "valeur": "6162960.231",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "PANN": {
@@ -8951,6 +9411,14 @@
        "valeur": "2075759",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "34369394",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "4155652",
+       "page": 5
+      },
       "PM": {
        "valeur": "28289575",
        "page": null
@@ -8977,6 +9445,14 @@
       },
       "CSVN": {
        "valeur": "1967996",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "PANN": {
@@ -9129,6 +9605,14 @@
        "valeur": "2291961",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "107079789",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "5097162",
+       "page": 6
+      },
       "IS": {
        "valeur": "1859618",
        "page": 6
@@ -9159,6 +9643,14 @@
       },
       "CSVN": {
        "valeur": "4558845",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -9315,6 +9807,14 @@
        "valeur": "2436862",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "125685123",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "6874849",
+       "page": 5
+      },
       "IS": {
        "valeur": "2288002",
        "page": 5
@@ -9345,6 +9845,14 @@
       },
       "CSVN": {
        "valeur": "5390611",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "PANN": {
@@ -9544,6 +10052,14 @@
        "valeur": "3588093",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "173149402",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "13069625",
+       "page": 6
+      },
       "IS": {
        "valeur": "2827941",
        "page": 6
@@ -9574,6 +10090,14 @@
       },
       "CSVN": {
        "valeur": "18371385",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -9932,6 +10456,14 @@
        "valeur": "4862675",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "192078600",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "18175244",
+       "page": 6
+      },
       "PM": {
        "valeur": "118933594",
        "page": null
@@ -9958,6 +10490,14 @@
       },
       "CSVN": {
        "valeur": "29675446",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -10110,6 +10650,14 @@
        "valeur": "5319472",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "225126968",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "22505402",
+       "page": 6
+      },
       "IS": {
        "valeur": "4517268",
        "page": 6
@@ -10140,6 +10688,14 @@
       },
       "CSVN": {
        "valeur": "39794416",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -10312,6 +10868,14 @@
        "valeur": "6412966",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "322621485",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "28334289",
+       "page": 6
+      },
       "IS": {
        "valeur": "3928162",
        "page": 6
@@ -10342,6 +10906,14 @@
       },
       "CSVN": {
        "valeur": "42972549",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -10514,6 +11086,14 @@
        "valeur": "6959007",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "373243802",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "29985548",
+       "page": 6
+      },
       "IS": {
        "valeur": "4628804",
        "page": 6
@@ -10544,6 +11124,14 @@
       },
       "CSVN": {
        "valeur": "58292886",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -10716,6 +11304,14 @@
        "valeur": "7986878",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "410664210",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "34243359",
+       "page": 6
+      },
       "IS": {
        "valeur": "2759706",
        "page": 6
@@ -10746,6 +11342,14 @@
       },
       "CSVN": {
        "valeur": "58828879",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -10924,6 +11528,14 @@
        "valeur": "13544410",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "696318932",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "61496409",
+       "page": 5
+      },
       "IS": {
        "valeur": "6522549",
        "page": 5
@@ -10950,6 +11562,14 @@
       },
       "CSVN": {
        "valeur": "8516482",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "11966",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "11966",
        "page": 4
       },
       "PANN": {
@@ -11106,6 +11726,14 @@
        "valeur": "14423988",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "775690811",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "115678463",
+       "page": 5
+      },
       "IS": {
        "valeur": "9178272",
        "page": 5
@@ -11132,6 +11760,14 @@
       },
       "CSVN": {
        "valeur": "5420881",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "1924",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "1924",
        "page": 4
       },
       "RAI": {
@@ -11296,6 +11932,14 @@
        "valeur": "16751451",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "778352640",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "73359221",
+       "page": 6
+      },
       "IS": {
        "valeur": "3102844",
        "page": 6
@@ -11322,6 +11966,14 @@
       },
       "CSVN": {
        "valeur": "11102123",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "-218405",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "-218405",
        "page": 5
       },
       "PANN": {
@@ -11494,6 +12146,14 @@
        "valeur": "18568255",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "878323790",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "97552764",
+       "page": 6
+      },
       "PM": {
        "valeur": "49453514",
        "page": null
@@ -11516,6 +12176,14 @@
       },
       "CSVN": {
        "valeur": "9360154",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "30302",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "30302",
        "page": 5
       },
       "PANN": {
@@ -11962,6 +12630,14 @@
        "valeur": "22688439",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "964332203",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "117183417",
+       "page": 6
+      },
       "IS": {
        "valeur": "817991",
        "page": 6
@@ -11988,6 +12664,14 @@
       },
       "CSVN": {
        "valeur": "27725934",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "81982",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "81982",
        "page": 5
       },
       "PANN": {
@@ -12160,6 +12844,14 @@
        "valeur": "22961007",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "1082448758",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "127134922",
+       "page": 6
+      },
       "IS": {
        "valeur": "819467",
        "page": 6
@@ -12186,6 +12878,14 @@
       },
       "CSVN": {
        "valeur": "22323617",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "356740",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "356740",
        "page": 5
       },
       "PANN": {
@@ -12556,6 +13256,14 @@
        "valeur": "24256477",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "1154353555",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "106042720",
+       "page": 6
+      },
       "IS": {
        "valeur": "10785200",
        "page": 6
@@ -12582,6 +13290,14 @@
       },
       "CSVN": {
        "valeur": "38887971",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "506780",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "506780",
        "page": 5
       },
       "PANN": {
@@ -12754,6 +13470,14 @@
        "valeur": "27142124",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "1207905821",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "116397918",
+       "page": 6
+      },
       "IS": {
        "valeur": "21379600",
        "page": 6
@@ -12780,6 +13504,14 @@
       },
       "CSVN": {
        "valeur": "45378661",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "1623798",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "1623798",
        "page": 5
       },
       "PANN": {
@@ -12950,6 +13682,10 @@
        "valeur": "1692108",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "434516666",
+       "page": 2
+      },
       "PM": {
        "valeur": "348210800",
        "page": null
@@ -12976,6 +13712,14 @@
       },
       "CSVN": {
        "valeur": "80453904",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       }
      },
@@ -13112,6 +13856,14 @@
        "valeur": "1775300",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "493808422",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "40142874",
+       "page": 5
+      },
       "IS": {
        "valeur": "3280051",
        "page": 5
@@ -13142,6 +13894,14 @@
       },
       "CSVN": {
        "valeur": "90269696",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -13302,6 +14062,14 @@
        "valeur": "2024378",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "584447368",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "45431266",
+       "page": 5
+      },
       "IS": {
        "valeur": "3278506",
        "page": 5
@@ -13332,6 +14100,14 @@
       },
       "CSVN": {
        "valeur": "99110779",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -13492,6 +14268,14 @@
        "valeur": "1937808",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "654141478",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "52827417",
+       "page": 5
+      },
       "IS": {
        "valeur": "3495714",
        "page": 5
@@ -13522,6 +14306,14 @@
       },
       "CSVN": {
        "valeur": "114508194",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -13682,6 +14474,14 @@
        "valeur": "1983005",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "716694894",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "62567955",
+       "page": 5
+      },
       "IS": {
        "valeur": "4432344",
        "page": 5
@@ -13712,6 +14512,14 @@
       },
       "CSVN": {
        "valeur": "136872925",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -13882,6 +14690,14 @@
        "valeur": "2091394",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "150856132",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "7571107",
+       "page": 5
+      },
       "PM": {
        "valeur": "9005056",
        "page": null
@@ -13904,6 +14720,14 @@
       },
       "CSVN": {
        "valeur": "4607629",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "PANN": {
@@ -14022,6 +14846,10 @@
       },
       "ACEB": {
        "valeur": "3022235",
+       "page": 2
+      },
+      "PLACB": {
+       "valeur": "171931716",
        "page": 2
       },
       "PM": {
@@ -14166,6 +14994,14 @@
        "valeur": "3284241",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "178034835",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "7003432",
+       "page": 5
+      },
       "PM": {
        "valeur": "26744691",
        "page": null
@@ -14192,6 +15028,14 @@
       },
       "CSVN": {
        "valeur": "3730588",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "PANN": {
@@ -14522,6 +15366,14 @@
        "valeur": "10888416",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "530604213",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "42784358",
+       "page": 6
+      },
       "IS": {
        "valeur": "2417800",
        "page": null
@@ -14552,6 +15404,14 @@
       },
       "CSVN": {
        "valeur": "37531356",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "582716",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "672803",
        "page": 5
       },
       "PANN": {
@@ -14710,6 +15570,14 @@
        "valeur": "816689",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "38970165",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "2069639",
+       "page": 4
+      },
       "IS": {
        "valeur": "700347",
        "page": 4
@@ -14740,6 +15608,14 @@
       },
       "CSVN": {
        "valeur": "4200305",
+       "page": 3
+      },
+      "PBV": {
+       "valeur": "27154",
+       "page": 3
+      },
+      "PBVN": {
+       "valeur": "27154",
        "page": 3
       },
       "RAI": {
@@ -14872,6 +15748,10 @@
        "valeur": "1226090",
        "page": 1
       },
+      "PPLAC": {
+       "valeur": "3100375",
+       "page": 6
+      },
       "IS": {
        "valeur": "1302069",
        "page": 6
@@ -14898,6 +15778,14 @@
       },
       "CSVN": {
        "valeur": "7055469",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "30231",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "30231",
        "page": 5
       },
       "PANN": {
@@ -15069,6 +15957,14 @@
        "valeur": "1428732",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "65567248",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "3464792",
+       "page": 5
+      },
       "IS": {
        "valeur": "1345531",
        "page": 5
@@ -15091,6 +15987,14 @@
       },
       "CSV": {
        "valeur": "12127243",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "57384",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "57384",
        "page": 4
       },
       "PANN": {
@@ -15255,6 +16159,10 @@
        "valeur": "1543192",
        "page": 1
       },
+      "PPLAC": {
+       "valeur": "5150830",
+       "page": 6
+      },
       "IS": {
        "valeur": "678782",
        "page": 6
@@ -15285,6 +16193,14 @@
       },
       "CSVN": {
        "valeur": "8072251",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -15437,6 +16353,10 @@
        "valeur": "1933707",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "116324576",
+       "page": 2
+      },
       "IS": {
        "valeur": "798585",
        "page": 6
@@ -15467,6 +16387,14 @@
       },
       "CSVN": {
        "valeur": "15443072",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -15635,6 +16563,14 @@
        "valeur": "2236313",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "152714934",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "8749237",
+       "page": 5
+      },
       "IS": {
        "valeur": "1633668",
        "page": 5
@@ -15665,6 +16601,14 @@
       },
       "CSVN": {
        "valeur": "13737692",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "957",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "-522521",
        "page": 4
       },
       "PANN": {
@@ -15821,6 +16765,14 @@
        "valeur": "2167359",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "185952029",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "10629743",
+       "page": 6
+      },
       "IS": {
        "valeur": "1824155",
        "page": 6
@@ -15851,6 +16803,14 @@
       },
       "CSVN": {
        "valeur": "20876221",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "-97688",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "-649742",
        "page": 5
       },
       "PANN": {
@@ -16023,6 +16983,14 @@
        "valeur": "3002048",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "243108687",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "13317110",
+       "page": 6
+      },
       "IS": {
        "valeur": "2327370",
        "page": 6
@@ -16053,6 +17021,14 @@
       },
       "CSVN": {
        "valeur": "36938680",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "-28311",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "-513129",
        "page": 5
       },
       "PANN": {
@@ -16225,6 +17201,14 @@
        "valeur": "3748488",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "299701581",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "16205494",
+       "page": 6
+      },
       "IS": {
        "valeur": "2610002",
        "page": 6
@@ -16255,6 +17239,14 @@
       },
       "CSVN": {
        "valeur": "58341826",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "-6046",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "-912762",
        "page": 5
       },
       "PANN": {
@@ -16427,6 +17419,14 @@
        "valeur": "4513371",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "344314202",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "24670995",
+       "page": 6
+      },
       "IS": {
        "valeur": "4326675",
        "page": 6
@@ -16457,6 +17457,14 @@
       },
       "CSVN": {
        "valeur": "64394012",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "273521",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "-978984",
        "page": 5
       },
       "PANN": {
@@ -16831,6 +17839,14 @@
        "valeur": "5434775",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "467763907",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "30161427",
+       "page": 6
+      },
       "IS": {
        "valeur": "2647719",
        "page": 6
@@ -16861,6 +17877,14 @@
       },
       "CSVN": {
        "valeur": "57809858",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "664065",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "-1131309",
        "page": 5
       },
       "PANN": {
@@ -17033,6 +18057,10 @@
        "valeur": "5492647",
        "page": 2
       },
+      "PPLAC": {
+       "valeur": "35615504",
+       "page": 6
+      },
       "IS": {
        "valeur": "355068",
        "page": 6
@@ -17063,6 +18091,14 @@
       },
       "CSVN": {
        "valeur": "97772102",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "642568",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "121036",
        "page": 5
       },
       "PANN": {
@@ -17437,6 +18473,14 @@
        "valeur": "5748936",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "742748819",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "56372772",
+       "page": 6
+      },
       "IS": {
        "valeur": "9380693",
        "page": 6
@@ -17467,6 +18511,14 @@
       },
       "CSVN": {
        "valeur": "150891217",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "2975269",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "1754611",
        "page": 5
       },
       "PANN": {
@@ -17639,6 +18691,14 @@
        "valeur": "6003296",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "846088077",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "72312506",
+       "page": 6
+      },
       "IS": {
        "valeur": "14524074",
        "page": 6
@@ -17669,6 +18729,14 @@
       },
       "CSVN": {
        "valeur": "177164543",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "3493329",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "2283621",
        "page": 5
       },
       "PANN": {
@@ -17841,6 +18909,14 @@
        "valeur": "6048236",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "1042803444",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "86650369",
+       "page": 6
+      },
       "IS": {
        "valeur": "15836109",
        "page": 6
@@ -17871,6 +18947,14 @@
       },
       "CSVN": {
        "valeur": "223412477",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "3473422",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "1874855",
        "page": 5
       },
       "PANN": {
@@ -18049,6 +19133,14 @@
        "valeur": "18400477.207",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "291727085.567",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "19533426.768",
+       "page": 6
+      },
       "IS": {
        "valeur": "4064456.900",
        "page": 6
@@ -18071,6 +19163,14 @@
       },
       "CSVN": {
        "valeur": "866489.806",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "6045.561",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "6045.561",
        "page": 5
       },
       "PANN": {
@@ -18227,6 +19327,14 @@
        "valeur": "20028591.743",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "310213384.058",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "22115117.053",
+       "page": 6
+      },
       "IS": {
        "valeur": "3983995.050",
        "page": 6
@@ -18249,6 +19357,14 @@
       },
       "CSVN": {
        "valeur": "639750.481",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "105002.467",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "105002.467",
        "page": 5
       },
       "PANN": {
@@ -18421,6 +19537,14 @@
        "valeur": "21846947.421",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "338022171.065",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "20977196.045",
+       "page": 6
+      },
       "IS": {
        "valeur": "5741910.093",
        "page": 6
@@ -18443,6 +19567,14 @@
       },
       "CSVN": {
        "valeur": "1253588.850",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "106998.612",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "106998.612",
        "page": 5
       },
       "PANN": {
@@ -18615,6 +19747,14 @@
        "valeur": "24286445.449",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "378273312.567",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "26732463.778",
+       "page": 6
+      },
       "IS": {
        "valeur": "8505401.908",
        "page": 6
@@ -18637,6 +19777,14 @@
       },
       "CSVN": {
        "valeur": "2443042.048",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "101446.771",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "101446.771",
        "page": 5
       },
       "PANN": {
@@ -18809,6 +19957,14 @@
        "valeur": "26157104.596",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "401089373.057",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "29228221.777",
+       "page": 6
+      },
       "IS": {
        "valeur": "5778317.626",
        "page": 6
@@ -18831,6 +19987,14 @@
       },
       "CSVN": {
        "valeur": "1266823.004",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "584.946",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "584.946",
        "page": 5
       },
       "PANN": {
@@ -19003,6 +20167,14 @@
        "valeur": "29298587",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "420410999",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "29342894",
+       "page": 6
+      },
       "IS": {
        "valeur": "12207459",
        "page": 6
@@ -19025,6 +20197,14 @@
       },
       "CSVN": {
        "valeur": "2391252",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "93537",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "91882",
        "page": 5
       },
       "PANN": {
@@ -19197,6 +20377,14 @@
        "valeur": "31880134",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "430289254",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "29530639",
+       "page": 6
+      },
       "IS": {
        "valeur": "9475810",
        "page": 6
@@ -19219,6 +20407,14 @@
       },
       "CSVN": {
        "valeur": "1239429",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "99425",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "99425",
        "page": 5
       },
       "PANN": {
@@ -19391,6 +20587,14 @@
        "valeur": "33999539",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "458570098",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "30277300",
+       "page": 6
+      },
       "IS": {
        "valeur": "13576966",
        "page": 6
@@ -19413,6 +20617,14 @@
       },
       "CSVN": {
        "valeur": "1998142",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "56489",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "56489",
        "page": 5
       },
       "PANN": {
@@ -19542,6 +20754,10 @@
       "ACEB": {
        "valeur": "5970851.570",
        "page": 1
+      },
+      "PLACB": {
+       "valeur": "166342621.516",
+       "page": 1
       }
      },
      "ratios": {
@@ -19667,6 +20883,14 @@
        "valeur": "6413780.906",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "183377084.377",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "19090669.929",
+       "page": 6
+      },
       "IS": {
        "valeur": "3280363.516",
        "page": 6
@@ -19693,6 +20917,14 @@
       },
       "CSVN": {
        "valeur": "1713598.846",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "PANN": {
@@ -19847,6 +21079,14 @@
       "ACEB": {
        "valeur": "6918838.683",
        "page": 1
+      },
+      "PLACB": {
+       "valeur": "222369054.365",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "14328191.097",
+       "page": 4
       },
       "IS": {
        "valeur": "4066752.517",
@@ -20010,6 +21250,14 @@
        "valeur": "8468325",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "304387080",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "22961594",
+       "page": 5
+      },
       "IS": {
        "valeur": "10642027",
        "page": 5
@@ -20036,6 +21284,14 @@
       },
       "CSVN": {
        "valeur": "906583",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -20184,6 +21440,14 @@
        "valeur": "10434656.012",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "328982964.364",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "22863689.948",
+       "page": 5
+      },
       "IS": {
        "valeur": "3234920.150",
        "page": 5
@@ -20210,6 +21474,14 @@
       },
       "CSVN": {
        "valeur": "466744.376",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "PANN": {
@@ -20382,6 +21654,14 @@
        "valeur": "12328137",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "376071687",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "22238505",
+       "page": 5
+      },
       "IS": {
        "valeur": "1821929",
        "page": 5
@@ -20408,6 +21688,14 @@
       },
       "CSVN": {
        "valeur": "2047229",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "PANN": {
@@ -20564,6 +21852,14 @@
        "valeur": "13169155",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "417463575",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "30409655",
+       "page": 6
+      },
       "IS": {
        "valeur": "1293206",
        "page": 6
@@ -20590,6 +21886,14 @@
       },
       "CSVN": {
        "valeur": "2441087",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -20762,6 +22066,14 @@
        "valeur": "15571504",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "507684821",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "35692156",
+       "page": 6
+      },
       "IS": {
        "valeur": "4136485",
        "page": 6
@@ -20788,6 +22100,14 @@
       },
       "CSVN": {
        "valeur": "315617",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -20944,6 +22264,14 @@
        "valeur": "18369237",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "558003526",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "36686123",
+       "page": 6
+      },
       "IS": {
        "valeur": "10431735",
        "page": 6
@@ -20970,6 +22298,14 @@
       },
       "CSVN": {
        "valeur": "364351",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "RAI": {
@@ -21300,6 +22636,14 @@
        "valeur": "23464903",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "678827447",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "35024879",
+       "page": 6
+      },
       "IS": {
        "valeur": "11491523",
        "page": 6
@@ -21326,6 +22670,14 @@
       },
       "CSVN": {
        "valeur": "1353532",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -21498,6 +22850,14 @@
        "valeur": "22982343",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "732039117",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "54386559",
+       "page": 6
+      },
       "IS": {
        "valeur": "9375981",
        "page": 6
@@ -21524,6 +22884,14 @@
       },
       "CSVN": {
        "valeur": "3891296",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -21696,6 +23064,14 @@
        "valeur": "24031507",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "783180789",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "57006758",
+       "page": 6
+      },
       "IS": {
        "valeur": "6846486",
        "page": 6
@@ -21722,6 +23098,14 @@
       },
       "CSVN": {
        "valeur": "856084",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -22092,6 +23476,14 @@
        "valeur": "25469450",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "925260312",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "93242451",
+       "page": 6
+      },
       "IS": {
        "valeur": "19110711",
        "page": 6
@@ -22118,6 +23510,14 @@
       },
       "CSVN": {
        "valeur": "4501311",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "266",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "266",
        "page": 5
       },
       "PANN": {
@@ -22290,6 +23690,14 @@
        "valeur": "25543840",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "986446031",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "116886720",
+       "page": 6
+      },
       "IS": {
        "valeur": "27065480",
        "page": 6
@@ -22316,6 +23724,14 @@
       },
       "CSVN": {
        "valeur": "4436228",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -22494,6 +23910,14 @@
        "valeur": "2886561",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "55933722",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "3944349",
+       "page": 6
+      },
       "IS": {
        "valeur": "65062",
        "page": 6
@@ -22524,6 +23948,14 @@
       },
       "CSVN": {
        "valeur": "1842617",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "5974",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "5974",
        "page": 4
       },
       "PANN": {
@@ -22866,6 +24298,14 @@
        "valeur": "4297506",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "136466653",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "5592404",
+       "page": 6
+      },
       "PM": {
        "valeur": "23728965",
        "page": null
@@ -22892,6 +24332,14 @@
       },
       "CSVN": {
        "valeur": "1916025",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "4715",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "4715",
        "page": 5
       },
       "PANN": {
@@ -23044,6 +24492,10 @@
        "valeur": "4718026",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "144456549",
+       "page": 2
+      },
       "IS": {
        "valeur": "277154",
        "page": 6
@@ -23074,6 +24526,14 @@
       },
       "CSVN": {
        "valeur": "1732846",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "8868",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "8868",
        "page": 5
       },
       "PANN": {
@@ -23242,6 +24702,14 @@
        "valeur": "4895466",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "162894095",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "8774126",
+       "page": 6
+      },
       "IS": {
        "valeur": "893037",
        "page": 6
@@ -23272,6 +24740,14 @@
       },
       "CSVN": {
        "valeur": "7354322",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "38466",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "38466",
        "page": 5
       },
       "PANN": {
@@ -23844,6 +25320,14 @@
        "valeur": "6123750",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "226015073",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "14024353",
+       "page": 6
+      },
       "IS": {
        "valeur": "1367114",
        "page": 6
@@ -23874,6 +25358,14 @@
       },
       "CSVN": {
        "valeur": "8212851",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -24046,6 +25538,14 @@
        "valeur": "6963946",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "228670068",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "14730291",
+       "page": 6
+      },
       "IS": {
        "valeur": "2950208",
        "page": 6
@@ -24076,6 +25576,14 @@
       },
       "CSVN": {
        "valeur": "5465701",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "29723",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "29723",
        "page": 5
       },
       "PANN": {
@@ -24248,6 +25756,14 @@
        "valeur": "10790785",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "197637872",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "23998348",
+       "page": 6
+      },
       "IS": {
        "valeur": "728390",
        "page": 6
@@ -24274,6 +25790,14 @@
       },
       "CSVN": {
        "valeur": "69423",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -24446,6 +25970,14 @@
        "valeur": "12593530",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "244935500",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "25337924",
+       "page": 6
+      },
       "IS": {
        "valeur": "1035220",
        "page": 6
@@ -24472,6 +26004,14 @@
       },
       "CSVN": {
        "valeur": "-96174",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -24644,6 +26184,14 @@
        "valeur": "13286131",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "254842182",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "28038712",
+       "page": 6
+      },
       "IS": {
        "valeur": "487391",
        "page": 6
@@ -24670,6 +26218,14 @@
       },
       "CSVN": {
        "valeur": "475748",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "991",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "991",
        "page": 5
       },
       "PANN": {
@@ -24842,6 +26398,14 @@
        "valeur": "13873338",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "293039277",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "36321143",
+       "page": 6
+      },
       "IS": {
        "valeur": "550166",
        "page": 6
@@ -24868,6 +26432,14 @@
       },
       "CSVN": {
        "valeur": "175088",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -25046,6 +26618,14 @@
        "valeur": "11483794",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "226575396",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "9506851",
+       "page": 6
+      },
       "IS": {
        "valeur": "271924",
        "page": 6
@@ -25072,6 +26652,14 @@
       },
       "CSVN": {
        "valeur": "18493967",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -25229,6 +26817,14 @@
       "ACEB": {
        "valeur": "7616470.914",
        "page": 2
+      },
+      "PLACB": {
+       "valeur": "203089458.350",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "10780829.378",
+       "page": 5
       },
       "PANN": {
        "valeur": "56289248.589",
@@ -25542,6 +27138,14 @@
        "valeur": "29928367",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "524751819",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "28069056",
+       "page": 6
+      },
       "IS": {
        "valeur": "9665175",
        "page": 6
@@ -25568,6 +27172,14 @@
       },
       "CSVN": {
        "valeur": "56646113",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "1178434",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "1178434",
        "page": 5
       },
       "PANN": {
@@ -25735,6 +27347,14 @@
       "ACEB": {
        "valeur": "8453394",
        "page": 2
+      },
+      "PLACB": {
+       "valeur": "237099180",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "21116911",
+       "page": 5
       },
       "IS": {
        "valeur": "725733",
@@ -25906,6 +27526,14 @@
        "valeur": "9228025.114",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "268389800.890",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "20202538.796",
+       "page": 5
+      },
       "PANN": {
        "valeur": "92446369.691",
        "page": 4
@@ -26067,6 +27695,14 @@
       "ACEB": {
        "valeur": "9817645",
        "page": 2
+      },
+      "PLACB": {
+       "valeur": "281970767",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "17173656",
+       "page": 5
       },
       "IS": {
        "valeur": "1302492",
@@ -26238,6 +27874,14 @@
        "valeur": "10440230.883",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "317396418.360",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "18367836.674",
+       "page": 5
+      },
       "IS": {
        "valeur": "2219628.000",
        "page": 5
@@ -26407,6 +28051,14 @@
       "ACEB": {
        "valeur": "11086782.970",
        "page": 2
+      },
+      "PLACB": {
+       "valeur": "330556531.905",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "41892032.915",
+       "page": 5
       },
       "IS": {
        "valeur": "4561157.600",
@@ -26620,6 +28272,10 @@
        "valeur": "137253",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "17756190",
+       "page": 2
+      },
       "PM": {
        "valeur": "16057419",
        "page": null
@@ -26758,6 +28414,14 @@
        "valeur": "374899",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "142803759",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "7463636",
+       "page": 5
+      },
       "IS": {
        "valeur": "1142819",
        "page": 5
@@ -26788,6 +28452,14 @@
       },
       "CSVN": {
        "valeur": "50380516",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -26928,6 +28600,10 @@
        "valeur": "1010367",
        "page": 2
       },
+      "PPLAC": {
+       "valeur": "16916159",
+       "page": 5
+      },
       "IS": {
        "valeur": "3428385",
        "page": 5
@@ -26958,6 +28634,14 @@
       },
       "CSVN": {
        "valeur": "86480781",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -27101,6 +28785,14 @@
        "valeur": "1120756",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "424389104",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "32198359",
+       "page": 5
+      },
       "IS": {
        "valeur": "1927582",
        "page": 5
@@ -27131,6 +28823,14 @@
       },
       "CSVN": {
        "valeur": "108440950",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -27404,6 +29104,14 @@
        "valeur": "1225730",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "630066423",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "50951787",
+       "page": 5
+      },
       "IS": {
        "valeur": "7816852",
        "page": 5
@@ -27426,6 +29134,14 @@
       },
       "CSV": {
        "valeur": "128778950",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -27582,6 +29298,14 @@
        "valeur": "2851844",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "740243116",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "59799759",
+       "page": 5
+      },
       "IS": {
        "valeur": "9112086",
        "page": 5
@@ -27612,6 +29336,14 @@
       },
       "CSVN": {
        "valeur": "155660151",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -27772,6 +29504,14 @@
        "valeur": "3479242",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "760296600",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "65707006",
+       "page": 5
+      },
       "IS": {
        "valeur": "10098487",
        "page": 5
@@ -27802,6 +29542,14 @@
       },
       "CSVN": {
        "valeur": "166244863",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -27962,6 +29710,14 @@
        "valeur": "3897684",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "899252283",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "73456103",
+       "page": 5
+      },
       "IS": {
        "valeur": "8731282",
        "page": 5
@@ -27992,6 +29748,14 @@
       },
       "CSVN": {
        "valeur": "196284406",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -28142,6 +29906,14 @@
        "valeur": "287496.032",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "27343046.022",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "2416737.094",
+       "page": 3
+      },
       "IS": {
        "valeur": "49407.200",
        "page": 3
@@ -28164,6 +29936,14 @@
       },
       "CSVN": {
        "valeur": "8205448.148",
+       "page": 2
+      },
+      "PBV": {
+       "valeur": "302336.334",
+       "page": 2
+      },
+      "PBVN": {
+       "valeur": "302336.334",
        "page": 2
       },
       "RAI": {
@@ -28738,6 +30518,14 @@
        "valeur": "705324",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "139974545",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "8398058",
+       "page": 5
+      },
       "IS": {
        "valeur": "591711",
        "page": 5
@@ -28764,6 +30552,14 @@
       },
       "CSVN": {
        "valeur": "25372103",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "2643430",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "2412496",
        "page": 4
       },
       "RAI": {
@@ -28924,6 +30720,14 @@
        "valeur": "916557",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "158504025",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "10099800",
+       "page": 4
+      },
       "IS": {
        "valeur": "60746",
        "page": 4
@@ -28950,6 +30754,14 @@
       },
       "CSVN": {
        "valeur": "32429308",
+       "page": 3
+      },
+      "PBV": {
+       "valeur": "61081",
+       "page": 3
+      },
+      "PBVN": {
+       "valeur": "-350995",
        "page": 3
       },
       "RAI": {
@@ -29094,6 +30906,14 @@
        "valeur": "1026021",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "180136101",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "13418702",
+       "page": 5
+      },
       "IS": {
        "valeur": "350566",
        "page": 5
@@ -29120,6 +30940,14 @@
       },
       "CSVN": {
        "valeur": "40817761",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "62044",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "-473031",
        "page": 4
       },
       "RAI": {
@@ -29280,6 +31108,14 @@
        "valeur": "1022813.785",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "215036908.167",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "13694132.322",
+       "page": 5
+      },
       "IS": {
        "valeur": "1474181.800",
        "page": 5
@@ -29306,6 +31142,14 @@
       },
       "CSVN": {
        "valeur": "50707402.920",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "51226.316",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "-365225.453",
        "page": 4
       },
       "RAI": {
@@ -29466,6 +31310,14 @@
        "valeur": "1034920",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "222638912",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "15376289",
+       "page": 5
+      },
       "IS": {
        "valeur": "1519700",
        "page": 5
@@ -29492,6 +31344,14 @@
       },
       "CSVN": {
        "valeur": "45310888",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -29652,6 +31512,14 @@
        "valeur": "1355435",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "306087878",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "22969458",
+       "page": 5
+      },
       "IS": {
        "valeur": "117155",
        "page": 5
@@ -29678,6 +31546,14 @@
       },
       "CSVN": {
        "valeur": "58632985",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -29822,6 +31698,14 @@
        "valeur": "1501772",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "331362601",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "25592865",
+       "page": 5
+      },
       "IS": {
        "valeur": "403957",
        "page": 5
@@ -29848,6 +31732,14 @@
       },
       "CSVN": {
        "valeur": "81437705",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -30008,6 +31900,14 @@
        "valeur": "1572366",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "360925558",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "28970942",
+       "page": 5
+      },
       "IS": {
        "valeur": "3810735",
        "page": 5
@@ -30034,6 +31934,14 @@
       },
       "CSVN": {
        "valeur": "85154088",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -30194,6 +32102,14 @@
        "valeur": "1524283",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "416724655",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "34476601",
+       "page": 5
+      },
       "IS": {
        "valeur": "6491234",
        "page": 5
@@ -30220,6 +32136,14 @@
       },
       "CSVN": {
        "valeur": "92008487",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -30380,6 +32304,14 @@
        "valeur": "1621192",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "487847952",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "42244692",
+       "page": 5
+      },
       "IS": {
        "valeur": "6719682",
        "page": 5
@@ -30406,6 +32338,14 @@
       },
       "CSVN": {
        "valeur": "118160432",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -30566,6 +32506,14 @@
        "valeur": "1293423",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "573048729",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "47899249",
+       "page": 5
+      },
       "IS": {
        "valeur": "8160702",
        "page": 5
@@ -30592,6 +32540,14 @@
       },
       "CSVN": {
        "valeur": "142515417",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 4
       },
       "RAI": {
@@ -30920,6 +32876,14 @@
        "valeur": "516732.799",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "246215522.564",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "18863434.486",
+       "page": 5
+      },
       "IS": {
        "valeur": "3758047.539",
        "page": 5
@@ -30946,6 +32910,14 @@
       },
       "CSVN": {
        "valeur": "56646112.274",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "1178434.348",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "1178434.348",
        "page": 4
       },
       "RAI": {
@@ -31106,6 +33078,14 @@
        "valeur": "515743.479",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "263575362.618",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "25261304.917",
+       "page": 5
+      },
       "IS": {
        "valeur": "2946414.238",
        "page": 5
@@ -31132,6 +33112,14 @@
       },
       "CSVN": {
        "valeur": "49920314.718",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "2397175.434",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "2397175.434",
        "page": 4
       },
       "RAI": {
@@ -31292,6 +33280,14 @@
        "valeur": "704876.088",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "330593112.237",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "26200638.706",
+       "page": 5
+      },
       "IS": {
        "valeur": "2969242.702",
        "page": 5
@@ -31318,6 +33314,14 @@
       },
       "CSVN": {
        "valeur": "81284951.192",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "3194028.931",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "3194028.931",
        "page": 4
       },
       "RAI": {
@@ -31478,6 +33482,14 @@
        "valeur": "783770.278",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "376206196.234",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "30344773.335",
+       "page": 5
+      },
       "IS": {
        "valeur": "3465414.437",
        "page": 5
@@ -31504,6 +33516,14 @@
       },
       "CSVN": {
        "valeur": "71003233.745",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "4256960.093",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "4256960.093",
        "page": 4
       },
       "RAI": {
@@ -31664,6 +33684,14 @@
        "valeur": "1051403.093",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "442969204.602",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "38477648.529",
+       "page": 5
+      },
       "IS": {
        "valeur": "3662990.375",
        "page": 5
@@ -31690,6 +33718,14 @@
       },
       "CSVN": {
        "valeur": "80397688.083",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "5881442.017",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "5881442.017",
        "page": 4
       },
       "RAI": {
@@ -31850,6 +33886,14 @@
        "valeur": "1314630.194",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "510939191.359",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "44252091.568",
+       "page": 5
+      },
       "IS": {
        "valeur": "3739335.886",
        "page": 5
@@ -31872,6 +33916,14 @@
       },
       "CSVN": {
        "valeur": "89679121.937",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "6690712.976",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "6690712.976",
        "page": 4
       },
       "RAI": {
@@ -31988,6 +34040,10 @@
       },
       "AIB": {
        "valeur": "249568",
+       "page": 1
+      },
+      "PLACB": {
+       "valeur": "17360318",
        "page": 1
       },
       "PM": {
@@ -32120,6 +34176,14 @@
        "valeur": "238140",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "16124554",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "997464",
+       "page": 5
+      },
       "IS": {
        "valeur": "3221",
        "page": 5
@@ -32146,6 +34210,14 @@
       },
       "CSVN": {
        "valeur": "3462026",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "93664",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "93664",
        "page": 4
       },
       "RAI": {
@@ -32286,6 +34358,10 @@
        "valeur": "74763",
        "page": null
       },
+      "PPLAC": {
+       "valeur": "2808184",
+       "page": 5
+      },
       "IS": {
        "valeur": "4623",
        "page": 5
@@ -32312,6 +34388,14 @@
       },
       "CSVN": {
        "valeur": "3902811",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "140791",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "140791",
        "page": 4
       },
       "RAI": {
@@ -32454,6 +34538,10 @@
        "valeur": "71721",
        "page": null
       },
+      "PPLAC": {
+       "valeur": "1378745",
+       "page": 5
+      },
       "IS": {
        "valeur": "0",
        "page": 5
@@ -32480,6 +34568,14 @@
       },
       "CSVN": {
        "valeur": "5545559",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "128087",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "128087",
        "page": 4
       },
       "RAI": {
@@ -32634,6 +34730,14 @@
        "valeur": "224022",
        "page": 1
       },
+      "PLACB": {
+       "valeur": "59526303",
+       "page": 1
+      },
+      "PPLAC": {
+       "valeur": "1585502",
+       "page": 4
+      },
       "IS": {
        "valeur": "15598",
        "page": 4
@@ -32660,6 +34764,14 @@
       },
       "CSVN": {
        "valeur": "7975364",
+       "page": 3
+      },
+      "PBV": {
+       "valeur": "174303",
+       "page": 3
+      },
+      "PBVN": {
+       "valeur": "174303",
        "page": 3
       },
       "RAI": {
@@ -32916,6 +35028,10 @@
        "valeur": "304903",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "68682829",
+       "page": 2
+      },
       "IS": {
        "valeur": "246869",
        "page": 5
@@ -33060,6 +35176,10 @@
       },
       "ACEB": {
        "valeur": "312714",
+       "page": 2
+      },
+      "PLACB": {
+       "valeur": "80749358",
        "page": 2
       },
       "IS": {
@@ -33214,6 +35334,10 @@
       },
       "ACEB": {
        "valeur": "355494",
+       "page": 2
+      },
+      "PLACB": {
+       "valeur": "118077801",
        "page": 2
       },
       "IS": {
@@ -33390,6 +35514,10 @@
        "valeur": "372053",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "175862183",
+       "page": 2
+      },
       "IS": {
        "valeur": "529008",
        "page": 5
@@ -33546,6 +35674,10 @@
       },
       "ACEB": {
        "valeur": "562968",
+       "page": 2
+      },
+      "PLACB": {
+       "valeur": "204285141",
        "page": 2
       },
       "IS": {
@@ -33706,6 +35838,10 @@
        "valeur": "593648",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "181151176",
+       "page": 2
+      },
       "IS": {
        "valeur": "1504432",
        "page": 5
@@ -33736,6 +35872,14 @@
       },
       "CSVN": {
        "valeur": "42270381",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "131720",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "-189479",
        "page": 4
       },
       "RAI": {
@@ -33884,6 +36028,10 @@
        "valeur": "627749",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "215275238",
+       "page": 2
+      },
       "IS": {
        "valeur": "706136",
        "page": 5
@@ -33914,6 +36062,14 @@
       },
       "CSVN": {
        "valeur": "59804768",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "35567",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "35567",
        "page": 4
       },
       "RAI": {
@@ -34066,6 +36222,10 @@
        "valeur": "714966",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "256029977",
+       "page": 2
+      },
       "IS": {
        "valeur": "1133546",
        "page": 5
@@ -34096,6 +36256,14 @@
       },
       "CSVN": {
        "valeur": "67173585",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "26023",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "-231715",
        "page": 4
       },
       "RAI": {
@@ -34248,6 +36416,10 @@
        "valeur": "894059",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "311450021",
+       "page": 2
+      },
       "IS": {
        "valeur": "1490811",
        "page": 5
@@ -34278,6 +36450,14 @@
       },
       "CSVN": {
        "valeur": "85816303",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "64803",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "64803",
        "page": 4
       },
       "RAI": {
@@ -34434,6 +36614,14 @@
        "valeur": "902217",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "373005918",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "34909480",
+       "page": 5
+      },
       "IS": {
        "valeur": "1644548",
        "page": 5
@@ -34464,6 +36652,14 @@
       },
       "CSVN": {
        "valeur": "105353094",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "30331",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "-278302",
        "page": 4
       },
       "RAI": {
@@ -34600,6 +36796,10 @@
       },
       "ACEB": {
        "valeur": "659059",
+       "page": 2
+      },
+      "PLACB": {
+       "valeur": "4589795",
        "page": 2
       },
       "IS": {
@@ -34748,6 +36948,14 @@
        "valeur": "794058",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "11097393",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "547557",
+       "page": 5
+      },
       "IS": {
        "valeur": "81051",
        "page": 5
@@ -34778,6 +36986,14 @@
       },
       "CSVN": {
        "valeur": "2954044",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "594",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "594",
        "page": 4
       },
       "RAI": {
@@ -34934,6 +37150,14 @@
        "valeur": "946058",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "71301571",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "6726271",
+       "page": 5
+      },
       "IS": {
        "valeur": "568670",
        "page": 5
@@ -34964,6 +37188,14 @@
       },
       "CSVN": {
        "valeur": "5802274",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "312214",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "312214",
        "page": 4
       },
       "RAI": {
@@ -35314,6 +37546,14 @@
        "valeur": "1230956",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "103644059",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "7889781",
+       "page": 5
+      },
       "IS": {
        "valeur": "625642",
        "page": 5
@@ -35344,6 +37584,14 @@
       },
       "CSVN": {
        "valeur": "20183281",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "367630",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "367630",
        "page": 4
       },
       "RAI": {
@@ -35504,6 +37752,14 @@
        "valeur": "1135977",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "140141920",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "10878011",
+       "page": 5
+      },
       "IS": {
        "valeur": "615993",
        "page": 5
@@ -35534,6 +37790,14 @@
       },
       "CSVN": {
        "valeur": "42780678",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "590046",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "590046",
        "page": 4
       },
       "RAI": {
@@ -35732,6 +37996,10 @@
        "valeur": "731308",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "65648",
+       "page": 2
+      },
       "IS": {
        "valeur": "0",
        "page": 4
@@ -35873,6 +38141,14 @@
        "valeur": "1699667",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "53866729",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "4105848",
+       "page": 5
+      },
       "IS": {
        "valeur": "20847",
        "page": 5
@@ -35903,6 +38179,14 @@
       },
       "CSVN": {
        "valeur": "5974036",
+       "page": 4
+      },
+      "PBV": {
+       "valeur": "225661",
+       "page": 4
+      },
+      "PBVN": {
+       "valeur": "225661",
        "page": 4
       },
       "RAI": {
@@ -36003,6 +38287,10 @@
       },
       "ACEB": {
        "valeur": "408310",
+       "page": 1
+      },
+      "PLACB": {
+       "valeur": "12000000",
        "page": 1
       }
      },
@@ -36115,6 +38403,10 @@
       },
       "ACEB": {
        "valeur": "1165703",
+       "page": 1
+      },
+      "PLACB": {
+       "valeur": "10406180",
        "page": 1
       },
       "PMC": {
@@ -36459,6 +38751,14 @@
        "valeur": "2792589",
        "page": 2
       },
+      "PLACB": {
+       "valeur": "56475561",
+       "page": 2
+      },
+      "PPLAC": {
+       "valeur": "2727599",
+       "page": 6
+      },
       "IS": {
        "valeur": "95488",
        "page": 6
@@ -36489,6 +38789,14 @@
       },
       "CSVN": {
        "valeur": "6970170",
+       "page": 5
+      },
+      "PBV": {
+       "valeur": "0",
+       "page": 5
+      },
+      "PBVN": {
+       "valeur": "0",
        "page": 5
       },
       "PANN": {
@@ -39769,6 +42077,14 @@
       4,
       11
      ]
+    },
+    "PLACB": {
+     "valeur": "279708253.516",
+     "societes": [
+      1,
+      4,
+      11
+     ]
     }
    }
   },
@@ -41677,6 +43993,22 @@
       11
      ]
     },
+    "PBV": {
+     "valeur": "504468",
+     "societes": [
+      1,
+      9,
+      11
+     ]
+    },
+    "PBVN": {
+     "valeur": "504468",
+     "societes": [
+      1,
+      9,
+      11
+     ]
+    },
     "RAI": {
      "valeur": "43293193.152",
      "societes": [
@@ -42445,6 +44777,26 @@
       17
      ]
     },
+    "PLACB": {
+     "valeur": "777855771.154",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11
+     ]
+    },
+    "PPLAC": {
+     "valeur": "49030996.691",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11
+     ]
+    },
     "IS": {
      "valeur": "8500699.150",
      "societes": [
@@ -42516,6 +44868,26 @@
       8,
       11,
       17
+     ]
+    },
+    "PBV": {
+     "valeur": "456140",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11
+     ]
+    },
+    "PBVN": {
+     "valeur": "456140",
+     "societes": [
+      1,
+      4,
+      8,
+      9,
+      11
      ]
     },
     "PANN": {
@@ -43584,6 +45956,27 @@
       22
      ]
     },
+    "PLACB": {
+     "valeur": "863971514",
+     "societes": [
+      1,
+      4,
+      8,
+      11,
+      19,
+      22
+     ]
+    },
+    "PPLAC": {
+     "valeur": "48309316",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      19
+     ]
+    },
     "IS": {
      "valeur": "5275328.300",
      "societes": [
@@ -43666,6 +46059,26 @@
       9,
       11,
       17,
+      19
+     ]
+    },
+    "PBV": {
+     "valeur": "804189",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
+      19
+     ]
+    },
+    "PBVN": {
+     "valeur": "804189",
+     "societes": [
+      1,
+      4,
+      9,
+      11,
       19
      ]
     },
@@ -44443,6 +46856,27 @@
       22
      ]
     },
+    "PLACB": {
+     "valeur": "1021796452",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "PPLAC": {
+     "valeur": "61779906",
+     "societes": [
+      1,
+      11,
+      12,
+      17,
+      19
+     ]
+    },
     "IS": {
      "valeur": "5640845",
      "societes": [
@@ -44531,6 +46965,28 @@
       17,
       19,
       22
+     ]
+    },
+    "PBV": {
+     "valeur": "2986165",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19
+     ]
+    },
+    "PBVN": {
+     "valeur": "2755231",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19
      ]
     },
     "PANN": {
@@ -45250,6 +47706,24 @@
       16
      ]
     },
+    "PLACB": {
+     "valeur": "604888968",
+     "societes": [
+      1,
+      4,
+      8,
+      16
+     ]
+    },
+    "PPLAC": {
+     "valeur": "29941938",
+     "societes": [
+      1,
+      4,
+      8,
+      19
+     ]
+    },
     "IS": {
      "valeur": "4704579",
      "societes": [
@@ -45306,6 +47780,24 @@
     },
     "CSVN": {
      "valeur": "34760969",
+     "societes": [
+      1,
+      4,
+      8,
+      19
+     ]
+    },
+    "PBV": {
+     "valeur": "517683",
+     "societes": [
+      1,
+      4,
+      8,
+      19
+     ]
+    },
+    "PBVN": {
+     "valeur": "517683",
      "societes": [
       1,
       4,
@@ -46078,6 +48570,26 @@
       19
      ]
     },
+    "PLACB": {
+     "valeur": "1391482648",
+     "societes": [
+      1,
+      5,
+      9,
+      17,
+      19
+     ]
+    },
+    "PPLAC": {
+     "valeur": "99782529",
+     "societes": [
+      1,
+      5,
+      9,
+      17,
+      19
+     ]
+    },
     "IS": {
      "valeur": "13082742",
      "societes": [
@@ -46151,6 +48663,26 @@
       5,
       9,
       12,
+      17,
+      19
+     ]
+    },
+    "PBV": {
+     "valeur": "843915",
+     "societes": [
+      1,
+      5,
+      9,
+      17,
+      19
+     ]
+    },
+    "PBVN": {
+     "valeur": "-91639",
+     "societes": [
+      1,
+      5,
+      9,
       17,
       19
      ]
@@ -47218,6 +49750,32 @@
       22
      ]
     },
+    "PLACB": {
+     "valeur": "2405844604.112",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
+    "PPLAC": {
+     "valeur": "217454213.695",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
     "IS": {
      "valeur": "24707249.250",
      "societes": [
@@ -47325,6 +49883,30 @@
       12,
       17,
       22
+     ]
+    },
+    "PBV": {
+     "valeur": "1266378",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17
+     ]
+    },
+    "PBVN": {
+     "valeur": "179249",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      11,
+      12,
+      17
      ]
     },
     "PANN": {
@@ -48171,6 +50753,28 @@
       19
      ]
     },
+    "PLACB": {
+     "valeur": "1929329211.167",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17,
+      19
+     ]
+    },
+    "PPLAC": {
+     "valeur": "126435926.322",
+     "societes": [
+      1,
+      5,
+      9,
+      16,
+      17
+     ]
+    },
     "IS": {
      "valeur": "13219115.739",
      "societes": [
@@ -48254,6 +50858,28 @@
     },
     "CSVN": {
      "valeur": "174102009.920",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17
+     ]
+    },
+    "PBV": {
+     "valeur": "83475.316",
+     "societes": [
+      1,
+      5,
+      9,
+      12,
+      16,
+      17
+     ]
+    },
+    "PBVN": {
+     "valeur": "-817794.453",
      "societes": [
       1,
       5,
@@ -49058,6 +51684,29 @@
       22
      ]
     },
+    "PLACB": {
+     "valeur": "1747265487",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      19,
+      22
+     ]
+    },
+    "PPLAC": {
+     "valeur": "103171454",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
     "IS": {
      "valeur": "22264899",
      "societes": [
@@ -49137,6 +51786,28 @@
     },
     "CSVN": {
      "valeur": "144469905",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "PBV": {
+     "valeur": "686193",
+     "societes": [
+      1,
+      9,
+      11,
+      12,
+      17,
+      22
+     ]
+    },
+    "PBVN": {
+     "valeur": "-238971",
      "societes": [
       1,
       9,
@@ -50172,6 +52843,30 @@
       19
      ]
     },
+    "PLACB": {
+     "valeur": "2413669028.917",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      10,
+      15,
+      19
+     ]
+    },
+    "PPLAC": {
+     "valeur": "208539464.146",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      10,
+      15,
+      16
+     ]
+    },
     "IS": {
      "valeur": "25485076.980",
      "societes": [
@@ -50273,6 +52968,28 @@
       12,
       16,
       19
+     ]
+    },
+    "PBV": {
+     "valeur": "1841398.561",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      10,
+      16
+     ]
+    },
+    "PBVN": {
+     "valeur": "588893.561",
+     "societes": [
+      1,
+      4,
+      5,
+      9,
+      10,
+      16
      ]
     },
     "PANN": {
@@ -52620,6 +55337,38 @@
       21
      ]
     },
+    "PLACB": {
+     "valeur": "3940706147.629",
+     "societes": [
+      2,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ]
+    },
+    "PPLAC": {
+     "valeur": "236586100.531",
+     "societes": [
+      2,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
     "IS": {
      "valeur": "61541041.632",
      "societes": [
@@ -52757,6 +55506,34 @@
       18,
       23,
       24
+     ]
+    },
+    "PBV": {
+     "valeur": "3127931.960",
+     "societes": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    "PBVN": {
+     "valeur": "1332557.960",
+     "societes": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18
      ]
     },
     "PANN": {
@@ -54148,6 +56925,42 @@
       21
      ]
     },
+    "PLACB": {
+     "valeur": "4821288900.185",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      10,
+      11,
+      12,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21
+     ]
+    },
+    "PPLAC": {
+     "valeur": "405426803.695",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      9,
+      10,
+      11,
+      12,
+      15,
+      17,
+      18,
+      20
+     ]
+    },
     "IS": {
      "valeur": "42192321.146",
      "societes": [
@@ -54299,6 +57112,40 @@
       22,
       23,
       24
+     ]
+    },
+    "PBV": {
+     "valeur": "5330322.205",
+     "societes": [
+      1,
+      4,
+      5,
+      7,
+      9,
+      10,
+      11,
+      12,
+      17,
+      18,
+      19,
+      20
+     ]
+    },
+    "PBVN": {
+     "valeur": "4485746.205",
+     "societes": [
+      1,
+      4,
+      5,
+      7,
+      9,
+      10,
+      11,
+      12,
+      17,
+      18,
+      19,
+      20
      ]
     },
     "PANN": {
@@ -55725,6 +58572,43 @@
       20
      ]
     },
+    "PLACB": {
+     "valeur": "6024212453.184",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      10,
+      11,
+      12,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ]
+    },
+    "PPLAC": {
+     "valeur": "505295417.279",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      10,
+      11,
+      12,
+      15,
+      16,
+      17,
+      18,
+      20
+     ]
+    },
     "IS": {
      "valeur": "59772024.328",
      "societes": [
@@ -55879,6 +58763,40 @@
       22,
       23,
       24
+     ]
+    },
+    "PBV": {
+     "valeur": "5766887.877",
+     "societes": [
+      1,
+      4,
+      5,
+      7,
+      10,
+      11,
+      12,
+      16,
+      17,
+      18,
+      19,
+      20
+     ]
+    },
+    "PBVN": {
+     "valeur": "5760186.711",
+     "societes": [
+      1,
+      4,
+      5,
+      7,
+      10,
+      11,
+      12,
+      16,
+      17,
+      18,
+      19,
+      20
      ]
     },
     "PANN": {
@@ -57282,6 +60200,39 @@
       20
      ]
     },
+    "PLACB": {
+     "valeur": "5464872812.234",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      9,
+      10,
+      12,
+      15,
+      16,
+      17,
+      18,
+      19
+     ]
+    },
+    "PPLAC": {
+     "valeur": "415589216.335",
+     "societes": [
+      1,
+      2,
+      4,
+      7,
+      9,
+      10,
+      12,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
     "IS": {
      "valeur": "92111863.437",
      "societes": [
@@ -57428,6 +60379,36 @@
       19,
       20,
       22
+     ]
+    },
+    "PBV": {
+     "valeur": "10005283.093",
+     "societes": [
+      1,
+      4,
+      7,
+      9,
+      10,
+      12,
+      16,
+      17,
+      18,
+      19
+     ]
+    },
+    "PBVN": {
+     "valeur": "8523127.093",
+     "societes": [
+      1,
+      4,
+      7,
+      9,
+      10,
+      12,
+      16,
+      17,
+      18,
+      19
      ]
     },
     "PANN": {
@@ -58840,6 +61821,45 @@
       20
      ]
     },
+    "PLACB": {
+     "valeur": "8100178481.962",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      10,
+      11,
+      12,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ]
+    },
+    "PPLAC": {
+     "valeur": "680499846.203",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      9,
+      10,
+      11,
+      12,
+      15,
+      16,
+      17,
+      18,
+      20
+     ]
+    },
     "IS": {
      "valeur": "103651096.375",
      "societes": [
@@ -58991,6 +62011,42 @@
       20,
       22,
       24
+     ]
+    },
+    "PBV": {
+     "valeur": "9147375.017",
+     "societes": [
+      1,
+      4,
+      5,
+      7,
+      9,
+      10,
+      11,
+      12,
+      16,
+      17,
+      18,
+      19,
+      20
+     ]
+    },
+    "PBVN": {
+     "valeur": "7936069.017",
+     "societes": [
+      1,
+      4,
+      5,
+      7,
+      9,
+      10,
+      11,
+      12,
+      16,
+      17,
+      18,
+      19,
+      20
      ]
     },
     "PANN": {
@@ -60531,6 +63587,50 @@
       21
      ]
     },
+    "PLACB": {
+     "valeur": "9657197954.264",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ]
+    },
+    "PPLAC": {
+     "valeur": "884649774.483",
+     "societes": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ]
+    },
     "IS": {
      "valeur": "136362683.486",
      "societes": [
@@ -60697,6 +63797,46 @@
       21,
       22,
       24
+     ]
+    },
+    "PBV": {
+     "valeur": "14297063.976",
+     "societes": [
+      1,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ]
+    },
+    "PBVN": {
+     "valeur": "12478729.976",
+     "societes": [
+      1,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
      ]
     },
     "PANN": {

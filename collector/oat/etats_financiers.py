@@ -761,6 +761,11 @@ POSTES: dict[str, tuple[str, str, str]] = {
             "Poste AC1, colonne brute de l'actif. Retenu si brut − amortissements et provisions = net."),
     "ACEB": ("Actifs corporels d'exploitation (valeur brute)", "الأصول المادية للاستغلال (القيمة الخام)",
              "Poste AC2, colonne brute de l'actif. Retenu si brut − amortissements et provisions = net."),
+    "PLACB": ("Placements (valeur brute)", "التوظيفات (القيمة الخام)",
+              "Poste AC3, colonne brute de l'actif. Retenu si brut − amortissements et provisions = net."),
+    "PPLAC": ("Produits bruts des placements", "الإيرادات الخام للتوظيفات",
+              "PRNT1 (état de résultat) + PRV2 (état technique vie), avant les charges des placements et la part "
+              "revenant aux assurés."),
     "IS": ("Impôt sur le résultat", "الضريبة على النتيجة",
            "Poste CHNT4 de l'état de résultat. Retenu seulement si le résultat des activités ordinaires avant impôt, "
            "moins cet impôt, égale le résultat des activités ordinaires après impôt (sous-totaux imprimés)."),
@@ -777,6 +782,10 @@ POSTES: dict[str, tuple[str, str, str]] = {
              "PRV1, état technique vie, colonne « opérations nettes » (brut − cessions)."),
     "CSVN": ("Charge de sinistres vie nette de réassurance", "عبء الحوادث للتأمين على الحياة الصافي",
              "CHV1 + CHV2, état technique vie, colonne « opérations nettes »."),
+    "PBV": ("Participation aux bénéfices vie", "مشاركة المؤمن لهم في أرباح الحياة",
+            "CHV3, état technique vie, brut (participation aux bénéfices et ristournes)."),
+    "PBVN": ("Participation aux bénéfices vie nette de réassurance", "مشاركة المؤمن لهم في أرباح الحياة الصافية",
+             "CHV3, état technique vie, colonne « opérations nettes »."),
     "PANN": ("Primes acquises non vie nettes de réassurance", "الأقساط المكتسبة لغير الحياة الصافية",
              "PRNV1, état technique non vie, colonne « opérations nettes »."),
     "CSNN": ("Charge de sinistres non vie nette de réassurance", "عبء الحوادث لغير الحياة الصافي",
@@ -802,7 +811,8 @@ class Extraction:
 
 # RTNV ou RTV manque si la catégorie (non-vie ou vie) n'est pas exercée
 POSTES_COMPLEMENTAIRES = frozenset({"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "AIB", "ACEB", "IS", "RAI", "PM",
-                                    "PMC", "PAV", "CAV", "CSV", "PAVN", "CSVN", "PANN", "CSNN"})
+                                    "PMC", "PAV", "CAV", "CSV", "PAVN", "CSVN", "PANN", "CSNN", "PLACB", "PPLAC", "PBV",
+                                    "PBVN"})
 POSTES_BASE = frozenset(POSTES) - POSTES_COMPLEMENTAIRES
 
 
@@ -993,6 +1003,8 @@ def extract(text: str, fin: str = "31/12", strict: bool = False, souple: bool = 
             actif.page_of("AC52"))
         put("ACE", _checked_item(actif, "AC2", None, c, notes, "actifs corporels d'exploitation (AC2)"),
             actif.page_of("AC2"))
+        if "PLAC" in vals:
+            put("PLACB", _brut(actif, "AC3", c), actif.page_of("AC3"))
         if "AI" in vals:
             put("AIB", _brut(actif, "AC1", c), actif.page_of("AC1"))
         if "ACE" in vals:
@@ -1076,6 +1088,12 @@ def extract(text: str, fin: str = "31/12", strict: bool = False, souple: bool = 
                 put("PAV", g_v["PRV1"], vie.pages[0])
                 put("CAV", g_v["PRV11"], vie.pages[0])
                 put("CSV", g_v["CHV1"] + g_v["CHV2"], vie.pages[0])
+                # participation : une ligne absente vaut zéro seulement si l'état se recoupe sans elle
+                if vie.has("CHV3") or vie.raccorde():
+                    put("PBV", g_v["CHV3"], vie.pages[0])
+                    pb_n = _net(vie, "CHV3") if vie.has("CHV3") and g_v["CHV3"] else Decimal(0)
+                    if pb_n is not None:
+                        put("PBVN", -pb_n if vie.charges_negatives else pb_n, vie.pages[0])
             put("RPLAC", g_nv["PRNT3"] + g_v["PRV2"] + g_v["PRV3"] - g_v["CHV9"] - g_v["CHV10"]
                 - g_nv["CHNV3"] - g_v["CHV3"], page)
             if res is not None and (c := _col_first(res)) is not None:
@@ -1086,6 +1104,8 @@ def extract(text: str, fin: str = "31/12", strict: bool = False, souple: bool = 
                     put("RNT", r["PRNT2"] - r["CHNT3"] + r["PRNT4"] - r["CHNT5"], res.pages[0])  # type: ignore[operator]
                     put("TREV", vals["PA"] + r["PRNT1"] + g_v["PRV2"] + g_v["PRV3"] + g_nv["PRNV2"]  # type: ignore[operator]
                         + g_v["PRV4"] + r["PRNT2"] + r["PRNT4"], page)
+                    if r["PRNT1"] or g_v["PRV2"]:
+                        put("PPLAC", r["PRNT1"] + g_v["PRV2"], res.pages[0])  # type: ignore[operator]
             # primes et sinistres nets de réassurance (colonne « opérations nettes »), retenus seulement si
             # brut ± cessions = net pour chaque poste
             for blk, (pa_c, cs_c), (k_pa, k_cs) in ((nv, ("PRNV1", ("CHNV1", "CHNV2")), ("PANN", "CSNN")),
@@ -1200,11 +1220,11 @@ def extract(text: str, fin: str = "31/12", strict: bool = False, souple: bool = 
 
 # état d'où vient chaque poste ; un poste de la lecture souple n'est retenu que si tous ses états se recoupent
 _ETATS_DU_POSTE: dict[str, tuple[str, ...]] = {
-    **dict.fromkeys(("TA", "AI", "PLAC", "DISP", "CRE", "PMC", "ACE", "AIB", "ACEB"), ("actif",)),
+    **dict.fromkeys(("TA", "AI", "PLAC", "DISP", "CRE", "PMC", "ACE", "AIB", "ACEB", "PLACB"), ("actif",)),
     **dict.fromkeys(("CP", "RN", "PT", "PM", "DCT"), ("passif",)),
-    **dict.fromkeys(("PA", "CA", "CS", "FG", "RPLAC", "RT", "PAV", "CAV", "CSV", "PAVN", "CSVN", "PANN", "CSNN"),
-                    ("technique",)),
-    **dict.fromkeys(("RNT", "TREV"), ("technique", "resultat")),
+    **dict.fromkeys(("PA", "CA", "CS", "FG", "RPLAC", "RT", "PAV", "CAV", "CSV", "PAVN", "CSVN", "PANN", "CSNN",
+                     "PBV", "PBVN"), ("technique",)),
+    **dict.fromkeys(("RNT", "TREV", "PPLAC"), ("technique", "resultat")),
     **dict.fromkeys(("RTNV", "RTV"), ("rt",)),
     **dict.fromkeys(("IS", "RAI"), ("impot",)),
 }

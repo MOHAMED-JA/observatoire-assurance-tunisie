@@ -82,6 +82,7 @@ def test_net_of_reinsurance_premiums_and_claims() -> None:
     assert (v["PANN"], v["CSNN"]) == (Decimal("92950314"), Decimal("80422924"))
     assert (v["PAVN"], v["CSVN"]) == (Decimal("62912194"), Decimal("58828879"))
     assert v["PAVN"] < v["PAV"] and v["CSVN"] < v["CSV"]
+    assert_formules(v)
     # spécialiste vie : rien de net en non-vie (pas d'état technique non-vie)
     v = extract(read("hayett_assurances_efd311225")).values
     assert "PANN" not in v and v["PAVN"] == Decimal("133080536")
@@ -260,11 +261,17 @@ def test_complementary_items_are_dropped_not_quarantined() -> None:
     assert any("rubriques de PA6" in n for n in e.notes)
 
 
+def assert_formules(v: dict[str, Decimal]) -> None:
+    """Postes du choix de la formule : placements bruts au moins égaux aux nets, produits avant charges."""
+    assert v["PLACB"] >= v["PLAC"] and v["PPLAC"] >= v["RPLAC"] and "PBV" in v and "PBVN" in v
+
+
 def test_complete_ignores_complementary_items() -> None:
     base = {k: Decimal(1) for k in POSTES_BASE}
     assert complete(base) and not complete({k: v for k, v in base.items() if k != "TA"})
     assert {"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "AIB", "ACEB", "IS", "RAI", "PM", "PMC", "PAV", "CAV", "CSV",
-            "PAVN", "CSVN", "PANN", "CSNN"} == POSTES_COMPLEMENTAIRES and not POSTES_COMPLEMENTAIRES & POSTES_BASE
+            "PAVN", "CSVN", "PANN", "CSNN", "PLACB", "PPLAC", "PBV",
+            "PBVN"} == POSTES_COMPLEMENTAIRES and not POSTES_COMPLEMENTAIRES & POSTES_BASE
 
 
 def test_technical_result_split_life_non_life() -> None:

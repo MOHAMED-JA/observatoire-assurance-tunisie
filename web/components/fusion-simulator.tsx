@@ -3,7 +3,7 @@
 import { Info, Swords } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
-import { fmtInd } from "./benchmark-explorer";
+import { fmtInd } from "@/lib/benchmark-format";
 import { DataTable } from "./data-table";
 import { DuelPickers, DuelSources, duelStyle, useDuel } from "./duel-board";
 import { SourceLink } from "./source-link";
