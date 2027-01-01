@@ -17,10 +17,11 @@ import { Badge } from "./ui/badge";
 import { Select, Segmented } from "./ui/select";
 import {
   aggregate, attentionPoints, favorable, gap, indicatorsOf, inkOn, label, peerSet, rankOf, SECTIONS, sourcesOf, top5, unitFormat, valueOf, yearsOf,
-  type Attention, type Benchmark, type Entite, type Indicateur, type Mode, type Section,
+  type Attention, type Benchmark, type Entite, type Indicateur, type Mode, type Section, MODES, motifAbsence,
 } from "@/lib/benchmark";
 import { pageUrl } from "@/lib/analysis";
 import { fmtInd, suffixed } from "@/lib/benchmark-format";
+import { getRapportDict } from "@/lib/rapport-textes";
 import { appliquer, DEFAUT, ecrireChoix, FORMULES_TXT, lireChoix, type Choix } from "@/lib/benchmark-formules";
 import { PREUVE_TXT } from "@/lib/benchmark-preuve";
 import { colon, fmtNumber, type SiteLocale } from "@/lib/format";
@@ -31,7 +32,6 @@ import { fill } from "@/lib/i18n-plus";
 import { oneOf, useUrlState } from "@/lib/url-state";
 import { cn } from "@/lib/utils";
 
-const MODES: Mode[] = ["marche", "categorie", "top5", "pairs"];
 
 /** Écart signé : en points pour un pourcentage, dans l'unité de l'indicateur sinon. */
 export function fmtGap(ind: Indicateur, g: number | null, locale: SiteLocale, pt: string): string | null {
@@ -62,10 +62,16 @@ function Sources({ b, e, ind, year, t }: { b: Benchmark; e: Entite; ind: Indicat
   );
 }
 
+/** Pourquoi une valeur manque, en toutes lettres : sans objet, non publié par la compagnie, ou non disponible. */
+const absence = (e: Entite, code: string, year: number, locale: SiteLocale) => {
+  const m = motifAbsence(e, code, year);
+  return m === "nd" ? getBenchDict(locale).na : getRapportDict(locale).ui[m];
+};
+
 function GapBadge({ ind, g, locale, t }: { ind: Indicateur; g: number | null; locale: SiteLocale; t: BenchDict }) {
   const ok = favorable(ind, g);
   const text = fmtGap(ind, g, locale, t.ptsUnit);
-  if (text === null) return <span className="text-ink-2">{t.na}</span>;
+  if (text === null) return <span className="text-ink-2">—</span>;
   const Icon = ok === null ? Minus : ok ? ArrowUpRight : ArrowDownRight;
   const title = ok === null ? t.neutral : ok ? t.better : t.worse;
   return (
@@ -168,7 +174,7 @@ function SectionCard({ b, e, s, members, year, locale, t, mode, onProof }: {
                   {ind.variante && <span className="ms-1 text-xs font-medium text-accent">({FORMULES_TXT[locale].why})</span>}
                   <IndHint code={ind.code} name={label(ind, locale)} locale={locale} />
                 </th>
-                <td className="tabular whitespace-nowrap px-2 py-2 text-end font-semibold"><Valeur ind={ind} v={own} locale={locale} na={t.na} onProof={onProof} /></td>
+                <td className="tabular whitespace-nowrap px-2 py-2 text-end font-semibold"><Valeur ind={ind} v={own} locale={locale} na={absence(e, ind.code, year, locale)} onProof={onProof} /></td>
                 <td className="tabular whitespace-nowrap px-2 py-2 text-end text-ink-2" title={fill(t.counted, { n: agg.n, t: agg.total })}>{fmtInd(ind, agg.value, locale) ?? t.na}</td>
                 <td className="whitespace-nowrap px-2 py-2 text-end">{ind.section === "parts" ? <span className="text-ink-2">—</span> : <GapBadge ind={ind} g={g} locale={locale} t={t} />}</td>
                 <td className="tabular whitespace-nowrap px-2 py-2 text-end text-ink-2">{rank ? fill(t.rankOf, { r: rank.rank, n: rank.of }) : "—"}</td>
@@ -327,7 +333,7 @@ export function BenchmarkExplorer({ locale, data }: { locale: SiteLocale; data: 
               <li key={ind.code} className="bm-rise rounded-2xl border border-line bg-surface/80 p-4 backdrop-blur-sm" style={{ animationDelay: `${i * 50}ms` }} data-testid={`bm-kpi-${ind.code}`}>
                 <p className="line-clamp-2 min-h-[2.5em] text-xs text-ink-2">{label(ind, locale)}</p>
                 <p className="tabular mt-1 font-display text-2xl font-semibold" data-value={own ?? "na"}>
-                  {own === null ? <span className="text-base font-normal text-ink-2">{t.na}</span> : <Valeur ind={ind} v={own} locale={locale} na={t.na} onProof={setProof} />}
+                  {own === null ? <span className="text-base font-normal text-ink-2">{absence(e, ind.code, year, locale)}</span> : <Valeur ind={ind} v={own} locale={locale} na={t.na} onProof={setProof} />}
                 </p>
                 <div className="mt-2 space-y-1" aria-hidden>
                   <div className="h-1.5 rounded-full bg-surface-2"><div className="bm-grow h-1.5 rounded-full bg-[var(--brand)]" style={{ width: `${(Math.abs(own ?? 0) / max) * 100}%` }} /></div>
@@ -357,7 +363,7 @@ export function BenchmarkExplorer({ locale, data }: { locale: SiteLocale; data: 
         </div>
       </section>
 
-      <BenchmarkExport locale={locale} b={b} e={e} year={year} mode={mode} members={members} />
+      <BenchmarkExport locale={locale} b={b} e={e} year={year} mode={mode} members={members} formules={ecrireChoix(choix)} />
       </PageTab>
 
       {/* Une partie par rubrique du classeur de référence, dans le même ordre */}

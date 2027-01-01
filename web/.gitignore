@@ -10,6 +10,7 @@ public/duckdb/
 public/ocr/
 public/version.json
 public/fiches/
+public/analyses/
 public/documents/tomes/
 # vidéo du mois : MP4 publié dans une version GitHub, copié dans le site à la publication, jamais versionné
 video-out/

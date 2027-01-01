@@ -134,15 +134,21 @@ export async function buildXlsx(sel: CompanySummary[], ctx: ExportContext, local
  * avant `<dimension>`. `<dimension>` est facultatif et Excel le recalcule : on le retire. Le volet figé
  * sur des lignes seulement s'appelle `bottomLeft` (`bottomRight` n'existe qu'avec des colonnes figées).
  */
-export async function conformXlsx(blob: Blob): Promise<Blob> {
+export async function conformXlsx(blob: Blob, paysage = false): Promise<Blob> {
   const { default: JSZip } = await import("jszip");
   const zip = await JSZip.loadAsync(await blob.arrayBuffer());
   for (const name of Object.keys(zip.files).filter((f) => /^xl\/worksheets\/sheet\d+\.xml$/.test(f))) {
     const xml = await zip.file(name)!.async("string");
-    zip.file(name, conformSheetXml(xml));
+    zip.file(name, paysage ? impressionPaysage(conformSheetXml(xml)) : conformSheetXml(xml));
   }
   return zip.generateAsync({ type: "blob", mimeType: MIME.xlsx, compression: "DEFLATE" });
 }
+
+/** À l'impression : A4 paysage, toutes les colonnes sur une largeur de page, autant de pages que nécessaire en hauteur. */
+export const impressionPaysage = (xml: string): string => /<sheetPr|<pageSetup/.test(xml) ? xml : xml
+  .replace(/(<worksheet[^>]*>)/, '$1<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>')
+  .replace(/(?=<(?:headerFooter|drawing|legacyDrawing|tableParts|extLst)\b|<\/worksheet>)/,
+    '<pageMargins left="0.4" right="0.4" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>');
 
 export function conformSheetXml(xml: string): string {
   return xml

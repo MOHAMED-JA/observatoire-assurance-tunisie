@@ -62,7 +62,7 @@ const TABLE = Uint32Array.from({ length: 256 }, (_, n) => { let c = n; for (let 
 export function crc32(o: Uint8Array): number { let c = 0xffffffff; for (const b of o) c = TABLE[(c ^ b) & 255]! ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
 
 /** Archive ZIP sans compression. */
-export function zip(fichiers: [string, string][]): Uint8Array<ArrayBuffer> {
+export function zip(fichiers: [string, string | Uint8Array][]): Uint8Array<ArrayBuffer> {
   const enc = new TextEncoder(), parties: Uint8Array[] = [], index: Uint8Array[] = [];
   let ou = 0;
   const entete = (signature: number, champs: [number, 2 | 4][]) => {
@@ -73,7 +73,7 @@ export function zip(fichiers: [string, string][]): Uint8Array<ArrayBuffer> {
     return new Uint8Array(o.buffer);
   };
   for (const [nom, texte] of fichiers) {
-    const n = enc.encode(nom), d = enc.encode(texte), commun: [number, 2 | 4][] = [[20, 2], [0x0800, 2], [0, 2], [0, 2], [0x21, 2], [crc32(d), 4], [d.length, 4], [d.length, 4], [n.length, 2], [0, 2]];
+    const n = enc.encode(nom), d = typeof texte === "string" ? enc.encode(texte) : texte, commun: [number, 2 | 4][] = [[20, 2], [0x0800, 2], [0, 2], [0, 2], [0x21, 2], [crc32(d), 4], [d.length, 4], [d.length, 4], [n.length, 2], [0, 2]];
     parties.push(entete(0x04034b50, commun), n, d);
     index.push(entete(0x02014b50, [[20, 2], ...commun, [0, 2], [0, 2], [0, 2], [0, 4], [ou, 4]]), n);
     ou += 30 + n.length + d.length;

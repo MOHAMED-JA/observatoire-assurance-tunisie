@@ -33,7 +33,7 @@ export const exportEn: ExportDict = {
   indicator: "Indicator", gap: "Gap", thousand: "k TND",
   reference: "Reference: {m}",
   ref: "Reference",
-  na: "n/a",
+  na: "n/d",
   rows: {
     pe: "Turnover (written premiums)", pa: "Earned premiums", charges: "Claims incurred", ss: "Underwriting balance",
     facq: "Commissions and acquisition costs", fadm: "Administrative expenses", cag: "Acquisition and management expenses",
@@ -52,7 +52,7 @@ export const exportEn: ExportDict = {
     "Ratios calculated from published items. The reference is an aggregate ratio (sums of the items of the companies that publish all of them): a weighted average.",
     "Net loss ratio: (claims incurred − ceded expenses) / (earned premiums − ceded premiums); ceded expenses = reinsurers’ share of benefits paid and of provision charges.",
     "Groups: consolidated view without elimination (sum of the published accounts of the companies). An item missing for one company makes the group's item not available.",
-    "n/a: not available (item not published). No value is estimated, except the solvency margin, calculated according to articles 58 and 58 bis of the Insurance Code.",
+    "n/d: no data. n/a: not applicable (business not written). n/p: not published by the company. No value is estimated, except the solvency margin, calculated according to articles 58 and 58 bis of the Insurance Code.",
     "Colours: dominant colour of the company's official logo, adjusted for a contrast of at least 4.5:1.",
   ],
   documents: "Documents used",

@@ -1428,6 +1428,18 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
   ligne TOTAL du tableau, sinon l'année est rejetée. Lus et contrôlés : 2014 à 2017 et 2021 à 2024 ; rejetés faute
   d'égalité avec le total : 2013, 2018, 2019, 2020 ; tableau absent : 2006, 2008, 2012. Variante d'écriture
   « ATTAKAFULIA » rapprochée de « AT TAKAFULIA ». Utilisé seulement quand la société ne publie pas son effectif.
+- **Documents relevés ligne par ligne** (01/01/2027) : quand un état déposé au CMF est scanné ou que son texte est abîmé, ses
+  tableaux sont relevés dans un fichier texte qui indique le document et la page :
+  `data/reference/annexes13_relevees/` (annexes par branche) et `data/reference/etats_releves/` (bilan et états de
+  résultat). Le relevé passe les mêmes contrôles que la lecture automatique (brut + cessions = net, somme des branches =
+  total, total imprimé) ; une valeur qui ne se vérifie pas n'est pas publiée.
+- **Sociétés takaful** : la commission de gestion (Wakala) payée par le fonds des adhérents est comptée dans les frais ;
+  l'excédent d'At-Takafulia est pris avant impôt. Zitouna Takaful réunit la santé et les risques divers sous « Divers » :
+  la branche est marquée « non publié », elle n'est pas estimée.
+- **Valeur absente : trois raisons distinctes** (`sans_objet` dans `benchmark.json`) : « sans objet » (s. o.) quand la
+  société n'exerce pas la branche ou que le calcul n'a pas de sens ; « non publié » (n. p.) quand le document officiel ne
+  donne pas le détail ; « ND » quand la donnée devrait exister et n'a pas pu être lue. Au 01/01/2027 : 69 « ND » sur 12 654
+  valeurs, surtout des états scannés de la COTUNACE (2022 et 2023). Aucune n'est estimée.
 - **Couleurs de chaque compagnie** : dominante du logo officiel (S16), pixels colorés seulement (hors blanc, noir et
   gris) ; plus une **couleur secondaire** quand le logo en porte une deuxième, de teinte écartée d'au moins 45° et
   couvrant au moins 6 % des pixels colorés (ex. bleu + rouge pour BH Assurance et COMAR, violet + rouge pour GAT,
@@ -1437,9 +1449,11 @@ Rubrique « Benchmark » (`/fr/benchmark/`, `/ar/benchmark/`) et fichier ouvert 
 - **Référence** : ratio agrégé de l'ensemble choisi (marché, même catégorie, top 5 par primes, concurrents choisis),
   c'est-à-dire sommes des postes des sociétés qui publient tous les postes (moyenne pondérée). Le site recalcule les
   ratios du collecteur et un test vérifie qu'ils sont identiques.
-- **Exports** PowerPoint et Excel fabriqués dans le navigateur, au plan du benchmark de référence, aux couleurs de la
-  compagnie, en thème sombre ou clair, en français ou en arabe. Le classeur de référence fourni n'est ni publié ni
-  copié dans le dépôt ; les écarts constatés avec lui sont consignés dans un rapport privé.
+- **Rapport d'analyse** (Word, PDF, PowerPoint, Excel) : chaque phrase est calculée à partir de `benchmark.json`
+  (`web/lib/rapport.ts`), sans texte rédigé par une IA et sans donnée extérieure. Valeur, évolution, rang, écart à la
+  référence et décomposition viennent des montants publiés. Les seuils de lecture et les limites sont écrits dans le
+  rapport. Word, PowerPoint et Excel sont fabriqués dans le navigateur ; les PDF du dernier exercice le sont à la
+  publication (`web/scripts/rapports-benchmark.mjs`), les autres par l'impression de la page.
 
 ## Marché algérien (CNA, notes de conjoncture)
 

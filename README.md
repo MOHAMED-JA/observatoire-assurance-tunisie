@@ -170,8 +170,11 @@ placements, rentabilité comparée (ROE, marge nette ou ROR, croissance), taux d
 actifs corporels et incorporels / fonds propres, effectifs, croissance des effectifs, masse salariale, coût moyen par salarié, part du personnel dans les charges et primes par salarié (notes des états financiers, effectif du CGA en repli), actifs immobilisés bruts / fonds propres avant affectation, puis ratio combiné, taux de cession, comptes avant et après cession par branche,
 parts de marché par branche et marge de solvabilité (estimation, formule réglementaire affichée). Points
 d'attention générés automatiquement. Couleurs tirées du logo de la compagnie (principale et, s'il y en a une, secondaire : bleu et rouge pour BH
-Assurance). Exports PowerPoint (23 diapositives)
-et Excel (15 feuilles), thème sombre ou clair, français ou arabe. Mise à jour automatique avec la collecte.
+Assurance). Mise à jour automatique avec la collecte.
+**Rapport d'analyse** : pour une compagnie ou pour toutes, en Word, PDF, PowerPoint et Excel, en français, arabe ou anglais : synthèse,
+décomposition de la rentabilité, évolution, rang, écart à la référence, branches, réassurance, placements, points d'attention et
+méthode (moteur : `web/lib/rapport.ts` ; page à imprimer : `/benchmark/rapport/?e=c4&y=2024`). Une valeur absente porte sa raison :
+« sans objet », « non publié » ou « ND ».
 **Choix de la formule** : cinq définitions au choix (participation aux bénéfices en vie, placements nets ou bruts, solde financier,
 produits nets ou produits bruts, capitaux propres moyens ou de fin d'exercice, cession sur primes acquises ou émises) ; tout le benchmark est
 recalculé avec les mêmes montants publiés (`web/lib/benchmark-formules.ts`), et l'adresse garde le choix (`?f=vie.avec`).

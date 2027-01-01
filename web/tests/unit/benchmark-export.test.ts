@@ -2,8 +2,9 @@ import JSZip from "jszip";
 import { describe, expect, it } from "vitest";
 import { inkOn, marketMembers, peerSet, prepareBenchmark, valueOf, type Benchmark } from "@/lib/benchmark";
 import {
-  buildBenchPptx, buildBenchXlsx, buildPlan, consolidated, exportDict, fileName, fit, fmtCell, heat, palette, techTable, usedDocuments,
+  buildBenchPptx, buildBenchXlsx, buildPlan, consolidated, entiteMarche, exportDict, fileName, fit, fmtCell, heat, palette, techTable, usedDocuments,
 } from "@/lib/benchmark-export";
+import { getRapportDict } from "@/lib/rapport-textes";
 import { MIME } from "@/lib/selection-export";
 import { load } from "./load";
 
@@ -111,7 +112,9 @@ describe("fichiers", () => {
       const z = await unzip(book);
       const wb = await z.file("xl/workbook.xml")!.async("string");
       const names = [...wb.matchAll(/<sheet [^>]*?name="([^"]*)"/g)].map((m) => m[1]!.replace(/&amp;/g, "&").replace(/&apos;|&#39;/g, "'"));
-      expect(names).toEqual(exportDict(locale).sheets.map((s) => s.slice(0, 31)));
+      const f = getRapportDict(locale).feuilles, plan = exportDict(locale).sheets.map((s) => s.slice(0, 31)), an = [...b.annees].reverse();
+      // l'analyse d'abord, puis le plan de référence ; tous les ratios et montants publiés avant les points d'attention
+      expect(names).toEqual([f.analyse, ...plan.slice(0, 13), ...an.map((y) => `${f.ratios} ${y}`), ...an.slice(0, 2).map((y) => `${f.montants} ${y}`), ...plan.slice(13)]);
       const strings = await z.file("xl/sharedStrings.xml")!.async("string");
       expect(strings).toContain(bh.nom);
       const styles = await z.file("xl/styles.xml")!.async("string");
@@ -121,18 +124,18 @@ describe("fichiers", () => {
     }
   }, 30000);
 
-  it("présentation : 23 diapositives, couleur de la compagnie, points d'attention", async () => {
+  it("présentation : rapport puis tableaux de référence, couleur de la compagnie, points d'attention", async () => {
     for (const [locale, theme] of [["fr", "sombre"], ["ar", "clair"], ["en", "clair"]] as const) {
       const deck = await buildBenchPptx({ ...input(locale, theme), logoUrl: null });
       expect(deck.type).toBe(MIME.pptx);
       const z = await unzip(deck);
       const slides = Object.keys(z.files).filter((f) => /^ppt\/slides\/slide\d+\.xml$/.test(f));
-      expect(slides).toHaveLength(23);
+      expect(slides.length).toBeGreaterThan(35);
       const s3 = await z.file("ppt/slides/slide3.xml")!.async("string");
       expect(s3).toContain(palette(bh, theme).brand);
       expect(s3).toContain(palette(bh, theme).brand2);
       expect(await z.file("ppt/slides/slide1.xml")!.async("string")).toContain(palette(bh, theme).brand2);
-      const s22 = await z.file("ppt/slides/slide22.xml")!.async("string");
+      const s22 = await z.file(`ppt/slides/slide${slides.length - 1}.xml`)!.async("string");
       expect(s22).toContain(exportDict(locale).strengths);
       const charts = Object.keys(z.files).filter((f) => /^ppt\/charts\/chart\d+\.xml$/.test(f));
       expect(charts.length).toBeGreaterThan(3);
@@ -148,7 +151,7 @@ describe("fichiers", () => {
     expect(en.sheets.every((x) => x.length <= 31 && !/[\\/?*[\]:]/.test(x))).toBe(true);
     expect(en.methodItems.map(nums)).toEqual(fr.methodItems.map(nums));
     expect(fmtCell(0.256, "pct", "en", 1)).toBe("25.6%");
-    expect(fmtCell(null, "pct", "en")).toBe("n/a");
+    expect(fmtCell(null, "pct", "en")).toBe("n/d");
     const french = /\b(?:le|les|des|du|une|avec|par|société|exercice|compagnie|branche|taux|résultat|mille|MDT|ND)\b/i;
     const texts = (xml: string, tag: string) => [...xml.matchAll(new RegExp(`<${tag}(?: [^>]*)?>([^<]*)</${tag}>`, "g"))].map((m) => m[1]!).filter((x) => !/https?:|\.pdf|\.tn\//.test(x));
     const deck = await unzip(await buildBenchPptx({ ...input("en", "clair"), logoUrl: null }));
@@ -162,4 +165,21 @@ describe("fichiers", () => {
     expect(all.length).toBeGreaterThan(500);
     expect([...new Set(all.filter((x) => !names.has(x.replace(/&amp;/g, "&")) && french.test(x)))]).toEqual([]);
   }, 30000);
+});
+
+it("Toutes les compagnies : la ligne de référence porte la moyenne du marché, jamais « ND »", async () => {
+  const z = await unzip(await buildBenchXlsx({ ...input("fr", "clair"), focus: entiteMarche("fr"), peerOf: () => [] }));
+  const textes = [...(await z.file("xl/sharedStrings.xml")!.async("string")).matchAll(/<si>(.*?)<\/si>/gs)].map((m) => m[1]!.replace(/<[^>]+>/g, ""));
+  const ref = textes.findIndex((s) => s.startsWith("Référence : "));
+  expect(ref).toBeGreaterThan(-1);
+  expect(await z.file("xl/worksheets/sheet1.xml")!.async("string")).toMatch(/fitToPage="1".*<pageSetup [^>]*landscape[^>]*\/><\/worksheet>$/s);
+  let lignes = 0;
+  for (const f of Object.keys(z.files).filter((n) => /worksheets\/sheet\d+\.xml$/.test(n))) {
+    for (const [, l] of (await z.file(f)!.async("string")).matchAll(/<row[^>]*>(.*?)<\/row>/gs)) {
+      if (!new RegExp(`t="s"[^>]*><v>${ref}</v>`).test(l!.split("</c>")[0]!)) continue;
+      const nombres = [...l!.matchAll(/<c [^>]*?(t="s")?[^>]*><v>/g)].filter((m) => !m[0].includes('t="s"')).length;
+      if (l!.split("<v>").length > 4) { lignes++; expect(nombres, f).toBeGreaterThan(3); }
+    }
+  }
+  expect(lignes).toBeGreaterThan(5);
 });

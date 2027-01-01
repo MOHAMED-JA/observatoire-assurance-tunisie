@@ -44,6 +44,8 @@ export interface AnneeEntite {
   ratios: Record<string, number>;
   /** Une source par poste (société) ou plusieurs (groupe : une par société). */
   src: Record<string, Src[]>;
+  /** Raison d'une valeur absente : activité non exercée, calcul sans signification, poste non publié… (voir `motifAbsence`). */
+  sans_objet?: Record<string, string>;
   solvabilite?: { nv_primes: number | null; nv_sinistres: number | null; vie: number | null } | null;
 }
 
@@ -92,7 +94,8 @@ const toNum = (o: Record<string, string | number>): Record<string, number> => {
 };
 
 /** Postes des comptes techniques « Toutes branches » et « Vie » (états financiers), utilisés par les exports. */
-export const EXTRA_KEYS = ["CA", "PA", "CS", "RT", "CAV", "PAV", "CSV", "RTV", "PBV", "PBVN", "PLACB", "PLACB_1", "PPLAC", "CPLAC", "PM"];
+export const EXTRA_KEYS = ["CA", "PA", "CS", "RT", "CAV", "PAV", "CSV", "RTV", "PBV", "PBVN", "PLACB", "PLACB_1", "PPLAC", "CPLAC", "PM",
+  "FG", "SREA", "RPLAC", "RAI", "IS", "RN", "CP", "PT", "PLAC", "TA", "CRE", "SOL.C", "SOL.E"];
 
 /** Version allégée pour la page : nombres au lieu de chaînes, seuls les postes utilisés. Un groupe prend le logo
  *  (et, dans le collecteur, la couleur) de sa première société. */
@@ -116,6 +119,7 @@ export function prepareBenchmark(raw: Raw, logos: Record<number, string | null> 
         v: Object.fromEntries(Object.entries(v).filter(([k]) => keep(k))),
         ratios: toNum(a.ratios as Record<string, string>),
         src,
+        sans_objet: a.sans_objet as Record<string, string> | undefined,
         solvabilite: sol ? {
           nv_primes: sol.nv_primes == null ? null : Number(sol.nv_primes),
           nv_sinistres: sol.nv_sinistres == null ? null : Number(sol.nv_sinistres),
@@ -152,7 +156,17 @@ export function valueOf(e: Entite, code: string, year: number | string): number 
   return r === undefined ? null : r;
 }
 
+/** Pourquoi une valeur manque : « so » (sans objet), « np » (la compagnie ne publie pas l'information) ou « nd » (document
+ *  illisible ou absent). */
+export function motifAbsence(e: Entite, code: string, year: number | string): "so" | "np" | "nd" {
+  const a = e.annees[String(year)];
+  if (!a) return "so"; // la société n'existait pas encore
+  const s = a.sans_objet?.[code];
+  return !s ? "nd" : s === "comptes" || s === "note" ? "np" : "so";
+}
+
 export type Mode = "marche" | "categorie" | "top5" | "pairs";
+export const MODES: Mode[] = ["marche", "categorie", "top5", "pairs"];
 
 /** Sociétés qui forment le marché : toutes les sociétés d'assurance directe (le réassureur est à part). */
 export function marketMembers(b: Benchmark): Entite[] {

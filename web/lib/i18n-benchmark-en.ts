@@ -100,6 +100,8 @@ export const benchEn: BenchDict = {
 const RATIOS: Record<string, string> = {
   sp_brut: "Gross loss ratio", sp_net: "Loss ratio net of reinsurance", rt_pa: "Technical result / earned premiums",
   combine: "Gross combined ratio", frais: "Expense ratio", cession: "Cession rate", part: "Market share",
+  solde_reass: "Reinsurance balance / earned premiums", sp_reass: "Reinsurers' loss ratio (ceded claims / ceded premiums)", com_reass: "Commissions received / ceded premiums",
+  poids: "Weight in the portfolio", croissance: "Premium growth",
 };
 const BRANCHES: Record<string, string> = {
   auto: "Motor", incendie: "Fire", transport: "Marine and transport", sante: "Health (group health)", rds: "Miscellaneous risks",
@@ -123,6 +125,19 @@ const SEULS: Record<string, string> = {
   part_personnel: "Personnel expenses / total expenses by nature",
   primes_par_salarie: "Written premiums per employee",
   solvabilite: "Solvency margin coverage rate (estimate)",
+  acquisition: "Acquisition expenses / earned premiums",
+  administration: "Administrative expenses / earned premiums",
+  psap_pa: "Outstanding claims provisions / earned premiums",
+  creances_assures: "Direct insurance receivables / written premiums",
+  creances_reass: "Receivables from reinsurers / equity",
+  "plac.immobilier": "Investment mix — Real estate",
+  "plac.participations": "Investment mix — Affiliates and holdings",
+  "plac.actions": "Investment mix — Shares and funds",
+  "plac.obligations": "Investment mix — Bonds and fixed-income securities",
+  "plac.autres": "Investment mix — Other (loans, deposits, receivables)",
+  fp_bilan: "Equity / total balance sheet",
+  fp_capital: "Equity / share capital",
+  pt_fp: "Technical provisions / equity",
 };
 export const benchBranchEn = (code: string): string | undefined => BRANCHES[code];
 export function benchLabelEn(ind: Pick<Indicateur, "code">): string | undefined {
@@ -133,6 +148,24 @@ export function benchLabelEn(ind: Pick<Indicateur, "code">): string | undefined 
 
 /** Notes des indicateurs, rédigées en français par le collecteur. */
 export const NOTES_EN: Record<string, string> = {
+  "Négatif : la réassurance a coûté plus qu'elle n'a rendu dans l'exercice ; positif : les réassureurs ont payé plus qu'ils n'ont reçu.": "Negative: reinsurance cost more than it gave back over the year; positive: reinsurers paid more than they received.",
+  "Primes de la société au rapport annuel de la FTUSA.": "Company premiums in the FTUSA annual report.",
+  "En assurance vie, la charge comprend la hausse des provisions des assurés : ce ratio se lit surtout pour une société non-vie.": "In life insurance, expenses include the increase in policyholders' provisions: this ratio is mainly meaningful for a non-life company.",
+  "Frais d'exploitation et autres charges techniques, nets des autres produits techniques, avant réassurance.": "Operating and other technical expenses, net of other technical income, before reinsurance.",
+  "CHNV41 + CHNV42 + CHV41 + CHV42, brut.": "CHNV41 + CHNV42 + CHV41 + CHV42, gross.",
+  "CHNV43 + CHV43, brut.": "CHNV43 + CHV43, gross.",
+  "Non-vie et vie : résultat technique net moins résultat technique brut. Négatif : la réassurance a coûté plus qu'elle n'a rendu dans l'exercice.": "Non-life and life: net technical result minus gross technical result. Negative: reinsurance cost more than it gave back over the year.",
+  "Poste PA33 du passif, brut de réassurance. Plus il est élevé, plus les sinistres se règlent longtemps après la prime (ou plus les provisions sont prudentes).": "Liability item PA33, gross of reinsurance. The higher it is, the longer claims take to settle after the premium (or the more prudent the provisions).",
+  "Poste AC61, net de provisions : primes à recouvrer auprès des assurés et des intermédiaires.": "Item AC61, net of provisions: premiums to be collected from policyholders and intermediaries.",
+  "Poste AC62, net de provisions ; fonds propres avant affectation.": "Item AC62, net of provisions; equity before appropriation.",
+  "Poste AC31 de l'actif / placements nets (AC3).": "Asset item AC31 / net investments (AC3).",
+  "Poste AC32 de l'actif / placements nets (AC3).": "Asset item AC32 / net investments (AC3).",
+  "Poste AC331 de l'actif / placements nets (AC3).": "Asset item AC331 / net investments (AC3).",
+  "Poste AC332 de l'actif / placements nets (AC3).": "Asset item AC332 / net investments (AC3).",
+  "Poste AC33 (reste) et AC34 de l'actif / placements nets (AC3).": "Asset items AC33 (remainder) and AC34 / net investments (AC3).",
+  "Fonds propres avant affectation.": "Equity before appropriation.",
+  "Plus de 1 : la société a accumulé des réserves au-delà de son capital ; moins de 1 : des pertes l'ont entamé.": "Above 1: the company has built up reserves beyond its capital; below 1: losses have eaten into it.",
+  "Engagements envers les assurés portés par un dinar de fonds propres.": "Commitments to policyholders carried by one dinar of equity.",
   "Capitaux propres avant affectation (y compris le résultat de l'exercice).": "Equity before appropriation (including the result of the year).",
   "Charges cédées = part des réassureurs dans les prestations payées et dans les charges de provisions ; à défaut, solde de réassurance + primes cédées − commissions reçues.": "Ceded expenses = reinsurers' share of benefits paid and of provision charges; failing that, reinsurance balance + ceded premiums − commissions received.",
   "Charges de personnel / effectif de l'exercice.": "Personnel expenses / staff of the year.",

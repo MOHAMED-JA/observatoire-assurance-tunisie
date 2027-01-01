@@ -4132,3 +4132,27 @@ test("note de réunion : fichier Word d'une compagnie, d'une branche et choix li
   expect((await lire(() => page.getByTestId("note-reunion").click())).nom).toBe("note-reunion-sante.docx");
   await axe(page);
 });
+
+test("Benchmark : le rapport d'analyse se télécharge en Word, PowerPoint et Excel, pour une compagnie ou pour toutes, et s'imprime en PDF", async ({ page }) => {
+  await page.goto("/fr/benchmark/?e=c5");
+  const boite = page.getByTestId("bm-export");
+  for (const [sorte, motif] of [["docx", /^rapport-benchmark-star-\d{4}-fr\.docx$/], ["pptx", /star.*\.pptx$/], ["xlsx", /star.*\.xlsx$/]] as const) {
+    const [d] = await Promise.all([page.waitForEvent("download"), boite.getByTestId(`bm-export-${sorte}`).click()]);
+    expect(d.suggestedFilename()).toMatch(motif);
+    await expect(page.getByTestId("bm-export-note")).toContainText(d.suggestedFilename());
+  }
+  await boite.getByRole("radio", { name: "Toutes les compagnies" }).click();
+  const [d] = await Promise.all([page.waitForEvent("download"), boite.getByTestId("bm-export-docx").click()]);
+  expect(d.suggestedFilename()).toMatch(/^rapport-benchmark-marche-\d{4}-fr\.docx$/);
+});
+
+for (const l of ["fr", "ar", "en"]) test(`Benchmark : la page du rapport à imprimer est complète (${l})`, async ({ page }) => {
+  await page.goto(`/${l}/benchmark/rapport/?e=c4&y=2024`);
+  const r = page.getByTestId("rapport");
+  await expect(r.locator("h1")).toHaveText("BH ASSURANCE");
+  await expect(r.locator(".rap-sous").first()).toContainText("2024");
+  expect(await r.locator("nav a").count()).toBe(await r.locator("h2").count());
+  expect(await r.locator("svg").count()).toBeGreaterThan(5);
+  const resultat = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0]).include("[data-testid=rapport]").analyze();
+  expect(resultat.violations.map((v) => `${v.id}: ${v.nodes[0]?.html.slice(0, 120)}`)).toEqual([]);
+});

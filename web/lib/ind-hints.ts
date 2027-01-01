@@ -127,6 +127,71 @@ const HINTS: Record<string, Record<SiteLocale, string>> = {
     ar: "الأقساط المصدرة خلال السنة مقسومة على عدد الأعوان، بالدينار. وقد يعود المبلغ المرتفع إلى إنتاجية جيدة، أو إلى أن الشركة تبيع خاصة عبر الوكلاء أو السماسرة أو أحد البنوك.",
     en: "The year's written premiums divided by the number of employees, in dinars. A high amount can come from good productivity, but also from a company that sells mainly through agents, brokers or a bank.",
   },
+  solde_reass: {
+    fr: "Pour 100 dinars de primes acquises, ce que la réassurance a rapporté ou coûté une fois tout compté : sinistres et commissions reçus des réassureurs, moins les primes qui leur ont été payées. Un chiffre négatif est le prix normal d'une protection ; il devient positif l'année d'un gros sinistre.",
+    ar: "من كل 100 دينار من الأقساط المكتسبة، ما عادت به إعادة التأمين أو ما كلّفته بعد احتساب كل شيء: الحوادث والعمولات المقبوضة من معيدي التأمين ناقص الأقساط المدفوعة لهم. والرقم السالب هو الثمن العادي للحماية، ويصبح موجبًا سنة وقوع حادث كبير.",
+    en: "Out of every 100 dinars of earned premiums, what reinsurance brought in or cost overall: claims and commissions received from reinsurers, less the premiums paid to them. A negative figure is the normal price of protection; it turns positive in a year with a large claim.",
+  },
+  sp_reass: {
+    fr: "Pour 100 dinars de primes cédées, les sinistres pris en charge par les réassureurs. Au-dessus de 100 %, ils ont payé plus de sinistres qu'ils n'ont reçu de primes. Ce ratio bouge beaucoup d'une année à l'autre.",
+    ar: "من كل 100 دينار من الأقساط المسندة، ما تحمّله معيدو التأمين من حوادث. فوق 100 % دفعوا حوادث أكثر مما قبضوا من أقساط. وتتغير هذه النسبة كثيرًا من سنة إلى أخرى.",
+    en: "Out of every 100 dinars of ceded premiums, the claims borne by reinsurers. Above 100%, they paid more in claims than they received in premiums. This ratio moves a lot from one year to the next.",
+  },
+  com_reass: {
+    fr: "Pour 100 dinars de primes cédées, la commission que les réassureurs reversent à la compagnie pour ses frais. Plus elle est élevée, moins la réassurance coûte cher.",
+    ar: "من كل 100 دينار من الأقساط المسندة، العمولة التي يعيدها معيدو التأمين إلى الشركة مقابل مصاريفها. وكلما ارتفعت كانت إعادة التأمين أقل كلفة.",
+    en: "Out of every 100 dinars of ceded premiums, the commission reinsurers pay back to the company for its expenses. The higher it is, the cheaper reinsurance is.",
+  },
+  poids: {
+    fr: "Part de cette branche dans les primes de la compagnie. Une branche très lourde rend le résultat dépendant d'elle.",
+    ar: "حصة هذا الفرع من أقساط الشركة. وإذا كان الفرع كبيرًا جدًا أصبحت النتيجة رهينة له.",
+    en: "Share of this line in the company's premiums. A very heavy line makes the result depend on it.",
+  },
+  acquisition: {
+    fr: "Pour 100 dinars de primes acquises, ce que coûte la vente des contrats : surtout les commissions des agents, des courtiers et des banques.",
+    ar: "من كل 100 دينار من الأقساط المكتسبة، كلفة بيع العقود: خاصة عمولات الوكلاء والسماسرة والبنوك.",
+    en: "Out of every 100 dinars of earned premiums, the cost of selling policies: mainly commissions to agents, brokers and banks.",
+  },
+  administration: {
+    fr: "Pour 100 dinars de primes acquises, ce que coûte la gestion des contrats : personnel, informatique, locaux et autres frais de fonctionnement.",
+    ar: "من كل 100 دينار من الأقساط المكتسبة، كلفة إدارة العقود: الأعوان والإعلامية والمقرات وغيرها من مصاريف التسيير.",
+    en: "Out of every 100 dinars of earned premiums, the cost of managing policies: staff, IT, premises and other running costs.",
+  },
+  psap_pa: {
+    fr: "L'argent mis de côté pour les sinistres déjà arrivés mais pas encore payés, comparé aux primes de l'année. 100 % veut dire une année de primes en réserve. La branche automobile, avec ses dossiers corporels longs, fait monter ce ratio.",
+    ar: "الأموال المرصودة للحوادث التي وقعت ولم تُدفع بعد، مقارنة بأقساط السنة. 100 % تعني ما يعادل أقساط سنة كاملة. ويرفع فرع السيارات هذه النسبة بسبب طول ملفات الأضرار البدنية.",
+    en: "Money set aside for claims that have happened but are not yet paid, compared with the year's premiums. 100% means one year of premiums in reserve. Motor insurance, with its long bodily injury files, pushes this ratio up.",
+  },
+  creances_assures: {
+    fr: "Pour 100 dinars de primes émises, ce que les assurés et les intermédiaires doivent encore à la compagnie. Plus il est bas, mieux les primes rentrent.",
+    ar: "من كل 100 دينار من الأقساط المصدرة، ما زال بذمة المؤمَّن لهم والوسطاء لفائدة الشركة. وكلما انخفضت النسبة كان الاستخلاص أفضل.",
+    en: "Out of every 100 dinars of written premiums, what policyholders and intermediaries still owe the company. The lower it is, the better premiums are collected.",
+  },
+  creances_reass: {
+    fr: "Ce que les réassureurs doivent à la compagnie, comparé à ses fonds propres. Un chiffre élevé veut dire que sa solidité dépend aussi de la leur.",
+    ar: "ما يدين به معيدو التأمين للشركة مقارنة بأموالها الذاتية. والرقم المرتفع يعني أن متانتها مرتبطة أيضًا بمتانتهم.",
+    en: "What reinsurers owe the company, compared with its equity. A high figure means its strength also depends on theirs.",
+  },
+  plac: {
+    fr: "Sur 100 dinars placés, la part mise dans cette catégorie. La répartition montre si la compagnie cherche la sécurité (obligations, dépôts) ou accepte plus de variations (actions, participations).",
+    ar: "من كل 100 دينار موظفة، الحصة الموجهة إلى هذا الصنف. ويبيّن التوزيع هل تبحث الشركة عن الأمان (سندات وودائع) أم تقبل تقلبات أكبر (أسهم ومساهمات).",
+    en: "Out of every 100 dinars invested, the share placed in this category. The mix shows whether the company seeks safety (bonds, deposits) or accepts more variation (shares, holdings).",
+  },
+  fp_bilan: {
+    fr: "Pour 100 dinars au bilan, la part qui appartient à la compagnie elle-même. Le reste est dû, surtout aux assurés. Plus c'est élevé, plus elle peut absorber une mauvaise année.",
+    ar: "من كل 100 دينار في الموازنة، الجزء الذي تملكه الشركة نفسها. أما الباقي فهو مستحق خاصة للمؤمَّن لهم. وكلما ارتفعت النسبة زادت قدرتها على تحمّل سنة صعبة.",
+    en: "Out of every 100 dinars on the balance sheet, the part that belongs to the company itself. The rest is owed, mainly to policyholders. The higher it is, the better it can absorb a bad year.",
+  },
+  fp_capital: {
+    fr: "Les fonds propres comparés au capital versé par les actionnaires. À 3, la compagnie a accumulé en bénéfices gardés deux fois son capital de départ. Sous 1, elle a perdu une partie de son capital.",
+    ar: "الأموال الذاتية مقارنة برأس المال الذي دفعه المساهمون. عند 3 تكون الشركة قد راكمت من الأرباح المحتفظ بها ضعف رأس مالها. وتحت 1 تكون قد خسرت جزءًا منه.",
+    en: "Equity compared with the capital paid in by shareholders. At 3, the company has built up twice its initial capital in retained profits. Below 1, it has lost part of its capital.",
+  },
+  pt_fp: {
+    fr: "Combien de dinars la compagnie doit à ses assurés pour chaque dinar de fonds propres. Il est naturellement plus élevé en assurance vie, où elle garde l'épargne longtemps.",
+    ar: "كم دينارًا تدين به الشركة للمؤمَّن لهم مقابل كل دينار من أموالها الذاتية. وهو أعلى بطبيعته في التأمين على الحياة حيث تُحفظ المدخرات طويلًا.",
+    en: "How many dinars the company owes its policyholders for each dinar of equity. It is naturally higher in life insurance, where savings are kept for a long time.",
+  },
 };
 
 /** « combine.auto » et « combine.nv » : même texte ; en vie, le S/P contient l'épargne des assurés. */

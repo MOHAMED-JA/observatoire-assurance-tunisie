@@ -6,13 +6,17 @@
  * Une valeur absente reste « ND » (non disponible) : rien n'est estimé, sauf la marge de solvabilité (signalée).
  */
 import {
-  aggregate, attentionPoints, gap, inkOn, label, unitFormat, valueOf, type Benchmark, type Entite, type Indicateur,
+  aggregate, attentionPoints, gap, inkOn, label, marketMembers, motifAbsence, unitFormat, valueOf, type Benchmark, type Entite, type Indicateur,
 } from "./benchmark";
 import { cessionsOf } from "./benchmark-cession";
 import { exportEn } from "./benchmark-export-en";
 import { fmtNumber, pctSign, type SiteLocale } from "./format";
 import { getBenchDict } from "./i18n-benchmark";
 import { benchBranchEn, SOLV_EN } from "./i18n-benchmark-en";
+import { nomPoste } from "./benchmark-preuve";
+import { construireRapport, type Bloc, type Rapport, type Ton } from "./rapport";
+import { pngGraphique, svgGraphique, hauteur, LARGEUR, TEINTES } from "./rapport-graphiques";
+import { getRapportDict } from "./rapport-textes";
 import { conformXlsx, MIME } from "./selection-export";
 
 export type Theme = "sombre" | "clair";
@@ -20,6 +24,10 @@ export type Fmt = "mdt" | "pct" | "x" | "rank" | "nb" | "kdt";
 
 /** Format d'export d'un indicateur selon son unité (effectif : nombre ; montant par employé : milliers de DT). */
 export const fmtOfUnit = (u: Indicateur["unite"]): Fmt => (u === "x" ? "x" : u === "nb" ? "nb" : u === "dt" ? "kdt" : "pct");
+
+export type Motif = ReturnType<typeof motifAbsence>;
+/** « s. o. », « n. p. » ou « ND » dans la langue du fichier. */
+export const mention = (m: Motif | undefined, l: SiteLocale) => { const t = getRapportDict(l); return m === "so" ? t.so : m === "np" ? t.np : t.na; };
 
 export interface Row {
   label: string;
@@ -29,6 +37,8 @@ export interface Row {
   cellFmt?: Fmt[];
   /** Sens favorable, pour la coloration (échelle rouge-jaune-vert) ; null = pas de coloration. */
   sens?: "up" | "down" | null;
+  /** Pourquoi une cellule est vide : sans objet, non publié ou non disponible (par défaut). */
+  motifs?: Motif[];
   focus?: boolean;
   reference?: boolean;
   /** Ligne de ratio sous les montants (comptes techniques). */
@@ -95,7 +105,7 @@ const TEXTES = {
       tc: "Taux de commission (commissions / PA)", tf: "Taux de frais (frais d'administration / PA)", rca: "Résultat technique / CA",
     } as Record<string, string>,
     sheets: ["Indicateurs", "S.P brut par branche", "S.P net par branche", "Rendement placements", "Rentabilité comparée",
-      "IS & Renta.comp on rslt brut", "Ratio Rst technique", "Evo.Salarié", "Evolution ratio créances", "Ration actifs corporel & incorp",
+      "IS & Renta.comp on rslt brut", "Ratio Rst technique", "Evo.Salarié", "Evolution ratio créances", "Actifs corporels et incorporels",
       "Comptes techniques", "Classement", "Ratios avancés", "Points d'attention", "Méthode et sources"],
     footer: "Source : {s} · Calculs : Observatoire Assurance Tunisie · {u}",
     srcEF: "états financiers publiés au CMF (annexe 13 pour les branches)",
@@ -105,7 +115,7 @@ const TEXTES = {
       "Ratios calculés à partir des postes publiés. La référence est un ratio agrégé (sommes des postes des sociétés qui publient tous les postes) : une moyenne pondérée.",
       "S/P net : (charges de sinistres − charges cédées) / (primes acquises − primes cédées) ; charges cédées = part des réassureurs dans les prestations payées et dans les charges de provisions.",
       "Groupes : vision consolidée sans élimination (somme des comptes publiés des sociétés). Un poste manquant chez une société rend le poste du groupe non disponible.",
-      "ND : non disponible (poste non publié). Aucune valeur n'est estimée, sauf la marge de solvabilité, calculée selon les articles 58 et 58 bis du Code des assurances.",
+      "ND : non disponible. s. o. : sans objet (activité non exercée). n. p. : non publié par la compagnie. Aucune valeur n'est estimée, sauf la marge de solvabilité, calculée selon les articles 58 et 58 bis du Code des assurances.",
       "Couleurs : dominante du logo officiel de la compagnie, ajustée pour un contraste d'au moins 4,5:1.",
     ],
     documents: "Documents utilisés",
@@ -164,7 +174,7 @@ const TEXTES = {
       "تُحتسب النسب من البنود المنشورة. المرجع نسبة مجمّعة (مجموع بنود الشركات التي تنشر كل البنود): متوسط مرجّح.",
       "نسبة الحوادث الصافية: (عبء الحوادث − الأعباء المسندة) / (الأقساط المكتسبة − الأقساط المسندة)؛ الأعباء المسندة = حصة معيدي التأمين في الخدمات المدفوعة وفي أعباء المدخرات.",
       "المجمعات: رؤية مجمّعة دون حذف (مجموع الحسابات المنشورة للشركات). بند غير متوفر لدى إحدى الشركات يجعل بند المجمع غير متوفر.",
-      "غ.م: غير متوفر (بند غير منشور). لا تُقدَّر أي قيمة باستثناء هامش الملاءة المحتسب حسب الفصلين 58 و58 مكرر من مجلة التأمين.",
+      "غ.م: غير متوفر. لا ينطبق: نشاط غير ممارس. غ.ن: غير منشور من الشركة. لا تُقدَّر أي قيمة باستثناء هامش الملاءة المحتسب حسب الفصلين 58 و58 مكرر من مجلة التأمين.",
       "الألوان: اللون الغالب في الشعار الرسمي للشركة، معدّل لتباين لا يقل عن 4,5:1.",
     ],
     documents: "الوثائق المستعملة",
@@ -180,12 +190,20 @@ const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w
 
 // ------------------------------------------------------------------------------------------------ modèle
 
+/** Rapport de toutes les compagnies : aucune n'est mise en avant, couleurs de l'observatoire. */
+export const TOUTES = "toutes";
+export const entiteMarche = (locale: SiteLocale): Entite => ({
+  id: TOUTES, type: "groupe", categorie: "marche", nom: getRapportDict(locale).marcheTitre, cle: "marche", membres: [], logo: null, annees: {},
+  couleur: { clair: "#1550e0", sombre: "#8fb0ff" } as Entite["couleur"],
+});
+
 /** Colonnes des tableaux « par société » : vision consolidée (un groupe remplace ses sociétés), les dix premières
  *  par primes émises, plus la compagnie choisie si elle n'y figure pas. Le réassureur est exclu. */
 export function consolidated(b: Benchmark, year: number, focus: Entite, max = 10): Entite[] {
   const inGroup = new Set(b.entites.filter((e) => e.type === "groupe").flatMap((g) => g.membres));
   const pool = b.entites.filter((e) => e.categorie !== "reassurance" && (e.type === "groupe" || !inGroup.has(e.membres[0]!)));
   const prime = (e: Entite) => e.annees[String(year)]?.v["F.total"] ?? -1;
+  if (focus.id === TOUTES) return pool.sort((x, y) => prime(y) - prime(x));
   const list = pool.sort((x, y) => prime(y) - prime(x)).slice(0, max);
   if (!list.some((e) => e.id === focus.id)) list.push(focus);
   return list;
@@ -214,11 +232,13 @@ export function techTable(b: Benchmark, cols: Entite[], focus: Entite, year: num
   };
   const posts = branch === "global" || branch === "vie" ? ["pe", "pa", "charges", "rt"] : ["pe", "pa", "charges", "ss", "facq", "fadm", "cag", "sf", "ced", "sr", "rt"];
   const get = (e: Entite, k: string) => { const kk = key(k); return kk ? v(e, year, kk) : null; };
-  const rows: Row[] = posts.map((k) => ({ label: t.rows[k]!, fmt: "mdt", cells: cols.map((e) => mdt(get(e, k))) }));
+  const code = branch === "global" ? "rt_pa.global" : `sp_brut.${branch}`;
+  const motifs = cols.map((e) => motifAbsence(e, code, year));
+  const rows: Row[] = posts.map((k) => ({ label: t.rows[k]!, fmt: "mdt", cells: cols.map((e) => mdt(get(e, k))), motifs }));
   const ratios: [string, string, string, "up" | "down"][] = branch === "global" || branch === "vie"
     ? [["rca", "rt", "pe", "up"]]
     : [["mt", "ss", "pe", "up"], ["mf", "sf", "pe", "up"], ["tc", "facq", "pa", "down"], ["tf", "fadm", "pa", "down"], ["rca", "rt", "pe", "up"]];
-  for (const [k, n, d, sens] of ratios) rows.push({ label: t.rows[k]!, fmt: "pct", ratio: true, sens, cells: cols.map((e) => ratio(get(e, n), get(e, d))) });
+  for (const [k, n, d, sens] of ratios) rows.push({ label: t.rows[k]!, fmt: "pct", ratio: true, sens, motifs, cells: cols.map((e) => ratio(get(e, n), get(e, d))) });
   return {
     id: `tech-${branch}`, title: fill(t.tech, { b: name }), subtitle: `${t.amounts} · ${year}`,
     head: [name, ...cols.map((e) => e.nom)], rows, focusCol: cols.findIndex((e) => e.id === focus.id),
@@ -235,7 +255,7 @@ export function evolutionTable(b: Benchmark, id: string, title: string, codes: s
   const mixed = new Set(cellFmt).size > 1;
   const rows: Row[] = rowsOf.map((e) => ({
     label: e.nom, focus: e.id === focus.id, fmt: fmtOfUnit(inds[0]!.unite), ...(mixed ? { cellFmt } : {}),
-    sens: inds[0]!.sens, cells: inds.flatMap((i) => ys.map((y) => valueOf(e, i.code, y))),
+    sens: inds[0]!.sens, cells: inds.flatMap((i) => ys.map((y) => valueOf(e, i.code, y))), motifs: inds.flatMap((i) => ys.map((y) => motifAbsence(e, i.code, y))),
   }));
   rows.push({ label: refLabel, reference: true, fmt: fmtOfUnit(inds[0]!.unite), ...(mixed ? { cellFmt } : {}), sens: null,
     cells: inds.flatMap((i) => ys.map((y) => aggregate(b, i, refOf(y), y).value)) });
@@ -261,7 +281,7 @@ export function rankingTable(b: Benchmark, cols: Entite[], focus: Entite, year: 
   return {
     id: "ranking", title: t.ranking, subtitle: `${t.rankingSub} · ${year}`,
     head: [t.company, ...inds.map((i) => (/ — (.*)$/.exec(label(i, locale))?.[1] ?? label(i, locale)))],
-    rows: sorted.map((e) => ({ label: e.nom, focus: e.id === focus.id, fmt: "pct" as const, sens: "up" as const, cells: codes.map((c) => valueOf(e, c, year)) })),
+    rows: sorted.map((e) => ({ label: e.nom, focus: e.id === focus.id, fmt: "pct" as const, sens: "up" as const, cells: codes.map((c) => valueOf(e, c, year)), motifs: codes.map((c) => motifAbsence(e, c, year)) })),
   };
 }
 
@@ -310,7 +330,7 @@ export function buildPlan(b: Benchmark, focus: Entite, year: number, mode: strin
     ev("cre", t.cre, ["creances_pe"]),
     ev("immo", t.immo, ["immo_fp", "immo_brut_fp"]),
     ev("adv", t.adv, ["combine.nv", "cession.nv", "solvabilite"], t.advSub),
-    cessionTable(b, focus, year, locale),
+    ...(focus.id === TOUTES ? [] : [cessionTable(b, focus, year, locale)]),
   ];
   const sheetOf: Record<string, number> = {
     sp_brut: 1, sp_net: 2, plac: 3, renta: 4, is: 5, rt: 6, sal: 7, cre: 8, immo: 9, ranking: 11, adv: 12, cession: 12,
@@ -369,8 +389,9 @@ export function fmtCell(x: number | null, f: Fmt, locale: SiteLocale, digits?: n
   return `${fmtNumber(x * 100, locale, digits ?? 0)}${pctSign(locale)}`;
 }
 
-export function fileName(kind: "pptx" | "xlsx", e: Entite, year: number, locale: SiteLocale, theme: Theme): string {
+export function fileName(kind: "pptx" | "xlsx" | "docx" | "pdf", e: Entite, year: number, locale: SiteLocale, theme: Theme): string {
   const slug = e.cle.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  if (kind === "docx" || kind === "pdf") return `${getRapportDict(locale).fichier}-${slug}-${year}-${locale}.${kind}`;
   return `${T[locale].file}-${slug}-${year}-${locale}-${locale === "en" ? (theme === "sombre" ? "dark" : "light") : theme}.${kind}`;
 }
 
@@ -390,12 +411,36 @@ export interface ExportInput {
   b: Benchmark; focus: Entite; year: number; mode: string; members: Entite[]; peerOf: (y: number) => Entite[]; locale: SiteLocale; theme: Theme; site: string;
 }
 
-export async function buildBenchXlsx(x: ExportInput): Promise<Blob> {
+/** « Toutes les compagnies » : la référence est toujours le marché entier. */
+const avecReference = <X extends ExportInput>(x: X): X => (x.focus.id === TOUTES ? { ...x, peerOf: () => marketMembers(x.b) } : x);
+
+/** Le rapport d'analyse du contenu exporté : les quatre fichiers disent la même chose. */
+export function rapportDe(x: Omit<ExportInput, "theme" | "members">): Rapport {
+  const tout = x.focus.id === TOUTES;
+  return construireRapport({ b: x.b, year: x.year, locale: x.locale, site: x.site, focus: tout ? undefined : x.focus,
+    modeNom: tout ? T[x.locale].modes.marche! : T[x.locale].modes[x.mode] ?? x.mode, peerOf: tout ? () => marketMembers(x.b) : x.peerOf });
+}
+
+/** Nombre contenu dans une case du rapport (« −3,2 % », « 1 234,5 », « +2,1 pt »), avec son format Excel ; null si c'est du texte. */
+export function nombreDe(s: string, locale: SiteLocale): { v: number; format: string } | null {
+  const net = s.replace(/[\u200e\u200f\u2066-\u2069]/g, "").replace(/[\u00a0\u202f]/g, " ").trim();
+  const m = /^([+−-]?)([\d ,.]*\d)(?: ?(%|x|pt|نقطة))?$/.exec(net);
+  if (!m) return null;
+  const brut = m[2]!.replace(/ /g, ""), virgule = locale !== "en";
+  const v = Number(virgule ? brut.replace(/\./g, "").replace(",", ".") : brut.replace(/,/g, ""));
+  if (!Number.isFinite(v)) return null;
+  const d = (virgule ? brut.split(",")[1] : brut.split(".")[1])?.length ?? 0, z = d ? `0.${"0".repeat(d)}` : "0", u = m[3];
+  const signe = m[1] === "−" || m[1] === "-" ? -1 : 1, base = u === "%" ? `${z}%` : u ? `${z}" ${u}"` : `#,##${z}`;
+  return { v: (signe * v) / (u === "%" ? 100 : 1), format: m[1] === "+" || u === "pt" || u === "نقطة" ? `+${base};-${base}` : base };
+}
+
+export async function buildBenchXlsx(entree: ExportInput): Promise<Blob> {
+  const x = avecReference(entree);
   const { default: writeXlsxFile } = await import("write-excel-file/browser");
   const { b, focus, year, locale, theme } = x;
   const t = T[locale];
   const p = palette(focus, theme);
-  const plan = buildPlan(b, focus, year, x.mode, x.peerOf, locale);
+  const plan = buildPlan(b, focus, year, x.mode, x.peerOf, locale), rap = rapportDe(x), tr = getRapportDict(locale), tout = focus.id === TOUTES;
   const rtl = locale === "ar";
   const c = (s: string) => `#${s}`;
   const base = { backgroundColor: c(p.surface), textColor: c(p.ink), borderColor: c(p.line) };
@@ -428,7 +473,7 @@ export async function buildBenchXlsx(x: ExportInput): Promise<Blob> {
         const isFocus = r.focus || (tb.focusCol !== undefined && i === tb.focusCol);
         return {
           ...base, value: val, type: val === null ? undefined : Number, format: fmtX(r.cellFmt?.[i] ?? r.fmt), align: "right",
-          ...(val === null ? { value: t.na, type: String } : {}),
+          ...(val === null ? { value: mention(r.motifs?.[i], locale), type: String } : {}),
           backgroundColor: c(h ?? (isFocus ? p.brandSoft : r.reference ? p.head : p.surface)),
           textColor: c(h ? p.heatInk : r.reference ? p.headInk : p.ink), fontWeight: strong || isFocus ? "bold" : undefined,
         };
@@ -439,24 +484,55 @@ export async function buildBenchXlsx(x: ExportInput): Promise<Blob> {
     return out;
   };
 
-  const sheets: { sheet: string; data: XCell[][]; columns: { width: number }[]; rightToLeft?: boolean; showGridLines?: boolean }[] = [];
-  const add = (name: string, data: XCell[][], first = 38, rest = 11) => {
+  const sheets: { sheet: string; data: XCell[][]; columns: { width: number }[]; rightToLeft?: boolean; showGridLines?: boolean; stickyRowsCount?: number; stickyColumnsCount?: number }[] = [];
+  const add = (name: string, data: XCell[][], first = 38, rest = 11, fige?: { stickyRowsCount: number; stickyColumnsCount: number }) => {
     const n = Math.max(1, ...data.map((r) => r.length));
     // une case « ND » est du texte : pas de format numérique (write-excel-file le refuse)
     const clean = data.map((r) => r.map((cell) => (cell && typeof cell.value === "string" && cell.type !== "Formula" ? { ...cell, type: String, format: undefined } : cell)));
-    sheets.push({ sheet: name.slice(0, 31), data: clean, rightToLeft: rtl, showGridLines: false, columns: [{ width: first }, ...Array.from({ length: n - 1 }, () => ({ width: rest }))] });
+    sheets.push({ sheet: name.slice(0, 31), data: clean, rightToLeft: rtl, showGridLines: false, ...fige, columns: [{ width: first }, ...Array.from({ length: n - 1 }, () => ({ width: rest }))] });
   };
+
+  // Analyse : le rapport complet, texte et tableaux (les nombres restent des nombres)
+  const LARG = 11, vide = () => ({ value: null, backgroundColor: c(p.bg) }) as XCell;
+  const phrase = (s: string, o: Partial<NonNullable<XCell>> = {}): XCell[] => [
+    { value: s, wrap: true, span: LARG, backgroundColor: c(p.bg), textColor: c(p.ink), height: 15 * Math.ceil(s.length / 150), ...o } as XCell, ...Array.from({ length: LARG - 1 }, () => null)];
+  const fondTon = (q: Ton | undefined) => (q === "bon" ? p.good : q === "mauvais" ? p.bad : null);
+  const analyse: XCell[][] = [pad([title(`${rap.titre} — ${rap.sousTitre}`)], LARG), phrase(rap.mention, { textColor: c(p.ink2) }), phrase(rap.avertissement, { textColor: c(p.ink2) })];
+  let chapitre = "";
+  for (const z of rap.blocs) {
+    if (z.g === "h1") chapitre = z.id ?? "";
+    if (["lexique", "methode"].includes(chapitre) && z.g === "lien") continue; // les liens sont dans la feuille « Méthode et sources »
+    if (z.g === "h1") analyse.push(pad([vide()], LARG), pad([title(z.x)], LARG));
+    else if (z.g === "h2") analyse.push(phrase(z.x, { fontWeight: "bold", textColor: c(p.brand) }));
+    else if (z.g === "p" || z.g === "note") analyse.push(phrase(z.x, z.g === "note" ? { textColor: c(p.ink2) } : {}));
+    else if (z.g === "puce") analyse.push(phrase(`${z.ton === "bon" ? "▲" : z.ton === "mauvais" ? "▼" : "•"} ${z.x}`, fondTon(z.ton) ? { backgroundColor: c(fondTon(z.ton)!), textColor: c(p.heatInk) } : {}));
+    else if (z.g === "tableau") {
+      if (z.titre) analyse.push(phrase(z.titre, { fontWeight: "bold" }));
+      analyse.push(pad(z.tete.map((h) => head(h)), LARG));
+      for (const l of z.lignes) analyse.push(pad(l.c.map((s, k) => {
+        const n = k && !z.texte ? nombreDe(s, locale) : null, f = fondTon(l.tons?.[k]);
+        const long = z.texte && k === l.c.length - 1; // la dernière colonne d'un tableau de texte occupe toute la largeur
+        return { ...base, backgroundColor: c(f ?? (l.fort ? p.brandSoft : p.surface)), textColor: c(f ? p.heatInk : p.ink), fontWeight: l.fort ? "bold" : undefined, wrap: !n,
+          ...(n ? { value: n.v, type: Number, format: n.format, align: "right" } : { value: s, align: k && !z.texte ? "right" : undefined }),
+          ...(long ? { span: LARG - k, height: 15 * Math.ceil(s.length / 110) } : {}) } as XCell;
+      }).concat(z.texte ? Array.from({ length: LARG - l.c.length }, () => null) : []), LARG));
+      analyse.push(pad([vide()], LARG));
+    }
+  }
+  add(tr.feuilles.analyse, analyse, 44, 15);
 
   // 1. Indicateurs : la compagnie et la référence, indicateur par indicateur, sur les exercices
   const ys = b.annees;
+  if (!tout) {
   const ind1: XCell[][] = [pad([title(`${t.deck} — ${focus.nom}`)], 2 + ys.length * 2), pad([sub(fill(t.sub, { y: year }))], 2),
     [head(t.indicator), ...ys.map((y) => head(`${focus.nom} ${y}`, true)), ...ys.map((y) => head(`${t.ref} ${y}`))]];
   for (const i of b.indicateurs) {
     ind1.push([{ ...base, value: label(i, locale) },
-      ...ys.map((y) => { const val = valueOf(focus, i.code, y); return { ...base, backgroundColor: c(p.brandSoft), value: val ?? t.na, type: val === null ? String : Number, format: fmtX(fmtOfUnit(i.unite)), align: "right" as const }; }),
+      ...ys.map((y) => { const val = valueOf(focus, i.code, y); return { ...base, backgroundColor: c(p.brandSoft), value: val ?? mention(motifAbsence(focus, i.code, y), locale), type: val === null ? String : Number, format: fmtX(fmtOfUnit(i.unite)), align: "right" as const }; }),
       ...ys.map((y) => { const val = aggregate(b, i, x.peerOf(y), y).value; return { ...base, value: val ?? t.na, type: val === null ? String : Number, format: fmtX(fmtOfUnit(i.unite)), align: "right" as const }; })]);
   }
   add(t.sheets[0]!, ind1, 52, 14);
+  }
   const by = (k: number) => plan.tables.filter((tb) => plan.sheetOf[tb.id] === k);
   for (let k = 1; k <= 12; k++) {
     const tbs = by(k);
@@ -465,7 +541,25 @@ export async function buildBenchXlsx(x: ExportInput): Promise<Blob> {
     for (const tb of tbs) { data.push(...tableRows(tb), [null]); }
     add(t.sheets[k]!, data, 36, k === 10 ? 14 : 9);
   }
+  // tous les ratios et tous les montants publiés, compagnie par compagnie (valeurs exactes, sans arrondi)
+  const gens = [...b.entites].filter((e) => e.categorie !== "reassurance").sort((e, f) => (e.type === f.type ? (v(f, year, "F.total") ?? -1) - (v(e, year, "F.total") ?? -1) : e.type === "societe" ? -1 : 1));
+  const fige = { stickyRowsCount: 3, stickyColumnsCount: 1 };
+  const moi = (e: Entite) => e.id === focus.id;
+  for (const y of [...ys].reverse()) {
+    add(`${tr.feuilles.ratios} ${y}`, [pad([title(`${tr.feuilles.ratios} ${y}`)], gens.length + 2), pad([sub(tr.absences)], gens.length + 2),
+      [head(t.indicator), ...gens.map((e) => head(e.nom, moi(e))), head(t.ref)],
+      ...b.indicateurs.map((i) => [{ ...base, value: label(i, locale) } as XCell, ...[...gens.map((e) => ({ x: valueOf(e, i.code, y), m: mention(motifAbsence(e, i.code, y), locale), moi: moi(e) })),
+        { x: aggregate(b, i, marketMembers(b), y).value, m: t.na, moi: false }].map((q) => ({ ...base, backgroundColor: c(q.moi ? p.brandSoft : p.surface), value: q.x ?? q.m, type: q.x === null ? String : Number, format: fmtX(fmtOfUnit(i.unite)), align: "right" }) as XCell)])], 52, 14, fige);
+  }
+  const postes = Object.keys(b.libelles).filter((k) => gens.some((e) => v(e, year, k) !== null));
+  for (const y of [...ys].reverse().slice(0, 2)) {
+    add(`${tr.feuilles.montants} ${y}`, [pad([title(`${tr.feuilles.montants} ${y}`)], gens.length + 1), pad([sub(tr.feuilles.montantsNote)], gens.length + 1),
+      [head(tr.feuilles.poste), ...gens.map((e) => head(e.nom, moi(e)))],
+      ...postes.map((k) => { const br = k.includes(".") && !k.startsWith("F.") && !k.startsWith("SOL") && !k.startsWith("EFF") ? k.split(".")[0]! : null; return [{ ...base, value: br && locale !== "en" && !nomPoste(b, k, locale).includes(branchName(b, br, locale)) ? `${nomPoste(b, k, locale)} — ${branchName(b, br, locale)}` : nomPoste(b, k, locale) } as XCell,
+        ...gens.map((e) => { const q = v(e, y, k); return { ...base, backgroundColor: c(moi(e) ? p.brandSoft : p.surface), value: q ?? "—", type: q === null ? String : Number, format: "#,##0", align: "right" } as XCell; })]; })], 52, 15, fige);
+  }
   // points d'attention
+  if (!tout) {
   const att = attentionPoints(b, focus, x.members, year);
   const attRows: XCell[][] = [[title(t.attention)], [sub(fill(t.attentionSub, { e: focus.nom, m: t.modes[x.mode] ?? x.mode, y: year }))]];
   for (const [lab, list] of [[t.strengths, att.forces], [t.watch, att.vigilances]] as const) {
@@ -480,6 +574,7 @@ export async function buildBenchXlsx(x: ExportInput): Promise<Blob> {
     attRows.push([null]);
   }
   add(t.sheets[13]!, attRows, 52, 14);
+  }
   // méthode et sources
   const docs = usedDocuments(b, [...consolidated(b, year, focus), focus], year);
   const link = (url: string): XCell => ({ value: `HYPERLINK("${url.replace(/"/g, "%22")}","${url.replace(/"/g, "'")}")`, type: "Formula", textColor: c(p.brand), backgroundColor: c(p.surface) });
@@ -491,7 +586,7 @@ export async function buildBenchXlsx(x: ExportInput): Promise<Blob> {
     [null], [head(t.documents)], [link(x.site)], ...docs.map((u) => [link(u)]),
   ], 120, 10);
   const blob = await writeXlsxFile(sheets as never, { fontFamily: rtl ? "Arial" : "Calibri", fontSize: 10 } as never).toBlob();
-  return conformXlsx(blob);
+  return conformXlsx(blob, true);
 }
 
 // ------------------------------------------------------------------------------------------------ PowerPoint
@@ -516,12 +611,13 @@ export function fit(ratio: number, box: { x: number; y: number; w: number; h: nu
   return { x: box.x + (box.w - w) / 2, y: box.y + (box.h - h) / 2, w, h };
 }
 
-export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }): Promise<Blob> {
+export async function buildBenchPptx(entree: ExportInput & { logoUrl: string | null }): Promise<Blob> {
+  const x = avecReference(entree);
   const { default: PptxGenJS } = await import("pptxgenjs");
   const { b, focus, year, locale, theme } = x;
   const t = T[locale];
   const p = palette(focus, theme);
-  const plan = buildPlan(b, focus, year, x.mode, x.peerOf, locale);
+  const plan = buildPlan(b, focus, year, x.mode, x.peerOf, locale), rap = rapportDe(x), tr = getRapportDict(locale), tout = focus.id === TOUTES;
   const rtl = locale === "ar";
   const font = rtl ? "Arial" : "Calibri";
   const base = { fontFace: font, lang: rtl ? "ar-TN" : locale === "en" ? "en-GB" : "fr-FR", rtlMode: rtl, align: rtl ? "right" : "left" } as const;
@@ -578,7 +674,7 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
           const h = tb.focusCol !== undefined ? (r.ratio ? heat(colVals, i, r.sens, p) : null) : (r.reference ? null : heat(colVals, body.indexOf(r), r.sens, p));
           const isFocus = r.focus || (tb.focusCol !== undefined && i === tb.focusCol);
           const f = r.cellFmt?.[i] ?? r.fmt;
-          return { text: iso(fmtCell(val, f, locale, wide ? 0 : f === "pct" ? 1 : undefined)),
+          return { text: val === null ? mention(r.motifs?.[i], locale) : iso(fmtCell(val, f, locale, wide ? 0 : f === "pct" ? 1 : undefined)),
             options: { ...cellOpt(h ?? (isFocus ? p.brandSoft : r.reference ? p.head : p.surface), h ? p.heatInk : r.reference ? p.headInk : p.ink, isFocus || !!r.reference), align: "right" } };
         })]);
     }
@@ -629,9 +725,10 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
   // 2. sommaire
   const toc = frame(t.summary, `${focus.nom} · ${year}`, t.srcEF);
   const parts: [string, string][] = [
+    [tr.rapport, [tr.c.essentiel, tout ? tr.c.marcheRatios : tr.c.diagnostic, tout ? tr.c.resultats : tr.c.enjeux, tout ? tr.c.fiches : tr.c.creuser].join(" · ")],
     [t.tech.replace(" — {b}", ""), [t.allBranches, ...["auto", "incendie", "sante"].map((c) => branchName(b, c, locale)), t.vie].join(" · ")],
     [t.ranking, t.rankingSub], [`${t.spBrut.replace(/ (?:par branche|by line of business)$/, "")}`, `${t.spBrut} · ${t.spNet}`], [t.plac, t.consolidated],
-    [t.renta, `ROE · ROR · ${t.is}`], [t.immo, `${t.sal} · ${t.cre}`], [t.attention, t.adv],
+    [t.renta, `ROE · ROR · ${t.is}`], [t.immo, `${t.sal} · ${t.cre}`], ...(tout ? [] : [[t.attention, t.adv] as [string, string]]),
   ];
   parts.forEach(([a, sub], i) => {
     const col = i % 2, row = Math.floor(i / 2);
@@ -642,6 +739,76 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
     toc.addText(sub, { ...base, x: x0 + 1.05, y: y0 + 0.55, w: 4.7, h: 0.5, fontSize: 10, color: p.ink2 });
   });
 
+  // rapport d'analyse : un chapitre, une ou plusieurs diapositives (textes, puis tableaux et graphiques)
+  const HORS = new Set(["position", "classements", "tableau", "lexique", "methode"]); // repris par les tableaux qui suivent
+  const srcA = `${t.srcEF} · ${t.srcFtusa}`;
+  type Texte = Exclude<Bloc, { g: "tableau" | "graphique" | "lien" }>;
+  type Visuel = Extract<Bloc, { g: "tableau" | "graphique" }>;
+  const poids = (z: Texte) => Math.ceil(z.x.length / 135) + (z.g === "h2" ? 0.9 : 0.35);
+  const riche = (xs: Texte[]) => xs.map((z) => ({ text: `${z.g === "puce" ? (z.ton === "bon" ? "▲ " : z.ton === "mauvais" ? "▼ " : "• ") : ""}${z.x}`, options: {
+    breakLine: true, bold: z.g === "h2", fontSize: z.g === "h2" ? 16 : z.g === "note" ? 11 : 14, color: z.g === "h2" ? p.brand : z.g === "note" ? p.ink2 : p.ink, paraSpaceAfter: 7, rtlMode: rtl, align: base.align,
+  } }));
+  const phrases = (titre: string, xs: Texte[]) => {
+    let lot: Texte[] = [], n0 = 0;
+    const pose = () => {
+      if (lot.length) frame(titre, `${focus.nom} · ${year}`, srcA).addText(riche(lot), { ...base, x: 0.55, y: 1.3, w: W - 1.1, h: 5.6, valign: "top", fit: "shrink" } as never);
+      lot = []; n0 = 0;
+    };
+    xs.forEach((z, k) => {
+      const suite = z.g === "h2" ? poids(z) + poids(xs[k + 1] ?? z) : poids(z); // un intertitre ne reste pas seul en bas
+      if (n0 + suite > 17) pose();
+      lot.push(z); n0 += poids(z);
+    });
+    pose();
+  };
+  const teintes = { ...TEINTES, fond: `#${p.surface}`, encre: `#${p.ink}`, encre2: `#${p.ink2}`, trait: `#${p.line}`, marque: `#${p.brand}`, bon: theme === "sombre" ? "#53c556" : TEINTES.bon, mauvais: theme === "sombre" ? "#eb6263" : TEINTES.mauvais };
+  /** Un tableau ou un graphique par diapositive ; un texte court passe au-dessus du premier. */
+  const visuel = async (titre: string, z: Visuel, intro: Texte[]) => {
+    const haut = intro.length ? 0.15 + intro.reduce((n, q) => n + poids(q), 0) * 0.3 : 0, y0 = 1.3 + haut;
+    const neuve = (sousTitre?: string) => frame(titre, sousTitre ? `${sousTitre} · ${focus.nom}` : `${focus.nom} · ${year}`, srcA);
+    const entete = (s: ReturnType<typeof neuve>) => { if (haut) s.addText(riche(intro), { ...base, x: 0.55, y: 1.25, w: W - 1.1, h: haut, valign: "top" } as never); };
+    if (z.g === "graphique") {
+      const png = await pngGraphique(svgGraphique(z.graph, z.titre, teintes, rtl));
+      if (!png) return;
+      const s = neuve(z.titre);
+      entete(s);
+      s.addImage({ data: png.data, altText: z.titre, ...fit(LARGEUR / hauteur(z.graph), { x: 0.55, y: y0, w: W - 1.1, h: 6.9 - y0 }) });
+      return;
+    }
+    const n1 = z.tete.length, wT = W - 1.1, plein = (6.75 - y0) / (z.lignes.length + 1);
+    const rang = z.texte ? Math.min(0.62, Math.max(0.5, plein)) : Math.min(0.34, Math.max(0.27, plein)); // resserré plutôt qu'une ligne seule à la suite
+    const w1 = z.texte ? (n1 === 2 ? 3 : 2.2) : n1 > 8 ? 2.6 : 3.4, lg = z.texte && n1 === 3 ? [2.2, 1.6, wT - 3.8] : [w1, ...Array.from({ length: n1 - 1 }, () => (wT - w1) / (n1 - 1))];
+    for (let d = 0, page = 0; d < z.lignes.length; page++) {
+      const y = page ? 1.3 : y0, par = Math.max(3, Math.floor((6.75 - y) / rang + 0.01) - 1), s = neuve(z.titre);
+      if (!page) entete(s);
+      s.addTable([z.tete.map((h, k) => ({ text: h, options: { ...cellOpt(p.head, p.headInk, true), align: k ? "center" : base.align } })),
+        ...z.lignes.slice(d, d + par).map((l) => l.c.map((q, k) => {
+          const f = l.tons?.[k] === "bon" ? p.good : l.tons?.[k] === "mauvais" ? p.bad : null;
+          return { text: q, options: { ...cellOpt(f ?? (l.fort ? p.brandSoft : p.surface), f ? p.heatInk : p.ink, !!l.fort || (!!z.texte && !k)), align: k && !z.texte ? "right" : base.align } };
+        }))] as never, { ...base, x: 0.55, y, w: wT, colW: lg, fontSize: z.texte ? 11 : n1 > 8 ? 9 : 11, rowH: rang - 0.02, margin: 0.04, border: { type: "solid", pt: 0.5, color: p.line }, autoPage: false });
+      d += par;
+    }
+  };
+  const chap: { titre: string; id: string; blocs: Bloc[] }[] = [];
+  for (const z of rap.blocs) { if (z.g === "h1") chap.push({ titre: z.x, id: z.id ?? "", blocs: [] }); else chap.at(-1)?.blocs.push(z); }
+  for (const q of chap.filter((z) => !HORS.has(z.id))) {
+    // parties séparées par les intertitres : celles qui n'ont que du texte se suivent sur la même diapositive
+    const parties: { textes: Texte[]; visuels: Visuel[] }[] = [{ textes: [], visuels: [] }];
+    for (const z of q.blocs) {
+      if (z.g === "h2") parties.push({ textes: [z], visuels: [] });
+      else if (z.g === "tableau" || z.g === "graphique") parties.at(-1)!.visuels.push(z);
+      else if (z.g !== "lien") parties.at(-1)!.textes.push(z);
+    }
+    let attente: Texte[] = [];
+    for (const { textes, visuels } of parties) {
+      const court = visuels.length > 0 && textes.reduce((n, z) => n + poids(z), 0) <= 6.5;
+      if (!court) attente.push(...textes);
+      if (visuels.length) { phrases(q.titre, attente); attente = []; }
+      for (const [k, z] of visuels.entries()) await visuel(q.titre, z, court && !k ? textes : []);
+    }
+    phrases(q.titre, attente);
+  }
+
   // 3-19 : tableaux au plan du fichier de référence
   for (const tb of plan.tables) {
     const src = tb.id === "ranking" ? t.srcFtusa : tb.id.startsWith("tech-") ? t.srcEF : tb.id === "sal" ? `${t.srcCga} · ${t.srcEF}` : `${t.srcEF} · ${t.srcFtusa}`;
@@ -649,6 +816,11 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
     if (tb.na) {
       s.addShape("roundRect", { x: 2, y: 2.6, w: W - 4, h: 1.6, fill: { color: p.surface }, line: { color: p.line }, rectRadius: 0.12 });
       s.addText(tb.note ?? t.na, { ...base, x: 2.3, y: 2.7, w: W - 4.6, h: 1.4, fontSize: 16, color: p.ink2, align: "center", valign: "middle" });
+      continue;
+    }
+    if (tout) { // aucune compagnie mise en avant : le tableau prend toute la largeur
+      addTable(s, tb, { x: 0.4, y: 1.3, w: W - 0.8, h: tb.note ? 5.1 : 5.65 });
+      if (tb.note) s.addText(tb.note, { ...base, x: 0.55, y: 6.55, w: W - 1.1, h: 0.4, fontSize: 9, color: p.ink2 });
       continue;
     }
     const narrow = tb.head.length <= 10 && !tb.id.startsWith("tech-") && tb.id !== "ranking";
@@ -661,7 +833,8 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
     }
   }
 
-  // 20. points d'attention (générés automatiquement)
+  // points d'attention (générés automatiquement)
+  if (!tout) {
   const att = attentionPoints(b, focus, x.members, year, 5);
   const sa = frame(t.attention, fill(t.attentionSub, { e: focus.nom, m: t.modes[x.mode] ?? x.mode, y: year }), `${t.srcEF} · ${t.srcFtusa}`);
   ([[t.strengths, att.forces, theme === "sombre" ? "53C556" : "0AAC23"], [t.watch, att.vigilances, theme === "sombre" ? "EB6263" : "DC3C3D"]] as const).forEach(([lab, list, col], k) => {
@@ -681,6 +854,8 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
     });
   });
 
+  }
+
   // méthode et sources (remplace la dernière diapositive du fichier de référence)
   const sm = frame(t.method, undefined, `${t.srcEF} · ${t.srcFtusa}`);
   sm.addText([...t.methodItems, ...solvency(b, locale)].map((m) => ({ text: m, options: { bullet: true, breakLine: true } })),
@@ -690,7 +865,9 @@ export async function buildBenchPptx(x: ExportInput & { logoUrl: string | null }
   sm.addText(docs.map((u) => ({ text: u.replace(/^https:\/\/(www\.)?/, ""), options: { hyperlink: { url: u }, color: p.brand, breakLine: true } })),
     { ...base, x: 0.55, y: 5.15, w: W - 1.1, h: 1.85, fontSize: 7, valign: "top", align: "left", fit: "shrink" } as never);
 
-  const blob = (await pptx.write({ outputType: "blob" })) as Blob;
-  return new Blob([blob], { type: MIME.pptx });
+  // pptxgenjs n'applique pas la compression à un Blob : on recompresse l'archive (environ 9 Mo → 1 Mo)
+  const { default: JSZip } = await import("jszip");
+  const zip = await JSZip.loadAsync((await pptx.write({ outputType: "arraybuffer" })) as ArrayBuffer);
+  return zip.generateAsync({ type: "blob", mimeType: MIME.pptx, compression: "DEFLATE" });
 }
 
