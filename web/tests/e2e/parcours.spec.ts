@@ -2741,6 +2741,12 @@ test("calendrier : échéances légales, délais par société, agenda, FR et AR
   await expect(page.getByTestId("cal-punct-trimestre").locator("tbody tr")).toHaveCount(7);
   await expect(page.getByTestId("cal-punct-annuel").locator("tbody tr", { hasText: "MAE" })).toContainText(/non disponible/i);
   await axe(page);
+  await page.goto("/fr/calendrier/?onglet=operations");
+  const op = page.getByTestId("operation").first();
+  await expect(op.getByTestId("operation-avance")).toHaveText(/^3 étapes faites sur 7$/);
+  await expect(op.locator("ol > li")).toHaveCount(7);
+  await expect(op.getByRole("link", { name: /CMF/ })).toHaveAttribute("href", /star_communique_de_presse_30\.12\.2026\.pdf$/);
+  await axe(page);
   const ics = await request.get("/agenda/echeances-fr.ics");
   expect((await ics.text()).match(/BEGIN:VEVENT/g)).toHaveLength(6);
   await page.goto("/ar/calendrier/");

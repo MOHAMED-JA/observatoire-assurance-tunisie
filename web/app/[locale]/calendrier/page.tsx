@@ -13,6 +13,8 @@ import { colon, fmtDate, fmtNumber, type Locale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 import { articleLabel, getCalendrierDict, periodLabel } from "@/lib/i18n-calendrier";
 import { fill } from "@/lib/i18n-plus";
+import { OperationsBoard } from "@/components/operations-board";
+import { OPERATIONS_TXT } from "@/lib/operations";
 import { annualTrend, filings, KINDS, LAW, LAW_URL, periodKey, punctuality, upcoming, type Kind } from "@/lib/publication-calendar";
 import { sectionMeta, SITE_URL } from "@/lib/seo";
 
@@ -46,7 +48,7 @@ export default async function CalendrierPage({ params }: { params: Promise<{ loc
     <div className="space-y-6" data-testid="calendrier-page">
       <PageTitle locale={locale} title={t.title} intro={t.intro} />
 
-      <PageTabs locale={locale} tabs={[{ id: "echeances", label: sp.echeances! }, ...KINDS.map((k) => ({ id: k, label: sp[k]! })), { id: "tendance", label: sp.tendance! }]}>
+      <PageTabs locale={locale} tabs={[{ id: "echeances", label: sp.echeances! }, { id: "operations", label: OPERATIONS_TXT[locale].tab }, ...KINDS.map((k) => ({ id: k, label: sp[k]! })), { id: "tendance", label: sp.tendance! }]}>
         <PageTab id="echeances" className="space-y-6">
           <Card data-testid="cal-next">
             <CardHeader>
@@ -85,6 +87,7 @@ export default async function CalendrierPage({ params }: { params: Promise<{ loc
             </div>
           </Card>
         </PageTab>
+        <PageTab id="operations"><OperationsBoard locale={locale} today={today} names={names} /></PageTab>
         {KINDS.map((kind) => {
           const p = punctuality(f, kind, today, kind === "annuel" ? all : listed);
           const first = p.periods[0]!, latest = p.periods.at(-1)!;
