@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Megaphone } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, BookOpen, ChartNoAxesColumn, Megaphone } from "lucide-react";
 import { Pager } from "./ui/pager";
 import { fmtDayLong, type SiteLocale } from "@/lib/format";
 import { getPressDict } from "@/lib/i18n-press";
+import { fill } from "@/lib/i18n-plus";
+import { localeHref, PATHS } from "@/lib/nav";
+import { CONTEXT_TXT, type PressContext } from "@/lib/press-context-txt";
 import { ORG_LOGOS } from "@/lib/news";
 import { PRESS_FILTERS, fillsFrame, filterPress, headline, isRecent, pressName, pressOrg, pressSite, pressTitle, type PressFilter, type PressItem } from "@/lib/press";
 import { cn } from "@/lib/utils";
@@ -43,7 +47,30 @@ function Meta({ item, locale, now }: { item: PressItem; locale: SiteLocale; now:
   );
 }
 
-function Article({ item, locale, now, lead }: { item: PressItem; locale: SiteLocale; now: Date | null; lead?: boolean }) {
+type Item = PressItem & { contexte?: PressContext };
+
+/** Sous la nouvelle : trois chiffres publiés de la compagnie et le chapitre du Grand Livre qui explique le sujet. */
+function Context({ c, locale }: { c: PressContext; locale: SiteLocale }) {
+  const t = CONTEXT_TXT[locale], lien = "relative z-10 inline-flex min-h-11 items-center gap-2 text-accent underline underline-offset-2 md:min-h-8";
+  return (
+    <div data-testid="press-context" className="col-span-full border-t border-line px-3.5 py-3 text-sm sm:px-4">
+      {c.societe && (
+        <>
+          <dl className="grid grid-cols-3 gap-x-3">
+            {c.societe.reperes.map((r) => <div key={r.label} className="flex flex-col justify-between"><dt className="text-xs text-ink-2">{r.label}</dt><dd className="tabular font-semibold">{r.nom}</dd></div>)}
+          </dl>
+          <Link href={`/${locale}/compagnies/${c.societe.id}/`} className={lien}><ChartNoAxesColumn size={15} aria-hidden className="shrink-0" />{fill(t.fiche, { s: c.societe.nom })}</Link>
+        </>
+      )}
+      {c.chapitre && (
+        <p><Link href={localeHref(locale, `${PATHS.learn}cours/${c.chapitre.id}/`)} hrefLang={locale === "en" ? "fr" : undefined} className={lien}><BookOpen size={15} aria-hidden className="shrink-0" />
+          <span>{fill(t.lire, { n: c.chapitre.n, t: "" })}<span lang="fr">{c.chapitre.titre}</span></span></Link></p>
+      )}
+    </div>
+  );
+}
+
+function Article({ item, locale, now, lead }: { item: Item; locale: SiteLocale; now: Date | null; lead?: boolean }) {
   const t = getPressDict(locale), title = pressTitle(item, locale), H = lead ? "h2" : "h3";
   return (
     <article data-testid={lead ? "press-lead" : "press-card"}
@@ -74,12 +101,13 @@ function Article({ item, locale, now, lead }: { item: PressItem; locale: SiteLoc
           {item.document ? t.readDoc.replace("{n}", String(item.pages)) : t.read.replace("{s}", pressSite(item))}<ArrowUpRight size={15} className="rtl:-scale-x-100" />
         </p>
       </div>
+      {item.contexte && (item.contexte.societe || item.contexte.chapitre) && <Context c={item.contexte} locale={locale} />}
     </article>
   );
 }
 
 /** Actualités de la FTUSA, du CGA et des compagnies : un article à la une, puis des cartes par pages de six. */
-export function PressWall({ locale, items }: { locale: SiteLocale; items: PressItem[] }) {
+export function PressWall({ locale, items }: { locale: SiteLocale; items: Item[] }) {
   const t = getPressDict(locale);
   const [f, setF] = useState<PressFilter>("tout");
   const [page, setPage] = useState(0);
@@ -93,7 +121,7 @@ export function PressWall({ locale, items }: { locale: SiteLocale; items: PressI
     setF(x); setPage(0);
     window.history.replaceState(null, "", `${window.location.pathname}${x === "tout" ? "" : `?source=${x}`}`);
   };
-  const shown = filterPress(items, f), lead = headline(shown), rest = shown.filter((n) => n !== lead);
+  const shown: Item[] = filterPress(items, f), lead: Item | undefined = headline(shown), rest = shown.filter((n) => n !== lead);
   return (
     <div>
       <div role="group" aria-label={t.filter} className="mb-4 flex flex-wrap gap-2 no-print">

@@ -134,6 +134,7 @@ Pages en français, arabe et anglais, sans nouvelle source ; textes dans `web/li
 - **Rubriques réunies** : le comparateur est un onglet du duel, le copilote est sur la page Assistant, le simulateur est un
   onglet des projections et « Mon tableau de bord » un onglet des tableaux de bord. Les anciennes adresses (`/comparateur/`,
   `/copilote/`, `/simulateur/`, `/mon-tableau/`) redirigent en gardant leurs paramètres (`components/moved.tsx`).
+- **La semaine en bref** (haut des Actualités, `lib/press-week.ts`) : publications des sept derniers jours et texte à copier pour LinkedIn ou WhatsApp ; sous chaque nouvelle, chiffres publiés de la compagnie et chapitre du Grand Livre (`lib/press-context.ts`). **Opérations en cours** (Calendrier, `lib/operations.ts`) : étapes datées d'une opération annoncée, chacune avec sa source.
 - **Actualités du secteur** (`/actualites/`, `components/press-wall.tsx`) : nouvelles de la FTUSA et du CGA, communiqués des assureurs publiés par le CMF, et distinctions et publications des compagnies, courtiers et cabinets (`data/reference/actualites_societes.json`), avec photo, extrait
   et lien vers l'article, relevées deux fois par jour (`oat actualites`) ; la dernière est rappelée sur l'accueil.
 - **Pages longues** : une partie affichée à la fois (`components/page-tabs.tsx`). Si les onglets

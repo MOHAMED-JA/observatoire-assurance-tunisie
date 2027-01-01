@@ -183,7 +183,8 @@ for (const u of EN_PAGES) {
       while (w.nextNode()) {
         const e = w.currentNode.parentElement!;
         const s = w.currentNode.textContent ?? "";
-        if (e.closest("script,style,svg") || e.closest("[lang]")?.getAttribute("lang") !== "en") continue;
+        // le texte à partager cite les titres des éditeurs dans leur langue
+        if (e.closest("script,style,svg,[data-testid=week-text]") || e.closest("[lang]")?.getAttribute("lang") !== "en") continue;
         if (/\b(le|les|des|une|avec|société|année|exercice|compagnie|voir|MDT)\b| :|\d,\d(?!\d)/i.test(s)) out.push(s);
       }
       return out;
@@ -3230,10 +3231,22 @@ test("actualités du secteur : article à la une, photos, filtres, lien vers l'�
   await expect(page.getByTestId("press-strip")).toContainText(une.titre);
   await page.getByTestId("press-strip").click();
   await expect(page).toHaveURL(/\/fr\/actualites\/$/);
-  await expect(page.getByTestId("press-lead").getByRole("link")).toHaveAttribute("href", une.url);
+  await expect(page.getByTestId("press-lead").getByRole("link").first()).toHaveAttribute("href", une.url);
   const img = page.getByTestId("press-lead").locator("img");
   await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(300);
   await expect(page.getByTestId("press-card")).toHaveCount(Math.min(6, items.length - 1));
+  // résumé de la semaine : texte prêt à coller ; sous une nouvelle, chiffres de la compagnie et chapitre
+  const week = page.getByTestId("press-week");
+  if (await week.locator("summary").count()) {
+    await week.locator("summary").click();
+    await expect(week.getByTestId("week-text").locator("pre")).toContainText("#Assurance");
+    await week.getByRole("button", { name: "WhatsApp", exact: true }).click();
+    await expect(week.getByTestId("week-text").locator("pre")).toContainText("*Assurance en Tunisie");
+  }
+  await page.getByTestId("press-societes").click();
+  const star = page.getByTestId("press-card").filter({ hasText: "Alyssa Vie" });
+  await expect(star.getByTestId("press-context")).toContainText(/Primes \d{4}/);
+  await expect(star.getByRole("link", { name: /Fusion, redressement/ })).toHaveAttribute("href", /cours\/fusion\/$/);
   // document publié avec autorisation : fichier complet, auteur, droits et lien vers l'original
   const doc = load<PressItem[]>("actualites.json").find((n) => n.document)!;
   await page.getByTestId("press-societes").click();
