@@ -203,6 +203,8 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Com
   résoudre** (`/apprendre/cours/parcours/`, `web/content/cours/parcours.ts` et `dossiers.ts`), calculs refaits par `web/tests/unit/cours-pratique.test.ts` ;
   **une affiche par chapitre** (`web/scripts/cours/affiches.tsx`, essentiel, formule, termes et QR code), mise en page par `construire.mjs --affiches`
   dans `public/documents/affiches-grand-livre.pdf`, puis découpée par `npm run build`.
+  **Une fiche de révision par chapitre** (`web/scripts/cours/fiches.tsx`) : une page A4 avec l'essentiel, toutes les formules, les pièges, un calcul et les mots ;
+  `construire.mjs --fiches` la met en page dans `public/documents/fiches-grand-livre.pdf`, puis `npm run build` la découpe.
   **Version pour les réseaux** (82 pages, un résumé par chapitre) : `node scripts/cours/linkedin.mjs <journal de construire.mjs> <fichier>`.
   Contenu : `web/content/cours/` ; calculs : `web/lib/cours/` ; affichage : `web/components/cours/`. Le cours est une
   **édition** : ses phrases commentent les chiffres figés de `content/cours/donnees.json` et ne suivent pas la collecte
@@ -215,6 +217,8 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Com
   les pages du PDF citées par la recherche (`web/content/cours/pages-pdf.json`).
   Suivi personnel (31/12/2026) : cartes de révision tirées des questions-réponses (une carte sue revient après 1, 3, 7, 16 puis
   35 jours), reprise de lecture et chapitres lus. Tout reste sur l'appareil (`web/lib/cours/memoire.ts`).
+  Question du jour (`web/content/cours/jour.ts`, `web/lib/cours/jour.ts`) : une par jour, la même pour tous, tirée de l'examen, des définitions et des
+  erreurs fréquentes du livre, avec l'explication, la section à relire et une série de jours ; plus de huit mois sans répétition.
   Passages surlignés et notes, à télécharger en Word (`web/lib/docx.ts`) ; attestation en PDF à partir de 35 bonnes réponses sur 50.
   Calcul de délais (`web/lib/delais.ts`, page « Code des assurances : l'essentiel ») : douze situations, la date limite, l'article et un fichier d'agenda.
   Prime de responsabilité civile (`web/lib/prime-rc.ts`, page Branche automobile) : les six usages de la circulaire n° 1/2017, bonus-malus, taxes et fonds.
@@ -227,6 +231,9 @@ Rubrique « Apprendre l'assurance » (FR/AR, menu « Rubriques », thème « Com
   donne sa formule, renvoie à la rubrique du site où il est utilisé et aux termes liés. Certains termes ont un
   **exemple réel** tiré des chiffres publiés (FTUSA, agrégat des états financiers), avec sa source ; un exemple dont
   la valeur manque n'est pas affiché.
+- **Étude guidée d'une compagnie** (onglet Exercices, `web/lib/etude.ts`) : les comptes publiés d'une compagnie avec la page de chaque montant, jusqu'à huit
+  ratios à calculer (formules du Benchmark), une correction pas à pas qui reconnaît l'erreur commise (primes émises au lieu d'acquises, moyenne oubliée…),
+  la médiane des compagnies et une lecture d'ensemble. Un ratio dont un montant n'est pas publié est laissé de côté. Étapes réussies gardées sur l'appareil.
 - **Exercices** : cinq calculs différents (S/P, ROE, croissance des primes, part de marché, première compagnie) tirés
   au hasard parmi les deux derniers exercices des états financiers et le dernier classement de la FTUSA. Une donnée
   n'est retenue que si chacun de ses postes a sa valeur et son document source, cité sous la question avec sa page.

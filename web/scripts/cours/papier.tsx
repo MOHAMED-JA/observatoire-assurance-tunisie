@@ -38,7 +38,9 @@ const Table = ({ ids }: { ids: string[] }) => (
 );
 
 import { Affiches } from "./affiches";
+import { AVEC_FICHE, Fiches } from "./fiches";
 export const affiches = () => renderToStaticMarkup(<Affiches />);
+export const fiches = () => ({ html: renderToStaticMarkup(<Fiches />), ids: AVEC_FICHE });
 export { SCENES } from "@/components/cours/scenes/scenes";
 
 /** Formules expliquées dans le texte ou dans un exemple, sans encadré à elles. */

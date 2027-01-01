@@ -1,0 +1,18 @@
+/* Fiche d'un chapitre : une page A4, peu d'encre, deux colonnes. --t : taille du texte, choisie page par page par construire.mjs. */
+@page { size: A4; margin: 0; }
+.c-fiche { width: 210mm; height: 297mm; padding: 11mm 13mm 8mm; overflow: hidden; break-after: page; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 5mm; font: 400 var(--t, 10pt)/1.4 var(--c-sans); }
+.c-fiche :is(h1, h2, h3, p, ul, dl, dd, table) { margin: 0; padding: 0; }
+.c-fiche header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8mm; padding-bottom: 3.5mm; border-bottom: 2pt solid var(--corail); } .c-fiche header p { order: 2; font: 600 11pt/1.2 var(--c-sans); color: var(--ink-2); white-space: nowrap; }
+.c-fiche h1 { font: 800 22pt/1.08 var(--c-titre); letter-spacing: -0.02em; text-wrap: balance; }
+.c-fiche-corps { min-height: 0; columns: 2; column-gap: 9mm; column-fill: auto; } .c-fiche-corps.c-equilibre { column-fill: balance; }
+.c-fiche-corps > section + section { margin-top: 1.5em; }
+.c-fiche h2 { font: 700 1.28em/1.2 var(--c-titre); margin-bottom: 0.45em; break-after: avoid; } .c-fiche h3 { font: 600 1em/1.35 var(--c-sans); }
+.c-fiche small { margin-inline-start: 0.5em; font: 500 0.78em/1 var(--c-sans); color: var(--ink-2); white-space: nowrap; }
+.c-fiche ul { list-style: none; } .c-fiche li { break-inside: avoid; padding: 0.36em 0 0.4em; border-top: 0.5pt solid #b9c9d3; } .c-fiche dfn { font-style: normal; font-weight: 600; }
+.c-f-formules > p { break-inside: avoid; padding: 0.55em 0.8em; background: #fdeab3; font-weight: 500; text-wrap: balance; } .c-f-formules > p + p { margin-top: 0.45em; } .c-fiche i { font-style: normal; color: var(--corail); font-weight: 700; }
+.c-f-pieges > div { break-inside: avoid; padding: 0.45em 0 0.55em; border-top: 0.5pt solid #b9c9d3; } .c-fiche :is(.c-f-faux, .c-f-juste) { margin-top: 0.25em; padding-inline-start: 2.9em; text-indent: -2.9em; } .c-fiche :is(.c-f-faux, .c-f-juste) > b { display: inline-block; width: 2.9em; margin-inline-end: -0.25em; text-indent: 0; font-weight: 700; } .c-f-faux > b { color: #a8321a; } .c-f-juste > b { color: #17694a; }
+.c-f-calcul, .c-f-exo { break-inside: avoid; } .c-fiche table { width: 100%; border-collapse: collapse; margin-top: 0.3em; } .c-fiche :is(th, td) { padding: 0.3em 0; border-top: 0.5pt solid #b9c9d3; vertical-align: top; text-align: start; font-weight: 400; } .c-fiche td { text-align: end; white-space: nowrap; padding-inline-start: 1em; font-variant-numeric: tabular-nums; } .c-fiche th span { display: block; color: var(--ink-2); font-size: 0.92em; } .c-fiche .c-fort :is(th, td) { font-weight: 700; } .c-fiche .c-fort th span { font-weight: 400; }
+.c-fiche dl > div { break-inside: avoid; padding: 0.36em 0 0.4em; border-top: 0.5pt solid #b9c9d3; } .c-fiche dt { font-weight: 600; } .c-fiche dt bdi { font-weight: 400; color: var(--ink-2); margin-inline-start: 0.5em; }
+.c-fiche:not(.c-plein) .c-f-exo { display: none; } .c-f-corrige { margin-top: 0.4em; color: var(--ink-2); } .c-f-corrige > b { color: var(--ink); font-weight: 600; }
+.c-serre0 .c-f-mots dl > div:nth-child(n + 6), .c-serre1 .c-f-suite, .c-serre2 .c-f-suite, .c-serre2 .c-f-mots, .c-serre3 :is(.c-f-suite, .c-f-mots, .c-f-calcul) { display: none; }
+.c-fiche footer { display: grid; grid-template-columns: 17mm 1fr auto; gap: 5mm; align-items: center; padding-top: 3mm; border-top: 0.5pt solid #b9c9d3; font-size: 8.4pt; line-height: 1.45; color: var(--ink-2); } .c-fiche footer svg { width: 17mm; height: 17mm; } .c-fiche footer b { display: block; color: var(--ink); } .c-f-nom { align-self: end; }

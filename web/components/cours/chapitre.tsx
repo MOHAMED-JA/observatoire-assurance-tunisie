@@ -67,7 +67,7 @@ export function ChapitreCours({ ch, papier = false }: { ch: Chapitre; papier?: b
           </section>
         ))}
       </div>
-      <section className="c-essentiel" id="essentiel"><h2>L’essentiel</h2><Liste xs={ch.essentiel} />{!papier && <p className="c-affiche-lien"><a href={`${BASE}/documents/affiches/${ch.id}.pdf`} download data-testid="affiche">{typo("Télécharger cette page en affiche (PDF, une page)")}</a></p>}</section>
+      <section className="c-essentiel" id="essentiel"><h2>L’essentiel</h2><Liste xs={ch.essentiel} />{!papier && ch.id !== "examen" && <p className="c-affiche-lien"><a href={`${BASE}/documents/fiches/${ch.id}.pdf`} download data-testid="fiche">{typo("Télécharger la fiche de révision (PDF, une page) : l'essentiel, les formules, les pièges")}</a></p>}{!papier && <p className="c-affiche-lien"><a href={`${BASE}/documents/affiches/${ch.id}.pdf`} download data-testid="affiche">{typo("Télécharger cette page en affiche (PDF, une page)")}</a></p>}</section>
       <EpisodeJasmin ch={ch} papier={papier} />
       <section className="c-exercices" id="exercices">
         <h2>Exercices</h2>

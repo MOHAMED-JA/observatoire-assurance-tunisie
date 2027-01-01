@@ -10,18 +10,20 @@ const tomes = JSON.parse(readFileSync(liste, "utf8")), fichier = (i) => join(dos
 const date = (f) => statSync(f, { throwIfNoEntry: false })?.mtimeMs ?? 0;
 const recent = Math.max(date(source), date(liste), date(import.meta.filename));
 
-// une affiche par fichier, dans l'ordre des chapitres
-const mur = join(racine, "public/documents/affiches-grand-livre.pdf"), dossierAffiches = join(racine, "public/documents/affiches");
-const ids = JSON.parse(readFileSync(join(racine, "content/cours/affiches.json"), "utf8")), affiche = (id) => join(dossierAffiches, `${id}.pdf`);
-if (!ids.every((id) => date(affiche(id)) > Math.max(date(mur), recent))) {
-  mkdirSync(dossierAffiches, { recursive: true });
+// une affiche et une fiche par fichier, dans l'ordre des chapitres
+const ordre = JSON.parse(readFileSync(join(racine, "content/cours/affiches.json"), "utf8"));
+for (const quoi of ["affiche", "fiche"]) {
+  const mur = join(racine, `public/documents/${quoi}s-grand-livre.pdf`), ou = join(racine, `public/documents/${quoi}s`);
+  const ids = JSON.parse(readFileSync(join(racine, `content/cours/${quoi}s.json`), "utf8")), chemin = (id) => join(ou, `${id}.pdf`);
+  if (ids.every((id) => date(chemin(id)) > Math.max(date(mur), recent))) continue;
+  mkdirSync(ou, { recursive: true });
   const livre = await PDFDocument.load(readFileSync(mur));
-  if (livre.getPageCount() !== ids.length) throw new Error(`${ids.length} chapitres, ${livre.getPageCount()} affiches : relancer construire.mjs`);
+  if (livre.getPageCount() !== ids.length) throw new Error(`${ids.length} chapitres, ${livre.getPageCount()} ${quoi}s : relancer construire.mjs`);
   for (const [i, id] of ids.entries()) {
     const une = await PDFDocument.create();
     une.addPage((await une.copyPages(livre, [i]))[0]);
-    une.setTitle(`Le Grand Livre de l’Assurance : affiche du chapitre ${i + 1}`); une.setLanguage("fr"); une.setProducer("Observatoire Assurance Tunisie");
-    writeFileSync(affiche(id), await une.save());
+    une.setTitle(`Le Grand Livre de l’Assurance : ${quoi} du chapitre ${ordre.indexOf(id) + 1}`); une.setLanguage("fr"); une.setProducer("Observatoire Assurance Tunisie");
+    writeFileSync(chemin(id), await une.save());
   }
 }
 if (!tomes.every((_, i) => date(fichier(i)) > recent)) {

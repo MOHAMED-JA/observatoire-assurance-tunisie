@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import affiches from "@/content/cours/affiches.json";
+import fiches from "@/content/cours/fiches.json";
 import { DOSSIERS, lieu } from "@/content/cours/dossiers";
 import { lireChapitre } from "@/content/cours/edition";
 import { EPISODES } from "@/content/cours/jasmin";
@@ -98,5 +99,9 @@ describe("parcours et affiches", () => {
     expect(affiches).toEqual([...IDS]);
     expect(existsSync("public/documents/affiches-grand-livre.pdf")).toBe(true);
     expect((readFileSync("public/documents/affiches-grand-livre.pdf", "latin1").match(/\/Type\s*\/Page\b/g) ?? []).length).toBe(IDS.length);
+  });
+  it("une fiche de révision par chapitre, sauf l'examen", () => {
+    expect(fiches).toEqual(IDS.filter((id) => id !== "examen"));
+    expect((readFileSync("public/documents/fiches-grand-livre.pdf", "latin1").match(/\/Type\s*\/Page\b/g) ?? []).length).toBe(fiches.length);
   });
 });

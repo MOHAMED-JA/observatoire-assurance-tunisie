@@ -16,3 +16,4 @@ video-out/
 public/videos/*.mp4
 .voix/
 /public/documents/affiches/
+/public/documents/fiches/

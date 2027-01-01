@@ -14,6 +14,7 @@ import { getDelaisDict } from "@/lib/i18n-delais";
 import { getPrimeRcDict } from "@/lib/i18n-prime-rc";
 import { getSuiviDict } from "@/lib/i18n-suivi";
 import { PATHS } from "@/lib/nav";
+import { QuestionDuJour } from "./jour";
 import { ReprendreLecture } from "./lecture";
 import { MesNotes } from "./notes";
 import { PlanCours } from "./plan";
@@ -61,6 +62,7 @@ function Tomes({ locale }: { locale: Locale }) {
           </li>
         ))}
       </ul>
+      <a href={`${BASE}/documents/fiches-grand-livre.pdf`} download data-testid="fiches-revision" className="mt-2 inline-flex min-h-11 items-center gap-3 text-base font-semibold hover:text-accent"><Download size={18} aria-hidden className="shrink-0 text-accent" />{t.revisions}</a>
       <a href={`${BASE}/documents/affiches-grand-livre.pdf`} download data-testid="affiches" className="mt-2 inline-flex min-h-11 items-center gap-3 text-base font-semibold hover:text-accent"><Download size={18} aria-hidden className="shrink-0 text-accent" />{t.affiches}</a>
     </details>
   );
@@ -74,6 +76,7 @@ export function OngletCours({ locale }: { locale: Locale }) {
       <h2 id="cours-titre" className="font-display text-xl font-semibold leading-snug tracking-tight">{t.titre}</h2>
       <p className="mt-2 max-w-[70ch] text-base leading-relaxed">{t.intro}{t.francais && <> <strong className="font-semibold">{t.francais}</strong></>}</p>
       <ReprendreLecture locale={locale} chapitres={chapitres} />
+      <QuestionDuJour locale={locale} />
       <MesNotes locale={locale} chapitres={chapitres} />
       <div className="mt-5 flex flex-wrap gap-3">
         <Link href={adresseChapitre(locale, IDS[0]!)} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4 py-2 text-[15px] font-semibold text-accent-ink">

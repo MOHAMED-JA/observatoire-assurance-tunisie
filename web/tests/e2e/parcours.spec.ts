@@ -3626,6 +3626,74 @@ test("cours : questions-réponses, une question entière donne sa réponse et m�
   expect(errors).toEqual([]);
 });
 
+test("cours : question du jour, explication, série et lendemain", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.clock.setFixedTime(new Date("2027-03-10T10:00:00Z"));
+  await page.goto("fr/apprendre/");
+  const q = page.getByTestId("question-jour");
+  await expect(q.getByTestId("jour-serie")).toContainText("Commencez votre série");
+  const enonce = await q.locator("p.text-lg").textContent();
+  await expect(q.getByTestId("jour-reponse")).toHaveCount(0);
+  await axe(page);
+  await q.getByTestId("jour-choix-0").click();
+  await expect(q.getByTestId("jour-reponse")).toBeVisible();
+  await expect(q.locator("[data-verdict=juste]")).toHaveCount(1);
+  await expect(q.getByTestId("jour-serie")).toContainText("1 jour");
+  await axe(page);
+  // la réponse reste après un rechargement ; le lendemain, autre question et série de deux jours
+  await page.reload();
+  await expect(q.getByTestId("jour-choix-0")).toBeDisabled();
+  await page.clock.setFixedTime(new Date("2027-03-11T10:00:00Z"));
+  await page.reload();
+  await expect(q.locator("p.text-lg")).not.toHaveText(enonce!);
+  await q.getByTestId("jour-choix-1").click();
+  await expect(q.getByTestId("jour-serie")).toContainText("2 jours de suite");
+  const lien = q.getByRole("link", { name: /Lire l'explication/ });
+  const cible = (await lien.getAttribute("href"))!.split("#")[1]!;
+  await lien.click();
+  await expect(page.locator(`[id="${cible}"]`)).toBeVisible();
+  // un jour manqué : la série repart
+  await page.clock.setFixedTime(new Date("2027-03-14T10:00:00Z"));
+  await page.goto("en/apprendre/");
+  await expect(q.getByTestId("jour-serie")).toContainText("best: 2");
+  expect(errors).toEqual([]);
+});
+
+for (const l of ["fr", "ar", "en"]) test(`apprendre : étude guidée d'une compagnie sur ses vrais comptes, ${l}`, async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${l}/apprendre/?onglet=exercices`);
+  const e = page.getByTestId("etude"), lire = (x: string | null) => Number(x!.replace(/[^\d.,−-]/g, "").replace("−", "-").replace(",", "."));
+  const d = load<{ entites: { id: string; annees: Record<string, { v: Record<string, string>; ratios: Record<string, string> }> }[] }>("benchmark.json").entites.find((x) => x.id === "c5")!.annees["2025"]!;
+  await e.getByTestId("etude-compagnie").selectOption("c5");
+  await e.getByTestId("etude-annee").selectOption("2025");
+  await expect(e.getByTestId("etude-source").first()).toHaveAttribute("href", /^https:\/\/.+\.pdf/);
+  const saisir = async (x: string) => { await e.getByTestId("etude-saisie").fill(x); await e.getByTestId("etude-verifier").click(); };
+  // S/P : avec les primes émises, l'erreur est reconnue ; puis la bonne réponse ouvre la correction
+  await e.getByTestId("etude-etape-2").click();
+  await expect(e.getByTestId("etude-question")).toHaveAttribute("data-code", "sp_brut.nv");
+  await saisir("abc");
+  await expect(e.getByTestId("etude-verdict")).toContainText("72");
+  await saisir(((Number(d.v["nv.charges"]) / Number(d.v["nv.pe"])) * 100).toFixed(1).replace(".", ","));
+  await expect(e.getByTestId("etude-verdict")).toContainText({ fr: "primes émises", ar: "الأقساط المصدرة", en: "written premiums" }[l]!);
+  await expect(e.getByTestId("etude-correction")).toBeHidden();
+  const juste = Number(d.ratios["sp_brut.nv"]) * 100;
+  await saisir(juste.toFixed(1));
+  await expect(e.getByTestId("etude-correction")).toBeVisible();
+  expect(Math.abs(lire(await e.getByTestId("etude-resultat").textContent()) - juste)).toBeLessThan(0.06);
+  await expect(e.getByTestId("etude-score")).toContainText("1");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  await axe(page);
+  await page.reload();
+  await e.getByTestId("etude-compagnie").selectOption("c5");
+  await expect(e.getByTestId("etude-etape-2")).toHaveAttribute("data-ok", "true");
+  // toutes les corrections ouvertes : la lecture d'ensemble paraît
+  for (let i = 1; i <= 8; i++) { await e.getByTestId(`etude-etape-${i}`).click(); await e.getByTestId("etude-voir").click(); }
+  await expect(e.getByTestId("etude-bilan").locator("tbody tr")).toHaveCount(8);
+  await axe(page);
+  expect(errors).toEqual([]);
+});
+
 test("cours : cartes de révision, reprise de lecture et chapitres lus", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("fr/apprendre/");
@@ -3961,9 +4029,11 @@ test("cours : un an chez Jasmin, affiche, parcours par métier et dossiers à r�
   await episode.getByText("Voir ce que Jasmin a fait").click();
   await expect(episode.getByText("142,40")).toBeVisible();
   await expect(episode.getByRole("link", { name: /^section 5\./ })).toHaveAttribute("href", "#ttc");
-  const affiche = await request.get((await page.getByTestId("affiche").getAttribute("href"))!);
-  expect(affiche.ok()).toBe(true);
-  expect((await affiche.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  for (const quoi of ["affiche", "fiche"]) {
+    const pdf = await request.get((await page.getByTestId(quoi).getAttribute("href"))!);
+    expect(pdf.ok()).toBe(true);
+    expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  }
   await page.goto("fr/apprendre/");
   await page.getByTestId("cours-parcours-lien").click();
   await expect(page).toHaveURL(/\/cours\/parcours\/$/);

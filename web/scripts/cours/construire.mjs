@@ -1,6 +1,7 @@
 // Cours en PDF : rendu React → HTML autonome (styles et polices compris) → Chromium.
 // Usage : node scripts/cours/construire.mjs <dossier de sortie> [chapitres…]
-// PDF, affiches (public/documents) et dessins du site (public/cours) : node scripts/cours/construire.mjs <dossier temporaire>, puis copier seulement cours-assurance-tunisie.pdf dans public/documents
+// Seulement les affiches ou les fiches d'une page : --affiches, --fiches
+// PDF, affiches et fiches (public/documents) et dessins du site (public/cours) : node scripts/cours/construire.mjs <dossier temporaire>, puis copier seulement cours-assurance-tunisie.pdf dans public/documents
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -31,7 +32,7 @@ const b = await rolldown({
 });
 const module = join(racine, "node_modules/.cours/papier.mjs");
 await b.write({ file: module, format: "esm" });
-const { affiches, pages, SCENES } = await import(`${pathToFileURL(module).href}?${Date.now()}`);
+const { affiches, fiches, pages, SCENES } = await import(`${pathToFileURL(module).href}?${Date.now()}`);
 const seuls = process.argv.slice(3).filter((a) => !a.startsWith("--"));
 const { html: corps, css: courants, chapitres, parties } = pages(seuls.length ? seuls : undefined);
 const nom = seuls.length ? seuls.join("-") : "cours-assurance-tunisie";
@@ -40,25 +41,31 @@ writeFileSync(join(sortie, `${nom}.html`), `<!DOCTYPE html><html lang="fr"><head
 if (process.argv.includes("--html")) process.exit(0);
 
 const nav = await chromium.launch();
-// une affiche par chapitre, toutes dans un fichier ; tomes.mjs en fait un fichier par chapitre
-if (!seuls.length) {
-  const mur = await nav.newPage(), style = readFileSync(join(racine, "components/cours/affiche.css"), "utf8"), jetons = css.match(/:root \{[^}]+\}/)[0];
-  await mur.setContent(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Le Grand Livre de l’Assurance : une affiche par chapitre</title><style>${polices}\n${readFileSync(join(racine, "components/cours/cours.css"), "utf8")}\n${jetons}\n*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0}\n${style}</style></head><body>${affiches()}</body></html>`);
+/** Une page A4 par chapitre, toutes dans un fichier (tomes.mjs en fait un fichier par chapitre), avec le texte le plus grand qui tient.
+ *  `corps` : bloc qui ne doit pas déborder ; `essais` : pour chaque réglage, du plus complet au plus court, la classe et les tailles permises. */
+const planche = async ({ quoi, html, feuille, corps, essais, pdf, ids }) => {
+  const mur = await nav.newPage(), style = readFileSync(join(racine, "components/cours", feuille), "utf8"), jetons = css.match(/:root \{[^}]+\}/)[0];
+  await mur.setContent(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Le Grand Livre de l’Assurance : une ${quoi} par chapitre</title><style>${polices}\n${readFileSync(join(racine, "components/cours/cours.css"), "utf8")}\n${jetons}\n*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0}\n${style}</style></head><body>${html}</body></html>`);
   await mur.evaluate(() => document.fonts.ready);
-  // le texte le plus grand qui tient dans la page
-  const tailles = await mur.evaluate(() => [...document.querySelectorAll(".c-affiche")].map((e) => {
-    const corps = e.querySelector(".c-affiche-corps");
-    // trop de texte : la formule et deux termes laissent leur place
-    for (const serre of [false, true]) { e.classList.toggle("c-serre", serre); for (let t = 16; t >= (serre ? 10 : 11.5); t -= 0.25) { e.style.setProperty("--t", `${t}pt`); if (corps.scrollHeight <= corps.clientHeight && e.scrollWidth <= e.clientWidth) return [e.id, t]; } }
-    throw new Error(`Affiche trop pleine : ${e.id}`);
-  }));
-  const petites = tailles.filter(([, t]) => t < 11.5);
-  console.log(`${tailles.length} affiches, texte de ${Math.min(...tailles.map((x) => x[1]))} à ${Math.max(...tailles.map((x) => x[1]))} pt${petites.length ? ` ; petites : ${petites.map(([id, t]) => `${id} ${t}`).join(", ")}` : ""}`);
-  await mur.pdf({ path: join(racine, "public/documents/affiches-grand-livre.pdf"), printBackground: true, preferCSSPageSize: true, tagged: true, timeout: 0 });
+  const tailles = await mur.evaluate(({ corps, essais }) => [...document.querySelectorAll("body > section")].map((e) => {
+    const bloc = e.querySelector(corps), classes = essais.map((x) => x.classe).filter(Boolean);
+    for (const { classe, max, min } of essais) {
+      e.classList.remove(...classes); if (classe) e.classList.add(classe);
+      for (let t = max; t >= min; t -= 0.25) { e.style.setProperty("--t", `${t}pt`); if (bloc.scrollHeight <= bloc.clientHeight && bloc.scrollWidth <= bloc.clientWidth && e.scrollWidth <= e.clientWidth) return [e.id, t, classe]; }
+    }
+    throw new Error(`Page trop pleine : ${e.id}`);
+  }), { corps, essais });
+  const courtes = tailles.filter((x) => x[2]?.startsWith("c-serre"));
+  console.log(`${tailles.length} pages (${quoi}), texte de ${Math.min(...tailles.map((x) => x[1]))} à ${Math.max(...tailles.map((x) => x[1]))} pt${courtes.length ? ` ; abrégées : ${courtes.map((x) => x.join(" ")).join(", ")}` : ""}`);
+  await mur.pdf({ path: join(racine, `public/documents/${pdf}.pdf`), printBackground: true, preferCSSPageSize: true, tagged: true, timeout: 0 });
   await mur.close();
-  writeFileSync(join(racine, "content/cours/affiches.json"), `${JSON.stringify(chapitres.map((c) => c.id))}\n`);
-}
-if (process.argv.includes("--affiches")) { await nav.close(); process.exit(0); }
+  writeFileSync(join(racine, `content/cours/${quoi}s.json`), `${JSON.stringify(ids)}\n`);
+};
+const seulement = ["--affiches", "--fiches"].filter((a) => process.argv.includes(a)), faire = (a) => !seuls.length && (!seulement.length || seulement.includes(a));
+// affiche trop pleine : la formule et deux termes laissent leur place
+if (faire("--affiches")) await planche({ quoi: "affiche", html: affiches(), feuille: "affiche.css", corps: ".c-affiche-corps", essais: [{ max: 16, min: 11.5 }, { classe: "c-serre", max: 16, min: 10 }], pdf: "affiches-grand-livre", ids: chapitres.map((c) => c.id) });
+if (faire("--fiches")) { const f = fiches(); await planche({ quoi: "fiche", html: f.html, feuille: "fiche.css", corps: ".c-fiche-corps", essais: [{ classe: "c-plein", max: 12, min: 10.25 }, { max: 12, min: 9 }, { classe: "c-serre0", max: 10.5, min: 9 }, { classe: "c-serre1", max: 9.5, min: 9 }, { classe: "c-serre2", max: 9.5, min: 9 }, { classe: "c-serre3", max: 9.5, min: 8 }], pdf: "fiches-grand-livre", ids: f.ids }); }
+if (seulement.length) { await nav.close(); process.exit(0); }
 const page = await nav.newPage();
 await page.goto(pathToFileURL(join(sortie, `${nom}.html`)).href);
 await page.evaluate(() => document.fonts.ready);
