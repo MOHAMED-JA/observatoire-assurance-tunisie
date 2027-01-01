@@ -1,0 +1,21 @@
+# Zitouna Takaful, états financiers au 31/12/2022, annexe 15 (takaful général), page 33 ; « Divers » réunit maladie de groupe et risques divers : non repris
+# commissions des réassureurs : ligne imprimée à zéro alors que le solde de réassurance les comprend ; non reprise
+sha256 0d0ee56e41dfe68d652b20d6bd21f47568a674e2208540adf8ce2febf97a28dc
+page 33
+takaful
+colonnes | Auto | Transport | Incendie | Divers et groupe (non réparti) | Total
+pa | 44518070 | 2366663 | 2878452 | 13851796 | 63614981
+pe | 46426926 | 2638008 | 3066840 | 14529807 | 66661581
+charges | -29381426 | -172322 | -194959 | -4544879 | -34293587
+ppay | -19719788 | -25623 | -345624 | -4643598 | -24734633
+cprov | -9661638 | -146700 | 150665 | 98719 | -9558954
+ss | 15136644 | 2194341 | 2683492 | 9306917 | 29321395
+facq | -10072444 | -746618 | -1266760 | -3757100 | -15842922
+fadm | -6864130 | -301988 | -158366 | -2154019 | -9478503
+cag | -16936575 | -1048606 | -1425126 | -5911118 | -25321425
+sf | 2494132 | 65095 | 156798 | 430927 | 3146952
+sr | -300363 | -1051024 | -1412054 | -3072323 | -5835763
+ced | -533532 | -1672963 | -2139168 | -3713107 | -8058771
+rpay | 79385 | 326932 | 330925 | 85064 | 822305
+rprov | 153784 | 65694 | -244811 | 72329 | 46996
+rt | 393839 | 159807 | 3111 | 754403 | 1311159

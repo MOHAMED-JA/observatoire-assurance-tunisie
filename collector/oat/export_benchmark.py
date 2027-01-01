@@ -54,6 +54,8 @@ FTUSA_TOTAL = "total_directes"
 # postes des états financiers exercés seulement en vie (nuls pour une société non-vie) ou en non-vie
 _POSTES_VIE = {"PAV", "CAV", "CSV", "PM", "PMC", "RTV", "PAVN", "CSVN", "PBV", "PBVN"}
 _POSTES_NON_VIE = {"PANN", "CSNN"}
+# postes repris de l'exercice précédent (évolutions, encours moyens)
+_PRECEDENTS = ("CA", "CP", "RN", "PLAC", "PLACB", "EFF", *(f"F.{b}" for b, *_ in BRANCHES), "F.vie", "F.total")
 
 
 def _q(v: Decimal, places: str = "0.0001") -> str:
@@ -100,6 +102,20 @@ def _indicateurs() -> list[Indicateur]:
             Indicateur(f"cession.{b}", f"Taux de cession — {fr}", f"نسبة الإسناد — {ar}", "cession",
                        (f"{b}.ced",), (f"{b}.pa",),
                        note="Primes cédées / primes acquises, avant réassurance (annexe 13)."),
+            Indicateur(f"solde_reass.{b}", f"Solde de réassurance / primes acquises — {fr}",
+                       f"رصيد إعادة التأمين / الأقساط المكتسبة — {ar}", "cession", (f"{b}.sr",), (f"{b}.pa",),
+                       note="Négatif : la réassurance a coûté plus qu'elle n'a rendu dans l'exercice ; positif : les "
+                       "réassureurs ont payé plus qu'ils n'ont reçu."),
+            Indicateur(f"sp_reass.{b}", f"S/P des réassureurs (sinistres cédés / primes cédées) — {fr}",
+                       f"نسبة الحوادث لدى معيدي التأمين — {ar}", "cession", (f"{b}.chc",), (f"{b}.ced",)),
+            Indicateur(f"com_reass.{b}", f"Commissions reçues / primes cédées — {fr}",
+                       f"العمولات المقبوضة / الأقساط المسندة — {ar}", "cession", (f"{b}.com",), (f"{b}.ced",),
+                       sens="up"),
+            Indicateur(f"poids.{b}", f"Poids dans le portefeuille — {fr}", f"الوزن في المحفظة — {ar}", "parts",
+                       (f"F.{b}",), ("F.total",), note="Primes de la société au rapport annuel de la FTUSA."),
+            Indicateur(f"croissance.{b}", f"Croissance des primes — {fr}", f"نمو الأقساط — {ar}", "rentabilite",
+                       (f"F.{b}",), (f"F.{b}_1",), moins=(f"F.{b}_1",), sens="up",
+                       note="Primes de la société au rapport annuel de la FTUSA."),
             Indicateur(f"part.{b}", f"Part de marché — {fr}", f"الحصة السوقية — {ar}", "parts",
                        (f"F.{b}",), (f"M.F.{b}",), sens="up",
                        note=NOTE_RDS if b == "rds" else "Primes du rapport annuel de la FTUSA."),
@@ -173,6 +189,54 @@ def _indicateurs() -> list[Indicateur]:
                    "نسبة تغطية هامش الملاءة (تقدير)", "solvabilite", ("SOL.C",), ("SOL.E",), sens="up",
                    estimation=True, unite="%",
                    note="Estimation à partir des seuls comptes publiés : voir la méthode."),
+        Indicateur("poids.vie", "Poids dans le portefeuille — Vie", "الوزن في المحفظة — الحياة", "parts", ("F.vie",),
+                   ("F.total",), note="Primes de la société au rapport annuel de la FTUSA."),
+        Indicateur("croissance.vie", "Croissance des primes — Vie", "نمو الأقساط — الحياة", "rentabilite",
+                   ("F.vie",), ("F.vie_1",), moins=("F.vie_1",), sens="up",
+                   note="Primes de la société au rapport annuel de la FTUSA."),
+        Indicateur("combine.global", "Ratio combiné brut — Global", "النسبة المجمعة الخام — الإجمالي", "combine",
+                   ("CS", "FG"), ("PA",), note="En assurance vie, la charge comprend la hausse des provisions des "
+                   "assurés : ce ratio se lit surtout pour une société non-vie."),
+        Indicateur("frais.global", "Taux de frais — Global", "نسبة المصاريف — الإجمالي", "combine", ("FG",), ("PA",),
+                   sens="down", note="Frais d'exploitation et autres charges techniques, nets des autres produits "
+                   "techniques, avant réassurance."),
+        Indicateur("acquisition", "Frais d'acquisition / primes acquises", "مصاريف الاقتناء / الأقساط المكتسبة",
+                   "combine", ("ACQ",), ("PA",), sens="down", note="CHNV41 + CHNV42 + CHV41 + CHV42, brut."),
+        Indicateur("administration", "Frais d'administration / primes acquises", "مصاريف الإدارة / الأقساط المكتسبة",
+                   "combine", ("ADM",), ("PA",), sens="down", note="CHNV43 + CHV43, brut."),
+        Indicateur("solde_reass.global", "Solde de réassurance / primes acquises — Global",
+                   "رصيد إعادة التأمين / الأقساط المكتسبة — الإجمالي", "cession", ("SREA",), ("PA",),
+                   note="Non-vie et vie : résultat technique net moins résultat technique brut. Négatif : la "
+                   "réassurance a coûté plus qu'elle n'a rendu dans l'exercice."),
+        Indicateur("psap_pa", "Provisions pour sinistres à payer / primes acquises",
+                   "مدخرات الحوادث تحت التسوية / الأقساط المكتسبة", "sp_brut", ("PSAP",), ("PA",),
+                   note="Poste PA33 du passif, brut de réassurance. Plus il est élevé, plus les sinistres se règlent "
+                   "longtemps après la prime (ou plus les provisions sont prudentes)."),
+        Indicateur("creances_assures", "Créances d'assurance directe / primes émises",
+                   "مستحقات التأمين المباشر / الأقساط المصدرة", "creances", ("CDI",), ("CA",), sens="down",
+                   note="Poste AC61, net de provisions : primes à recouvrer auprès des assurés et des intermédiaires."),
+        Indicateur("creances_reass", "Créances sur les réassureurs / fonds propres",
+                   "المستحقات على معيدي التأمين / الأموال الذاتية", "creances", ("CRR",), ("CP", "RN"),
+                   note="Poste AC62, net de provisions ; fonds propres avant affectation."),
+        *(Indicateur(f"plac.{c}", f"Structure des placements — {fr}", f"هيكلة التوظيفات — {ar}", "placements", (k,),
+                     ("PLAC",), note=f"Poste {ac} de l'actif / placements nets (AC3).")
+          for c, k, ac, fr, ar in (
+              ("immobilier", "PIMM", "AC31", "Immobilier", "العقارات"),
+              ("participations", "PLIE", "AC32", "Entreprises liées et participations", "المؤسسات المرتبطة والمساهمات"),
+              ("actions", "PACT", "AC331", "Actions et parts d'OPCVM", "الأسهم وحصص مؤسسات التوظيف الجماعي"),
+              ("obligations", "POBL", "AC332", "Obligations et titres à revenu fixe",
+               "الرقاع والأوراق ذات الدخل القار"),
+              ("autres", "PAUT", "AC33 (reste) et AC34", "Autres placements (prêts, dépôts, créances)",
+               "توظيفات أخرى"))),
+        Indicateur("fp_bilan", "Fonds propres / total du bilan", "الأموال الذاتية / مجموع الموازنة", "solvabilite",
+                   ("CP", "RN"), ("TA",), sens="up", note="Fonds propres avant affectation."),
+        Indicateur("fp_capital", "Fonds propres / capital social", "الأموال الذاتية / رأس المال", "solvabilite",
+                   ("CP", "RN"), ("CAP",), sens="up", unite="x",
+                   note="Plus de 1 : la société a accumulé des réserves au-delà de son capital ; moins de 1 : des "
+                   "pertes l'ont entamé."),
+        Indicateur("pt_fp", "Provisions techniques / fonds propres", "المدخرات الفنية / الأموال الذاتية",
+                   "solvabilite", ("PT",), ("CP", "RN"), unite="x",
+                   note="Engagements envers les assurés portés par un dinar de fonds propres."),
     ]
     return out
 
@@ -189,6 +253,50 @@ def evaluer(ind: Indicateur, v: dict[str, Decimal]) -> Decimal | None:
         return num
     den = (sum((v[k] for k in ind.den), Decimal(0)) - sum((v[k] for k in ind.den_moins), Decimal(0))) * ind.coef
     return num / den if den > 0 else None
+
+
+TAKAFUL = frozenset({"c22", "c23", "c24"})  # Zitouna, Al Baraka, At-Takafulia (plan comptable NCT 43)
+_NOTES = frozenset({"PERS", "CPN", "EFF", "EFF_1"})
+_HORS_PLAN_TAKAFUL = frozenset({"RT", "ACQ", "ADM", "COMR", "SREA", "AIB", "ACEB"})
+
+
+def sans_objet(ind: Indicateur, kind: str, v: dict[str, Decimal], takaful: bool = False,
+               premier: bool = False) -> str | None:
+    """Pourquoi un indicateur est sans valeur, quand la raison est connue. None : donnée non disponible.
+    « activite » : la société n'exerce pas l'activité ; « calcul » : dénominateur nul ou négatif ; « regroupe » :
+    branche réunie avec une autre dans l'annexe de la société ; « plan » : poste absent du plan comptable takaful ;
+    « note » : poste que la société n'imprime pas dans ses notes ; « comptes » : états financiers non publiés."""
+    cles = [k for k in (*ind.num, *ind.den, *ind.moins, *ind.den_moins) if not k.startswith("M.")]
+    absents = {k for k in cles if k not in v}
+    if absents and not any(k in v for k in ("TA", "PT", "PA", "CA")):
+        return "comptes"
+    for k in cles:
+        nu = k.removeprefix("F.").removesuffix("_1").split(".")[0]
+        if k in _POSTES_VIE or k.removesuffix("_1") == "F.vie":
+            if kind in ("non_vie", "reassurance"):
+                return "activite"
+        elif nu in {b for b, *_ in BRANCHES}:
+            if kind == "vie":
+                return "activite"
+            # le total FTUSA est publié sans cette branche : rien n'y est souscrit (COTUNACE : crédit seulement)
+            if nu != "nv" and k.startswith("F.") and "F.total" in v and not v.get(f"F.{nu}"):
+                return "activite"
+            if nu != "nv" and f"{nu}.pa" not in v and "F.total" in v:
+                # branche absente (ou nulle) des primes publiées par la FTUSA et du tableau par branche
+                if not v.get(f"F.{nu}"):
+                    return "activite"
+                if "nv.pa" in v and not k.startswith("F."):
+                    return "regroupe"
+    # primes nulles : activité pas encore commencée, ou branche où la société n'a rien souscrit
+    if ind.den and all(v.get(k) == 0 for k in ind.den):
+        return "activite"
+    if not absents:
+        return "calcul"
+    if premier and all(k.endswith("_1") for k in absents):
+        return "calcul"  # premier exercice de la société : aucun exercice précédent à comparer
+    if takaful and absents <= _HORS_PLAN_TAKAFUL:
+        return "plan"
+    return "note" if absents <= _NOTES else None
 
 
 # --------------------------------------------------------------------------- solvabilité (estimation)
@@ -224,8 +332,9 @@ SOLVABILITE_METHODE = {
 
 
 def _solvabilite(kind: str, cur: dict[str, Decimal], series: dict[int, dict[str, Decimal]], year: int,
-                 credit: bool) -> tuple[dict[str, Decimal], dict[str, Any]] | None:
-    """Marge constituée et exigence minimale estimées d'une société, ou None si un élément manque."""
+                 credit: bool, sans_pm: bool = False) -> tuple[dict[str, Decimal], dict[str, Any]] | None:
+    """Marge constituée et exigence minimale estimées d'une société, ou None si un élément manque.
+    `sans_pm` : le bilan imprime « zéro » en provisions d'assurance vie (GAT, Lloyd) : aucune exigence vie."""
     if "CP" not in cur or "AI" not in cur:
         return None
     info: dict[str, Any] = {}
@@ -248,7 +357,7 @@ def _solvabilite(kind: str, cur: dict[str, Decimal], series: dict[int, dict[str,
         info["nv_sinistres"] = _q(b, "1") if b is not None else None
     exig_v = Decimal(0)
     if kind != "non_vie" and kind != "reassurance":
-        pm = cur.get("PM")
+        pm = cur.get("PM", Decimal(0) if sans_pm else None)
         if pm is None:
             return None
         if pm > 0:
@@ -448,11 +557,14 @@ def build_benchmark(store: Store) -> dict[str, Any]:
 
     # exercices précédents (comparaisons à N-1, moyennes) et estimation de solvabilité
     solva_info: dict[tuple[str, int], dict[str, Any]] = {}
+    # provisions d'assurance vie imprimées à zéro au bilan de l'exercice, ou dans la colonne N-1 du bilan suivant
+    zero_pm = {(r[0], r[1]) for r in store.conn.execute(
+        "SELECT company_id, annee FROM ef_documents WHERE message LIKE '%(PA32) lu à 0%' AND company_id IS NOT NULL")}
 
     def complete(eid: str, kind: str, s: dict[int, dict[str, Decimal]], credit: bool) -> None:
         for y, v in s.items():
             prev = s.get(y - 1, {})
-            for k in ("CA", "CP", "RN", "PLAC", "PLACB", "EFF"):
+            for k in _PRECEDENTS:
                 if k in prev:
                     v[f"{k}_1"] = prev[k]
             _cp_avant_affectation(v)
@@ -464,7 +576,7 @@ def build_benchmark(store: Store) -> dict[str, Any]:
                 v.update(ft_tot[y])
             if eff_tot.get(y):
                 v.update(eff_tot[y])
-            sol = _solvabilite(kind, v, s, y, credit)
+            sol = _solvabilite(kind, v, s, y, credit, not {(cid, y), (cid, y + 1)}.isdisjoint(zero_pm))
             if sol is not None:
                 v.update(sol[0])
                 solva_info[(eid, y)] = sol[1]
@@ -514,7 +626,7 @@ def build_benchmark(store: Store) -> dict[str, Any]:
                 solva_info[(gid, y)] = {"societes": [f"c{m}" for m in members]}
         for y, v in gs.items():
             prev = gs.get(y - 1, {})
-            for k in ("CA", "CP", "RN", "PLAC", "PLACB", "EFF"):
+            for k in _PRECEDENTS:
                 if k in prev:
                     v[f"{k}_1"] = prev[k]
             _cp_avant_affectation(v)
@@ -523,17 +635,21 @@ def build_benchmark(store: Store) -> dict[str, Any]:
             if eff_tot.get(y):
                 v.update(eff_tot[y])
 
-    def export_series(eid: str, s: dict[int, dict[str, Decimal]], src: dict[int, dict[str, list[Any]]]) \
-            -> dict[str, Any]:
+    def export_series(eid: str, kind: str, s: dict[int, dict[str, Decimal]],
+                      src: dict[int, dict[str, list[Any]]]) -> dict[str, Any]:
         out: dict[str, Any] = {}
         for y in sorted(s):
             if y < DEPUIS:
                 continue
             v = s[y]
             ratios = {ind.code: _q(r) for ind in INDICATEURS if (r := evaluer(ind, v)) is not None}
+            premier = y > DEPUIS and y - 1 not in s
+            so = {ind.code: pourquoi for ind in INDICATEURS
+                  if ind.code not in ratios and (pourquoi := sans_objet(ind, kind, v, eid in TAKAFUL, premier))}
             out[str(y)] = {
                 "v": {k: str(x) for k, x in sorted(v.items()) if not k.startswith("M.")},
                 "ratios": ratios,
+                "sans_objet": so,
                 "src": src.get(y, {}),
                 **({"solvabilite": solva_info[(eid, y)]} if (eid, y) in solva_info else {}),
             }
@@ -543,13 +659,13 @@ def build_benchmark(store: Store) -> dict[str, Any]:
     for cid, c in sorted(companies.items()):
         entites.append({"id": f"c{cid}", "type": "societe", "company_id": cid, "categorie": c["type"],
                         "nom": c["nom"], "cle": c["cle"], "membres": [cid], "couleur": palette.get(str(cid)),
-                        "annees": export_series(f"c{cid}", series[cid], sources[cid])})
+                        "annees": export_series(f"c{cid}", c["type"], series[cid], sources[cid])})
     for gid, fr, ar, members in GROUPES:
         # couleur du groupe : celle de la société mère (premier membre)
         entites.append({"id": gid, "type": "groupe", "categorie": "groupe", "nom": fr, "nom_ar": ar,
                         "membres": [m for m in members if m in companies],
                         "couleur": palette.get(str(members[0])),
-                        "annees": export_series(gid, group_series[gid], group_sources[gid])})
+                        "annees": export_series(gid, "groupe", group_series[gid], group_sources[gid])})
 
     annees = sorted({int(y) for e in entites for y in e["annees"]})
     marche = {str(y): {k: str(x) for k, x in {**ft_tot.get(y, {}), **eff_tot.get(y, {})}.items()}

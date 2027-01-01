@@ -1,0 +1,59 @@
+# UIB Assurances, états financiers au 31/12/2023, pages 2 à 5 (première année d'activité ; capital non appelé présenté en déduction du capital)
+sha256 eb9378ce167e3f5f2217bf9242b7bf057a8d845e4cfde92521c45fc067be3539
+== 2 | BILAN ARRETE AU 31/12/2023 ACTIF
+AC1 Actifs incorporels | 5231169 | 120451 | 5110718 | 4569765
+AC2 Actifs corporels d'exploitation | 1517585 | 446202 | 1071383 | 1266015
+AC21 Installations techniques et machines | 1517585 | 446202 | 1071383 | 1266015
+AC3 Placements | 0 | 0 | 0 | 67912
+AC5 Part des réassureurs dans les provisions techniques | 1206 | 0 | 1206 | 0
+AC520 Provision d'assurance vie | 1206 | 0 | 1206 | 0
+AC6 Créances | 166093 | 0 | 166093 | 112818
+AC61 Créances nées d'opérations d'assurance directe | 75 | 0 | 75 | 0
+AC62 Créances nées d'opérations de réassurance | 2838 | 0 | 2838 | 0
+AC63 Autres créances | 163180 | 0 | 163180 | 112818
+AC7 Autres éléments d'actif | 12836145 | 0 | 12836145 | 10079739
+AC71 Avoirs en banque, CCP, chèques et caisse | 6726596 | 0 | 6726596 | 3583937
+AC72 Charges reportées | 6036410 | 0 | 6036410 | 6419261
+AC73 Comptes de régularisation Actif | 73139 | 0 | 73139 | 76541
+Total de l'actif | 19752199 | 566653 | 19185545 | 16096249
+== 3 | CAPITAUX PROPRES ET PASSIFS au 31/12/2023
+CP1 Capital souscrit, net du capital non appelé | 22500000 | 15000000
+CP5 Résultat reporté | -135761 | -7373
+Total capitaux propres avant résultat de l'exercice | 22364239 | 14992627
+CP6 Résultat de l'exercice | -4216033 | -128388
+Total capitaux propres avant affectation | 18148206 | 14864239
+PA3 Provisions techniques brutes | 3136 | 0
+PA320 Provisions assurances vie | 3136 | 0
+PA5 Dettes pour dépôts en espèces reçus des réassureurs | 1206 | 0
+PA6 Autres dettes | 1032997 | 1232010
+PA61 Dettes nées d'opérations d'assurance directe | 216 | 0
+PA63 Autres dettes | 1032782 | 1232010
+Total du passif | 1037340 | 1232010
+TOTAL DES CAPITAUX PROPRES ET DU PASSIF | 19185545 | 16096249
+== 4 | ETAT DE RESULTAT TECHNIQUE VIE AU 31/12/2023
+PRV1 Primes | 526 | -161 | 365 | 0
+PRV11 Primes émises et acceptées | 526 | -161 | 365 | 0
+CHV1 Charges de sinistres | -79643 | 0 | -79643 | 0
+CHV11 Montants payés | -79643 | 0 | -79643 | 0
+CHV12 Variation de la provision pour sinistres | 0 | 0 | 0 | 0
+CHV2 Variation des autres provisions techniques | -3136 | 1206 | -1929 | 0
+CHV21 Provisions d'assurance vie | -3136 | 1206 | -1929 | 0
+CHV4 Frais d'exploitation | -423535 | 1793 | -421743 | 0
+CHV41 Frais d'acquisition | -224901 | 0 | -224901 | 0
+CHV43 Frais d'administration | -198634 | 0 | -198634 | 0
+CHV44 Commissions reçues des réassureurs | 0 | 1793 | 1793 | 0
+CHV5 Autres charges techniques | -3089242 | 0 | -3089242 | 0
+CHV9 Charges de placement | -34834 | 0 | -34834 | 0
+RTV Résultat technique de l'assurance et/ou de la réassurance vie | -3629865 | 2838 | -3627027 | 0
+== 5 | ETAT DE RESULTAT AU 31/12/2023
+RTV Résultat technique de l'assurance et/ou de la réassurance vie | -3627027 | 0
+PRNT1 Produits des placements | 232460 | 459640
+PRNT11 Revenus des placements | 232460 | 459640
+CHNT1 Charges des placements | -1282 | 0
+CHNT13 Pertes provenant de la réalisation des placements | -1282 | 0
+CHNT3 Autres charges non techniques | -809184 | -588028
+Résultat provenant des activités ordinaires | -4205033 | -128388
+CHNT4 Impôts sur le résultat | -500 | 0
+Résultat provenant des activités ordinaires après impôts | -4205533 | -128388
+CHNT5 Pertes extraordinaires | -10500 | 0
+Résultat net de l'exercice | -4216033 | -128388

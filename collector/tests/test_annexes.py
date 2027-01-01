@@ -1,7 +1,7 @@
 """Lecteur de l'annexe 13 (résultat technique non-vie par catégorie) — tableaux DEMO-TEST fabriqués ici."""
 from decimal import Decimal
 
-from oat import annexes
+from oat import annexes, annexes_relevees
 
 # DEMO-TEST : comptes fictifs, cohérents (ss = pa - charges ; rt = ss - cag + sf + sr)
 DEMO = {
@@ -368,3 +368,21 @@ def test_annexes_relevees_raccordees_par_branche() -> None:
             assert abs(v["ss"] - v["cag"] + v["sf"] + v["sr"] - v["rt"]) <= 20, (sha[:8], b)
         if r.lignes["cag"][0] == -13952197:
             assert lu[1]["transport"]["cag"] == 2117326 - 256128
+
+
+def test_fichiers_d_annexes_relevees() -> None:
+    # chaque annexe relevée depuis une image respecte toutes ses égalités et porte l'empreinte de son document
+    relevees = annexes_relevees.fichiers()
+    assert len(relevees) >= 18
+    for sha, r in relevees.items():
+        assert len(sha) == 64 and not annexes_relevees.ecarts(r), sha[:8]
+        assert len(r.branches) == len(r.colonnes)
+
+
+def test_annexe_takaful_controlee_par_les_primes_du_fonds() -> None:
+    sha, r = next((s, x) for s, x in annexes_relevees.fichiers().items() if x.takaful)
+    pa = Decimal(r.poste("pa")[-1])
+    lu = annexes_relevees.lire(sha, None, pa)
+    assert lu is not None and lu[1]
+    assert annexes_relevees.lire(sha, None, pa + 1000) is None        # primes différentes : relevé refusé
+    assert annexes_relevees.lire(sha, pa, None) is None

@@ -28,7 +28,8 @@ from decimal import Decimal
 # Préfixes de codes NCT 26 ; l'ordre compte (PRNV avant PRV, etc.). Takaful (NCT 43) : PRG/CHG/RTG
 # (fonds des adhérents, takaful général) et PRF/CHF/RTF (takaful familial).
 # Le code peut être imprimé avec des espaces (« AC 1 », « PRV 2 1 ») : on les retire.
-_CODE = re.compile(r"^\s{0,24}(AC|CP|PA|PRNV|CHNV|RTNV|PRNT|CHNT|RTNT|PRV|CHV|RTV|PRG|CHG|RTG|PRF|CHF|RTF)"
+_CODE = re.compile(r"^(?:\s{0,24}|\s{25,40}(?=(?:AC|PA)\d{3}\s))"       # sous-postes très décalés (CARTE Vie 2025)
+                   r"(AC|CP|PA|AN|PRNV|CHNV|RTNV|PRNT|CHNT|RTNT|PRV|CHV|RTV|PRG|CHG|RTG|PRF|CHF|RTF|PR|CH)"
                    r"((?: ?\d){0,4})(?=[\s\-–.:]|$)")
 # lecture souple : code collé à son libellé (« AC2Actifs corporels », « PA32Provisions »)
 _CODE_COLLE = re.compile(_CODE.pattern.replace("|$)", "|$|(?<=\\d)[A-Za-z][a-z])"))
@@ -130,6 +131,9 @@ def split_lines(text: str, souple: bool = False) -> list[Line]:
         for raw in _montants_au_dessus(page.splitlines()) if souple else page.splitlines():
             # signe moins typographique (trait d'union conditionnel U+00AD ou U+2010, tirets, moins U+2212)
             raw = re.sub(r"[\u00ad\u2010\u2011\u2012\u2013\u2212](?=\d)", "-", raw)
+            # deux rubriques collées, la seconde réimprimée plus bas avec ses montants (At-Takafulia, AC33 et AC34)
+            if (d := re.match(r"^(\s*AC33\b\D+?)\s+AC34\s\D*$", raw)) and len(re.findall(r"\bAC34\b", page)) > 1:
+                raw = d.group(1)
             # négatif entre chevrons « <164 990 319> » (ASTREE, UIB, GAT Vie) : lu comme « (164 990 319) »
             raw = re.sub(r"<\s?(\d[\d .\u00a0\u202f]*(?:,\d+)?)\s?>", lambda m: f"({m.group(1).strip()})", raw)
             if re.fullmatch(r"\s*[.]?[+/][-+/. ]*", raw):
@@ -173,6 +177,8 @@ _INTITULES: dict[str, list[tuple[str, str]]] = {
         (r"charges? de sinistres?", "CHV1"), (r"montants payes", "CHV11"),
         (r"variation des autres provisions techniques", "CHV2"),
         (r"participations? aux benefices et ristournes", "CHV3"), (r"frais d.?exploitation", "CHV4"),
+        (r"frais d.?acquisition", "CHV41"), (r"variation du montant des frais d.?acquisition reportes", "CHV42"),
+        (r"frais d.?administration", "CHV43"), (r"commissions recues des reassureurs", "CHV44"),
         (r"autres charges techniques", "CHV5"), (r"charges? des? placements?", "CHV9"),
         (r"moins values non realisees sur placements?", "CHV10"),
         (r"produits de placements? alloues, transferes a l.?etat de resultat", "CHNT2"),
@@ -184,6 +190,8 @@ _INTITULES: dict[str, list[tuple[str, str]]] = {
         (r"autres produits techniques", "PRNV2"), (r"charges? de sinistres?", "CHNV1"),
         (r"montants payes", "CHNV11"), (r"variation des autres provisions techniques", "CHNV2"),
         (r"participations? aux benefices et ristournes", "CHNV3"), (r"frais d.?exploitation", "CHNV4"),
+        (r"frais d.?acquisition", "CHNV41"), (r"variation du montant des frais d.?acquisition reportes", "CHNV42"),
+        (r"frais d.?administration", "CHNV43"), (r"commissions recues des reassureurs", "CHNV44"),
         (r"autres charges techniques", "CHNV5"),
         (r"variation de la provision pour egalisation( (et|&) equilibrage)?", "CHNV6"),
         (r"resultat technique( de l.?assurance)? non.?vie", "RTNV"),
@@ -273,7 +281,7 @@ def respaced(text: str) -> str:
 def _family(code: str) -> str:
     if code.startswith("AC"):
         return "actif"
-    if code.startswith(("CP", "PA")):
+    if code.startswith(("CP", "PA", "AN")):
         return "passif"
     if code.startswith(("PRNV", "CHNV", "RTNV")):
         return "non_vie"
@@ -283,6 +291,8 @@ def _family(code: str) -> str:
         return "takaful_general"
     if code.startswith(("PRF", "CHF", "RTF")):
         return "takaful_familial"
+    if re.match(r"(PR|CH)\d", code):
+        return "operateur"            # état de résultat de l'opérateur takaful
     return "resultat"
 
 
@@ -493,18 +503,21 @@ class Block:
             return False
         ln = self.lines[j]
         txt = ln.text.strip()
-        return not ln.code and not ln.tokens and bool(re.fullmatch(r"[a-zà-ÿ'’ ]{3,}", txt)) and "total" not in txt
+        suite = re.fullmatch(r"[a-zà-ÿ'’ ]{3,}|dans des FCP islamiques", txt)
+        return not ln.code and not ln.tokens and bool(suite) and "total" not in txt
 
     def labelled(self, pattern: str, col: int) -> Decimal | None:
         """Montant d'une ligne de total sans code (« Total de l'actif »…), lu sur la ligne ou ses voisines
         sans libellé (pdftotext décale parfois les montants d'un libellé sur deux lignes)."""
         rx = re.compile(pattern)
+        # certaines polices espacent les lettres (« ré sultat prove nant de s activité s », CARTE 2022)
+        colle = re.compile(pattern.replace(" ", ""))
         for i, ln in enumerate(self.lines):
             label = _plain(re.split(r"\s\(?-?\d", ln.text, maxsplit=1)[0]).strip(" :")
             # renvoi à une note entre le libellé et les montants (« Note 26 », « III.3.5 »), tiret d'une case
             if self.souple:
                 label = re.sub(r"[\s:]+(notes?|[ivx]+(\.\d+)+|-)$", "", label.rstrip(" -"))
-            if ln.code or not rx.search(label):
+            if ln.code or not (rx.search(label) or (self.souple and colle.search(label.replace(" ", "")))):
                 continue
             for j in (i, i - 1, i + 1):
                 if not 0 <= j < len(self.lines):
@@ -675,7 +688,7 @@ def _col_first(b: Block) -> int | None:
 def _net(b: Block, code: str) -> Decimal | None:
     """Montant net de réassurance d'un poste d'un état technique (colonnes brut, cessions, net) : retenu seulement
     si brut ± cessions = net (signe des cessions imprimé selon la société)."""
-    if len(b.columns) < 4 or not b.has(code):
+    if _cols_technique(b)[1] is None or not b.has(code):
         return None
     brut, ces, net = b.value(code, 0), b.value(code, 1), b.value(code, 2)
     if brut is None or net is None:
@@ -688,7 +701,20 @@ def _net(b: Block, code: str) -> Decimal | None:
 
 
 def _cols_technique(b: Block) -> tuple[int | None, int | None]:
+    if len(b.columns) == 3 and _trois_colonnes(b):
+        return 0, 2
     return (0, 2) if len(b.columns) >= 4 else (None, None)
+
+
+def _trois_colonnes(b: Block) -> bool:
+    """Brut, cessions et net seulement (première année d'activité, colonne N-1 vide) : chaque ligne chiffrée doit
+    redonner brut ± cessions = net."""
+    codes = [ln.code for ln in b.lines if ln.code and len(ln.tokens) >= 3]
+    for code in codes:
+        x, y, z = (b.value(code, c) for c in range(3))
+        if x is None or y is None or z is None or not (_ok(x + y, z) or _ok(x - y, z)):
+            return False
+    return len(codes) >= 4
 
 
 def detect_unit(text: str) -> int | None:
@@ -794,6 +820,36 @@ POSTES: dict[str, tuple[str, str, str]] = {
              "CHNV1 + CHNV2, état technique non vie, colonne « opérations nettes »."),
     "RAI": ("Résultat des activités ordinaires avant impôt", "نتيجة الأنشطة العادية قبل الضريبة",
             "Sous-total imprimé de l'état de résultat avant le poste CHNT4 ; retenu avec l'impôt sur le résultat."),
+    "CAP": ("Capital social", "رأس المال الاجتماعي", "Poste CP1, net du capital souscrit non appelé."),
+    "ACQ": ("Frais d'acquisition", "مصاريف الاقتناء",
+            "CHNV41 + CHNV42 + CHV41 + CHV42, brut (frais d'acquisition et variation des frais reportés). Retenu si "
+            "les rubriques des frais d'exploitation redonnent le total imprimé."),
+    "ADM": ("Frais d'administration", "مصاريف الإدارة",
+            "CHNV43 + CHV43, brut. Retenu si les rubriques des frais d'exploitation redonnent le total imprimé."),
+    "COMR": ("Commissions reçues des réassureurs", "العمولات المقبوضة من معيدي التأمين",
+             "CHNV4 + CHV4, colonne des cessions (CHNV44 et CHV44)."),
+    "SREA": ("Solde de réassurance", "رصيد إعادة التأمين",
+             "Résultat technique net − résultat technique brut (RTNV et RTV) : négatif quand la réassurance coûte à la "
+             "société. Retenu si brut + cessions = net."),
+    "CDI": ("Créances nées d'opérations d'assurance directe", "مستحقات عمليات التأمين المباشر",
+            "Poste AC61, valeur nette. Retenu s'il est cohérent avec le poste AC6."),
+    "CRR": ("Créances sur les réassureurs", "مستحقات على معيدي التأمين",
+            "Poste AC62, valeur nette. Retenu s'il est cohérent avec le poste AC6."),
+    "DRR": ("Dettes envers les réassureurs", "ديون تجاه معيدي التأمين",
+            "Poste PA62. Retenu s'il est cohérent avec le poste PA6."),
+    "PSAP": ("Provisions pour sinistres à payer", "مدخرات التعويضات تحت التسوية",
+             "Poste PA33 (vie et non-vie), brut ; PA33 + PA34 pour une société takaful. Retenu s'il est cohérent "
+             "avec le poste PA3."),
+    "PIMM": ("Placements immobiliers", "التوظيفات العقارية",
+             "Poste AC31, valeur nette. Retenu si les rubriques des placements redonnent le poste AC3."),
+    "PLIE": ("Placements dans les entreprises liées", "التوظيفات في المؤسسات المرتبطة",
+             "Poste AC32, valeur nette. Retenu si les rubriques des placements redonnent le poste AC3."),
+    "PACT": ("Actions et autres titres à revenu variable", "الأسهم وسندات أخرى ذات مداخيل متغيرة",
+             "Poste AC331, valeur nette. Retenu si les rubriques des placements redonnent le poste AC3."),
+    "POBL": ("Obligations et autres titres à revenu fixe", "الرقاع وسندات أخرى ذات مداخيل قارة",
+             "Poste AC332, valeur nette. Retenu si les rubriques des placements redonnent le poste AC3."),
+    "PAUT": ("Autres placements (prêts, dépôts, créances sur cédantes)", "توظيفات أخرى (قروض، ودائع)",
+             "Poste AC3 moins AC31, AC32, AC331 et AC332, valeur nette."),
     "TREV": ("Total des revenus", "مجموع الإيرادات",
              "Primes acquises, produits des placements (PRNT1, PRV2, PRV3) et autres produits "
              "(PRNV2, PRV4, PRNT2, PRNT4)."),
@@ -814,7 +870,8 @@ class Extraction:
 # RTNV ou RTV manque si la catégorie (non-vie ou vie) n'est pas exercée
 POSTES_COMPLEMENTAIRES = frozenset({"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "AIB", "ACEB", "IS", "RAI", "PM",
                                     "PMC", "PAV", "CAV", "CSV", "PAVN", "CSVN", "PANN", "CSNN", "PLACB", "PPLAC",
-                                    "CPLAC", "PBV", "PBVN"})
+                                    "CPLAC", "PBV", "PBVN", "CAP", "ACQ", "ADM", "COMR", "SREA", "CDI", "CRR", "DRR",
+                                    "PSAP", "PIMM", "PLIE", "PACT", "POBL", "PAUT"})
 POSTES_BASE = frozenset(POSTES) - POSTES_COMPLEMENTAIRES
 
 
@@ -832,13 +889,24 @@ def _header(b: Block, code: str, col: int) -> Decimal | None:
     return hit[0] if len(hit) == 1 else None
 
 
-def _checked_item(b: Block, code: str, parent: str | None, col: int, notes: list[str], label: str) -> Decimal | None:
-    """Poste complémentaire (AC71, PA6) : retenu seulement s'il est positif et cohérent avec son groupe. Un écart
-    l'écarte (avec une note) sans mettre le document en quarantaine : les postes de base restent publiés."""
+def _imprime(b: Block, code: str, col: int) -> Decimal | None:
+    """Montant imprimé sur la ligne même du code (un « 0 » imprimé n'est pas une case vide)."""
+    return next((t.value for ln in b.lines if ln.code == code for t in ln.tokens if t.col == col), None)
+
+
+def _checked_item(b: Block, code: str, parent: str | None, col: int, notes: list[str], label: str,
+                  zero: bool = False) -> Decimal | None:
+    """Poste complémentaire (AC71, PA6) : retenu seulement s'il est positif (ou nul imprimé, avec `zero`) et
+    cohérent avec son groupe. Avec `zero`, une rubrique absente d'un groupe complet vaut zéro. Un écart l'écarte
+    (avec une note) sans mettre le document en quarantaine : les postes de base restent publiés."""
     if not b.has(code):
-        return None
+        kids = b._children(parent) if zero and parent else []
+        tete = _header(b, parent, col) if kids and parent else None
+        somme = _total([b.value(k, col) for k in kids]) if kids else None
+        return Decimal(0) if tete and somme is not None and _exact(somme, tete) else None
     v = b.value(code, col)
-    if v is None or v <= 0:
+    imprime = _imprime(b, code, col) if zero else None
+    if v is None or v < 0 or (v == 0 and imprime != 0):
         notes.append(f"{label} lu{'' if v is None else f' à {v}'} : non retenu")
         return None
     group = parent or code
@@ -849,7 +917,9 @@ def _checked_item(b: Block, code: str, parent: str | None, col: int, notes: list
         if total is None:
             notes.append(f"{label} : rubriques de {group} illisibles, non retenu")
             return None
-        if not _ok(total, head):
+        # bilan combiné takaful : adhérents + opérateur = combiné, trois montants imprimés sur la ligne du poste
+        a, o = (_header(b, group, 0), _header(b, group, 1)) if len(b.columns) == 6 and col == 2 else (None, None)
+        if not _ok(total, head) and not (a is not None and o is not None and a and o and _exact(a + o, head)):
             notes.append(f"{label} : rubriques de {group} ({total}) ≠ total imprimé ({head}), non retenu")
             return None
     if parent and head is not None and v > head * Decimal("1.01"):
@@ -882,11 +952,11 @@ MAX_PLAUSIBLE = Decimal(100_000_000_000)
 
 
 def _takaful(tg: Block | None, tf: Block | None, put: Callable[[str, Decimal | None, int | None], None],
-             notes: list[str]) -> None:
+             notes: list[str], op: Block | None = None) -> None:
     """États de surplus ou déficit des fonds des adhérents (takaful général PRG/CHG, familial PRF/CHF) :
     contributions et sinistres, bruts et nets. Chaque poste n'est retenu que si brut ± cessions = net ; le
     surplus ou déficit du fonds n'est pas un résultat technique d'assureur classique et n'est pas repris."""
-    got: dict[str, tuple[Decimal, Decimal | None, Decimal, Decimal, Decimal, int]] = {}
+    got: dict[str, tuple[Decimal, Decimal | None, Decimal, Decimal | None, Decimal | None, int]] = {}
     for blk, k in ((tg, "G"), (tf, "F")):
         if blk is None:
             continue
@@ -897,18 +967,24 @@ def _takaful(tg: Block | None, tf: Block | None, put: Callable[[str, Decimal | N
         flip = blk.charges_negatives
         p1, p11 = blk.value(f"PR{k}1", brut), (blk.value(f"PR{k}11", brut) if blk.has(f"PR{k}11") else None)
         pn = _net(blk, f"PR{k}1")
-        cs, csn = Decimal(0), Decimal(0)
+        cs: Decimal = Decimal(0)
+        csn: Decimal | None = Decimal(0)
+        brut_sur = _surplus_recoupe(blk, k, brut)
         for c in (f"CH{k}1", f"CH{k}2"):
             if not blk.has(c):
                 continue
             v, vn = blk.value(c, brut), _net(blk, c)
-            if v is None or vn is None:
+            if v is None or (vn is None and not brut_sur):
                 notes.append(f"{c} : brut, cessions et net ne raccordent pas, état takaful non retenu")
                 return
-            cs, csn = cs + (-v if flip else v), csn + (-vn if flip else vn)
-        if p1 is None or pn is None or p1 <= 0:
+            cs += -v if flip else v
+            csn = None if csn is None or vn is None else csn + (-vn if flip else vn)
+        if p1 is None or (pn is None and not brut_sur) or p1 <= 0:
             notes.append(f"PR{k}1 : brut, cessions et net ne raccordent pas, état takaful non retenu")
             return
+        if pn is None or csn is None:
+            notes.append(f"fonds {k} : colonne nette imprimée incohérente avec brut et cessions, seuls les montants "
+                         "bruts sont retenus (ils redonnent le surplus imprimé)")
         got[k] = (p1, p11, cs, pn, csn, blk.pages[0])
     page = min(v[5] for v in got.values())
     put("PA", sum((v[0] for v in got.values()), Decimal(0)), page)
@@ -925,8 +1001,144 @@ def _takaful(tg: Block | None, tf: Block | None, put: Callable[[str, Decimal | N
         put("CSV", f[2], f[5])
         put("PAVN", f[3], f[5])
         put("CSVN", f[4], f[5])
+    _takaful_operateur(tg, tf, op, put, notes)
     notes.append("états takaful : contributions et sinistres des fonds des adhérents (général PRG, familial PRF) ; "
                  "surplus ou déficit des fonds non repris comme résultat technique")
+
+
+def _surplus_recoupe(b: Block, k: str, brut: int) -> bool:
+    """Les rubriques brutes d'un fonds takaful redonnent-elles son surplus ou déficit brut imprimé ?"""
+    surplus = b.labelled(r"et/ou retakaful (familial|general)$", brut)
+    if surplus is None:
+        return False
+    s = 1 if b.charges_negatives else -1
+    produits = [b.value(c, brut) or Decimal(0) for c in (f"PR{k}{i}" for i in range(1, 5)) if b.has(c)]
+    charges = [b.value(c, brut) or Decimal(0) for c in (*(f"CH{k}{i}" for i in range(1, 6)), "CH8") if b.has(c)]
+    return _ok(sum(produits, Decimal(0)) + s * sum(charges, Decimal(0)), surplus)
+
+
+def _takaful_operateur(tg: Block | None, tf: Block | None, op: Block | None,
+                       put: Callable[[str, Decimal | None, int | None], None], notes: list[str]) -> None:
+    """Société takaful vue dans son ensemble (fonds des adhérents + opérateur). Les commissions Wakala et Moudharaba,
+    que les fonds versent à l'opérateur, s'annulent : elles sont retirées des charges des fonds. Retenu seulement si
+    chaque état des fonds et l'état de l'opérateur redonnent leur total imprimé."""
+    if tg is None or tf is None or op is None or (c := _col_first(op)) is None:
+        return
+
+    def v(b: Block, code: str) -> Decimal:
+        x = b.value(code, 0 if b is not op else c) if b.has(code) else Decimal(0)
+        if code == "CH5" and x == avant:
+            x = Decimal(0)         # case vide, suivie du sous-total « résultat d'exploitation avant impôt »
+        if re.fullmatch(r"PR[GF]?[23]", code) and b._children(code):
+            # reprises et profits (PR33, PR34, PRG23) parfois imprimés sous le sous-total des seuls revenus
+            kids = _total([b.value(k, 0 if b is not op else c) for k in b._children(code)])
+            x = max(x or Decimal(0), kids or Decimal(0))
+        return abs(x) if x is not None and code in ("CH1", "CH3", "CH4", "CH5", "CH7") else (x or Decimal(0))
+
+    avant = op.labelled(r"resultat d.?exploitation avant imp\w*", c)
+    apres = op.labelled(r"resultat d.?exploitation apres imp\w*", c)
+    if avant is None or apres is None:
+        return
+    produits = sum((v(op, k) for k in ("PR1", "PR2", "PR3", "PR4", "PR5")), Decimal(0))
+    charges = sum((v(op, k) for k in ("CH1", "CH2", "CH3", "CH4", "CH5")), Decimal(0))
+    if _ok(avant - v(op, "CH7"), apres):
+        put("IS", v(op, "CH7"), op.pages[0])
+        put("RAI", avant, op.pages[0])
+    if not _ok(produits - charges, avant):
+        notes.append(f"état de l'opérateur takaful : produits − charges ({produits - charges}) ≠ résultat avant impôt "
+                     f"({avant}), frais et placements non repris")
+        return
+    fonds = [(b, k, -1 if b.charges_negatives else 1) for b, k in ((tg, "G"), (tf, "F"))]
+    moudharaba = sum((s * v(b, f"CH{k}411") for b, k, s in fonds), Decimal(0))
+    # commission payée par les fonds toutes taxes comprises, encaissée hors taxe par l'opérateur : la TVA (19 %) reste
+    # une charge de l'ensemble
+    if any(_ok(moudharaba, v(op, "PR2") * t) for t in (Decimal(1), Decimal("1.19"))):
+        brut = sum((v(b, f"PR{k}2") for b, k, _ in fonds), Decimal(0)) + v(op, "PR3")
+        ch = sum((s * v(b, f"CH{k}4") for b, k, s in fonds), Decimal(0)) - v(op, "PR2") + v(op, "CH1")
+        put("PPLAC", brut, op.pages[0])
+        put("CPLAC", ch, op.pages[0])
+        put("RPLAC", brut - ch, op.pages[0])
+    else:
+        notes.append("commission Moudharaba des fonds ≠ produit de l'opérateur : produits des placements non repris")
+    frais = Decimal(0)
+    for b, k, s in fonds:
+        kids = [f"CH{k}3{i}" for i in (1, 2, 3, 4)]
+        tete, lus = v(b, f"CH{k}3"), [v(b, x) for x in kids]
+        somme = sum(lus, Decimal(0))
+        # variation des frais reportés et commissions reçues : signe imprimé à part (« +/- »)
+        if not any(_ok(abs(tete), abs(lus[0] + i * lus[1] + lus[2] + j * lus[3])) for i in (1, -1) for j in (1, -1)):
+            notes.append(f"CH{k}3 : rubriques ({somme}) ≠ total ({tete}), frais non repris")
+            return
+        frais += s * (tete + v(b, f"CH{k}5")) - v(b, f"PR{k}3")
+    fg = frais - v(op, "PR1") + v(op, "CH3") + v(op, "CH4") + v(op, "CH5") - v(op, "PR5")
+    if fg > 0:
+        put("FG", fg, op.pages[0])
+
+
+def _details(passif: Block | None, actif: Block | None, techniques: list[Block], vals: dict[str, Decimal],
+             put: Callable[[str, Decimal | None, int | None], None]) -> None:
+    """Postes de détail (capital, réassurance, frais, structure des placements), chacun contrôlé par son groupe."""
+    muet: list[str] = []
+    if passif is not None and "CP" in vals and (c := _col_first(passif)) is not None:
+        cap = passif.value("CP1", c)
+        put("CAP", cap if cap and cap > 0 else None, passif.page_of("CP1"))
+        put("DRR", _checked_item(passif, "PA62", "PA6", c, muet, "", zero=True), passif.page_of("PA62"))
+        takaful = len(passif.columns) == 6
+        sap = [_checked_item(passif, k, "PA3", c, muet, "") for k in (("PA33", "PA34") if takaful else ("PA33",))]
+        if takaful and passif.has("PA331"):    # codes à trois chiffres (Zitouna) : PA330 familial, PA331 général
+            lignes = [passif.value(k, c) for k in ("PA310", "PA320", "PA330", "PA331", "PA361")]
+            sap = lignes[2:4] if None not in lignes and _ok(_total(lignes) or Decimal(0),
+                                                            passif.value("PA3", c) or Decimal(0)) else [None]
+        if all(x is not None for x in sap):
+            put("PSAP", _total(sap), passif.page_of("PA33") or passif.page_of("PA3"))
+    if actif is not None and (c := _col_actif(actif)) is not None:
+        put("CDI", _checked_item(actif, "AC61", "AC6", c, muet, ""), actif.page_of("AC61") or actif.page_of("AC6"))
+        put("CRR", _checked_item(actif, "AC62", "AC6", c, muet, "", zero=True), actif.page_of("AC62"))
+        plac = vals.get("PLAC")
+        kids = actif._children("AC3") if plac else []
+        som = _total([actif.value(k, c) for k in kids]) if kids else None
+        if plac and som is not None and _exact(som, plac) and (actif.has("AC33") or actif.has("AC32")):
+            part = {k: (actif.value(code, c) or Decimal(0)) if actif.has(code) else Decimal(0)
+                    for k, code in (("PIMM", "AC31"), ("PLIE", "AC32"), ("PACT", "AC331"), ("POBL", "AC332"))}
+            # rubrique AC33 imprimée sans son détail (COTUNACE) : actions et obligations inconnues, pas nulles
+            detail = bool(actif._children("AC33"))
+            reste = plac - sum(part.values(), Decimal(0))
+            if all(x >= 0 for x in part.values()) and reste >= -10:
+                for k, x in part.items():
+                    if detail or k in ("PIMM", "PLIE"):
+                        put(k, x, actif.page_of("AC3"))
+                if detail:
+                    put("PAUT", max(reste, Decimal(0)), actif.page_of("AC3"))
+    acq, adm, com, solde = Decimal(0), Decimal(0), Decimal(0), Decimal(0)
+    frais_ok = solde_ok = bool(techniques)
+    for b in techniques:
+        cat = "NV" if b.name == "non_vie" else "V"
+        brut, net = _cols_technique(b)
+        if brut is None or net is None:
+            return
+        s = -1 if b.charges_negatives else 1
+        kids = [f"CH{cat}4{i}" for i in (1, 2, 3, 4)]
+        lus = [b.value(k, brut) if b.has(k) else Decimal(0) for k in kids]
+        tete = b.value(f"CH{cat}4", brut)
+        if None in lus or tete is None or not b._children(f"CH{cat}4") or not _ok(_total(lus) or Decimal(0), tete):
+            frais_ok = False
+        else:
+            acq += s * ((lus[0] or 0) + (lus[1] or 0))
+            adm += s * (lus[2] or 0)
+            com += abs(b.value(f"CH{cat}4", 1) or Decimal(0))      # part des réassureurs dans les frais
+        rt = f"RT{cat}"
+        rb, rc, rn = (b.value(rt, i) if rt in b.first else None for i in (brut, 1, net))
+        if rb is None or rn is None or not any(_ok(rb + k, rn) for k in (rc or Decimal(0), -(rc or Decimal(0)))):
+            solde_ok = False
+        else:
+            solde += rn - rb
+    page = techniques[0].pages[0] if techniques else None
+    if frais_ok and acq >= 0 and adm >= 0:
+        put("ACQ", acq, page)
+        put("ADM", adm, page)
+        put("COMR", com, page)
+    if solde_ok:
+        put("SREA", solde, page)
 
 
 def extract(text: str, fin: str = "31/12", strict: bool = False, souple: bool = False) -> Extraction:
@@ -988,7 +1200,8 @@ def extract(text: str, fin: str = "31/12", strict: bool = False, souple: bool = 
         ta_passif = passif.labelled(r"^total.{0,30}c ?apitaux propres et (du |de |des )?passifs?$", c)
         if ta_passif is None:
             ta_passif = passif.labelled(r"^total( general)?$", c)
-        sum_passif = _sum_codes(passif, c, [f"CP{k}" for k in range(1, 8)] + [f"PA{k}" for k in range(1, 8)])
+        sum_passif = _sum_codes(passif, c, [f"{x}{k}" for x, n in (("CP", 8), ("PA", 9), ("AN", 6))
+                                            for k in range(1, n)])
     else:
         sum_passif = None
         ta_passif = None
@@ -1068,7 +1281,7 @@ def extract(text: str, fin: str = "31/12", strict: bool = False, souple: bool = 
 
     tg, tf = bl.get("takaful_general"), bl.get("takaful_familial")
     if nv is None and vie is None and tg is not None and tf is not None:
-        _takaful(tg, tf, put, notes)
+        _takaful(tg, tf, put, notes, bl.get("operateur"))
     elif nv is None and vie is None and (tg is not None or tf is not None):
         # un seul des deux états des fonds lu : les primes de la société seraient sous-estimées
         notes.append("un seul état takaful lu (général ou familial) : primes et sinistres non retenus")
@@ -1148,7 +1361,11 @@ def extract(text: str, fin: str = "31/12", strict: bool = False, souple: bool = 
             problems.append("OCR : résultat technique non contrôlable")
         put("RT", rt, page)
 
-    # ---- contrôle du résultat net avec l'état de résultat
+    _details(passif, actif, [b for b in (nv, vie) if b is not None], vals, put)
+
+    # ---- contrôle du résultat net avec l'état de résultat (état de l'opérateur pour une société takaful)
+    if res is None and tg is not None and tf is not None:
+        res = bl.get("operateur")
     if res is not None and "RN" in vals and (c := _col_first(res)) is not None:
         rn = res.labelled(r"^\s*resultat net de l.?exercice\s*$|resultat net de l.?exercice(?! apres)", c)
         if rn is not None and not _ok(vals["RN"], rn):
@@ -1164,6 +1381,9 @@ def extract(text: str, fin: str = "31/12", strict: bool = False, souple: bool = 
         imp = res.value("CHNT4", c)
         avant = res.labelled(r"activites ordinaires( avant imp\w*)?$", c)
         apres = res.labelled(r"(activites ordinaires|activites ord\.?) apres imp", c)
+        if apres is None and not res.has("PRNT4") and not res.has("CHNT5"):
+            # sous-total après impôt non imprimé, aucun élément extraordinaire : c'est le résultat net (COTUNACE)
+            apres = res.labelled(r"^\s*resultat net de l.?exercice\s*$", c)
         if imp is not None and avant is not None and apres is not None:
             for cand in (abs(imp), -abs(imp)):
                 if _ok(avant - cand, apres):
@@ -1183,12 +1403,13 @@ def extract(text: str, fin: str = "31/12", strict: bool = False, souple: bool = 
     # une couche texte aux montants tronqués (« 453,798) » pour « (77 617 453,798) ») donne une charge de
     # sinistres sans rapport avec les primes
     pa, cs = vals.get("PA"), vals.get("CS")
-    if pa and pa > 0 and cs is not None and not (Decimal("0.1") <= cs / pa <= Decimal("2")):
+    demarrage = pa is not None and pa < 1000 and "rt" in recoupes       # première année : quelques centaines de dinars
+    if pa and pa > 0 and not demarrage and cs is not None and not (Decimal("0.1") <= cs / pa <= Decimal("2")):
         problems.append(f"charge de sinistres {cs} hors de proportion avec les primes acquises {pa}")
     if (nv is not None or vie is not None) and vals.get("PA") == 0:
         problems.append("primes acquises nulles alors qu'un état technique est présent")
     for k in POSTES_COMPLEMENTAIRES:
-        if k in vals and "TA" in vals and vals[k] > vals["TA"]:
+        if k != "CAP" and k in vals and "TA" in vals and vals[k] > vals["TA"]:
             notes.append(f"{POSTES[k][0]} ({vals.pop(k)}) supérieur au total du bilan : non retenu")
             pages.pop(k, None)
     if "TA" in vals:
@@ -1225,10 +1446,12 @@ def extract(text: str, fin: str = "31/12", strict: bool = False, souple: bool = 
 
 # état d'où vient chaque poste ; un poste de la lecture souple n'est retenu que si tous ses états se recoupent
 _ETATS_DU_POSTE: dict[str, tuple[str, ...]] = {
-    **dict.fromkeys(("TA", "AI", "PLAC", "DISP", "CRE", "PMC", "ACE", "AIB", "ACEB", "PLACB"), ("actif",)),
-    **dict.fromkeys(("CP", "RN", "PT", "PM", "DCT"), ("passif",)),
+    **dict.fromkeys(("TA", "AI", "PLAC", "DISP", "CRE", "PMC", "ACE", "AIB", "ACEB", "PLACB", "CDI",
+                     "CRR", "PIMM", "PLIE", "PACT", "POBL", "PAUT"), ("actif",)),
+    **dict.fromkeys(("CP", "RN", "PT", "PM", "DCT", "CAP", "DRR", "PSAP"), ("passif",)),
     **dict.fromkeys(("PA", "CA", "CS", "FG", "RPLAC", "RT", "PAV", "CAV", "CSV", "PAVN", "CSVN", "PANN", "CSNN",
-                     "PBV", "PBVN"), ("technique",)),
+                     "PBV", "PBVN", "ACQ", "ADM", "COMR"), ("technique",)),
+    "SREA": ("technique", "rt"),
     **dict.fromkeys(("RNT", "TREV", "PPLAC", "CPLAC"), ("technique", "resultat")),
     **dict.fromkeys(("RTNV", "RTV"), ("rt",)),
     **dict.fromkeys(("IS", "RAI"), ("impot",)),

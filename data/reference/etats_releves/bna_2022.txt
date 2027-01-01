@@ -1,0 +1,122 @@
+# BNA Assurances (alors AMI Assurances), états financiers au 31/12/2022, pages 2 à 6 (images)
+sha256 dc36062978d1351d4a878e0c10a7ea86f10af3b24aa2f043b736bf2747271502
+== 2 | BILAN ARRÊTÉ AU 31/12/2022 ACTIFS
+AC1 Actifs incorporels | 3554932 | 2695673 | 859259 | 733593
+AC12 Concessions, brevets, licences, marques | 2421187 | 2060302 | 360885 | 227637
+AC13 Fonds commercial | 1133745 | 635371 | 498374 | 505956
+AC2 Actifs corporels d'exploitation | 8704405 | 6046168 | 2658237 | 2806690
+AC21 Installations techniques et machines | 6548771 | 4830232 | 1718539 | 1836750
+AC22 Autres installations, outillage et mobilier | 2054109 | 1215936 | 838173 | 862354
+AC23 Acomptes versés et immobilisations en cours | 101525 | 0 | 101525 | 107586
+AC3 Placements | 482487288 | 19434462 | 463052826 | 430777649
+AC31 Terrains et constructions | 75092132 | 8898770 | 66193362 | 66324085
+AC32 Placements dans les entreprises liées et participations | 35105832 | 3352766 | 31753066 | 21872351
+AC323 Parts dans les entreprises avec un lien de participation | 6505832 | 3352766 | 3153066 | 3272351
+AC324 Bons et obligations émis par des entreprises avec un lien de participation | 28600000 | 0 | 28600000 | 18600000
+AC33 Autres placements financiers | 371838561 | 7182926 | 364655635 | 342119002
+AC331 Actions, autres titres à revenus variables et parts dans les FCP | 32776263 | 5823628 | 26952635 | 28858443
+AC332 Obligations et autres titres à revenus fixes | 324269442 | 500000 | 323769442 | 233585797
+AC334 Autres prêts | 11920662 | 709298 | 11211364 | 11082822
+AC335 Dépôts auprès des établissements bancaires et financiers | 2872194 | 150000 | 2722194 | 68591940
+AC34 Créances pour espèces déposées auprès des entreprises cédantes | 450763 | 0 | 450763 | 462211
+AC5 Part des réassureurs dans les provisions techniques | 24994757 | 0 | 24994757 | 23193564
+AC510 Provision pour primes non acquises | 534608 | 0 | 534608 | 563149
+AC520 Provision d'assurance vie | 8576092 | 0 | 8576092 | 7533244
+AC530 Provision pour sinistres (vie) | 442615 | 0 | 442615 | 518642
+AC531 Provision pour sinistres (non vie) | 15441442 | 0 | 15441442 | 14578529
+AC6 Créances | 139466365 | 78497307 | 60969058 | 46735585
+AC61 Créances nées d'opérations d'assurance directe | 112516704 | 74550877 | 37965827 | 29178752
+AC611 Primes acquises et non émises | 1266930 | 0 | 1266930 | 1115174
+AC612 Autres créances nées d'opérations d'assurance directe | 83031267 | 61700745 | 21330522 | 12124433
+AC613 Créances indemnisées subrogées à l'entreprise d'assurance | 28218507 | 12850132 | 15368375 | 15939145
+AC62 Créances nées d'opérations de réassurance | 6229954 | 3179516 | 3050438 | 1200592
+AC63 Autres créances | 20719707 | 766914 | 19952793 | 16356241
+AC7 Autres éléments d'actif | 36620129 | 3717720 | 32902409 | 23378748
+AC71 Avoirs en banques, CCP, chèques et caisses | 7137879 | 608767 | 6529112 | 2021833
+AC72 Charges reportées | 15703724 | 3029815 | 12673909 | 9822452
+AC73 Comptes de régularisation Actif | 13778526 | 79138 | 13699388 | 11534463
+Total de l'actif | 695827876 | 110391330 | 585436546 | 527625828
+== 3 | CAPITAUX PROPRES ET PASSIFS au 31/12/2022
+CP1 Capital social | 87391790 | 87391790
+CP2 Réserves et primes liées au capital | 46694230 | 46694230
+CP4 Réserve spéciale de réévaluation et titres participatifs | 119410222 | 119410222
+CP5 Résultats reportés | -183038270 | -184804791
+Total capitaux propres avant résultat de l'exercice | 70457972 | 68691451
+CP6 Résultat de l'exercice | 5569995 | 1766521
+Total capitaux propres avant affectation | 76027967 | 70457972
+PA2 Provisions pour autres risques et charges | 5949851 | 5334941
+PA23 Autres provisions | 5949851 | 5334941
+PA3 Provisions techniques brutes | 459994660 | 420073002
+PA310 Provisions pour primes non acquises | 54251900 | 53584145
+PA320 Provisions assurances vie | 79538789 | 35823735
+PA330 Provision pour sinistres (vie) | 4906001 | 4881310
+PA331 Provision pour sinistres (non vie) | 319923603 | 325313418
+PA340 Provision pour participations aux bénéfices et ristournes (vie) | 745680 | 4727
+PA341 Provision pour participations aux bénéfices et ristournes (non vie) | 628687 | 278519
+PA361 Autres provisions techniques (non vie) | 0 | 187148
+PA5 Dettes pour dépôts en espèces reçus des réassureurs | 13071617 | 10139048
+PA6 Autres dettes | 16038342 | 16493429
+PA62 Dettes nées d'opérations de réassurance | 3583617 | 4278530
+PA63 Autres dettes | 12454725 | 12214899
+PA7 Autres passifs | 14354109 | 5127436
+PA71 Comptes de régularisation Passif | 7450716 | 5127436
+PA73 Dettes envers les établissements bancaires et financiers | 6903393 | 0
+Total du passif | 509408579 | 457167856
+TOTAL DES CAPITAUX PROPRES ET DU PASSIF | 585436546 | 527625828
+== 4 | ÉTAT DE RÉSULTAT TECHNIQUE DE L'ASSURANCE NON VIE ARRÊTÉ AU 31/12/2022
+PRNV1 Primes acquises | 139056766 | -5725621 | 133331145 | 129347631
+PRNV11 Primes émises et acceptées | 139724520 | -5697080 | 134027440 | 128519318
+PRNV12 Variation de la provision pour primes non acquises | -667754 | -28541 | -696295 | 828313
+PRNT3 Produits des placements alloués, transférés de l'état de résultat | 15324278 | 0 | 15324278 | 11300482
+CHNV1 Charges de sinistres | -108162823 | 3517523 | -104645300 | -88780245
+CHNV11 Montants payés | -113552639 | 2654610 | -110898029 | -113532782
+CHNV12 Variation de la provision pour sinistres | 5389816 | 862913 | 6252729 | 24752537
+CHNV2 Variation des autres provisions techniques | 187148 | 0 | 187148 | -187148
+CHNV3 Participations aux bénéfices et ristournes | -324193 | 0 | -324193 | -113100
+CHNV4 Frais d'exploitation | -36654573 | 820720 | -35833853 | -33045182
+CHNV41 Frais d'acquisition | -31227915 | 0 | -31227915 | -25799206
+CHNV42 Variation du montant des frais d'acquisition reportés | 3192857 | 0 | 3192857 | -65000
+CHNV43 Frais d'administration | -8619515 | 0 | -8619515 | -8329997
+CHNV44 Commissions reçues des réassureurs | 0 | 820720 | 820720 | 1149021
+CHNV5 Autres charges techniques | -2605422 | 0 | -2605422 | -12622835
+RTNV Résultat technique de l'assurance et/ou de la réassurance non vie | 6821181 | -1387378 | 5433803 | 5899603
+== 5 | ÉTAT DE RÉSULTAT TECHNIQUE DE L'ASSURANCE VIE ARRÊTÉ AU 31/12/2022
+PRV1 Primes | 50029723 | -1857972 | 48171751 | 6902657
+PRV11 Primes émises et acceptées | 50029723 | -1857972 | 48171751 | 6902657
+PRV2 Produits des placements | 3929128 | 0 | 3929128 | 1804751
+PRV21 Revenus des placements | 3769086 | 0 | 3769086 | 1735483
+PRV23 Reprises de corrections de valeurs sur placements | 38252 | 0 | 38252 | 68922
+PRV24 Profits provenant de la réalisation des placements | 121790 | 0 | 121790 | 346
+CHV1 Charges de sinistres | -4636537 | 628267 | -4008270 | -2219373
+CHV11 Montants payés | -4611846 | 704294 | -3907552 | -2062271
+CHV12 Variation de la provision pour sinistres | -24691 | -76027 | -100718 | -157102
+CHV2 Variation des autres provisions techniques | -43715054 | 1042848 | -42672206 | -4854527
+CHV21 Provisions d'assurance vie | -43715054 | 1042848 | -42672206 | -4854527
+CHV3 Participations aux bénéfices et ristournes | -733266 | 0 | -733266 | 0
+CHV4 Frais d'exploitation | -4549005 | 523097 | -4025908 | -1696610
+CHV41 Frais d'acquisition | -4410413 | 0 | -4410413 | -1823552
+CHV42 Variation du montant des frais d'acquisition reportés | -9604 | 0 | -9604 | -135260
+CHV43 Frais d'administration | -128988 | 0 | -128988 | -112268
+CHV44 Commissions reçues des réassureurs | 0 | 523097 | 523097 | 374470
+CHV5 Autres charges techniques | -646005 | 0 | -646005 | -531636
+CHV9 Charges de placement | -1370902 | 0 | -1370902 | -716595
+RTV Résultat technique de l'assurance et/ou de la réassurance vie | -1691918 | 336240 | -1355678 | -1311333
+== 6 | ÉTAT DE RÉSULTAT ARRÊTÉ AU 31/12/2022
+RTNV Résultat technique de l'assurance et/ou de la réassurance non vie | 5433803 | 5899603
+RTV Résultat technique de l'assurance et/ou de la réassurance vie | -1355678 | -1311333
+PRNT1 Produits des placements (assurance et/ou réassurance non vie) | 27878867 | 18836747
+PRNT11 Revenus des placements | 26743302 | 18113777
+PRNT13 Reprises de corrections de valeurs sur placements | 271413 | 719358
+PRNT14 Profits provenant de la réalisation des placements | 864152 | 3612
+CHNT1 Charges des placements | -9727148 | -7479324
+CHNT11 Charges de gestion des placements y compris les charges d'intérêts | -7431030 | -4220787
+CHNT12 Corrections de valeur sur placements | -2295716 | -2955884
+CHNT13 Pertes provenant de la réalisation des placements | -402 | -302653
+CHNT2 Produits des placements alloués, transférés à l'état technique non vie | -15324278 | -11300482
+PRNT2 Autres produits non techniques | 29970 | 230000
+CHNT3 Autres charges non techniques | -950335 | -2786366
+Résultat provenant des activités ordinaires | 5985201 | 2088845
+CHNT4 Impôts sur le résultat | -414706 | -322024
+Résultat provenant des activités ordinaires après impôts | 5570495 | 1766821
+CHNT5 Pertes extraordinaires | -500 | -300
+Résultat net de l'exercice | 5569995 | 1766521

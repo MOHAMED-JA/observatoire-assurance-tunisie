@@ -1,0 +1,136 @@
+# Al Amana Takaful (Al Baraka Assurances), états financiers au 31/12/2023, pages 2 à 6 (images, en arabe ; libellés traduits, codes de la NCT 43)
+# bilan : fonds des adhérents, opérateur, combiné, puis les mêmes colonnes de N-1 ; états des fonds : brut, cessions, net, net N-1
+# PRG2 : 3 109 278 imprimé, hors reprise de corrections de valeur (PRG23, 183 539) ajoutée ici ; PRG2 et PRF2 comprennent toutes leurs rubriques
+sha256 8074aa39b9e9ef8231384921ec5976899b51d34fbaa107c42191160da3d2696d
+== 2 | BILAN COMBINÉ, ACTIFS au 31/12/2023
+AC1 Actifs incorporels | 0 | 60160 | 60160 | 0 | 43223 | 43223
+AC12 Concessions, brevets, licences, marques | 0 | 43618 | 43618 | 0 | 26681 | 26681
+AC13 Fonds commercial | 0 | 16542 | 16542 | 0 | 16542 | 16542
+AC2 Actifs corporels d'exploitation | 0 | 649303 | 649303 | 0 | 582304 | 582304
+AC22 Autres installations, outillage et mobilier | 0 | 649303 | 649303 | 0 | 582304 | 582304
+AC3 Placements | 65093353 | 17616421 | 82709774 | 58707521 | 17800601 | 76508122
+AC311 Terrains et constructions d'exploitation | 0 | 916821 | 916821 | 0 | 940765 | 940765
+AC322 Bons et obligations émis par les entreprises liées | 49343500 | 15190000 | 64533500 | 55838000 | 15345500 | 71183500
+AC323 Parts dans des entreprises avec un lien de participation | 142858 | 0 | 142858 | 150001 | 0 | 150001
+AC331 Actions, autres titres à revenu variable et parts dans des FCP | 500101 | 1509600 | 2009701 | 316562 | 1509600 | 1826162
+AC332 Sukuks et autres titres à revenu fixe | 10300000 | 0 | 10300000 | 1700000 | 0 | 1700000
+AC333 Autres prêts | 0 | 0 | 0 | 0 | 4736 | 4736
+AC334 Dépôts auprès des établissements bancaires et financiers islamiques | 4000000 | 0 | 4000000 | 0 | 0 | 0
+AC335 Autres placements conformes aux normes sharaïques | 415488 | 0 | 415488 | 311552 | 0 | 311552
+AC34 Créances pour espèces déposées auprès des entreprises cédantes | 391406 | 0 | 391406 | 391406 | 0 | 391406
+AC5 Part des réassureurs dans les provisions techniques | 21298653 | 0 | 21298653 | 21095361 | 0 | 21095361
+AC51 Provision pour primes non acquises | 3216029 | 0 | 3216029 | 3339288 | 0 | 3339288
+AC52 Provision d'assurance takaful familial | 13170743 | 0 | 13170743 | 12438346 | 0 | 12438346
+AC53 Provision pour sinistres (takaful familial) | 277239 | 0 | 277239 | 277239 | 0 | 277239
+AC54 Provision pour sinistres (takaful général) | 4634642 | 0 | 4634642 | 5040487 | 0 | 5040487
+AC6 Créances | 22842769 | 7616844 | 30459613 | 19589203 | 4983125 | 24572328
+AC611 Primes acquises et non émises | -267389 | 0 | -267389 | 98895 | 0 | 98895
+AC612 Autres créances nées d'opérations d'assurance directe | 9916265 | 0 | 9916265 | 9378737 | 0 | 9378737
+AC613 Créances indemnisées subrogées à l'entreprise d'assurance | 4544225 | 0 | 4544226 | 4353364 | 0 | 4353364
+AC62 Créances nées d'opérations de réassurance | 7570961 | 0 | 7570961 | 4354058 | 0 | 4354058
+AC631 Personnel | 0 | 616758 | 616758 | 0 | 594661 | 594661
+AC632 État, organismes de sécurité sociale, collectivités publiques | 1078707 | 3358925 | 4437632 | 1404150 | 2098192 | 3502342
+AC633 Débiteurs divers | 0 | 37056 | 37055 | 0 | 127506 | 127506
+AC66 Créances sur le fonds des adhérents | 0 | 3604105 | 3604105 | 0 | 2162766 | 2162766
+AC7 Autres éléments d'actif | 16257491 | 1667755 | 17925247 | 13101025 | 2131317 | 15232341
+AC71 Avoirs en banque, CCP, chèques et caisse | 4067340 | -96570 | 3970771 | 2824366 | 282205 | 3106571
+AC721 Frais d'acquisition reportés | 2994552 | 0 | 2994552 | 2683160 | 0 | 2683160
+AC722 Autres charges à répartir | 4167241 | 335620 | 4502861 | 3804950 | 567328 | 4372278
+AC731 Intérêts et loyers acquis non échus | 1156875 | 339940 | 1496815 | 1706044 | 391854 | 2097898
+AC733 Autres comptes de régularisation | 3871483 | 1088765 | 4960248 | 2082506 | 889930 | 2972435
+Total de l'actif | 125492266 | 27610483 | 153102749 | 112493110 | 25540570 | 138033679
+== 3 | BILAN COMBINÉ, ACTIFS NETS, CAPITAUX PROPRES ET PASSIFS au 31/12/2023
+AN1 Déficits du fonds des adhérents des exercices antérieurs reportés | 154141 | 0 | 154141 | -674979 | 0 | -674979
+AN4 Surplus ou déficit de l'exercice | 102493 | 0 | 102493 | -2114870 | 0 | -2114870
+AN5 Autres actifs nets | -2943990 | 0 | -2943990 | 0 | 0 | 0
+CP1 Capital social | 0 | 14101510 | 14101510 | 0 | 14101510 | 14101510
+CP2 Réserves | 0 | 647654 | 647654 | 0 | 326929 | 326929
+CP4 Autres capitaux propres | 0 | 532573 | 532573 | 0 | 362294 | 362294
+CP5 Résultat reporté | 0 | 5913779 | 5913779 | 0 | 3771938 | 3771938
+CP6 Résultat de l'exercice | 0 | 2558622 | 2558622 | 0 | 2642566 | 2642566
+Total capitaux propres | 0 | 23754138 | 23754138 | 0 | 21205237 | 21205237
+Total actifs nets et fonds propres | -2687356 | 23754138 | 21066782 | -2789849 | 21205237 | 18415388
+PA2 Provisions pour autres risques et charges | 0 | 577642 | 577642 | 0 | 234992 | 234992
+PA3 Provisions techniques brutes | 95740898 | 0 | 95740898 | 85661512 | 0 | 85661512
+PA31 Provision pour primes non acquises | 15950567 | 0 | 15950567 | 15234382 | 0 | 15234382
+PA32 Provision d'assurance takaful familial | 41925093 | 0 | 41925093 | 35504110 | 0 | 35504110
+PA33 Provision pour sinistres (takaful familial) | 1285407 | 0 | 1285407 | 1190062 | 0 | 1190061
+PA34 Provision pour sinistres (takaful général) | 35912739 | 0 | 35912739 | 33222327 | 0 | 33222327
+PA35 Provision pour égalisation et équilibrage | 0 | 0 | 0 | 0 | 0 | 0
+PA36 Autres provisions techniques (takaful familial) | 496092 | 0 | 496092 | 440631 | 0 | 440631
+PA37 Autres provisions techniques (takaful général) | 171000 | 0 | 171000 | 70000 | 0 | 70000
+PA5 Dettes pour dépôts en espèces reçus des cessionnaires | 21901849 | 0 | 21901849 | 19422984 | 0 | 19422984
+PA6 Autres dettes | 10201612 | 3044443 | 13246055 | 9821244 | 3996591 | 13817835
+PA61 Dettes nées d'opérations d'assurance takaful directe | 0 | 0 | 0 | 0 | 0 | 0
+PA62 Dettes nées d'opérations de rétakaful | 0 | 0 | 0 | 952313 | 0 | 952313
+PA631 Dépôts et cautionnements reçus | 60456 | 0 | 60456 | 123163 | 0 | 123163
+PA632 Personnel | 0 | 524231 | 524231 | 0 | 634398 | 634398
+PA633 État, organismes de sécurité sociale, collectivités publiques | 1025087 | 1903728 | 2928815 | 1303002 | 3304922 | 4607924
+PA634 Créditeurs divers | 5511964 | 616484 | 6128448 | 5280000 | 57271 | 5337271
+PA66 Dettes envers l'opérateur du fonds | 3604105 | 0 | 3604105 | 2162766 | 0 | 2162766
+PA7 Autres passifs | 335263 | 234260 | 569523 | 377219 | 103750 | 480969
+Total du passif | 128179623 | 3856345 | 132035967 | 115282958 | 4335333 | 119618291
+TOTAL DES CAPITAUX PROPRES ET DU PASSIF | 125492266 | 27610483 | 153102749 | 112493110 | 25540570 | 138033679
+== 4 | ÉTAT DE SURPLUS OU DÉFICIT DU FONDS TAKAFUL FAMILIAL au 31/12/2023
+PRF1 Primes | 9260060 | -2318895 | 6941165 | 5909035
+PRF11 Primes émises et acceptées | 9260060 | -2318895 | 6941165 | 5909035
+PRF2 Produits de placements | 2209940 | 0 | 2209940 | 1313621
+PRF21 Revenus des placements | 2209940 | 0 | 2209940 | 1313621
+CHF1 Charge de sinistres | -2447507 | 810652 | -1636855 | -2621607
+CHF11 Montants payés | -2352161 | 364827 | -1987334 | -2239997
+CHF12 Variation de la provision pour sinistres | -95346 | 445825 | 350479 | -381610
+CHF2 Variation des autres provisions techniques | -6476444 | 732397 | -5744047 | -3222162
+CHF21 Provision d'assurance takaful familial | -6476444 | 732397 | -5744047 | -3222162
+CHF3 Frais d'exploitation | -1581105 | 994216 | -586889 | -641726
+CHF31 Frais d'acquisition | -746081 | 0 | -746081 | -740636
+CHF33 Frais d'administration à la charge du fonds des adhérents | -835024 | 0 | -835024 | -1098787
+CHF34 Commissions reçues des réassureurs | 0 | 994216 | 994216 | 1197697
+CHF4 Charges de gestion de placements | -272411 | -228921 | -501332 | -336166
+CHF411 Commission Moudharaba | -262983 | 0 | -262983 | -153593
+CHF412 Autres charges de gestion de placements | -9428 | -228921 | -238349 | -182573
+CHF5 Autres charges techniques | 0 | 0 | 0 | 0
+CHF6 Variation de la provision pour égalisation et équilibrage | 0 | 0 | 0 | 0
+CHF8 Impôt sur le résultat | -18783 | 0 | -18783 | -41656
+RTF Surplus ou déficit de l'assurance takaful familial | 673750 | -10551 | 663199 | 359339
+== 5 | ÉTAT DE SURPLUS OU DÉFICIT DU FONDS TAKAFUL GÉNÉRAL au 31/12/2023
+PRG1 Primes acquises | 40231170 | -4917997 | 35313173 | 33074174
+PRG11 Primes émises et acceptées | 40947355 | -4794738 | 36152617 | 33483463
+PRG12 Variation de la provision pour primes non acquises | -716185 | -123259 | -839444 | -409289
+PRG2 Produits de placements | 3292817 | 0 | 3292817 | 2985058
+PRG21 Revenus des placements | 3116421 | 0 | 3116421 | 2960414
+PRG22 Produits des autres placements | -7143 | 0 | -7143 | 24644
+PRG23 Reprise de corrections de valeur sur placements | 183539 | 0 | 183539 | 0
+PRG3 Autres produits techniques | 6150 | 0 | 6150 | 39639
+CHG1 Charge de sinistres | -25908240 | 1802404 | -24105836 | -26215475
+CHG11 Montants payés | -23116828 | 2560969 | -20555859 | -18168314
+CHG12 Variation de la provision pour sinistres | -2791412 | -758565 | -3549977 | -8047161
+CHG2 Variation des autres provisions techniques | 0 | 0 | 0 | 300000
+CHG3 Frais d'exploitation | -16271605 | 1371199 | -14900406 | -12069726
+CHG31 Frais d'acquisition | -5354578 | 0 | -5354578 | -4431894
+CHG32 Variation du montant des frais d'acquisition reportés | 311392 | 0 | 311392 | 813224
+CHG33 Frais d'administration à la charge du fonds des adhérents | -11228419 | 0 | -11228419 | -9526168
+CHG34 Commissions reçues des réassureurs | 0 | 1371199 | 1371199 | 1075112
+CHG4 Charges de gestion de placements | -825940 | -67398 | -893338 | -252512
+CHG411 Commission Moudharaba | -385622 | 0 | -385622 | -166506
+CHG412 Autres charges de gestion de placements | -440318 | -67398 | -507716 | -85875
+CHG42 Correction de valeur sur placements | 0 | 0 | 0 | -131
+CHG5 Autres charges techniques | 808798 | 0 | 808798 | -280887
+CHG8 Impôt sur le résultat | -82064 | 0 | -82064 | -54480
+RTG Surplus ou déficit de l'assurance takaful général | 1251086 | -1811792 | -560706 | -2474209
+== 6 | ÉTAT DE RÉSULTAT DE L'OPÉRATEUR au 31/12/2023
+PR1 Commission Wakala | 11592295 | 10252224
+PR2 Commission Moudharaba | 545046 | 268991
+PR3 Produits des placements | 1203480 | 1262462
+PR31 Revenus des placements | 1203480 | 1262462
+CH1 Charges des placements | -22485 | -1289
+CH11 Charges de gestion des placements | -2065 | -1289
+CH12 Correction de valeur sur placements | -20420 | 0
+PR5 Autres produits d'exploitation | 2936 | 67630
+CH3 Charges de personnel | -6569734 | -5907793
+CH4 Charges générales d'exploitation | -2278140 | -2120646
+CH5 Dotations aux amortissements et aux provisions | -1076078 | -338350
+Résultat d'exploitation avant impôt | 3397320 | 3483230
+CH7 Impôt sur le résultat | -838698 | -923201
+Résultat d'exploitation après impôt | 2558622 | 2560029
+PR6 Gains extraordinaires | 0 | 82537
+Résultat net de l'exercice | 2558622 | 2642566

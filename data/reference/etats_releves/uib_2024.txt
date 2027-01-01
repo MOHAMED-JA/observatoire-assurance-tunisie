@@ -1,0 +1,78 @@
+# UIB Assurances, états financiers au 31/12/2024, pages 2 à 5 (images)
+sha256 ace480847da84a072f3858443ce157d95e7181a6ce7ba4f92af0a019b3db38be
+== 2 | BILAN ARRETE AU 31/12/2024 ACTIF
+AC1 Actifs incorporels | 5231169 | 602800 | 4628370 | 5110718
+AC2 Actifs corporels d'exploitation | 1680925 | 716604 | 964321 | 1071383
+AC21 Installations techniques et machines | 1680925 | 716604 | 964321 | 1071383
+AC3 Placements | 40092359 | 0 | 40092359 | 0
+AC33 Autres placements financiers | 40092359 | 0 | 40092359 | 0
+AC331 Actions, autres titres à revenu variable et part dans les FCP | 20092239 | 0 | 20092239 | 0
+AC332 Obligations et autres titres à revenu fixe | 11000120 | 0 | 11000120 | 0
+AC335 Dépôts auprès des établissements bancaires et financiers | 9000000 | 0 | 9000000 | 0
+AC5 Part des réassureurs dans les provisions techniques | 1412239 | 0 | 1412239 | 1206
+AC510 Provision pour primes non acquises | 1465 | 0 | 1465 | 0
+AC520 Provision d'assurance vie | 1166706 | 0 | 1166706 | 1206
+AC530 Provision pour sinistres (vie) | 244068 | 0 | 244068 | 0
+AC6 Créances | 2522914 | 0 | 2522914 | 166093
+AC61 Créances nées d'opérations d'assurance directe | 12335 | 0 | 12335 | 75
+AC62 Créances nées d'opérations de réassurance | 1937013 | 0 | 1937013 | 2838
+AC63 Autres créances | 573566 | 0 | 573566 | 163180
+AC7 Autres éléments d'actif | 18470755 | 6036410 | 12434344 | 12836145
+AC71 Avoirs en banque, CCP, chèques et caisse | 9281143 | 0 | 9281143 | 6726596
+AC72 Charges reportées | 9054615 | 6036410 | 3018205 | 6036410
+AC73 Comptes de régularisation Actif | 134996 | 0 | 134996 | 73139
+Total de l'actif | 69410360 | 7355813 | 62054546 | 19185545
+== 3 | CAPITAUX PROPRES ET PASSIFS au 31/12/2024
+CP1 Capital souscrit, net du capital non appelé | 30000000 | 22500000
+CP5 Résultat reporté | -4351794 | -135761
+Total capitaux propres avant résultat de l'exercice | 25648206 | 22364239
+CP6 Résultat de l'exercice | -6486199 | -4216033
+Total capitaux propres avant affectation | 19162006 | 18148206
+PA2 Provisions pour autres risques et charges | 42769 | 0
+PA23 Autres provisions | 42769 | 0
+PA3 Provisions techniques brutes | 39345590 | 3136
+PA310 Provisions pour primes non acquises | 3662 | 0
+PA320 Provisions assurances vie | 38647795 | 3136
+PA330 Provision pour sinistres (vie) | 694133 | 0
+PA5 Dettes pour dépôts en espèces reçus des réassureurs | 1412239 | 1206
+PA6 Autres dettes | 1279911 | 1032997
+PA61 Dettes nées d'opérations d'assurance directe | 165154 | 216
+PA62 Dettes nées d'opérations de réassurance | 0 | 0
+PA63 Autres dettes | 1114757 | 1032782
+PA7 Autres passifs | 812032 | 0
+PA71 Comptes de régularisation Passif | 812032 | 0
+Total du passif | 42892540 | 1037340
+TOTAL DES CAPITAUX PROPRES ET DU PASSIF | 62054546 | 19185545
+== 4 | ETAT DE RESULTAT TECHNIQUE VIE AU 31/12/2024
+PRV1 Primes | 39016229 | -970847 | 38045381 | 365
+PRV11 Primes émises et acceptées | 39016229 | -970847 | 38045381 | 365
+PRV2 Produits des placements | 375730 | 0 | 375730 | 0
+PRV21 Revenus des placements | 375730 | 0 | 375730 | 0
+CHV1 Charges de sinistres | -1436907 | 244068 | -1192839 | -79643
+CHV11 Montants payés | -742774 | 9636 | -733138 | -79643
+CHV12 Variation de la provision pour sinistres | -694133 | 234432 | -459701 | 0
+CHV2 Variation des autres provisions techniques | -38644660 | 1166964 | -37477696 | -1929
+CHV21 Provisions d'assurance vie | -38644660 | 1165499 | -37479160 | -1929
+CHV22 Autres provisions techniques | 0 | 1465 | 1465 | 0
+CHV4 Frais d'exploitation | -3081192 | 1465190 | -1616002 | -421743
+CHV41 Frais d'acquisition | -2005822 | 0 | -2005822 | -224901
+CHV42 Variation du montant des frais d'acquisition reportés | 0 | 0 | 0 | 0
+CHV43 Frais d'administration | -1075370 | 0 | -1075370 | -198634
+CHV44 Commissions reçues des réassureurs | 0 | 1465190 | 1465190 | 1793
+CHV5 Autres charges techniques | -5048263 | 0 | -5048263 | -3089242
+CHV9 Charges de placement | -90036 | 0 | -90036 | -34834
+RTV Résultat technique de l'assurance et/ou de la réassurance vie | -8909099 | 1905375 | -7003724 | -3627027
+== 5 | ETAT DE RESULTAT AU 31/12/2024
+RTV Résultat technique de l'assurance et/ou de la réassurance vie | -7003724 | -3627027
+PRNT1 Produits des placements | 663803 | 232460
+PRNT11 Revenus des placements | 662810 | 232460
+PRNT14 Profits provenant de la réalisation des placements | 993 | 0
+CHNT1 Charges des placements | -1554 | -1282
+CHNT13 Pertes provenant de la réalisation des placements | -1554 | -1282
+PRNT2 Autres produits non techniques | 277 | 0
+CHNT3 Autres charges non techniques | -56469 | -809184
+Résultat provenant des activités ordinaires | -6397667 | -4205033
+CHNT4 Impôts sur le résultat | -78032 | -500
+Résultat provenant des activités ordinaires après impôts | -6475699 | -4205533
+CHNT5 Pertes extraordinaires | -10500 | -10500
+Résultat net de l'exercice | -6486199 | -4216033

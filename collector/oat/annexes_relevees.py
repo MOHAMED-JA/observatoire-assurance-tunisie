@@ -21,6 +21,8 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from decimal import Decimal
+from functools import cache
+from pathlib import Path
 
 from oat.annexes import branche
 
@@ -29,6 +31,11 @@ _POSTES = ("pa", "pe", "charges", "ss", "facq", "fadm", "cag", "sf", "ced", "com
 _CHARGES = {"charges", "facq", "fadm", "cag", "ced"}
 # sous-total non imprimé : primes acquises = émises + variation ; charges = prestations payées + provisions
 _COMPOSANTES = {"pa": ("pe", "vpna"), "charges": ("ppay", "cprov")}
+# part des réassureurs imprimée en plusieurs lignes : primes cédées émises et variation de leur provision (ou son
+# montant à la clôture et à l'ouverture), provisions pour sinistres à la clôture et à l'ouverture
+_SOMMES = {"ced": ("cedem", "cedpna", "cedpnaf", "cedpnao"), "rprov": ("rprovf", "rprovo")}
+_REASSURANCE = ("ced", "rpay", "rprov", "rpart", "rfrep", "cint", "com")
+_DOSSIER = Path(__file__).resolve().parents[2] / "data" / "reference" / "annexes13_relevees"
 _TOLERANCE = 5                                                 # dinars : arrondis imprimés par la société
 
 
@@ -37,18 +44,60 @@ class Releve:
     page: int
     colonnes: tuple[str, ...]                                  # en-têtes imprimés, « Total » en dernier
     lignes: dict[str, tuple[int, ...]]
+    # takaful : ventilation du surplus du fonds des adhérents (annexe 15), qui supporte la commission Wakala
+    takaful: bool = False
 
     @property
     def branches(self) -> tuple[str, ...]:
         """Branche du benchmark de chaque colonne, selon la règle du lecteur ordinaire (`annexes.branche`)."""
-        return tuple(branche(c) or "total" for c in self.colonnes)
+        return tuple("" if "non réparti" in c else branche(c) or "total" for c in self.colonnes)
 
     def poste(self, code: str) -> tuple[int, ...]:
         """Ligne imprimée, ou somme de ses composantes imprimées quand le sous-total ne l'est pas."""
         if code in self.lignes:
             return self.lignes[code]
-        a, b = _COMPOSANTES[code]
-        return tuple(x + y for x, y in zip(self.lignes[a], self.lignes[b], strict=True))
+        if code == "rt":                                       # non imprimé avant impôt : somme des soldes
+            return self._somme("ss", "cag", "sf", "sr")
+        if code in _SOMMES:
+            return self._somme(*(k for k in _SOMMES[code] if k in self.lignes))
+        return self._somme(*_COMPOSANTES[code])
+
+    def _somme(self, *codes: str) -> tuple[int, ...]:
+        return tuple(sum(x) for x in zip(*(self.lignes[c] for c in codes), strict=True))
+
+    def a(self, code: str) -> bool:
+        return code in self.lignes or any(k in self.lignes for k in _SOMMES.get(code, ()))
+
+
+def _fichier(f: Path) -> tuple[str, Releve]:
+    """Un tableau relevé par fichier : `sha256`, `page`, `colonnes`, puis une ligne par poste. `imprimes_positifs`
+    nomme les charges que le document imprime sans signe (elles sont rendues en négatif, comme ailleurs)."""
+    sha, page, takaful = "", 0, False
+    colonnes: tuple[str, ...] = ()
+    positifs: set[str] = set()
+    lignes: dict[str, tuple[int, ...]] = {}
+    for li in f.read_text(encoding="utf-8").splitlines():
+        if not li.strip() or li.startswith("#"):
+            continue
+        cle, *cases = (c.strip() for c in li.split("|"))
+        if cle.startswith("sha256 "):
+            sha = cle.split()[1]
+        elif cle.startswith("page "):
+            page = int(cle.split()[1])
+        elif cle == "takaful":
+            takaful = True
+        elif cle == "imprimes_positifs":
+            positifs = set(cases)
+        elif cle == "colonnes":
+            colonnes = tuple(cases)
+        else:
+            lignes[cle] = tuple(-int(c) if cle in positifs else int(c) for c in cases)
+    return sha, Releve(page=page, colonnes=colonnes, lignes=lignes, takaful=takaful)
+
+
+@cache
+def fichiers() -> dict[str, Releve]:
+    return dict(_fichier(f) for f in sorted(_DOSSIER.glob("*.txt")))
 
 
 RELEVES: dict[str, Releve] = {
@@ -189,33 +238,44 @@ def ecarts(r: Releve) -> list[str]:
                 abs(x + y - t) > _TOLERANCE for x, y, t in zip(r.lignes[a], r.lignes[b], r.lignes[total], strict=True)):
             out.append(f"{total} : {a} + {b} ≠ sous-total imprimé")
     for i, nom in enumerate(r.colonnes):
-        for gauche, droite, quoi in (
-                (g["pa"][i] + g["charges"][i], g["ss"][i], "solde de souscription"),
-                (g["facq"][i] + g["fadm"][i], g["cag"][i], "charges d'acquisition et de gestion"),
-                (g["ss"][i] + g["cag"][i] + g["sf"][i] + g["sr"][i], g["rt"][i], "résultat technique")):
+        controles = [(g["pa"][i] + g["charges"][i], g["ss"][i], "solde de souscription")]
+        if {"facq", "fadm"} <= g.keys():
+            controles.append((g["facq"][i] + g["fadm"][i], g["cag"][i], "charges d'acquisition et de gestion"))
+        if "rt" in g:
+            controles.append((g["ss"][i] + g["cag"][i] + g["sf"][i] + g["sr"][i], g["rt"][i], "résultat technique"))
+        for gauche, droite, quoi in controles:
             if abs(gauche - droite) > _TOLERANCE:
                 out.append(f"{nom} : {quoi} {gauche} ≠ {droite}")
-        if "rpay" in g:                                        # solde de réassurance = somme de ses lignes imprimées
-            sr = sum(g[k][i] for k in ("ced", "rpay", "rprov", "rpart", "com") if k in g)
+        if "rpay" in g and r.a("com"):                         # solde de réassurance = somme de ses lignes imprimées
+            sr = sum(r.poste(k)[i] for k in _REASSURANCE if r.a(k))
             if abs(sr - g["sr"][i]) > _TOLERANCE:
                 out.append(f"{nom} : solde de réassurance {sr} ≠ {g['sr'][i]}")
     return out
 
 
-def lire(sha256: str | None, rtnv: Decimal | None) -> tuple[Releve, dict[str, dict[str, Decimal]]] | None:
+def lire(sha256: str | None, rtnv: Decimal | None, panv: Decimal | None = None) \
+        -> tuple[Releve, dict[str, dict[str, Decimal]]] | None:
     """Comptes par branche relevés pour ce document, si toutes les égalités sont respectées et si le total égale le
-    résultat technique non-vie de l'état de résultat."""
-    r = RELEVES.get(sha256 or "")
-    if r is None or ecarts(r) or rtnv is None or abs(Decimal(r.lignes["rt"][-1]) - rtnv) > _TOLERANCE:
+    résultat technique non-vie de l'état de résultat (takaful : les primes acquises non-vie `panv` de l'état du fonds
+    des adhérents, dont le surplus est imprimé après impôt ou commission selon la société)."""
+    r = RELEVES.get(sha256 or "") or fichiers().get(sha256 or "")
+    if r is None or ecarts(r):
+        return None
+    temoin, total = (panv, r.poste("pa")[-1]) if r.takaful else (rtnv, r.poste("rt")[-1])
+    if temoin is None or abs(Decimal(total) - temoin) > _TOLERANCE:
         return None
     out: dict[str, dict[str, Decimal]] = {}
     for i, b in enumerate(r.branches):
+        if not b:                                              # colonne qui réunit deux branches : non reprise
+            continue
         for poste in _POSTES:
+            if poste not in r.lignes and poste not in ("pa", "charges", "ced", "rt"):
+                continue
             v = Decimal(r.poste(poste)[i])
             d = out.setdefault(b, {})
             d[poste] = d.get(poste, Decimal(0)) + (-v if poste in _CHARGES else v)
-        if {"rpay", "rprov"} <= r.lignes.keys():               # sinistres cédés, lus directement
-            d["chc"] = d.get("chc", Decimal(0)) + r.lignes["rpay"][i] + r.lignes["rprov"][i]
+        if r.a("rpay") and r.a("rprov"):                       # sinistres cédés, lus directement
+            d["chc"] = d.get("chc", Decimal(0)) + r.poste("rpay")[i] + r.poste("rprov")[i]
     return r, out
 
 
@@ -228,12 +288,28 @@ _ACTIFS: dict[str, tuple[int, list[tuple[str, int, int, int, int]]]] = {
         ("AC21 Installations techniques et machines", 5844028, 3415688, 2428340, 1720688),
         ("AC22 Autres installations, outillage et mobilier", 568938, 503333, 65605, 67219),
         ("AC3 Placements", 322621485, 13119611, 309501874, 210830870),
+        ("AC31 Terrains et constructions", 12440968, 8070619, 4370349, 4905363),
+        ("AC311 Terrains et constructions d'exploitation", 4848531, 2465657, 2382874, 2559477),
+        ("AC312 Terrains et constructions hors exploitation", 7592437, 5604962, 1987475, 2345886),
+        ("AC32 Placements dans les entreprises liées et participations", 24479921, 566600, 23913321, 24419800),
+        ("AC321 Parts dans des entreprises liées", 12332421, 566600, 11765821, 10094800),
+        ("AC322 Bons et obligations émis par les entreprises liées", 12147500, 0, 12147500, 14325000),
+        ("AC33 Autres placements financiers", 284927509, 4482392, 280445117, 180854152),
+        ("AC331 Actions, autres titres à revenu variable", 19184883, 2312429, 16872454, 16573610),
+        ("AC332 Obligations et autres titres à revenu fixe", 138366537, 500000, 137866537, 116329695),
+        ("AC334 Autres prêts", 1226647, 0, 1226647, 1229147),
+        ("AC335 Dépôts auprès des établissements bancaires et financiers", 96500000, 0, 96500000, 24700000),
+        ("AC336 Autres", 29649442, 1669963, 27979479, 22021700),
+        ("AC34 Créances pour espèces déposées auprès des entreprises cédantes", 773087, 0, 773087, 651555),
         ("AC5 Part des réassureurs dans les provisions techniques", 91146514, 0, 91146514, 89537434),
         ("AC510 Provisions pour primes non acquises", 11365209, 0, 11365209, 10421048),
         ("AC520 Provision d'assurance vie", 51304173, 0, 51304173, 48015953),
         ("AC530 Provision pour sinistres (vie)", 14658089, 0, 14658089, 15598465),
         ("AC531 Provision pour sinistres (non vie)", 13819043, 0, 13819043, 15501968),
         ("AC6 Créances", 89546514, 13598986, 75947528, 63428394),
+        ("AC61 Créances nées d'opérations d'assurance directe", 80286445, 12480343, 67806102, 54837814),
+        ("AC62 Créances nées d'opérations de réassurance", 6237931, 1060238, 5177693, 6547131),
+        ("AC63 Autres créances", 3022138, 58405, 2963733, 2043449),
         ("AC7 Autres éléments d'actif", 19619647, 0, 19619647, 74333610),
         ("AC71 Avoirs en banque, CCP, chèques et caisse", 6385598, 0, 6385598, 64444090),
         ("AC72 Charges reportées", 2891274, 0, 2891274, 2644691),
@@ -248,6 +324,14 @@ _ACTIFS: dict[str, tuple[int, list[tuple[str, int, int, int, int]]]] = {
         ("AC21 Installations techniques et machines", 23359679, 17821128, 5538551, 3815088),
         ("AC22 Autres installations, outillage et mobilier", 3782445, 3450317, 332128, 407161),
         ("AC3 Placements", 1207905821, 38293958, 1169611863, 1112770497),
+        ("AC31 Terrains et constructions", 60402887, 6599138, 53803749, 54136575),
+        ("AC32 Placements dans les entreprises liées et participations", 222466581, 22521566, 199945015, 169663864),
+        ("AC33 Autres placements financiers", 920663933, 9173254, 911490679, 884303099),
+        ("AC331 Actions, autres titres à revenu variable", 58100173, 6341966, 51758207, 35259353),
+        ("AC332 Obligations et autres titres à revenu fixe", 831329502, 650502, 830679000, 824169700),
+        ("AC334 Autres prêts", 15293042, 28976, 15264066, 15269348),
+        ("AC336 Autres", 15941216, 2151810, 13789406, 9604698),
+        ("AC34 Créances pour espèces déposées auprès des entreprises cédantes", 4372420, 0, 4372420, 4666959),
         ("AC5 Part des réassureurs dans les provisions techniques", 95417079, 0, 95417079, 94158378),
         ("AC510 Provision pour primes non acquises", 12168264, 0, 12168264, 12618499),
         ("AC530 Provision pour sinistres (vie)", 1066134, 0, 1066134, 572719),
@@ -301,6 +385,14 @@ _ETATS: dict[str, dict[int, tuple[str, list[tuple[str | int, ...]]]]] = {
             ("AC21 Installations techniques et machines", 19945418, 15776562, 4168856, 3929199),
             ("AC22 Autres installations, outillage et mobilier", 3744859, 3194847, 550012, 568875),
             ("AC3 Placements", 1129852805, 40732722, 1089120083, 1044133930),
+            ("AC31 Terrains et constructions", 58429436, 5965248, 52464188, 49860366),
+            ("AC32 Placements dans les entreprises liées et participations", 171311642, 26698666, 144612976, 146107855),
+            ("AC33 Autres placements financiers", 895280293, 8068808, 887211485, 843396510),
+            ("AC331 Actions, autres titres à revenu variable", 31244694, 6417977, 24826717, 26411281),
+            ("AC332 Obligations et autres titres à revenu fixe", 844440952, 650502, 843790450, 798023950),
+            ("AC334 Autres prêts", 14486458, 28976, 14457482, 13860293),
+            ("AC336 Autres", 5108189, 971353, 4136836, 5100986),
+            ("AC34 Créances pour espèces déposées auprès des entreprises cédantes", 4831434, 0, 4831434, 4769199),
             ("AC5 Part des réassureurs dans les provisions techniques", 97088396, 0, 97088396, 80105444),
             ("AC510 Provision pour primes non acquises", 12864135, 0, 12864135, 14283946),
             ("AC530 Provision pour sinistres (vie)", 683122, 0, 683122, 1596686),
@@ -494,10 +586,46 @@ _ETATS: dict[str, dict[int, tuple[str, list[tuple[str | int, ...]]]]] = {
 }
 
 
+DOSSIER = Path(__file__).resolve().parents[2] / "data" / "reference" / "etats_releves"
+Pages = dict[int, tuple[str, list[tuple[str | int, ...]]]]
+
+
+@cache
+def etats_fichiers(dossier: Path = DOSSIER) -> dict[str, Pages]:
+    """États relevés rangés dans `data/reference/etats_releves/`, un fichier par document : empreinte, puis pour chaque
+    page `== page | titre` et une ligne `code libellé | montant | …` par poste imprimé. Un montant imprimé sur une ligne
+    de total sans libellé est mis sur la ligne de sa rubrique ; une case vide vaut 0, un libellé sans montant est
+    omis."""
+    out: dict[str, Pages] = {}
+    for f in sorted(dossier.glob("*.txt")):
+        pages: Pages = {}
+        sha = ""
+        for ligne in f.read_text(encoding="utf-8").splitlines():
+            if ligne.startswith("sha256 "):
+                sha = ligne.split()[1]
+            elif ligne.startswith("== "):
+                no, titre = ligne[3:].split(" | ", 1)
+                pages[int(no)] = (titre, [])
+            elif ligne and not ligne.startswith("#"):
+                lib, *vals = ligne.split(" | ")
+                pages[max(pages)][1].append((lib, *(int(v) for v in vals)))
+        out[sha] = pages
+    return out
+
+
+def charges_personnel(sha256: str | None) -> tuple[int, Decimal] | None:
+    """Page et montant (positif) de la ligne « Charges de personnel » des états relevés de ce document."""
+    for p, (_, lignes) in etats_fichiers().get(sha256 or "", {}).items():
+        for lib, *vals in lignes:
+            if str(lib).endswith("Charges de personnel") and vals and int(vals[0]):
+                return p, Decimal(abs(int(vals[0])))
+    return None
+
+
 def pages_etats(sha256: str | None) -> dict[int, str]:
     """États scannés relevés pour ce document, en texte à colonnes ; vide si une ligne à quatre colonnes ne respecte
     pas l'égalité brut, amortissements ou cessions, net. Les autres contrôles sont ceux du lecteur strict."""
-    pages = _ETATS.get(sha256 or "", {})
+    pages = _ETATS.get(sha256 or "") or etats_fichiers().get(sha256 or "", {})
     for titre, lignes in pages.values():
         for lib, *vals in lignes:
             if len(vals) == 4:

@@ -310,6 +310,45 @@ _NATURE_PHRASE = re.compile(r"charges par natures?\b[^.]{0,40}?(s.elevent|totali
                             + r"\s*(dt|dinars|tnd|d\b)")
 
 
+_PASSAGE = re.compile(r"charges( techniques)? par natures?\b|regroupement de charges")
+_PASSAGE_TITRE = re.compile(r"tableau de passage|passage des charges")
+_PASSAGE_PERS = re.compile(r"^(salaires?( et (complements? de salaires?|charges (sociales|connexes)))?|conges payes"
+                           r"|(autres )?charges sociales( legales)?"
+                           r"|(charges|frais) d[eu]s? personnels?( et (avantages assimiles|charges connexes))?)$")
+_PASSAGE_TOTAL = re.compile(r"^total( general| charges techniques| des charges)?$")
+
+
+def _passage(lines: list[str], i: int) -> tuple[Decimal, Decimal] | None:
+    """Tableau de passage des charges par nature aux charges par destination, dont le titre est à la ligne i :
+    (charges de personnel, total des charges). Le personnel est la somme des lignes de salaires et de charges
+    sociales. Rien n'est lu si le total imprimé n'est pas la somme des lignes."""
+    rows: list[tuple[str, list[Decimal]]] = []
+    for line in lines[i + 1:i + 45]:
+        if "\f" in line and rows:
+            return None
+        label, nums = _split(line)
+        vals = _values(nums)
+        lab = _plain(label).strip()
+        if not vals or not lab:
+            continue
+        if not _PASSAGE_TOTAL.match(lab):
+            rows.append((lab, vals))
+            continue
+        pers = [v for r, v in rows if _PASSAGE_PERS.match(r)]
+        if not pers or len(rows) < 4:
+            return None
+        ecart = Decimal(len(rows))                       # arrondis : un dinar par ligne au plus
+        for col in (0, -1):                              # colonne « Montant » en tête, ou « Total » à la fin
+            if all(len(v) > 1 and abs(2 * v[col] - sum(v, Decimal(0))) <= 3 for v in [*pers, vals]) \
+                    and abs(sum(v[col] for _, v in rows) - vals[col]) <= ecart:
+                return sum((v[col] for v in pers), Decimal(0)), vals[col]
+        if all(len(v) == len(vals) for _, v in rows) \
+                and all(abs(sum(v[k] for _, v in rows) - vals[k]) <= ecart for k in range(len(vals))):
+            return sum((x for v in pers for x in v), Decimal(0)), sum(vals, Decimal(0))
+        return None
+    return None
+
+
 def _plausible(v: Decimal) -> bool:
     return MIN_CHARGES <= v <= MAX_CHARGES
 
@@ -378,6 +417,18 @@ def charges(text: str, exercice: int) -> tuple[Lecture | None, Lecture | None, l
             somme = sum(sal, Decimal(0))
             if not autre and total is None and len(sal) == len(rows) >= 2 and _plausible(somme):
                 lignes.append(Lecture(somme, _page_of(text, pos[i]), "somme des catégories (pas de total imprimé)"))
+    # tableau de passage par nature et par destination : sert quand aucune ligne « charges de personnel » n'est lue
+    if not phrases and not lignes:
+        for i, line in enumerate(lines):
+            pl = _plain(line)
+            titre = " ".join(_plain(x) for x in lines[max(0, i - 6):i + 1])
+            if not (_PASSAGE.search(pl) and _PASSAGE_TITRE.search(titre)):
+                continue
+            lu = _passage(lines, i)
+            if lu is not None and not _other_year(" ".join(lines[max(0, i - 2):i + 1]), exercice) and _plausible(lu[0]):
+                page = _page_of(text, pos[i])
+                lignes.append(Lecture(lu[0], page, "tableau de passage, total contrôlé"))
+                nature.append(Lecture(lu[1], page, "tableau de passage, total contrôlé"))
     for lec in (*phrases, *lignes, *nature):
         lec.valeur = _dinars(lec.valeur)
     # la phrase de la note fait foi ; les lignes doivent toutes lui être égales (sinon : rien)

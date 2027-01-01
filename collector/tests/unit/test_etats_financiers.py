@@ -271,7 +271,8 @@ def test_complete_ignores_complementary_items() -> None:
     assert complete(base) and not complete({k: v for k, v in base.items() if k != "TA"})
     assert {"DISP", "DCT", "RTNV", "RTV", "CRE", "ACE", "AIB", "ACEB", "IS", "RAI", "PM", "PMC", "PAV", "CAV", "CSV",
             "PAVN", "CSVN", "PANN", "CSNN", "PLACB", "PPLAC", "CPLAC", "PBV",
-            "PBVN"} == POSTES_COMPLEMENTAIRES and not POSTES_COMPLEMENTAIRES & POSTES_BASE
+            "PBVN", "CAP", "ACQ", "ADM", "COMR", "SREA", "CDI", "CRR", "DRR", "PSAP", "PIMM", "PLIE", "PACT", "POBL",
+            "PAUT"} == POSTES_COMPLEMENTAIRES and not POSTES_COMPLEMENTAIRES & POSTES_BASE
 
 
 def test_technical_result_split_life_non_life() -> None:
@@ -334,3 +335,10 @@ def test_amounts_between_the_two_halves_of_a_split_label() -> None:
     b = Block("takaful_general", lines, [t.end for t in lines[1].tokens])
     assert b.value("PRG12", 0) == Decimal("-1076145")
     assert b.value("PRG1", 0) == Decimal("39321650")
+
+
+def test_sous_poste_tres_decale_et_libelle_aux_lettres_espacees() -> None:
+    # CARTE Vie 2025 : PA320 imprimé à 25 espaces de la marge, perdu auparavant
+    lignes = split_lines(" " * 25 + "PA320         Provision d'assurance vie      377 156 771,544   327 857 591,613\n"
+                         + " " * 25 + "Total PA 1    12 000   11 000\n")
+    assert lignes[0].code == "PA320" and lignes[1].code is None

@@ -6,6 +6,7 @@ import hashlib
 import json
 import logging
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
@@ -60,7 +61,7 @@ log = logging.getLogger("oat")
 # À incrémenter quand le parseur CMF progresse : les documents refusés seront relus automatiquement.
 CMF_PARSER_VERSION = 2
 # Idem pour la lecture des états financiers annuels (documents en échec, partiels ou en quarantaine relus).
-EF_PARSER_VERSION = 18  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
+EF_PARSER_VERSION = 19  # 5 : capitaux propres hors modèle, codes coupés, colonne nette de l'actif, espaces des nombres
 #                        6 : disponibilités (AC71) et autres dettes (PA6), ratio de liquidité ; documents relus
 #                            depuis la copie archivée, sans nouveau téléchargement
 #                        7 : résultats techniques non-vie (RTNV) et vie (RTV) publiés séparément
@@ -87,13 +88,18 @@ EF_PARSER_VERSION = 18  # 5 : capitaux propres hors modèle, codes coupés, colo
 #                        17 : placements bruts (AC3), produits bruts des placements (PRNT1 + PRV2), participation
 #                             aux bénéfices vie (CHV3), pour le choix de la formule du benchmark
 #                        18 : charges des placements (CHNT1 + CHV9)
-EF_COMPLEMENT_VERSION = 18  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
-ANNEXE_VERSION = 7  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation ;
+#                        19 : états en image relevés (BNA, COTUNACE, UIB, Al Baraka) ; état de l'opérateur takaful
+#                             (impôt, frais, placements) ; postes de détail (capital, frais d'acquisition et
+#                             d'administration, solde de réassurance, créances et dettes des réassureurs, provisions
+#                             pour sinistres, structure des placements)
+EF_COMPLEMENT_VERSION = 19  # documents déjà lus (« ok ») relus une fois pour les postes complémentaires
+ANNEXE_VERSION = 8  # 1 : lecteur de l'annexe 13 ; 2 : case vide placée par primes acquises = émises + variation ;
 # 3 : montants coupés sur deux lignes, libellés autour des montants, en-têtes numérotés (CARTE), tirets-zéros
 # 4 : titre « Non‐Vie » au trait d'union typographique (STAR 2022) ; annexe en image lue par OCR (STAR 2023)
 # 5 : annexe en image trop peu nette pour l'OCR (STAR 2025) : relevé contrôlé (`oat.annexes_relevees`)
 # 6 : part des réassureurs dans les primes acquises (libellés STAR, GAT, Maghrebia), émises et non acquises ;
 #     relevés STAR 2023, ASTREE 2023, CARTE 2023
+# 8 : relevés BNA 2022-2024, ASTREE 2022, Lloyd 2022 ; annexe 15 des compagnies takaful (2022-2025)
 RELECTURE_TELECHARGEMENTS = 15  # états financiers sans copie archivée (PDF trop lourds) retéléchargés par passage
 ANNEXE_OCR_PAR_PASSAGE = 10  # annexes en image lues par OCR par passage (quelques secondes par page, 8 pages au plus)
 ANNEXE_DEPUIS = 2021  # exercices dont l'annexe 13 est lue (benchmark dès 2023 : N-1 et charge moyenne sur 3 ans)
@@ -1448,7 +1454,8 @@ class PeriodicCollector(Collector):
             problems.append("exercice introuvable")
         if annee is not None and annee >= ANNEXE_DEPUIS and not any("exercice" in p for p in problems):
             self._ef_branches(cid, doc.url, annee, text, res.sha256,
-                              None if problems else ext.values.get("RTNV"), res.content)
+                              None if problems else ext.values.get("RTNV"), res.content,
+                              None if problems else ext.values)
         # notes (effectif, charges de personnel) : contrôlées à part, publiées même si les états ne sont pas lisibles
         notes_codes: set[str] = set()
         if annee is not None and not any("exercice" in p for p in problems):
@@ -1503,6 +1510,9 @@ class PeriodicCollector(Collector):
         `oat.personnel`). Renvoie les codes publiés pour ce document (les autres cessent d'être courants)."""
         store = self.store
         lec = personnel.extract(text, annee)
+        if lec.charges is None and (releve := annexes_relevees.charges_personnel(sha256)) is not None:
+            # état de résultat en image (takaful) : ligne « Charges de personnel » du relevé contrôlé
+            lec.charges = personnel.Lecture(releve[1], releve[0], "relevé")
         codes: set[str] = set()
         for poste, x in (("EFF", lec.effectif), ("PERS", lec.charges), ("CPN", lec.charges_nature)):
             if x is None:
@@ -1518,7 +1528,8 @@ class PeriodicCollector(Collector):
         return codes
 
     def _ef_branches(self, cid: int, url: str, annee: int, text: str, sha256: str | None,
-                     rtnv: Decimal | None, content: bytes | None = None) -> bool:
+                     rtnv: Decimal | None, content: bytes | None = None,
+                     lus: Mapping[str, Decimal] | None = None) -> bool:
         """Lit l'annexe 13 (résultat technique non-vie par catégorie). Le total est contrôlé contre le résultat
         technique non-vie de l'état de résultat (lu dans ce document, sinon la valeur publiée de l'exercice).
         Annexe insérée en image (aucune lecture dans la couche texte) : pages presque vides des annexes lues par
@@ -1530,17 +1541,24 @@ class PeriodicCollector(Collector):
                    WHERE o.company_id=? AND o.periode=? AND o.source_id='cmf_etats' AND o.est_courante=1
                      AND i.code='ef.RTNV'""", (cid, str(annee))).fetchone()
             rtnv = Decimal(str(row["valeur"])) if row else None
-        ex = annexes.extract(text, annee, rtnv)
-        # annexe en image trop peu nette pour l'OCR : relevé contrôlé, rattaché à l'empreinte du document
-        if not any(ex.branches.values()) and (releve := annexes_relevees.lire(sha256, rtnv)) is not None:
+        # annexe en image trop peu nette pour l'OCR, ou annexe 15 du takaful (autre plan) : relevé contrôlé, rattaché
+        # à l'empreinte du document
+        pa = {k: lus[k] for k in ("PA", "PAV") if k in lus} if lus else {
+            r["code"][3:]: Decimal(str(r["valeur"])) for r in store.conn.execute(
+                """SELECT i.code, o.valeur FROM observations o JOIN indicators i ON i.id = o.indicator_id
+                   WHERE o.company_id=? AND o.periode=? AND o.source_id='cmf_etats' AND o.est_courante=1
+                     AND i.code IN ('ef.PA', 'ef.PAV')""", (cid, str(annee)))}
+        panv = pa["PA"] - pa["PAV"] if len(pa) == 2 else None
+        if (releve := annexes_relevees.lire(sha256, rtnv, panv)) is not None:
             r, comptes = releve
             store.record_ef_branches(
                 url=url, company_id=cid, annee=annee, sha256=sha256, statut="ok", page=r.page, values=comptes,
-                message="annexe insérée en image, relevée sur le document et contrôlée par les égalités du tableau",
+                message="annexe relevée sur le document et contrôlée par les égalités du tableau",
                 colonnes=json.dumps({"lues": r.colonnes, "retenues": r.colonnes}, ensure_ascii=False),
                 version=ANNEXE_VERSION)
             log.info("Annexe 13 %s %s : relevé contrôlé (%d branches)", cid, annee, len(comptes))
             return True
+        ex = annexes.extract(text, annee, rtnv)
         kind = store.conn.execute("SELECT type FROM companies WHERE id=?", (cid,)).fetchone()
         if not any(ex.branches.values()) and content is not None and self.ocr_enabled \
                 and kind is not None and kind["type"] in ("mixte", "non_vie") \
@@ -1581,10 +1599,11 @@ class PeriodicCollector(Collector):
             lus = 0
             for r in rows:
                 content = store.raw_content(r["sha256"])
-                if content is None:
+                if content is None and r["sha256"] not in annexes_relevees.fichiers():
                     continue
+                # PDF trop lourd pour être archivé mais annexe déjà relevée et contrôlée : pas besoin du fichier
                 try:
-                    text = cmf.pdf_to_text(content)
+                    text = cmf.pdf_to_text(content) if content is not None else ""
                 except StructureChanged:
                     continue
                 if self._ef_branches(int(r["company_id"]), r["url"], int(r["annee"]), text, r["sha256"], None,

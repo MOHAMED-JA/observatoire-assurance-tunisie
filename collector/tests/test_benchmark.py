@@ -152,3 +152,37 @@ def test_sp_net_vie_et_global() -> None:
     # spécialiste vie : pas d'activité non-vie, ses montants nets non-vie valent zéro, pas « non disponible »
     assert not bm._exerce("vie", "PANN") and bm._exerce("mixte", "PANN") and bm._exerce("vie", "PAVN")
     assert bm.evaluer(_ind("sp_net.global"), {"PAVN": D(200), "CSVN": D(170)}) is None
+
+
+def test_solvabilite_provisions_vie_imprimees_a_zero() -> None:
+    cur = {"CP": D(100), "AI": D(0), "nv.pe": D(100), "nv.ced": D(0)}
+    assert bm._solvabilite("mixte", cur, {2025: cur}, 2025, False) is None
+    v, info = bm._solvabilite("mixte", cur, {2025: cur}, 2025, False, sans_pm=True)  # type: ignore[misc]
+    assert v["SOL.E"] == D(20) and info["vie"] == "0"
+
+
+def test_indicateurs_de_reassurance_de_poids_et_de_croissance() -> None:
+    # DEMO-TEST
+    v = {"auto.ced": D(40), "auto.chc": D(25), "auto.com": D(6), "auto.sr": D(-9), "auto.pa": D(100),
+         "F.auto": D(120), "F.auto_1": D(100), "F.total": D(300)}
+    assert bm.evaluer(_ind("sp_reass.auto"), v) == D(25) / D(40)
+    assert bm.evaluer(_ind("com_reass.auto"), v) == D(6) / D(40)
+    assert bm.evaluer(_ind("poids.auto"), v) == D(120) / D(300)
+    assert bm.evaluer(_ind("croissance.auto"), v) == D("0.2")
+
+
+def test_raison_d_une_valeur_absente() -> None:
+    def raison(code: str, kind: str, v: dict[str, D], takaful: bool = False) -> str | None:
+        return bm.sans_objet(_ind(code), kind, v, takaful)
+
+    base = {"TA": D(1), "PA": D(1), "F.total": D(10)}
+    assert raison("sp_brut.vie", "non_vie", base) == "activite"
+    assert raison("sp_brut.auto", "vie", base) == "activite"
+    assert raison("sp_brut.sante", "mixte", base) == "activite"                                # aucune prime santé
+    assert raison("sp_brut.sante", "mixte", {**base, "F.sante": D(3), "nv.pa": D(9)}) == "regroupe"
+    assert raison("sp_brut.sante", "mixte", {**base, "F.sante": D(3)}) is None                 # annexe non lue
+    assert raison("part_personnel", "mixte", {**base, "PERS": D(1)}) == "note"
+    assert raison("acquisition", "mixte", base, takaful=True) == "plan"
+    assert raison("acquisition", "mixte", base) is None
+    assert raison("roe", "mixte", {"F.total": D(10)}) == "comptes"
+    assert raison("roe", "mixte", {**base, "RN": D(1), "CP": D(-9), "CP_1": D(-9), "RN_1": D(0)}) == "calcul"

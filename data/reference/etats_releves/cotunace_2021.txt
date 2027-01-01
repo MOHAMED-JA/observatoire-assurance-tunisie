@@ -1,0 +1,73 @@
+# COTUNACE, états financiers au 31/12/2021, pages 2 à 5 (sans codes comptables dans le document : codes de la NCT 26 ajoutés ; détail des provisions techniques : note 13)
+sha256 d33bc4cae411bed3e9ea5ab1cd81f8caa8c40f44e8ac024985ae957c0eed9efe
+== 2 | BILAN - ACTIFS au 31/12/2021
+AC1 Actifs incorporels | -304102 | -355414 | 51312 | 95416
+AC2 Actifs corporels d'exploitation | 2054938 | 1680582 | 374356 | 216811
+AC3 Placements | 167292391 | 3499222 | 163793169 | 157866228
+AC31 Terrains et constructions | 16368521 | 2228496 | 14140024 | 14152149
+AC33 Autres placements financiers | 150923870 | 1270725 | 149653145 | 143714079
+AC5 Part des réassureurs dans les provisions techniques | 16290039 | 0 | 16290039 | 14674271
+AC6 Créances | 63133871 | 20545504 | 42588367 | 39625765
+AC61 Créances nées d'opérations d'assurance directe | 54945619 | 20545504 | 34400116 | 30106940
+AC62 Créances nées d'opérations de réassurance | 6413397 | 0 | 6413397 | 7643889
+AC63 Autres créances | 1774854 | 0 | 1774854 | 1874936
+AC7 Autres éléments d'actif | 3544612 | 0 | 3544612 | 8181015
+AC71 Avoirs en banques, CCP, chèques et caisse | 2191613 | 0 | 2191613 | 7232878
+AC73 Comptes de régularisation Actif | 1352998 | 0 | 1352998 | 948137
+Total de l'actif | 252011748 | 25369893 | 226641855 | 220659507
+== 3 | CAPITAUX PROPRES ET PASSIFS au 31/12/2021
+CP1 Capital social | 26500000 | 26500000
+CP2 Réserves | 22797830 | 17503071
+CP5 Résultats reportés | 11911 | 22333
+Total capitaux propres avant résultat de l'exercice | 49309741 | 44025404
+CP6 Résultat de l'exercice | 4208535 | 5969152
+Total capitaux propres avant affectation | 53518276 | 49994556
+PA2 Provisions pour autres risques et charges | 92474 | 92474
+PA3 Provisions techniques brutes | 30528298 | 29837830
+PA310 Provision pour primes non acquises (note 13) | 2675435 | 2239673
+PA331 Provision pour sinistres (non vie) et frais de gestion (note 13) | 20755503 | 20202102
+PA341 Provision pour participation aux bénéfices (non vie) (note 13) | 2745300 | 2250109
+PA350 Provision d'équilibrage (note 13) | 4185647 | 5145947
+PA361 Provision pour risques en cours (non vie) (note 13) | 166412 | 0
+PA5 Dettes pour dépôts en espèces reçus des cessionnaires | 14348862 | 13741255
+PA6 Autres dettes | 39866917 | 37646690
+PA61 Dettes nées d'opérations d'assurance directe | 3331187 | 3422387
+PA62 Dettes nées d'opérations de réassurance | 33353456 | 30117328
+PA63 Autres dettes | 3182274 | 4106975
+PA8 Ressources spéciales | 87588733 | 88814348
+PA7 Autres passifs | 698294 | 532354
+Total du passif | 173123579 | 170664951
+TOTAL DES CAPITAUX PROPRES ET DU PASSIF | 226641855 | 220659507
+== 4 | ETAT DE RESULTAT TECHNIQUE DE L'ASSURANCE NON VIE au 31/12/2021
+PRNV1 Primes acquises | 13531057 | -8379250 | 5151806 | 4179706
+PRNV11 Primes émises et acceptées | 13966819 | -8640348 | 5326471 | 3926877
+PRNV12 Variation de la provision pour primes non acquises | -435763 | 261098 | -174665 | 252829
+PRNT3 Produits des placements alloués, transférés de l'état de résultat | 2053569 | 0 | 2053569 | 3852766
+PRNV2 Autres produits techniques | 705100 | 0 | 705100 | 909047
+CHNV1 Charges de sinistres | -9481872 | 7081915 | -2399958 | -3585041
+CHNV11 Montants payés | -8928471 | 6126377 | -2802094 | -1908684
+CHNV12 Variation de la provision pour sinistres | -553401 | 955538 | 402137 | -1676357
+CHNV2 Variation des autres provisions techniques | -166412 | 97065 | -69347 | 0
+CHNV3 Participation aux bénéfices et ristournes | -495192 | 302067 | -193125 | -118143
+CHNV4 Frais d'exploitation | -3434010 | 2377723 | -1056287 | -569070
+CHNV41 Frais d'acquisition | -2001185 | 0 | -2001185 | -1596335
+CHNV42 Variation du montant des frais d'acquisition reportés | 89448 | 0 | 89448 | -21289
+CHNV43 Frais d'administration | -1522274 | 0 | -1522274 | -1178794
+CHNV44 Commissions reçues des réassureurs | 0 | 2377723 | 2377723 | 2227348
+CHNV5 Autres charges techniques | -3009042 | 0 | -3009042 | -3220864
+CHNV6 Variation de la provision pour équilibrage | 960300 | 0 | 960300 | 2383075
+RTNV Résultat technique de l'assurance et/ou de la réassurance non vie | 663498 | 1479520 | 2143018 | 3831477
+== 5 | ETAT DE RESULTAT au 31/12/2021
+RTNV Résultat technique de l'assurance et/ou de la réassurance non vie | 2143018 | 3831477
+PRNT1 Produits des placements (assurance et/ou réassurance non vie) | 6107609 | 10234332
+PRNT11 Revenus des placements | 6107499 | 10027798
+PRNT13 Reprises de corrections de valeur sur placements | 109 | 206533
+CHNT1 Charges des placements (assurance et/ou réassurance non vie) | -737085 | -696850
+CHNT11 Charges de gestion des placements, y compris les charges d'intérêt | -270428 | -696850
+CHNT12 Corrections de valeur sur placements | -466656 | 0
+CHNT2 Produits des placements alloués, transférés à l'état technique non vie | -2053569 | -3852766
+PRNT2 Autres produits non techniques | 97243 | 232160
+CHNT3 Autres charges non techniques | -1136891 | -3129080
+Résultat provenant des activités ordinaires | 4420324 | 6619272
+CHNT4 Impôts sur le résultat | -211789 | -650120
+Résultat net de l'exercice | 4208535 | 5969152
