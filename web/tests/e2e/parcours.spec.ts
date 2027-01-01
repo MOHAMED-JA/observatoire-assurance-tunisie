@@ -4153,6 +4153,10 @@ for (const l of ["fr", "ar", "en"]) test(`Benchmark : la page du rapport à impr
   await expect(r.locator(".rap-sous").first()).toContainText("2024");
   expect(await r.locator("nav a").count()).toBe(await r.locator("h2").count());
   expect(await r.locator("svg").count()).toBeGreaterThan(5);
+  // charte de la compagnie : son logo chargé, ses quatre chiffres, et la mention d'indépendance
+  expect(await r.locator(".rap-logo").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(100);
+  await expect(r.locator(".rap-chiffres dd")).toHaveCount(4);
+  await expect(r.locator(".rap-statut")).toContainText("BH ASSURANCE");
   const resultat = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0]).include("[data-testid=rapport]").analyze();
   expect(resultat.violations.map((v) => `${v.id}: ${v.nodes[0]?.html.slice(0, 120)}`)).toEqual([]);
 });

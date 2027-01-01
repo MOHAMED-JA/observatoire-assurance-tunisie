@@ -29,10 +29,9 @@ try {
       const [id, l] = t, file = join(outDir, `rapport-${id}-${l}.pdf`);
       try {
         await page.goto(`http://localhost:${port}/${l}/benchmark/rapport/${id === "marche" ? "" : `?e=${id}`}`);
-        await page.getByTestId("rapport").waitFor({ timeout: 30_000 });
-        await page.evaluate(() => document.fonts.ready);
-        await page.pdf({ path: file, printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true, headerTemplate: "<span></span>",
-          footerTemplate: '<div style="width:100%;font:8px Arial;color:#4a5878;text-align:center"><span class="pageNumber"></span> / <span class="totalPages"></span></div>' });
+        await page.locator("[data-testid=rapport][data-logo=pret]").waitFor({ timeout: 30_000 });
+        await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => null))]));
+        await page.pdf({ path: file, printBackground: true, preferCSSPageSize: true }); // en-tête, pied et numéros : boîtes de marge CSS
         console.log(`${file.slice(root.length + 1)}  ${(statSync(file).size / 1024).toFixed(0)} Ko`);
       } catch (err) { rates.push(`${id} ${l} : ${err.message.split("\n")[0]}`); }
     }

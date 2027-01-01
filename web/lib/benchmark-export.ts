@@ -592,16 +592,19 @@ export async function buildBenchXlsx(entree: ExportInput): Promise<Blob> {
 // ------------------------------------------------------------------------------------------------ PowerPoint
 
 /** Logo réduit (au plus 480 × 240 px, PNG) avec ses proportions ; null si l'image n'est pas lisible ou hors navigateur. */
-async function logoData(src: string | null): Promise<{ data: string; ratio: number } | null> {
+/** Marque de l'observatoire (public/favicon.svg, sans fond) pour le rapport de toutes les compagnies. */
+export const LOGO_SITE = `data:image/svg+xml,${encodeURIComponent('<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#0a1a3f" d="M32 3 L57 12 V30 C57 46 46 56 32 61 C18 56 7 46 7 30 V12 Z"/><rect x="17" y="34" width="8" height="14" rx="2" fill="#6e9bff"/><rect x="28" y="26" width="8" height="22" rx="2" fill="#a9c2ff"/><rect x="39" y="17" width="8" height="31" rx="2" fill="#fff"/><circle cx="43" cy="12" r="4" fill="#e70013"/></svg>')}`;
+
+export async function logoData(src: string | null, max = 480): Promise<{ data: string; ratio: number; px: number } | null> {
   if (!src || typeof document === "undefined") return null;
   try {
     const img = new Image();
     await new Promise<void>((ok, ko) => { img.onload = () => ok(); img.onerror = () => ko(new Error("logo")); img.src = src; });
-    const k = Math.min(1, 480 / img.naturalWidth, 240 / img.naturalHeight);
+    const k = Math.min(1, max / img.naturalWidth, max / 2 / img.naturalHeight);
     const c = document.createElement("canvas");
     c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
     c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height);
-    return { data: c.toDataURL("image/png"), ratio: c.width / c.height };
+    return { data: c.toDataURL("image/png"), ratio: c.width / c.height, px: c.width };
   } catch { return null; }
 }
 

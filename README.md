@@ -175,6 +175,8 @@ Assurance). Mise à jour automatique avec la collecte.
 décomposition de la rentabilité, évolution, rang, écart à la référence, branches, réassurance, placements, points d'attention et
 méthode (moteur : `web/lib/rapport.ts` ; page à imprimer : `/benchmark/rapport/?e=c4&y=2024`). Une valeur absente porte sa raison :
 « sans objet », « non publié » ou « ND ».
+Le Word et le PDF portent la charte de la compagnie choisie : logo, couleurs du logo, couverture dessinée à partir du poids réel de ses branches
+(`web/lib/rapport-charte.ts`). La couverture précise que le document est établi par l'observatoire et n'est ni émis ni validé par la compagnie.
 **Choix de la formule** : cinq définitions au choix (participation aux bénéfices en vie, placements nets ou bruts, solde financier,
 produits nets ou produits bruts, capitaux propres moyens ou de fin d'exercice, cession sur primes acquises ou émises) ; tout le benchmark est
 recalculé avec les mêmes montants publiés (`web/lib/benchmark-formules.ts`), et l'adresse garde le choix (`?f=vie.avec`).

@@ -22,7 +22,7 @@ export function hauteur(g: Graphique): number {
 }
 
 /** Image SVG complète d'un graphique. En arabe, tout se lit de droite à gauche. */
-export function svgGraphique(g: Graphique, titre: string, c: Teintes, rtl = false): string {
+export function svgGraphique(g: Graphique, titre: string, c: Teintes, rtl = false, police = "Arial, Helvetica, sans-serif"): string {
   const W = LARGEUR, H = hauteur(g), out: string[] = [];
   const mir = (x: number, w = 0) => (rtl ? W - x - w : x);
   const rect = (x: number, y: number, w: number, h: number, fill: string, r = 2) =>
@@ -84,7 +84,7 @@ export function svgGraphique(g: Graphique, titre: string, c: Teintes, rtl = fals
     });
     trait(4, Y(0), W - 4, Y(0), c.encre2);
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${xml(titre)}" font-family="Arial, Helvetica, sans-serif" style="direction:ltr;max-width:100%;height:auto"><rect width="${W}" height="${H}" fill="${c.fond}"/>${out.join("")}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${xml(titre)}" font-family="${police}" style="direction:ltr;max-width:100%;height:auto"><rect width="${W}" height="${H}" fill="${c.fond}"/>${out.join("")}</svg>`;
 }
 
 /** Le même graphique en image PNG (Word, PowerPoint). Null hors navigateur. */

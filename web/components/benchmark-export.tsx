@@ -53,9 +53,14 @@ export function BenchmarkExport({ locale, b, e, year, mode, members, formules }:
         }
       } else {
         const d = mod.exportDict(lang);
+        const motWord = async () => {
+          const [{ construireWord }, { charteDe }, img] = await Promise.all([import("@/lib/rapport-word"), import("@/lib/rapport-charte"), mod.logoData(focus.logo ? `${BASE}/${focus.logo}` : mod.LOGO_SITE, 1000)]);
+          const logo = img && { ratio: img.ratio, px: img.px, octets: Uint8Array.from(atob(img.data.slice(img.data.indexOf(",") + 1)), (z) => z.charCodeAt(0)) };
+          return construireWord(mod.rapportDe(input), { locale: lang, charte: charteDe(focus), logo, nomSite: d.site, sommaire: d.summary, propos: r.couv.titre });
+        };
         const blob = kind === "pptx" ? await mod.buildBenchPptx({ ...input, logoUrl: focus.logo ? `${BASE}/${focus.logo}` : null })
           : kind === "xlsx" ? await mod.buildBenchXlsx(input)
-            : await (await import("@/lib/rapport-word")).construireWord(mod.rapportDe(input), { locale: lang, couleur: focus.couleur.clair, nomSite: d.site, sommaire: d.summary });
+            : await motWord();
         const url = URL.createObjectURL(blob);
         enregistrer(url, name);
         window.setTimeout(() => URL.revokeObjectURL(url), 10_000);

@@ -1,4 +1,5 @@
 import JSZip from "jszip";
+import { charteDe, contraste, svgCouverture } from "@/lib/rapport-charte";
 import { describe, expect, it } from "vitest";
 import { marketMembers, peerSet, prepareBenchmark, valueOf, type Benchmark } from "@/lib/benchmark";
 import { entiteMarche, nombreDe, rapportDe, TOUTES } from "@/lib/benchmark-export";
@@ -57,7 +58,7 @@ describe("rapport d'analyse", () => {
 
   it("Word : sommaire relié aux chapitres, en-tête, pied numéroté, sens de lecture", async () => {
     for (const locale of LOCALES) for (const id of ["c5", null]) {
-      const r = rapport(id, locale), z = await JSZip.loadAsync(await (await construireWord(r, { locale, couleur: "#1550e0", nomSite: "Observatoire", sommaire: "Sommaire" })).arrayBuffer());
+      const r = rapport(id, locale), z = await JSZip.loadAsync(await (await construireWord(r, { locale, charte: charteDe(id ? b.entites.find((e) => e.id === id)! : entiteMarche(locale)), logo: null, nomSite: "Observatoire", sommaire: "Sommaire", propos: "À propos" })).arrayBuffer());
       const doc = await z.file("word/document.xml")!.async("string");
       const ancres = [...doc.matchAll(/w:anchor="([^"]+)"/g)].map((m) => m[1]!);
       expect(ancres).toHaveLength(r.blocs.filter((x) => x.g === "h1").length);
@@ -67,6 +68,21 @@ describe("rapport d'analyse", () => {
       expect(await z.file("word/footer1.xml")!.async("string")).toContain("NUMPAGES");
       const rels = await z.file("word/_rels/document.xml.rels")!.async("string");
       for (const m of doc.matchAll(/r:id="([^"]+)"/g)) expect(rels).toContain(`Id="${m[1]}"`);
+    }
+  });
+
+  it("charte : blanc lisible sur la couleur de marque, couverture tirée des chiffres, statut indépendant", () => {
+    for (const e of b.entites) {
+      const c = charteDe(e);
+      expect(contraste(c.fond, "#ffffff"), e.nom).toBeGreaterThanOrEqual(4.5);
+      expect(contraste(c.accent, c.fond), e.nom).toBeGreaterThanOrEqual(1.25);
+      for (const l of LOCALES) {
+        const k = rapport(e.id, l).couverture;
+        expect(k.anneaux.length, e.nom).toBeGreaterThan(0);
+        expect(k.chiffres.length, e.nom).toBeGreaterThan(0);
+        expect(k.statut).toContain(e.nom);
+        expect(svgCouverture(k, c, l === "ar")).not.toMatch(/NaN|undefined/);
+      }
     }
   });
 

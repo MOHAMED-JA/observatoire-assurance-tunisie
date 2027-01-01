@@ -12,6 +12,7 @@ import { fmtNumber, type SiteLocale } from "./format";
 import { getBenchDict } from "./i18n-benchmark";
 import { benchBranchEn } from "./i18n-benchmark-en";
 import { indHint } from "./ind-hints";
+import type { Anneau, Couverture } from "./rapport-charte";
 import { getRapportDict, type RapportDict } from "./rapport-textes";
 
 export type Ton = "bon" | "mauvais" | null;
@@ -28,7 +29,7 @@ export type Bloc =
   | { g: "graphique"; titre: string; graph: Graphique }
   | { g: "lien"; x: string; url: string };
 
-export interface Rapport { titre: string; sousTitre: string; mention: string; avertissement: string; blocs: Bloc[] }
+export interface Rapport { titre: string; sousTitre: string; mention: string; avertissement: string; couverture: Couverture; blocs: Bloc[] }
 export interface RapportInput {
   b: Benchmark; year: number; locale: SiteLocale; site: string;
   /** Compagnie ou groupe ; absent : rapport de toutes les compagnies. */
@@ -608,6 +609,26 @@ function chapitresMarche(o: O): Bloc[] {
 
 // ------------------------------------------------------------------------------------------------ rapport complet
 
+/** Couverture : quatre chiffres publiés au plus et le dessin du portefeuille (ou des primes par exercice s'il n'y a qu'une ou deux branches). */
+function couverture(o: O, e: Entite | undefined): Couverture {
+  const { t, b, year } = o, k = t.couv, M = (c: string, y = year) => b.marche[String(y)]?.[`M.F.${c}`] ?? null;
+  const pr = (c: string, y = year) => (e ? o.v(e, `F.${c}`, y) : M(c, y)), tot = pr("total"), avant = pr("total", year - 1);
+  const rn = e ? o.v(e, "RN") : marketMembers(b).reduce((s, x) => s + (o.v(x, "RN") ?? 0), 0);
+  const ch: [string, string | null][] = [
+    [k.primes, tot === null ? null : `${o.mdt(tot)} ${k.mdt}`],
+    e ? [k.part, o.val(e, "part.total") === null ? null : o.f(e, "part.total")] : [k.compagnies, String(marketMembers(b).length)],
+    [k.rn, rn === null ? null : `${o.mdt(rn)} ${k.mdt}`],
+    e ? [k.roe, o.val(e, "roe") === null ? null : o.f(e, "roe")] : [k.croissance, null],
+    [k.croissance, tot !== null && avant ? o.pctS(tot / avant - 1) : null],
+  ];
+  const branches = TOUTES.map((c) => ({ nom: o.br(c), v: pr(c) })).filter((q): q is { nom: string; v: number } => q.v !== null && q.v > 0 && !!tot && q.v / tot >= 0.0005).sort((p, q) => q.v - p.v);
+  const mix = branches.length > 2;
+  const anneaux: Anneau[] = mix ? branches.map((q) => ({ nom: q.nom, texte: o.pctN(q.v / tot!), valeur: q.v }))
+    : b.annees.filter((y) => y <= year).reverse().flatMap((y) => { const v = pr("total", y); return v ? [{ nom: String(y), texte: o.mdt(v), valeur: v }] : []; });
+  return { chiffres: ch.filter((q): q is [string, string] => q[1] !== null).slice(0, 4).map(([nom, valeur]) => ({ nom, valeur })), anneaux,
+    legende: fill(mix ? k.mix : k.annees, { y: year }), statut: e ? fill(k.statut, { e: e.nom }) : k.statutMarche };
+}
+
 export function construireRapport(x: RapportInput): Rapport {
   const o = outils(x), { t, b, year, locale } = o, e = x.focus, bd = getBenchDict(locale);
   const blocs = e ? chapitresEntite(o, x, e) : chapitresMarche(o);
@@ -639,6 +660,6 @@ export function construireRapport(x: RapportInput): Rapport {
   blocs.push({ g: "lien", x: t.lien, url: x.site });
   return {
     titre: e ? e.nom : t.marcheTitre, sousTitre: `${t.rapport} · ${fill(t.exercice, { y: year })}`, mention: e ? fill(t.compare, { m: x.modeNom }) : fill(t.nbComp, { n: marketMembers(b).length }),
-    avertissement: t.avertissement, blocs,
+    avertissement: t.avertissement, couverture: couverture(o, e), blocs,
   };
 }
