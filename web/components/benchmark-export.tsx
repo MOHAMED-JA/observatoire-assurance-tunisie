@@ -20,7 +20,7 @@ export function BenchmarkExport({ locale, b, e, year, mode, members, formules }:
   locale: SiteLocale; b: Benchmark; e: Entite; year: number; mode: Mode; members: Entite[]; formules: string;
 }) {
   const t = getBenchDict(locale), r = getRapportDict(locale);
-  const [theme, setTheme] = useState<"sombre" | "clair">("sombre");
+  const [theme, setTheme] = useState<"sombre" | "clair">("clair");
   const [lang, setLang] = useState<SiteLocale>(locale);
   const [portee, setPortee] = useState<"une" | "toutes">("une");
   const [busy, setBusy] = useState<Sorte | null>(null);
@@ -53,13 +53,14 @@ export function BenchmarkExport({ locale, b, e, year, mode, members, formules }:
         }
       } else {
         const d = mod.exportDict(lang);
+        const logoUrl = focus.logo ? `${BASE}/${focus.logo}` : mod.LOGO_SITE;
         const motWord = async () => {
-          const [{ construireWord }, { charteDe }, img] = await Promise.all([import("@/lib/rapport-word"), import("@/lib/rapport-charte"), mod.logoData(focus.logo ? `${BASE}/${focus.logo}` : mod.LOGO_SITE, 1000)]);
+          const [{ construireWord }, { charteDe }, img] = await Promise.all([import("@/lib/rapport-word"), import("@/lib/rapport-charte"), mod.logoData(logoUrl, 1000)]);
           const logo = img && { ratio: img.ratio, px: img.px, octets: Uint8Array.from(atob(img.data.slice(img.data.indexOf(",") + 1)), (z) => z.charCodeAt(0)) };
           return construireWord(mod.rapportDe(input), { locale: lang, charte: charteDe(focus), logo, nomSite: d.site, sommaire: d.summary, propos: r.couv.titre });
         };
-        const blob = kind === "pptx" ? await mod.buildBenchPptx({ ...input, logoUrl: focus.logo ? `${BASE}/${focus.logo}` : null })
-          : kind === "xlsx" ? await mod.buildBenchXlsx(input)
+        const blob = kind === "pptx" ? await mod.buildBenchPptx({ ...input, logoUrl })
+          : kind === "xlsx" ? await mod.buildBenchXlsx({ ...input, logoUrl })
             : await motWord();
         const url = URL.createObjectURL(blob);
         enregistrer(url, name);
@@ -80,7 +81,7 @@ export function BenchmarkExport({ locale, b, e, year, mode, members, formules }:
       <div className="mt-4 flex flex-wrap items-end gap-4">
         <Segmented label={r.ui.contenu} value={portee} onChange={setPortee} options={[{ value: "une", label: r.ui.une }, { value: "toutes", label: r.ui.toutes }]} />
         <Segmented label={t.exportLang} value={lang} onChange={setLang} options={[{ value: "fr", label: "Français", lang: "fr" }, { value: "ar", label: "العربية", lang: "ar" }, { value: "en", label: "English" }]} />
-        <Segmented label={`${t.exportTheme} (PowerPoint, Excel)`} value={theme} onChange={setTheme} options={[{ value: "sombre", label: t.exportDark }, { value: "clair", label: t.exportLight }]} />
+        <Segmented label={`${t.exportTheme} (PowerPoint, Excel)`} value={theme} onChange={setTheme} options={[{ value: "clair", label: t.exportLight }, { value: "sombre", label: t.exportDark }]} />
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {SORTES.map(({ k, icone: Icone }) => (

@@ -4,6 +4,7 @@ import { inkOn, marketMembers, peerSet, prepareBenchmark, valueOf, type Benchmar
 import {
   buildBenchPptx, buildBenchXlsx, buildPlan, consolidated, entiteMarche, exportDict, fileName, fit, fmtCell, heat, palette, techTable, usedDocuments,
 } from "@/lib/benchmark-export";
+import { charteDe, contraste } from "@/lib/rapport-charte";
 import { getRapportDict } from "@/lib/rapport-textes";
 import { MIME } from "@/lib/selection-export";
 import { load } from "./load";
@@ -65,19 +66,21 @@ describe("plan des exports", () => {
 });
 
 describe("couleurs et formats", () => {
-  it("palette : couleur de la compagnie adaptée au fond, encre lisible", () => {
-    expect(palette(bh, "sombre").brand).toBe(bh.couleur.sombre.slice(1).toUpperCase());
-    expect(palette(bh, "clair").brand).toBe(bh.couleur.clair.slice(1).toUpperCase());
+  it("palette : la charte du Word et du PDF, textes lisibles sur chaque fond", () => {
+    expect(`#${palette(bh, "clair").brand}`.toLowerCase()).toBe(charteDe(bh).fond.toLowerCase());
+    for (const e of [...b.entites, entiteMarche("fr")]) for (const th of ["clair", "sombre"] as const) {
+      const p = palette(e, th), paires = [[p.brand, p.bg], [p.ink, p.surface], [p.ink2, p.bg], [p.ink2, p.zebra], [p.ink, p.zebra], [p.ink, p.brandSoft], [p.headInk, p.head], [p.refInk, p.ref],
+        [p.brandInk, p.brand], [p.focusHeadInk, p.focusHead], [p.heatInk, p.good], [p.heatInk, p.mid], [p.heatInk, p.bad]];
+      for (const [x, y] of paires) expect(contraste(`#${x}`, `#${y}`), `${e.nom} ${th} ${x}/${y}`).toBeGreaterThanOrEqual(4.5);
+    }
     expect(inkOn("#FFFFFF")).toBe("#0b1630");
     expect(inkOn("#072343")).toBe("#ffffff");
   });
   it("palette : deuxième couleur du logo (bleu et rouge de BH), sinon la première", () => {
     expect(bh.couleur.secondaire).toBeDefined();
-    expect(palette(bh, "sombre").brand2).toBe(bh.couleur.secondaire!.sombre.slice(1).toUpperCase());
-    expect(palette(bh, "clair").brand2).toBe(bh.couleur.secondaire!.clair.slice(1).toUpperCase());
+    expect(`#${palette(bh, "clair").brand2}`.toLowerCase()).toBe(charteDe(bh).accent.toLowerCase());
+    expect(palette(bh, "sombre").brand2).toBe(palette(bh, "clair").brand2);
     expect(palette(bh, "clair").brand2).not.toBe(palette(bh, "clair").brand);
-    const mono = { ...bh, couleur: { ...bh.couleur, secondaire: undefined } };
-    expect(palette(mono, "clair").brand2).toBe(palette(mono, "clair").brand);
   });
   it("échelle de couleur : meilleur en vert selon le sens, rien sans sens ni avec moins de trois valeurs", () => {
     const p = palette(bh, "clair");
@@ -114,13 +117,19 @@ describe("fichiers", () => {
       const names = [...wb.matchAll(/<sheet [^>]*?name="([^"]*)"/g)].map((m) => m[1]!.replace(/&amp;/g, "&").replace(/&apos;|&#39;/g, "'"));
       const f = getRapportDict(locale).feuilles, plan = exportDict(locale).sheets.map((s) => s.slice(0, 31)), an = [...b.annees].reverse();
       // l'analyse d'abord, puis le plan de référence ; tous les ratios et montants publiés avant les points d'attention
-      expect(names).toEqual([f.analyse, ...plan.slice(0, 13), ...an.map((y) => `${f.ratios} ${y}`), ...an.slice(0, 2).map((y) => `${f.montants} ${y}`), ...plan.slice(13)]);
+      expect(names).toEqual([getRapportDict(locale).couv.feuille, f.analyse, ...plan.slice(0, 13), ...an.map((y) => `${f.ratios} ${y}`), ...an.slice(0, 2).map((y) => `${f.montants} ${y}`), ...plan.slice(13)]);
       const strings = await z.file("xl/sharedStrings.xml")!.async("string");
       expect(strings).toContain(bh.nom);
       const styles = await z.file("xl/styles.xml")!.async("string");
       expect(styles).toContain(palette(bh, theme).brand);
       expect(styles).toContain(palette(bh, theme).brand2);
       if (locale === "ar") expect(await z.file("xl/worksheets/sheet1.xml")!.async("string")).toContain('rightToLeft="1"');
+      expect(styles.includes('readingOrder="2"')).toBe(locale === "ar");
+      // une seule page imprimée pour la couverture, les autres feuilles sur la largeur ; onglets à la couleur de la marque
+      const s1 = await z.file("xl/worksheets/sheet1.xml")!.async("string"), s2 = await z.file("xl/worksheets/sheet2.xml")!.async("string");
+      expect([s1.includes('fitToHeight="1"'), s2.includes('fitToHeight="0"')]).toEqual([true, true]);
+      expect(s2).toContain(`<tabColor rgb="FF${palette(bh, "clair").brand}"/>`);
+      expect(s1).toContain("HYPERLINK(");
     }
   }, 30000);
 
@@ -135,6 +144,8 @@ describe("fichiers", () => {
       expect(s3).toContain(palette(bh, theme).brand);
       expect(s3).toContain(palette(bh, theme).brand2);
       expect(await z.file("ppt/slides/slide1.xml")!.async("string")).toContain(palette(bh, theme).brand2);
+      // arabe : chaque paragraphe est déclaré de droite à gauche, sinon les phrases avec chiffres se lisent à l'envers
+      if (locale === "ar") for (const pp of s3.match(/<a:p>.*?<\/a:p>/gs)!.filter((m) => /[\u0600-\u06ff]/.test(m))) expect(pp).toContain('rtl="1"');
       const s22 = await z.file(`ppt/slides/slide${slides.length - 1}.xml`)!.async("string");
       expect(s22).toContain(exportDict(locale).strengths);
       const charts = Object.keys(z.files).filter((f) => /^ppt\/charts\/chart\d+\.xml$/.test(f));

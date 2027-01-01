@@ -4140,6 +4140,10 @@ test("Benchmark : le rapport d'analyse se télécharge en Word, PowerPoint et Ex
     const [d] = await Promise.all([page.waitForEvent("download"), boite.getByTestId(`bm-export-${sorte}`).click()]);
     expect(d.suggestedFilename()).toMatch(motif);
     await expect(page.getByTestId("bm-export-note")).toContainText(d.suggestedFilename());
+    // couverture dessinée et logo de la compagnie dans les trois fichiers
+    const { default: JSZip } = await import("jszip"), { readFile } = await import("node:fs/promises");
+    const z = await JSZip.loadAsync(await readFile(await d.path()));
+    expect(Object.keys(z.files).filter((f) => /\/media\/.+\.png$/.test(f)).length, sorte).toBeGreaterThan(1);
   }
   await boite.getByRole("radio", { name: "Toutes les compagnies" }).click();
   const [d] = await Promise.all([page.waitForEvent("download"), boite.getByTestId("bm-export-docx").click()]);

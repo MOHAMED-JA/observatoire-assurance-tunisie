@@ -5,6 +5,7 @@
  * page, aux couleurs de la compagnie choisie, en thème sombre ou clair, en français, en arabe ou en anglais (textes anglais : benchmark-export-en.ts).
  * Une valeur absente reste « ND » (non disponible) : rien n'est estimé, sauf la marge de solvabilité (signalée).
  */
+import { charteDe, contraste, PAYSAGE, svgCouverture, svgCouverturePaysage, titrePaysage } from "./rapport-charte";
 import {
   aggregate, attentionPoints, gap, inkOn, label, marketMembers, motifAbsence, unitFormat, valueOf, type Benchmark, type Entite, type Indicateur,
 } from "./benchmark";
@@ -17,7 +18,7 @@ import { nomPoste } from "./benchmark-preuve";
 import { construireRapport, type Bloc, type Rapport, type Ton } from "./rapport";
 import { pngGraphique, svgGraphique, hauteur, LARGEUR, TEINTES } from "./rapport-graphiques";
 import { getRapportDict } from "./rapport-textes";
-import { conformXlsx, MIME } from "./selection-export";
+import { conformXlsx, MIME, sansDossiers } from "./selection-export";
 
 export type Theme = "sombre" | "clair";
 export type Fmt = "mdt" | "pct" | "x" | "rank" | "nb" | "kdt";
@@ -351,20 +352,24 @@ function mix(a: string, b: string, w: number): string {
 export interface Palette {
   bg: string; surface: string; head: string; headInk: string; ink: string; ink2: string; line: string;
   brand: string; brandInk: string; brandSoft: string; brand2: string; good: string; mid: string; bad: string; heatInk: string;
+  /** Colonne de la compagnie dans un en-tête ; ligne de référence ; une ligne sur deux. */
+  focusHead: string; focusHeadInk: string; ref: string; refInk: string; zebra: string;
 }
 
-/** Palette de l'export : fond, encre et couleur de la compagnie (variante adaptée au fond). */
+/** Encre d'un aplat : celle du site, ou noir/blanc quand une couleur moyenne ne lui laisse pas 4,5:1. */
+const encre = (fond: string) => hex([inkOn(fond), "#ffffff", "#000000"].find((c) => contraste(c, fond) >= 4.5) ?? "#000000");
+
+/** Palette de l'export : la charte du logo (la même que le Word et le PDF), sur fond blanc ou sur fond sombre teinté. */
 export function palette(e: Entite, theme: Theme): Palette {
-  const brand = hex(theme === "sombre" ? e.couleur.sombre : e.couleur.clair);
-  const brandInk = hex(inkOn(`#${brand}`));
-  // deuxième couleur du logo, si elle existe (sinon la première) : accents décoratifs seulement
-  const sec = e.couleur.secondaire;
-  const brand2 = sec ? hex(theme === "sombre" ? sec.sombre : sec.clair) : brand;
-  return theme === "sombre"
-    ? { bg: "0B0F19", surface: "121A2B", head: "1A2540", headInk: "E8EEF8", ink: "E8EEF8", ink2: "9AA8C4", line: "26324D",
-        brand, brandInk, brandSoft: mix("121A2B", brand, 0.28), brand2, good: "1E5A3A", mid: "5A4D17", bad: "6A2328", heatInk: "F1F5FB" }
-    : { bg: "FFFFFF", surface: "FFFFFF", head: "0B1630", headInk: "FFFFFF", ink: "0B1630", ink2: "4A5878", line: "D7DEEA",
-        brand, brandInk, brandSoft: mix("FFFFFF", brand, 0.14), brand2, good: "B7E1C1", mid: "FFE9A8", bad: "F6B8B8", heatInk: "0B1630" };
+  const ch = charteDe(e), fond = hex(ch.fond), accent = hex(ch.accent), commun = { brand2: accent, focusHead: accent, focusHeadInk: encre(ch.accent) };
+  if (theme === "clair") return { ...commun, bg: "FFFFFF", surface: "FFFFFF", head: fond, headInk: "FFFFFF", ink: "0B1630", ink2: "4A5878", line: "DFE5EF", brand: fond, brandInk: "FFFFFF",
+    brandSoft: hex(ch.moyen), zebra: hex(ch.doux), ref: hex(ch.sombre), refInk: "FFFFFF", good: "CDEBD6", mid: "FFF0C2", bad: "F9CFCC", heatInk: "0B1630" };
+  const surface = mix(fond, "0B0F19", 0.78);
+  let brand = hex(e.couleur.sombre); // éclaircie au besoin : elle sert aussi aux titres
+  while (contraste(`#${brand}`, `#${surface}`) < 4.6) brand = mix(brand, "FFFFFF", 0.06);
+  const head = mix(fond, "000000", 0.3);
+  return { ...commun, bg: mix(fond, "080B12", 0.88), surface, head, headInk: "F1F5FB", ink: "E8EEF8", ink2: "AAB6CF", line: mix(surface, "FFFFFF", 0.14), brand, brandInk: encre(`#${brand}`),
+    brandSoft: mix(surface, brand, 0.28), zebra: mix(surface, "FFFFFF", 0.04), ref: head, refInk: "F1F5FB", good: "1E5A3A", mid: "5A4D17", bad: "6A2328", heatInk: "F1F5FB" };
 }
 
 /** Couleur d'échelle (rouge → jaune → vert) d'une valeur dans sa colonne, selon le sens favorable. */
@@ -405,7 +410,7 @@ export function usedDocuments(b: Benchmark, ents: Entite[], year: number): strin
 // ------------------------------------------------------------------------------------------------ Excel
 
 type XCell = { value: string | number | null; type?: unknown; format?: string; fontWeight?: "bold"; textColor?: string; backgroundColor?: string;
-  wrap?: boolean; align?: "left" | "center" | "right"; borderColor?: string; bottomBorderColor?: string; bottomBorderStyle?: "medium"; fontSize?: number; span?: number } | null;
+  wrap?: boolean; align?: "left" | "center" | "right"; borderColor?: string; bottomBorderColor?: string; bottomBorderStyle?: "medium" | "thin"; alignVertical?: "center"; height?: number; fontSize?: number; span?: number } | null;
 
 export interface ExportInput {
   b: Benchmark; focus: Entite; year: number; mode: string; members: Entite[]; peerOf: (y: number) => Entite[]; locale: SiteLocale; theme: Theme; site: string;
@@ -434,7 +439,7 @@ export function nombreDe(s: string, locale: SiteLocale): { v: number; format: st
   return { v: (signe * v) / (u === "%" ? 100 : 1), format: m[1] === "+" || u === "pt" || u === "نقطة" ? `+${base};-${base}` : base };
 }
 
-export async function buildBenchXlsx(entree: ExportInput): Promise<Blob> {
+export async function buildBenchXlsx(entree: ExportInput & { logoUrl?: string | null }): Promise<Blob> {
   const x = avecReference(entree);
   const { default: writeXlsxFile } = await import("write-excel-file/browser");
   const { b, focus, year, locale, theme } = x;
@@ -443,14 +448,37 @@ export async function buildBenchXlsx(entree: ExportInput): Promise<Blob> {
   const plan = buildPlan(b, focus, year, x.mode, x.peerOf, locale), rap = rapportDe(x), tr = getRapportDict(locale), tout = focus.id === TOUTES;
   const rtl = locale === "ar";
   const c = (s: string) => `#${s}`;
-  const base = { backgroundColor: c(p.surface), textColor: c(p.ink), borderColor: c(p.line) };
-  const title = (s: string): XCell => ({ value: s, fontWeight: "bold", fontSize: 14, backgroundColor: c(p.bg), textColor: c(p.brand),
-    bottomBorderColor: c(p.brand2), bottomBorderStyle: "medium" });
-  const sub = (s: string): XCell => ({ value: s, backgroundColor: c(p.bg), textColor: c(p.ink2) });
-  const head = (s: string, focusCol = false): XCell => ({ value: s, fontWeight: "bold", wrap: true, align: "center",
-    backgroundColor: c(focusCol ? p.brand : p.head), textColor: c(focusCol ? p.brandInk : p.headInk), borderColor: c(p.line) });
+  const octets = (data: string) => new Blob([Uint8Array.from(atob(data.slice(data.indexOf(",") + 1)), (z) => z.charCodeAt(0))], { type: "image/png" });
+  const logo = await logoData(entree.logoUrl ?? null, 600);
+  /** Logo à sa taille (px), dans une boîte ; un petit logo n'est pas agrandi jusqu'au flou. */
+  const imageLogo = (l: number, h: number, o: { offsetX?: number; offsetY?: number }) => {
+    const w = Math.min(l, h * logo!.ratio, logo!.px * 1.1), ht = w / logo!.ratio;
+    return { content: octets(logo!.data), contentType: "image/png", width: Math.round(w), height: Math.round(ht), dpi: 96, anchor: { row: 1, column: 1 }, offsetX: o.offsetX ?? 0, offsetY: Math.round((o.offsetY ?? 0) + (h - ht) / 2), title: focus.nom };
+  };
+  const base = { alignVertical: "center" as const, backgroundColor: c(p.surface), textColor: c(p.ink), borderColor: c(p.line) };
+  const rlm = rtl ? "\u200f" : ""; // phrase arabe qui commence par un nom latin
+  const title = (s: string): XCell => ({ value: s && rlm + s, fontWeight: "bold", fontSize: 14, backgroundColor: c(p.bg), textColor: c(p.brand),
+    bottomBorderColor: c(p.brand2), bottomBorderStyle: "medium", height: 24 });
+  const sub = (s: string): XCell => ({ value: s && rlm + s, backgroundColor: c(p.bg), textColor: c(p.ink2) });
+  const head = (s: string, focusCol = false): XCell => ({ value: s, fontWeight: "bold", wrap: true, align: "center", alignVertical: "center",
+    backgroundColor: c(focusCol ? p.focusHead : p.head), textColor: c(focusCol ? p.focusHeadInk : p.headInk), borderColor: c(p.line), bottomBorderColor: c(p.brand2), bottomBorderStyle: "medium" });
   const fmtX = (f: Fmt) => (f === "mdt" ? "#,##0.00" : f === "x" ? '0.00" x"' : f === "rank" || f === "nb" ? "#,##0" : f === "kdt" ? "#,##0," : "0.0%");
-  const pad = (row: XCell[], n: number): XCell[] => [...row, ...Array.from({ length: Math.max(0, n - row.length) }, () => ({ value: null, backgroundColor: c(p.bg) }))];
+  const pad = (row: XCell[], n: number): XCell[] => { // le filet d'un titre court sur toute la largeur
+    const f = row[0]?.bottomBorderStyle === "medium" && row[0].fontSize === 14 ? { bottomBorderColor: c(p.brand2), bottomBorderStyle: "medium" as const } : {};
+    return [...row, ...Array.from({ length: Math.max(0, n - row.length) }, () => ({ value: null, backgroundColor: c(p.bg), ...f }))];
+  };
+  /** Hauteur d'une ligne d'en-têtes : celle du texte le plus long, mot à mot, dans la largeur de sa colonne. */
+  const hauteTete = (row: XCell[], first: number, rest: number): XCell[] => {
+    if (!row.some((z) => z?.fontWeight === "bold" && z.wrap && z.align === "center")) return row;
+    const lignes = row.map((z, k) => {
+      if (typeof z?.value !== "string") return 1;
+      const max = (k ? rest * (z.span ?? 1) : first) * 0.84;
+      let n = 1, l = 0;
+      for (const mot of z.value.split(" ")) { const m = mot.length + (l ? 1 : 0); if (l && l + m > max) { n++; l = mot.length; } else l += m; n += Math.max(0, Math.ceil(l / max) - 1); if (l > max) l %= max; }
+      return n;
+    });
+    return [{ ...(row[0] ?? { value: null }), height: 8 + 13.5 * Math.max(...lignes) }, ...row.slice(1)];
+  };
 
   const tableRows = (tb: Table): XCell[][] => {
     const width = tb.head.length;
@@ -462,10 +490,11 @@ export async function buildBenchXlsx(entree: ExportInput): Promise<Blob> {
       out.push(g);
     }
     out.push(tb.head.map((h, i) => head(h, tb.focusCol !== undefined && i - 1 === tb.focusCol)));
-    for (const r of tb.rows) {
+    for (const [n, r] of tb.rows.entries()) {
+      const nu = n % 2 ? p.zebra : p.surface;
       const strong = r.focus || r.reference;
       const lab: XCell = { value: r.label, fontWeight: strong || r.ratio ? "bold" : undefined, ...base,
-        backgroundColor: c(r.focus ? p.brand : r.reference ? p.head : p.surface), textColor: c(r.focus ? p.brandInk : r.reference ? p.headInk : p.ink) };
+        backgroundColor: c(r.focus ? p.brand : r.reference ? p.ref : nu), textColor: c(r.focus ? p.brandInk : r.reference ? p.refInk : p.ink) };
       const cells: XCell[] = r.cells.map((val, i) => {
         // coloration : par colonne pour les tableaux en lignes, par ligne pour les comptes techniques
         const colVals = tb.focusCol !== undefined ? r.cells : tb.rows.filter((z) => !z.reference).map((z) => z.cells[i] ?? null);
@@ -474,8 +503,8 @@ export async function buildBenchXlsx(entree: ExportInput): Promise<Blob> {
         return {
           ...base, value: val, type: val === null ? undefined : Number, format: fmtX(r.cellFmt?.[i] ?? r.fmt), align: "right",
           ...(val === null ? { value: mention(r.motifs?.[i], locale), type: String } : {}),
-          backgroundColor: c(h ?? (isFocus ? p.brandSoft : r.reference ? p.head : p.surface)),
-          textColor: c(h ? p.heatInk : r.reference ? p.headInk : p.ink), fontWeight: strong || isFocus ? "bold" : undefined,
+          backgroundColor: c(h ?? (isFocus ? p.brandSoft : r.reference ? p.ref : nu)),
+          textColor: c(h ? p.heatInk : r.reference ? p.refInk : p.ink), fontWeight: strong || isFocus ? "bold" : undefined,
         };
       });
       out.push([lab, ...cells]);
@@ -484,18 +513,18 @@ export async function buildBenchXlsx(entree: ExportInput): Promise<Blob> {
     return out;
   };
 
-  const sheets: { sheet: string; data: XCell[][]; columns: { width: number }[]; rightToLeft?: boolean; showGridLines?: boolean; stickyRowsCount?: number; stickyColumnsCount?: number }[] = [];
+  const sheets: { sheet: string; data: XCell[][]; columns: { width: number }[]; rightToLeft?: boolean; showGridLines?: boolean; stickyRowsCount?: number; stickyColumnsCount?: number; images?: unknown[] }[] = [];
   const add = (name: string, data: XCell[][], first = 38, rest = 11, fige?: { stickyRowsCount: number; stickyColumnsCount: number }) => {
     const n = Math.max(1, ...data.map((r) => r.length));
     // une case « ND » est du texte : pas de format numérique (write-excel-file le refuse)
-    const clean = data.map((r) => r.map((cell) => (cell && typeof cell.value === "string" && cell.type !== "Formula" ? { ...cell, type: String, format: undefined } : cell)));
-    sheets.push({ sheet: name.slice(0, 31), data: clean, rightToLeft: rtl, showGridLines: false, ...fige, columns: [{ width: first }, ...Array.from({ length: n - 1 }, () => ({ width: rest }))] });
+    const clean = [[{ value: null, height: 40, backgroundColor: c("FFFFFF") } as XCell, ...Array.from({ length: n - 1 }, () => ({ value: null, backgroundColor: c("FFFFFF") }) as XCell)], ...data.map((r) => hauteTete(r, first, rest))].map((r) => r.map((cell) => (cell && typeof cell.value === "string" && cell.type !== "Formula" ? { ...cell, type: String, format: undefined } : cell)));
+    sheets.push({ sheet: name.slice(0, 31), data: clean, rightToLeft: rtl, showGridLines: false, ...fige, ...(logo ? { images: [imageLogo(240, 42, { offsetX: 4, offsetY: 5 })] } : {}), columns: [{ width: first }, ...Array.from({ length: n - 1 }, () => ({ width: rest }))] });
   };
 
   // Analyse : le rapport complet, texte et tableaux (les nombres restent des nombres)
   const LARG = 11, vide = () => ({ value: null, backgroundColor: c(p.bg) }) as XCell;
   const phrase = (s: string, o: Partial<NonNullable<XCell>> = {}): XCell[] => [
-    { value: s, wrap: true, span: LARG, backgroundColor: c(p.bg), textColor: c(p.ink), height: 15 * Math.ceil(s.length / 150), ...o } as XCell, ...Array.from({ length: LARG - 1 }, () => null)];
+    { value: s, wrap: true, span: LARG, backgroundColor: c(p.bg), textColor: c(p.ink), alignVertical: "center", height: 2 + 15 * Math.ceil(s.length / 175), ...o } as XCell, ...Array.from({ length: LARG - 1 }, () => null)];
   const fondTon = (q: Ton | undefined) => (q === "bon" ? p.good : q === "mauvais" ? p.bad : null);
   const analyse: XCell[][] = [pad([title(`${rap.titre} — ${rap.sousTitre}`)], LARG), phrase(rap.mention, { textColor: c(p.ink2) }), phrase(rap.avertissement, { textColor: c(p.ink2) })];
   let chapitre = "";
@@ -508,11 +537,11 @@ export async function buildBenchXlsx(entree: ExportInput): Promise<Blob> {
     else if (z.g === "puce") analyse.push(phrase(`${z.ton === "bon" ? "▲" : z.ton === "mauvais" ? "▼" : "•"} ${z.x}`, fondTon(z.ton) ? { backgroundColor: c(fondTon(z.ton)!), textColor: c(p.heatInk) } : {}));
     else if (z.g === "tableau") {
       if (z.titre) analyse.push(phrase(z.titre, { fontWeight: "bold" }));
-      analyse.push(pad(z.tete.map((h) => head(h)), LARG));
-      for (const l of z.lignes) analyse.push(pad(l.c.map((s, k) => {
+      analyse.push(z.texte ? z.tete.flatMap((h, k) => (k < z.tete.length - 1 ? [head(h)] : [{ ...head(h)!, span: LARG - k }, ...Array.from({ length: LARG - k - 1 }, () => null)])) : pad(z.tete.map((h) => head(h)), LARG));
+      for (const [nl, l] of z.lignes.entries()) analyse.push(pad(l.c.map((s, k) => {
         const n = k && !z.texte ? nombreDe(s, locale) : null, f = fondTon(l.tons?.[k]);
         const long = z.texte && k === l.c.length - 1; // la dernière colonne d'un tableau de texte occupe toute la largeur
-        return { ...base, backgroundColor: c(f ?? (l.fort ? p.brandSoft : p.surface)), textColor: c(f ? p.heatInk : p.ink), fontWeight: l.fort ? "bold" : undefined, wrap: !n,
+        return { ...base, backgroundColor: c(f ?? (l.fort ? p.brandSoft : nl % 2 ? p.zebra : p.surface)), textColor: c(f ? p.heatInk : p.ink), fontWeight: l.fort ? "bold" : undefined, wrap: !n,
           ...(n ? { value: n.v, type: Number, format: n.format, align: "right" } : { value: s, align: k && !z.texte ? "right" : undefined }),
           ...(long ? { span: LARG - k, height: 15 * Math.ceil(s.length / 110) } : {}) } as XCell;
       }).concat(z.texte ? Array.from({ length: LARG - l.c.length }, () => null) : []), LARG));
@@ -543,20 +572,20 @@ export async function buildBenchXlsx(entree: ExportInput): Promise<Blob> {
   }
   // tous les ratios et tous les montants publiés, compagnie par compagnie (valeurs exactes, sans arrondi)
   const gens = [...b.entites].filter((e) => e.categorie !== "reassurance").sort((e, f) => (e.type === f.type ? (v(f, year, "F.total") ?? -1) - (v(e, year, "F.total") ?? -1) : e.type === "societe" ? -1 : 1));
-  const fige = { stickyRowsCount: 3, stickyColumnsCount: 1 };
+  const fige = { stickyRowsCount: 4, stickyColumnsCount: 1 };
   const moi = (e: Entite) => e.id === focus.id;
   for (const y of [...ys].reverse()) {
     add(`${tr.feuilles.ratios} ${y}`, [pad([title(`${tr.feuilles.ratios} ${y}`)], gens.length + 2), pad([sub(tr.absences)], gens.length + 2),
       [head(t.indicator), ...gens.map((e) => head(e.nom, moi(e))), head(t.ref)],
-      ...b.indicateurs.map((i) => [{ ...base, value: label(i, locale) } as XCell, ...[...gens.map((e) => ({ x: valueOf(e, i.code, y), m: mention(motifAbsence(e, i.code, y), locale), moi: moi(e) })),
-        { x: aggregate(b, i, marketMembers(b), y).value, m: t.na, moi: false }].map((q) => ({ ...base, backgroundColor: c(q.moi ? p.brandSoft : p.surface), value: q.x ?? q.m, type: q.x === null ? String : Number, format: fmtX(fmtOfUnit(i.unite)), align: "right" }) as XCell)])], 52, 14, fige);
+      ...b.indicateurs.map((i, ni) => [{ ...base, backgroundColor: c(ni % 2 ? p.zebra : p.surface), value: label(i, locale) } as XCell, ...[...gens.map((e) => ({ x: valueOf(e, i.code, y), m: mention(motifAbsence(e, i.code, y), locale), moi: moi(e) })),
+        { x: aggregate(b, i, marketMembers(b), y).value, m: t.na, moi: false }].map((q) => ({ ...base, backgroundColor: c(q.moi ? p.brandSoft : ni % 2 ? p.zebra : p.surface), value: q.x ?? q.m, type: q.x === null ? String : Number, format: fmtX(fmtOfUnit(i.unite)), align: "right" }) as XCell)])], 52, 14, fige);
   }
   const postes = Object.keys(b.libelles).filter((k) => gens.some((e) => v(e, year, k) !== null));
   for (const y of [...ys].reverse().slice(0, 2)) {
     add(`${tr.feuilles.montants} ${y}`, [pad([title(`${tr.feuilles.montants} ${y}`)], gens.length + 1), pad([sub(tr.feuilles.montantsNote)], gens.length + 1),
       [head(tr.feuilles.poste), ...gens.map((e) => head(e.nom, moi(e)))],
-      ...postes.map((k) => { const br = k.includes(".") && !k.startsWith("F.") && !k.startsWith("SOL") && !k.startsWith("EFF") ? k.split(".")[0]! : null; return [{ ...base, value: br && locale !== "en" && !nomPoste(b, k, locale).includes(branchName(b, br, locale)) ? `${nomPoste(b, k, locale)} — ${branchName(b, br, locale)}` : nomPoste(b, k, locale) } as XCell,
-        ...gens.map((e) => { const q = v(e, y, k); return { ...base, backgroundColor: c(moi(e) ? p.brandSoft : p.surface), value: q ?? "—", type: q === null ? String : Number, format: "#,##0", align: "right" } as XCell; })]; })], 52, 15, fige);
+      ...postes.map((k, nk) => { const br = k.includes(".") && !k.startsWith("F.") && !k.startsWith("SOL") && !k.startsWith("EFF") ? k.split(".")[0]! : null; return [{ ...base, backgroundColor: c(nk % 2 ? p.zebra : p.surface), value: br && locale !== "en" && !nomPoste(b, k, locale).includes(branchName(b, br, locale)) ? `${nomPoste(b, k, locale)} — ${branchName(b, br, locale)}` : nomPoste(b, k, locale) } as XCell,
+        ...gens.map((e) => { const q = v(e, y, k); return { ...base, backgroundColor: c(moi(e) ? p.brandSoft : nk % 2 ? p.zebra : p.surface), value: q ?? "—", type: q === null ? String : Number, format: "#,##0", align: "right" } as XCell; })]; })], 52, 15, fige);
   }
   // points d'attention
   if (!tout) {
@@ -585,8 +614,25 @@ export async function buildBenchXlsx(entree: ExportInput): Promise<Blob> {
     [link(b.solvabilite_methode.source)],
     [null], [head(t.documents)], [link(x.site)], ...docs.map((u) => [link(u)]),
   ], 120, 10);
+  // couverture : le dessin de la charte, puis le sommaire cliquable des feuilles et le statut du document
+  const png = await pngGraphique(svgCouverturePaysage(rap.couverture, charteDe(focus), rtl, { titre: rap.titre, sous: rap.sousTitre, mention: rap.mention, site: t.site }), 1.5);
+  const blanc = (height?: number): XCell[] => [{ value: null, height, backgroundColor: c(p.bg) } as XCell, { value: null, backgroundColor: c(p.bg) } as XCell];
+  const large = (s: string, o: Partial<NonNullable<XCell>> = {}): XCell[] => [{ value: s, type: String, wrap: true, span: 2, height: 15 * Math.ceil(s.length / 165), backgroundColor: c(p.bg), textColor: c(p.ink2), ...o } as XCell, null];
+  const noms = sheets.map((z) => z.sheet), moitie = Math.ceil(noms.length / 2);
+  const versFeuille = (nom: string | undefined, n: number): XCell => (nom === undefined ? blanc()[1]! : { value: `HYPERLINK("#'${nom.replace(/'/g, "''")}'!A1","${nom}")`, type: "Formula", height: 20, fontSize: 12, textColor: c(p.brand), backgroundColor: c(n % 2 ? p.zebra : p.bg),
+    bottomBorderColor: c(p.line), bottomBorderStyle: "thin", alignVertical: "center" } as XCell);
+  const couv: XCell[][] = [
+    ...(png ? Array.from({ length: 32 }, () => blanc(15)) : [[{ value: rap.titre, fontWeight: "bold", fontSize: 26, backgroundColor: c(p.head), textColor: c(p.headInk), height: 46 } as XCell, { value: null, backgroundColor: c(p.head) } as XCell], large(`${rap.sousTitre} · ${rap.mention}`)]),
+    blanc(12), [title(t.summary), title("")],
+    ...Array.from({ length: moitie }, (_, k) => [versFeuille(noms[k], k), versFeuille(noms[k + moitie], k)]),
+    blanc(12), [title(tr.couv.titre), title("")], large(rap.avertissement), large(rap.couverture.statut), ...(png ? [large(rap.couverture.legende)] : []),
+  ];
+  const L = 1120;
+  sheets.unshift({ sheet: tr.couv.feuille, data: couv, rightToLeft: rtl, showGridLines: false, columns: [{ width: 80 }, { width: 80 }],
+    ...(png ? { images: [{ content: octets(png.data), contentType: "image/png", width: L, height: 630, dpi: 96, anchor: { row: 1, column: 1 }, title: rap.titre, description: `${rap.titre}, ${rap.sousTitre}. ${rap.couverture.chiffres.map((z) => `${z.nom} : ${z.valeur}`).join(", ")}. ${rap.couverture.legende}` },
+      ...(logo ? [imageLogo(300, 92, { offsetX: 51, offsetY: 14 })] : [])] } : {}) });
   const blob = await writeXlsxFile(sheets as never, { fontFamily: rtl ? "Arial" : "Calibri", fontSize: 10 } as never).toBlob();
-  return conformXlsx(blob, true);
+  return conformXlsx(blob, true, charteDe(focus).fond, 1, rtl);
 }
 
 // ------------------------------------------------------------------------------------------------ PowerPoint
@@ -635,22 +681,36 @@ export async function buildBenchPptx(entree: ExportInput & { logoUrl: string | n
   const W = 13.33, H = 7.5;
   let n = 0;
 
+  /** Sens de lecture : à répéter sur chaque morceau de texte, sinon une phrase arabe se lit à l'envers. */
+  const sens = { rtlMode: rtl, align: base.align };
+  const ch = charteDe(focus), sections: { nom: string; page: number }[] = [];
+  /** Nouvelle partie : numérotée dans le sommaire et sur chacune de ses diapositives. */
+  const partie = (nom: string) => { sections.push({ nom, page: n + 1 }); };
+  const X = (x0: number, w: number) => (rtl ? W - x0 - w : x0);
+  const plat = (color: string) => ({ fill: { color }, line: { color, width: 0 } });
+  /** Logo collé au bord de fin de lecture (ou de début), jamais agrandi jusqu'au flou. */
+  const poseLogo = (s: ReturnType<typeof pptx.addSlide>, bord: number, yc: number, wMax: number, hMax: number, fin: boolean) => {
+    if (!logo) return 0;
+    const w = Math.min(wMax, hMax * logo.ratio, logo.px / 90), h = w / logo.ratio, x0 = X(fin ? W - bord - w : bord, w);
+    if (theme === "sombre" && fin) s.addShape("rect", { x: x0 - 0.12, y: yc - h / 2 - 0.08, w: w + 0.24, h: h + 0.16, ...plat("FFFFFF") });
+    s.addImage({ data: logo.data, x: x0, y: yc - h / 2, w, h, altText: focus.nom });
+    return w;
+  };
+
   const frame = (title: string, subtitle: string | undefined, src: string) => {
-    const s = pptx.addSlide();
+    const s = pptx.addSlide(), num = sections.length;
     n++;
     s.background = { color: p.bg };
-    // bandeau aux deux couleurs du logo (la secondaire du côté de la fin de lecture)
-    s.addShape("rect", { x: rtl ? W * 0.3 : 0, y: 0, w: W * 0.7, h: 0.08, fill: { color: p.brand }, line: { color: p.brand } });
-    s.addShape("rect", { x: rtl ? 0 : W * 0.7, y: 0, w: W * 0.3, h: 0.08, fill: { color: p.brand2 }, line: { color: p.brand2 } });
-    s.addShape("rect", { x: rtl ? W - 0.5 : 0.35, y: 0.38, w: 0.08, h: 0.55, fill: { color: p.brand }, line: { color: p.brand } });
-    s.addText(title, { ...base, x: 0.55, y: 0.25, w: W - 3.2, h: 0.55, fontSize: 22, bold: true, color: p.ink });
-    if (subtitle) s.addText(subtitle, { ...base, x: 0.55, y: 0.78, w: W - 3.2, h: 0.32, fontSize: 12, color: p.ink2 });
-    if (logo) {
-      s.addShape("roundRect", { x: rtl ? 0.4 : W - 2.0, y: 0.25, w: 1.6, h: 0.8, fill: { color: "FFFFFF" }, line: { color: p.line }, rectRadius: 0.08 });
-      s.addImage({ data: logo.data, ...fit(logo.ratio, { x: rtl ? 0.5 : W - 1.9, y: 0.32, w: 1.4, h: 0.66 }) });
-    }
-    s.addText(fill(t.footer, { s: src, u: x.site }), { ...base, x: 0.55, y: H - 0.4, w: W - 1.6, h: 0.3, fontSize: 8, color: p.ink2 });
-    s.addText(String(n), { ...base, x: W - 0.9, y: H - 0.4, w: 0.5, h: 0.3, fontSize: 9, color: p.ink2, align: "right" });
+    if (num) s.addText(iso(String(num)), { ...base, x: X(0.55, 0.52), y: 0.3, w: 0.52, h: 0.52, margin: 0, fontSize: 17, bold: true, color: p.headInk, fill: { color: p.head }, align: "center", valign: "middle" });
+    const x0 = num ? 1.22 : 0.55, w = W - x0 - 3.1;
+    s.addText(title, { ...base, x: X(x0, w), y: 0.2, w, h: 0.5, margin: 0, fontSize: 23, bold: true, color: p.brand, valign: "middle" });
+    if (subtitle) s.addText(subtitle, { ...base, x: X(x0, w), y: 0.68, w, h: 0.28, margin: 0, fontSize: 12, color: p.ink2, valign: "middle" });
+    poseLogo(s, 0.55, 0.55, 2.3, 0.62, true);
+    // filet aux deux couleurs du logo
+    s.addShape("rect", { x: X(0.55, W - 1.1), y: 1.08, w: W - 1.1, h: 0.03, ...plat(p.brand) });
+    s.addShape("rect", { x: X(0.55, 1.5), y: 1.06, w: 1.5, h: 0.07, ...plat(p.brand2) });
+    s.addText(fill(t.footer, { s: src, u: x.site }), { ...base, x: X(0.55, W - 2.2), y: H - 0.4, w: W - 2.2, h: 0.3, margin: 0, fontSize: 8, color: p.ink2 });
+    s.addText(iso(String(n)), { ...base, x: X(W - 1.05, 0.5), y: H - 0.4, w: 0.5, h: 0.3, margin: 0, fontSize: 10, bold: true, color: p.brand, align: rtl ? "left" : "right" });
     return s;
   };
 
@@ -665,12 +725,13 @@ export async function buildBenchPptx(entree: ExportInput & { logoUrl: string | n
     }
     rows.push(tb.head.map((h, i) => {
       const fc = tb.focusCol !== undefined && i - 1 === tb.focusCol;
-      return { text: i === 0 ? h : iso(h), options: { ...cellOpt(fc ? p.brand : p.head, fc ? p.brandInk : p.headInk, true), align: i === 0 ? base.align : "center" } };
+      return { text: i === 0 ? h : iso(h), options: { ...cellOpt(fc ? p.focusHead : p.head, fc ? p.focusHeadInk : p.headInk, true), align: i === 0 ? base.align : "center" } };
     }));
     const body = tb.rows.filter((r) => !r.reference);
-    for (const r of tb.rows) {
-      const labFill = r.focus ? p.brand : r.reference ? p.head : r.ratio ? p.brandSoft : p.surface;
-      const labInk = r.focus ? p.brandInk : r.reference ? p.headInk : p.ink;
+    for (const [nr, r] of tb.rows.entries()) {
+      const nu = nr % 2 ? p.zebra : p.surface;
+      const labFill = r.focus ? p.brand : r.reference ? p.ref : r.ratio ? p.brandSoft : nu;
+      const labInk = r.focus ? p.brandInk : r.reference ? p.refInk : p.ink;
       rows.push([{ text: r.label, options: { ...cellOpt(labFill, labInk, !!(r.focus || r.reference || r.ratio)) } },
         ...r.cells.map((val, i) => {
           const colVals = tb.focusCol !== undefined ? r.cells : body.map((z) => z.cells[i] ?? null);
@@ -678,16 +739,16 @@ export async function buildBenchPptx(entree: ExportInput & { logoUrl: string | n
           const isFocus = r.focus || (tb.focusCol !== undefined && i === tb.focusCol);
           const f = r.cellFmt?.[i] ?? r.fmt;
           return { text: val === null ? mention(r.motifs?.[i], locale) : iso(fmtCell(val, f, locale, wide ? 0 : f === "pct" ? 1 : undefined)),
-            options: { ...cellOpt(h ?? (isFocus ? p.brandSoft : r.reference ? p.head : p.surface), h ? p.heatInk : r.reference ? p.headInk : p.ink, isFocus || !!r.reference), align: "right" } };
+            options: { ...cellOpt(h ?? (isFocus ? p.brandSoft : r.reference ? p.ref : nu), h ? p.heatInk : r.reference ? p.refInk : p.ink, isFocus || !!r.reference), align: "right" } };
         })]);
     }
     const nCols = tb.head.length;
     const first = wide ? 2.0 : Math.min(3.4, area.w * 0.32);
     const rest = (area.w - first) / Math.max(1, nCols - 1);
     // en-tête des comptes techniques : les noms de groupes passent sur plusieurs lignes, on lui réserve la place d'une ligne de plus
-    const rowH = Math.min(0.34, area.h / Math.max(1, rows.length + (tb.focusCol !== undefined ? 1 : 0)));
+    const rowH = Math.min(0.42, area.h / Math.max(1, rows.length + (tb.focusCol !== undefined ? 1 : 0)));
     s.addTable(rows as never, { ...base, x: area.x, y: area.y, w: area.w, colW: [first, ...Array.from({ length: nCols - 1 }, () => rest)],
-      fontSize: wide ? 7.5 : nCols > 9 ? 8.5 : 10, rowH, margin: 0.03, border: { type: "solid", pt: 0.5, color: p.line }, autoPage: false });
+      fontSize: nCols > 25 ? 7 : wide ? 7.5 : nCols > 9 ? 8.5 : 10, rowH, valign: "middle", margin: wide ? 0.02 : 0.04, border: { type: "solid", pt: 0.5, color: p.line }, autoPage: false });
   };
 
   const chartFor = (s: ReturnType<typeof frame>, i: Indicateur, area: { x: number; y: number; w: number; h: number }) => {
@@ -698,7 +759,7 @@ export async function buildBenchPptx(entree: ExportInput & { logoUrl: string | n
       { name: focus.nom, labels, values: b.annees.map((y) => r(valueOf(focus, i.code, y))) as number[] },
       { name: T[locale].ref, labels, values: b.annees.map((y) => r(aggregate(b, i, x.peerOf(y), y).value)) as number[] },
     ], {
-      x: area.x, y: area.y, w: area.w, h: area.h, barDir: "col", chartColors: [p.brand, p.ink2], showLegend: true, legendPos: "b",
+      x: area.x, y: area.y, w: area.w, h: area.h, barDir: "col", chartColors: [p.brand, theme === "sombre" ? p.ink2 : "9AA6BF"], showLegend: true, legendPos: "b",
       legendColor: p.ink2, legendFontFace: font, legendFontSize: 10, catAxisLabelColor: p.ink2, valAxisLabelColor: p.ink2,
       catAxisLabelFontFace: font, valAxisLabelFontFace: font, valGridLine: { color: p.line, size: 0.5 }, showValue: true,
       dataLabelColor: p.ink, dataLabelFontSize: 9, dataLabelFormatCode: i.unite === "x" ? "0.0" : i.unite === "%" ? '0.0"%"' : "#,##0", valAxisHidden: true,
@@ -707,40 +768,29 @@ export async function buildBenchPptx(entree: ExportInput & { logoUrl: string | n
     } as never);
   };
 
-  // 1. couverture
-  const cover = pptx.addSlide();
+  // 1. couverture : la même que celle du Word et du PDF, en paysage ; les textes restent modifiables
+  const cover = pptx.addSlide(), cv = rap.couverture, f = PAYSAGE, po = (u: number) => u / 96;
   n++;
-  cover.background = { color: theme === "sombre" ? p.bg : p.head };
-  cover.addShape("rect", { x: 0, y: 0, w: 0.25, h: H * 0.68, fill: { color: p.brand }, line: { color: p.brand } });
-  cover.addShape("rect", { x: 0, y: H * 0.68, w: 0.25, h: H * 0.32, fill: { color: p.brand2 }, line: { color: p.brand2 } });
-  cover.addShape("ellipse", { x: W - 5.5, y: -2.2, w: 8, h: 8, fill: { color: p.brand, transparency: 82 }, line: { color: p.brand, transparency: 60, width: 1 } });
-  cover.addShape("ellipse", { x: W - 3.6, y: 3.6, w: 5, h: 5, fill: { color: p.brand2, transparency: 84 }, line: { color: p.brand2, transparency: 60, width: 1 } });
-  cover.addText(t.site.toUpperCase(), { ...base, x: 0.8, y: 0.7, w: 8, h: 0.4, fontSize: 13, color: "A9B8D8", charSpacing: 2 });
-  cover.addText(t.deck, { ...base, x: 0.8, y: 2.1, w: 9.5, h: 1.3, fontSize: 38, bold: true, color: "FFFFFF" });
-  cover.addText(focus.nom, { ...base, x: 0.8, y: 3.4, w: 9.5, h: 0.7, fontSize: 26, bold: true, color: hex(focus.couleur.sombre) }); // couverture toujours sur fond nuit : variante pour fond sombre
-  cover.addText(fill(t.sub, { y: year }), { ...base, x: 0.8, y: 4.15, w: 9.5, h: 0.5, fontSize: 16, color: "E8EEFB" });
-  cover.addText(fill(t.study, { y: year }), { ...base, x: 0.8, y: 6.5, w: 8, h: 0.4, fontSize: 12, color: "A9B8D8" });
-  if (logo) {
-    cover.addShape("roundRect", { x: W - 3.3, y: 5.6, w: 2.6, h: 1.3, fill: { color: "FFFFFF" }, line: { color: "FFFFFF" }, rectRadius: 0.12 });
-    cover.addImage({ data: logo.data, ...fit(logo.ratio, { x: W - 3.15, y: 5.72, w: 2.3, h: 1.06 }) });
+  const fondCouv = await pngGraphique(svgCouverture(cv, ch, rtl, undefined, f), 1.5);
+  if (fondCouv) cover.addImage({ data: fondCouv.data, x: 0, y: 0, w: W, h: H, altText: cv.legende });
+  else { // hors navigateur : bande blanche, filet et aplat
+    cover.addShape("rect", { x: 0, y: po(f.bande), w: W, h: po(f.filet), ...plat(hex(ch.accent)) });
+    cover.addShape("rect", { x: 0, y: po(f.bande + f.filet), w: W, h: H - po(f.bande + f.filet), ...plat(hex(ch.fond)) });
   }
-
-  // 2. sommaire
-  const toc = frame(t.summary, `${focus.nom} · ${year}`, t.srcEF);
-  const parts: [string, string][] = [
-    [tr.rapport, [tr.c.essentiel, tout ? tr.c.marcheRatios : tr.c.diagnostic, tout ? tr.c.resultats : tr.c.enjeux, tout ? tr.c.fiches : tr.c.creuser].join(" · ")],
-    [t.tech.replace(" — {b}", ""), [t.allBranches, ...["auto", "incendie", "sante"].map((c) => branchName(b, c, locale)), t.vie].join(" · ")],
-    [t.ranking, t.rankingSub], [`${t.spBrut.replace(/ (?:par branche|by line of business)$/, "")}`, `${t.spBrut} · ${t.spNet}`], [t.plac, t.consolidated],
-    [t.renta, `ROE · ROR · ${t.is}`], [t.immo, `${t.sal} · ${t.cre}`], ...(tout ? [] : [[t.attention, t.adv] as [string, string]]),
-  ];
-  parts.forEach(([a, sub], i) => {
-    const col = i % 2, row = Math.floor(i / 2);
-    const x0 = 0.6 + col * 6.2, y0 = 1.35 + row * 1.35;
-    toc.addShape("roundRect", { x: x0, y: y0, w: 5.9, h: 1.15, fill: { color: p.surface }, line: { color: p.line }, rectRadius: 0.1 });
-    toc.addText(iso(String(i + 1).padStart(2, "0")), { ...base, x: x0 + 0.2, y: y0 + 0.15, w: 0.8, h: 0.8, fontSize: 26, bold: true, color: p.brand });
-    toc.addText(a, { ...base, x: x0 + 1.05, y: y0 + 0.12, w: 4.7, h: 0.45, fontSize: 15, bold: true, color: p.ink });
-    toc.addText(sub, { ...base, x: x0 + 1.05, y: y0 + 0.55, w: 4.7, h: 0.5, fontSize: 10, color: p.ink2 });
+  const m0 = po(f.marge), blanc = { ...base, margin: 0, color: "FFFFFF" };
+  poseLogo(cover, m0, po(f.bande / 2), 3.3, 1.02, false);
+  cover.addText(t.site, { ...base, margin: 0, x: X(W - m0 - 4, 4), y: po(f.bande / 2) - 0.2, w: 4, h: 0.4, fontSize: 13, color: "4A5878", align: rtl ? "left" : "right", valign: "middle" });
+  const { lignes, taille } = titrePaysage(rap.titre), hT = lignes.length * taille * 1.15 / 96;
+  cover.addText(rap.titre, { ...blanc, x: X(m0, 6.5), y: 1.72, w: 6.5, h: hT + 0.1, fontSize: Math.round(taille * 0.75), bold: true, valign: "top" });
+  cover.addText([rap.sousTitre, rap.mention].map((s) => ({ text: s, options: { ...sens, breakLine: true } })), { ...blanc, x: X(m0, 6), y: 1.95 + hT, w: 6, h: 0.75, fontSize: 16, valign: "top" });
+  cv.chiffres.forEach((z, k) => {
+    const pasC = po(f.chiffres.l) / cv.chiffres.length;
+    cover.addText([{ text: z.nom, options: { ...sens, fontSize: 11, breakLine: true } }, { text: z.valeur, options: { ...sens, fontSize: 20, bold: true } }], { ...blanc, x: X(m0 + k * pasC, pasC - 0.1), y: po(f.chiffres.y) + 0.08, w: pasC - 0.1, h: 0.65, valign: "top" });
   });
+  cover.addText(cv.statut, { ...blanc, x: X(m0, 6.5), y: 6.75, w: 6.5, h: 0.45, fontSize: 9, valign: "top" });
+
+  // 2. sommaire : rempli à la fin, quand les numéros de diapositives sont connus
+  const toc = frame(t.summary, `${focus.nom} · ${year}`, t.srcEF);
 
   // rapport d'analyse : un chapitre, une ou plusieurs diapositives (textes, puis tableaux et graphiques)
   const HORS = new Set(["position", "classements", "tableau", "lexique", "methode"]); // repris par les tableaux qui suivent
@@ -748,13 +798,31 @@ export async function buildBenchPptx(entree: ExportInput & { logoUrl: string | n
   type Texte = Exclude<Bloc, { g: "tableau" | "graphique" | "lien" }>;
   type Visuel = Extract<Bloc, { g: "tableau" | "graphique" }>;
   const poids = (z: Texte) => Math.ceil(z.x.length / 135) + (z.g === "h2" ? 0.9 : 0.35);
-  const riche = (xs: Texte[]) => xs.map((z) => ({ text: `${z.g === "puce" ? (z.ton === "bon" ? "▲ " : z.ton === "mauvais" ? "▼ " : "• ") : ""}${z.x}`, options: {
-    breakLine: true, bold: z.g === "h2", fontSize: z.g === "h2" ? 16 : z.g === "note" ? 11 : 14, color: z.g === "h2" ? p.brand : z.g === "note" ? p.ink2 : p.ink, paraSpaceAfter: 7, rtlMode: rtl, align: base.align,
-  } }));
+  const TONS = { bon: theme === "sombre" ? "53C556" : "1F8A4C", mauvais: theme === "sombre" ? "EB6263" : "C43D36" };
+  const riche = (xs: Texte[]) => xs.flatMap((z) => {
+    const o = { bold: z.g === "h2", fontSize: z.g === "h2" ? 17 : z.g === "note" ? 11 : 14, color: z.g === "h2" ? p.brand : z.g === "note" ? p.ink2 : p.ink, paraSpaceAfter: 8, rtlMode: rtl, align: base.align };
+    const signe = z.g === "puce" ? [{ text: z.ton === "bon" ? "▲ " : z.ton === "mauvais" ? "▼ " : "• ", options: { ...o, color: z.ton ? TONS[z.ton] : p.brand } }] : [];
+    return [...signe, { text: z.x, options: { ...o, breakLine: true } }];
+  });
   const phrases = (titre: string, xs: Texte[]) => {
     let lot: Texte[] = [], n0 = 0;
+    /** Les phrases se partagent la hauteur ; un constat est une ligne teintée, bordée de vert, de rouge ou de la marque. */
     const pose = () => {
-      if (lot.length) frame(titre, `${focus.nom} · ${year}`, srcA).addText(riche(lot), { ...base, x: 0.55, y: 1.3, w: W - 1.1, h: 5.6, valign: "top", fit: "shrink" } as never);
+      if (lot.length) {
+        const s = frame(titre, `${focus.nom} · ${year}`, srcA), total = lot.reduce((a, z) => a + poids(z) + (z.g === "puce" ? 0.3 : 0), 0), pas = Math.min(0.42, 5.5 / total), grand = pas > 0.36;
+        let y = 1.3;
+        for (const z of lot) {
+          const h = (poids(z) + (z.g === "puce" ? 0.3 : 0)) * pas, puce = z.g === "puce", avis = z.g === "puce" ? z.ton : undefined, ton = avis ? TONS[avis] : p.brand;
+          if (puce) {
+            s.addShape("rect", { x: 0.55, y, w: W - 1.1, h: h - 0.07, ...plat(p.zebra) });
+            s.addShape("rect", { x: X(0.55, 0.07), y, w: 0.07, h: h - 0.07, ...plat(ton) });
+          }
+          const taille = z.g === "h2" ? 17 : z.g === "note" ? 11 : grand ? 15 : 13;
+          s.addText([...(avis ? [{ text: avis === "bon" ? "▲  " : "▼  ", options: { ...sens, color: ton } }] : []), { text: z.x, options: { ...sens } }],
+            { ...base, x: puce ? X(0.75, W - 1.5) : 0.55, y, w: W - (puce ? 1.5 : 1.1), h: h - 0.07, margin: 0, fontSize: taille, bold: z.g === "h2", color: z.g === "h2" ? p.brand : z.g === "note" ? p.ink2 : p.ink, valign: z.g === "h2" ? "bottom" : "middle", fit: "shrink" } as never);
+          y += h;
+        }
+      }
       lot = []; n0 = 0;
     };
     xs.forEach((z, k) => {
@@ -764,7 +832,7 @@ export async function buildBenchPptx(entree: ExportInput & { logoUrl: string | n
     });
     pose();
   };
-  const teintes = { ...TEINTES, fond: `#${p.surface}`, encre: `#${p.ink}`, encre2: `#${p.ink2}`, trait: `#${p.line}`, marque: `#${p.brand}`, bon: theme === "sombre" ? "#53c556" : TEINTES.bon, mauvais: theme === "sombre" ? "#eb6263" : TEINTES.mauvais };
+  const teintes = { ...TEINTES, fond: `#${p.surface}`, encre: `#${p.ink}`, encre2: `#${p.ink2}`, trait: `#${p.line}`, marque: `#${p.brand}`, bon: `#${TONS.bon}`, mauvais: `#${TONS.mauvais}` };
   /** Un tableau ou un graphique par diapositive ; un texte court passe au-dessus du premier. */
   const visuel = async (titre: string, z: Visuel, intro: Texte[]) => {
     const haut = intro.length ? 0.15 + intro.reduce((n, q) => n + poids(q), 0) * 0.3 : 0, y0 = 1.3 + haut;
@@ -779,22 +847,23 @@ export async function buildBenchPptx(entree: ExportInput & { logoUrl: string | n
       return;
     }
     const n1 = z.tete.length, wT = W - 1.1, plein = (6.75 - y0) / (z.lignes.length + 1);
-    const rang = z.texte ? Math.min(0.62, Math.max(0.5, plein)) : Math.min(0.34, Math.max(0.27, plein)); // resserré plutôt qu'une ligne seule à la suite
+    const rang = z.texte ? Math.min(0.62, Math.max(0.5, plein)) : Math.min(z.lignes.length <= 8 ? 0.5 : 0.4, Math.max(0.27, plein)); // resserré plutôt qu'une ligne seule à la suite
     const w1 = z.texte ? (n1 === 2 ? 3 : 2.2) : n1 > 8 ? 2.6 : 3.4, lg = z.texte && n1 === 3 ? [2.2, 1.6, wT - 3.8] : [w1, ...Array.from({ length: n1 - 1 }, () => (wT - w1) / (n1 - 1))];
     for (let d = 0, page = 0; d < z.lignes.length; page++) {
-      const y = page ? 1.3 : y0, par = Math.max(3, Math.floor((6.75 - y) / rang + 0.01) - 1), s = neuve(z.titre);
+      const y = page ? 1.3 : y0, place = Math.max(3, Math.floor((6.75 - y) / rang + 0.01) - 1), reste = z.lignes.length - d, par = Math.ceil(reste / Math.ceil(reste / place)), s = neuve(z.titre); // pages équilibrées
       if (!page) entete(s);
       s.addTable([z.tete.map((h, k) => ({ text: h, options: { ...cellOpt(p.head, p.headInk, true), align: k ? "center" : base.align } })),
-        ...z.lignes.slice(d, d + par).map((l) => l.c.map((q, k) => {
+        ...z.lignes.slice(d, d + par).map((l, nl) => l.c.map((q, k) => {
           const f = l.tons?.[k] === "bon" ? p.good : l.tons?.[k] === "mauvais" ? p.bad : null;
-          return { text: q, options: { ...cellOpt(f ?? (l.fort ? p.brandSoft : p.surface), f ? p.heatInk : p.ink, !!l.fort || (!!z.texte && !k)), align: k && !z.texte ? "right" : base.align } };
-        }))] as never, { ...base, x: 0.55, y, w: wT, colW: lg, fontSize: z.texte ? 11 : n1 > 8 ? 9 : 11, rowH: rang - 0.02, margin: 0.04, border: { type: "solid", pt: 0.5, color: p.line }, autoPage: false });
+          return { text: q, options: { ...cellOpt(f ?? (l.fort ? p.brandSoft : nl % 2 ? p.zebra : p.surface), f ? p.heatInk : p.ink, !!l.fort || (!!z.texte && !k)), align: k && !z.texte ? "right" : base.align } };
+        }))] as never, { ...base, x: 0.55, y, w: wT, colW: lg, fontSize: z.texte ? 12 : n1 > 8 ? 9 : z.lignes.length <= 8 ? 13 : 11, rowH: rang - 0.02, valign: "middle", margin: 0.05, border: { type: "solid", pt: 0.5, color: p.line }, autoPage: false });
       d += par;
     }
   };
   const chap: { titre: string; id: string; blocs: Bloc[] }[] = [];
   for (const z of rap.blocs) { if (z.g === "h1") chap.push({ titre: z.x, id: z.id ?? "", blocs: [] }); else chap.at(-1)?.blocs.push(z); }
   for (const q of chap.filter((z) => !HORS.has(z.id))) {
+    partie(q.titre);
     // parties séparées par les intertitres : celles qui n'ont que du texte se suivent sur la même diapositive
     const parties: { textes: Texte[]; visuels: Visuel[] }[] = [{ textes: [], visuels: [] }];
     for (const z of q.blocs) {
@@ -813,7 +882,10 @@ export async function buildBenchPptx(entree: ExportInput & { logoUrl: string | n
   }
 
   // 3-19 : tableaux au plan du fichier de référence
+  const PARTIES: Record<string, string> = { "tech-global": t.tech.replace(" — {b}", ""), sp_brut: t.spBrut.replace(/ (?:par branche|by line of business)$/, ""), renta: t.renta };
+  const SUITE = new Set(["sp_net", "is", "rt"]); // même partie que le tableau précédent
   for (const tb of plan.tables) {
+    if (PARTIES[tb.id] || !(SUITE.has(tb.id) || tb.id.startsWith("tech-"))) partie(PARTIES[tb.id] ?? tb.title);
     const src = tb.id === "ranking" ? t.srcFtusa : tb.id.startsWith("tech-") ? t.srcEF : tb.id === "sal" ? `${t.srcCga} · ${t.srcEF}` : `${t.srcEF} · ${t.srcFtusa}`;
     const s = frame(tb.title, tb.subtitle, src);
     if (tb.na) {
@@ -822,27 +894,28 @@ export async function buildBenchPptx(entree: ExportInput & { logoUrl: string | n
       continue;
     }
     if (tout) { // aucune compagnie mise en avant : le tableau prend toute la largeur
-      addTable(s, tb, { x: 0.4, y: 1.3, w: W - 0.8, h: tb.note ? 5.1 : 5.65 });
+      addTable(s, tb, { x: 0.55, y: 1.3, w: W - 1.1, h: tb.note ? 5.1 : 5.65 });
       if (tb.note) s.addText(tb.note, { ...base, x: 0.55, y: 6.55, w: W - 1.1, h: 0.4, fontSize: 9, color: p.ink2 });
       continue;
     }
     const narrow = tb.head.length <= 10 && !tb.id.startsWith("tech-") && tb.id !== "ranking";
     if (tb.note) s.addText(tb.note, { ...base, x: 0.55, y: 6.55, w: W - 1.1, h: 0.4, fontSize: 9, color: p.ink2 });
-    if (narrow && tb.chart) {
+    if (narrow && tb.chart && b.annees.some((y) => valueOf(focus, tb.chart!.code, y) !== null)) {
       addTable(s, tb, { x: 0.55, y: 1.3, w: 8.1, h: tb.note ? 5.1 : 5.6 });
       chartFor(s, tb.chart, { x: 8.85, y: 1.3, w: 4.0, h: 5.4 });
     } else {
-      addTable(s, tb, { x: 0.4, y: 1.3, w: W - 0.8, h: 5.65 });
+      addTable(s, tb, { x: 0.55, y: 1.3, w: W - 1.1, h: 5.65 });
     }
   }
 
   // points d'attention (générés automatiquement)
   if (!tout) {
   const att = attentionPoints(b, focus, x.members, year, 5);
+  partie(t.attention);
   const sa = frame(t.attention, fill(t.attentionSub, { e: focus.nom, m: t.modes[x.mode] ?? x.mode, y: year }), `${t.srcEF} · ${t.srcFtusa}`);
-  ([[t.strengths, att.forces, theme === "sombre" ? "53C556" : "0AAC23"], [t.watch, att.vigilances, theme === "sombre" ? "EB6263" : "DC3C3D"]] as const).forEach(([lab, list, col], k) => {
+  ([[t.strengths, att.forces, TONS.bon], [t.watch, att.vigilances, TONS.mauvais]] as const).forEach(([lab, list, col], k) => {
     const x0 = 0.55 + k * 6.25;
-    sa.addShape("roundRect", { x: x0, y: 1.3, w: 6.0, h: 5.6, fill: { color: p.surface }, line: { color: p.line }, rectRadius: 0.12 });
+    sa.addShape("rect", { x: x0, y: 1.3, w: 6.0, h: 5.6, ...plat(p.zebra) });
     sa.addShape("rect", { x: x0, y: 1.3, w: 6.0, h: 0.08, fill: { color: col }, line: { color: col } });
     sa.addText(lab, { ...base, x: x0 + 0.3, y: 1.5, w: 5.4, h: 0.5, fontSize: 18, bold: true, color: col });
     if (!list.length) sa.addText(t.none, { ...base, x: x0 + 0.3, y: 2.1, w: 5.4, h: 0.5, fontSize: 13, color: p.ink2 });
@@ -860,17 +933,31 @@ export async function buildBenchPptx(entree: ExportInput & { logoUrl: string | n
   }
 
   // méthode et sources (remplace la dernière diapositive du fichier de référence)
+  partie(t.method);
   const sm = frame(t.method, undefined, `${t.srcEF} · ${t.srcFtusa}`);
-  sm.addText([...t.methodItems, ...solvency(b, locale)].map((m) => ({ text: m, options: { bullet: true, breakLine: true } })),
+  sm.addText([...t.methodItems, ...solvency(b, locale)].map((m) => ({ text: `•  ${m}`, options: { ...sens, breakLine: true } })),
     { ...base, x: 0.55, y: 1.2, w: W - 1.1, h: 3.6, fontSize: 10.5, color: p.ink, valign: "top", paraSpaceAfter: 4 });
   const docs = usedDocuments(b, [...consolidated(b, year, focus), focus], year).slice(0, 24);
   sm.addText(t.documents, { ...base, x: 0.55, y: 4.85, w: W - 1.1, h: 0.3, fontSize: 11, bold: true, color: p.ink });
-  sm.addText(docs.map((u) => ({ text: u.replace(/^https:\/\/(www\.)?/, ""), options: { hyperlink: { url: u }, color: p.brand, breakLine: true } })),
-    { ...base, x: 0.55, y: 5.15, w: W - 1.1, h: 1.85, fontSize: 7, valign: "top", align: "left", fit: "shrink" } as never);
+  [docs.slice(0, 12), docs.slice(12)].filter((l) => l.length).forEach((l, k) => sm.addText(l.map((u) => ({ text: u.replace(/^https:\/\/(www\.)?/, ""), options: { hyperlink: { url: u }, color: p.brand, breakLine: true } })),
+    { ...base, margin: 0, x: X(0.65 + k * 6.15, 5.9), y: 5.2, w: 5.9, h: 1.75, fontSize: 7, valign: "top", align: "left", rtlMode: false, fit: "shrink" } as never));
+
+  // sommaire : deux colonnes, chaque ligne mène à sa partie
+  const rangs = Math.ceil(sections.length / 2), hS = Math.min(0.46, 4.9 / rangs);
+  sections.forEach((z, k) => {
+    const x0 = 0.55 + Math.floor(k / rangs) * 6.3, y0 = 1.3 + (k % rangs) * hS, o = { ...base, margin: 0, y: y0, h: hS, fontSize: 13, valign: "middle" as const };
+    toc.addText(iso(String(k + 1)), { ...o, x: X(x0, 0.5), w: 0.5, bold: true, color: p.brand });
+    toc.addText(z.nom, { ...o, x: X(x0 + 0.5, 4.9), w: 4.9, color: p.ink, fit: "shrink" } as never);
+    toc.addText(iso(String(z.page)), { ...o, x: X(x0 + 5.4, 0.5), w: 0.5, color: p.ink2, align: rtl ? "left" : "right" });
+    toc.addShape("rect", { x: X(x0, 5.9), y: y0 + hS - 0.01, w: 5.9, h: 0.01, ...plat(p.line) });
+    toc.addShape("rect", { x: X(x0, 5.9), y: y0, w: 5.9, h: hS - 0.02, fill: { color: p.bg, transparency: 100 }, line: { color: p.bg, transparency: 100 }, hyperlink: { slide: z.page, tooltip: z.nom } } as never);
+  });
+  toc.addText([{ text: tr.couv.titre, options: { ...sens, bold: true, color: p.ink, breakLine: true } }, { text: `${cv.statut} ${cv.legende}`, options: { ...sens } }], { ...base, x: 0.55, y: 6.33, w: W - 1.1, h: 0.66, fontSize: 9, color: p.ink2, fill: { color: p.zebra }, valign: "middle" });
 
   // pptxgenjs n'applique pas la compression à un Blob : on recompresse l'archive (environ 9 Mo → 1 Mo)
   const { default: JSZip } = await import("jszip");
   const zip = await JSZip.loadAsync((await pptx.write({ outputType: "arraybuffer" })) as ArrayBuffer);
+  sansDossiers(zip);
   return zip.generateAsync({ type: "blob", mimeType: MIME.pptx, compression: "DEFLATE" });
 }
 
