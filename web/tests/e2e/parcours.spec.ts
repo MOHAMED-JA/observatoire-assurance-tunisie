@@ -2880,6 +2880,32 @@ test("fusion : part = somme des deux parts, avertissement visible, même paire d
   await expect(page.getByTestId("duel")).toHaveAttribute("data-b", "c5");
 });
 
+test("filiale vie : du calendrier au simulateur, hypothèses et parts qui s'additionnent, trois langues", async ({ page }) => {
+  await page.goto("fr/calendrier/?onglet=operations");
+  await page.getByTestId("operation-simuler").click();
+  const box = page.getByTestId("filiale");
+  await expect(box).toHaveAttribute("data-soc", "c5");
+  await expect(box).toBeVisible();
+  const nombres = async (texte: string) => ((await page.getByTestId("filiale-partage").getByRole("row").filter({ hasText: texte }).innerText()).match(/−?-?\d+,\d/g) ?? []).map((v) => Number(v.replace("−", "-").replace(",", ".")));
+  const [a, b, c] = await nombres("Primes émises");
+  expect(Math.abs(a! - b! - c!)).toBeLessThanOrEqual(0.11);
+  const avant = await page.getByTestId("filiale-rn").innerText(), solide = await page.getByTestId("filiale-solidite").innerText();
+  await page.getByTestId("filiale-dividende").fill("100");
+  await expect(page.getByTestId("filiale-rn")).not.toHaveText(avant);
+  await page.getByTestId("filiale-capital").fill("30");
+  await expect(page.getByTestId("filiale-solidite")).not.toHaveText(solide);
+  // une vie en perte : message propre, aucune barre négative
+  await page.getByTestId("filiale-soc").selectOption("c8");
+  await expect(page.getByTestId("filiale-net")).toContainText("perd de l'argent");
+  for (const l of ["fr", "ar", "en"]) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${l}/fusion/?onglet=filiale&soc=c5`);
+    await expect(page.getByTestId("filiale-pairs")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await axe(page);
+  }
+});
+
 test("pourquoi : depuis l'accueil, les contributions s'additionnent ; même exercice refusé", async ({ page }) => {
   await page.goto("fr/");
   await page.getByTestId("kpi-primes").getByTestId("why-link").click();

@@ -175,6 +175,8 @@ et Excel (15 feuilles), thème sombre ou clair, français ou arabe. Mise à jour
 **Choix de la formule** : cinq définitions au choix (participation aux bénéfices en vie, placements nets ou bruts, solde financier,
 produits nets ou produits bruts, capitaux propres moyens ou de fin d'exercice, cession sur primes acquises ou émises) ; tout le benchmark est
 recalculé avec les mêmes montants publiés (`web/lib/benchmark-formules.ts`), et l'adresse garde le choix (`?f=vie.avec`).
+**Créer une filiale vie** (`/fusion/?onglet=filiale`) : l'inverse de la fusion. Les comptes publiés d'une compagnie mixte sont partagés entre la société
+mère et sa filiale ; trois hypothèses visibles seulement (capital apporté, dividende, taux d'impôt réellement supporté) (`web/lib/filiale-vie.ts`).
 **Comparer mon fichier Excel** : un benchmark déposé (.xlsx ou .csv) est lu sur l'appareil, sans envoi ; chaque nombre est situé par les titres de
 sa ligne et de sa colonne (compagnie, exercice, indicateur, branche), puis comparé à l'observatoire. Chaque écart reçoit sa cause probable : autre
 définition, autre exercice, autre périmètre, signe, unité, arrondi, ou « à vérifier » (`web/lib/benchmark-fichier.ts`).

@@ -3,6 +3,8 @@ import { ArrowUpRight, Check, Circle, CircleDot, HelpCircle } from "lucide-react
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { fmtDate, fmtMonth, type SiteLocale } from "@/lib/format";
 import { fill } from "@/lib/i18n-plus";
+import { FILIALE_TXT } from "@/lib/i18n-filiale";
+import { PATHS, localeHref } from "@/lib/nav";
 import { OPERATIONS, OPERATIONS_TXT, statut, type Statut } from "@/lib/operations";
 import { cn } from "@/lib/utils";
 
@@ -54,6 +56,7 @@ export function OperationsBoard({ locale, today, names }: { locale: SiteLocale; 
               <a href={o.source.url} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center gap-1 text-accent underline underline-offset-2">
                 {o.source.nom[locale]}, {when(o.source.date)}<ArrowUpRight size={15} aria-hidden className="rtl:-scale-x-100" /><span className="sr-only"> {t.newTab}</span>
               </a>
+              {o.id === "star-alyssa-vie" && <Link href={`${localeHref(locale, PATHS.merger)}?onglet=filiale&soc=c5`} className="inline-flex min-h-11 items-center text-accent underline underline-offset-2" data-testid="operation-simuler">{FILIALE_TXT[locale].simulate}</Link>}
               {o.societes.map((id) => <Link key={id} href={`/${locale}/compagnies/${id}/`} className="inline-flex min-h-11 items-center text-accent underline underline-offset-2">{fill(t.fiche, { s: names.get(id) ?? "" })}</Link>)}
             </div>
           </Card>
