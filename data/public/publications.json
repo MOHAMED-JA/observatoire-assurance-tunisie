@@ -144,7 +144,7 @@
     "primes_emises": "246778821",
     "resultat_technique": "2770337"
    },
-   "date_collecte": "2027-01-01T20:29:33Z"
+   "date_collecte": "2027-01-01T23:06:02Z"
   },
   {
    "company_id": 20,
@@ -270,7 +270,7 @@
     "primes_emises": "190616100.721",
     "resultat_technique": "9741328.814"
    },
-   "date_collecte": "2027-01-01T20:29:43Z"
+   "date_collecte": "2027-01-01T23:06:11Z"
   },
   {
    "company_id": 9,
@@ -396,7 +396,7 @@
     "primes_emises": "190026685",
     "resultat_technique": "8787693"
    },
-   "date_collecte": "2027-01-01T20:29:24Z"
+   "date_collecte": "2027-01-01T23:06:22Z"
   },
   {
    "company_id": 22,
@@ -449,7 +449,7 @@
     "resultat_technique": "30081931",
     "primes_emises": "243176372"
    },
-   "date_collecte": "2027-01-01T20:29:14Z"
+   "date_collecte": "2027-01-01T23:06:33Z"
   },
   {
    "company_id": 4,
@@ -502,7 +502,7 @@
     "primes_emises": "134206304",
     "resultat_technique": "15041401"
    },
-   "date_collecte": "2027-01-01T20:29:53Z"
+   "date_collecte": "2027-01-01T23:06:41Z"
   },
   {
    "company_id": 24,
@@ -647,7 +647,7 @@
     "primes_emises": "216433741",
     "resultat_technique": "5126115"
    },
-   "date_collecte": "2027-01-01T20:31:03Z"
+   "date_collecte": "2027-01-01T23:06:51Z"
   },
   {
    "company_id": 20,
@@ -915,7 +915,7 @@
     "primes_emises": "270631794",
     "resultat_technique": "59604385"
    },
-   "date_collecte": "2027-01-01T20:30:53Z"
+   "date_collecte": "2027-01-01T23:07:01Z"
   },
   {
    "company_id": 5,
@@ -969,7 +969,7 @@
     "resultat_technique": "14023745",
     "primes_emises": "241268892"
    },
-   "date_collecte": "2027-01-01T20:30:34Z"
+   "date_collecte": "2027-01-01T23:07:12Z"
   },
   {
    "company_id": 17,
@@ -987,7 +987,7 @@
     "primes_emises": "112349958",
     "resultat_technique": "13642315"
    },
-   "date_collecte": "2027-01-01T20:31:13Z"
+   "date_collecte": "2027-01-01T23:07:21Z"
   },
   {
    "company_id": 21,
@@ -1357,7 +1357,7 @@
     "primes_emises": "249971967",
     "resultat_technique": "28007924"
    },
-   "date_collecte": "2027-01-01T20:31:33Z"
+   "date_collecte": "2027-01-01T23:07:31Z"
   },
   {
    "company_id": 22,
@@ -3719,6 +3719,18 @@
    "date_collecte": "2027-01-01T20:56:16Z"
   },
   {
+   "company_id": 23,
+   "societe": "AL AMANAH TAKAFUL",
+   "annee": 2018,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2019-04-15",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/el_amena_takaful_efd311218.pdf",
+   "statut": "non_lu",
+   "chiffres": {},
+   "date_collecte": "2027-01-01T23:08:10Z"
+  },
+  {
    "company_id": 5,
    "societe": "Sté. TUNISIENNE D'ASSURANCES ET DE REASSURANCES - STAR -",
    "annee": 2018,
@@ -3886,6 +3898,54 @@
    "date_collecte": "2027-01-01T20:57:04Z"
   },
   {
+   "company_id": 15,
+   "societe": "COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE - CARTE -",
+   "annee": 2017,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2018-05-17",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_assurances_efd311217.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "105051556.959",
+    "resultat_net": "4172390.977",
+    "total_bilan": "295723346.947",
+    "primes_emises": "102353628.283",
+    "resultat_technique": "3683774.445"
+   },
+   "date_collecte": "2027-01-01T23:08:11Z"
+  },
+  {
+   "company_id": 23,
+   "societe": "AL AMANAH TAKAFUL",
+   "annee": 2017,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2018-05-09",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/el_amena_takaful_efd311217.pdf",
+   "statut": "non_lu",
+   "chiffres": {},
+   "date_collecte": "2027-01-01T23:08:22Z"
+  },
+  {
+   "company_id": 18,
+   "societe": "COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE VIE - CARTE VIE -",
+   "annee": 2017,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2018-05-08",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_vie_efd311217.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "33746961",
+    "resultat_net": "5703036",
+    "total_bilan": "170121684",
+    "primes_emises": "40463997",
+    "resultat_technique": "6919108"
+   },
+   "date_collecte": "2027-01-01T23:08:31Z"
+  },
+  {
    "company_id": 11,
    "societe": "COMPAGNIE MEDITERRANEENNE D'ASSURANCES ET DE REASSURANCES - COMAR -",
    "annee": 2017,
@@ -4031,6 +4091,24 @@
     "total_bilan": "108781227"
    },
    "date_collecte": "2027-01-01T20:32:01Z"
+  },
+  {
+   "company_id": 10,
+   "societe": "GROUPE DES ASSURANCES DE TUNISIE - GAT -",
+   "annee": 2017,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2018-04-12",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/assurances_gat_efd311217.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "73585280.427",
+    "resultat_net": "11962103.850",
+    "total_bilan": "382298532.903",
+    "primes_emises": "161317595.207",
+    "resultat_technique": "12077572.579"
+   },
+   "date_collecte": "2027-01-01T23:08:42Z"
   },
   {
    "company_id": 4,
@@ -4199,6 +4277,36 @@
    "date_collecte": "2027-01-01T20:32:03Z"
   },
   {
+   "company_id": 23,
+   "societe": "AL AMANAH TAKAFUL",
+   "annee": 2016,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2017-05-17",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/el_amena_takaful_efd311216.pdf",
+   "statut": "non_lu",
+   "chiffres": {},
+   "date_collecte": "2027-01-01T23:08:52Z"
+  },
+  {
+   "company_id": 18,
+   "societe": "COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE VIE - CARTE VIE -",
+   "annee": 2016,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2017-05-17",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_vie_efd311216.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "31542143.833",
+    "resultat_net": "4240687.272",
+    "total_bilan": "147602439.710",
+    "primes_emises": "33844505.833",
+    "resultat_technique": "4925733.283"
+   },
+   "date_collecte": "2027-01-01T23:09:01Z"
+  },
+  {
    "company_id": 7,
    "societe": "Sté. D'ASSURANCE MAGHREBIA VIE",
    "annee": 2016,
@@ -4287,6 +4395,24 @@
    "date_collecte": "2027-01-01T20:32:04Z"
   },
   {
+   "company_id": 15,
+   "societe": "COMPAGNIE D'ASSURANCES ET DE REASSURANCES TUNISO-EUROPEENNE - CARTE -",
+   "annee": 2016,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2017-05-03",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/carte_efd311216.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "99917884.126",
+    "resultat_net": "7360229.416",
+    "total_bilan": "284266802.405",
+    "primes_emises": "98608233.258",
+    "resultat_technique": "7746383.816"
+   },
+   "date_collecte": "2027-01-01T23:09:11Z"
+  },
+  {
    "company_id": 25,
    "societe": "COMPAGNIE TUNISIENNE POUR L'ASSURANCE DU COMMERCE EXTERIEUR - COTUNACE -",
    "annee": 2016,
@@ -4332,6 +4458,24 @@
     "primes_emises": "18572560"
    },
    "date_collecte": "2027-01-01T20:32:04Z"
+  },
+  {
+   "company_id": 10,
+   "societe": "GROUPE DES ASSURANCES DE TUNISIE - GAT -",
+   "annee": 2016,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2017-04-13",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/gat_assurances_efd311216.pdf",
+   "statut": "lu",
+   "chiffres": {
+    "fonds_propres": "65776710",
+    "resultat_net": "10247442",
+    "total_bilan": "352676410",
+    "primes_emises": "137658824",
+    "resultat_technique": "11186133"
+   },
+   "date_collecte": "2027-01-01T23:09:21Z"
   },
   {
    "company_id": 4,
@@ -4538,6 +4682,18 @@
     "resultat_technique": "6534569"
    },
    "date_collecte": "2027-01-01T20:32:06Z"
+  },
+  {
+   "company_id": 23,
+   "societe": "AL AMANAH TAKAFUL",
+   "annee": 2015,
+   "nature": "annuel",
+   "periode": "31/12",
+   "date_publication": "2016-05-12",
+   "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/ALAMANA_TAKAFUL_EFD311215.pdf",
+   "statut": "non_lu",
+   "chiffres": {},
+   "date_collecte": "2027-01-01T23:09:32Z"
   },
   {
    "company_id": 11,
@@ -5967,7 +6123,7 @@
    "url": "https://www.cmf.tn/sites/default/files/pdfs/emetteurs/informations/consultations/AMINA_EFD311209.pdf",
    "statut": "non_lu",
    "chiffres": {},
-   "date_collecte": "2026-12-31T09:24:10Z"
+   "date_collecte": "2027-01-01T23:00:11Z"
   },
   {
    "company_id": 17,
@@ -5985,7 +6141,7 @@
     "primes_emises": "17001481",
     "resultat_technique": "984140"
    },
-   "date_collecte": "2026-12-31T09:24:00Z"
+   "date_collecte": "2027-01-01T23:00:02Z"
   },
   {
    "company_id": 12,
@@ -6303,7 +6459,7 @@
     "fonds_propres": "14405656.397",
     "resultat_net": "2253197.531"
    },
-   "date_collecte": "2026-12-31T09:24:22Z"
+   "date_collecte": "2027-01-01T23:00:22Z"
   },
   {
    "company_id": 3,
