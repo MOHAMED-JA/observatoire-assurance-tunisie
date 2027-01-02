@@ -1,0 +1,50 @@
+name: Rattrapage des taux
+
+# Entre deux collectes : relit les taux (BCT, INS) dont la dernière lecture a échoué, et le TMM du mois écoulé tant
+# qu'il n'est pas paru. Une seule requête d'essai par site. Rien à rattraper ou site toujours fermé : aucun
+# enregistrement, aucune publication.
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # enregistrer data/
+  actions: write    # lancer la publication du site
+
+concurrency:
+  group: collecte   # jamais en même temps que la collecte quotidienne (même base SQLite)
+  cancel-in-progress: false
+
+jobs:
+  rattrapage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: collector/pyproject.toml
+      - run: pip install -e collector
+      - id: taux
+        name: Relire les taux manquants
+        run: oat collect rattrapage
+      - name: Enregistrer les données
+        if: steps.taux.outputs.nouveau == 'true'
+        run: |
+          git config user.name "observatoire-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Données : taux rattrapés le $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep $((i * 10)); done
+          exit 1
+      # GitHub n'enchaîne pas les flux après un envoi du robot : la publication est lancée explicitement.
+      - name: Publier le site
+        if: steps.taux.outputs.nouveau == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main

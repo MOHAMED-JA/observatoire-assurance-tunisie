@@ -583,7 +583,7 @@ web/              site Next.js (export statique) : FR sous /fr/, AR (RTL) sous /
   lib/            lecture des JSON, formats FR/AR, séries, dictionnaires
   tests/          Vitest (couverture > 80 %) · Playwright (parcours FR/AR, axe WCAG AA, tests visuels)
 docs/             SOURCES.md (vérification des sources), RUNBOOK.md (exploitation)
-.github/workflows ci.yml (collecteur + site : lint, typage, tests, build ; e2e ordinateur et téléphone en parallèle) · deploy.yml (publication GitHub Pages) · collect.yml (05:07 et 17:37 UTC + manuel)
+.github/workflows ci.yml (collecteur + site : lint, typage, tests, build ; e2e ordinateur et téléphone en parallèle) · deploy.yml (publication GitHub Pages) · collect.yml (05:07 et 17:37 UTC + manuel) · rattrapage.yml (toutes les 2 h : taux BCT/INS manqués ou TMM du mois écoulé)
 ```
 
 ## Démarrage rapide
@@ -594,6 +594,7 @@ python3.12 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 pytest -q              # tests hors réseau
 oat collect daily      # collecte réelle
+oat collect rattrapage # relit seulement les taux dont la dernière lecture a échoué
 oat backfill cmf --depuis 2021 --pages 13   # reprise de l'historique CMF
 oat backfill rapports                       # rapports annuels CMF (toutes sociétés) et archives CGA
 oat backfill etats                          # états financiers annuels (CMF, tout l'historique) et fiches de la Bourse

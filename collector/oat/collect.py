@@ -5,8 +5,9 @@ from __future__ import annotations
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
+from urllib.parse import urlsplit
 
 from oat.alerts import Alerts, Level
 from oat.catalog import SOURCES_BY_ID
@@ -17,6 +18,9 @@ from oat.quality import check_cross_source, check_rate
 from oat.sources import StructureChanged, bct, ins
 
 log = logging.getLogger("oat")
+
+# taux lus à chaque collecte, dans cet ordre ; ce sont aussi ceux que le rattrapage relit après une panne
+TAUX = ("bct_indicateurs", "bct_cours", "bct_tmm", "bct_taux_directeur", "ins_ipc")
 
 
 @dataclass
@@ -176,11 +180,51 @@ class Collector:
         return self._run(sid, job)
 
     # ------------------------------------------------------------------ passes
+    def a_rattraper(self, today: date) -> list[str]:
+        """Taux à relire sans attendre la collecte suivante : dernière lecture en échec, ou TMM du mois écoulé
+        pas encore enregistré."""
+        due = [sid for sid in TAUX if self.store.source_status(sid)["statut"] not in ("ok", "inconnu")]
+        mois_ecoule = today.replace(day=1) - timedelta(days=1)
+        dernier = self.store.conn.execute("SELECT MAX(date) FROM rates WHERE code='TMM'").fetchone()[0]
+        if "bct_tmm" not in due and (dernier is None or dernier < mois_ecoule.isoformat()):
+            due.append("bct_tmm")
+        return due
+
+    def run_rattrapage(self, today: date) -> list[SourceOutcome]:
+        """Passage léger entre deux collectes. Une seule requête d'essai par site : s'il ne répond toujours pas,
+        on n'insiste pas et rien n'est écrit (la collecte quotidienne a déjà noté la panne)."""
+        due = self.a_rattraper(today)
+        joignable: dict[str, bool] = {}
+        for sid in due:
+            url = SOURCES_BY_ID[sid].url
+            host = urlsplit(url).netloc
+            if host not in joignable:
+                try:
+                    self.client.fetch(url, tries=1)
+                    joignable[host] = True
+                except FetchError as exc:
+                    log.info("Rattrapage : %s", exc)
+                    joignable[host] = False
+            if joignable[host]:
+                self._read_rate(sid)
+        if {"bct_indicateurs", "bct_cours"} <= set(due):
+            self.check_fx_coherence()
+        return self.outcomes
+
+    def _read_rate(self, sid: str) -> SourceOutcome:
+        if sid == "bct_indicateurs":
+            return self.bct_indicateurs()
+        if sid == "bct_cours":
+            return self.bct_cours()
+        if sid == "bct_tmm":
+            return self.bct_monthly(sid, "TMM", "Taux moyen du marché monétaire")
+        if sid == "bct_taux_directeur":
+            return self.bct_monthly(sid, "TAUX_DIRECTEUR", "Taux d'intérêt directeur")
+        return self.ins_ipc()
+
     def run_daily(self) -> list[SourceOutcome]:
-        self.bct_indicateurs()
-        self.bct_cours()
-        self.check_fx_coherence()
-        self.bct_monthly("bct_tmm", "TMM", "Taux moyen du marché monétaire")
-        self.bct_monthly("bct_taux_directeur", "TAUX_DIRECTEUR", "Taux d'intérêt directeur")
-        self.ins_ipc()
+        for sid in TAUX:
+            self._read_rate(sid)
+            if sid == "bct_cours":
+                self.check_fx_coherence()
         return self.outcomes

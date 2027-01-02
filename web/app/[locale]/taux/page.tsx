@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { sectionMeta } from "@/lib/seo";
 import { PageTitle } from "@/components/page-title";
 import { RatesExplorer } from "@/components/rates-explorer";
-import { getRates } from "@/lib/data";
+import { getRates, getSources } from "@/lib/data";
+import { RatesOutage } from "@/components/rates-outage";
 import type { SiteLocale } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 
@@ -17,6 +18,7 @@ export default async function RatesPage({ params }: { params: Promise<{ locale: 
   return (
     <>
       <PageTitle locale={locale} title={d.rates.title} intro={d.rates.intro} />
+      <RatesOutage locale={locale} rates={getRates()} sources={getSources()} />
       <RatesExplorer locale={locale} rates={getRates()} />
     </>
   );

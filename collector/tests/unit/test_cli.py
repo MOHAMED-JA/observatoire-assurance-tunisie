@@ -61,3 +61,18 @@ def test_cli_collect(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, make_clien
     rest = "\n".join(line for line in rest.splitlines()
                      if "_reglementation`" not in line and "jibaya_codes" not in line)
     assert "lecture impossible" not in rest
+
+
+def test_cli_rattrapage(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, make_client) -> None:  # type: ignore[no-untyped-def]
+    from tests.conftest import site_handler
+    monkeypatch.setattr(config, "PUBLIC_DIR", tmp_path / "public")
+    monkeypatch.setattr(config, "TEXTES_DIR", tmp_path / "textes")
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "sortie"))
+    import oat.db
+    monkeypatch.setattr(oat.db.Store.__init__, "__defaults__", (tmp_path / "x.sqlite", tmp_path / "raw"))
+    monkeypatch.setattr(cli, "PoliteClient", lambda: make_client(site_handler()))
+    # base vide : le TMM manque, il est lu et exporté ; au second passage, rien de nouveau
+    assert cli.main(["collect", "rattrapage"]) == 0
+    assert (tmp_path / "public" / "rates.json").exists()
+    assert cli.main(["collect", "rattrapage"]) == 0
+    assert (tmp_path / "sortie").read_text(encoding="utf-8") == "nouveau=true\nnouveau=false\n"

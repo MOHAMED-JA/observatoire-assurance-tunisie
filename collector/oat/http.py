@@ -14,6 +14,9 @@ import httpx
 
 from oat import config
 
+# début du message quand la page d'erreur du site annonce une maintenance (lu aussi par la page « Taux » du site)
+MAINTENANCE = "site en maintenance"
+
 
 class FetchError(RuntimeError):
     """La source n'a pas pu être lue (réseau, blocage, code HTTP inattendu)."""
@@ -94,7 +97,9 @@ class PoliteClient:
                 self.sleep(remaining)
         self._last_hit[host] = self.clock()
 
-    def fetch(self, url: str, *, etag: str | None = None, last_modified: str | None = None) -> FetchResult:
+    def fetch(self, url: str, *, etag: str | None = None, last_modified: str | None = None,
+              tries: int | None = None) -> FetchResult:
+        tries = tries or self.max_retries
         host = urlsplit(url).netloc
         headers: dict[str, str] = {}
         if etag:
@@ -104,7 +109,7 @@ class PoliteClient:
 
         last_error = "inconnue"
         blocked = False
-        for attempt in range(1, self.max_retries + 1):
+        for attempt in range(1, tries + 1):
             self._wait_turn(host)
             try:
                 resp = self._http().get(url, headers=headers)
@@ -122,9 +127,11 @@ class PoliteClient:
                         datetime.now(UTC), resp.headers.get("etag"), resp.headers.get("last-modified"),
                     )
                 last_error = f"HTTP {resp.status_code}"
+                if resp.status_code >= 500 and b"maintenance" in resp.content[:20_000].lower():
+                    last_error = f"{MAINTENANCE} ({last_error})"  # le site l'annonce lui-même
                 blocked = resp.status_code in (401, 403, 451)
                 if resp.status_code < 500 and resp.status_code != 429:
                     break  # inutile d'insister sur une erreur client
-            if attempt < self.max_retries:
+            if attempt < tries:
                 self.sleep(self.min_delay * attempt)
         raise FetchError(url, last_error, blocked=blocked)

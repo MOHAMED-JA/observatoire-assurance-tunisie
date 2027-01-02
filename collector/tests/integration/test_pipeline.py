@@ -136,3 +136,41 @@ def test_ipc_conditional_not_modified(store: Store, make_client) -> None:  # typ
     assert c.ins_ipc().added == 2
     assert c.ins_ipc().statut == "rien_de_neuf"
     assert date.today()  # garde-fou trivial : le test ne dépend pas de la date du jour
+
+
+MAINTENANCE_BCT = "<html><body><article><h1>Maintenance planifiée en cours</h1></article></body></html>"
+
+
+def test_rattrapage_apres_maintenance(store: Store, make_client) -> None:  # type: ignore[no-untyped-def]
+    """La BCT ferme son site, puis rouvre : rien n'est écrit pendant la fermeture, tout est relu à la réouverture."""
+    base = site_handler()
+    vus: list[str] = []
+    ferme = True
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        vus.append(req.url.host)
+        if ferme and req.url.host == "www.bct.gov.tn":
+            return httpx.Response(500, text=MAINTENANCE_BCT)
+        return base(req)
+
+    client = make_client(handler)
+    jour = date(2026, 12, 7)
+    Collector(store, client).run_daily()
+    assert store.source_status("bct_tmm")["dernier_message"] == "site en maintenance (HTTP 500)"
+    runs = store.conn.execute("SELECT COUNT(*) FROM collection_runs").fetchone()[0]
+
+    vus.clear()
+    assert Collector(store, client).run_rattrapage(jour) == []
+    assert vus == ["www.bct.gov.tn"]  # une seule requête d'essai pour les quatre pages
+    assert store.conn.execute("SELECT COUNT(*) FROM collection_runs").fetchone()[0] == runs
+
+    ferme = False
+    outs = {o.source_id: o for o in Collector(store, client).run_rattrapage(jour)}
+    assert set(outs) == {"bct_indicateurs", "bct_cours", "bct_tmm", "bct_taux_directeur"}
+    assert outs["bct_tmm"].added == 71
+    assert store.source_status("bct_tmm")["statut"] == "ok"
+
+    # tout est à jour : plus aucune requête ; le mois suivant, le TMM de décembre est cherché
+    vus.clear()
+    assert Collector(store, client).run_rattrapage(jour) == [] and vus == []
+    assert Collector(store, client).a_rattraper(date(2027, 1, 2)) == ["bct_tmm"]

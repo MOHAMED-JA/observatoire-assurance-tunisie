@@ -67,6 +67,9 @@ Légende du statut : ✅ accessible et exploitable · ⚠️ accessible avec ré
 - **TRE** : `params=PL203250` · **Moyennes annuelles du change interbancaire** : `params=PL212010`
 - **Fréquence** : TMM publié en début de mois suivant ; taux directeur modifié par décision du Conseil de la BCT.
 - **Historique 5 ans** : ✅ disponible directement.
+- **Fermeture du site** : depuis le 31/12/2026 au soir, tout le site de la BCT répond « Maintenance planifiée en cours »
+  (HTTP 500). Entre deux collectes, `oat collect rattrapage` (toutes les 2 h) fait une seule requête d'essai et relit
+  les taux dès la réouverture ; la page « Taux et économie » prévient le lecteur. Aucune valeur de presse n'est reprise.
 
 ## S4 — Bourse de Tunis : fiches des sociétés cotées ✅ (vérifié le 07/12/2026)
 

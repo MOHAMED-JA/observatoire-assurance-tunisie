@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
+from datetime import date
 from pathlib import Path
 
 from oat import config
@@ -20,7 +22,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="oat", description="Observatoire Assurance Tunisie : collecteur")
     sub = parser.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect", help="lancer une collecte")
-    c.add_argument("passe", choices=["daily"])
+    c.add_argument("passe", choices=["daily", "rattrapage"],
+                   help="rattrapage : relire les taux dont la dernière lecture a échoué, ou le TMM du mois écoulé")
     c.add_argument("--relire", nargs="*", default=[], choices=sorted(RELECTURE_JOURS), metavar="SOURCE",
                    help="sources à relecture espacée à lire tout de suite : " + ", ".join(sorted(RELECTURE_JOURS)))
     b = sub.add_parser("backfill", help="reprise de l'historique (CMF, rapports annuels, états financiers)")
@@ -101,6 +104,24 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     store = Store()
     try:
+        if args.cmd == "collect" and args.passe == "rattrapage":
+            client = PoliteClient()
+            en_panne = {r["id"] for r in store.conn.execute("SELECT id FROM sources WHERE statut <> 'ok'")}
+            try:
+                outcomes = PeriodicCollector(store, client, Alerts()).run_rattrapage(date.today())
+            finally:
+                client.close()
+            for o in outcomes:
+                logging.info("Rattrapage %s : %s, +%d %s", o.source_id, o.statut, o.added, "; ".join(o.errors))
+            # valeur nouvelle, ou source de nouveau lisible : dans les deux cas, le site doit le montrer
+            nouveau = any(o.added or (o.statut != "echec" and o.source_id in en_panne) for o in outcomes)
+            if nouveau:
+                export_public(store, config.PUBLIC_DIR)
+            sortie = os.environ.get("GITHUB_OUTPUT")
+            if sortie:  # le flux n'enregistre et ne publie que s'il y a du nouveau
+                with open(sortie, "a", encoding="utf-8") as f:
+                    f.write(f"nouveau={'true' if nouveau else 'false'}\n")
+            return 0
         if args.cmd == "collect":
             client = PoliteClient()
             alerts = Alerts()

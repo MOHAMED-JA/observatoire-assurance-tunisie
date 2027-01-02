@@ -4165,3 +4165,14 @@ for (const l of ["fr", "ar", "en"]) test(`Benchmark : la page du rapport à impr
   const resultat = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0]).include("[data-testid=rapport]").analyze();
   expect(resultat.violations.map((v) => `${v.id}: ${v.nodes[0]?.html.slice(0, 120)}`)).toEqual([]);
 });
+
+for (const l of ["fr", "ar", "en"]) {
+  test(`Taux : une source officielle fermée est signalée, sinon aucun message (${l})`, async ({ page }) => {
+    const sources: { id: string; statut: string }[] = load("sources.json");
+    const down = sources.some((s) => /^(bct_|ins_ipc)/.test(s.id) && ["en_panne", "bloquee"].includes(s.statut));
+    await page.goto(`/${l}/taux/`);
+    const note = page.getByTestId("rates-outage");
+    await expect(note).toHaveCount(down ? 1 : 0);
+    if (down) await expect(note).toContainText(/%|TND/);
+  });
+}
