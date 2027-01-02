@@ -87157,7 +87157,7 @@
    "compartiment": "A",
    "mode_cotation": "Fixing",
    "url": "https://tunis-stockexchange.com/informations-astree",
-   "verifie_le": "2027-01-01",
+   "verifie_le": "2027-01-02",
    "series": {
     "capitaux_propres": {
      "2023": "168575789",
@@ -87258,7 +87258,7 @@
    "compartiment": "A",
    "mode_cotation": "Continu",
    "url": "https://tunis-stockexchange.com/informations-assurances-maghrebia",
-   "verifie_le": "2027-01-01",
+   "verifie_le": "2027-01-02",
    "series": {
     "capitaux_propres": {
      "2023": "202661534",
@@ -87359,7 +87359,7 @@
    "compartiment": "B",
    "mode_cotation": "Fixing",
    "url": "https://tunis-stockexchange.com/informations-tunis-re",
-   "verifie_le": "2027-01-01",
+   "verifie_le": "2027-01-02",
    "series": {
     "capitaux_propres": {
      "2023": "246462733",
@@ -87460,7 +87460,7 @@
    "compartiment": "B",
    "mode_cotation": "Fixing",
    "url": "https://tunis-stockexchange.com/informations-bh-assurance",
-   "verifie_le": "2027-01-01",
+   "verifie_le": "2027-01-02",
    "series": {
     "capitaux_propres": {
      "2023": "87775819",
@@ -87561,7 +87561,7 @@
    "compartiment": "A",
    "mode_cotation": "Continu",
    "url": "https://tunis-stockexchange.com/informations-star",
-   "verifie_le": "2027-01-01",
+   "verifie_le": "2027-01-02",
    "series": {
     "capitaux_propres": {
      "2023": "408933126",
@@ -87662,7 +87662,7 @@
    "compartiment": "B",
    "mode_cotation": "Continu",
    "url": "https://tunis-stockexchange.com/informations-assurances-maghrebia-vie",
-   "verifie_le": "2027-01-01",
+   "verifie_le": "2027-01-02",
    "series": {
     "capitaux_propres": {
      "2023": "126057818",
@@ -87763,7 +87763,7 @@
    "compartiment": "B",
    "mode_cotation": "Fixing",
    "url": "https://tunis-stockexchange.com/informations-bna-assurances",
-   "verifie_le": "2027-01-01",
+   "verifie_le": "2027-01-02",
    "series": {
     "capitaux_propres": {
      "2023": "84605794",
